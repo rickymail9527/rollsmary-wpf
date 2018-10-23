@@ -3,10 +3,12 @@ using CRM.Share.Global.Constants;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
@@ -63,7 +65,25 @@ namespace CRM.Booking.ViewModel.UserControls {
         private ObservableCollection<UcAirTicketRouteModel> __airRouteLst;
         public ObservableCollection<UcAirTicketRouteModel> AirRouteLst {
             get { return __airRouteLst; }
-            set { Set(() => AirRouteLst, ref __airRouteLst, value); }
+            set {
+                if (__airRouteLst != null)
+                    __airRouteLst.CollectionChanged -= AirRouteLst_CollectionChanged;
+
+                if (value != null) {
+                    value.CollectionChanged -= AirRouteLst_CollectionChanged;
+                    value.CollectionChanged += AirRouteLst_CollectionChanged;
+                }
+
+                Set(() => AirRouteLst, ref __airRouteLst, value);
+            }
+        }
+
+        private void AirRouteLst_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e) {
+            if (AirRouteLst.Count(item => item.IsDestination) == 0) {
+                var _route = AirRouteLst.Where(item => item.wIsReturn != 'Y').OrderBy(item => item.wLine).LastOrDefault();
+                if (_route != null)
+                    _route.IsDestination = true;
+            }
         }
 
         private ObservableCollection<Option> __airportLst;
@@ -118,6 +138,10 @@ namespace CRM.Booking.ViewModel.UserControls {
             this.LoadDropDownData();
         }
 
+        public void SetDestination(UcAirTicketRouteModel route) {
+            this.AirRouteLst?.Where(item => item != route).Foreach(item => item.IsDestination = false);
+        }
+
         private void AddFlight() {
             if (AirRouteLst.Count == 2) {
                 if (__first) {
@@ -146,7 +170,8 @@ namespace CRM.Booking.ViewModel.UserControls {
 
         private void AddFlightDetails() {
             UcAirTicketRouteModel _airTicketRouteModel = new UcAirTicketRouteModel();
-            _airTicketRouteModel.wLine = AirRouteLst.Count + 1;
+            // _airTicketRouteModel.wLine = AirRouteLst.Count + 1; // 這種方法會有問題，如果有4程，把第3和刪掉，然後再加一程，那麼會有程是wLine=4
+            _airTicketRouteModel.wLine = (AirRouteLst.Max(item => (int?)item.wLine) ?? 0) + 1;
             _airTicketRouteModel.wIsReturn = 'N';
             _airTicketRouteModel.wStatus = 'A';
             _airTicketRouteModel.wIsWaiting = 'N';
@@ -156,7 +181,10 @@ namespace CRM.Booking.ViewModel.UserControls {
             _airTicketRouteModel.IsVisibleDeleteBtn = AirRouteLst.Count > 1;
             _airTicketRouteModel.IsEnableReturnBtn = AirRouteLst.Count >= 1;
             _airTicketRouteModel.IsWtAndExpiryDtVisible = false;
+            _airTicketRouteModel.IsDestination = true;
             AirRouteLst.Add(_airTicketRouteModel);
+
+            this.SetDestination(_airTicketRouteModel);
         }
 
         private void DeleteFlightDetails(object pRecord) {

@@ -29380,4 +29380,7 @@
   <data name="txtCreditRollingRatioNonStd" xml:space="preserve">
     <value>批額轉碼不達標</value>
   </data>
+  <data name="txtDestination" xml:space="preserve">
+    <value>最終目的地</value>
+  </data>
 </root>

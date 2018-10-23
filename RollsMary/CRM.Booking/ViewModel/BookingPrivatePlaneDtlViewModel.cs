@@ -543,7 +543,25 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<PrivatePlaneRouteModel> __privatePlaneRouteLst;
         public ObservableCollection<PrivatePlaneRouteModel> PrivatePlaneRouteLst {
             get { return __privatePlaneRouteLst; }
-            set { Set(() => PrivatePlaneRouteLst, ref __privatePlaneRouteLst, value); }
+            set {
+                if (__privatePlaneRouteLst != null)
+                    __privatePlaneRouteLst.CollectionChanged -= PrivatePlaneRouteLst_CollectionChanged;
+
+                if (value != null) {
+                    value.CollectionChanged -= PrivatePlaneRouteLst_CollectionChanged;
+                    value.CollectionChanged += PrivatePlaneRouteLst_CollectionChanged;
+                }
+
+                Set(() => PrivatePlaneRouteLst, ref __privatePlaneRouteLst, value);
+            }
+        }
+
+        private void PrivatePlaneRouteLst_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e) {
+            if (PrivatePlaneRouteLst.Count(item => item.PrivatePlaneRoute.wIsDestination == 'Y') == 0) {
+                var _route = PrivatePlaneRouteLst.Where(item => item.PrivatePlaneRoute.wIsReturn != 'Y').OrderBy(item => item.PrivatePlaneRoute.wLine).LastOrDefault();
+                if (_route != null)
+                    _route.PrivatePlaneRoute.wIsDestination = 'Y';
+            }
         }
 
         private ObservableCollection<SeteVoucherResult> __removeVoucherLst;
@@ -717,12 +735,16 @@ namespace CRM.Booking.ViewModel {
                                     _route.IsVisibleDeleteBtn = false;
                                     _route.PrivatePlaneRoute.wIsReturn = 'N';
 
-                                    PrivatePlaneRouteLst.Clear();
-                                    PrivatePlaneRouteLst.Add(_route);
+                                    PrivatePlaneRouteLst = new ObservableCollection<PrivatePlaneRouteModel>() { _route };
                                 }
                             }
                             break;
                     }
+
+                    PrivatePlaneRouteLst.Foreach(item => item.PrivatePlaneRoute.wIsDestination = 'N');
+                    var _rout = PrivatePlaneRouteLst.Where(item => item.PrivatePlaneRoute.wIsReturn == 'N').OrderBy(item => item.PrivatePlaneRoute.wLine).LastOrDefault();
+                    if (_rout != null)
+                        _rout.PrivatePlaneRoute.wIsDestination = 'Y';
 
                     if (ActionBookingPrivatePlaneResultData?.pBookingPrivatePlaneResult?.RowID > 0) {
                         PrivatePlaneRouteLst.Foreach(item => item.PrivatePlaneRoute.wBookingPrivatePlaneRid = ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.RowID);
@@ -2329,12 +2351,16 @@ namespace CRM.Booking.ViewModel {
         private void AddFlightDetails() {
             PrivatePlaneRouteModel _model = new PrivatePlaneRouteModel();
             _model.PrivatePlaneRoute = new GetPrivatePlaneRouteDtlLstResult();
-            _model.PrivatePlaneRoute.wLine = PrivatePlaneRouteLst.Count + 1;
+            // _model.PrivatePlaneRoute.wLine = PrivatePlaneRouteLst.Count + 1; // 這種方法會有問題，如果有4程，把第3和刪掉，然後再加一程，那麼會有程是wLine=4
+            _model.PrivatePlaneRoute.wLine = (PrivatePlaneRouteLst.Max(item => (int?)item.PrivatePlaneRoute.wLine) ?? 0) + 1;
             _model.PrivatePlaneRoute.wIsReturn = 'N';
+            _model.PrivatePlaneRoute.wIsDestination = 'Y';
             _model.PrivatePlaneRoute.wStatus = 'A';
             _model.IsEnableReturnBtn = PrivatePlaneRouteLst.Count > 1;
             _model.IsVisibleDeleteBtn = PrivatePlaneRouteLst.Count > 1;
             PrivatePlaneRouteLst.Add(_model);
+
+            this.SetDestination(_model);
         }
 
         private async void AdditionalDetailsCmd(bool pisChangeOrder = false) {
@@ -2556,7 +2582,7 @@ namespace CRM.Booking.ViewModel {
         private void CreaNewPrivatePlaneRoutes() {
             var _routeLst = new ObservableCollection<PrivatePlaneRouteModel>();
             var _route = new PrivatePlaneRouteModel {
-                PrivatePlaneRoute = new GetPrivatePlaneRouteDtlLstResult() { wLine = 1, wIsReturn = 'N' },
+                PrivatePlaneRoute = new GetPrivatePlaneRouteDtlLstResult() { wLine = 1, wIsReturn = 'N', wIsDestination = 'Y' },
                 ArrivalAirport = new Option(),
                 DepartureAirport = new Option(),
                 City = new Option(),
@@ -4173,15 +4199,24 @@ namespace CRM.Booking.ViewModel {
                 route.wCrtDt = route.wUpdDt = RollsMary.Share.Utils.Now;
                 route.wStatus = 'A';
                 route.wIsReturn = item.PrivatePlaneRoute.wIsReturn == 'Y' ? 'Y' : 'N';
+                route.wIsDestination = item.PrivatePlaneRoute.wIsDestination == 'Y' ? 'Y' : 'N';
                 route.RecordState = item.PrivatePlaneRoute.RowID > 0 ? "U" : "I";
 
                 _routeLst.Add(route);
             }
 
+            // 重新排一下序，否則可能會有間隔或者重複（bug. AddFlightDetails有說明）
+            var _wLine = 1;
+            _routeLst.OrderBy(item => item.wLine).Foreach(item => item.wLine = _wLine++);
+
             if (_return)
                 ActionBookingPrivatePlaneResultData.pPrivatePlaneRouteLst = _routeLst.ToArray();
 
             return _return;
+        }
+
+        public void SetDestination(PrivatePlaneRouteModel route) {
+            this.PrivatePlaneRouteLst?.Where(item => item != route).Foreach(item => item.PrivatePlaneRoute.wIsDestination = 'N');
         }
         #endregion PRIVATE FUNCTIONS
 

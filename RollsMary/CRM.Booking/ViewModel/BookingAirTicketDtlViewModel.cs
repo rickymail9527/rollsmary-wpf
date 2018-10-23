@@ -2321,13 +2321,17 @@ namespace CRM.Booking.ViewModel {
                             IsEnableReturnBtn = true
                         };
 
-
                         _routeLst.Add(_route);
                     }
                     break;
                 default:
                     break;
             }
+
+            _routeLst.Foreach(item => item.IsDestination = false);
+            var _rout = _routeLst.Where(item => item.wIsReturn == 'N').OrderBy(item => item.wLine).LastOrDefault();
+            if (_rout != null)
+                _rout.IsDestination = true;
 
             UcRouteVM.AirRouteLst = _routeLst;
             // 大單盤結
@@ -2348,7 +2352,8 @@ namespace CRM.Booking.ViewModel {
                     wIsWaiting = 'N',
                     wTakeOffDt = DateTime.Now,
                     wArrivalDt = DateTime.Now,
-                    wType = BookingType.AIRTICKET.ToString()
+                    wType = BookingType.AIRTICKET.ToString(),
+                    IsDestination = true
                 }
             };
         }
@@ -2367,8 +2372,10 @@ namespace CRM.Booking.ViewModel {
                     _route.SelectedDepartureAirport = _result.FirstOrDefault(x => x.Key == item.wDepartureAirportRid.ToString());
                     _route.SelectedArrivalAirport = _result.FirstOrDefault(x => x.Key == item.wArrivalAirportRid.ToString());
                     _route.IsEnableReturnBtn = item.wLine > 1;
+                    _route.IsVisibleDeleteBtn = _rtnLst.Count > 1;
                     _route.wArrivalDt = item.wArrivalDateTime.TryParse<DateTime>();
                     _route.wTakeOffDt = item.wTakeOffDateTime.TryParse<DateTime>();
+                    _route.IsDestination = item.wIsDestination == 'Y';
 
                     _rtnLst.Add(_route);
                 }
@@ -2698,6 +2705,7 @@ namespace CRM.Booking.ViewModel {
                     _result.wFlightType = BookingAirTicketResult.wFlightType;
                     _result.wUpdBy = pUpdBy;
                     _result.wUpdDt = RollsMary.Share.Utils.Now;
+                    _result.wIsDestination = item.IsDestination ? 'Y' : 'N';
 
                     _routeLst.Add(_result);
                 }
@@ -2764,6 +2772,12 @@ namespace CRM.Booking.ViewModel {
             foreach (var item in _routeLst) {
                 item.wTakeOffDateTime = item.wTakeOffDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
                 item.wArrivalDateTime = item.wArrivalDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+            }
+
+            // 重新排一下序，否則可能會有間隔或者重複（bug. UcAirTicketRouteDtlViewModel.AddFlightDetails有說明）
+            foreach (var group in _routeLst.GroupBy(item => new { item.wTypeRid, item.wType })) {
+                var _wLine = 1;
+                _routeLst.Where(item => item.wTypeRid == group.Key.wTypeRid && item.wType == group.Key.wType).OrderBy(item => item.wLine).Foreach(item => item.wLine = _wLine++);
             }
 
             return _routeLst.ToArray();
