@@ -40,14 +40,17 @@ export function callApi(
             .then(checkStatus)
             .then(parseJSON)
             .then(json => {
-                if (json.wMsgNo !== 0){
-                    dispatch(onRequestFailure(json));
-                }else{
+                //console.log(json);
+                //console.log(json.wSuccess!==true);
+                if(json.wMsgNo===0||json.wSuccess){
                     dispatch(onRequestSuccess(json));
+                }else{
+                    dispatch(onRequestFailure(json));
                 }
             })
             .catch(error => {
                 const response = error.response;
+                //console.log(error);
                 if (response === undefined) {
                     dispatch(onRequestFailure(error));
                 } else {

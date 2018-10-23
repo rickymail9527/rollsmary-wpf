@@ -5,7 +5,7 @@ import  SunFinancialStore from "../reducers/SunFinancialStore"
 import  SubmitExpenseStore from "../reducers/SubmitExpenseStore"
 import  PostVerifyStore from "../reducers/PostVerifyStore"
 
-const logger = createLogger();
+const logger = createLogger({collapsed:true});
 const rootReducer = combineReducers({
   PostVerifyStore,
   SunFinancialStore,

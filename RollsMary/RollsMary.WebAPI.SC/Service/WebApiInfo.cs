@@ -924,6 +924,17 @@ namespace RollsMary.WebAPI.SC.Service {
             return _tr;
         }
 
+        public void SetQRCodeToken(string pAgentCodeIn, DateTime pCreatedDatetime, long pRequestId, ref int? pErrCode, ref string pMsg) {
+            List<GetAgentByCodeInResult> _rtn = new List<GetAgentByCodeInResult>();
+            try {
+                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString_api)) {
+                    _dc.SetQRCodeToken(pAgentCodeIn, pCreatedDatetime, "", pRequestId, 'U', ref pErrCode, ref pMsg);
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetQRCodeToken", _ex);
+                throw new Exception(_ex.Message);
+            }
 
+        }
     }
 }

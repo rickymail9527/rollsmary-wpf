@@ -5007,7 +5007,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 SUN_GetAgentRt _rt = new SUN_GetAgentRt {
                     agentcode = "",
-                    agentcodein = _rp.agent_codein,
+                    agentcodein = _rp.pAgentCodeIn,
                     StartDatetime = null
 
                 };
@@ -5015,7 +5015,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 SUN_GetAgentResult _resultLst = _dc_api.SUN_GetAgent(_rt.agentcodein, _rt.agentcode, _rt.StartDatetime).FirstOrDefault();
                 if (_resultLst != null) {
                     var createdDateTime = DateTime.Now;
-                    var _str = _resultLst.wAgentCode + "|" + string.Empty + "|" + _resultLst.wCName + "|" + string.Empty + "|" + _resultLst.wMemberCardNo + "|" + string.Empty + "|" + createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff");
+                    var _str = _resultLst.wAgentCode + "|" + string.Empty + "|" + _resultLst.wCName + "|" + string.Empty + "|" + _resultLst.wMemberCardNo + "|" + string.Empty + "|" + createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff")
+                        + "|" + string.Empty + "|" + _rp.pAgentCodeIn + "|" + string.Empty + "|" + _rp.pDevice_id;
                     Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
                     _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
                     string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
@@ -5024,7 +5025,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     int? _eCode = 0;
                     string _eMsg = "";
                     using (SUNDataContext _dc = new SUNDataContext(__cs)) {
-                        _dc.SetQRCodeToken(_rp.agent_codein, createdDateTime, ref _eCode, ref _eMsg);
+                        _dc.SetQRCodeToken(_rp.pAgentCodeIn, createdDateTime, createdDateTime.ToString("yyyyMMddHHmmssfffffff"), 0, 'I', ref _eCode, ref _eMsg);
                     }
 
                     if (_eCode == 0) {
@@ -5053,7 +5054,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 SUN_GetAgentRt _rt = new SUN_GetAgentRt {
                     agentcode = "",
-                    agentcodein = _rp.agent_codein,
+                    agentcodein = _rp.pAgentCodeIn,
                     StartDatetime = null
 
                 };
@@ -5074,7 +5075,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     int? _eCode = 0;
                     string _eMsg = "";
                     using (SUNDataContext _dc = new SUNDataContext(__cs)) {
-                        _dc.SetQRCodeToken(_rp.agent_codein, createdDateTime, ref _eCode, ref _eMsg);
+                        _dc.SetQRCodeToken(_rp.pAgentCodeIn, createdDateTime, createdDateTime.ToString("yyyyMMddHHmmssfffffff"), 0, 'I', ref _eCode, ref _eMsg);
                     }
                 }
 

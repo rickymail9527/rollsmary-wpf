@@ -40,6 +40,7 @@ class SubmitExpense extends Component {
               style={{ border: "1px solid rgb(193,184,164)", lineHeight: "15vw" }}
               value={this.props.ivrpwd}
               onChange={this.handleChange}
+              autoComplete="off"
             />
           <Button
             color="primary"
@@ -56,6 +57,12 @@ class SubmitExpense extends Component {
   }
 }
 
+SubmitExpense.propTypes={
+  amount: PropTypes.number.isRequired, 
+  currency: PropTypes.oneOf(['HKD', 'CNY']).isRequired, 
+  onChange: PropTypes.func.isRequired, //to sync textbox value back to redux store
+  onSubmit: PropTypes.func.isRequired, //to inform redux to perform call api action to submit request
+}
 export default SubmitExpense;
 
 

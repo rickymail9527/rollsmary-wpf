@@ -366,7 +366,7 @@ namespace RollsMary.WebAPI.SC.Models {
     public class GetBTMRequestData : WsMsg {
         public string wCurrCode { get; set; }
         public decimal wAmount { get; set; }
-    
+
     }
 
     /*
@@ -753,6 +753,12 @@ public class BTMSubmitExpenseRt {
     public string wRemark { get; set; }
     public string wExpLocation { get; set; }
     public string wCardCodeIn { get; set; }
+}
+
+public class BTMInfoSuccessRt {
+    public string deviceId { get; set; }
+    public long requestId { get; set; }
+    public string token { get; set; }
 }
 
 public enum EXP_TYPE {

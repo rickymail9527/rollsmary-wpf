@@ -1,25 +1,26 @@
-import { callApi } from "../utils/apiUtils";
-import { api_root } from "../constants/config";
-
-// export const GET_REQUESTID_REMAIN_TIME_REQUEST =  "GET_REQUESTID_REMAIN_TIME_REQUEST";
-// export const GET_REQUESTID_REMAIN_TIME_SUCCESS =  "GET_REQUESTID_REMAIN_TIME_SUCCESS";
-// export const GET_REQUESTID_REMAIN_TIME_FAIL = "GET_REQUESTID_REMAIN_TIME_FAIL";
-
-// export const POST_VERIFY_DATA_REQUEST = "POST_VERIFY_DATA_REQUEST";
-// export const POST_VERIFY_DATA_SUCCESS = "POST_VERIFY_DATA_SUCCESS";
-// export const POST_VERIFY_DATA_FAIL = "POST_VERIFY_DATA_FAIL";
-
-// export const RESET_OTP_REQUEST = "RESET_OTP_REQUEST";
-// export const RESET_OTP_SUCCESS = "RESET_OTP_SUCCESS";
-// export const RESET_OTP_FAIL = "RESET_OTP_FAIL";
+import { callApi, getAPIConfig } from "../utils/apiUtils";
+import { apisc_root, apitg_root,getLicenseKey } from "../constants/config";
+import { SunFinancial as SunFinancialActions } from "../constants/actionTypes";
 
 export function getRequestIDRemainTime(params) {
-  const url = api_root + "/api/v1/ScService/GetRequestIDRemainTime";
+  //const url = api_root + "/api/v1/ScService/GetRequestIDRemainTime";
+  let url;
+  switch (params.sys_source) {
+    case "SUN":
+      url = apisc_root + "/apiSC/v1/GetRequestIDRemainTime/";
+      break;
+    case "TG":
+    case "SUNTRIP":
+      url = apitg_root + "/apiTG/v1/GetRequestIDRemainTime/";
+      break;
+    default:
+  }
 
   let jsonBody = {
-    wRequestID: params.wRequestID,
-    sys_source: params.sys_source
+    RequestID: params.RequestID,
   };
+
+  console.log(url);
 
   let config = getAPIConfig("POST", jsonBody);
 
@@ -33,102 +34,35 @@ export function getRequestIDRemainTime(params) {
 }
 
 function getRequestIDRemainTimeRequest(params) {
-  return { type: GET_REQUESTID_REMAIN_TIME_REQUEST, params };
+  return {
+    type: SunFinancialActions.GET_REQUESTID_REMAIN_TIME_REQUEST,
+    params
+  };
 }
 
 function getRequestIDRemainTimeSuccess(response) {
-  return { type: GET_REQUESTID_REMAIN_TIME_SUCCESS, response };
+  return {
+    type: SunFinancialActions.GET_REQUESTID_REMAIN_TIME_SUCCESS,
+    response
+  };
 }
 function getRequestIDRemainTimeFail(error) {
-  return { type: GET_REQUESTID_REMAIN_TIME_FAIL, error };
-}
-
-export function postVerifyData(params) {
-  const url = api_root + "/api/v1/ScService/Customer/Input";
-  let jsonBody;
-  // if (params.sys_source === "SUN") {
-  //   jsonBody = {
-  //     wOneTimePassword: params.wOneTimePassword,
-  //     ivrPassword1: params.ivrPassword1,
-  //     ivrPassword2: params.ivrPassword2,
-  //     ivrPassword3: params.ivrPassword3,
-  //     ivrPassword4: params.ivrPassword4,
-  //     sys_source: params.sys_source,
-  //     requestId: params.requestId
-  //   };
-  // } else {
-  //   jsonBody = {
-  //     wOneTimePassword: params.wOneTimePassword,
-  //     sys_source: params.sys_source,
-  //     requestId: params.requestId
-  //   };
-  // }
-
-  switch (params.sys_source) {
-    case "SUN":
-      jsonBody = {
-        wOneTimePassword: params.wOneTimePassword,
-        ivrPassword1: params.ivrPassword1,
-        ivrPassword2: params.ivrPassword2,
-        ivrPassword3: params.ivrPassword3,
-        ivrPassword4: params.ivrPassword4,
-        sys_source: params.sys_source,
-        requestId: params.requestId
-      };
-      break;
-
-    case "TG":
-    case "SUNTRIP":
-      jsonBody = {
-        wOneTimePassword: params.wOneTimePassword,
-        sys_source: params.sys_source,
-        requestId: params.requestId
-      };
-      break;
-
-    case "BTM":
-      jsonBody = {
-        ivrPasswordFull: params.ivrPasswordFull,
-        sys_source: params.sys_source,
-        requestId: params.requestId
-      };
-      break;
-
-    default:
-      jsonBody = {};
-  }
-
-  let config = getAPIConfig("POST", jsonBody);
-  console.log("postVerifyData");
-  return callApi(
-    url,
-    config,
-    postVerifyDataRequest(params),
-    postVerifyDataSuccess,
-    postVerifyDataFail
-  );
-}
-
-function postVerifyDataRequest(params) {
-  return { type: POST_VERIFY_DATA_REQUEST, params };
-}
-
-function postVerifyDataSuccess(response) {
-  return { type: POST_VERIFY_DATA_SUCCESS, response };
-}
-function postVerifyDataFail(error) {
-  return { type: POST_VERIFY_DATA_FAIL, error };
+  return { type: SunFinancialActions.GET_REQUESTID_REMAIN_TIME_FAIL, error };
 }
 
 export function resetOTP(params) {
-  const url = api_root + "/ScService/SetResetOTP";
+  let url = apisc_root + "/apiSC/v1/SetResetOTP/";
   let jsonBody = {
+    license_key: getLicenseKey(params.sys_source),
     sys_source: params.sys_source,
     wRequestID: params.requestId
   };
 
-  let config = getAPIConfig("POST", jsonBody);
-  console.log("SetResetOTP");
+  url+='?pData='+JSON.stringify(jsonBody);
+  //console.log(url);
+
+  let config = getAPIConfig("POST", '');
+  //console.log("SetResetOTP");
   return callApi(
     url,
     config,
@@ -139,12 +73,48 @@ export function resetOTP(params) {
 }
 
 function resetOTPRequest(params) {
-  return { type: RESET_OTP_REQUEST, params };
+  return { type: SunFinancialActions.RESET_OTP_REQUEST, params };
 }
 
 function resetOTPSuccess(response) {
-  return { type: RESET_OTP_SUCCESS, response };
+  return { type: SunFinancialActions.RESET_OTP_SUCCESS, response };
 }
 function resetOTPFail(error) {
-  return { type: RESET_OTP_FAIL, error };
+  return { type: SunFinancialActions.RESET_OTP_FAIL, error };
+}
+
+export function startCounter(){
+  return dispatch => {
+    let id=setInterval(() => {    
+      dispatch(decreaseCounter());
+    }, 1000); 
+    dispatch(setCounterId(id));    
+  }
+}
+function decreaseCounter(){
+  return {type: SunFinancialActions.DECREASE_COUNTER};
+}
+
+function setCounterId(id){
+  return {type: SunFinancialActions.SET_COUNTER_ID,id};
+}
+
+export function setValidationCode(code){
+  return {type: SunFinancialActions.SET_VALIDATION_CODE,code};
+}
+
+export function setFieldValue(fieldName,value){
+  return {type: SunFinancialActions.SET_FIELD_VALUE,fieldName,value};
+}
+
+export function hideAlert(){
+  return {type: SunFinancialActions.HIDE_ALERT};
+}
+
+export function showAlert(){
+  return {type: SunFinancialActions.SHOW_ALERT};
+}
+
+export function setValidationCodeMsg(value){
+  return {type: SunFinancialActions.SET_VALIDATION_CODE_MSG,value};
 }

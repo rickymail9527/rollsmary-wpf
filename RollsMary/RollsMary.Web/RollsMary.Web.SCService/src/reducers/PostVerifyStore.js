@@ -37,12 +37,14 @@ export default (state = initialState, action) => {
             return { 
                 ...state, 
                 response : _response,
+                error:null,
                 processState : 2
         };
         case PostVerifyActions.POST_VERIFY_DATA_FAIL:
             return { 
                 ...state, 
-                error: action,
+                response:null,
+                error: action.error,
                 processState : 3
             };
         default:

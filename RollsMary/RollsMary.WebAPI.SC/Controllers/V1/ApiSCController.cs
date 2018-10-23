@@ -4,6 +4,7 @@ using RollsMary.Data.Infos.IVR;
 using RollsMary.Data.Infos.SMS;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Share;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
@@ -17,14 +18,16 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Web.Http;
-using System.Xml.Linq;
 using System.Web.Http.Cors;
 using System.Web.Http.Results;
+using System.Xml.Linq;
 
 namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
@@ -42,29 +45,29 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
         private int? __errNo = 0;
 
         private const string __publickey_SC_XML = "-----BEGIN PUBLIC KEY-----"
-                                            +"MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCroL6e0rWJdFZua4CfyYlb9fCi"
-                                            +"Z1NvUM5GA0VAEps3iCiz0NcKaogwAOdoUjD4QggwMp/iwJ446BQ2vHvPtcnLzvDw"
-                                            +"Wgp3yq0n/ok+V16oIIT1UK+h1t2kR1ZuuPIXmjuYSi+pvkgSJTC2VnHAkNXfMEY4"
-                                            +"ifGmcQdgp5OIxmGmRwIDAQAB"
-                                            +"-----END PUBLIC KEY-----";
+                                            + "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCroL6e0rWJdFZua4CfyYlb9fCi"
+                                            + "Z1NvUM5GA0VAEps3iCiz0NcKaogwAOdoUjD4QggwMp/iwJ446BQ2vHvPtcnLzvDw"
+                                            + "Wgp3yq0n/ok+V16oIIT1UK+h1t2kR1ZuuPIXmjuYSi+pvkgSJTC2VnHAkNXfMEY4"
+                                            + "ifGmcQdgp5OIxmGmRwIDAQAB"
+                                            + "-----END PUBLIC KEY-----";
         private const string __publickey_SC = "BgIAAACkAABSU0ExAAQAAAEAAQBHpmHGiJOnYAdxpvGJOEYw39WQwHFWtjAlEki+qS9KmDuaF/K4blZHpN3Woa9Q9YQgqF5XPon+J63Kdwpa8PDOy8m1z3u8NhToOJ7A4p8yMAhC+DBSaOcAMIhqCtfQsyiIN5sSQEUDRs5Qb1NnovD1W4nJn4BrblZ0ibXSnr6gqw==";
         private const string __privatekey_SC = "BwIAAACkAABSU0EyAAQAAAEAAQBHpmHGiJOnYAdxpvGJOEYw39WQwHFWtjAlEki+qS9KmDuaF/K4blZHpN3Woa9Q9YQgqF5XPon+J63Kdwpa8PDOy8m1z3u8NhToOJ7A4p8yMAhC+DBSaOcAMIhqCtfQsyiIN5sSQEUDRs5Qb1NnovD1W4nJn4BrblZ0ibXSnr6gq7HBIOr6aXZ5y1cm2MQXnCSbOFipS4PqhFtRZxbxU71kmUrhp9KWga+4YUY3aACZllVZyG2wrhf8LJjWSQwd3dt3rTO48BrYMELLTZzP1EoZ9eMNabclVLfGlog0hcZlL3cwRpY8QNpKpNniUd5oyI8FHKjeVzdh1JVHmuQxFdbHUWZxMLeXGQN3Wg983CtPc/hhB3PaInLFH9/UU3wwEQsxaTv2hgdKuUaMjGJkktBKAeIJD2U8sH62j0gt52Z2pGWAq2pQMkuN95xnE+V3XYPftArnRyhN0e4rK96f9LA2WjOVUkNE8WweDl21k6F/4xeB3/zHpqyI9i4H5MQYWVmiMIcBU4da5xPKGSaG8FO8Huh7xFJjzBGwv+lxC0UApK8qNT7n1na7lCoFDL/nqsXEONVBRGGhEG19JRqt9sEkoeWp0qzJG76vb1eT3EbTXq06p+uM8QNaU5tn+NYYNz5wUzVPyvhfk904a6fUG7hV3tOm9V8VG3vntN/hAPhXLF7VzTqklkwUFVkEaya70SCEeqOTKQo0czJJOxW9FuFDHvcH/b569e/JPrGPeqJdrQemypaGDIuLOkMA69n94Fc=";
 
         private const string __publickey_SUN_XML = "-----BEGIN PUBLIC KEY-----"
-                                                +"MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQChoE6Jb8I5r26H+NOLostSPL7T"
-                                                +"brBvAJK+ESe5/1OXC6iYRw08mu7EPjINLB+7cTfKRLQ/zut6GG4OtqQOnc+fHq0X"
-                                                +"gV9VEBaYhWLAkS3x2Dd7vuZsi8FJcnzQmKssvAJwryCFr7arYd//wYrxf5qAFNHn"
-                                                +"GUBQ/kNZAnCMH9ykqQIDAQAB"
-                                                +"-----END PUBLIC KEY-----";
+                                                + "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQChoE6Jb8I5r26H+NOLostSPL7T"
+                                                + "brBvAJK+ESe5/1OXC6iYRw08mu7EPjINLB+7cTfKRLQ/zut6GG4OtqQOnc+fHq0X"
+                                                + "gV9VEBaYhWLAkS3x2Dd7vuZsi8FJcnzQmKssvAJwryCFr7arYd//wYrxf5qAFNHn"
+                                                + "GUBQ/kNZAnCMH9ykqQIDAQAB"
+                                                + "-----END PUBLIC KEY-----";
         private const string __publickey_SUN = "BgIAAACkAABSU0ExAAQAAAEAAQCppNwfjHACWUP+UEAZ59EUgJp/8YrB/99hq7avhSCvcAK8LKuY0HxyScGLbOa+ezfY8S2RwGKFmBYQVV+BF60en8+dDqS2Dm4YeuvOP7REyjdxux8sDTI+xO6aPA1HmKgLl1P/uScRvpIAb7Bu0748Usuii9P4h26vOcJviU6goQ==";
         private const string __privatekey_SUN = "BwIAAACkAABSU0EyAAQAAAEAAQCppNwfjHACWUP+UEAZ59EUgJp/8YrB/99hq7avhSCvcAK8LKuY0HxyScGLbOa+ezfY8S2RwGKFmBYQVV+BF60en8+dDqS2Dm4YeuvOP7REyjdxux8sDTI+xO6aPA1HmKgLl1P/uScRvpIAb7Bu0748Usuii9P4h26vOcJviU6goWUnq+9Ku0+OrFRG+UZgPLdWLE1YPsS0yZAMCz2HKsUKZ1JyFFErbqsAygQPeklwIuenhrVusToICjjUe/WSjtr1nVuVhFkHW2UEyW14spUUZjEAzfO0peFTTBfbS1q+DuBAGOc3ywELgqPj946GmZgWmdiy+H7shHMiCmhK4FC9/WWL8yUA0GObd9ehdeusLKmR9C3lsOc2WZiFTHdBX441pX14GnEp9cxl922i1iDoQ4GlW1G/tRq7BqGWo16FQ1Hv34VWACpAaNMgYzcVZHU6XTvCPx0vOJbtGgYFuyXmxRSnx3F8Fzo+nVyundRdKaHYQu8a+4lyOKKtV11r6yui/yoYk6NuO60M5Kav29du+3ESOVx+jxBgDUkywZoLI7sRscjOl4jbBfPlAaZlfa+P+zGBMJk+3vn1K75gGlCkYf+M/i64ATnbsMqFTBFyliKZelbM7DEH2NDLn2nQ1Vk6h/TZe/EJWnpNzO1tgGniszrwm4HkIrQB5HpQmEujIyjuc4WTF6MxogOqAdICIGBYA4yma8t71v6L0EUTZgLAyukQ+6Naa3LFKX2/iL2Jic8T36P806m7d/NSCO4Pp40=";
 
         private const string __publickey_IPAD3BO_XML = "-----BEGIN PUBLIC KEY-----"
-                                                    +"MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCk0H1P8lb+ZiYYGD7HtwWJX9LZ"
-                                                    +"irWN99n9xlIBuiPa0aYEHwQEfJSJHus0w1XWJ9x0/FWWhshR06bkRMZn9Tfe05S2"
-                                                    +"IFdwQ3I/bDtgb946Jx02n+tbN8mYEPIQqdZMxS3/HLndZYsdOJP4LFDHED9D8KMJ"
-                                                    +"fcz3FQuetVQxjgX8iQIDAQAB"
-                                                    +"-----END PUBLIC KEY-----";
+                                                    + "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCk0H1P8lb+ZiYYGD7HtwWJX9LZ"
+                                                    + "irWN99n9xlIBuiPa0aYEHwQEfJSJHus0w1XWJ9x0/FWWhshR06bkRMZn9Tfe05S2"
+                                                    + "IFdwQ3I/bDtgb946Jx02n+tbN8mYEPIQqdZMxS3/HLndZYsdOJP4LFDHED9D8KMJ"
+                                                    + "fcz3FQuetVQxjgX8iQIDAQAB"
+                                                    + "-----END PUBLIC KEY-----";
         private const string __publickey_IPAD3BO = "BgIAAACkAABSU0ExAAQAAAEAAQCJ/AWOMVS1ngsV98x9CaPwQz8Qx1As+JM4HYtl3bkc/y3FTNapEPIQmMk3W+ufNh0nOt5vYDtsP3JDcFcgtpTT3jf1Z8ZE5KbTUciGllX8dNwn1lXDNOseiZR8BAQfBKbR2iO6AVLG/dn3jbWK2dJfiQW3xz4YGCZm/lbyT33QpA==";
         private const string __privatekey_IPAD3BO = "BwIAAACkAABSU0EyAAQAAAEAAQCJ/AWOMVS1ngsV98x9CaPwQz8Qx1As+JM4HYtl3bkc/y3FTNapEPIQmMk3W+ufNh0nOt5vYDtsP3JDcFcgtpTT3jf1Z8ZE5KbTUciGllX8dNwn1lXDNOseiZR8BAQfBKbR2iO6AVLG/dn3jbWK2dJfiQW3xz4YGCZm/lbyT33QpHfSnPHUPkGByjx7EFNw0UPEitQ+ogsc9SpvtjZQ2kbD81f8mRv9uHUpXDJznclZxSQEF0kPkkVSUgyFj8GgRuf/aDDBdhct4bD5t5x6XVv2hpVTa5G3P4cmxViTHM1O+nLf0Zy5V8Fwli/YUuHzLIb/wNj7CbQIrgfQMD1W/262qR+CvMoyoP48Hh44obZvREkf+q4sAyBrdGXp3Gn/HnePOsGwCXlkXwiCSp+CEB3zt8wAtP1sGSSMHZUjwYlKSk2FOdpBly1h/PJ1FEG7H7lwNCba7xVR6KTtETbBegLpTBogBcISWVSQyLuQqS7GxEP9oeIQXCiGiBxC7wKt4SNVBkZafu6lzkPW2S88n6TJSzjNnXziSmDj7sMOsW5CmaiMo2IqhRwzgG2Xd7jet0Lc8YR9TgsR/Ue2TW9uqk7VpYK6FC5pu1A8e1UN4zWxBdNbpahGliErECMWWJH+gfI/FJvg/bhFrd8fp7rv7KqJe0jQoaNYK9IvJs4NDHXOsLLOowu2n9UK5HAFecTQCjHEqhU7KMsDuqPp+3hK0H6Xr0IijrfrG+PO9k18y4DTx/08bIBStSrduku2Teyjg0c=";
 
@@ -187,9 +190,20 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
             bool _isValid = true;
             try {
-                //checking parameters
+                //checking parameters                
                 if (_rp != null) {
-                    if (String.IsNullOrEmpty(_rp.license_key)) {
+                    if (_rp.sys_source == "BTM" && _rp.sys_function == "SUBMIT_EXPENSE") {
+                        string[] tokenParams;
+                        string token = _rp.BTM_SubmitExpense_Data[0].token;
+                        tokenParams = Func.DecryptAgentQRCode(token);
+
+                        if (Convert.ToDateTime(tokenParams[3]).AddMinutes(5) < DateTime.UtcNow.AddHours(8)) {
+                            _rtn.wMsgNo = 20000007;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "The QR code is expired.";
+                            _isValid = false;
+                        }
+                    } else if (String.IsNullOrEmpty(_rp.license_key)) {
                         _rtn.wMsgNo = 20000001;
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Missing parameter: license_key; ";
@@ -285,6 +299,30 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wMsgNo = _smsResultMsg == "OK" ? 0 : 999;
                         _rtn.wSuccess = _smsResultMsg == "OK" ? true : false;
                         _rtn.wMsg = _smsResultMsg == "OK" ? "Success" : _smsResultMsg;
+
+                        if (_rp.sys_source == "BTM" && _rp.sys_function == "SUBMIT_EXPENSE") {
+                            //call BTM api 
+                            HttpClient client = new HttpClient();
+                            client.BaseAddress = new Uri("http://localhost:64195/");
+                            client.DefaultRequestHeaders.Accept.Clear();
+                            client.DefaultRequestHeaders.Accept.Add(
+                                new MediaTypeWithQualityHeaderValue("application/json"));
+
+                            string pToken = _rp.BTM_SubmitExpense_Data[0].token;
+                            string[] tokenParams;
+                            tokenParams = Func.DecryptAgentQRCode(pToken);
+                            string pDeviceId = tokenParams[5];
+
+                            BTMInfoSuccessRt pRt = new BTMInfoSuccessRt() {
+                                requestId = _rec.wRequestID,
+                                deviceId = pDeviceId,
+                                token = pToken
+                            };
+                            //HttpResponseMessage response = client.PostAsJsonAsync("BTMapi", pRt).Result;
+                            //response.EnsureSuccessStatusCode(); _webApiInfo.SC_GetAgentIVR(string.IsNullOrEmpty(_rp.agentcodein_auth) ? _rp.agentcodein : _rp.agentcodein_auth);
+
+                            _webApiInfo.SetQRCodeToken(_rp.agentcodein, Convert.ToDateTime(tokenParams[3]), _rec.wRequestID, ref __errNo, ref __errMsg);
+                        }
                     }
 
                 }
@@ -2210,15 +2248,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     _lst = _dc.SC_GetBTMRequest(pRt.pRequestID).ToList();
                 }
 
-                //Let wQRString to be byte array: AGENT_CODE | Card Code | AGENT_NAME || BTM_CARD_NO || RSA_TOKEN || agentCodeIn
+                //Let wQRString to be byte array: AGENT_CODE | Card Code | AGENT_NAME || BTM_CARD_NO || Request Datetime || agentCodeIn
                 try {
-
-                    Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
-                    _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
-                    var _encryptedQRstring = Share.Global.Func.StringToCaseSensitive(pRt.ptoken, false, '-').Replace("``a", "").Replace("``z", "").Replace(';', '=');
-                    string _decryptedQRString = _symCrpt.Decrypt(_encryptedQRstring);
-
-                    string[] parameters = _decryptedQRString.Split(new string[] { "||" }, StringSplitOptions.None);
+                    string[] parameters = Func.DecryptAgentQRCode(pRt.ptoken);
 
                     if (parameters.Count() < 5) {
                         _rtn.wMsgNo = 20000020;
@@ -2260,20 +2292,20 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }
                     }
 
-                } catch (Exception) {
+                } catch (Exception e) {
 
                     _rtn.wMsgNo = 20000020;
                     _rtn.wSuccess = false;
                     _rtn.wMsg = "Missing parameter";
                 }
-                
+
 
             } else {
                 _rtn.wMsgNo = 20000020;
                 _rtn.wSuccess = false;
                 _rtn.wMsg = "Missing parameter";
             }
-                                 
+
 
             return Json(_rtn);
 

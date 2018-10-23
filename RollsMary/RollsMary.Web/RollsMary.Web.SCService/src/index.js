@@ -5,7 +5,7 @@ import registerServiceWorker from './registerServiceWorker';
 import "./scss/main.css";
 import "./index.css"
 import { Provider } from "react-redux";
-import { BrowserRouter, Switch, Route } from "react-router-dom";
+import { BrowserRouter} from "react-router-dom";
 import configureStore from "./store/configureStore";
 
 export const store = configureStore();

@@ -12,8 +12,20 @@ export const SunFinancial = KeyMirror ({
 
   RESET_OTP_REQUEST: null,
   RESET_OTP_SUCCESS: null,
-  RESET_OTP_FAIL: null
+  RESET_OTP_FAIL: null,
 
+  DECREASE_COUNTER:null,
+
+  SET_COUNTER_ID:null,
+
+  SET_VALIDATION_CODE:null,
+
+  SET_FIELD_VALUE:null,
+
+  HIDE_ALERT:null,
+  SHOW_ALERT:null,
+
+  SET_VALIDATION_CODE_MSG:null
 });
 
 export const SubmitExpense = KeyMirror ({

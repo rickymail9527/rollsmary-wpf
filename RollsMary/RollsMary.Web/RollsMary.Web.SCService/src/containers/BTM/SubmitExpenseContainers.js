@@ -1,5 +1,6 @@
 import React, { Component } from "react";
 import queryString from "query-string";
+import Loading from "../../components/Loading";
 import "../../scss/BTM.css";
 
 import SubmitExpense from "../../components/BTM/SubmitExpense";
@@ -9,9 +10,8 @@ import { GetBTMRequest,SetValue } from "../../actions/BTMServices";
 import { PostVerify } from "../../actions/PostVerifyServices";
 
 import { connect } from "react-redux";
-import { Redirect } from "react-router";
 
-import { Alert } from 'react-alert'
+//import { Alert } from 'react-alert'
 
 
 export class SubmitExpenseContainers extends Component {
@@ -40,22 +40,24 @@ export class SubmitExpenseContainers extends Component {
         return(
         <PaymentProcess />
         )
-      break;
       case 2:
       case 3:
         return ('')
-      break;
       default:
+      if(this.props.SubmitExpenseStore.amount){
         return (
-        <SubmitExpense 
-        onChange={this.handleInputChange}  
-        currency={this.props.SubmitExpenseStore.currency}
-        amount={this.props.SubmitExpenseStore.amount} 
-        ivrpwd={this.props.SubmitExpenseStore.ivrpwd} 
-
-        onSubmit={this.handleSubmit} 
-        />)
-      break;
+          <SubmitExpense 
+          onChange={this.handleInputChange}  
+          currency={this.props.SubmitExpenseStore.currency}
+          amount={this.props.SubmitExpenseStore.amount} 
+          ivrpwd={this.props.SubmitExpenseStore.ivrpwd} 
+          onSubmit={this.handleSubmit} 
+          />)
+      }else{
+        return (
+          <Loading/>
+        )
+      }      
     }
   }
   

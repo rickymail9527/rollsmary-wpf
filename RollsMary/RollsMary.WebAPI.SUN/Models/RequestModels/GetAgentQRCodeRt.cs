@@ -1,15 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Runtime.Serialization;
+﻿using System.Runtime.Serialization;
 
-namespace RollsMary.WebAPI.SUN.Models.RequestModels
-{
+namespace RollsMary.WebAPI.SUN.Models.RequestModels {
     [DataContract]
-    public class GetAgentQRCodeRt
-    {
+    public class GetAgentQRCodeRt {
         [DataMember]
-        public string agent_codein { get; set; }
+        public string pAgentCodeIn { get; set; }
+        [DataMember]
+        public string pDevice_id { get; set; }
     }
 }

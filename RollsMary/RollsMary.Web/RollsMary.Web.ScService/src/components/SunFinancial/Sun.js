@@ -6,21 +6,6 @@ import ReactDOM from "react-dom";
 import AlertConfirm from "../AlertConfirm/AlertConfirm";
 
 export default class Sun extends Component {
-  constructor(props) {
-    super(props);
-
-    this.state = {
-      ivrPassword1: "",
-      ivrPassword2: "",
-      ivrPassword3: "",
-      ivrPassword4: "",
-      wOneTimePassword: "",
-      isSubmitting: false,
-      disableConfirm: true,    
-      isHideAlertConfirm: true,
-    };
-  }
-
   componentDidMount() {
     let scRemarkParse = this.props.scRemark;
     if (scRemarkParse.length !== 0) {
@@ -37,53 +22,23 @@ export default class Sun extends Component {
     var htmlToReactParser = new HtmlToReact.Parser();
     var reactElement = htmlToReactParser.parse(scRemarkParse);
     ReactDOM.render(reactElement, document.getElementById("SCRemark"));
-
   }
 
   componentDidUpdate(prevProps, prevState) {
-    //For checking if the confirm button should be enabled
-    if (prevState.disableConfirm === true && this.state.isSubmitting === false) {
-      //console.log(this.state);
-      var isDisabled =
-        this.state.ivrPassword1 &&
-        this.state.ivrPassword2 &&
-        this.state.ivrPassword3 &&
-        this.state.ivrPassword4 &&
-        this.state.wOneTimePassword
-          ? false
-          : true;
-      if (isDisabled !== this.state.disableConfirm) {
-        this.setState({ disableConfirm: isDisabled });
-      }
+    if (
+      this.props.verifyResult.processState === 2 &&
+      this.props.verifyResult.response.wSuccess
+    ) {
+      this.props.history.push(this.props.successurl);
     }
 
-    if(!this.props.verifyResult.isPosting){
-      if(this.props.verifyResult.isSuccess){
-        if (prevProps.verifyResult.response !== this.props.verifyResult.response) {
-          /*
-          MsgNo == 0 indicates the validation process is success, the applicaiton will be redirected to successurl
-          */
-          if (this.props.verifyResult.response.wMsgNo !== "0") {
-            this.setState({
-              isHideAlertConfirm: false
-            });
-          } else {
-            window.location.replace(this.props.successurl);
-          }
-        }
-      }else if(prevProps.verifyResult.isSuccess !== this.props.verifyResult.isSuccess){
-          this.setState({
-            isHideAlertConfirm: false
-          });
-      } 
+    if (
+      prevProps.verifyResult !== this.props.verifyResult &&
+      this.props.verifyResult.processState === 3
+    ) {
+      this.props.showAlert();
     }
   }
-
-  /*Update textbox value to state*/
-  updateState = e => {
-    let value = e.target.value;
-    this.setState({ [e.target.name]: value });
-  };
 
   /*Covert verify digit field name according to lang_code */
   getDigit = number => {
@@ -122,95 +77,25 @@ export default class Sun extends Component {
     e.target.select();
   };
 
-  handleSubmit = e => {
-    e.preventDefault();
-    this.setState({ disableConfirm: true, isSubmitting: true });
-    const {
-      ivrPassword1,
-      ivrPassword2,
-      ivrPassword3,
-      ivrPassword4,
-      wOneTimePassword
-    } = this.state;
-    let postVerifyDataParams = {
-      wOneTimePassword: wOneTimePassword,
-      ivrPassword1: ivrPassword1,
-      ivrPassword2: ivrPassword2,
-      ivrPassword3: ivrPassword3,
-      ivrPassword4: ivrPassword4,
-      sys_source: this.props.sys_source,
-      requestId: this.props.requestId
-    };
-    this.props.submitData(postVerifyDataParams);
-  };
-
-  hideAlertBox = () => {
-    this.setState({
-      isHideAlertConfirm: true,
-      isSubmitting: false
-    });
-  };
-
   getAlertMsgTitle = () => {
-    if(this.props.verifyResult.isSuccess){
-      switch (this.props.verifyResult.response.wMsgNo) {
-        case "10000026":
-        case "10005002":
-        case "10000027":
-        case "10005003":
-        case "10016011":
-          return strings.av_title;
-        default:
-          return "";
-      }
+    switch (this.props.verifyResult.error.wMsgNo) {
+      case "10000026":
+      case "10005002":
+      case "10000027":
+      case "10005003":
+      case "10016011":
+        return strings.av_title;
+      default:
+        return "";
     }
-      return "";
-  }
+  };
 
   getAlertMsgBody = () => {
-    console.log("this.props.verifyResult.isSuccess");
-    console.log(this.props.verifyResult.isSuccess);
-    if(!this.props.verifyResult.isPosting){
-      if(this.props.verifyResult.isSuccess){
-        if (strings[this.props.verifyResult.response.wMsgNo] === undefined) {
-          console.log(this.props.verifyResult.response.wMsgNo);
-          return strings.av_title + " " + this.props.verifyResult.response.wMsgNo;
-        } else {
-          console.log(this.props.verifyResult.response.wMsgNo);
-          return strings[this.props.verifyResult.response.wMsgNo];
-        }
-      }else{
-        console.log("Connection failure");
-        return "Connection failure";
-      }
+    if (strings[this.props.verifyResult.error.wMsgNo] === undefined) {
+      return strings.av_title + " " + this.props.verifyResult.error.wMsgNo;
+    } else {
+      return strings[this.props.verifyResult.error.wMsgNo];
     }
-
-  }
-
-  convertExpiredTime = time => {
-    if(time===null){
-      return "";
-    }else if (time > 0) {
-      switch (this.props.langCode) {
-        case "zh-TW":
-          return `(短訊動態密碼在 ${time} 秒後失效)`;
-        case "zh-CN":
-          return `(短讯动态密码在 ${time} 秒后失效`;
-        case "en-US":
-          return `(The SMS dynamic password will expire in  ${time} seconds)`;
-        case "ja-JP":
-          return `(SMSワンタイムパスワードは ${time} 秒後に失効します)`; 
-        case "ko-KR": 
-          return `(SMS 동태 암호는 ${time} 초 후에 효력이 상실됩니다)`;
-        case "th-TH":
-          return `(รหัสผ่านใหม่ SMS จะหมดเวลาหลัง ${time} วินาที)`;
-        default:
-          return `(短訊動態密碼在 ${time} 秒後失效)`;
-      }
-    } else {  
-      return strings.OTP_Expired;
-    }
-    
   };
 
   render() {
@@ -218,7 +103,7 @@ export default class Sun extends Component {
 
     return (
       <React.Fragment>
-        <form noValidate onSubmit={this.handleSubmit}>
+        <form noValidate onSubmit={this.props.handleSubmit}>
           <div
             className="lwrapper col-xs-12"
             style={{ visibility: this.props.scRemark ? "visible" : "hidden" }}
@@ -244,7 +129,7 @@ export default class Sun extends Component {
               id="ivrPassword1"
               name="ivrPassword1"
               onFocus={this.handleFocus}
-              onChange={this.updateState}
+              onChange={this.props.fieldChange}
               type="password"
               maxLength="1"
               pattern="[0-9]*"
@@ -272,7 +157,7 @@ export default class Sun extends Component {
               id="ivrPassword2"
               name="ivrPassword2"
               onFocus={this.handleFocus}
-              onChange={this.updateState}
+              onChange={this.props.fieldChange}
               type="password"
               maxLength="1"
               pattern="[0-9]*"
@@ -300,7 +185,7 @@ export default class Sun extends Component {
               id="ivrPassword3"
               name="ivrPassword3"
               onFocus={this.handleFocus}
-              onChange={this.updateState}
+              onChange={this.props.fieldChange}
               type="password"
               maxLength="1"
               pattern="[0-9]*"
@@ -328,7 +213,7 @@ export default class Sun extends Component {
               id="ivrPassword4"
               name="ivrPassword4"
               onFocus={this.handleFocus}
-              onChange={this.updateState}
+              onChange={this.props.fieldChange}
               type="password"
               maxLength="1"
               pattern="[0-9]*"
@@ -356,11 +241,10 @@ export default class Sun extends Component {
               id="wOneTimePassword"
               name="wOneTimePassword"
               onFocus={this.handleFocus}
-              onChange={this.updateState}
+              onChange={this.props.fieldChange}
               type="password"
               pattern="[0-9]*"
               autoComplete="off"
-              value={this.state.wOneTimePassword}
             />
           </div>
 
@@ -368,7 +252,7 @@ export default class Sun extends Component {
             <div className="col-4" />
             <div className="col-7 valClass ">
               <span id="valText" className="remark">
-                {this.convertExpiredTime(this.props.expireTimeCounter)}
+                {this.props.convertExpiredTime}
                 <br />
                 {strings.msg}
                 {this.props.requestId}
@@ -382,15 +266,15 @@ export default class Sun extends Component {
               value={strings.confirm}
               className="myButtonStyle"
               id="SunButton"
-              disabled={this.state.disableConfirm}
+              disabled={this.props.isDisableSubmit}
             />
           </div>
           <div className="clearfix" />
         </form>
-        
-        {!this.state.isHideAlertConfirm && (
+
+        {this.props.showAlertFlag && (
           <AlertConfirm
-            onClickConfirm={this.hideAlertBox}
+            onClickConfirm={this.props.hideAlert}
             header={this.getAlertMsgTitle()}
             body={this.getAlertMsgBody()}
           />
@@ -400,9 +284,9 @@ export default class Sun extends Component {
   }
 }
 
-Sun.propTypes = {  
-  verifyDigits: PropTypes.string.isRequired,
+Sun.propTypes = {
   requestId: PropTypes.string.isRequired,
+  verifyDigits: PropTypes.string.isRequired,
   langCode: PropTypes.oneOf([
     "zh-TW",
     "zh-CN",
@@ -412,10 +296,15 @@ Sun.propTypes = {
     "th-TH"
   ]).isRequired,
   scRemark: PropTypes.string,
-  sys_source: PropTypes.oneOf(["SUN", "SUNTRIP", "TG"]).isRequired,
-  submitData: PropTypes.func.isRequired,
   verifyResult: PropTypes.object.isRequired,
   successurl: PropTypes.string.isRequired,
-  failurl: PropTypes.string.isRequired,
-  expireTimeCounter: PropTypes.number
+  sys_source: PropTypes.oneOf(["SUN", "SUNTRIP", "TG"]).isRequired,
+  convertExpiredTime: PropTypes.string.isRequired,
+  fieldChange: PropTypes.func.isRequired,
+  isDisableSubmit: PropTypes.bool.isRequired,
+  handleSubmit: PropTypes.func.isRequired,
+  hideAlert:PropTypes.func.isRequired,
+  showAlert:PropTypes.func.isRequired,
+  showAlertFlag:PropTypes.bool.isRequired,
+  history:PropTypes.object.isRequired
 };
