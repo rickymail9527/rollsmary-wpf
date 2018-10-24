@@ -52,7 +52,7 @@ class SubmitExpense extends Component {
               autoComplete="off"
             />
 
-            {this.props.style === "SunFinancial" && <Button
+            {this.props.style === "BTM" && <Button
               color="primary"
               className="margin-confirm-button"
               size="lg"
@@ -62,7 +62,7 @@ class SubmitExpense extends Component {
               確定
             </Button>}
 
-            {this.props.style === "SunFinancial" && <Button
+            {this.props.style === "BTM" && <Button
               color="primary"
               className="margin-confirm-button"
               size="lg"
@@ -72,12 +72,12 @@ class SubmitExpense extends Component {
               取消
             </Button>}
 
-            {this.props.style === "BTM" && 
-              <img src={buttonImg} style={{ width: "100%" }} />       
+            {this.props.style === "SunFinancial" && 
+              <input type="image" src={buttonImg} style={{ width: "100%" }} />       
             }
 
-            {this.props.style === "BTM" && 
-              <img src={buttonImg} style={{ width: "100%" }} />       
+            {this.props.style === "SunFinancial" && 
+              <input type="image" src={buttonImg} style={{ width: "100%" }} />       
             }
 
           </div>
