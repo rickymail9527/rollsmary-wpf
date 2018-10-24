@@ -1,0 +1,159 @@
+﻿using RollsMary.UnitTest.Models;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+
+namespace RollsMary.UnitTest.Data {
+
+    public class Repository {
+        private static Dictionary<string, string> __connectionStrDict = new Dictionary<string, string>();
+        private static string __tableNameStr = "";        
+
+        static Repository() {           
+            __tableNameStr = ConfigurationManager.AppSettings["ROLLSMARY_UNIT_TEST_TABLE_NAME"];
+        }
+
+        public static void InitRepository(string projectName) {
+            if (!__connectionStrDict.ContainsKey(projectName)) {
+                string _dbStrName = ConfigurationManager.AppSettings[projectName + "_CONNECTION_STR"];
+
+                if (!string.IsNullOrEmpty(_dbStrName)) {
+                    try {
+                        __connectionStrDict.Add(projectName, ConfigurationManager.ConnectionStrings[_dbStrName].ConnectionString);
+                    }
+                    catch (Exception ex) {
+                        //Due to parallel run, no need to handle
+                        System.Diagnostics.Debug.WriteLine("###InitRepository: " + ex.Message);
+                    }
+                }
+            }
+        }
+
+        public static List<TestCaseModel> GetUnitTestQueryList(string version, string module, string projectName = "ROLLSMARY") {            
+            List<TestCaseModel> _rsltList = new List<TestCaseModel>();
+
+            using (SqlConnection _sqlConn = new SqlConnection(__connectionStrDict[projectName])) {
+                using (SqlCommand _sqlCmd = new SqlCommand()) {
+                    _sqlCmd.Connection = _sqlConn;
+
+                    if (_sqlCmd.Connection.State != ConnectionState.Open)
+                        _sqlCmd.Connection.Open();
+
+                    _sqlCmd.CommandType = CommandType.Text;
+                    _sqlCmd.CommandText = "SELECT * FROM " + __tableNameStr + " WHERE wModule = '" + module + "' AND wVersion = '" + version + "' AND wStatus = 'A'";
+                    _sqlCmd.Notification = null;
+
+                    DataTable _tbl = new DataTable();
+
+                    using (SqlDataReader _reader = _sqlCmd.ExecuteReader()) {
+                        _tbl.Load(_reader);
+                        _rsltList = _tbl.DataTableToList<TestCaseModel>();
+                    }
+                }
+            }
+
+            return _rsltList;
+        }
+
+        public static List<ResultSetModel> GetStoredProcedureResultListStructure(string schema, string storedProcedureName, string projectName = "ROLLSMARY") {
+            List<ResultSetModel> _rsltList = new List<ResultSetModel>();
+
+            using (SqlConnection _sqlConn = new SqlConnection(__connectionStrDict[projectName])) {
+                using (SqlCommand _sqlCmd = new SqlCommand()) {
+                    _sqlCmd.Connection = _sqlConn;
+
+                    if (_sqlCmd.Connection.State != ConnectionState.Open)
+                        _sqlCmd.Connection.Open();
+
+                    _sqlCmd.CommandType = CommandType.Text;
+                    _sqlCmd.CommandText =
+@"SELECT  name AS wColumnName ,
+        system_type_name AS wTypeStr
+FROM    sys.dm_exec_describe_first_result_set_for_object(OBJECT_ID('" + schema + "." + storedProcedureName + @"'),
+                                                         NULL); ";
+
+                    _sqlCmd.Notification = null;
+
+                    DataTable _tbl = new DataTable();
+
+                    using (SqlDataReader _reader = _sqlCmd.ExecuteReader()) {
+                        _tbl.Load(_reader);
+                        _rsltList = _tbl.DataTableToList<ResultSetModel>();
+                    }
+                }
+            }
+
+            return _rsltList;
+        }
+
+        public static List<T> CheckData<T>(string type, Dictionary<string, object> paramDict, string projectName = "ROLLSMARY") where T : class, new() {
+            List<T> _rsltList = new List<T>();
+
+            using (SqlConnection _sqlConn = new SqlConnection(__connectionStrDict[projectName])) {
+                using (SqlCommand _sqlCmd = new SqlCommand()) {
+                    _sqlCmd.Connection = _sqlConn;
+
+                    if (_sqlCmd.Connection.State != ConnectionState.Open)
+                        _sqlCmd.Connection.Open();
+
+                    string _condition = "";
+                    string _prefix = " @";
+
+                    foreach (var _param in paramDict) {
+                        _condition += _prefix + _param.Key + "=" + ((_param.Value is string) ? "'" : "") + _param.Value.ToString() + ((_param.Value is string) ? "'" : "");
+                        _prefix = " ,@ ";
+                    }
+
+                    _sqlCmd.CommandType = CommandType.Text;
+                    _sqlCmd.CommandText = "EXEC util.Check" + type + _condition;
+                    _sqlCmd.Notification = null;
+
+                    DataTable _tbl = new DataTable();
+
+                    using (SqlDataReader _reader = _sqlCmd.ExecuteReader()) {
+                        _tbl.Load(_reader);
+                        _rsltList = _tbl.DataTableToList<T>();
+                    }
+                }
+            }
+
+            return _rsltList;
+        }
+
+        public static List<FlowchartModel> GetFlowchartList(string type, string actionType, string version, string projectName = "ROLLSMARY") {
+            List<FlowchartModel> _rsltList = new List<FlowchartModel>();
+
+            using (SqlConnection _sqlConn = new SqlConnection(__connectionStrDict[projectName])) {
+                using (SqlCommand _sqlCmd = new SqlCommand()) {
+                    _sqlCmd.Connection = _sqlConn;
+
+                    if (_sqlCmd.Connection.State != ConnectionState.Open)
+                        _sqlCmd.Connection.Open();
+
+                    _sqlCmd.CommandType = CommandType.Text;
+                    _sqlCmd.CommandText =
+@"SELECT * FROM dbo.mFlowchart
+WHERE (wType = '" + type + "'" +
+(type == "" ? " OR 1 = 1" : "") + @")
+AND (wActionType = '" + actionType + "'" +
+(actionType == "" ? " OR 1 = 1" : "") + @")
+AND (wVersion = '" + version + "'" +
+(version == "" ? " OR 1 = 1" : "") + @")
+AND wStatus = 'A'";
+                    _sqlCmd.Notification = null;
+
+                    DataTable _tbl = new DataTable();
+
+                    using (SqlDataReader _reader = _sqlCmd.ExecuteReader()) {
+                        _tbl.Load(_reader);
+                        _rsltList = _tbl.DataTableToList<FlowchartModel>();
+                    }
+                }
+            }
+
+            return _rsltList;
+        }
+    }
+}

@@ -1,0 +1,28 @@
+﻿<local:BaseCore x:Class="RollsMary.CreditControl.View.Popup.PopupCreditControlListV3View"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:ccctl="clr-namespace:RollsMary.CreditControl.View.UserControls"
+        mc:Ignorable="d ignore"  
+        d:DesignWidth="660"
+        d:DesignHeight="500"
+                >
+    <local:BaseCore.Resources>
+    </local:BaseCore.Resources>
+    <DockPanel Height="500">
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <AdornerDecorator>
+                <StackPanel DockPanel.Dock="Right" >
+                    <ccctl:CreditTabItemView DataContext="{Binding UcCreditTabItemVM}"/>
+                </StackPanel>
+            </AdornerDecorator>
+        </ScrollViewer>
+    </DockPanel>
+</local:BaseCore>

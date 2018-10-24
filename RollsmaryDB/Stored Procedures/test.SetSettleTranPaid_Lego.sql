@@ -1,0 +1,1079 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+
+CREATE PROCEDURE [test].[SetSettleTranPaid_Lego]
+	(
+	    @pXML_SettleTran		XML,
+		@pXML_IOUTran			XML,		
+		@pTryRun				CHAR(1),
+		@pIsTransfer			CHAR(1),				-- Y | N
+	    @pMainCompNo			INT,
+	    @pSettleTranGuid		varchar(30),
+		@pStoreCard				VARCHAR(5),				--Format 15-XX
+		@pSettleMth				VARCHAR(6),				--Format 201504
+		@pDepositor				NVARCHAR(50),			--出佣人
+		@pCustomerRid			BIGINT,
+		@pRemark				NVARCHAR(400),
+		@pUpdBy					BIGINT,
+		@pAuthBy				BIGINT,
+		@pCentralUpdBy			BIGINT,
+		@pIVRAuthBy				VARCHAR(14),
+		@pIVRAuthDt				DATETIME2,
+		@pIsSettleCurExp		VARCHAR(1)='N',
+	    @pNonceToken			VARCHAR(64), 
+	    @pErrCode				INT = 0 OUTPUT,
+	    @pErrMsg				NVARCHAR(200) OUTPUT
+	)
+	AS
+	BEGIN
+		SET NOCOUNT ON;
+		/*
+			
+			2015-09-29 出佣FLOW
+
+			1. 先回各 出佣 Location 的IOU
+			2. 剩餘數 可揀選存 本地(存相同貨幣) / 指定地方(存HKD)
+			3. 如揀指定地方 而同時需要回M 則 直接轉換成該M 貨幣回數, 餘數轉HKD 存入指定地方		
+
+			-- 2015-09-29 只做出佣
+		
+		*/
+
+		-- For edmx
+		DECLARE @Result AS TABLE(		
+			TranID					INT
+			,DtlID					INT
+			,wTranSeq				INT
+			,wTranSubSeq			INT
+			,wTransferTranType		VARCHAR(6)
+			,wTranType				VARCHAR(6)
+			,wTransferType			VARCHAR(20)
+			,wType					VARCHAR(10)
+			,wStoreType				VARCHAR(10)
+			,wRefNo					VARCHAR(20)
+			,RowID					BIGINT
+			,wTranAgentCodeIn		VARCHAR(14)
+			,wTranAgentCode			NVARCHAR(20)
+			,wTranAgentCode_Display	NVARCHAR(30)
+			,wRelateAgentCodeIn		VARCHAR(14) 
+			,wRelateAgentCode		NVARCHAR(20)
+			,wCompNo				INT
+			,wCompCName				NVARCHAR(20)
+			,wLocationGrp			VARCHAR(15)		
+			,wCurrCode				VARCHAR(3)
+			,wCurDateTime			DATETIME2
+			,wRemark				NVARCHAR(500)
+			,wSysRemark				NVARCHAR(500)
+			,wIsInternalTran		CHAR(1)
+			,wAmount				NUMERIC(18,4)
+			,wAmountHKD				NUMERIC(18,4)
+			,wFxRate				NUMERIC(12,6)
+			,wFxRateToHKD			NUMERIC(12,6)
+			,wPenalty				NUMERIC(18,4)
+			,wPenaltyHKD			NUMERIC(18,4)
+			,wAction				CHAR(1)
+			,wCustomerRID			BIGINT
+			,wCustomer				NVARCHAR(50)
+
+		)
+		--SELECT * FROM  @Result	RETURN
+	        
+		-- Result Set Same as SetTransferCentre
+		--DECLARE @Result AS TABLE(
+		CREATE TABLE #sResult (
+			TranID					INT
+			,DtlID					INT
+			,wTranSeq				INT
+			,wTranSubSeq			INT
+			,wTransferTranType		VARCHAR(6)
+			,wTranType				VARCHAR(6)
+			,wTransferType			VARCHAR(20)
+			,wType					VARCHAR(10)
+			,wStoreType				VARCHAR(10)
+			,wRefNo					VARCHAR(20)
+			,RowID					BIGINT
+			,wTranAgentCodeIn		VARCHAR(14)
+			,wTranAgentCode			NVARCHAR(20)
+			,wTranAgentCode_Display	NVARCHAR(30)
+			,wRelateAgentCodeIn		VARCHAR(14) 
+			,wRelateAgentCode		NVARCHAR(20)
+			,wCompNo				INT
+			,wCompCName				NVARCHAR(20)
+			,wLocationGrp			VARCHAR(15)		
+			,wCurrCode				VARCHAR(3)
+			,wCurDateTime			DATETIME2
+			,wRemark				NVARCHAR(500)
+			,wSysRemark				NVARCHAR(500)
+			,wIsInternalTran		CHAR(1)
+			,wAmount				NUMERIC(18,4)
+			,wAmountHKD				NUMERIC(18,4)
+			,wFxRate				NUMERIC(12,6)
+			,wFxRateToHKD			NUMERIC(12,6)
+			,wPenalty				NUMERIC(18,4)
+			,wPenaltyHKD			NUMERIC(18,4)
+			,wAction				CHAR(1)
+			,wCustomerRID			BIGINT
+			,wCustomer				NVARCHAR(50)
+
+		)
+		SELECT * FROM  @Result	RETURN
+		
+		DECLARE @sYearMth varchar(6)
+		DECLARE @sAgentCodeIn varchar(14)
+		Declare @sIsEnableMthPaidSettleExp varchar(1)
+		
+		
+		Select @sIsEnableMthPaidSettleExp =wValue from dbo.mSysTable with (nolock) where wItemCode ='IS_ENABLE_MTHPAID_SETTLE_EXP'
+		set @sIsEnableMthPaidSettleExp=isnull(@sIsEnableMthPaidSettleExp,'N')
+
+
+
+		-- Get the Current Year and Month	
+		select  @sYearMth= wYear +wMonth 
+			from mSettlePeriod where wCompNo=10 and
+				(Select Top 1 wDate 
+					from eCompShift where wCompNo=10 and wEndDateTime is null order by wDate desc) between wStartDate and wEndDate
+
+		DECLARE
+	    	@sBeginTranCount			INT = 0,
+			@sLoopStart					INT = 1,
+			@sXMLStr					NVARCHAR(MAX),
+			@sGuid						VARCHAR(30)	= dbo.fnGetGuid(@pMainCompNo, 'STP'),--FORMAT( DATEADD(HOUR,8,GETUTCDATE()),'yyyyMMddHHmmssfff'),
+			@sMainCompName				NVARCHAR(30) = (SELECT wCName FROM dbo.mCompany WHERE wCompNo = @pMainCompNo),
+	        @sDocHandle_SettleTran		INT,
+			@sDocHandle_IOUTran			INT,
+			@sDocHandle_CurrRate		INT  
+
+		EXEC sp_xml_preparedocument @sDocHandle_SettleTran	OUTPUT, @pXML_SettleTran
+		EXEC sp_xml_preparedocument @sDocHandle_IOUTran		OUTPUT, @pXML_IOUTran
+
+		SELECT wRowNum = ROW_NUMBER() OVER(ORDER BY wCompNo),
+			   wTranType=cast('COMM' as varchar(10)), * 
+			   INTO
+    		#sSettleTran
+		FROM OPENXML (@sDocHandle_SettleTran, 'DataSet/SettleTran', 1)
+		WITH (
+			wAgentCodeIn		VARCHAR(14),
+			wOrgAgentCodeIn		VARCHAR(14),          
+			wLocationGrp		VARCHAR(15),
+			wCompNo				INT,
+			wCurrCode			VARCHAR(3),
+			wAmount				NUMERIC(18,4),
+			wToLocationGrp		VARCHAR(15),
+			wToCompNo			INT,
+			wToCurrCode			VARCHAR(3),
+			wRateType			CHAR(1)				-- M | D 				
+		);
+
+		SELECT * INTO
+    		#sIOUTran
+		FROM OPENXML (@sDocHandle_IOUTran, 'DataSet/IOUTran', 1)
+		WITH (
+			wRefNo				VARCHAR(15),
+			wAmount				NUMERIC(18,4),
+			wRateType			CHAR(1)				-- M | D 
+		);		
+		Create table #sCommList (
+			wRID bigint IDENTITY(1,1) NOT NULL,
+			wRowNum				int,
+			wAgentCodeIn		VARCHAR(14),
+			wOrgAgentCodeIn		VARCHAR(14),          
+			wLocationGrp		VARCHAR(15),
+			wCompNo				INT,
+			wCurrCode			VARCHAR(3),
+			wAmount				NUMERIC(18,4),
+			wToLocationGrp		VARCHAR(15),
+			wToCompNo			INT,
+			wToCurrCode			VARCHAR(3),
+			wRateType			CHAR(1),
+			wSettleAmount		NUMERIC(18,4) default(0),
+			wSettleSeqNo int default(99)
+		);
+		Create table #sCommDtlList (
+			wRefRID				int,
+			wSettleCompNo		INT,
+			wSettleCurrCode		VARCHAR(3),
+			wSettleAmount		NUMERIC(18,4)			
+		);
+
+		Create table #sExpList (
+			wRID bigint IDENTITY(1,1) NOT NULL, 
+			wAgentCodeIn varchar(14),
+			wCompNo int,
+			wCurrCode varchar(3),
+			wAmount numeric(18,4),
+			wSettleTypeGrp varchar(20),
+			wSettleSeqNo int default(99),
+			wSettleAmount	numeric(18,4) default(0)
+		);
+		
+		Create table #sCurrList (
+			wCurr varchar(3),
+			wCName NVARCHAR(20),
+			wEName VARCHAR(20),
+			wFxRate NUMERIC(12,6) DEFAULT 0,
+			wFxRateDivide NUMERIC(12,6) DEFAULT 0,
+			wToCurr varchar(3)
+		)
+
+		------------------------------------------------
+		--- 找本月消費
+		--------------------------------------------------
+		if @sIsEnableMthPaidSettleExp='Y' and isnull(@pIsSettleCurExp,'N')='Y'
+		begin
+			select Top 1 @sAgentCodeIn=e.wOrgAgentCodeIn from #sSettleTran e
+
+			insert into #sCommList (wRowNum, wAgentCodeIn, wOrgAgentCodeIn, wLocationGrp, wCompNo, wCurrCode, wAmount, wToLocationGrp, wToCompNo, wToCurrCode, wRateType, wSettleAmount)
+				Select wRowNum, wAgentCodeIn, wOrgAgentCodeIn, wLocationGrp, wCompNo, wCurrCode, wAmount, wToLocationGrp, wToCompNo, wToCurrCode, wRateType, 0 
+					from #sSettleTran
+
+			--select * from #sCommList
+			insert into #sExpList (wAgentCodeIn , wCompNo, wCurrCode, wAmount, wSettleTypeGrp)
+				SELECT 
+					e.wAgentCodeIn
+					,e.wCompNo
+					,e.wCurCode as wCurrCode
+					,sum(e.wAmount) as wAmount
+					,(case when isnull(e.wExpGroup,'') ='UO' and e.wExpType ='E' then 'CARD'				   
+						   when isnull(e.wExpGroup,'') ='CRM'and c.wDrinkGrp =1 then 'CRM_NONSHARE'
+						   when isnull(e.wExpGroup,'') ='CRM'and c.wDrinkGrp =0 then 'CRM_SHARE'
+						   when isnull(e.wExpGroup,'') !='CRM' and c.wDrinkGrp =1 then 'NONSHARE'					
+						   else 'SHARE'
+						end) as wSettleTypeGrp
+				FROM 
+					dbo.eExpTran e with (nolock)
+				INNER JOIN 
+					dbo.mSettlePeriod m  with (nolock) on m.wPeriodCodeIn =e.wPeriodCodeIn
+				inner join
+					dbo.mCompany c on c.wCompNo =e.wCompNo
+				WHERE 
+					m.wYear +m.wMonth =@sYearMth 
+					and e.wAgentCodeIn =@sAgentCodeIn
+				group by
+					wAgentCodeIn, e.wCompNo, e.wCurCode,
+					(case when isnull(e.wExpGroup,'') ='UO' and e.wExpType ='E' then 'CARD'				   
+						   when isnull(e.wExpGroup,'') ='CRM'and c.wDrinkGrp =1 then 'CRM_NONSHARE'
+						   when isnull(e.wExpGroup,'') ='CRM'and c.wDrinkGrp =0 then 'CRM_SHARE'
+						   when isnull(e.wExpGroup,'') !='CRM' and c.wDrinkGrp =1 then 'NONSHARE'					   
+						   else 'SHARE'
+						end)
+		
+			/* 扣完同幣值,再按以下次序扣
+			1. PHP
+			2. AUD
+			3. CNY
+			4. HKD	
+			*/
+			update #sCommList set wSettleSeqNo =(case when wCurrCode='PHP'			then	1
+													  when wCurrCode='AUD'			then	2
+													  when wCurrCode='CNY'			then	3
+													  when wCurrCode='HKD'			then	4
+													  else 99 end)
+		
+		
+			update #sExpList set wSettleSeqNo =(case when wSettleTypeGrp='CARD'			then	1
+													 when wSettleTypeGrp='CRM_SHARE'	then	2												 
+													 when wSettleTypeGrp='SHARE'		then	3
+													 when wSettleTypeGrp='CRM_NONSHARE' then	4												 
+													 when wSettleTypeGrp='NONSHARE'		then	5
+													 else 99 end)
+			/*
+			;with cteSettleTran as (
+				Select
+					wCurrCode 
+				from 
+					#sSettleTran 
+				group by
+					wCurrCode
+			)
+			select ex.* from 
+			#sExpList ex
+			inner join 
+				cteSettleTran e on e.wCurrCode=ex.wCurrCode
+			*/
+			insert into #sCurrList (wCurr,	wCName,	wEName,	wFxRate,	wFxRateDivide,	wToCurr)
+				Select * from dbo.fnGetCurrListByDate('', '',  cast (dbo.fnUTC8Now() as date))
+
+		
+					
+			DECLARE @sStoreExpCard		VARCHAR(14)	-- 消1
+			DECLARE @sStoreManilaExpCard VARCHAR(14) -- 馬消1
+			declare @sCommRid bigint, 
+					 @sCommCompNo int, 
+					 @sCommAgentCodeIn varchar(14), 
+					 @sComm numeric(18,4), 
+					 @sGCurrCode varchar(3),
+					 @sCommRemain numeric(18,4),
+					 @sExpRid bigint, 
+					 @sExpCompNo int, 
+					 @sExpAgentCodeIn varchar(14), 
+					 @sExpAmount numeric(18,4), 
+					 @sGExpCurrCode varchar(3),
+					 @sGDeductRatio numeric(12,6),
+					 @slocPointRatio numeric(12,6),
+					 @sGFxRate numeric(12,6)
+		
+				
+			Set @slocPointRatio=1
+			Select @sStoreExpCard=wValue from mSettleInstantSet where wCompNo=0 and wType='EXP_CARD1' and wItemCode='SYS'			
+			Select @sStoreManilaExpCard=wValue from mSettleInstantSet where wCompNo=0 and wType='EXP_CARD_MANILA' and wItemCode='SYS'
+		
+
+			--------------------------------------------------------------------------------		
+			-- Process Deduct Current Month Expense (Use Comm)
+			-- Step 1.1. 先按同幣值扣 
+			------------------------------------------------------------
+		
+				DECLARE dk_cursor CURSOR FOR
+					with cteExp as (
+						SELECT wAgentCodeIn, wCurrCode
+							From 
+								#sExpList e
+							Where 
+								(wAmount - wSettleAmount) > 0							
+							Group by 
+								wAgentCodeIn, wCurrCode
+					)
+					SELECT 
+						b.wRID, b.wCompNo, b.wAgentCodeIn, (b.wAmount - b.wSettleAmount) , b.wCurrCode
+					From 
+						#sCommList b 
+					inner join 
+						cteExp e on e.wAgentCodeIn = b.wAgentCodeIn and b.wCurrCode=b.wCurrCode
+					Where 
+						(b.wAmount- b.wSettleAmount) >0													
+				OPEN dk_cursor;
+				FETCH NEXT FROM dk_cursor INTO @sCommRid, @sCommCompNo, @sCommAgentCodeIn, @sComm, @sGCurrCode
+				WHILE @@FETCH_STATUS = 0
+				BEGIN
+					Set @sCommRemain = @sComm;		
+					DECLARE exp_cursor CURSOR FOR
+						SELECT 
+							wRID, e.wCompNo, wAgentCodeIn, (wAmount -wSettleAmount), e.wCurrCode
+						From 
+							#sExpList e 
+						Where wAgentCodeIn = @sCommAgentCodeIn 
+							and (wAmount -wSettleAmount) > 0
+							and e.wCurrCode=@sGCurrCode
+						order by
+							e.wSettleSeqNo
+
+					OPEN exp_cursor;
+					FETCH NEXT FROM exp_cursor INTO @sExpRid, @sExpCompNo, @sExpAgentCodeIn, @sExpAmount, @sGExpCurrCode
+					WHILE @@FETCH_STATUS = 0
+					BEGIN				
+						IF (@sCommRemain = 0) BREAK;
+						Select Top 1 @sGFxRate =wFxRate from #sCurrList where wCurr =@sGExpCurrCode and wToCurr = @sGCurrCode	
+						set @sGDeductRatio=@slocPointRatio
+						
+						IF (@sCommRemain > 0 And @sExpAmount > 0) 
+						BEGIN
+							IF (@sCommRemain >= ((@sExpAmount *@sGFxRate)/@sGDeductRatio))
+							BEGIN
+								Update #sExpList Set wSettleAmount = wSettleAmount+ @sExpAmount Where wRID = @sExpRid;	
+								Update #sCommList Set wSettleAmount = wSettleAmount + ((@sExpAmount *@sGFxRate)/@sGDeductRatio) Where wRID = @sCommRid;
+								insert into #sCommDtlList (wRefRID, wSettleCompNo, wSettleCurrCode, wSettleAmount)
+										Select @sCommRid, @sExpCompNo,  @sGCurrCode, ((@sExpAmount *@sGFxRate)/@sGDeductRatio)
+								SET @sCommRemain = @sCommRemain - ((@sExpAmount *@sGFxRate)/@sGDeductRatio)
+							END
+							ELSE
+							BEGIN				
+								Update #sExpList Set wSettleAmount = wSettleAmount + ((@sCommRemain / @sGFxRate) * @sGDeductRatio) Where wRID = @sExpRid;
+								Update #sCommList Set wSettleAmount = wSettleAmount + @sCommRemain Where wRID = @sCommRid;							
+								insert into #sCommDtlList (wRefRID, wSettleCompNo, wSettleCurrCode, wSettleAmount)
+										Select @sCommRid, @sExpCompNo,  @sGCurrCode, @sCommRemain
+								SET @sCommRemain = 0;					
+							END				
+						END						
+						FETCH NEXT FROM exp_cursor INTO  @sExpRid, @sExpCompNo, @sExpAgentCodeIn, @sExpAmount, @sGExpCurrCode
+					END;
+					CLOSE exp_cursor;
+					DEALLOCATE exp_cursor;		
+					------
+					FETCH NEXT FROM dk_cursor INTO  @sCommRid, @sCommCompNo, @sCommAgentCodeIn, @sComm, @sGCurrCode
+				END;
+				CLOSE dk_cursor;
+				DEALLOCATE dk_cursor;
+
+			--------------------------------------------------------------------------------		
+			-- Process Deduct Current Month Expense (Use Comm)
+			-- Step 1.2. 扣完同幣值,再按以下次序扣
+			------------------------------------------------------------
+		
+				DECLARE dk_cursor CURSOR FOR
+					with cteExp as (
+						SELECT wAgentCodeIn, wCurrCode
+							From 
+								#sExpList e
+							Where 
+								(wAmount - wSettleAmount) > 0							
+							Group by 
+								wAgentCodeIn, wCurrCode
+					)
+					SELECT 
+						b.wRID, b.wCompNo, b.wAgentCodeIn, (b.wAmount - b.wSettleAmount) , b.wCurrCode
+					From 
+						#sCommList b 
+					inner join 
+						cteExp e on e.wAgentCodeIn = b.wAgentCodeIn
+					Where 
+						(b.wAmount- b.wSettleAmount) >0	
+					order by
+						b.wSettleSeqNo
+
+				OPEN dk_cursor;
+				FETCH NEXT FROM dk_cursor INTO @sCommRid, @sCommCompNo, @sCommAgentCodeIn, @sComm, @sGCurrCode
+				WHILE @@FETCH_STATUS = 0
+				BEGIN
+					Set @sCommRemain = @sComm;
+					DECLARE exp_cursor CURSOR FOR
+						SELECT 
+							wRID, e.wCompNo, wAgentCodeIn, (wAmount -wSettleAmount), e.wCurrCode
+						From 
+							#sExpList e 
+						Where wAgentCodeIn = @sCommAgentCodeIn 
+							And (wAmount -wSettleAmount) > 0						
+						order by
+							e.wSettleSeqNo
+
+					OPEN exp_cursor;
+					FETCH NEXT FROM exp_cursor INTO @sExpRid, @sExpCompNo, @sExpAgentCodeIn, @sExpAmount, @sGExpCurrCode
+					WHILE @@FETCH_STATUS = 0
+					BEGIN				
+						IF (@sCommRemain = 0) BREAK;
+						Select Top 1 @sGFxRate =wFxRate from #sCurrList where wCurr =@sGExpCurrCode and wToCurr = @sGCurrCode	
+						set @sGDeductRatio=@slocPointRatio
+						
+						IF (@sCommRemain > 0 And @sExpAmount > 0) 
+						BEGIN
+							IF (@sCommRemain >= ((@sExpAmount *@sGFxRate)/@sGDeductRatio))
+							BEGIN
+								Update #sExpList Set wSettleAmount = wSettleAmount+ @sExpAmount Where wRID = @sExpRid;	
+								Update #sCommList Set wSettleAmount = wSettleAmount + ((@sExpAmount *@sGFxRate)/@sGDeductRatio) Where wRID = @sCommRid;
+								insert into #sCommDtlList (wRefRID, wSettleCompNo, wSettleCurrCode, wSettleAmount)
+										Select @sCommRid, @sExpCompNo,  @sGCurrCode, ((@sExpAmount *@sGFxRate)/@sGDeductRatio)
+								SET @sCommRemain = @sCommRemain - ((@sExpAmount *@sGFxRate)/@sGDeductRatio)
+							END
+							ELSE
+							BEGIN				
+								Update #sExpList Set wSettleAmount = wSettleAmount + ((@sCommRemain / @sGFxRate) * @sGDeductRatio) Where wRID = @sExpRid;
+								Update #sCommList Set wSettleAmount = wSettleAmount + @sCommRemain Where wRID = @sCommRid;							
+								insert into #sCommDtlList (wRefRID, wSettleCompNo, wSettleCurrCode, wSettleAmount)
+										Select @sCommRid, @sExpCompNo,  @sGCurrCode, @sCommRemain
+								SET @sCommRemain = 0;					
+							END				
+						END						
+						FETCH NEXT FROM exp_cursor INTO  @sExpRid, @sExpCompNo, @sExpAgentCodeIn, @sExpAmount, @sGExpCurrCode
+					END;
+					CLOSE exp_cursor;
+					DEALLOCATE exp_cursor;		
+					------
+					FETCH NEXT FROM dk_cursor INTO  @sCommRid, @sCommCompNo, @sCommAgentCodeIn, @sComm, @sGCurrCode
+				END;
+				CLOSE dk_cursor;
+				DEALLOCATE dk_cursor;
+			
+				-- Checking
+				if exists (Select wRID from #sExpList where (wAmount -wSettleAmount) >0)
+				begin
+					set @pErrMsg ='Not enough Commission to settle Expense'
+					RAISERROR (@pErrMsg, 16, 1);
+				end
+
+				--select '#sCommDtlList', * from #sCommDtlList 
+
+				;with cteDtl as (
+					Select wRefRID,  
+						wSettleCompNo,
+						sum(wSettleAmount) as wSettleAmount
+					from 
+						#sCommDtlList
+					group by
+						wRefRID, wSettleCompNo
+				),
+				ctehdr as (
+					Select 
+						wRefRID, 
+						ceiling(wSettleAmount) as wSettleAmount
+					from 
+						cteDtl
+				),
+				ctehdrGrp as (
+					Select 
+						wRefRID, 
+						sum(wSettleAmount) as wSettleAmount
+					from 
+						ctehdr
+					group by
+						wRefRID
+				)
+				update s set 
+					s.wSettleAmount=g.wSettleAmount
+				from 				
+					#sCommList s
+				inner join
+					ctehdrGrp g on g.wRefRID=s.wRID				
+				where
+					g.wSettleAmount<>0
+
+			
+				--select '#sCommList', * from #sCommList
+
+
+				update e set 
+						e.wAmount=(e.wAmount - s.wSettleAmount)
+				from 
+					#sSettleTran e 
+				inner join 
+					#sCommList s on	s.wRowNum=e.wRowNum										
+				where
+					s.wSettleAmount<>0
+
+				--Select '#sSettleTran', * from #sSettleTran
+
+				--insert 
+
+				declare @sLastRowID int
+				Select @sLastRowID=max(wRowNum) from #sSettleTran
+			
+				insert into #sSettleTran (wRowNum, wTranType, wAgentCodeIn, wOrgAgentCodeIn, 
+										wLocationGrp, wCompNo, wCurrCode, wAmount, wToLocationGrp, wToCompNo, wToCurrCode, wRateType)
+					select 
+						@sLastRowID+ (ROW_NUMBER() OVER(ORDER BY wRID)), 						
+							'EXPENSE',
+							(CASE WHEN m.wLocationGrp in ('philip01', 'philip02') then @sStoreManilaExpCard else @sStoreExpCard end),						
+							 wAgentCodeIn as wOrgAgentCodeIn, 
+							m.wLocationGrp, e.wCompNo, e.wCurrCode, ceiling(wSettleAmount), m.wLocationGrp as wToLocationGrp, e.wCompNo as wToCompNo, e.wCurrCode as wToCurrCode, '' as wRateType
+					 from 
+						#sExpList e
+					 inner join 
+						dbo.mCompany m with (nolock) on m.wCompNo=e.wCompNo
+					 where 
+						wSettleAmount <>0
+
+				--select * from #sSettleTran
+		end
+
+		--------------------------------------------------------
+		--SELECT wCurr AS wCurrCode, wToCurr AS wToCurrCode, wFxRate, 'M' AS wRateType INTO #sCurrRate FROM dbo.fnGetCurrList('','',@pSettleMth,'','') 
+		--INSERT INTO #sCurrRate
+		SELECT wCurr AS wCurrCode, wToCurr AS wToCurrCode, wFxRate, 'D' AS wRateType INTO #sCurrRate FROM dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) 
+						    
+		--SELECT * FROM #sCurrRate
+
+		SET @pErrCode = 0;
+
+	    BEGIN TRY
+  
+  	        IF @sBeginTranCount = 0 BEGIN
+	        	BEGIN TRAN
+	        END
+  
+				-- Check Settle Tran
+				SELECT @pErrCode = CASE WHEN COUNT(*) = 0 THEN 102 ELSE 0 END
+						,@pErrMsg = CASE WHEN COUNT(*) = 0 THEN 'Already Paid!' ELSE '' END
+				FROM dbo.eSettleTran st   
+				WHERE wGuid = @pSettleTranGuid
+				AND wStatus = 'O'                        
+				
+				IF @pErrCode > 0 BEGIN
+					RAISERROR (@pErrMsg, 16, 1);
+				END   
+					
+				IF	(@pTryRun = 'N')
+				BEGIN
+					-----------------------------------------------------------------------------------------------------------------------------------------------   
+                  
+					DECLARE @sUpdDt DATETIME2 =  dbo.fnUTC8Now() 
+
+					-- Check and Add Customer
+					IF ( ISNULL(@pDepositor,'') = '') 
+					BEGIN
+						SET @pErrCode = 501
+						RAISERROR ('NO Customer in Record', 16, 1);
+					END
+					ELSE
+					BEGIN  
+                   		IF (@pCustomerRid = 0)
+						BEGIN
+
+							SET @sXMLStr = ''
+   						
+							SELECT @sXMLStr = (
+							SELECT TOP 1
+							0 as RowID
+							,@pMainCompNo AS wCompNo
+							,(SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = @pMainCompNo) AS wCageCodeIn
+							,wAgentCodeIn AS wAgentCodeIn
+							,@pDepositor AS wCustCName
+							--,wCustEName
+							--,wNickName
+							--,wFeatureRemark
+							--,wLikeRemark
+							--,wAddress
+							--,wOccupation
+							--,wPost
+							--,wSex
+							--,wBirthDate
+							--,wBirthNationality
+							--,wIDType
+							--,wIDNationality
+							,'A' AS wStatus
+							,'SETTLTRAN' AS wType
+							,@pUpdBy AS wUpdBy
+							,dbo.fnUTC8Now() AS wUpdDt
+							,''AS wIDNo
+							--,wEliteCodeIn
+							,'ST' AS wGroup
+							--,wImportRid
+							,'N' AS wIsTelbet
+							--,wTelbCustomerID
+							--,wTelbPw
+							--,wTelbSMS
+							--,wTelbCreditType
+							--,wTelbCredit
+							--,wTelbExpireDate
+							--,wTelbCurrCode
+							--,wTelbWrittenLang
+							FROM #sSettleTran
+							FOR XML RAW('Record'), ROOT('DataSet'))
+
+							EXEC [spa].[SetCustomer] @sXMLStr,'I',@pMainCompNo,@pNonceToken,'N',@pCustomerRid OUTPUT,@pErrCode OUTPUT,@pErrMsg OUTPUT
+						END 
+
+						IF @pErrCode > 0 BEGIN
+						RAISERROR ('UPDATE CUSTOMER TRAN ERROR', 16, 1);
+						END														
+								
+					END
+    
+					-----------------------------------------------------------------------------------------------------------------------------------------------
+					--Update Settle Tran
+					UPDATE st					
+					SET wStatus = 'C'
+						,wGuidSettle = @sGuid
+
+						,wPaidBy = @pUpdBy
+						,wUpdBy = @pUpdBy
+						,wAuthBy = @pAuthBy
+						,wCentralUpdBy = @pCentralUpdBy
+
+						,wPaidDt = @sUpdDt
+						,wUpdDt = @sUpdDt
+
+						,wCustomerRid = @pCustomerRid
+						,wRecBy = @pDepositor
+
+						,wRemark = @pRemark							
+						
+						,wPaidDate = cs.wDate
+						,wPaidShift = cs.wShift
+						,wPaidCompNo = @pMainCompNo
+
+						,wIVRAuthBy = @pIVRAuthBy
+						,wIVRAuthDt = @pIVRAuthDt
+
+					FROM dbo.eSettleTran st
+					INNER JOIN mSettlePeriod sp ON sp.wCompNo = @pMainCompNo
+					INNER JOIN eCompShift cs ON cs.wCompNo=sp.wCompNo and cs.wComplete=0 And cs.wDate between sp.wStartDate And sp.wEndDate
+					WHERE wGuid = @pSettleTranGuid
+					AND wStatus = 'O'
+				END
+            
+				------------------------------------------------------------------------------------------------------------------------------
+
+				--Get Store Card
+				DECLARE @sStoreCardAgentCodeIn VARCHAR(14) 				
+	
+
+				select @sStoreCardAgentCodeIn = wAgentCodeIn from magent where wAgentCode = @pStoreCard and wtype='store' 
+
+				
+
+				-- Check Store Card 
+				SELECT @pErrCode = CASE WHEN ISNULL(@sStoreCardAgentCodeIn,'') = '' THEN 101 ELSE 0 END
+						,@pErrMsg = CASE WHEN ISNULL(@sStoreCardAgentCodeIn,'') = '' THEN 'Store Card not Ready' ELSE '' END
+				
+				IF @pErrCode > 0 BEGIN
+						RAISERROR (@pErrMsg, 16, 1);
+				END   
+				
+
+				--Get Max Balance Store CompNo in every location grp
+				SELECT grp.wLocationGrp
+					,ab.wCompNo
+					,ab.wCurrCode
+				INTO #sStoreCardComp
+				FROM (
+					SELECT ab.wAgentCodeIn
+						,mc.wLocationGrp
+						,ab.wCurrCode
+						,MAX(ab.wStoreCashChip) AS wStoreCashChip
+					FROM dbo.mAgentBal ab
+					INNER JOIN dbo.mCompany mc
+						ON ab.wCompNo = mc.wCompNo
+					WHERE wAgentCodeIn = @sStoreCardAgentCodeIn
+					GROUP BY ab.wAgentCodeIn
+						,mc.wLocationGrp
+						,ab.wCurrCode
+					) grp
+				INNER JOIN (
+					SELECT ab.*
+						,mc.wLocationGrp
+					FROM dbo.mAgentBal ab
+					INNER JOIN dbo.mCompany mc
+						ON ab.wCompNo = mc.wCompNo
+					) ab
+					ON grp.wAgentCodeIn = ab.wAgentCodeIn
+						AND grp.wStoreCashChip = ab.wStoreCashChip
+						AND grp.wCurrCode = ab.wCurrCode
+						AND grp.wLocationGrp = ab.wLocationGrp
+
+				-------------------------------------------------------------------------------------------------------------------------------
+						 								      
+				
+
+				-- 直接出佣
+				IF (@pIsTransfer = 'Y')
+				BEGIN
+  					SET @sLoopStart = 1;
+
+					WHILE(@sLoopStart <= (SELECT COUNT(*) FROM #sSettleTran))
+					BEGIN
+			
+						IF ((SELECT wAmount FROM #sSettleTran st WHERE wRowNum = @sLoopStart) > 0)
+						BEGIN
+
+							SET @sXMLStr = '';																																																																												
+					
+							SET @sXMLStr = (SELECT
+							(SELECT 
+							wMainCompNo	= @pMainCompNo
+							,wCompNo 	
+							,wUpdBy	= @pUpdBy	
+							,wAuthBy = 0
+							,wDepositor	= @pDepositor
+							,wCustomerRid = 0
+							,wIDNo = ''
+							,wFuncCd = 'spa.SetSettleTranPaid'	
+							,wAgentCodeIn
+							FROM #sSettleTran st
+							WHERE wRowNum = @sLoopStart
+							FOR XML RAW('TransferModel'), TYPE) ,
+
+							(SELECT 
+							RunData = 'Y'					
+							,TranID = 1
+							,DtlID = 1
+							,wTranSeq = '1'
+							,RowID = 0
+							,wAgentCodeIn = @sStoreCardAgentCodeIn
+							,wTransferTranType = 'FROM'
+							,wTransferType = 'CHIP'
+							,wType = 'B'
+							,wCompNo = ISNULL(scc.wCompNo,st.wCompNo)
+							,wAmount = st.wAmount
+							,wCurrCode = st.wCurrCode
+							,wFxRate = CASE WHEN st.wCurrCode = st.wToCurrCode THEN 1 ELSE cr.wFxRate END
+							,wFxRateToHKD = CASE WHEN st.wCurrCode = 'HKD' THEN 1 ELSE crHKD.wFxRate END
+							,wRemark = (case when st.wTranType ='EXPENSE' then 
+											CONCAT(@sMainCompName , N'出佣[' + @pSettleMth + '] - ', orgag.wAgentCode_Display,  N' 找', right(@sYearMth,2), N'月', Tomc.wCName , N'總消費 ', FORMAT(st.wAmount / 10000,'#,##0.######'),  mCurr.wCName) 
+										else 
+											CONCAT(@sMainCompName , N'出佣[' + @pSettleMth + '] - ' , orgag.wAgentCode_Display , ' ' , orgag.wCName + ' ' , mlu.wTitle , N' 實出佣 ' , FORMAT(st.wAmount / 10000,'#,##0.######'), N' 萬 ' , mCurr.wCName , N' 至 ' , Tomc.wCName, ' ', @pRemark) 
+										end)
+							,wSysRemark =(case when st.wTranType='EXPENSE' THEN 
+											CONCAT(@sMainCompName , N'出佣[' + @pSettleMth + '] - ', orgag.wAgentCode_Display,  N' 找', right(@sYearMth,2), N'月', Tomc.wCName , N'總消費 ', FORMAT(st.wAmount / 10000,'#,##0.######'),  mCurr.wCName) 
+										  else 
+											CONCAT(@sMainCompName , N'出佣[' + @pSettleMth + '] - ' , orgag.wAgentCode_Display , ' ' , orgag.wCName + ' ' , mlu.wTitle , N' 實出佣 ' , FORMAT(st.wAmount / 10000,'#,##0.######'), N' 萬 ' , mCurr.wCName , N' 至 ' , Tomc.wCName, ' ', @pRemark) 
+										  end)
+							FROM #sSettleTran st
+							INNER JOIN dbo.mAgent ag
+							ON st.wAgentCodeIn = ag.wAgentCodeIn
+
+							INNER JOIN dbo.mAgent orgag
+							ON orgag.wAgentCodeIn = ISNULL(st.wOrgAgentCodeIn,st.wAgentCodeIn)
+					
+							LEFT JOIN #sStoreCardComp scc 
+							ON st.wLocationGrp = scc.wLocationGrp 
+							AND st.wCurrCode = scc.wCurrCode
+
+							LEFT JOIN #sCurrRate cr
+							ON st.wCurrCode = cr.wCurrCode
+							AND st.wToCurrCode = cr.wToCurrCode
+							--AND st.wRateType = cr.wRateType
+
+							LEFT JOIN #sCurrRate crHKD
+							ON st.wCurrCode = crHKD.wCurrCode
+							AND 'HKD' = crHKD.wToCurrCode
+							--AND st.wRateType = crHKD.wRateType
+
+							INNER JOIN dbo.mCompany mc
+							ON mc.wCompNo = ISNULL(scc.wCompNo,st.wCompNo)
+							LEFT JOIN dbo.mLookUp mlu
+							ON mlu.wType = 'COUNTRY'
+							AND mc.wLocation = mlu.wCode
+
+							INNER JOIN dbo.mCurrency mCurr
+							ON mCurr.wCurrCode = st.wCurrCode
+
+							INNER JOIN dbo.mCompany Tomc
+							ON Tomc.wCompNo = st.wToCompNo
+
+							WHERE wRowNum = @sLoopStart
+							FOR XML RAW('TransferModelDtl'), TYPE), 
+
+							(SELECT 
+							RunData = 'Y'					
+							,TranID = 1
+							,DtlID = 2
+							,wTranSeq = '1'
+							,RowID = 0
+							,wAgentCodeIn = st.wAgentCodeIn
+							,wTransferTranType = 'TO'
+							,wTransferType = 'CHIP'
+							,wType = 'B'
+							,wCompNo = st.wToCompNo
+							,wAmount = st.wAmount * CASE WHEN st.wCurrCode = st.wToCurrCode THEN 1 ELSE cr.wFxRate END
+							,wCurrCode = st.wToCurrCode
+							,wFxRate = 1
+							,wFxRateToHKD = CASE WHEN st.wToCurrCode = 'HKD' THEN 1 ELSE crHKD.wFxRate END
+							,wRemark = (case when st.wTranType='EXPENSE' then 
+											CONCAT(@sMainCompName , N'出佣[' + @pSettleMth + '] - ', orgag.wAgentCode_Display,  N' 找', right(@sYearMth,2), N'月', Tomc.wCName , N'總消費 ', FORMAT(st.wAmount / 10000,'#,##0.######'),  mCurr.wCName) 
+										else	
+											CONCAT(@sMainCompName , N'出佣[' + @pSettleMth + '] - ' , orgag.wAgentCode_Display , ' ' , orgag.wCName + ' ' , mlu.wTitle , N' 實出佣 ' , FORMAT(st.wAmount / 10000,'#,##0.######'), N' 萬 ' , mCurr.wCName , N' 至 ' , Tomc.wCName, ' ', @pRemark)
+										end)
+							,wSysRemark = (case when st.wTranType='EXPENSE' then 
+											CONCAT(@sMainCompName , N'出佣[' + @pSettleMth + '] - ', orgag.wAgentCode_Display,  N' 找', right(@sYearMth,2), N'月', Tomc.wCName , N'總消費 ', FORMAT(st.wAmount / 10000,'#,##0.######'),  mCurr.wCName) 
+										   else	
+											CONCAT(@sMainCompName , N'出佣[' + @pSettleMth + '] - ' , orgag.wAgentCode_Display , ' ' , orgag.wCName + ' ' , mlu.wTitle , N' 實出佣 ' , FORMAT(st.wAmount / 10000,'#,##0.######'), N' 萬 ' , mCurr.wCName , N' 至 ' , Tomc.wCName, ' ', @pRemark)
+										   end)
+							FROM #sSettleTran st
+							INNER JOIN dbo.mAgent ag
+							ON st.wAgentCodeIn = ag.wAgentCodeIn
+
+							INNER JOIN dbo.mAgent orgag
+							ON orgag.wAgentCodeIn = ISNULL(st.wOrgAgentCodeIn,st.wAgentCodeIn)
+
+							LEFT JOIN #sStoreCardComp scc 
+							ON st.wLocationGrp = scc.wLocationGrp 
+							AND st.wCurrCode = scc.wCurrCode
+
+							LEFT JOIN #sCurrRate cr
+							ON st.wCurrCode = cr.wCurrCode
+							AND st.wToCurrCode = cr.wToCurrCode
+							--AND st.wRateType = cr.wRateType
+
+							LEFT JOIN #sCurrRate crHKD
+							ON st.wToCurrCode = crHKD.wCurrCode
+							AND 'HKD' = crHKD.wToCurrCode
+							--AND st.wRateType = crHKD.wRateType
+
+							INNER JOIN dbo.mCompany mc
+							ON mc.wCompNo = ISNULL(scc.wCompNo,st.wCompNo)
+							LEFT JOIN dbo.mLookUp mlu
+							ON mlu.wType = 'COUNTRY'
+							AND mc.wLocation = mlu.wCode
+
+							INNER JOIN dbo.mCurrency mCurr
+							ON mCurr.wCurrCode = st.wCurrCode
+
+							INNER JOIN dbo.mCompany Tomc
+							ON Tomc.wCompNo = st.wToCompNo
+
+
+							WHERE wRowNum = @sLoopStart
+							FOR XML RAW('TransferModelDtl'), TYPE), 
+
+
+							(SELECT 
+							DtlID = 1
+							,wStoreType = 'WIN'
+							FROM #sSettleTran st
+							WHERE wRowNum = @sLoopStart
+							FOR XML RAW('ChipTranDtl'), TYPE), 
+
+							(SELECT 
+							DtlID = 2
+							,wStoreType = 'WIN'
+							FROM #sSettleTran st
+							WHERE wRowNum = @sLoopStart
+							FOR XML RAW('ChipTranDtl'), TYPE)
+										
+							FOR XML PATH('DataSet'))
+	
+							INSERT INTO #sResult
+							exec [spa].[SetTransferCentre] @sXMLStr,@pTryRun,'', 'Y',@sGUID OUTPUT,@pErrCode OUTPUT,@pErrMsg OUTPUT
+  
+							IF @pErrCode > 0 BEGIN
+								RAISERROR (@pErrMsg, 16, 1);
+							END 
+
+						END 
+
+						SET @sLoopStart = @sLoopStart + 1
+
+					END  
+				END        
+  		 
+
+			IF @sIsEnableMthPaidSettleExp='Y' and isnull(@pIsSettleCurExp,'N')='Y'
+			BEGIN
+			-------------------------------------------------------------------------------
+			--
+			-- Sync Records with CRM System
+				
+				/*************************************************/
+				/******* Sync to CRM API                         */
+				/************************************************/				
+				declare @zSyncCRMUrl nvarchar(3000)
+				declare @zSyncUrl nvarchar(3000)		
+				declare @zSyncRefRowID bigint				
+				declare @zErrCode int
+				declare @zErrMsg  nvarchar(200)
+				declare	@zCRMLicKey				AS varchar(40) = '',
+						@zApiName				AS varchar(50) = 'CRM_API_',
+						@zDataXml				AS xml,								
+						@zDataStr				AS nvarchar(max) = ''				
+				declare @sSynRefRowID bigint
+
+				set @zSyncCRMUrl =null
+				set @zErrCode =0
+				set @zErrMsg =''				
+				set @zCRMLicKey  =null
+				
+				SELECT TOP 1 @zSyncCRMUrl = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_URL';
+				SELECT TOP 1 @zCRMLicKey = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_KEY';
+				
+				IF @zSyncCRMUrl IS NOT NULL	and @zCRMLicKey is not null
+				BEGIN					
+					SET @zSyncUrl = @zSyncCRMUrl + '/api/updateExpense'+'?key='+@zCRMLicKey	
+					SET @zApiName = @zApiName + 'Expense'
+					DECLARE Sync_cursor CURSOR FOR
+						Select 
+							RowID 
+						from 
+							dbo.eExpTran 
+						Where 
+							wExpGroup<>'UO' 
+							and wReferId = @sGUID
+						order by 
+							RowID
+					OPEN Sync_cursor;
+					FETCH NEXT FROM Sync_cursor INTO @zSyncRefRowID
+					WHILE @@FETCH_STATUS = 0				
+					BEGIN						
+						SET @zDataXml = (Select 
+											cast(e.RowID as varchar(14)) as RollexId,
+											e.wCompNo as CompNo,
+											e.wAgentCodeIn as AgentId,
+											convert(varchar(19), e.wCurDateTime,120) as ExpenseDate,
+											e.wCurCode as Currency,
+											e.wAmount as Amount,
+											isnull(e.wRemark,'') as Description,		
+											isnull(e.wVoucherNo,'') as ReferenceNo
+										 FROM 
+											eExpTran e										
+										 where 
+											e.RowID=@zSyncRefRowID  FOR XML PATH ('expense')
+										)
+						SET @zDataStr= dbo.fn_XmlToJson(@zDataXml)						
+						EXEC [spa].[WriteApiLog] 
+							@pCompNo = @pMainCompNo,
+							@pApiName = @zApiName,
+							@pQueryStr = @zSyncUrl,
+							@pPostData = @zDataStr,
+							@pTranType = 'O',
+							@pSrc = 'MARY',
+							@pResponse = '',
+							@pFailCnt = 0,
+							@pReferRID = @zSyncRefRowID,
+							@pStatus = 'O',
+							@pActionDt = NULL,
+							@pType = 'SYNC',
+							@pRtnCode = @zErrCode OUTPUT,
+							@pErrMsg = @zErrMsg OUTPUT
+					FETCH NEXT FROM Sync_cursor INTO @zSyncRefRowID
+					END;
+					CLOSE Sync_cursor
+					DEALLOCATE Sync_cursor;	
+				END				
+				ELSE
+					BEGIN
+					DECLARE Sync_cursor CURSOR FOR
+							Select RowID from dbo.eExpTran where wExpGroup<>'UO' and wReferId = @sGUID order by RowID 
+
+					OPEN Sync_cursor;
+					FETCH NEXT FROM Sync_cursor INTO @sSynRefRowID
+					WHILE @@FETCH_STATUS = 0				
+					BEGIN	
+						exec dbo.spaCreateApilog 'EXP', @pMainCompNo, @sSynRefRowID
+					FETCH NEXT FROM Sync_cursor INTO @sSynRefRowID
+					END;
+					CLOSE Sync_cursor
+					DEALLOCATE Sync_cursor;	
+				END
+			END
+			---------------------------------------------------------------------------------------
+		
+	        IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
+	        	COMMIT
+	        END  
+  
+			SELECT * FROM #sResult	          
+			
+	    END TRY
+	    BEGIN CATCH
+			DECLARE 
+	        	@sErrorNum INT, 
+	            @sCatchErrorMessage NVARCHAR(4000), 
+	            @xstate INT,
+	            @sProcedureName VARCHAR(100),
+	            @sRtnCodeLog INT,
+	            @sErrMessageLog NVARCHAR(4000)
+	        
+			SELECT 
+	        	@sErrorNum = ERROR_NUMBER(), 
+	            @sCatchErrorMessage = ERROR_MESSAGE(), 
+	            @xstate = XACT_STATE(), 
+	            @sProcedureName = OBJECT_NAME(@@PROCID)
+			
+	        IF ISNULL(@pErrCode, 0) = 0 BEGIN
+	        	SET @pErrCode = 999;
+	        END
+	        SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+			
+	        IF @sBeginTranCount = 0 AND (@xstate = 1 OR @xstate = -1) BEGIN
+				-- transaction created within this sp
+	            ROLLBACK;
+		END
+	        
+	        -- Write Log
+	  		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+	    END CATCH
+	
+		EXEC sp_xml_removedocument @sDocHandle_SettleTran
+		EXEC sp_xml_removedocument @sDocHandle_IOUTran
+
+		IF object_id('tempdb..#sResult') IS NOT NULL
+			DROP TABLE #sResult			
+
+		IF object_id('tempdb..#sSettleTran') IS NOT NULL
+			DROP TABLE #sSettleTran	
+		IF object_id('tempdb..#sIOUTran') IS NOT NULL
+			DROP TABLE #sIOUTran	
+		IF object_id('tempdb..#sCurrRate') IS NOT NULL
+			DROP TABLE #sCurrRate	
+		IF object_id('tempdb..#sStoreCardComp') IS NOT NULL
+			DROP TABLE #sStoreCardComp			
+		IF object_id('tempdb..#sExpTran') IS NOT NULL
+			DROP TABLE #sExpTran
+		IF object_id('tempdb..#sCommList') IS NOT NULL
+			DROP TABLE #sCommList
+		IF object_id('tempdb..#sCurrList') IS NOT NULL
+			DROP TABLE #sCurrList
+		IF object_id('tempdb..#sCommDtlList') IS NOT NULL
+			DROP TABLE #sCommDtlList	
+	END
+GO
