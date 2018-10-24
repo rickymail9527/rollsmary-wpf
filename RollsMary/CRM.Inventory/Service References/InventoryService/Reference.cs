@@ -15178,6 +15178,9 @@ namespace CRM.Inventory.InventoryService {
         private char wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTotalCostField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -15556,6 +15559,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((this.wStatusField.Equals(value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTotalCost {
+            get {
+                return this.wTotalCostField;
+            }
+            set {
+                if ((this.wTotalCostField.Equals(value) != true)) {
+                    this.wTotalCostField = value;
+                    this.RaisePropertyChanged("wTotalCost");
                 }
             }
         }
