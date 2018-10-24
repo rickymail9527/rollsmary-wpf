@@ -515,7 +515,9 @@ namespace CRM.Booking.ViewModel {
                     default:
                         IsVisPaymentMethod_GC = Visibility.Collapsed;
                         IsVisPaymentMethod_DC = Visibility.Collapsed;
-                        BookingResult.wGiftReasonCd = string.Empty;
+
+                        if (!this.IsInitState)
+                            BookingResult.wGiftReasonCd = string.Empty;
                         break;
                 }
 
@@ -689,12 +691,6 @@ namespace CRM.Booking.ViewModel {
                     KeepOldBookingValues();
                     KeepOldBookingAirTicketValues();
                 } else if (ParamIn.bActionType == ActionType.UPDATE) {
-                    SelectedIsRefund = BookingAirTicketResult.wIsRefund == 'Y' ? "YES" : "NO";
-                    BookingFlightType = BookingAirTicketResult.wFlightType;
-                    PaymentMethod = BookingAirTicketResult.wPaymentMethod;
-                    ExpiryDate = BookingAirTicketResult.wExpiryDt;
-                    __expiryDateOrig = BookingAirTicketResult.wExpiryDt;
-                    UcDebitDateVM.Status = _bookingStatus;
 
                     //如果該條record是昨天createb，按金 = 0 ,訂單 = 處理中，按金日期= 昨天的日期，但今天再開的時候，就要自動update至今天的日期
                     if (BookingResult.wDepositAmt == 0 && _bookingStatus == "P") {
@@ -703,6 +699,13 @@ namespace CRM.Booking.ViewModel {
 
                     await UpdateBookingData();
                     UpdateBookingAirTicketData();
+
+                    SelectedIsRefund = BookingAirTicketResult.wIsRefund == 'Y' ? "YES" : "NO";
+                    BookingFlightType = BookingAirTicketResult.wFlightType;
+                    PaymentMethod = BookingAirTicketResult.wPaymentMethod;
+                    ExpiryDate = BookingAirTicketResult.wExpiryDt;
+                    __expiryDateOrig = BookingAirTicketResult.wExpiryDt;
+                    UcDebitDateVM.Status = _bookingStatus;
 
                     GetDocumentByRefTableRt.pRefTable = "eBooking";
                     GetDocumentByRefTableRt.pRefRID = BookingAirTicketResult.wBookingRid;
@@ -1892,7 +1895,7 @@ namespace CRM.Booking.ViewModel {
 
                 //只有 wClassCd 可以轉
                 foreach (var route in _editUcPassenger.AirTicketRoutesResultList)
-                    __passengerRouteLst.Where(x => x.RowID == route.RowID && x.wClassCd != route.wClassCd).Foreach(x => { x.wClassCd = route.wClassCd; x.wUpdBy = -1; });
+                    __passengerRouteLst.Where(x => x.RowID == route.RowID && x.wLine == route.wLine && x.wClassCd != route.wClassCd).Foreach(x => { x.wClassCd = route.wClassCd; x.wUpdBy = -1; });
             }
         }
 
@@ -1926,7 +1929,7 @@ namespace CRM.Booking.ViewModel {
                 BookingStatus = BookingAirTicketResult.wBookingStatus,
                 ReqAgentCode = UcStrCounterAndAccountVM.wAccountRequested,
                 UcAirTicketRouteModelList = new List<UcAirTicketRouteModel>(),
-                BookingFlightTypeName = BookingFlightTypeLst.FirstOrDefault(x => x.Key == BookingFlightType)?.Title,
+                BookingFlightTypeName = BookingFlightTypeLst.FirstOrDefault(x => x.Key == BookingFlightType)?.Key,
                 Currency = CurrencyLst.FirstOrDefault(x => x.Key == BookingAirTicketResult.wCurrCode)?.Title
             };
 
@@ -2364,7 +2367,7 @@ namespace CRM.Booking.ViewModel {
             if (routeLst?.Any() == true) {
                 var _result = Share.Global.OptionLst.AirportLst.GetAirportLst(true);
 
-                foreach (var item in routeLst) {
+                foreach (var item in routeLst.OrderBy(item => item.wLine)) {
                     var _route = new UcAirTicketRouteModel();
                     RollsMary.Share.Utils.CopyClassProperties(item, ref _route);
                     _route.RowID = item.RowID;
@@ -2702,6 +2705,7 @@ namespace CRM.Booking.ViewModel {
                     RollsMary.Share.Utils.CopyClassProperties(item, ref _result);
 
                     _result.RowID = item.RowID;
+                    _result.wTypeRid = BookingAirTicketResult.RowID;
                     _result.wFlightType = BookingAirTicketResult.wFlightType;
                     _result.wUpdBy = pUpdBy;
                     _result.wUpdDt = RollsMary.Share.Utils.Now;
@@ -2738,13 +2742,11 @@ namespace CRM.Booking.ViewModel {
                             result.wCrtBy = pUpdBy;
                             result.wUpdBy = pUpdBy;
                             result.wExpiryDt = ExpiryDate;
+                            result.wIsDestination = item.IsDestination ? 'Y' : 'N';
                             foreach (var old in _passengerRoute) {
                                 if (result.wLine == old.wLine) {
                                     result.RowID = old.RowID;
-                                    result.wClassCd = old.wClassCd;
-                                    result.wTypeRid = old.wTypeRid;
-                                } else {
-                                    result.RowID = -old.RowID;
+                                    result.wClassCd = old.wClassCd.IsNull(item.wClassCd);
                                     result.wTypeRid = old.wTypeRid;
                                 }
                             }
@@ -3200,6 +3202,8 @@ namespace CRM.Booking.ViewModel {
                     pBookingResult.wStaffTelephone,
                     pBookingResult.wOwnerAuthTelephone,
                     0);
+
+                BookingResult.wGiftReasonCd = pBookingResult.wGiftReasonCd;
             }
         }
 

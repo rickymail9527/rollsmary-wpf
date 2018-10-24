@@ -381,11 +381,22 @@
                                     BorderBrush="Black"
                                     BorderThickness="1">
                                     <StackPanel>
-                                        <Button
-                                            Command="{Binding Path=DataContext.DeleteFlightCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
-                                            CommandParameter="{Binding}"
-                                            Style="{StaticResource CrossButtonForDyn}"
-                                            Visibility="{Binding IsVisibleDeleteBtn, Converter={StaticResource VisiblityConverter}}" />
+                                        <Button Command="{Binding Path=DataContext.DeleteFlightCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}" CommandParameter="{Binding}">
+                                            <Button.Style>
+                                                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource CrossButtonForDyn}">
+                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                    <Style.Triggers>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{Binding IsVisibleDeleteBtn}" Value="True" />
+                                                                <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Self}}" Value="True" />
+                                                            </MultiDataTrigger.Conditions>
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                        </MultiDataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
                                                 <Run Text="{x:Static lang:Lang.wDepartureAirport}" />
@@ -465,8 +476,8 @@
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
-                                                <Run Text="{x:Static lang:Lang.wIsReturn}"/>
-                                                <Run Text=" "/>
+                                                <Run Text="{x:Static lang:Lang.wIsReturn}" />
+                                                <Run Text=" " />
                                             </TextBlock>
                                             <CheckBox
                                                 Name="IsReturn"
@@ -481,12 +492,9 @@
                                             </CheckBox>
                                             <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}" Visibility="{Binding ElementName=IsReturn, Path=IsChecked, Converter={ValueToVisibility}, ConverterParameter={x:False}}">
                                                 <Run Text="{x:Static lang:Lang.txtDestination}" />
-                                                <Run Text=""/>
+                                                <Run Text="" />
                                             </TextBlock>
-                                            <CheckBox
-                                                Width="220"
-                                                IsChecked="{Binding PrivatePlaneRoute.wIsDestination, Converter={convert:BoolYNConverter}, Mode=TwoWay}"
-                                                Visibility="{Binding ElementName=IsReturn, Path=IsChecked, Converter={ValueToVisibility}, ConverterParameter={x:False}}">
+                                            <CheckBox Width="220" IsChecked="{Binding PrivatePlaneRoute.wIsDestination, Converter={convert:BoolYNConverter}, Mode=TwoWay}" Visibility="{Binding ElementName=IsReturn, Path=IsChecked, Converter={ValueToVisibility}, ConverterParameter={x:False}}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="Checked">
                                                         <i:CallMethodAction MethodName="SetDestination" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" Parameter="{Binding}" />

@@ -33,10 +33,10 @@ namespace CRM.Booking.ViewModel.UserControls {
         //public static ObservableCollection<Option> AllAirportLst { get; set; }
 
         #region Properties
-        private bool _isCheckWaiting = false;
+        private bool __isCheckWaiting = false;
         public bool IsCheckWaiting {
-            get { return _isCheckWaiting; }
-            set { Set(() => IsCheckWaiting, ref _isCheckWaiting, value); }
+            get { return __isCheckWaiting; }
+            set { Set(() => IsCheckWaiting, ref __isCheckWaiting, value); }
         }
         private bool __isVisibileAddFlightBtn;
         public bool IsVisibileAddFlightBtn {

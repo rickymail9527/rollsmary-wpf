@@ -630,11 +630,14 @@ namespace CRM.Booking.ViewModel {
 
                                 if (PrivatePlaneRouteLst?.Count > 0) {
                                     var _routeLst = new ObservableCollection<PrivatePlaneRouteModel>();
-                                    int _count = 1;
                                     foreach (var item in PrivatePlaneRouteLst) {
                                         var _route = item;
-                                        _route.IsVisibleDeleteBtn = false;
                                         _route.IsEnableReturnBtn = false;
+                                        _route.IsVisibleDeleteBtn = false;
+
+                                        _route.PrivatePlaneRoute.wLine = _routeLst.Count + 1;
+                                        _route.PrivatePlaneRoute.wIsReturn = _routeLst.Count == 1 ? 'Y' : 'N';
+
                                         if (!string.IsNullOrWhiteSpace(item.ArrivalAirport?.Key))
                                             _route.PrivatePlaneRoute.wArrivalAirportRid = Convert.ToInt64(item.ArrivalAirport.Key);
 
@@ -648,16 +651,10 @@ namespace CRM.Booking.ViewModel {
                                         _route.ArrivalAirport = AirportLst.FirstOrDefault(x => x.Key == item.PrivatePlaneRoute.wArrivalAirportRid.ToString());
                                         _route.City = CityLst.FirstOrDefault(x => x.Key == item.PrivatePlaneRoute.wCityCd);
 
-                                        if (_count == 2) {
-                                            _route.PrivatePlaneRoute.wIsReturn = 'Y';
-                                            _route.IsEnableReturnBtn = false;
-                                            _routeLst.Add(_route);
-                                            break;
-                                        } else
-                                            _route.PrivatePlaneRoute.wIsReturn = 'N';
-
                                         _routeLst.Add(_route);
-                                        _count++;
+
+                                        if (_routeLst.Count == 2)
+                                            break;
                                     }
 
                                     if (_routeLst.Count < 2) {
@@ -667,6 +664,9 @@ namespace CRM.Booking.ViewModel {
                                         _route.PrivatePlaneRoute.wLine = 2;
                                         _route.IsVisibleDeleteBtn = false;
                                         _route.IsEnableReturnBtn = false;
+                                        _route.DepartureDateTime = DateTime.Now;
+                                        _route.ArrivalDateTime = DateTime.Now;
+
                                         _routeLst.Add(_route);
                                     }
 
@@ -678,10 +678,14 @@ namespace CRM.Booking.ViewModel {
                                 IsVisibileAddFlightBtn = true;
 
                                 var _routeLst = new ObservableCollection<PrivatePlaneRouteModel>();
-                                int _counter = 0;
                                 foreach (var item in PrivatePlaneRouteLst) {
-                                    _counter++;
                                     var _route = item;
+                                    _route.IsEnableReturnBtn = _routeLst.Count >= 1;
+                                    _route.IsVisibleDeleteBtn = _routeLst.Count > 1;
+
+                                    _route.PrivatePlaneRoute.wLine = _routeLst.Count + 1;
+                                    _route.PrivatePlaneRoute.wIsReturn = 'N';
+
                                     if (!string.IsNullOrWhiteSpace(item.ArrivalAirport?.Key))
                                         _route.PrivatePlaneRoute.wArrivalAirportRid = Convert.ToInt64(item.ArrivalAirport.Key);
 
@@ -691,12 +695,10 @@ namespace CRM.Booking.ViewModel {
                                     if (!string.IsNullOrWhiteSpace(item.City?.Key))
                                         _route.PrivatePlaneRoute.wCityCd = item.City.Key;
 
-                                    _route.IsEnableReturnBtn = _counter > 1;
-                                    _route.IsVisibleDeleteBtn = _counter > 2;
                                     _route.DepartureAirport = AirportLst.FirstOrDefault(x => x.Key == item.PrivatePlaneRoute.wDepartureAirportRid.ToString());
                                     _route.ArrivalAirport = AirportLst.FirstOrDefault(x => x.Key == item.PrivatePlaneRoute.wArrivalAirportRid.ToString());
                                     _route.City = CityLst.FirstOrDefault(x => x.Key == item.PrivatePlaneRoute.wCityCd);
-                                    _route.PrivatePlaneRoute.wIsReturn = 'N';
+
 
                                     _routeLst.Add(_route);
                                 }
@@ -708,6 +710,8 @@ namespace CRM.Booking.ViewModel {
                                     _route.PrivatePlaneRoute.wLine = 2;
                                     _route.IsVisibleDeleteBtn = false;
                                     _route.IsEnableReturnBtn = true;
+                                    _route.DepartureDateTime = DateTime.Now;
+                                    _route.ArrivalDateTime = DateTime.Now;
 
                                     _routeLst.Add(_route);
                                 }
@@ -720,6 +724,13 @@ namespace CRM.Booking.ViewModel {
 
                                 if (PrivatePlaneRouteLst?.Count > 1) {
                                     var _route = PrivatePlaneRouteLst.First();
+
+                                    _route.IsEnableReturnBtn = false;
+                                    _route.IsVisibleDeleteBtn = false;
+
+                                    _route.PrivatePlaneRoute.wLine = 1;
+                                    _route.PrivatePlaneRoute.wIsReturn = 'N';
+
                                     if (!string.IsNullOrWhiteSpace(_route.ArrivalAirport?.Key))
                                         _route.PrivatePlaneRoute.wArrivalAirportRid = Convert.ToInt64(_route.ArrivalAirport.Key);
 
@@ -732,8 +743,6 @@ namespace CRM.Booking.ViewModel {
                                     _route.DepartureAirport = AirportLst.FirstOrDefault(x => x.Key == _route.PrivatePlaneRoute.wDepartureAirportRid.ToString());
                                     _route.ArrivalAirport = AirportLst.FirstOrDefault(x => x.Key == _route.PrivatePlaneRoute.wArrivalAirportRid.ToString());
                                     _route.City = CityLst.FirstOrDefault(x => x.Key == _route.PrivatePlaneRoute.wCityCd);
-                                    _route.IsVisibleDeleteBtn = false;
-                                    _route.PrivatePlaneRoute.wIsReturn = 'N';
 
                                     PrivatePlaneRouteLst = new ObservableCollection<PrivatePlaneRouteModel>() { _route };
                                 }
@@ -2358,6 +2367,9 @@ namespace CRM.Booking.ViewModel {
             _model.PrivatePlaneRoute.wStatus = 'A';
             _model.IsEnableReturnBtn = PrivatePlaneRouteLst.Count > 1;
             _model.IsVisibleDeleteBtn = PrivatePlaneRouteLst.Count > 1;
+            _model.DepartureDateTime = DateTime.Now;
+            _model.ArrivalDateTime = DateTime.Now;
+
             PrivatePlaneRouteLst.Add(_model);
 
             this.SetDestination(_model);
@@ -2687,11 +2699,7 @@ namespace CRM.Booking.ViewModel {
                     _routeModel.DepartureDateTime = string.IsNullOrEmpty(item.DepartureDateTime) ? item.wTakeOffDt : Convert.ToDateTime(item.DepartureDateTime);
                 }
                 _routeModel.IsVisibleDeleteBtn = PrivatePlaneRouteLst.Count > 1;
-
-                if (BookingFlightTypeKey == BookingFlightType.ROUND.ToString())    //BookingFlightType.RoundTrip
-                    _routeModel.IsEnableReturnBtn = false;
-                else
-                    _routeModel.IsEnableReturnBtn = PrivatePlaneRouteLst.Count >= 1;
+                _routeModel.IsEnableReturnBtn = BookingFlightTypeKey == BookingFlightType.ROUND.ToString() ? false : PrivatePlaneRouteLst.Count >= 1;
 
                 _privatePlaneRouteList.Add(_routeModel);
                 _privatePlaneRouteList.OrderBy(x => x.PrivatePlaneRoute.wLine);

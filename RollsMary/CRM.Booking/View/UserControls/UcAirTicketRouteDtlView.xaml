@@ -84,8 +84,23 @@
                         BorderBrush="Black"
                         BorderThickness="1">
                         <StackPanel>
-                            <StackPanel Visibility="{Binding IsVisibleDeleteBtn, Mode=TwoWay, Converter={StaticResource BoolToVisibilityConverter}}">
-                                <Button Command="{Binding Path=DataContext.DeleteFlightCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}" CommandParameter="{Binding}" Style="{StaticResource CrossButtonForDyn}" />
+                            <StackPanel>
+                                <StackPanel.Style>
+                                    <Style TargetType="{x:Type StackPanel}">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Self}}" Value="True"/>
+                                                    <Condition Binding="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}" Value="True"/>
+                                                    <Condition Binding="{Binding IsVisibleDeleteBtn}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </StackPanel.Style>
+                                <Button Background="Transparent" Command="{Binding Path=DataContext.DeleteFlightCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}" CommandParameter="{Binding}" Style="{StaticResource CrossButtonForDyn}" />
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal">
@@ -214,7 +229,7 @@
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" Visibility="{Binding ElementName=IsReturn, Path=IsChecked, Converter={ValueToVisibility}, ConverterParameter={x:False}}">
                                     <TextBlock Width="170" Style="{StaticResource TextBolockDerivedStyleForDyn}" Text="{x:Static lang:Lang.txtDestination}" />
-                                    <CheckBox IsChecked="{Binding IsDestination, Mode=TwoWay}">
+                                    <CheckBox IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}" IsChecked="{Binding IsDestination, Mode=TwoWay}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="Checked">
                                                 <i:CallMethodAction MethodName="SetDestination" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" Parameter="{Binding}" />
