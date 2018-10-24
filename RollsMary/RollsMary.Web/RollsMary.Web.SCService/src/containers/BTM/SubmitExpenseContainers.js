@@ -45,13 +45,15 @@ export class SubmitExpenseContainers extends Component {
         return ('')
       default:
       if(this.props.SubmitExpenseStore.amount){
+        const {style}=queryString.parse(this.props.location.search);
         return (
           <SubmitExpense 
           onChange={this.handleInputChange}  
           currency={this.props.SubmitExpenseStore.currency}
           amount={this.props.SubmitExpenseStore.amount} 
           ivrpwd={this.props.SubmitExpenseStore.ivrpwd} 
-          onSubmit={this.handleSubmit} 
+          onSubmit={this.handleSubmit}
+          style={style}
           />)
       }else{
         return (
@@ -69,7 +71,8 @@ export class SubmitExpenseContainers extends Component {
     const params = queryString.parse(this.props.location.search);
     let p = {
       requestID: params.requestId,
-      token: params.token
+      token: params.token,
+      style: params.style
     };
 
     if (p.token !== '' && p.requestID !== '') {

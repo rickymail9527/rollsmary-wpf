@@ -7,4 +7,9 @@
   background-position: center;
 }
 
-
+.BTM{
+  background-image: url("../containers/app/images/sunTripBgSuncity.png");
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+}
