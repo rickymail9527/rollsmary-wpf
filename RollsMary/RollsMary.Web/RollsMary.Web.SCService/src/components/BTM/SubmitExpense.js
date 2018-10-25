@@ -21,14 +21,14 @@ class SubmitExpense extends Component {
   };
 
   render() {
-    if(this.props.style === "BTM"){
+    const { style } = this.props;
+    let ContainerFontStyle = style === "BTM" ? "" : "fontWhite";
 
-    }
     return (
-      <div className="BTM h-100">
+      <div className={`${style}Bg h-100`}>
         <Form className="mx-2 h-100 Container" onSubmit={this.handleSubmit}>
           <div className="d-flex flex-column justify-content-center h-100">
-            <p className="Content-string" >
+            <p className={`Content-string ${ContainerFontStyle}`}>
               你正在消費{" "}
               <span style={{ color: "#C30000" }}>
                 {this.props.currency} {"$"}
@@ -41,45 +41,57 @@ class SubmitExpense extends Component {
               type="password"
               name="IVRPwd"
               id="IVR"
-              placeholder="請輸入"
-              className="input center"
-              style={{
-                border: "1px solid rgb(193,184,164)",
-                lineHeight: "15vw"
-              }}
+              placeholder="請輸入密碼"
+              className={`input${style}Style`}
               value={this.props.ivrpwd}
               onChange={this.handleChange}
               autoComplete="off"
             />
 
-            {this.props.style === "BTM" && <Button
-              color="primary"
-              className="margin-confirm-button"
-              size="lg"
-              block
-              style={{ letterSpacing: "15px" }}
-            >
-              確定
-            </Button>}
+            {style === "BTM" && (
+              <div>
+                <Button
+                  color="primary"
+                  className="margin-confirm-button"
+                  size="lg"
+                  block
+                  style={{ letterSpacing: "15px" }}
+                >
+                  確定
+                </Button>
 
-            {this.props.style === "BTM" && <Button
-              color="primary"
-              className="margin-confirm-button"
-              size="lg"
-              block
-              style={{ letterSpacing: "15px" }}
-            >
-              取消
-            </Button>}
+                <Button
+                  color="primary"
+                  className="margin-confirm-button"
+                  size="lg"
+                  block
+                  style={{ letterSpacing: "15px" }}
+                >
+                  取消
+                </Button>
+              </div>
+            )}
 
-            {this.props.style === "SunFinancial" && 
-              <input type="image" src={buttonImg} style={{ width: "100%" }} />       
-            }
-
-            {this.props.style === "SunFinancial" && 
-              <input type="image" src={buttonImg} style={{ width: "100%" }} />       
-            }
-
+            {style === "SunFinancial" && (
+              <div>
+                <div style={{ position: "relative" }}>
+                  <input
+                    type="image"
+                    src={buttonImg}
+                    style={{ width: "100%" }}
+                  />
+                  <span className="fontWhite buttonFont">確認</span>
+                </div>
+                <div style={{ position: "relative" }}>
+                  <input
+                    type="image"
+                    src={buttonImg}
+                    style={{ width: "100%" }}
+                  />
+                  <span className="fontWhite buttonFont"> 取消</span>
+                </div>
+              </div>
+            )}
           </div>
         </Form>
       </div>

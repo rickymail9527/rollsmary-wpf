@@ -34,18 +34,19 @@ export class SubmitExpenseContainers extends Component {
   // };
 
   checkprocessstate () {
+    const {style}=queryString.parse(this.props.location.search);
     switch (this.props.PostVerifyStore.processState)
     {
       case 1:
         return(
-        <PaymentProcess />
+        <PaymentProcess style={style}/>
         )
       case 2:
       case 3:
         return ('')
       default:
       if(this.props.SubmitExpenseStore.amount){
-        const {style}=queryString.parse(this.props.location.search);
+        
         return (
           <SubmitExpense 
           onChange={this.handleInputChange}  
@@ -54,7 +55,7 @@ export class SubmitExpenseContainers extends Component {
           ivrpwd={this.props.SubmitExpenseStore.ivrpwd} 
           onSubmit={this.handleSubmit}
           style={style}
-          />)
+          />)        
       }else{
         return (
           <Loading/>

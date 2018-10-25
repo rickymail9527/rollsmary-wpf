@@ -13,15 +13,23 @@
   margin-top: 20%;
 }
 
-.input {
+.inputBTMStyle {
   border: 1px solid rgb(193, 184, 164);
   line-height: 15vw;
-}
-
-.center {
   margin-bottom: 50px;
 }
 
+.inputSunFinancialStyle {
+  border: 1px solid rgb(93, 48, 91) !important;
+  background-color: rgba(21, 7, 26, 0.6) !important ;
+  line-height: 15vw;
+  margin-bottom: 50px;
+}
+
+.inputSunFinancialStyle::placeholder {
+  /* Most modern browsers support this now. */
+  color: rgb(144, 130, 148) !important;
+}
 .Container {
   position: relative;
 }
@@ -32,6 +40,33 @@
   }
 }
 
-.fontWhite{
-  color: white
+.fontWhite {
+  color: white!important;
+}
+
+.buttonFont {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  position: absolute;
+  color: white;
+  font-size: 6.5vw;
+}
+
+.centered {
+  position: absolute;
+  left: 0%;
+  right: 0%;
+  margin: 0 auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.SubmitProcessString {
+  font-family: PingFangHK-Medium;
+  font-size: 5.5vw;
+  font-weight: bold;
+  font-style: normal;
+  letter-spacing: 0;
+  color: #86754d;
 }

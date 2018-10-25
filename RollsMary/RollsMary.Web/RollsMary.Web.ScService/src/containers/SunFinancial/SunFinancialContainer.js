@@ -2,9 +2,6 @@ import React, { Component } from "react";
 import queryString from "query-string";
 import SunTripOrTG from "../../components/SunFinancial/SunTripOrTG";
 import Sun from "../../components/SunFinancial/Sun";
-import SubmitExpense from "../../components/BTM/SubmitExpense";
-import PaymentProcess from "../../components/BTM/PaymentProcess";
-import Loading from "../../components/Loading";
 import strings from "../../constants/lang";
 import "../../scss/SunFinanical.css";
 import { connect } from "react-redux";
@@ -102,12 +99,12 @@ class SunFinancialIVR extends Component {
   };
 
   isDisableSubmit = () => {
-    return !(
-      this.props.ivrPassword1 &&
+    return (
+      !(this.props.ivrPassword1 &&
       this.props.ivrPassword2 &&
       this.props.ivrPassword3 &&
       this.props.ivrPassword4 &&
-      this.props.wOneTimePassword
+      this.props.wOneTimePassword)
     );
   };
 
@@ -142,7 +139,7 @@ class SunFinancialIVR extends Component {
       ivrPassword4,
       wOneTimePassword
     } = this.props;
-    const params = {
+    const params  = {
       wOneTimePassword,
       ivrPassword1,
       ivrPassword2,
@@ -216,30 +213,6 @@ class SunFinancialIVR extends Component {
     }
   };
 
-  checkprocessstate = () => {
-    switch (this.props.PostVerifyStore.processState) {
-      case 1:
-        return <PaymentProcess />;
-      case 2:
-      case 3:
-        return "";
-      default:
-        if (this.props.SubmitExpenseStore.amount) {
-          return (
-            <SubmitExpense
-              onChange={this.handleInputChange}
-              currency={this.props.SubmitExpenseStore.currency}
-              amount={this.props.SubmitExpenseStore.amount}
-              ivrpwd={this.props.SubmitExpenseStore.ivrpwd}
-              onSubmit={this.handleSubmit}
-            />
-          );
-        } else {
-          return <Loading />;
-        }
-    }
-  };
-
   render() {
     const params = queryString.parse(this.props.location.search);
     let {
@@ -278,8 +251,6 @@ class SunFinancialIVR extends Component {
           resetButtonContent={this.generateResetButtonContent()}
         />
       );
-    } else if (sys_source === "BTM") {
-      contentComponent=<this.checkprocessstate />;
     } else {
       contentComponent = (
         <Sun
