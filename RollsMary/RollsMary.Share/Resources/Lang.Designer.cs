@@ -6469,6 +6469,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 國籍 (省/縣/市) :.
+        /// </summary>
+        public static string global_stateCountry_Label {
+            get {
+                return ResourceManager.GetString("global_stateCountry_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 萬.
         /// </summary>
         public static string global_txt10k {

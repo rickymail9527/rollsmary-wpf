@@ -29377,4 +29377,7 @@
   <data name="Msg_ChangePickupMethod" xml:space="preserve">
     <value>確定更改提貨方式，將移除已提取的產品記錄</value>
   </data>
+  <data name="global_stateCountry_Label" xml:space="preserve">
+    <value>國籍 (省/縣/市) :</value>
+  </data>
 </root>

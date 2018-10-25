@@ -730,7 +730,7 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="140" />
                                 <ColumnDefinition Width="*" MinWidth="125" />
-                                <ColumnDefinition Width="114" />
+                                <ColumnDefinition Width="140" />
                                 <ColumnDefinition Width="*" MinWidth="125" />
                                 <ColumnDefinition Width="140" />
                                 <ColumnDefinition Width="*" MinWidth="125" />
@@ -934,9 +934,9 @@
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_Label}">
                                     <TextBlock
-                                        Width="100"
+                                        Width="130"
                                         Style="{StaticResource TextStyle_AgentSummary_Label}"
-                                        Text="{x:Static lang:Lang.wNationality}" />
+                                        Text="{x:Static lang:Lang.global_stateCountry_Label}" />
                                 </Border>
                             </Border>
 
@@ -4940,8 +4940,10 @@
                                         Header="{x:Static lang:Lang.wOverOutstanding_10K}">
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock FontSize="16" Text="{Binding RowData.Row.wOverOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                   ToolTip="{x:Static lang:Lang.txtToolTip_OverOutstanding}"        />
+                                                <TextBlock
+                                                    FontSize="16"
+                                                    Text="{Binding RowData.Row.wOverOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    ToolTip="{x:Static lang:Lang.txtToolTip_OverOutstanding}" />
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
@@ -4979,8 +4981,10 @@
                                         Header="{x:Static lang:Lang.wSettleStatusOutstanding_10K}">
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding RowData.Row.wOutstanding_NSettle, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                ToolTip="{x:Static lang:Lang.txtToolTip_Outstanding_NSettle}">
+                                                <TextBlock
+                                                    Style="{StaticResource TextStyle_Path}"
+                                                    Text="{Binding RowData.Row.wOutstanding_NSettle, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    ToolTip="{x:Static lang:Lang.txtToolTip_Outstanding_NSettle}">
                                                     <TextBlock.InputBindings>
                                                         <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
                                                             <MouseBinding.CommandParameter>
@@ -5003,7 +5007,10 @@
                                         Header="{x:Static lang:Lang.wIOUStore_10K}">
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding RowData.Row.wOutstanding_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" ToolTip="{x:Static lang:Lang.txtToolTip_Outstanding_Store}">
+                                                <TextBlock
+                                                    Style="{StaticResource TextStyle_Path}"
+                                                    Text="{Binding RowData.Row.wOutstanding_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    ToolTip="{x:Static lang:Lang.txtToolTip_Outstanding_Store}">
                                                     <TextBlock.InputBindings>
                                                         <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
                                                             <MouseBinding.CommandParameter>
@@ -5055,7 +5062,8 @@
                                             <DataTemplate>
                                                 <TextBlock
                                                     FontSize="16"
-                                                    Text="{Binding RowData.Row.wTotalRealOutstanding_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding_Sum}"/>
+                                                    Text="{Binding RowData.Row.wTotalRealOutstanding_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding_Sum}" />
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
