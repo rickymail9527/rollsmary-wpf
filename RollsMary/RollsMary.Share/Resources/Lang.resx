@@ -29383,4 +29383,7 @@
   <data name="txtDestination" xml:space="preserve">
     <value>最終目的地</value>
   </data>
+  <data name="txtRM_AgentCode" xml:space="preserve">
+    <value>戶口</value>
+  </data>
 </root>

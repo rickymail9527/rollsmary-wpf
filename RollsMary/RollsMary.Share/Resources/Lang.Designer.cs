@@ -47431,6 +47431,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口.
+        /// </summary>
+        public static string txtRM_AgentCode {
+            get {
+                return ResourceManager.GetString("txtRM_AgentCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 人民幣兌換率.
         /// </summary>
         public static string txtRMBFxRate {
