@@ -332,9 +332,10 @@
             </DockPanel>
             <!--  Filter  -->
             <ListBox
-                MinHeight="48"
-                DataContext="{Binding FilterVM}"
                 DockPanel.Dock="Top"
+                MinHeight="48"
+                Padding="0"
+                DataContext="{Binding FilterVM}"
                 ItemsSource="{Binding FilterLst, Mode=OneWay}"
                 Style="{StaticResource FilterListStyle}"
                 Visibility="{Binding ElementName=FilterDropDownButton, Path=IsChecked, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -976,7 +977,7 @@
                                                         </GeometryGroup>
                                                     </Path.Data>
                                                     <Path.RenderTransform>
-                                                        <RotateTransform Angle="45"/>
+                                                        <RotateTransform Angle="45" />
                                                     </Path.RenderTransform>
                                                     <Path.Style>
                                                         <Style TargetType="{x:Type Path}">

@@ -28150,13 +28150,13 @@
     <value>舊曆</value>
   </data>
   <data name="txtBirthday" xml:space="preserve">
-    <value>慶生日期</value>
+    <value>真實生日日期</value>
   </data>
   <data name="txtBirthdayMonth" xml:space="preserve">
-    <value>慶生月份</value>
+    <value>真實生日月份</value>
   </data>
   <data name="txtBirthdayYearMonth" xml:space="preserve">
-    <value>慶生年月</value>
+    <value>真實生日年月</value>
   </data>
   <data name="txtAgentFollowTeam" xml:space="preserve">
     <value>組別</value>

@@ -20617,7 +20617,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 慶生日期.
+        ///   Looks up a localized string similar to 真實生日日期.
         /// </summary>
         public static string txtBirthday {
             get {
@@ -20726,7 +20726,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 慶生月份.
+        ///   Looks up a localized string similar to 真實生日月份.
         /// </summary>
         public static string txtBirthdayMonth {
             get {
@@ -20790,7 +20790,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 慶生年月.
+        ///   Looks up a localized string similar to 真實生日年月.
         /// </summary>
         public static string txtBirthdayYearMonth {
             get {
