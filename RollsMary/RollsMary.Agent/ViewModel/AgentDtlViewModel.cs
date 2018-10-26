@@ -989,7 +989,7 @@ namespace RollsMary.Agent.ViewModel {
             get {
                 if (__UcNationVM == null) {
                     __UcNationVM = new UcNationViewModel();
-                    //__UcNationVM.PropertyChanged += UcNationVMCountry_PropertyChanged;
+                    __UcNationVM.PropertyChanged += UcNationVMCountry_PropertyChanged;
                 }
                 return __UcNationVM;
             }
@@ -3206,8 +3206,8 @@ namespace RollsMary.Agent.ViewModel {
                     if (UcNationVM.EnteredCountry.wCountryCode != "CHN") {
                         AgentExtResult.wProvinceCode = "";
                         AgentExtResult.wProvinceDesc = "";
-                        //AgentDtlResult.wProvince = "";
-                        //AgentDtlResult.wProvinceDesc = "";
+                        AgentDtlResult.wProvince = "";
+                        AgentDtlResult.wProvinceDesc = "";
                         AgentExtResult.wCityCode = "";
                         AgentExtResult.wCityDesc = "";
                         AgentExtResult.wCountyCode = "";
@@ -3216,7 +3216,7 @@ namespace RollsMary.Agent.ViewModel {
                         AgentExtResult.wStreetDesc = "";
                     }
 
-                    AgentDtlResult.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";
+                    //AgentDtlResult.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";//Save的时候有赋值了
                 }
             }
             //if (UcNationVM.EnteredProvince != null && AgentDtlResult != null) {
