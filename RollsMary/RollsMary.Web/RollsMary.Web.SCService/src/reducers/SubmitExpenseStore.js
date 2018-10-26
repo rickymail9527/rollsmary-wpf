@@ -2,6 +2,7 @@ import {SubmitExpense as SubmitExpenseActions} from "../constants/actionTypes";
 
 const initialState = {
     // licenseKey: null,
+    style:null,
     token:null,
     requestID: null,
     currency:null,
@@ -25,6 +26,7 @@ export default (state = initialState, action) => {
             const _request = action.params
             return { 
                 ...state,
+                style : _request.style,
                 token : _request.token,
                 requestID : _request.requestID,
                 error: null 

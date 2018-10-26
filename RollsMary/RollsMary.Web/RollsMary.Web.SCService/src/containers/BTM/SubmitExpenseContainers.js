@@ -21,6 +21,7 @@ export class SubmitExpenseContainers extends Component {
 
     this.getData = this.getData.bind(this);
     this.handleSubmit = this.handleSubmit.bind(this);
+    this.handleCancel = this.handleCancel.bind(this);
     this.handleInputChange = this.handleInputChange.bind(this);
     this.checkprocessstate = this.checkprocessstate.bind(this);
   }
@@ -37,30 +38,30 @@ export class SubmitExpenseContainers extends Component {
     const {style}=queryString.parse(this.props.location.search);
     switch (this.props.PostVerifyStore.processState)
     {
-      case 1:
-        return(
-        <PaymentProcess style={style}/>
-        )
+      case 1: 
       case 2:
       case 3:
-        return ('')
+        return(
+          <PaymentProcess style={style} status={this.props.PostVerifyStore.processState} onCancel={this.handleCancel}/>
+          ) 
       default:
       if(this.props.SubmitExpenseStore.amount){
-        
-        return (
-          <SubmitExpense 
-          onChange={this.handleInputChange}  
-          currency={this.props.SubmitExpenseStore.currency}
-          amount={this.props.SubmitExpenseStore.amount} 
-          ivrpwd={this.props.SubmitExpenseStore.ivrpwd} 
-          onSubmit={this.handleSubmit}
-          style={style}
-          />)        
-      }else{
-        return (
-          <Loading/>
-        )
-      }      
+          
+          return (
+            <SubmitExpense 
+            onChange={this.handleInputChange}  
+            currency={this.props.SubmitExpenseStore.currency}
+            amount={this.props.SubmitExpenseStore.amount} 
+            ivrpwd={this.props.SubmitExpenseStore.ivrpwd} 
+            onSubmit={this.handleSubmit}
+            onCancel={this.handleCancel}
+            style={style}
+            />)        
+        }else{
+          return (
+            <Loading/>
+          )
+        }      
     }
   }
   
@@ -93,6 +94,20 @@ export class SubmitExpenseContainers extends Component {
       sys_source : 'BTM'
     }
     this.props.PostVerify(params);
+  }
+
+  handleCancel(){
+    //Cancel then call sunapps api 
+    switch (this.props.SubmitExpenseStore.style){
+      case 'BTM':
+        console.log('BTM');
+        break;
+      case 'SunFinancial':
+        console.log('SunFinancial');
+        break;
+      default:     
+        break;
+    }
   }
 
   render() {

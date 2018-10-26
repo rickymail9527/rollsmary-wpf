@@ -14,8 +14,8 @@ const SunFinancial = Loadable({
 
 // https://github.com/ReactTraining/react-router/tree/master/packages/react-router-config
 const routes = [
-  { path: "/BTM", name: "BTM", component: BTM },
-  { path: "/SunFinancial", name: "SunFinancial", component: SunFinancial },
+  { path: "/RollsMary.WebAPI.SCService/BTM", name: "BTM", component: BTM },
+  { path: "/RollsMary.WebAPI.SCService/SunFinancial", name: "SunFinancial", component: SunFinancial },
 ];
 
 export default routes;

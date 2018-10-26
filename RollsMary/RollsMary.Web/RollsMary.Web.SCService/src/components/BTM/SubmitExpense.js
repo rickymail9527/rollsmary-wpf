@@ -13,6 +13,15 @@ class SubmitExpense extends Component {
     }
   };
 
+  handleCancel = e => {
+    e.preventDefault();
+
+    const { onCancel } = this.props;
+    if (onCancel) {
+      onCancel();
+    }
+  };
+
   handleChange = value => {
     const { onChange } = this.props;
     if (onChange) {
@@ -26,7 +35,8 @@ class SubmitExpense extends Component {
 
     return (
       <div className={`${style}Bg h-100`}>
-        <Form className="mx-2 h-100 Container" onSubmit={this.handleSubmit}>
+        <Form className="mx-2 h-100 Container" 
+          onSubmit={this.handleSubmit}>
           <div className="d-flex flex-column justify-content-center h-100">
             <p className={`Content-string ${ContainerFontStyle}`}>
               你正在消費{" "}
@@ -55,6 +65,7 @@ class SubmitExpense extends Component {
                   className="margin-confirm-button"
                   size="lg"
                   block
+                  value="submit"
                   style={{ letterSpacing: "15px" }}
                 >
                   確定
@@ -65,6 +76,8 @@ class SubmitExpense extends Component {
                   className="margin-confirm-button"
                   size="lg"
                   block
+                  value="cancel"                   
+                  onClick={this.handleCancel}
                   style={{ letterSpacing: "15px" }}
                 >
                   取消
@@ -87,6 +100,7 @@ class SubmitExpense extends Component {
                     type="image"
                     src={buttonImg}
                     style={{ width: "100%" }}
+                    onClick={this.handleCancel}
                   />
                   <span className="fontWhite buttonFont"> 取消</span>
                 </div>
@@ -103,6 +117,7 @@ SubmitExpense.propTypes = {
   amount: PropTypes.number.isRequired,
   currency: PropTypes.oneOf(["HKD", "CNY"]).isRequired,
   onChange: PropTypes.func.isRequired, //to sync textbox value back to redux store
-  onSubmit: PropTypes.func.isRequired //to inform redux to perform call api action to submit request
+  onSubmit: PropTypes.func.isRequired, //to inform redux to perform call api action to submit request
+  onCancel: PropTypes.func.isRequired //to inform redux to perform call api action to submit request
 };
 export default SubmitExpense;
