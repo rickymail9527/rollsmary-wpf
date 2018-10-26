@@ -36,32 +36,39 @@ export class SubmitExpenseContainers extends Component {
 
   checkprocessstate () {
     const {style}=queryString.parse(this.props.location.search);
-    switch (this.props.PostVerifyStore.processState)
-    {
-      case 1: 
-      case 2:
-      case 3:
-        return(
-          <PaymentProcess style={style} status={this.props.PostVerifyStore.processState} onCancel={this.handleCancel}/>
-          ) 
-      default:
-      if(this.props.SubmitExpenseStore.amount){
-          
-          return (
-            <SubmitExpense 
-            onChange={this.handleInputChange}  
-            currency={this.props.SubmitExpenseStore.currency}
-            amount={this.props.SubmitExpenseStore.amount} 
-            ivrpwd={this.props.SubmitExpenseStore.ivrpwd} 
-            onSubmit={this.handleSubmit}
-            onCancel={this.handleCancel}
-            style={style}
-            />)        
-        }else{
-          return (
-            <Loading/>
-          )
-        }      
+
+    if(this.props.SubmitExpenseStore.error != null){
+      return(
+        <PaymentProcess style={style} status={3} onCancel={this.handleCancel}/>
+      )
+    }else{
+      switch (this.props.PostVerifyStore.processState)
+      {
+        case 1: 
+        case 2:
+        case 3:
+          return(
+            <PaymentProcess style={style} status={this.props.PostVerifyStore.processState} onCancel={this.handleCancel}/>
+            ) 
+        default:
+        if(this.props.SubmitExpenseStore.amount){
+            
+            return (
+              <SubmitExpense 
+              onChange={this.handleInputChange}  
+              currency={this.props.SubmitExpenseStore.currency}
+              amount={this.props.SubmitExpenseStore.amount} 
+              ivrpwd={this.props.SubmitExpenseStore.ivrpwd} 
+              onSubmit={this.handleSubmit}
+              onCancel={this.handleCancel}
+              style={style}
+              />)        
+          }else{
+            return (
+              <Loading/>
+            )
+          }      
+      }
     }
   }
   

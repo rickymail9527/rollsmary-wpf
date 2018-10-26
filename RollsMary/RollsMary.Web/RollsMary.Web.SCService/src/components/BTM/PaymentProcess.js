@@ -19,8 +19,8 @@ class PaymentProcess extends Component {
       //Success
       case 2:
         return (
-          <div className={`${style}Bg h-100`}>
-              <span className={`${FontStyle} SubmitProcessString centered`} >
+          <div className={`${style}Bg h-100 d-flex flex-column justify-content-center`}>
+              <span className={`${FontStyle} SubmitProcessString`} >
                 交易成功              
               </span>
 
@@ -59,8 +59,8 @@ class PaymentProcess extends Component {
       //Fail
       case 3:
         return (
-          <div className={`${style}Bg h-100`}>
-              <span className={`${FontStyle} SubmitProcessString centered`}>
+          <div className={`${style}Bg h-100 d-flex flex-column justify-content-center`}>
+              <span className={`${FontStyle} SubmitProcessString`}>
                 交易失敗              
               </span>
 
