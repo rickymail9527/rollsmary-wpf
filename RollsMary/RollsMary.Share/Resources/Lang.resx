@@ -29380,4 +29380,7 @@
   <data name="global_stateCountry_Label" xml:space="preserve">
     <value>國籍 (省/縣/市) :</value>
   </data>
+  <data name="wCustomer" xml:space="preserve">
+    <value>在場客人</value>
+  </data>
 </root>

@@ -75229,6 +75229,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 在場客人.
+        /// </summary>
+        public static string wCustomer {
+            get {
+                return ResourceManager.GetString("wCustomer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 客戶聯絡.
         /// </summary>
         public static string wCustomerContact {
