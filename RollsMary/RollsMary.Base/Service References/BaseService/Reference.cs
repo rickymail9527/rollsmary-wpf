@@ -4167,6 +4167,67 @@ namespace RollsMary.Base.BaseService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetApiGoogleTranslateRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
+    [System.SerializableAttribute()]
+    public partial class SetApiGoogleTranslateRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pSourceStrField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTargeLangField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pSourceStr {
+            get {
+                return this.pSourceStrField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pSourceStrField, value) != true)) {
+                    this.pSourceStrField = value;
+                    this.RaisePropertyChanged("pSourceStr");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTargeLang {
+            get {
+                return this.pTargeLangField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTargeLangField, value) != true)) {
+                    this.pTargeLangField = value;
+                    this.RaisePropertyChanged("pTargeLang");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCheckActionAuthorityRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
     [System.SerializableAttribute()]
     public partial class GetCheckActionAuthorityRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -21320,6 +21381,7 @@ namespace RollsMary.Base.BaseService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentPreferenceAndInterestV2_MasterRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentPreferenceAndInterestV2_DetailsRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.OnlyMsgRp_Base))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.SetApiGoogleTranslateRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetPrintoutAlignLstRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.SetPrintoutAlignRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.SetUserRp))]
@@ -22172,6 +22234,29 @@ namespace RollsMary.Base.BaseService {
     [System.Runtime.Serialization.DataContractAttribute(Name="OnlyMsgRp_Base", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Base")]
     [System.SerializableAttribute()]
     public partial class OnlyMsgRp_Base : RollsMary.Base.BaseService.BaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetApiGoogleTranslateRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Base")]
+    [System.SerializableAttribute()]
+    public partial class SetApiGoogleTranslateRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTargetStrField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTargetStr {
+            get {
+                return this.wTargetStrField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTargetStrField, value) != true)) {
+                    this.wTargetStrField = value;
+                    this.RaisePropertyChanged("wTargetStr");
+                }
+            }
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -67534,6 +67619,9 @@ namespace RollsMary.Base.BaseService {
         private string wBorrowerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCashIOUContractNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -67745,6 +67833,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wBorrowerField, value) != true)) {
                     this.wBorrowerField = value;
                     this.RaisePropertyChanged("wBorrower");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCageCodeIn {
+            get {
+                return this.wCageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCageCodeInField, value) != true)) {
+                    this.wCageCodeInField = value;
+                    this.RaisePropertyChanged("wCageCodeIn");
                 }
             }
         }
@@ -68866,6 +68967,12 @@ namespace RollsMary.Base.BaseService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetUsrSMSTel_ByAgentCodeIn", ReplyAction="http://tempuri.org/IBaseService/GetUsrSMSTel_ByAgentCodeInResponse")]
         System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetUsrSMSTel_ByAgentCodeInRp> GetUsrSMSTel_ByAgentCodeInAsync(RollsMary.Base.BaseService.GetUsrSMSRt rt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/SetApiGoogleTranslate", ReplyAction="http://tempuri.org/IBaseService/SetApiGoogleTranslateResponse")]
+        RollsMary.Base.BaseService.SetApiGoogleTranslateRp SetApiGoogleTranslate(RollsMary.Base.BaseService.SetApiGoogleTranslateRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/SetApiGoogleTranslate", ReplyAction="http://tempuri.org/IBaseService/SetApiGoogleTranslateResponse")]
+        System.Threading.Tasks.Task<RollsMary.Base.BaseService.SetApiGoogleTranslateRp> SetApiGoogleTranslateAsync(RollsMary.Base.BaseService.SetApiGoogleTranslateRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetCheckActionAuthority", ReplyAction="http://tempuri.org/IBaseService/GetCheckActionAuthorityResponse")]
         RollsMary.Base.BaseService.GetCheckActionAuthorityRp GetCheckActionAuthority(RollsMary.Base.BaseService.GetCheckActionAuthorityRt pRt);
         
@@ -69924,6 +70031,14 @@ namespace RollsMary.Base.BaseService {
         
         public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetUsrSMSTel_ByAgentCodeInRp> GetUsrSMSTel_ByAgentCodeInAsync(RollsMary.Base.BaseService.GetUsrSMSRt rt) {
             return base.Channel.GetUsrSMSTel_ByAgentCodeInAsync(rt);
+        }
+        
+        public RollsMary.Base.BaseService.SetApiGoogleTranslateRp SetApiGoogleTranslate(RollsMary.Base.BaseService.SetApiGoogleTranslateRt pRt) {
+            return base.Channel.SetApiGoogleTranslate(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Base.BaseService.SetApiGoogleTranslateRp> SetApiGoogleTranslateAsync(RollsMary.Base.BaseService.SetApiGoogleTranslateRt pRt) {
+            return base.Channel.SetApiGoogleTranslateAsync(pRt);
         }
         
         public RollsMary.Base.BaseService.GetCheckActionAuthorityRp GetCheckActionAuthority(RollsMary.Base.BaseService.GetCheckActionAuthorityRt pRt) {

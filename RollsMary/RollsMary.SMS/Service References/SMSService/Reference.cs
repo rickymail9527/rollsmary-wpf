@@ -1263,6 +1263,12 @@ namespace RollsMary.SMS.SMSService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetTransferSMSRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.SMS")]
     [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateResult[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateResult[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSTemplateRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetLastRowDataWithNameRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseSMSRt))]
@@ -1289,15 +1295,10 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSSpecialAgentCategoryModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSResultModel[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSResultModel))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult[]))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateResult[]))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateResult))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateResult[]))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(string[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(long[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(System.Collections.Generic.Dictionary<long, string>))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Global.Constants.SMSDb))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseSMSListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseSMSRp))]
@@ -1305,7 +1306,6 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetDataTableRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetTransferSMSRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Global.Constants.SMSDb))]
     public partial class SetTransferSMSRt : RollsMary.SMS.SMSService.BaseSMSRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2359,6 +2359,9 @@ namespace RollsMary.SMS.SMSService {
         private string pShiftField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pTelebetWalletRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string[] pTranTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2586,6 +2589,19 @@ namespace RollsMary.SMS.SMSService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pTelebetWalletRowID {
+            get {
+                return this.pTelebetWalletRowIDField;
+            }
+            set {
+                if ((this.pTelebetWalletRowIDField.Equals(value) != true)) {
+                    this.pTelebetWalletRowIDField = value;
+                    this.RaisePropertyChanged("pTelebetWalletRowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string[] pTranType {
             get {
                 return this.pTranTypeField;
@@ -2767,6 +2783,12 @@ namespace RollsMary.SMS.SMSService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetTransferSMSCRMRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.SMS")]
     [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateResult[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateResult[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSTemplateRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetLastRowDataWithNameRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseSMSRt))]
@@ -2793,15 +2815,10 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSSpecialAgentCategoryModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSResultModel[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSResultModel))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult[]))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateResult[]))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateResult))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateResult[]))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(string[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(long[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(System.Collections.Generic.Dictionary<long, string>))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Global.Constants.SMSDb))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseSMSListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseSMSRp))]
@@ -2809,7 +2826,6 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetDataTableRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetTransferSMSRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Global.Constants.SMSDb))]
     public partial class SetTransferSMSCRMRt : RollsMary.SMS.SMSService.BaseSMSRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]

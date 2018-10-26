@@ -3744,6 +3744,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 if (transferResult.wTransferType == TransferType.CHIP.ToString() && pRt.pSMSType != SMSTemplateType.SMS_IOU_HOLDCARD) {
                                     #region Chip Transation Data
                                     _ChipTranStore = _dc.GetSMSChip(transferResult.RowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.ChipTranStoreModel>()).FirstOrDefault();
+                                    var _u = _dc.GetTelebetAgentWalletTranByRowID(pRt.pTelebetWalletRowID).FirstOrDefault();
                                     if (string.IsNullOrEmpty(smsCentreModel.wAgentCode)) {
                                         smsCentreModel.wAgentCode = _ChipTranStore.wAgentCode;
                                         smsCentreModel.wAgentCodeIn = _ChipTranStore.wAgentCodeIn;
@@ -3760,6 +3761,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         smsCentreModel.wRemark = _ChipTranStore.wRemarkStr;
                                         smsCentreModel.wMthInterestAmtStr = _ChipTranStore.wMthInterestAmtStr;
                                         pRt.pRowID = transferResult.RowID;
+                                        smsCentreModel.wRatioStr = _u == null ? "" : "- " + Convert.ToInt32(_u.wRatio).ToString() + "%"; //2018-10-08,OP#21377, 代理存取錢包優化SMS,加占成
                                     }
                                     if (transferResult.wType == "B") {
                                         if (!smsDataObjDict.ContainsKey("ChipB"))

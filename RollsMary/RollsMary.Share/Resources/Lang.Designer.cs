@@ -31685,6 +31685,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Google Translate.
+        /// </summary>
+        public static string txtGoogleTranslate {
+            get {
+                return ResourceManager.GetString("txtGoogleTranslate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 思想前衞.
         /// </summary>
         public static string txtGreatIdea {
@@ -32806,6 +32815,15 @@ namespace RollsMary.Share.Resources {
         public static string txtIncludePartner {
             get {
                 return ResourceManager.GetString("txtIncludePartner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 包下線連二線.
+        /// </summary>
+        public static string txtIncludeSecLine {
+            get {
+                return ResourceManager.GetString("txtIncludeSecLine", resourceCulture);
             }
         }
         
@@ -54250,6 +54268,15 @@ namespace RollsMary.Share.Resources {
         public static string txtTELEBET_CHIP {
             get {
                 return ResourceManager.GetString("txtTELEBET_CHIP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 清空錢包.
+        /// </summary>
+        public static string txtTelebetWalletReset {
+            get {
+                return ResourceManager.GetString("txtTelebetWalletReset", resourceCulture);
             }
         }
         

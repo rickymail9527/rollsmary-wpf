@@ -29380,6 +29380,12 @@
   <data name="txtCreditRollingRatioNonStd" xml:space="preserve">
     <value>批額轉碼不達標</value>
   </data>
+  <data name="txtGoogleTranslate" xml:space="preserve">
+    <value>Google Translate</value>
+  </data>
+  <data name="txtIncludeSecLine" xml:space="preserve">
+    <value>包下線連二線</value>
+  </data>
   <data name="txtDefaultCommRateSet_C" xml:space="preserve">
     <value>(現金)佣金預設值</value>
   </data>
@@ -29409,5 +29415,8 @@
   </data>
   <data name="txtDefaultPointSet_S" xml:space="preserve">
     <value>(股東)積分預設值</value>
+  </data>
+  <data name="txtTelebetWalletReset" xml:space="preserve">
+    <value>清空錢包</value>
   </data>
 </root>

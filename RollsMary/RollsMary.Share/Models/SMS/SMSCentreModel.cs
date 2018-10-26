@@ -538,5 +538,7 @@ namespace RollsMary.Share.Models.SMS {
             }
             set { _wtagCapitalMGrpTtlDtl = value; }
         }
+
+        public string wRatioStr { get; set; }
     }
 }

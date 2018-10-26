@@ -1,6 +1,4 @@
-﻿using RollsMary.Share.Global.Constants;
-using System;
-using System.Collections.Generic;
+﻿using System;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -30,5 +28,7 @@ namespace RollsMary.Share.Models.SMS {
         public bool pNotSendSMS { get; set; }
 
         public string pIsVoid { get; set; }
+
+        public long wTelebetWalletRowID { get; set; }
     }
 }

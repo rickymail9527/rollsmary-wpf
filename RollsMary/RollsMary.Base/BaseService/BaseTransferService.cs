@@ -50,6 +50,10 @@ namespace RollsMary.Base.ViewModel {
                     /**/
                     __pTCM = pTCM;
                     List<SetTransferCentreSMSModel> _SetTransferCentreSMSModel = pTCM.TransferCentreResult.Select(s => s.CastWithPropertyNames<Share.Models.SetTransferCentreSMSModel>()).ToList();
+                    if (pTCM.pTME != null) {
+                        long _wTelebetWalletRowID = pTCM.pTME.wTelebetWalletRowID;
+                        _SetTransferCentreSMSModel.ForEach(f => f.wTelebetWalletRowID = _wTelebetWalletRowID);
+                    }
 
                     //Task task = new Task(() => { SendSMS(); });
                     //task.Start();
