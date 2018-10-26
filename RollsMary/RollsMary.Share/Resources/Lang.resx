@@ -29321,7 +29321,7 @@
     <value>未到期</value>
   </data>
   <data name="txtExpireSpecialComm" xml:space="preserve">
-    <value>前佣金差額(公司)</value>
+    <value>過期佣金差額</value>
   </data>
   <data name="txtBfSpecialComm" xml:space="preserve">
     <value>前佣金差額</value>
@@ -29418,5 +29418,8 @@
   </data>
   <data name="txtTelebetWalletReset" xml:space="preserve">
     <value>清空錢包</value>
+  </data>
+  <data name="txtBfExpireSpecialComm" xml:space="preserve">
+    <value>前過期佣金差額</value>
   </data>
 </root>

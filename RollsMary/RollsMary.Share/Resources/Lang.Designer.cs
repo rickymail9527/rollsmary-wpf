@@ -20536,6 +20536,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 前過期佣金差額.
+        /// </summary>
+        public static string txtBfExpireSpecialComm {
+            get {
+                return ResourceManager.GetString("txtBfExpireSpecialComm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 欠前消費到期.
         /// </summary>
         public static string txtBfExpTranExpire {
@@ -29731,7 +29740,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 前佣金差額(公司).
+        ///   Looks up a localized string similar to 過期佣金差額.
         /// </summary>
         public static string txtExpireSpecialComm {
             get {
