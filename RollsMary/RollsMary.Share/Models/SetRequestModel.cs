@@ -132,6 +132,7 @@ namespace RollsMary.Share.Models {
         public string tx_type { get; set; }
         public string pos_position { get; set; }
         public string exp_remarks { get; set; }
+        public string token { get; set; }
 
     }
 

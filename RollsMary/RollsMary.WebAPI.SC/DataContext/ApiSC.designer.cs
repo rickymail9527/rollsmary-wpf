@@ -294,6 +294,22 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 			pErrMsg_In = ((string)(result.GetParameterValue(9)));
 			return ((ISingleResult<BTM_SetExpTranResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetQRCodeToken")]
+		public ISingleResult<SetQRCodeTokenResult> SetQRCodeToken([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pCreatedDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pGuid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCreatedDateTime, pGuid, pRequestId, pActionType, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pErrMsg = ((string)(result.GetParameterValue(6)));
+			return ((ISingleResult<SetQRCodeTokenResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SC_GetQRCodeRequest")]
+		public ISingleResult<SC_GetQRCodeRequestResult> SC_GetQRCodeRequest([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pGuid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pCheckStatus)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pGuid, pCheckStatus);
+			return ((ISingleResult<SC_GetQRCodeRequestResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SC_GetAgentIVRResult
@@ -7475,6 +7491,58 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetQRCodeTokenResult
+	{
+		
+		private long _RowID;
+		
+		public SetQRCodeTokenResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SC_GetQRCodeRequestResult
+	{
+		
+		private long _wRequestId;
+		
+		public SC_GetQRCodeRequestResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRequestId", DbType="BigInt NOT NULL")]
+		public long wRequestId
+		{
+			get
+			{
+				return this._wRequestId;
+			}
+			set
+			{
+				if ((this._wRequestId != value))
+				{
+					this._wRequestId = value;
 				}
 			}
 		}

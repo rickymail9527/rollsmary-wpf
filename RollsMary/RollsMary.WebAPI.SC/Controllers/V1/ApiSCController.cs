@@ -25,6 +25,9 @@ using System.Web.Http;
 using System.Xml.Linq;
 using System.Web.Http.Cors;
 using System.Web.Http.Results;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using RollsMary.Share.Global;
 
 namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
@@ -204,6 +207,18 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Missing parameter: sys_function ";
                         _isValid = false;
+                    } else if (_rp.sys_source == "BTM" && _rp.sys_function == "SUBMIT_EXPENSE") {
+                        string[] tokenParams;
+                        string token = _rp.BTM_SubmitExpense_Data[0].token;
+                        tokenParams = Func.DecryptAgentQRCode(token);
+
+                        if (Convert.ToDateTime(tokenParams[3]).AddMinutes(1000) < DateTime.UtcNow.AddHours(8)) {
+                            _rtn.wMsgNo = 20000007;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "The QR code is expired.";
+                            _isValid = false;
+                        } 
+
                     } else if (!(_rp.sys_source == "TG" && (_rp.sys_function == "SETEXPTRANSFER" || _rp.sys_function == "SETEXPTRANSFER_V2"))
                         && !(_rp.sys_source == "SUN" && _rp.sys_function == "SETTRANSFERCENTRE")
                         && !(_rp.sys_source == "SUN" && _rp.sys_function == "SETIVR")
@@ -258,6 +273,34 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         pData = pData.Replace("\"sys_function\":\"SETTRANSFERCENTRE\",", "\"sys_function\":\"SETTRANSFERCENTRE\", \"verify_digits\":\"" + _rp.verify_digits + "\",");
                     }
 
+                    if (_rp.sys_source == "BTM" && _rp.sys_function == "SUBMIT_EXPENSE") {
+
+                        try {
+                            string pToken = _rp.BTM_SubmitExpense_Data[0].token;
+                            string[] tokenParams;
+                            tokenParams = Func.DecryptAgentQRCode(pToken);
+
+                            //如果TOKEN 綁定個個REQUEST ID 未用過先可以GET 新REQUEST ID
+                  
+                            SC_GetQRCodeRequestResult _qrCodeResult = _webApiInfo.SC_GetQRCodeRequest(Convert.ToDateTime(tokenParams[3]).ToString("yyyyMMddHHmmssfffffff"), 'Y');
+                            if (_qrCodeResult == null || _qrCodeResult.wRequestId != 0) {
+                                _rtn.wMsgNo = 20000007;
+                                _rtn.wSuccess = false;
+                                _rtn.wMsg += "The QR code is expired.";
+                                _isValid = false;
+                                return _rtn;
+                            }
+                        } catch (Exception) {
+                            _rtn.wMsgNo = 20000007;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "The QR code is expired.";
+                            _isValid = false;
+                            return _rtn;
+                        }
+
+                    }
+
+
                     List<SC_SetRequestIDResult> _resultLst = _webApiInfo.SC_SetRequestID(pData, _rp.license_key, _rp.sys_source, _rp.sys_function, _rp.agentcodein, _rp.agentcodein_auth, _rp.guid, ref __errNo, ref __errMsg);
 
                     if (__errNo != 0) {
@@ -285,6 +328,30 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wMsgNo = _smsResultMsg == "OK" ? 0 : 999;
                         _rtn.wSuccess = _smsResultMsg == "OK" ? true : false;
                         _rtn.wMsg = _smsResultMsg == "OK" ? "Success" : _smsResultMsg;
+
+                        if (_rp.sys_source == "BTM" && _rp.sys_function == "SUBMIT_EXPENSE") {
+                            //call BTM api 
+                            HttpClient client = new HttpClient();
+                            client.BaseAddress = new Uri("http://localhost:64195/");
+                            client.DefaultRequestHeaders.Accept.Clear();
+                            client.DefaultRequestHeaders.Accept.Add(
+                                new MediaTypeWithQualityHeaderValue("application/json"));
+
+                            string pToken = _rp.BTM_SubmitExpense_Data[0].token;
+                            string[] tokenParams;
+                            tokenParams = Func.DecryptAgentQRCode(pToken);
+                            string pDeviceId = tokenParams[5];
+
+                            BTMInfoSuccessRt pRt = new BTMInfoSuccessRt() {
+                                requestId = _rec.wRequestID,
+                                deviceId = pDeviceId,
+                                token = pToken
+                            };
+                            //HttpResponseMessage response = client.PostAsJsonAsync("BTMapi", pRt).Result;
+                            //response.EnsureSuccessStatusCode(); _webApiInfo.SC_GetAgentIVR(string.IsNullOrEmpty(_rp.agentcodein_auth) ? _rp.agentcodein : _rp.agentcodein_auth);
+
+                            _webApiInfo.SetQRCodeToken(_rp.agentcodein, Convert.ToDateTime(tokenParams[3]).ToString("yyyyMMddHHmmssfffffff"), _rec.wRequestID, ref __errNo, ref __errMsg);
+                        }
                     }
 
                 }
@@ -452,6 +519,27 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "Missing parameter: wIVRPassword ";
                             _isValid = false;
+                        } else if (_systemCode == "BTM" && _actionName == "SUBMIT_EXPENSE") {
+                            //Check eQRCodeToken wGuid & wRequestId is correct ?
+                            try {
+                                string[] tokenParams;
+                                string token = _requestQueryData.BTM_SubmitExpense_Data.FirstOrDefault().token;
+                                tokenParams = Func.DecryptAgentQRCode(token);
+
+                                SC_GetQRCodeRequestResult _qrCodeResult = _webApiInfo.SC_GetQRCodeRequest(Convert.ToDateTime(tokenParams[3]).ToString("yyyyMMddHHmmssfffffff"), 'N');
+                                if (_qrCodeResult == null || _qrCodeResult.wRequestId != _rp.wRequestID) {
+                                    _rtn.wMsgNo = 10016004;
+                                    _rtn.wSuccess = false;
+                                    _rtn.wMsg = "RequestID Fail";
+                                    _isValid = false;
+                                }
+                            } catch (Exception) {
+                                _rtn.wMsgNo = 10016004;
+                                _rtn.wSuccess = false;
+                                _rtn.wMsg = "RequestID Fail";
+                                _isValid = false;
+                            }
+      
                         }
 
                     }
@@ -2210,22 +2298,17 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     _lst = _dc.SC_GetBTMRequest(pRt.pRequestID).ToList();
                 }
 
-                //Let wQRString to be byte array: AGENT_CODE | Card Code | AGENT_NAME || BTM_CARD_NO || RSA_TOKEN || agentCodeIn
+                //Let wQRString to be byte array: AGENT_CODE | Card Code | AGENT_NAME || BTM_CARD_NO || Request Datetime || agentCodeIn
                 try {
 
-                    Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
-                    _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
-                    var _encryptedQRstring = Share.Global.Func.StringToCaseSensitive(pRt.ptoken, false, '-').Replace("``a", "").Replace("``z", "").Replace(';', '=');
-                    string _decryptedQRString = _symCrpt.Decrypt(_encryptedQRstring);
-
-                    string[] parameters = _decryptedQRString.Split(new string[] { "||" }, StringSplitOptions.None);
+                    string[] parameters = Func.DecryptAgentQRCode(pRt.ptoken);
 
                     if (parameters.Count() < 5) {
                         _rtn.wMsgNo = 20000020;
                         _rtn.wSuccess = false;
                         _rtn.wMsg = "Missing parameter";
                     } else {
-                        DateTime createdDateTime = DateTime.UtcNow.AddDays(-10);
+                        DateTime createdDateTime = DateTime.UtcNow.AddMinutes(-1000);
 
                         if (!string.IsNullOrEmpty(parameters[3])) {
                             createdDateTime = Convert.ToDateTime(parameters[3]);
@@ -2260,7 +2343,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }
                     }
 
-                } catch (Exception) {
+                } catch (Exception ex) {
 
                     _rtn.wMsgNo = 20000020;
                     _rtn.wSuccess = false;

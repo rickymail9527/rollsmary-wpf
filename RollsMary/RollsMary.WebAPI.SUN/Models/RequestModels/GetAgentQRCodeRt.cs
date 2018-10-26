@@ -11,6 +11,8 @@ namespace RollsMary.WebAPI.SUN.Models.RequestModels
     {
         [DataMember]
         public string agent_codein { get; set; }
+        [DataMember]
+        public string device_id { get; set; }
 
     }
 }

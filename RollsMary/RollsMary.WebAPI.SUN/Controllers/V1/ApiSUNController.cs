@@ -3974,7 +3974,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _resultLst.wCName + "|" + string.Empty + "|" +
                         _resultLst.wMemberCardNo + "|" + string.Empty + "|" + 
                         createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" + 
-                        _rp.agent_codein;
+                        _rp.agent_codein + "|" + string.Empty + "|" + 
+                        _rp.device_id;
                     Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
                     _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
                     string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
@@ -3986,7 +3987,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     int? _eCode = 0;
                     string _eMsg = "";
                     using (SUNDataContext _dc = new SUNDataContext(__cs)) {
-                        _dc.SetQRCodeToken(_rp.agent_codein, createdDateTime, ref _eCode, ref _eMsg);
+                        _dc.SetQRCodeToken(_rp.agent_codein, createdDateTime, createdDateTime.ToString("yyyyMMddHHmmssfffffff"), 0, 'I', ref _eCode, ref _eMsg);
                     }
 
                 }
@@ -4001,6 +4002,63 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
         }
+
+        //10.1   Get Agent QR Code(API for Agent QR Code Image)
+        [HttpPost]
+        public string GetAgentQRCodeTest(string pData) {
+            //byte[] _rtn = new byte[0];
+            string _rtn = "";
+            try {
+
+                //GetAgentQRCodeRt
+                GetAgentQRCodeRt _rp = JsonConvert.DeserializeObject<GetAgentQRCodeRt>(pData);
+
+                SUN_GetAgentRt _rt = new SUN_GetAgentRt {
+                    agentcode = "",
+                    agentcodein = _rp.agent_codein,
+                    StartDatetime = null
+
+                };
+
+                SUN_GetAgentResult _resultLst = _dc_api.SUN_GetAgent(_rt.agentcodein, _rt.agentcode, _rt.StartDatetime).FirstOrDefault();
+                if (_resultLst != null) {
+
+                    var createdDateTime = DateTime.Now;
+                    var _str =
+                        _resultLst.wAgentCode + "|" + string.Empty + "|" +
+                        _resultLst.wCName + "|" + string.Empty + "|" +
+                        _resultLst.wMemberCardNo + "|" + string.Empty + "|" +
+                        createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" +
+                        _rp.agent_codein + "|" + string.Empty + "|" +
+                        _rp.device_id;
+                    Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                    _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+                    string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
+                    var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
+
+                    //ImageConverter converter = new ImageConverter();
+                    //_rtn = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
+                    _rtn = "``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z";
+                    
+                    int? _eCode = 0;
+                    string _eMsg = "";
+                    using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                        _dc.SetQRCodeToken(_rp.agent_codein, createdDateTime, createdDateTime.ToString("yyyyMMddHHmmssfffffff"), 0, 'I', ref _eCode, ref _eMsg);
+                    }
+
+                }
+
+            } catch (Exception ex) {
+                throw ex;
+            }
+
+
+            return _rtn;
+
+
+
+        }
+
 
         //[HttpPost]
         //public byte[] GetAgentQRCodeEncrypted(string pData) {
@@ -4034,7 +4092,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         //            int? _eCode = 0;
         //            string _eMsg = "";
         //            using (SUNDataContext _dc = new SUNDataContext(__cs)) {
-        //                _dc.SetQRCodeToken(_rp.agent_codein, createdDateTime, ref _eCode, ref _eMsg);
+        //                _dc.SetQRCodeToken(_rp.agent_codein, createdDateTime, createdDateTime.ToString("yyyyMMddHHmmssfffffff"), 0, 'I', ref _eCode, ref _eMsg);
         //            }
         //        }
 

@@ -787,3 +787,9 @@ public enum OPERATION {
     UPDATE,
     REFUND
 }
+
+public class BTMInfoSuccessRt {
+    public string deviceId { get; set; }
+    public long requestId { get; set; }
+    public string token { get; set; }
+}
