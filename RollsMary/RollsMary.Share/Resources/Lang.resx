@@ -29314,4 +29314,10 @@
   <data name="txtHoldSpecialComm" xml:space="preserve">
     <value>保留佣金差額</value>
   </data>
+  <data name="typeSMSRECOVERYLST_Core" xml:space="preserve">
+    <value>SMS恢復及重發</value>
+  </data>
+  <data name="txtIsRecovered" xml:space="preserve">
+    <value>已恢復</value>
+  </data>
 </root>

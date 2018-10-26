@@ -195,5 +195,8 @@ namespace RollsMary.Data.RequestModels.SMS {
         [DataMember]
         public SMSBirthdayReminderModel pSMSBirthdayReminderModel { get; set; }
 
+        [DataMember]
+        public SMSRecoveryModel pSMSRecoveryModel { get; set; }
+
     }
 }
