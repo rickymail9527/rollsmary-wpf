@@ -1,0 +1,49 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.Popup.NotifyMessageView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View"
+        mc:Ignorable="d ignore"  Width="330">
+    <!--<local:BaseCore.Resources>
+        <ResourceDictionary>
+            <lang:DbLang x:Key="dblang" />
+        </ResourceDictionary>
+    </local:BaseCore.Resources>-->
+
+    <Grid RenderTransformOrigin="0,1">
+
+        <!-- Notification area -->
+        <Border BorderThickness="3" Background="White" BorderBrush="{Binding MessageColor}">
+            <Border BorderThickness="1" Background="White" BorderBrush="Black" Margin="1">
+                <StackPanel Margin="5">
+                    <TextBlock Style="{StaticResource Header4Style }" Text="{Binding Path=Title}" />
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding Path=Message}" Margin="0,10" TextAlignment="{Binding MsgTextAlignment}" />
+                </StackPanel>
+            </Border>
+        </Border>
+
+        <!-- Animation -->
+        <Grid.Triggers>
+            <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Opacity)">
+                            <SplineDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+                            <SplineDoubleKeyFrame KeyTime="0:0:0.5" Value="1" />
+                        </DoubleAnimationUsingKeyFrames>
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+                            <SplineDoubleKeyFrame KeyTime="0:0:0.5" Value="1" />
+                        </DoubleAnimationUsingKeyFrames>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+        </Grid.Triggers>
+
+        <Grid.RenderTransform>
+            <ScaleTransform ScaleY="1" />
+        </Grid.RenderTransform>
+    </Grid>
+</local:BaseCore>
