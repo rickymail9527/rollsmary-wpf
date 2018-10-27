@@ -1,0 +1,598 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Brush.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Text.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Converter.xaml" />
+        <ResourceDictionary>
+            <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        </ResourceDictionary>
+    </ResourceDictionary.MergedDictionaries>
+
+    <!--  For Popup dynamic generation datatemplete with Command  -->
+
+    <DataTemplate x:Key="Template_AgentCode">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wAgentCode_Display}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_DebitAccount">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wDebitAccountName}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wDebitAccount" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_Region">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wRegion}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick" />
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_Restaurant">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wName}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick" />
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_DebitClientAccount">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wDebitClientName}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wDebitClient" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_AgentCodeIn_Display">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wAgentCode_Display}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wAgentCodeIn_Display" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_RelateAgentCodeIn_Display">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wRelateAgentCode_Display}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wRelateAgentCode_Display" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_DebitAgentCode">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wDebitAgentCode}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wDebitAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+    <DataTemplate x:Key="Template_DebitAgentCode_Display">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wDebitAgentCode_Display}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wDebitAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+    <DataTemplate x:Key="Template_AgentCardCode">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wAgentCardCode}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+    <DataTemplate x:Key="Template_DataGrid_AgentCode">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wAgentCode_Display}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_AgentCode_rAgentCode_Display">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding rAgentCode_Display}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="rAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_AgentCode_wAgentCName">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wAgentCName}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_AgentCode_wAgentCode">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wAgentCode}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+    <DataTemplate x:Key="Template_DnAgentCode">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wDnAgentCode}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_IntroducerAgentCode">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wIntroducerAgentCode_Display}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wIntroducer" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_IOURefNo">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wRefNo}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="IOURefNo" />
+                                <Binding Path="wRefNo" />
+                                <Binding />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_AgentCardCodeDisplay">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="150"
+                Style="{StaticResource TextStyle_Path}"
+                Text="{Binding wAgentCardCodeDisplay}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_ReqAgentCodeIn">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wReqAgentCode_Display}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_AgentCodeIn_Person">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wAgentCode_DisplayInPerson}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_StoreAgentCodeIn">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wStoreAgentCodeIn_Display}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wStoreAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_InAgentCode">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wInAgentCode_Display}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_OutAgentCode">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wOutAgentCode_Display}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_LvlAgentCode">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wUpLvlAgentCode_Display}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wUpLvlAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_Solution">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="50"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding wSolution}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_Response">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="50"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding wResponse}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_Remark">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="50"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding wRemark}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_SysRemark">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="100"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding wSysRemark}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_CapitalRemark">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="100"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding wCapitalRemark}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_LeaveRemark">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="100"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding wLeaveRemark}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_wMessage">
+        <Border Padding="3">
+            <TextBox
+                MinWidth="100"
+                MaxWidth="260"
+                IsReadOnly="True"
+                Text="{Binding wMessage}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_PaymentSolution_Date">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="150"
+                Style="{StaticResource TextStyle_Path}"
+                Text="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="PopPaymentMethodDtl" />
+                                <Binding Path="wAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_PaymentSolution_wSolution">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="100"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding wSolution}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_PaymentSolution_wLabel">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="100"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding wLabel}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_wHasIVR">
+        <Border Padding="3">
+            <CheckBox
+                Margin="30,0,0,0"
+                VerticalAlignment="Center"
+                Content=""
+                IsChecked="{Binding wHasIVR, Converter={StaticResource CheckBoxValConverter}}"
+                IsEnabled="False" />
+        </Border>
+    </DataTemplate>
+
+
+    <DataTemplate x:Key="GridViewCellTemplateStyle">
+        <TextBlock Text="{Binding}">
+            <TextBlock.InputBindings>
+                <MouseBinding Command="{Binding DataContext.editServiceCounter, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" Gesture="LeftDoubleClick" />
+            </TextBlock.InputBindings>
+        </TextBlock>
+    </DataTemplate>
+    <DataTemplate x:Key="Template_Content">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="50"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding wContent}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+    <DataTemplate x:Key="Template_SolveContent">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="50"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding wSolveContent}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+    <DataTemplate x:Key="Template_PreventContent">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="50"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding wPreventContent}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_AgentCode_PopAgentCodeIn">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wAgentCode_Display}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wPopAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+</ResourceDictionary>
