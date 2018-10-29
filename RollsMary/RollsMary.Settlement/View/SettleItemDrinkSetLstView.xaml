@@ -56,8 +56,22 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCompCName}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.txtDefaulCommRateSet}" DisplayMemberBinding="{Binding wDefaultCommRate}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.txtDefaulPointSet}" DisplayMemberBinding="{Binding wDefaultPoint}"/>                            
+                            <!-- 現金 -->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtDefaultCommRateSet_C}" DisplayMemberBinding="{Binding wDefaultCommRate_C}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtDefaultPointSet_C}" DisplayMemberBinding="{Binding wDefaultPoint_C}"/>
+                            <!-- 股東 -->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtDefaultCommRateSet_S}" DisplayMemberBinding="{Binding wDefaultCommRate_S}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtDefaultPointSet_S}" DisplayMemberBinding="{Binding wDefaultPoint_S}"/>
+                            <!-- IOU-->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtDefaultCommRateSet_I}" DisplayMemberBinding="{Binding wDefaultCommRate_I}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtDefaultPointSet_I}" DisplayMemberBinding="{Binding wDefaultPoint_I}"/>
+                            <!-- 公司IOU -->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtDefaultCommRateSet_CI}" DisplayMemberBinding="{Binding wDefaultCommRate_CI}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtDefaultPointSet_CI}" DisplayMemberBinding="{Binding wDefaultPoint_CI}"/>
+                            <!-- 月息 -->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtDefaultCommRateSet_MI}" DisplayMemberBinding="{Binding wDefaultCommRate_MI}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtDefaultPointSet_MI}" DisplayMemberBinding="{Binding wDefaultPoint_MI}"/>
+                            
                             <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                         </GridView>

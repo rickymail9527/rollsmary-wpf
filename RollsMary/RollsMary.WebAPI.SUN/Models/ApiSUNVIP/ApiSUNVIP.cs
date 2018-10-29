@@ -334,6 +334,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "usrEName")]
         public string wUsrEName { get; set; }
+
+        [JsonProperty(PropertyName = "usrEmpNo")]
+        public string wUsrEmpNo { get; set; }
     }
 
     public class AuditLogDataModel {
@@ -352,6 +355,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "updateDatetime")]
         public DateTime wUpdateDatetime { get; set; }
 
+        [JsonProperty(PropertyName = "updateUsrEmpNo")]
+        public string wUpdateUsrEmpNo { get; set; }
     }
 
 
@@ -473,8 +478,6 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     }
 
-
-
     public class GetVIPLiveOnSiteRollTranListModel {
 
         [JsonProperty(PropertyName = "wAgentCodeIn")]
@@ -562,6 +565,12 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "teamName")]
         public string wTeamName { get; set; }
+
+        [JsonProperty(PropertyName = "empNo")]
+        public string wEmpNo { get; set; }
+
+        [JsonProperty(PropertyName = "adAccount")]
+        public string wADAccount { get; set; }
 
     }
 
@@ -696,6 +705,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "usrEName")]
         public string wUsrEName { get; set; }
+
+        [JsonProperty(PropertyName = "usrEmpNo")]
+        public string wUsrEmpNo { get; set; }
     }
 
     //Option Set for 見客系統

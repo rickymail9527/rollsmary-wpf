@@ -2308,47 +2308,6 @@
       <Column Name="wIDNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetIOUTran_Base_PrintData" Method="GetIOUTran_Base_PrintData">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pIsEnablePrintContractNo" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pIsIOURefNo_AutoGen" Type="System.Boolean" DbType="Bit" />
-    <Parameter Name="pExtLineGrp" Type="System.String" DbType="VarChar(100)" />
-    <ElementType Name="GetIOUTran_Base_PrintDataResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCompLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCompLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wBorrower" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCustIDNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
-      <Column Name="wIOUType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wTranType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wIOUContractNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wCashIOUContractNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wRefNo" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAgentStaff" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wSunCityline" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wPenaltyRtnAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wPenaltyRtnAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wReturnType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wIsEnablePrintContractNo" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wOutStanding" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutStandingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOriginalAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOriginalAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCompCName_IOU" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wCurrCodeCName" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wRateType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetSpecialIOUTran_Base_PrintData" Method="GetSpecialIOUTran_Base_PrintData">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pIsEnablePrintContractNo" Type="System.String" DbType="VarChar(1)" />
@@ -4149,6 +4108,48 @@
       <Column Name="wStartDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="wEndDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="wIsSelected" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetIOUTran_Base_PrintData" Method="GetIOUTran_Base_PrintData">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pIsEnablePrintContractNo" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pIsIOURefNo_AutoGen" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="pExtLineGrp" Type="System.String" DbType="VarChar(100)" />
+    <ElementType Name="GetIOUTran_Base_PrintDataResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCompLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCompLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wBorrower" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCustIDNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Column Name="wIOUType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wIOUContractNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCashIOUContractNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentStaff" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wSunCityline" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wPenaltyRtnAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wPenaltyRtnAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wReturnType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wIsEnablePrintContractNo" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wOutStanding" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutStandingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOriginalAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOriginalAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCompCName_IOU" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCurrCodeCName" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wRateType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

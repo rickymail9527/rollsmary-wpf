@@ -224,11 +224,17 @@ namespace RollsMary.Data.Infos.Report {
                                         wDnAgentAll_CommOrgHKD = cl.Sum(c => c.wDnAgentAll_CommOrgHKD) ?? 0,
                                         wAllAgent_CommOrg = cl.Sum(c => c.wAllAgent_CommOrg) ?? 0,
                                         wAllAgent_CommOrgHKD = cl.Sum(c => c.wAllAgent_CommOrgHKD) ?? 0,
-                                        wAgentAll_ExtraComm = cl.Sum(c=>c.wAgentAll_ExtraComm) ?? 0,
+                                        wAgentAll_ExtraComm = cl.Sum(c => c.wAgentAll_ExtraComm) ?? 0,
                                         wAgentAll_ExtraCommHKD = cl.Sum(c => c.wAgentAll_ExtraCommHKD) ?? 0,
-
-                                        wAgentAll_HoldComm = cl.Sum(c => c.wAgentAll_HoldComm) ?? 0,
-                                        wAgentAll_HoldCommHKD = cl.Sum(c => c.wAgentAll_HoldCommHKD) ?? 0,
+                                        //2018-10-23 OP#22639,特批佣金 分拆為"本月應得" & 上月所得 & "本月保留" & "本月扣減"
+                                        wAgentAll_ExtraCommBF = cl.Sum(c => c.wAgentAll_ExtraCommBF) ?? 0,
+                                        wAgentAll_ExtraCommBFHKD = cl.Sum(c => c.wAgentAll_ExtraCommBFHKD) ?? 0,
+                                        wAgentAll_ExtraComm_CurHold = cl.Sum(c => c.wAgentAll_ExtraComm_CurHold) ?? 0,
+                                        wAgentAll_ExtraComm_CurHoldHKD = cl.Sum(c => c.wAgentAll_ExtraComm_CurHoldHKD) ?? 0,
+                                        wAgentAll_ExtraComm_CurExpire = cl.Sum(c => c.wAgentAll_ExtraComm_CurExpire) ?? 0,
+                                        wAgentAll_ExtraComm_CurExpireHKD = cl.Sum(c => c.wAgentAll_ExtraComm_CurExpireHKD) ?? 0,
+                                        //wAgentAll_HoldComm = cl.Sum(c => c.wAgentAll_HoldComm) ?? 0,
+                                        //wAgentAll_HoldCommHKD = cl.Sum(c => c.wAgentAll_HoldCommHKD) ?? 0,
 
                                         wAgentAll_CommSettle = cl.Sum(c => c.wAgentAll_CommSettle) ?? 0,
                                         wAgentAll_CommSettleHKD = cl.Sum(c => c.wAgentAll_CommSettleHKD) ?? 0,

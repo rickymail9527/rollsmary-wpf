@@ -2930,5 +2930,19 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public SetApiGoogleTranslateRp SetApiGoogleTranslate(SetApiGoogleTranslateRt pRt) {
+            SetApiGoogleTranslateRp _rp = new SetApiGoogleTranslateRp();
+            string _msg = String.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wTargetStr = _info.SetApiGoogleTranslate(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
     }
 }

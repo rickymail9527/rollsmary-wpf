@@ -140,6 +140,7 @@ namespace RollsMary.Data.Infos.Report {
                             int currHoldSpecialCommCount = _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "HOLD_COMM").GroupBy(p => new { p.wCurrCode}).Count();
                             int currBfSpecialCommCount = _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "BF_COMM").GroupBy(p => new { p.wCurrCode }).Count();
                             int currExpireSpecialCommCount = _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "EXPIRE_COMM").GroupBy(p => new { p.wCurrCode }).Count();
+                            int currBfExpireSpecialCommCount = _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "BF_EXPIRE_COMM").GroupBy(p => new { p.wCurrCode }).Count();
 
                             //_sheet.Columns[40].InsertCopy(currCommCount, _sheet.Columns[40]);
                             int _reCord = 42;
@@ -172,9 +173,17 @@ namespace RollsMary.Data.Infos.Report {
                                 _iCol++;
                             }
 
-                            // 前佣金差額（公司）
+                            // 過期佣金差額
                             foreach (var _data in _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "EXPIRE_COMM").GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {
                                 _sheet.Cells[3, _iCol + 1].Value = Lang.txtExpireSpecialComm + "(" + _data.wCurrCode + ")";
+                                _sheet.Columns[_iCol + 1].AutoFit();
+                                _sheet.Columns[_iCol + 1].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                                _iCol++;
+                            }
+
+                            // 前過期佣金差額
+                            foreach (var _data in _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "BF_EXPIRE_COMM").GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {
+                                _sheet.Cells[3, _iCol + 1].Value = Lang.txtBfExpireSpecialComm + "(" + _data.wCurrCode + ")";
                                 _sheet.Columns[_iCol + 1].AutoFit();
                                 _sheet.Columns[_iCol + 1].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                                 _iCol++;
@@ -298,6 +307,15 @@ namespace RollsMary.Data.Infos.Report {
                                 }
 
                                 _iCol += currExpireSpecialCommCount;
+                                for (int i = 0; i <= currBfExpireSpecialCommCount - 1; i++) {
+                                    foreach (var _data in _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "BF_EXPIRE_COMM").GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {
+                                        if (_sheet.Cells[3, i + _iCol].Value.ToString() == Lang.txtBfExpireSpecialComm + "(" + _data.wCurrCode + ")") {
+                                            _sheet.Cells[_endRow - 1, i + _iCol].Value = _dtlSpecialCommLst.Where(q => q.wAgentCodeIn == _rec.wAgentCodeIn && q.wLocationGrp == _rec.wLocationGrp && q.wRecType == "BF_EXPIRE_COMM" && q.wCurrCode == _data.wCurrCode).Sum(q => q.wSpecialComm ?? 0);
+                                        }
+                                    }
+                                }
+
+                                _iCol += currBfExpireSpecialCommCount;
                                 for (int i = 0; i <= currImpPointCount - 1; i++) {
                                     foreach (var _data in _dtlSumLst.Where(q => q.wPoint > 0 && q.wTranType == "H_ImpPoint").GroupBy(p => new { p.wCurrCode, p.wRelateLocationGrp }).Select(a => a.First())) {
                                         if (_sheet.Cells[3, i + _iCol].Value.ToString() == Lang.btnImport + "(" + _data.wCurrCode + ")" + Lang.txtPoint + Lang.txtFr + "(" + _data.wRelateLocation + ")") {

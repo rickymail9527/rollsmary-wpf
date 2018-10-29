@@ -1293,6 +1293,12 @@ namespace RollsMary.Share.Global {
             return bitmap;
         }
 
-
+        public static string[] DecryptAgentQRCode(string qrCode) {
+            Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+            _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+            var _encryptedQRstring = Share.Global.Func.StringToCaseSensitive(qrCode, false, '-').Replace("``a", "").Replace("``z", "").Replace(';', '=');
+            string _decryptedQRString = _symCrpt.Decrypt(_encryptedQRstring);
+            return _decryptedQRString.Split(new string[] { "||" }, StringSplitOptions.None);
+        }
     }
 }
