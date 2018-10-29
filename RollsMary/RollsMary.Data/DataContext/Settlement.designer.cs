@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.SettlementContext
     #endregion
 		
 		public SettlementDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString4, mappingSource)
 		{
 			OnCreated();
 		}
@@ -513,13 +513,6 @@ namespace RollsMary.Data.DataContext.SettlementContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
 			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((int)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetComplexCommSummary")]
-		public ISingleResult<GetComplexCommSummaryResult> GetComplexCommSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pUserLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pAgentCName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPaidCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pPaidDateFrom, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pPaidDateTo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pShowType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIsTryRun)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pUserLineGrp, pAgentCodeIn, pAgentCName, pPaidCompNo, pPaidDateFrom, pPaidDateTo, pStatus, pShowType, pIsTryRun);
-			return ((ISingleResult<GetComplexCommSummaryResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDefaultInstantCardByAgentCodeIn")]
@@ -1484,6 +1477,13 @@ namespace RollsMary.Data.DataContext.SettlementContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pAgentCodeIn, pCurrCode, pLineGrp, pIsDefault, pPageNum, pPageSize);
 			return ((ISingleResult<GetSettleItemDrinkSetLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetComplexCommSummary")]
+		public ISingleResult<GetComplexCommSummaryResult> GetComplexCommSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pUserLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pAgentCName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPaidCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pPaidDateFrom, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pPaidDateTo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pShowType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIsTryRun)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pUserLineGrp, pAgentCodeIn, pAgentCName, pPaidCompNo, pPaidDateFrom, pPaidDateTo, pStatus, pShowType, pIsTryRun);
+			return ((ISingleResult<GetComplexCommSummaryResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -8976,7 +8976,7 @@ namespace RollsMary.Data.DataContext.SettlementContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wIDCopy
 		{
 			get
@@ -21594,140 +21594,6 @@ namespace RollsMary.Data.DataContext.SettlementContext
 				if ((this._wCommDtl_Display != value))
 				{
 					this._wCommDtl_Display = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetComplexCommSummaryResult
-	{
-		
-		private string _wType;
-		
-		private System.Nullable<char> _wStatus;
-		
-		private string _wLocation;
-		
-		private string _wLocationName;
-		
-		private string _wCurrCode;
-		
-		private string _wCurrCodeCName;
-		
-		private System.Nullable<decimal> _wPaidComm;
-		
-		public GetComplexCommSummaryResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(10)")]
-		public string wType
-		{
-			get
-			{
-				return this._wType;
-			}
-			set
-			{
-				if ((this._wType != value))
-				{
-					this._wType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1)")]
-		public System.Nullable<char> wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocation", DbType="VarChar(50)")]
-		public string wLocation
-		{
-			get
-			{
-				return this._wLocation;
-			}
-			set
-			{
-				if ((this._wLocation != value))
-				{
-					this._wLocation = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationName", DbType="NVarChar(50)")]
-		public string wLocationName
-		{
-			get
-			{
-				return this._wLocationName;
-			}
-			set
-			{
-				if ((this._wLocationName != value))
-				{
-					this._wLocationName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
-		public string wCurrCode
-		{
-			get
-			{
-				return this._wCurrCode;
-			}
-			set
-			{
-				if ((this._wCurrCode != value))
-				{
-					this._wCurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCodeCName", DbType="NVarChar(20)")]
-		public string wCurrCodeCName
-		{
-			get
-			{
-				return this._wCurrCodeCName;
-			}
-			set
-			{
-				if ((this._wCurrCodeCName != value))
-				{
-					this._wCurrCodeCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPaidComm", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wPaidComm
-		{
-			get
-			{
-				return this._wPaidComm;
-			}
-			set
-			{
-				if ((this._wPaidComm != value))
-				{
-					this._wPaidComm = value;
 				}
 			}
 		}
@@ -67074,6 +66940,140 @@ namespace RollsMary.Data.DataContext.SettlementContext
 				if ((this._wRecordCount != value))
 				{
 					this._wRecordCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetComplexCommSummaryResult
+	{
+		
+		private string _wType;
+		
+		private System.Nullable<char> _wStatus;
+		
+		private string _wLocation;
+		
+		private string _wLocationName;
+		
+		private string _wCurrCode;
+		
+		private string _wCurrCodeCName;
+		
+		private System.Nullable<decimal> _wPaidComm;
+		
+		public GetComplexCommSummaryResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(25)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1)")]
+		public System.Nullable<char> wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocation", DbType="VarChar(50)")]
+		public string wLocation
+		{
+			get
+			{
+				return this._wLocation;
+			}
+			set
+			{
+				if ((this._wLocation != value))
+				{
+					this._wLocation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationName", DbType="NVarChar(50)")]
+		public string wLocationName
+		{
+			get
+			{
+				return this._wLocationName;
+			}
+			set
+			{
+				if ((this._wLocationName != value))
+				{
+					this._wLocationName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCodeCName", DbType="NVarChar(20)")]
+		public string wCurrCodeCName
+		{
+			get
+			{
+				return this._wCurrCodeCName;
+			}
+			set
+			{
+				if ((this._wCurrCodeCName != value))
+				{
+					this._wCurrCodeCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPaidComm", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wPaidComm
+		{
+			get
+			{
+				return this._wPaidComm;
+			}
+			set
+			{
+				if ((this._wPaidComm != value))
+				{
+					this._wPaidComm = value;
 				}
 			}
 		}

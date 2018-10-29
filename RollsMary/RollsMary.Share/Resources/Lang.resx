@@ -29434,4 +29434,10 @@
   <data name="txtBfExpireSpecialComm" xml:space="preserve">
     <value>前過期佣金差額</value>
   </data>
+  <data name="global_txtExpireSpecCommission" xml:space="preserve">
+    <value>本月過期佣金差額</value>
+  </data>
+  <data name="global_txtHoldSpecCommission" xml:space="preserve">
+    <value>本月保留佣金差額</value>
+  </data>
 </root>

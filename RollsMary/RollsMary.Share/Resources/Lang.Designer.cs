@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -8359,6 +8359,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 本月過期佣金差額.
+        /// </summary>
+        public static string global_txtExpireSpecCommission {
+            get {
+                return ResourceManager.GetString("global_txtExpireSpecCommission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 消費類型.
         /// </summary>
         public static string global_txtExpParentCode {
@@ -8562,6 +8571,15 @@ namespace RollsMary.Share.Resources {
         public static string global_txtHoldChipAmt10K {
             get {
                 return ResourceManager.GetString("global_txtHoldChipAmt10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本月保留佣金差額.
+        /// </summary>
+        public static string global_txtHoldSpecCommission {
+            get {
+                return ResourceManager.GetString("global_txtHoldSpecCommission", resourceCulture);
             }
         }
         
