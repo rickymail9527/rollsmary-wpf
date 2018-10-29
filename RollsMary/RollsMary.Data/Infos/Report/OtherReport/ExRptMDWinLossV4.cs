@@ -104,6 +104,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             string pUsrRid = __valCollect["pUsrRid"];
             string pExpensesFlag = __valCollect["pExpensesFlag"];
             string pPreferenceFlag = __valCollect["pPreferenceFlag"];
+            string pCheckInFlag = __valCollect["pCheckInFlag"];
 
             long _tempid = 0;
             long _usrRid = Int64.TryParse(pUsrRid, out _tempid) ? Convert.ToInt64(pUsrRid) : 0;
