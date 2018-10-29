@@ -1305,6 +1305,7 @@
       <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wCreatedByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCost" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>

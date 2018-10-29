@@ -88,6 +88,15 @@ namespace CRM.Booking.Model {
         public string ArrivalAirportName { get; set; }
         public string AirlineName { get; set; }
 
+        private bool __isDestination;
+        public bool IsDestination {
+            get { return __isDestination; }
+            set {
+                __isDestination = value;
+                this.NotifyPropertyChanged(nameof(IsDestination));
+            }
+        }
+
         public event PropertyChangedEventHandler PropertyChanged;
 
         private void NotifyPropertyChanged(string propertyName) {

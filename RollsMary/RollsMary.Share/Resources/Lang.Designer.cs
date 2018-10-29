@@ -20626,7 +20626,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 慶生日期.
+        ///   Looks up a localized string similar to 真實生日日期.
         /// </summary>
         public static string txtBirthday {
             get {
@@ -20735,7 +20735,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 慶生月份.
+        ///   Looks up a localized string similar to 真實生日月份.
         /// </summary>
         public static string txtBirthdayMonth {
             get {
@@ -20799,7 +20799,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 慶生年月.
+        ///   Looks up a localized string similar to 真實生日年月.
         /// </summary>
         public static string txtBirthdayYearMonth {
             get {
@@ -28017,6 +28017,15 @@ namespace RollsMary.Share.Resources {
         public static string txtDesc {
             get {
                 return ResourceManager.GetString("txtDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 最終目的地.
+        /// </summary>
+        public static string txtDestination {
+            get {
+                return ResourceManager.GetString("txtDestination", resourceCulture);
             }
         }
         
@@ -47535,6 +47544,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRiseWinLoss10M_Y {
             get {
                 return ResourceManager.GetString("txtRiseWinLoss10M_Y", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口.
+        /// </summary>
+        public static string txtRM_AgentCode {
+            get {
+                return ResourceManager.GetString("txtRM_AgentCode", resourceCulture);
             }
         }
         

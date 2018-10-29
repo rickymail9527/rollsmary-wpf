@@ -313,8 +313,7 @@
                         DisplayMemberPath="Title"
                         SelectedValuePath="Key"
                         SelectedValue="{Binding VIPPersonStatus}"
-                        ItemsSource="{Binding StatusLst}"
-                        IsEnabled="{Binding IsAuthorizer, Converter={StaticResource InverseBoolConverter}}" />
+                        ItemsSource="{Binding StatusLst}"/>
                     <TextBlock Height="40" VerticalAlignment="Top" Style="{StaticResource LabelStyle}">
                         <Run>
                             <MultiBinding StringFormat="{}{0}{1}">

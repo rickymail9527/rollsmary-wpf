@@ -163,9 +163,8 @@
                                         </DataTrigger>
                                         <MultiDataTrigger>
                                             <MultiDataTrigger.Conditions>
-                                                <Condition Binding="{Binding FilterType}" Value="Date" />
-                                                <Condition Binding="{Binding DateType}" Value="Range" />
                                                 <Condition Binding="{Binding IsManual}" Value="False" />
+                                                <Condition Binding="{Binding Converter={type:GetType}}" Value="{x:Type filter:DateRangeFilterItem}"/>
                                             </MultiDataTrigger.Conditions>
                                             <Setter Property="Visibility" Value="Collapsed" />
                                         </MultiDataTrigger>

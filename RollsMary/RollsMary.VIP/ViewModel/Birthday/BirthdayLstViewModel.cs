@@ -313,7 +313,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             this.FilterVM.FilterLst.Add(new DateRangeFilterItem("BirthdayRange", 4, false) {
                 DisplayMode = CalendarMode.Month,
                 Title = Lang.txtBirthday,
-                TitleWidth = 60,
+                //TitleWidth = 60,
                 RangeTitle = Lang.txtTo,
                 AllowNull = false,
                 StringFormat = "pStartDate=\"{0}\" pEndDate=\"{1}\""

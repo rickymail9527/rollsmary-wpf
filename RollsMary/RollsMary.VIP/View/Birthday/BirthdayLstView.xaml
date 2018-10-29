@@ -288,17 +288,19 @@
                         <Path Stroke="#FF347BCC" Style="{StaticResource PlusSignPathStyle}" />
                     </Button>
                     <Button
+                        Name="ReportButton"
                         Width="90"
                         Height="26"
                         Margin="10,0"
                         Background="#FF9D61A9"
-                        Style="{StaticResource StandardButtonStyle}">
+                        Style="{StaticResource StandardButtonStyle}"
+                        crm_util:Visual.AncestorName="RootGrid">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="Click">
                                 <crm_util:CallMethodAction MethodName="AddChildren" TargetObject="{Binding Source={x:Static crm_util:Visual.Panel}}">
                                     <crm_util:CallMethodAction.Parameter>
                                         <i:ParameterCollection>
-                                            <i:Parameter Key="parent" Value="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=3}}" />
+                                            <i:Parameter Key="parent" Value="{Binding ElementName=ReportButton, Path=(crm_util:Visual.Ancestor)}" />
                                             <i:Parameter Key="childrenType" Value="{x:Type local:BirthdayReportView}" />
                                         </i:ParameterCollection>
                                     </crm_util:CallMethodAction.Parameter>
@@ -332,9 +334,10 @@
             </DockPanel>
             <!--  Filter  -->
             <ListBox
-                MinHeight="48"
-                DataContext="{Binding FilterVM}"
                 DockPanel.Dock="Top"
+                MinHeight="48"
+                Padding="0"
+                DataContext="{Binding FilterVM}"
                 ItemsSource="{Binding FilterLst, Mode=OneWay}"
                 Style="{StaticResource FilterListStyle}"
                 Visibility="{Binding ElementName=FilterDropDownButton, Path=IsChecked, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -573,7 +576,7 @@
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <DockPanel>
-                                                                        <Button Width="32" Height="32">
+                                                                        <Button Name="GiftImgeButton" Width="32" Height="32" crm_util:Visual.AncestorName="RootGrid">
                                                                             <i:Interaction.Triggers>
                                                                                 <i:EventTrigger EventName="Click">
                                                                                     <i:Interaction.Behaviors>
@@ -589,7 +592,7 @@
                                                                                     <crm_util:CallMethodAction MethodName="AddChildren" TargetObject="{Binding Source={x:Static crm_util:Visual.Panel}}">
                                                                                         <crm_util:CallMethodAction.Parameter>
                                                                                             <i:ParameterCollection>
-                                                                                                <i:Parameter Key="parent" Value="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=6}}" />
+                                                                                                <i:Parameter Key="parent" Value="{Binding ElementName=GiftImgeButton, Path=(crm_util:Visual.Ancestor)}" />
                                                                                                 <i:Parameter Key="childrenType" Value="{x:Type local:GiftImgView}" />
                                                                                                 <i:Parameter Key="parameter" Value="{Binding}" />
                                                                                             </i:ParameterCollection>
@@ -976,7 +979,7 @@
                                                         </GeometryGroup>
                                                     </Path.Data>
                                                     <Path.RenderTransform>
-                                                        <RotateTransform Angle="45"/>
+                                                        <RotateTransform Angle="45" />
                                                     </Path.RenderTransform>
                                                     <Path.Style>
                                                         <Style TargetType="{x:Type Path}">
