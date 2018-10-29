@@ -707,7 +707,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
 
                     //List<SUN_GetAgentPointResult> _resultLst = _webApiInfo.SUN_GetAgentPoint(_rp, ref __errMsg);
-
+                    _dc_api.CommandTimeout = 180;
                     List<SUN_GetAgentPointResult> _resultLst = _dc_api.SUN_GetAgentPoint(_rp.agent_codein, _rp.yearmth).ToList();
 
                     #region OP#11788 需要ROLLBACK 到之前的版本然後 把卡消費的數字*1.25 再扣  20180323
