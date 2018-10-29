@@ -102,6 +102,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             string pPerformanceFlag = __valCollect["pPerformanceFlag"];
             string pRequestFlag = __valCollect["pRequestFlag"];
             string pUsrRid = __valCollect["pUsrRid"];
+            string pExpensesFlag = __valCollect["pExpensesFlag"];
+            string pPreferenceFlag = __valCollect["pPreferenceFlag"];
 
             long _tempid = 0;
             long _usrRid = Int64.TryParse(pUsrRid, out _tempid) ? Convert.ToInt64(pUsrRid) : 0;
@@ -281,11 +283,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 2. 意見/投訴, Sheet: Complaint, Request
                 /*TODO*/
-                GenComplaint(_PrintDate, __excel.Worksheets["Complaint"], LsGetRptMDV4UnFinishedComplaint, LsGetRptMDV4UnFinishedComplaintFollow);
-                __excel.Worksheets["Complaint"].Name = Lang.txtComplain;
+                if (pRequestFlag == "Y") {
+                    GenComplaint(_PrintDate, __excel.Worksheets["Complaint"], LsGetRptMDV4UnFinishedComplaint, LsGetRptMDV4UnFinishedComplaintFollow);
+                    __excel.Worksheets["Complaint"].Name = Lang.txtComplain;
 
-                GenAdvice(_PrintDate, __excel.Worksheets["Request"], GetRptMDV4UnFinishedAdviceLst);
-                __excel.Worksheets["Request"].Name = $"{Lang.txtComment} • {Lang.txtRequest}";
+                    GenAdvice(_PrintDate, __excel.Worksheets["Request"], GetRptMDV4UnFinishedAdviceLst);
+                    __excel.Worksheets["Request"].Name = $"{Lang.txtComment} • {Lang.txtRequest}";
+                }
+
 
                 // 3. 業績+博彩項目, Sheet: Achieve, Chart, Remark: NO CHANGE, add % to Chart only
                 if (pPerformanceFlag == "Y") {
@@ -333,26 +338,31 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 7. 消費記錄, Sheet: ExpPoint_Exp, ExpPoint_Point
                 /*TODO*/
-                GenExpPoint_Exp(_PrintDate, __excel.Worksheets["ExpPoint_Exp"], GetAgentExpensesLst, GetRptMDV4ExpCatRankLst, GetRptMDV4ExpRecordLst);
-                __excel.Worksheets["ExpPoint_Exp"].Name = Lang.txtExpenseRecord;
+                if (pExpensesFlag == "Y") {
+                    GenExpPoint_Exp(_PrintDate, __excel.Worksheets["ExpPoint_Exp"], GetAgentExpensesLst, GetRptMDV4ExpCatRankLst, GetRptMDV4ExpRecordLst);
+                    __excel.Worksheets["ExpPoint_Exp"].Name = Lang.txtExpenseRecord;
 
-                GenExpPoint_Point(_PrintDate, __excel.Worksheets["ExpPoint_Point"], LstMDpoint);
-                __excel.Worksheets["ExpPoint_Point"].Name = Lang.txtPoint;
+                    GenExpPoint_Point(_PrintDate, __excel.Worksheets["ExpPoint_Point"], LstMDpoint);
+                    __excel.Worksheets["ExpPoint_Point"].Name = Lang.txtPoint;
+                }
 
                 // 8. 接觸 + 禮遇, Sheet: Contect, Gift, Remark: 可禮遇金額已有Coding, 在function GenSection2
                 /*TODO*/
-                GenContact(_PrintDate, __excel.Worksheets["Contect"], LsGetRptMDV4Contact);
-                __excel.Worksheets["Contect"].Name = Lang.txtContect;
-                GenGift(_PrintDate, __excel.Worksheets["Gift"], LsGetRptMDV4Gift);
-                __excel.Worksheets["Gift"].Name = Lang.txtCOMP;
-
+                if (pProvideServiceFlag == "Y") {
+                    GenContact(_PrintDate, __excel.Worksheets["Contect"], LsGetRptMDV4Contact);
+                    __excel.Worksheets["Contect"].Name = Lang.txtContect;
+                    GenGift(_PrintDate, __excel.Worksheets["Gift"], LsGetRptMDV4Gift);
+                    __excel.Worksheets["Gift"].Name = Lang.txtCOMP;
+                }
 
                 // 9. 活動(海外團 + 節目 ) + 喜好, Sheet: Act_Int_Activity, Act_Int_Interest_Agent, Act_Int_Interest_Boss, Remark: 喜好已有Coding, 在function GenSection1
                 /*TODO*/
-                GenActivity(_PrintDate, __excel.Worksheets["Act_Int_Activity"], LsGetRptMDV4CorpEvent, LsGetRptMDV4ForeignTour);
-                __excel.Worksheets["Act_Int_Activity"].Name = Lang.txtAbroad + " • " + Lang.wProgramme;
-                GenActInterestAgent(_PrintDate, __excel.Worksheets["Act_Int_Interest_Agent"], LstGetAgentPreferenceAndInterestV2);
-                __excel.Worksheets["Act_Int_Interest_Agent"].Name = Lang.wActivity + " • " + Lang.txtInterest + " • " + Lang.txtAuthIndentityAgent;
+                if (pPreferenceFlag == "Y") {
+                    GenActivity(_PrintDate, __excel.Worksheets["Act_Int_Activity"], LsGetRptMDV4CorpEvent, LsGetRptMDV4ForeignTour);
+                    __excel.Worksheets["Act_Int_Activity"].Name = Lang.txtAbroad + " • " + Lang.wProgramme;
+                    GenActInterestAgent(_PrintDate, __excel.Worksheets["Act_Int_Interest_Agent"], LstGetAgentPreferenceAndInterestV2);
+                    __excel.Worksheets["Act_Int_Interest_Agent"].Name = Lang.wActivity + " • " + Lang.txtInterest + " • " + Lang.txtAuthIndentityAgent;
+                }
 
 
                 SheetHeaderFooter headerFooter = new SheetHeaderFooter();
