@@ -1,8 +1,10 @@
 ﻿using AcsFabric.Data.Helper;
 using Microsoft.International.Converters.TraditionalChineseToSimplifiedConverter;
+using Newtonsoft.Json;
 using RollsMary.Data.DataContext;
 using RollsMary.Data.DataContext.CRMDataContext;
 using RollsMary.Data.DataContext.SMSContext;
+using RollsMary.Data.Extend.SMS;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
@@ -265,6 +267,8 @@ namespace RollsMary.Data.Infos.SMS {
             List<string> _rtnStrList = new List<string>();
             List<RollsMary.Share.Models.SMS.SMSResultModel> _rtnSMSList = new List<RollsMary.Share.Models.SMS.SMSResultModel>();
             RollsMary.Share.Models.SMS.SMSResultModel _SMSResultModel = new Share.Models.SMS.SMSResultModel();
+            SMSRecoveryBaseModel _RecModel = null;
+            SetTransferSMSRt orgRt = pRt;
             try {
                 using (SMSEngineCore _se = new SMSEngineCore()) {
                     using (SMSDataContext _dc = new SMSDataContext(connectionString)) {
@@ -2429,24 +2433,59 @@ namespace RollsMary.Data.Infos.SMS {
                             #endregion
                             case SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2:
                                 #region SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 
+
+                                var _thisWinLoss = new GetSMSCustWinLossTripResult();
+
+                                if (string.IsNullOrEmpty(pRt.pSMSRecoveryModel?.wJsonContent)) { // Normal Flow
+                                    _CustWinLossTripLst = _dc.GetSMSCustWinLossTrip(pRt.pRowID, pRt.pTripTableName, ref _TripRid).ToList();
+                                    if (_CustWinLossTripLst == null || _CustWinLossTripLst.Count == 0) {
+                                        return _rtnSMSList;
+                                    }
+
+                                    _SMSAgentAuthBoss = _dc.GetSMSAgentAuth_BOSS(pRt.pRowID, "MDBOSS", pRt.pTripTableName == "eCustWinLossTran" ? "PLACE" : "MDCONTACT").ToList();
+
+                                    _thisWinLoss = _CustWinLossTripLst.Where(m => m.RowID == pRt.pRowID).FirstOrDefault();
+
+                                    _ExpCategoryTripLst = _dc.GetSMSExpCategoryTrip(_thisWinLoss.wAgentCodeIn, _thisWinLoss.wTripStartDateTime, _thisWinLoss.wTripEndDateTime).ToList();
+                                    _MDContactNotesTripLst = _dc.GetSMSMDContactNotesTrip(_thisWinLoss.wAgentCodeIn, _thisWinLoss.wTripStartDateTime, _thisWinLoss.wTripEndDateTime, _TripRid).ToList();
+                                    _CustWinLossRemarkLst = _dc.GetSMSCustWinLossRemark(pRt.pRowID).ToList();
+                                    _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType, _thisWinLoss.RowID, "", "", "N").ToList();
+
+                                    // Prepare Recovery Model
+                                    _RecModel = new SMSWinLossTripRecoveryModel() {
+                                        CustWinLossTripLst = _CustWinLossTripLst,
+                                        SMSAgentAuthBoss = _SMSAgentAuthBoss,
+                                        ExpCategoryTripLst = _ExpCategoryTripLst,
+                                        MDContactNotesTripLst = _MDContactNotesTripLst,
+                                        CustWinLossRemarkLst = _CustWinLossRemarkLst,
+                                        SMSAgentFollow = _SMSAgentFollow
+                                    };
+
+                                } else { // Recovery Flow
+                                    SMSWinLossTripRecoveryModel model = JsonConvert.DeserializeObject<SMSWinLossTripRecoveryModel>(pRt.pSMSRecoveryModel.wJsonContent);
+
+                                    _CustWinLossTripLst = model.CustWinLossTripLst;
+                                    _SMSAgentAuthBoss = model.SMSAgentAuthBoss;
+                                    _ExpCategoryTripLst = model.ExpCategoryTripLst;
+                                    _MDContactNotesTripLst = model.MDContactNotesTripLst;
+                                    _CustWinLossRemarkLst = model.CustWinLossRemarkLst;
+                                    _SMSAgentFollow = model.SMSAgentFollow;
+
+                                    _thisWinLoss = _CustWinLossTripLst.Where(m => m.RowID == pRt.pRowID).FirstOrDefault();
+                                }
+
                                 if (string.IsNullOrEmpty(pRt.pCageCName)) {
                                     List<GetCageByCompNoLstResult> _cageByCompNoDataLst = _dc.GetCageByCompNoLst(pRt.pCompNo).Where(s => s.wCageCodeIn == pRt.pCageCodeIn).ToList();
-                                    if (_cageByCompNoDataLst.Count() > 0) {
+                                    if (_cageByCompNoDataLst.Count > 0) {
                                         pRt.pCageCName = _cageByCompNoDataLst.FirstOrDefault().wCName;
                                         pRt.pCageEName = _cageByCompNoDataLst.FirstOrDefault().wEName;
                                     }
                                 }
-                                _CustWinLossTripLst = _dc.GetSMSCustWinLossTrip(pRt.pRowID, pRt.pTripTableName, ref _TripRid).ToList();
-                                _SMSAgentAuthBoss = _dc.GetSMSAgentAuth_BOSS(pRt.pRowID, "MDBOSS", pRt.pTripTableName == "eCustWinLossTran" ? "PLACE" : "MDCONTACT").ToList();
-
-                                var _thisWinLoss = _CustWinLossTripLst.Where(m => m.RowID == pRt.pRowID).FirstOrDefault();
 
                                 //_CustWinLoss.wAgentLine = _dc.GetAgentShareGrp(pRt.pAgentCodeIn).FirstOrDefault().wAgentLine;
                                 //_WLTripHeader = _CustWinLossTripLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossTripModel>()).FirstOrDefault();
                                 _WLTripHeader = _thisWinLoss.CastWithPropertyNames<Share.Models.SMS.SMSWinLossTripModel>();
 
-                                _ExpCategoryTripLst = _dc.GetSMSExpCategoryTrip(_WLTripHeader.wAgentCodeIn, _WLTripHeader.wTripStartDateTime, _WLTripHeader.wTripEndDateTime).ToList();
-                                _MDContactNotesTripLst = _dc.GetSMSMDContactNotesTrip(_WLTripHeader.wAgentCodeIn, _WLTripHeader.wTripStartDateTime, _WLTripHeader.wTripEndDateTime, _TripRid).ToList();
 
                                 if (!string.IsNullOrEmpty(pRt.pAgentCodeIn))
                                     _WLTripHeader.wAgentCodeIn = pRt.pAgentCodeIn;
@@ -2482,7 +2521,12 @@ namespace RollsMary.Data.Infos.SMS {
                                         _WLTripHeader.wMDContactNotesRemarkLst.Add(_item.wOnSiteRemark);
                                 }
 
-                                _CustWinLossRemarkLst = _dc.GetSMSCustWinLossRemark(pRt.pRowID).ToList();
+
+                                /**For Exception Testing**/
+                                //int z = 0;
+                                //var a = 1 / z;
+
+
                                 newCapitalStr = "";
                                 newLeaveStr = "";
                                 //foreach (GetSMSCustWinLossRemarkResult custWinLossRemark in _CustWinLossRemarkLst) {
@@ -2513,13 +2557,11 @@ namespace RollsMary.Data.Infos.SMS {
                                 _WLTripHeader.wCheckInCount_O = _WLTripHeader.wDataList.Count(m => m.wStatus == "O");
                                 _WLTripHeader.wCheckInCount_C = _WLTripHeader.wDataList.Count(m => m.wStatus == "C");
 
-                                //_WLTripHeader.wLatestStatus = _WLTripHeader.wDataList.Where(m => m.wRelateCustWLTranRID == _thisWinLoss.wRelateCustWLTranRID).Select(s => s.wStatus).FirstOrDefault() ?? "";
 
                                 _WLTripHeader.wDataList.RemoveAll(s => s.RowID != pRt.pRowID);
 
-                                //_WLTripHeader.wDataList = _CustWinLossTripLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossTripModel>()).ToList();
-                                foreach (SMSWinLossTripModel data in _WLTripHeader.wDataList) {
-                                    _CustWinLossRemarkLst = _dc.GetSMSCustWinLossRemark(data.RowID).ToList();
+                                foreach (SMSWinLossTripModel data in _WLTripHeader.wDataList) { // There is only one record in the list
+                                    //_CustWinLossRemarkLst = _dc.GetSMSCustWinLossRemark(data.RowID).ToList();
                                     newCapitalStr = "";
                                     newLeaveStr = "";
                                     foreach (GetSMSCustWinLossRemarkResult custWinLossRemark in _CustWinLossRemarkLst) {
@@ -2532,8 +2574,6 @@ namespace RollsMary.Data.Infos.SMS {
                                     data.wCapitalRemark = newCapitalStr;
                                     data.wLeaveRemark = newLeaveStr;
                                 }
-
-                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), _WLTripHeader.RowID, "", "", "N").ToList();
 
                                 _WLTripHeader.wLatestStatus = _WLTripLatest.wStatus;
 
@@ -3661,7 +3701,8 @@ namespace RollsMary.Data.Infos.SMS {
                 }
 
                 AcsUtils.WriteEvtLog("SMSInfo", new Exception(pRt.pRowID + " " + pRt.pSMSType.ToString() + " " + _ex.Message + " " + pMsg));
-
+                if (orgRt.pSMSRecoveryModel == null)
+                    SetSMSRecoveryModel(orgRt, _RecModel, orgRt.pRowID, orgRt.pSMSType);
                 throw new Exception(_ex.Message);
             }
         }
@@ -4280,13 +4321,19 @@ namespace RollsMary.Data.Infos.SMS {
             try {
                 using (SMSDataContext _dc = new SMSDataContext(connectionString)) {
                     string _emailTo = string.Empty;
-                    string _emailSubject = string.Empty;
-                    string _emailBody = string.Empty;
+                    string _emailSubject = "EMAIL_FAILSMS";
+                    string _msgBody = string.Empty;
+                    string _smsTo = string.Empty;
+                    int? pErrCode = null;
 
-                    _emailBody = pRowID + " " + pSMSType + " " + pMessage;
+                    _msgBody = pRowID + " " + pSMSType + " " + pMessage;
 
                     _emailTo = _dc.GetSysTable_ByItemCode_SMS("EMAIL_FAILSMS").Select(s => s.wValue).FirstOrDefault();
-                    _dc.SetSendEmail(_emailTo, _emailSubject, _emailBody);
+                    _smsTo = _dc.GetSysTable_ByItemCode_SMS("SMS_FAILSMS").Select(s => s.wValue).FirstOrDefault();
+
+                    _dc.SetSendEmail(_emailTo, _emailSubject, _msgBody);
+
+                    _dc.SetSendSysSMS(_smsTo, "SMS_FAIL", _msgBody);
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
@@ -6912,6 +6959,58 @@ namespace RollsMary.Data.Infos.SMS {
                 throw new Exception(_ex.Message);
             }
             return _result;
+        }
+
+        private string SetSMSRecoveryModel(SetTransferSMSRt request, SMSRecoveryBaseModel model, long referRid = 0, string smsType = "") {
+            int? pErrCode = 0;
+            string pMsg = string.Empty;
+
+            SetSMSRecoveryRt pRt = new SetSMSRecoveryRt();
+            List<GetSMSRecoveryResult> setLst = new List<GetSMSRecoveryResult>();
+
+            string jsonRequest = JsonConvert.SerializeObject(request);
+            string jsonContent = JsonConvert.SerializeObject(model);
+
+            GetSMSRecoveryResult data = new GetSMSRecoveryResult() {
+                RowID = 0,
+                wJsonRequest = jsonRequest,
+                wJsonContent = jsonContent,
+                wReferRid = referRid,
+                wType = smsType,
+                wIsRecovered = 'N',
+                wCurDateTime = DateTime.UtcNow.AddHours(8),
+                wRecoverDateTime = null,
+                RecordState = "I"
+            };
+
+            setLst.Add(data);
+
+            pRt.pData = setLst;
+
+            return SetSMSRecovery(pRt, ref pErrCode, ref pMsg);
+
+        }
+
+        public string SetSMSRecovery(SetSMSRecoveryRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetSMSRecoveryResult> _rtnLst = null;
+
+            try {
+                using (SMSDataContext _dc = new SMSDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetSMSRecoveryResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetSMSRecovery(pXML, 99, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetSMSRecovery", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
     }
 }

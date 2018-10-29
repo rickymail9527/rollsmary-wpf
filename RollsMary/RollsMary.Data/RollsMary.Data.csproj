@@ -628,12 +628,15 @@
     <Compile Include="Extend\SMS\GetSMSPickupDropOffBookingResult.cs" />
     <Compile Include="Extend\SMS\GetSMSRestaurantBookingResult.cs" />
     <Compile Include="Extend\SMS\GetSMSRoomBookingResult.cs" />
+    <Compile Include="Extend\SMS\GetSMSRecoveryResult.cs" />
     <Compile Include="Extend\SMS\GetSMSShowBookingResult.cs" />
     <Compile Include="Extend\SMS\GetSMSTourGuideBookingResult.cs" />
     <Compile Include="Extend\SMS\GetSMSVisaBookingResult.cs" />
     <Compile Include="Extend\SMS\GetTelbCustomer_ByRowIDResult.cs" />
     <Compile Include="Extend\SMS\GetSMSChipResult.cs" />
     <Compile Include="Extend\SMS\GetSMSIOUResult.cs" />
+    <Compile Include="Extend\SMS\SMSRecoveryBaseModel.cs" />
+    <Compile Include="Extend\SMS\SMSWinLossTripRecoveryModel.cs" />
     <Compile Include="Extend\Store\GetCapitalTran_ByAgent_FreezeResult.cs" />
     <Compile Include="Extend\Store\GetCapitalTran_ByAgent_GroupMResult.cs" />
     <Compile Include="Extend\Store\GetIVRActionVerifyRequestDtlByRid_StoreResult.cs" />
@@ -1735,6 +1738,7 @@
     <Compile Include="RequestModels\Marketing\GetKPIReturnMCommSetRt.cs" />
     <Compile Include="RequestModels\Master\GetCompanyGPSLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPICommSetRt.cs" />
+    <Compile Include="RequestModels\Master\GetSMSRecoveryRt.cs" />
     <Compile Include="RequestModels\PitPad\CheckCustWinLossSeatRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentByAgentCodeUCRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentByKeyRt.cs" />
@@ -1807,6 +1811,7 @@
     <Compile Include="RequestModels\Settlement\GetSettleInstant_ChipTranGuidRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleTranMthForOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\SMS\GetSMSPurchase_ReminderRt.cs" />
+    <Compile Include="RequestModels\SMS\SetSMSRecoveryRt.cs" />
     <Compile Include="RequestModels\Store\CheckAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Store\GetAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRt.cs" />

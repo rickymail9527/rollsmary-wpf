@@ -116,7 +116,7 @@ namespace RollsMary.Wcf.Services {
             try {
                 SMSInfo _info = new SMSInfo();
                 if (pRt.pSMSDb == Share.Global.Constants.SMSDb.OPERATE) {
-                   // _rp.wData = _info.SetTransferSMS_Operate(pRt, ref _msg);
+                    // _rp.wData = _info.SetTransferSMS_Operate(pRt, ref _msg);
                 } else {
                     _rp.wData = _info.SetTransferSMS(pRt, ref _msg);
                 }
@@ -137,7 +137,7 @@ namespace RollsMary.Wcf.Services {
             try {
                 SMSInfo _info = new SMSInfo();
                 _rp.wData = _info.SetTransferSMSCRM(pRt, ref _msg);
-            
+
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
@@ -173,6 +173,19 @@ namespace RollsMary.Wcf.Services {
             } catch (Exception _ex) {
                 _msg = _msg + " " + _ex.Message;
             }
+        }
+
+        public string SetSMSRecovery(SetSMSRecoveryRt pRt) {
+            string _rtnList = string.Empty;
+            int? pErrCode = 0;
+            string _msg = string.Empty;
+            try {
+                SMSInfo _info = new SMSInfo();
+                _rtnList = _info.SetSMSRecovery(pRt, ref pErrCode, ref _msg);
+            } catch (Exception _ex) {
+                _rtnList = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rtnList;
         }
     }
 }

@@ -508,5 +508,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetServiceCounterGPSLst")]
         GetCompanyGPSLstRp GetCompanyGPSLst(GetCompanyGPSLstRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSMSRecovery")]
+        GetSMSRecoveryRp GetSMSRecovery(GetSMSRecoveryRt pRt);
+
     }
 }

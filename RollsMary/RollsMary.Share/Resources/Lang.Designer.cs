@@ -34448,6 +34448,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 已恢復.
+        /// </summary>
+        public static string txtIsRecovered {
+            get {
+                return ResourceManager.GetString("txtIsRecovered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 資深戶口 - 是/否 :.
         /// </summary>
         public static string txtIsSeniorAC {
@@ -69580,6 +69589,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSMSENQUIRY_Core {
             get {
                 return ResourceManager.GetString("typeSMSENQUIRY_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SMS恢復及重發.
+        /// </summary>
+        public static string typeSMSRECOVERYLST_Core {
+            get {
+                return ResourceManager.GetString("typeSMSRECOVERYLST_Core", resourceCulture);
             }
         }
         
