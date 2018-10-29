@@ -1227,7 +1227,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public AgentSpecDiffCommDetailByTypeLst GetAgentSpecDiffCommDetailByType(string pData) {
             AgentSpecDiffCommDetailByTypeLst _rtn = new AgentSpecDiffCommDetailByTypeLst();
             List<AgentSpecDiffCommDetailByType> _list = new List<AgentSpecDiffCommDetailByType>();
-            bool _isValid = false;
+            //OP#21934 API [一熊API] M特批佣金差額和明細Details
+            bool _isValid = true;
             try {
                 SUN_GetAgentSpecDiffCommDetailByTypeRt _rt = JsonConvert.DeserializeObject<SUN_GetAgentSpecDiffCommDetailByTypeRt>(pData);
 
