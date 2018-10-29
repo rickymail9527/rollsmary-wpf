@@ -4333,7 +4333,7 @@ namespace RollsMary.Data.Infos.SMS {
 
                     _dc.SetSendEmail(_emailTo, _emailSubject, _msgBody);
 
-                    _dc.SetSendSysSMS(_smsTo, "SMS_FAIL", _msgBody, ref pErrCode, ref pMsg);
+                    _dc.SetSendSysSMS(_smsTo, "SMS_FAIL", _msgBody);
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;

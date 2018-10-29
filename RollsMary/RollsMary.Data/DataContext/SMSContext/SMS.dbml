@@ -2631,12 +2631,12 @@
     <Parameter Name="sMessage" Type="System.String" DbType="NVarChar(MAX)" />
     <Return Type="System.Int32" />
   </Function>
-  <Function Name="spa.SetSendSysSMS" Method="SetSendSysSMS" IsComposable="true">
+  <Function Name="spa.SetSendSysSMS" Method="SetSendSysSMS">
     <Parameter Name="pRecipients" Type="System.String" DbType="VarChar(200)" />
     <Parameter Name="sSubject" Type="System.String" DbType="NVarChar(255)" />
     <Parameter Name="pMessage" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <Return Type="object" />
+    <ElementType Name="SetSendSysSMSResult">
+      <Column Name="wErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
   </Function>
 </Database>

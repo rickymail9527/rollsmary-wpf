@@ -703,13 +703,11 @@ namespace RollsMary.Data.DataContext.SMSContext
 			return ((int)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetSendSysSMS", IsComposable=true)]
-		public object SetSendSysSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(200)")] string pRecipients, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(255)")] string sSubject, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pMessage, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetSendSysSMS")]
+		public ISingleResult<SetSendSysSMSResult> SetSendSysSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(200)")] string pRecipients, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(255)")] string sSubject, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pMessage)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRecipients, sSubject, pMessage, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
-			pErrMsg = ((string)(result.GetParameterValue(4)));
-			return ((object)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRecipients, sSubject, pMessage);
+			return ((ISingleResult<SetSendSysSMSResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -38684,6 +38682,32 @@ namespace RollsMary.Data.DataContext.SMSContext
 				if ((this._wMthInterestAmtStr != value))
 				{
 					this._wMthInterestAmtStr = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetSendSysSMSResult
+	{
+		
+		private System.Nullable<int> _wErrCode;
+		
+		public SetSendSysSMSResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wErrCode", DbType="Int")]
+		public System.Nullable<int> wErrCode
+		{
+			get
+			{
+				return this._wErrCode;
+			}
+			set
+			{
+				if ((this._wErrCode != value))
+				{
+					this._wErrCode = value;
 				}
 			}
 		}
