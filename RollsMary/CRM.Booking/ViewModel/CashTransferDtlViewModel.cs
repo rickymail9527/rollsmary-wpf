@@ -1638,7 +1638,7 @@ namespace CRM.Booking.ViewModel {
                 GetCashTransferInAgentLstRp _u = __repository.GetCashTransferInAgentLst();
                 if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
                     foreach (var result in _u.wLst)
-                        __lst.Add(new Option { Title = result.wAgentCode, Key = result.wAgentCodeIn });
+                        __lst.Add(new Option { Title = result.wAgentCode_Old, Key = result.wAgentCodeIn });
                 }
                 InAgentLst = __lst;
             } catch (Exception _ex) {

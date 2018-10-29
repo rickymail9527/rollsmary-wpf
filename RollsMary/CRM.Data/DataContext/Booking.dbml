@@ -2391,12 +2391,6 @@
       <Column Name="wAgentIdentity" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetCashTransferInAgentLst" Method="GetCashTransferInAgentLst">
-    <ElementType Name="GetCashTransferInAgentLstResult">
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetDeptRoomRequestHotelLst" Method="GetDeptRoomRequestHotelLst">
     <Parameter Name="pDeptCd" Type="System.String" DbType="VarChar(20)" />
     <Parameter Name="pRegionCd" Type="System.String" DbType="VarChar(20)" />
@@ -6381,6 +6375,13 @@
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wIsDestination" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCashTransferInAgentLst" Method="GetCashTransferInAgentLst">
+    <ElementType Name="GetCashTransferInAgentLstResult">
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
