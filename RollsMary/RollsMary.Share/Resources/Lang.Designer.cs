@@ -38435,6 +38435,87 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 借貸 + 資金分佈 (資金流).
+        /// </summary>
+        public static string txtMDV4Assets {
+            get {
+                return ResourceManager.GetString("txtMDV4Assets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 入場資訊.
+        /// </summary>
+        public static string txtMDV4CheckIn {
+            get {
+                return ResourceManager.GetString("txtMDV4CheckIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 批額 + 批額歷史 + 佣金條件.
+        /// </summary>
+        public static string txtMDV4Credit {
+            get {
+                return ResourceManager.GetString("txtMDV4Credit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 消費記錄.
+        /// </summary>
+        public static string txtMDV4Expenses {
+            get {
+                return ResourceManager.GetString("txtMDV4Expenses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 業績+博彩項目.
+        /// </summary>
+        public static string txtMDV4Performance {
+            get {
+                return ResourceManager.GetString("txtMDV4Performance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 活動(海外團 + 節目 ) + 喜好.
+        /// </summary>
+        public static string txtMDV4Preference {
+            get {
+                return ResourceManager.GetString("txtMDV4Preference", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 身份 / 客戶背景資料.
+        /// </summary>
+        public static string txtMDV4Profile {
+            get {
+                return ResourceManager.GetString("txtMDV4Profile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 接觸 + 禮遇.
+        /// </summary>
+        public static string txtMDV4ProvideService {
+            get {
+                return ResourceManager.GetString("txtMDV4ProvideService", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 意見/投訴.
+        /// </summary>
+        public static string txtMDV4Request {
+            get {
+                return ResourceManager.GetString("txtMDV4Request", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本戶連下線數據.
         /// </summary>
         public static string txtMDWinlossData {

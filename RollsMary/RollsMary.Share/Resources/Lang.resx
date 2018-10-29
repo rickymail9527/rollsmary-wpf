@@ -29476,4 +29476,31 @@
   <data name="txtSolve" xml:space="preserve">
     <value>解決</value>
   </data>
+  <data name="txtMDV4Profile" xml:space="preserve">
+    <value>身份 / 客戶背景資料</value>
+  </data>
+  <data name="txtMDV4ProvideService" xml:space="preserve">
+    <value>接觸 + 禮遇</value>
+  </data>
+  <data name="txtMDV4Credit" xml:space="preserve">
+    <value>批額 + 批額歷史 + 佣金條件</value>
+  </data>
+  <data name="txtMDV4Assets" xml:space="preserve">
+    <value>借貸 + 資金分佈 (資金流)</value>
+  </data>
+  <data name="txtMDV4Performance" xml:space="preserve">
+    <value>業績+博彩項目</value>
+  </data>
+  <data name="txtMDV4Request" xml:space="preserve">
+    <value>意見/投訴</value>
+  </data>
+  <data name="txtMDV4CheckIn" xml:space="preserve">
+    <value>入場資訊</value>
+  </data>
+  <data name="txtMDV4Expenses" xml:space="preserve">
+    <value>消費記錄</value>
+  </data>
+  <data name="txtMDV4Preference" xml:space="preserve">
+    <value>活動(海外團 + 節目 ) + 喜好</value>
+  </data>
 </root>
