@@ -334,10 +334,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 // 7. 消費記錄, Sheet: ExpPoint_Exp, ExpPoint_Point
                 /*TODO*/
                 GenExpPoint_Exp(_PrintDate, __excel.Worksheets["ExpPoint_Exp"], GetAgentExpensesLst, GetRptMDV4ExpCatRankLst, GetRptMDV4ExpRecordLst);
-                __excel.Worksheets["ExpPoint_Exp"].Name = $"{Lang.txtExpenseRecord} • {Lang.txtPoint}";
+                __excel.Worksheets["ExpPoint_Exp"].Name = Lang.txtExpenseRecord;
 
                 GenExpPoint_Point(_PrintDate, __excel.Worksheets["ExpPoint_Point"], LstMDpoint);
-                //__excel.Worksheets["ExpPoint_Point"].Name = $"{Lang.txtExpenseRecord} • {Lang.txtPoint}";
+                __excel.Worksheets["ExpPoint_Point"].Name = Lang.txtPoint;
 
                 // 8. 接觸 + 禮遇, Sheet: Contect, Gift, Remark: 可禮遇金額已有Coding, 在function GenSection2
                 /*TODO*/
@@ -4136,11 +4136,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             #region 大標題
             FormatFreeStyle(_ws, "A", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, 560, HorizontalAlignmentStyle.Center, true, "AH", pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
-            FormatFreeStyle(_ws, "A", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, 560, HorizontalAlignmentStyle.Center, false, "", true, 1, 5, pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
-            FormatFreeStyle(_ws, "AC", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, 320, HorizontalAlignmentStyle.Right, false, "", true, 28, 32, IsWrapText: true, pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
-            FormatFreeStyle(_ws, "G", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, 560, HorizontalAlignmentStyle.Center, false, "", true, 6, 27, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
-            _ws.Rows[_row].Cells["G"].Value = $"{Lang.txtExpenseRecord} • {Lang.txtPoint}";
-            _ws.Rows[_row].Cells["AC"].Value = $"{(string.IsNullOrWhiteSpace(pUpdBy) ? string.Empty : $"{pUpdBy}{Environment.NewLine}")}{pPrintDate}";
+            FormatFreeStyle(_ws, "A", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, 560, HorizontalAlignmentStyle.Center, false, "", true, 1, 6, pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
+            FormatFreeStyle(_ws, "AB", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, 320, HorizontalAlignmentStyle.Right, false, "", true, 27, 32, IsWrapText: true, pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
+            FormatFreeStyle(_ws, "H", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, 560, HorizontalAlignmentStyle.Center, false, "", true, 7, 26, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
+            _ws.Rows[_row].Cells["H"].Value = $"{Lang.txtExpenseRecord} • {Lang.txtPoint}";
+            _ws.Rows[_row].Cells["AB"].Value = $"{(string.IsNullOrWhiteSpace(pUpdBy) ? string.Empty : $"{pUpdBy}{Environment.NewLine}")}{pPrintDate}";
             _ws.Rows[_row].SetHeight(_mainTitleHeight, LengthUnit.Pixel);
             #endregion
 
@@ -4487,47 +4487,54 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             var _subTitleHeight = 56;
             var _contentHeiht = 48;
 
+            // 總餘額積分
+            var _remain = "SHARE_POINT_REMAIN";
+            // 永利餘額積分
+            var _wyremain = "NON_SHARE_REMAIN";
+            // 本月到期
+            var _expire = new[] { "CUR_SHARE_REMAIN", "CUR_TELB_REMAIN", "CUR_MONTH_REMAIN" };
+
             // 港幣
-            var _HKDTitle = Lang.txtHKD;
-            var _HKDAmt = pGetAgentPointExpLst.Where(item => item.wType.EndsWith("REMAIN") && item.wCurrCode == "HKD").Sum(item => item.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
-            var _HKDExpAmt = pGetAgentPointExpLst.Where(item => item.wType.EndsWith("EXP") && item.wCurrCode == "HKD").Sum(item => item.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            var _HKDTitle = $"{Lang.global_New}{Lang.txtHKD}";
+            var _HKDRemainAmt = pGetAgentPointExpLst.Where(item => item.wType == _remain && item.wCurrCode == "HKD").Sum(item => item.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            var _HKDExpireAmt = pGetAgentPointExpLst.Where(item => _expire.Contains(item.wType) && item.wCurrCode == "HKD").Sum(item => item.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
             // 永利積分餘額 只有港幣
-            var _WYHKDAmt = pGetAgentPointExpLst.Where(item => item.wType.EndsWith("REMAIN") && item.wCurrCode == "HKD").Sum(item => item.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
-            var _WYHKDExpAmt = "0";
+            var _WYHKDRemainAmt = pGetAgentPointExpLst.Where(item => item.wType == _wyremain && item.wCurrCode == "HKD").Sum(item => item.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            var _WYHKDExpireExpAmt = "0";
             // 人民幣
             var _CNYTitle = Lang.txtCNY;
-            var _CNYAmt = pGetAgentPointExpLst.Where(item => item.wType.EndsWith("REMAIN") && item.wCurrCode == "CNY").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
-            var _CNYExpAmt = pGetAgentPointExpLst.Where(item => item.wType.EndsWith("EXP") && item.wCurrCode == "CNY").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            var _CNYRemainAmt = pGetAgentPointExpLst.Where(item => item.wType == _remain && item.wCurrCode == "CNY").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            var _CNYExpireAmt = pGetAgentPointExpLst.Where(item => _expire.Contains(item.wType) && item.wCurrCode == "CNY").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
             // 美金
             var _USDTitle = Lang.txtUSD;
-            var _USDAmt = pGetAgentPointExpLst.Where(item => item.wType.EndsWith("REMAIN") && item.wCurrCode == "USD").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
-            var _USDExpAmt = pGetAgentPointExpLst.Where(item => item.wType.EndsWith("EXP") && item.wCurrCode == "USD").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            var _USDRemainAmt = pGetAgentPointExpLst.Where(item => item.wType == _remain && item.wCurrCode == "USD").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            var _USDExpireAmt = pGetAgentPointExpLst.Where(item => _expire.Contains(item.wType) && item.wCurrCode == "USD").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
             // 澳元
             var _AUDTitle = Lang.txtAUD;
-            var _AUDAmt = pGetAgentPointExpLst.Where(item => item.wType.EndsWith("REMAIN") && item.wCurrCode == "AUD").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
-            var _AUDExpAmt = pGetAgentPointExpLst.Where(item => item.wType.EndsWith("EXP") && item.wCurrCode == "AUD").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            var _AUDRemainAmt = pGetAgentPointExpLst.Where(item => item.wType == _remain && item.wCurrCode == "AUD").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            var _AUDExpireAmt = pGetAgentPointExpLst.Where(item => _expire.Contains(item.wType) && item.wCurrCode == "AUD").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
             // 披索
             var _PHPTitle = Lang.txtPHP;
-            var _PHPAmt = pGetAgentPointExpLst.Where(item => item.wType.EndsWith("REMAIN") && item.wCurrCode == "PHP").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
-            var _PHPExpAmt = pGetAgentPointExpLst.Where(item => item.wType.EndsWith("EXP") && item.wCurrCode == "PHP").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            var _PHPRemainAmt = pGetAgentPointExpLst.Where(item => item.wType == _remain && item.wCurrCode == "PHP").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            var _PHPExpireAmt = pGetAgentPointExpLst.Where(item => _expire.Contains(item.wType) && item.wCurrCode == "PHP").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
             // 新台幣
             var _TWDTitle = Lang.txtTWD;
-            var _TWDAmt = pGetAgentPointExpLst.Where(item => item.wType.EndsWith("REMAIN") && item.wCurrCode == "TWD").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
-            var _TWDExpAmt = pGetAgentPointExpLst.Where(item => item.wType.EndsWith("EXP") && item.wCurrCode == "TWD").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            var _TWDRemainAmt = pGetAgentPointExpLst.Where(item => item.wType == _remain && item.wCurrCode == "TWD").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            var _TWDExpireAmt = pGetAgentPointExpLst.Where(item => _expire.Contains(item.wType) && item.wCurrCode == "TWD").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
             // 韓幣
             var _KRWTitle = Lang.type_CounterChipCode_KRW;
-            var _KRWAmt = pGetAgentPointExpLst.Where(item => item.wType.EndsWith("REMAIN") && item.wCurrCode == "KRW").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
-            var _KRWExpAmt = pGetAgentPointExpLst.Where(item => item.wType.EndsWith("EXP") && item.wCurrCode == "KRW").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            var _KRWRemainAmt = pGetAgentPointExpLst.Where(item => item.wType == _remain && item.wCurrCode == "KRW").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            var _KRWExpireAmt = pGetAgentPointExpLst.Where(item => _expire.Contains(item.wType) && item.wCurrCode == "KRW").Sum(x => x.wAmount_Share ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
 
             _ws.ViewOptions.ShowGridLines = false;
 
             #region 大標題
             FormatFreeStyle(_ws, "A", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, 560, HorizontalAlignmentStyle.Center, true, "AH", pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
-            FormatFreeStyle(_ws, "A", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, 560, HorizontalAlignmentStyle.Center, false, "", true, 1, 5, pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
-            FormatFreeStyle(_ws, "AC", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, 320, HorizontalAlignmentStyle.Right, false, "", true, 28, 32, IsWrapText: true, pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
-            FormatFreeStyle(_ws, "G", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, 560, HorizontalAlignmentStyle.Center, false, "", true, 6, 27, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
-            _ws.Rows[_row].Cells["G"].Value = $"{Lang.txtExpenseRecord} • {Lang.txtPoint}";
-            _ws.Rows[_row].Cells["AC"].Value = $"{(string.IsNullOrWhiteSpace(pUpdBy) ? string.Empty : $"{pUpdBy}{Environment.NewLine}")}{pPrintDate}";
+            FormatFreeStyle(_ws, "A", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, 560, HorizontalAlignmentStyle.Center, false, "", true, 1, 6, pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
+            FormatFreeStyle(_ws, "AB", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, 320, HorizontalAlignmentStyle.Right, false, "", true, 27, 32, IsWrapText: true, pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
+            FormatFreeStyle(_ws, "H", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, 560, HorizontalAlignmentStyle.Center, false, "", true, 7, 26, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
+            _ws.Rows[_row].Cells["H"].Value = $"{Lang.txtExpenseRecord} • {Lang.txtPoint}";
+            _ws.Rows[_row].Cells["AB"].Value = $"{(string.IsNullOrWhiteSpace(pUpdBy) ? string.Empty : $"{pUpdBy}{Environment.NewLine}")}{pPrintDate}";
             _ws.Rows[_row].SetHeight(_mainTitleHeight, LengthUnit.Pixel);
             #endregion
 
@@ -4553,9 +4560,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "S", _row, Color.White, Color.White, _bodyTitleForground, 360, HorizontalAlignmentStyle.Left, false, "", true, 17, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
             FormatFreeStyle(_ws, "U", _row, Color.White, Color.White, _bodyContentForground, 360, HorizontalAlignmentStyle.Left, false, "", true, 19, 30, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
             _ws.Rows[_row].Cells["D"].Value = _HKDTitle;
-            _ws.Rows[_row].Cells["F"].Value = $"{_HKDAmt}{(_HKDExpAmt == "0" ? string.Empty : $"（{_HKDExpAmt}）")}";
+            _ws.Rows[_row].Cells["F"].Value = $"{_HKDRemainAmt}{(_HKDExpireAmt == "0" ? string.Empty : $"（{_HKDExpireAmt}）")}";
             _ws.Rows[_row].Cells["S"].Value = _CNYTitle;
-            _ws.Rows[_row].Cells["U"].Value = $"{_CNYAmt}{(_CNYExpAmt == "0" ? string.Empty : $"（{_CNYExpAmt}）")}";
+            _ws.Rows[_row].Cells["U"].Value = $"{_CNYRemainAmt}{(_CNYExpireAmt == "0" ? string.Empty : $"（{_CNYExpireAmt}）")}";
             _ws.Rows[_row].SetHeight(_contentHeiht, LengthUnit.Pixel);
 
             // 美金、澳元
@@ -4566,9 +4573,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "S", _row, Color.White, Color.White, _bodyTitleForground, 360, HorizontalAlignmentStyle.Left, false, "", true, 17, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
             FormatFreeStyle(_ws, "U", _row, Color.White, Color.White, _bodyContentForground, 360, HorizontalAlignmentStyle.Left, false, "", true, 19, 30, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
             _ws.Rows[_row].Cells["D"].Value = _USDTitle;
-            _ws.Rows[_row].Cells["F"].Value = $"{_USDAmt}{(_USDExpAmt == "0" ? string.Empty : $"（{_USDExpAmt}）")}";
+            _ws.Rows[_row].Cells["F"].Value = $"{_USDRemainAmt}{(_USDExpireAmt == "0" ? string.Empty : $"（{_USDExpireAmt}）")}";
             _ws.Rows[_row].Cells["S"].Value = _AUDTitle;
-            _ws.Rows[_row].Cells["U"].Value = $"{_AUDAmt}{(_AUDExpAmt == "0" ? string.Empty : $"（{_AUDExpAmt}）")}";
+            _ws.Rows[_row].Cells["U"].Value = $"{_AUDRemainAmt}{(_AUDExpireAmt == "0" ? string.Empty : $"（{_AUDExpireAmt}）")}";
             _ws.Rows[_row].SetHeight(_contentHeiht, LengthUnit.Pixel);
 
             // 披索、新台幣
@@ -4579,9 +4586,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "S", _row, Color.White, Color.White, _bodyTitleForground, 360, HorizontalAlignmentStyle.Left, false, "", true, 17, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
             FormatFreeStyle(_ws, "U", _row, Color.White, Color.White, _bodyContentForground, 360, HorizontalAlignmentStyle.Left, false, "", true, 19, 30, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
             _ws.Rows[_row].Cells["D"].Value = _PHPTitle;
-            _ws.Rows[_row].Cells["F"].Value = $"{_PHPAmt}{(_PHPExpAmt == "0" ? string.Empty : $"（{_PHPExpAmt}）")}";
+            _ws.Rows[_row].Cells["F"].Value = $"{_PHPRemainAmt}{(_PHPExpireAmt == "0" ? string.Empty : $"（{_PHPExpireAmt}）")}";
             _ws.Rows[_row].Cells["S"].Value = _TWDTitle;
-            _ws.Rows[_row].Cells["U"].Value = $"{_TWDAmt}{(_TWDExpAmt == "0" ? string.Empty : $"（{_TWDExpAmt}）")}";
+            _ws.Rows[_row].Cells["U"].Value = $"{_TWDRemainAmt}{(_TWDExpireAmt == "0" ? string.Empty : $"（{_TWDExpireAmt}）")}";
             _ws.Rows[_row].SetHeight(_contentHeiht, LengthUnit.Pixel);
 
             // 韓幣
@@ -4592,7 +4599,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "S", _row, Color.White, Color.White, _bodyTitleForground, 360, HorizontalAlignmentStyle.Left, false, "", true, 17, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
             FormatFreeStyle(_ws, "U", _row, Color.White, Color.White, _bodyContentForground, 360, HorizontalAlignmentStyle.Left, false, "", true, 19, 30, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
             _ws.Rows[_row].Cells["D"].Value = _KRWTitle;
-            _ws.Rows[_row].Cells["F"].Value = $"{_KRWAmt}{(_KRWExpAmt == "0" ? string.Empty : $"（{_KRWExpAmt}）")}";
+            _ws.Rows[_row].Cells["F"].Value = $"{_KRWRemainAmt}{(_KRWExpireAmt == "0" ? string.Empty : $"（{_KRWExpireAmt}）")}";
             _ws.Rows[_row].SetHeight(_contentHeiht, LengthUnit.Pixel);
             #endregion
 
@@ -4618,7 +4625,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "S", _row, Color.White, Color.White, _bodyTitleForground, 360, HorizontalAlignmentStyle.Left, false, "", true, 17, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
             FormatFreeStyle(_ws, "U", _row, Color.White, Color.White, _bodyContentForground, 360, HorizontalAlignmentStyle.Left, false, "", true, 19, 30, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
             _ws.Rows[_row].Cells["D"].Value = _HKDTitle;
-            _ws.Rows[_row].Cells["F"].Value = $"{_WYHKDAmt}{(_WYHKDExpAmt == "0" ? string.Empty : $"（{_WYHKDExpAmt}）")}";
+            _ws.Rows[_row].Cells["F"].Value = $"{_WYHKDRemainAmt}{(_WYHKDExpireExpAmt == "0" ? string.Empty : $"（{_WYHKDExpireExpAmt}）")}";
             _ws.Rows[_row].SetHeight(_contentHeiht, LengthUnit.Pixel);
             #endregion
         }
