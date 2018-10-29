@@ -410,6 +410,7 @@
     <Content Include="ExcelTemplate\RptTeamAchieveData.xlsx" />
     <Content Include="ExcelTemplate\RptAgentSpecialCreate.xlsx" />
     <Content Include="ExcelTemplate\RptMDAgentInfoEnquiryHistory.xlsx" />
+    <Content Include="ExcelTemplate\RptMDWinLossFormV4.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
