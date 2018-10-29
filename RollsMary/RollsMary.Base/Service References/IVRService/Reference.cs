@@ -40,6 +40,9 @@ namespace RollsMary.Base.IVRService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTelExt_OutField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -128,6 +131,19 @@ namespace RollsMary.Base.IVRService {
             }
         }
         
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
+                }
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -167,6 +183,9 @@ namespace RollsMary.Base.IVRService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTelExt_OutField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -265,6 +284,19 @@ namespace RollsMary.Base.IVRService {
                 if ((object.ReferenceEquals(this.pTelExt_OutField, value) != true)) {
                     this.pTelExt_OutField = value;
                     this.RaisePropertyChanged("pTelExt_Out");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
                 }
             }
         }
@@ -890,10 +922,26 @@ namespace RollsMary.Base.IVRService {
     public partial class SetProcessIVRActionVerifyRequestRt : RollsMary.Base.IVRService.BaseIVRListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool pIsAppSIPField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Share.Models.SetIVRActionVerifyRequestDtlModel[] pRequestDtlLstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Share.Models.SetIVRActionVerifyRequestModel[] pRequestLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool pIsAppSIP {
+            get {
+                return this.pIsAppSIPField;
+            }
+            set {
+                if ((this.pIsAppSIPField.Equals(value) != true)) {
+                    this.pIsAppSIPField = value;
+                    this.RaisePropertyChanged("pIsAppSIP");
+                }
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public RollsMary.Share.Models.SetIVRActionVerifyRequestDtlModel[] pRequestDtlLst {
@@ -3818,6 +3866,9 @@ namespace RollsMary.Base.IVRService {
         private string pTelNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pVerifyDigitsField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -4021,6 +4072,19 @@ namespace RollsMary.Base.IVRService {
                 if ((object.ReferenceEquals(this.pTelNoField, value) != true)) {
                     this.pTelNoField = value;
                     this.RaisePropertyChanged("pTelNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
                 }
             }
         }

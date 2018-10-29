@@ -179,6 +179,15 @@ namespace RollsMary.VIP.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
+        public override bool Before_SaveCommand() {
+            if (this.VIPPersonLst.Any(item => !(item.wYear > 1 && item.wMonth > 0 && item.wDay > 0))) {
+                ShowMessage(DialogType.Error, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtBirthday));
+                return false;
+            }
+
+            return base.Before_SaveCommand();
+        }
+
         public override void Run_SaveCommand() {
             if (this.VIPPersonLst.Count > 0) {
                 this.SavePersonBirthday();
@@ -366,7 +375,7 @@ namespace RollsMary.VIP.ViewModel {
         private async Task LoadData() {
             try {
                 var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
-                var _lst = this.LoadDataCallback(_rp); 
+                var _lst = this.LoadDataCallback(_rp);
                 if (_lst?.Length > 0) {
                     this.VIPPersonLst.Clear();
                     this.VIPPersonLst.AddRange(_lst);
@@ -414,15 +423,16 @@ namespace RollsMary.VIP.ViewModel {
                         else
                             item.wRelationshipName = item.wOtherRelationship;
 
-                        // 慶生日期
-                        if (item.wCalendarType == "Lunar") {
-                            var _solarDt = ChineseCalendar.GetSolarDate(item.wYear, item.wMonth, item.wDay, item.wIsLeapMonth == 'Y');
-                            if (_solarDt != null)
-                                item.wBirthday = ChineseCalendar.GetLunarYearMonthDay(_solarDt.Value);
-                        } else {
-                            item.wBirthday = new DateTime(item.wYear, item.wMonth, item.wDay).ToString(ConstantString.STR_DATE);
+                        // 慶生日期（慶生日期不能為最小日期：0001-01-01）
+                        if (item.wYear > 1 && item.wMonth > 0 && item.wDay > 0) {
+                            if (item.wCalendarType == "Lunar") {
+                                var _solarDt = ChineseCalendar.GetSolarDate(item.wYear, item.wMonth, item.wDay, item.wIsLeapMonth == 'Y');
+                                if (_solarDt != null)
+                                    item.wBirthday = ChineseCalendar.GetLunarYearMonthDay(_solarDt.Value);
+                            } else {
+                                item.wBirthday = new DateTime(item.wYear, item.wMonth, item.wDay).ToString(ConstantString.STR_DATE);
+                            }
                         }
-
                     });
                 } else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);

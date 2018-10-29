@@ -1,6 +1,6 @@
 ﻿namespace CRM.Inventory.InventoryService {
     partial class GetStockAdjustmentLstResult {
-        public bool wIsAllowDel { get; set; }
+        public bool wIsDeleteEnabled { get; set; }
         public string wAdjustmentStatusName { get; set; }
         
     }

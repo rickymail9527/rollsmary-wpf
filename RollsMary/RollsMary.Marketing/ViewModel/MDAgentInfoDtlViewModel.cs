@@ -1821,6 +1821,10 @@ namespace RollsMary.Marketing.ViewModel {
                         this.Set_CommandEnable(CommandLst.DelCommand, false);
                     }
 
+
+                    // SearchStr = _Lst.RowID.ToString();
+                    //  LogData();
+
                 } else {
 
                     this.Set_CommandEnable(CommandLst.ApproveCommand, false);
@@ -1839,6 +1843,11 @@ namespace RollsMary.Marketing.ViewModel {
 
 
         #region "private function"
+
+        //private async void LogData() {
+        //    await SetUserEnquiryLog(UserEnquiryType.USER, "VIEW");
+        //}
+
         private void UcDepartmentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "SelectedTeam":
@@ -2216,7 +2225,7 @@ namespace RollsMary.Marketing.ViewModel {
             UcTeamMemberVM.IsShowTeamMemberLabel = false;
 
 
-            LoadAgentLangLst();            
+            LoadAgentLangLst();
             UcNationVM.LoadNationData(string.Empty, string.Empty, string.Empty, string.Empty);
             UcNationFixedAddressVM.LoadNationData(string.Empty, string.Empty, string.Empty, string.Empty);
             UcNationCompVM.LoadNationData(string.Empty, string.Empty, string.Empty, string.Empty);
@@ -2315,7 +2324,7 @@ namespace RollsMary.Marketing.ViewModel {
                                 GetEAgentMDInfoRst.wAgentCodeIn = pAgentCodeIn;
 
                             }
-                                                        
+
                             UcNationFixedAddressVM.LoadNationData(GetEAgentMDInfoRst.wNationality ?? "", GetEAgentMDInfoRst.wProvinceCode ?? "", GetEAgentMDInfoRst.wCityCode ?? "", GetEAgentMDInfoRst.wCountyCode ?? "");
                             FollowTitle = GetEAgentMDInfoRst.wRole;
                             setCustomerCharacter(GetEAgentMDInfoRst.wCharacter);
@@ -2343,10 +2352,10 @@ namespace RollsMary.Marketing.ViewModel {
                         if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                             //this.AgentDtlResult = _rp.wResult;
                             GetEAgentMDCompInfoRst = _rp.wLst.FirstOrDefault();
-                                                        
+
                             UcNationCompVM.LoadNationData(GetEAgentMDCompInfoRst.wNationality ?? "", GetEAgentMDCompInfoRst.wProvinceCode ?? "", GetEAgentMDCompInfoRst.wCityCode ?? "", GetEAgentMDCompInfoRst.wCountyCode ?? "");
                             wCompYears = DateTime.Now.Year - Convert.ToInt32(GetEAgentMDCompInfoRst.wEstablishment);
-                            
+
                         }
                     }
                 } catch (Exception _ex) {
@@ -3435,6 +3444,13 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        public override bool Before_ExportCommand() {
+
+            SearchStr = "";
+            SearchStr = curRefID.ToString();
+            return base.Before_ExportCommand();
+        }
+
         public override void Run_ExportCommand() {
             ExcelReport();
             base.Run_ExportCommand();
@@ -3474,6 +3490,13 @@ namespace RollsMary.Marketing.ViewModel {
             } finally {
                 IsBusy = false;
             }
+        }
+
+
+        public override bool Before_PrintCommand() {
+            SearchStr = "";
+            SearchStr = curRefID.ToString();
+            return base.Before_PrintCommand();
         }
 
         public override void Run_PrintCommand() {

@@ -45,7 +45,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             // sample cypher generation
             // ** Becareful that the plain text cannot longer than 128 bytes for RSA, therefore use csv format rather than json
             //_rsa.FromXmlString(__serverRSAPublic);
-            //pRt.pCypher = Convert.ToBase64String(_rsa.Encrypt(Encoding.UTF8.GetBytes("2018-12-05 16:16:16,123456789123456789,201806,"), true));
+            //pRt.pCypher = Convert.ToBase64String(_rsa.Encrypt(Encoding.UTF8.GetBytes("2019-12-05 16:16:16,1000001591,201808,127.0.0.1"), true));
 
             try {
                 _rsa.FromXmlString(__serverRSAPrivate);
@@ -185,8 +185,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             try {
                 using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
-
+                    _dc.CommandTimeout = 300;
                     List<SetProcessMDKPICommResult> _data = _dc.SetProcessMDKPIComm(_token_data.pUsrID, _token_data.pYearMth, 'Y', "API").ToList();
+
+                    if (_data.Count == 0) {
+                        _rp.wCode = 999;
+                        _rp.wSuccess = false;
+                        _rp.wMessage = "No Data";
+                        return Json(_rp);
+                    }
 
                     SetProcessMDKPICommResult _headerData = _data.Where(a => a.wRecordType == 'H').FirstOrDefault();
                     List<SetProcessMDKPICommResult> _DetailData_RollType = _data.Where(a => a.wRecordType == 'D' && a.wApiDetailType == "RollType").OrderBy(o => o.wType).ToList();
@@ -254,6 +261,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         wCommAmt = _headerData.wLossCount.GetValueOrDefault(),
                     });
 
+                    _ActiveLst.Add(new CommByDataModel() {
+                        wHeader = Lang.txtCreditRollingRatioNonStd,
+                        wColor = _headerData.wCreditRatioTargetRateColor,
+                        wRate = _headerData.wCreditRatioTargetRate.GetValueOrDefault(),
+                        wCommAmt = _headerData.wCreditRatioTargetCount.GetValueOrDefault(),
+                    });
+
                     GetAgentSummaryDetailDataModel data = new GetAgentSummaryDetailDataModel() {
                         wTotalCommAmt = _headerData.wTotalCommAmt.GetValueOrDefault(),
                         wTotalCommAmtRate = _headerData.wTotalCommAmtRate.GetValueOrDefault(),
@@ -278,6 +292,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         wLossRateColor = _headerData.wLossRateColor,
                         wLossCount = _headerData.wLossCount.GetValueOrDefault(),
                         wAgentCount = _headerData.wAgentCount.GetValueOrDefault(),
+                        wCreditRatioTargetCount = _headerData.wCreditRatioTargetCount.GetValueOrDefault(),
+                        wCreditRatioTargetRateColor = _headerData.wCreditRatioTargetRateColor,
+                        wCreditRatioTargetRate = _headerData.wCreditRatioTargetRate.GetValueOrDefault(),
 
                         wCommM = _CommM,
                         wCommByType = _CommByType,
@@ -360,7 +377,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
-        //1.4 入場,無入場,流失
+        //1.4 入場,無入場,流失,轉碼不達標
         [HttpPost]
         [EnableCors(origins: "*", headers: "*", methods: "*")]
         public JsonResult<GetAgentInLostRp> GetAgentInLost([FromBody]GetAgentInLostRt pRt) {
@@ -368,6 +385,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<GetAgentInLostDataModel> _rp_LstIn = new List<GetAgentInLostDataModel>();
             List<GetAgentInLostDataModel> _rp_LstNotIn = new List<GetAgentInLostDataModel>();
             List<GetAgentInLostDataModel> _rp_LstLost = new List<GetAgentInLostDataModel>();
+            List<GetAgentInLostDataModel> _rp_LstCreditRollNonStd = new List<GetAgentInLostDataModel>();
 
             int _errorCode = 0;
             string _errorMsg = "";
@@ -396,10 +414,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         } else if (data.wIsCurMth == "N") {
                             _rp_LstNotIn.Add(data.CastWithPropertyNames<GetAgentInLostDataModel>());
                         }
+                        if (data.wIsNonStdRolling == "Y") {
+                            _rp_LstCreditRollNonStd.Add(data.CastWithPropertyNames<GetAgentInLostDataModel>());
+                        }
                     }
                     _rp.wLst_In = _rp_LstIn;
                     _rp.wLst_NotIn = _rp_LstNotIn;
                     _rp.wLst_Lost = _rp_LstLost;
+                    _rp.wLst_CreditRollNonStd = _rp_LstCreditRollNonStd;
                 }
                 _rp.wCode = 0;
                 _rp.wSuccess = true;

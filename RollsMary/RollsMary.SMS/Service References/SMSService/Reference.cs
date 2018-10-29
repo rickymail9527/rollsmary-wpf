@@ -2381,6 +2381,9 @@ namespace RollsMary.SMS.SMSService {
         private string pShiftField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pTelebetWalletRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string[] pTranTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2603,6 +2606,19 @@ namespace RollsMary.SMS.SMSService {
                 if ((object.ReferenceEquals(this.pShiftField, value) != true)) {
                     this.pShiftField = value;
                     this.RaisePropertyChanged("pShift");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pTelebetWalletRowID {
+            get {
+                return this.pTelebetWalletRowIDField;
+            }
+            set {
+                if ((this.pTelebetWalletRowIDField.Equals(value) != true)) {
+                    this.pTelebetWalletRowIDField = value;
+                    this.RaisePropertyChanged("pTelebetWalletRowID");
                 }
             }
         }

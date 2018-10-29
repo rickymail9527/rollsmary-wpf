@@ -2150,6 +2150,220 @@ namespace RollsMary.BPlay.BPlayService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBPlayTranCommRateHistoryLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.BPlay")]
+    [System.SerializableAttribute()]
+    public partial class GetBPlayTranCommRateHistoryLstRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRefNoField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRefNo {
+            get {
+                return this.pRefNoField;
+            }
+            set {
+                this.pRefNoField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetBPlayTranCommRateHistoryRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.BPlay")]
+    [System.SerializableAttribute()]
+    public partial class SetBPlayTranCommRateHistoryRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryResult[] pLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryResult[] pLst {
+            get {
+                return this.pLstField;
+            }
+            set {
+                this.pLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBPlayTranCommRateHistoryResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.BPlayDataConte" +
+        "xt")]
+    [System.SerializableAttribute()]
+    public partial class GetBPlayTranCommRateHistoryResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wCommRateFromField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wCommRateToField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wDrinkRateFromField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wDrinkRateToField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
+                    this.RecordStateField = value;
+                    this.RaisePropertyChanged("RecordState");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wCommRateFrom {
+            get {
+                return this.wCommRateFromField;
+            }
+            set {
+                if ((this.wCommRateFromField.Equals(value) != true)) {
+                    this.wCommRateFromField = value;
+                    this.RaisePropertyChanged("wCommRateFrom");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wCommRateTo {
+            get {
+                return this.wCommRateToField;
+            }
+            set {
+                if ((this.wCommRateToField.Equals(value) != true)) {
+                    this.wCommRateToField = value;
+                    this.RaisePropertyChanged("wCommRateTo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wDrinkRateFrom {
+            get {
+                return this.wDrinkRateFromField;
+            }
+            set {
+                if ((this.wDrinkRateFromField.Equals(value) != true)) {
+                    this.wDrinkRateFromField = value;
+                    this.RaisePropertyChanged("wDrinkRateFrom");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wDrinkRateTo {
+            get {
+                return this.wDrinkRateToField;
+            }
+            set {
+                if ((this.wDrinkRateToField.Equals(value) != true)) {
+                    this.wDrinkRateToField = value;
+                    this.RaisePropertyChanged("wDrinkRateTo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
+                    this.wRefNoField = value;
+                    this.RaisePropertyChanged("wRefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GenAccessTokenRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
     [System.SerializableAttribute()]
     public partial class GenAccessTokenRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -6869,6 +7083,51 @@ namespace RollsMary.BPlay.BPlayService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBPlayTranCommRateHistoryRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.BPlay")]
+    [System.SerializableAttribute()]
+    public partial class GetBPlayTranCommRateHistoryRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pRowIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pRowID {
+            get {
+                return this.pRowIDField;
+            }
+            set {
+                if ((this.pRowIDField.Equals(value) != true)) {
+                    this.pRowIDField = value;
+                    this.RaisePropertyChanged("pRowID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetBPlaySetRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.BPlay")]
     [System.SerializableAttribute()]
     public partial class GetBPlaySetRp : RollsMary.Base.BaseService.BaseListRp {
@@ -10780,6 +11039,302 @@ namespace RollsMary.BPlay.BPlayService {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBPlayTranCommRateHistoryRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.BPlay")]
+    [System.SerializableAttribute()]
+    public partial class GetBPlayTranCommRateHistoryRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBPlayTranCommRateHistoryLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.BPlay")]
+    [System.SerializableAttribute()]
+    public partial class GetBPlayTranCommRateHistoryLstRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryLstResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryLstResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBPlayTranCommRateHistoryLstResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.BPlayDataConte" +
+        "xt")]
+    [System.SerializableAttribute()]
+    public partial class GetBPlayTranCommRateHistoryLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wCommRateFromField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wCommRateToField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wDrinkRateFromField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wDrinkRateToField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wRecordCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
+                    this.RecordStateField = value;
+                    this.RaisePropertyChanged("RecordState");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wCommRateFrom {
+            get {
+                return this.wCommRateFromField;
+            }
+            set {
+                if ((this.wCommRateFromField.Equals(value) != true)) {
+                    this.wCommRateFromField = value;
+                    this.RaisePropertyChanged("wCommRateFrom");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wCommRateTo {
+            get {
+                return this.wCommRateToField;
+            }
+            set {
+                if ((this.wCommRateToField.Equals(value) != true)) {
+                    this.wCommRateToField = value;
+                    this.RaisePropertyChanged("wCommRateTo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wDrinkRateFrom {
+            get {
+                return this.wDrinkRateFromField;
+            }
+            set {
+                if ((this.wDrinkRateFromField.Equals(value) != true)) {
+                    this.wDrinkRateFromField = value;
+                    this.RaisePropertyChanged("wDrinkRateFrom");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wDrinkRateTo {
+            get {
+                return this.wDrinkRateToField;
+            }
+            set {
+                if ((this.wDrinkRateToField.Equals(value) != true)) {
+                    this.wDrinkRateToField = value;
+                    this.RaisePropertyChanged("wDrinkRateTo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wRecordCount {
+            get {
+                return this.wRecordCountField;
+            }
+            set {
+                if ((this.wRecordCountField.Equals(value) != true)) {
+                    this.wRecordCountField = value;
+                    this.RaisePropertyChanged("wRecordCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
+                    this.wRefNoField = value;
+                    this.RaisePropertyChanged("wRefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetBPlayTranCommRateHistoryRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.BPlay")]
+    [System.SerializableAttribute()]
+    public partial class SetBPlayTranCommRateHistoryRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.BPlay.BPlayService.SetBPlayTranCommRateHistoryResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.BPlay.BPlayService.SetBPlayTranCommRateHistoryResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetBPlayTranCommRateHistoryResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.BPlayDataConte" +
+        "xt")]
+    [System.SerializableAttribute()]
+    public partial class SetBPlayTranCommRateHistoryResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="BPlayService.IBPlayService")]
     public interface IBPlayService {
@@ -10933,6 +11488,24 @@ namespace RollsMary.BPlay.BPlayService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBPlayService/ExcelExport", ReplyAction="http://tempuri.org/IBPlayService/ExcelExportResponse")]
         System.Threading.Tasks.Task<RollsMary.BPlay.BPlayService.GetExcelExportRp> ExcelExportAsync(RollsMary.BPlay.BPlayService.GetExcelExportRt rt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBPlayService/GetBPlayTranCommRateHistory", ReplyAction="http://tempuri.org/IBPlayService/GetBPlayTranCommRateHistoryResponse")]
+        RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryRp GetBPlayTranCommRateHistory(RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBPlayService/GetBPlayTranCommRateHistory", ReplyAction="http://tempuri.org/IBPlayService/GetBPlayTranCommRateHistoryResponse")]
+        System.Threading.Tasks.Task<RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryRp> GetBPlayTranCommRateHistoryAsync(RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBPlayService/GetBPlayTranCommRateHistoryLst", ReplyAction="http://tempuri.org/IBPlayService/GetBPlayTranCommRateHistoryLstResponse")]
+        RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryLstRp GetBPlayTranCommRateHistoryLst(RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryLstRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBPlayService/GetBPlayTranCommRateHistoryLst", ReplyAction="http://tempuri.org/IBPlayService/GetBPlayTranCommRateHistoryLstResponse")]
+        System.Threading.Tasks.Task<RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryLstRp> GetBPlayTranCommRateHistoryLstAsync(RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryLstRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBPlayService/SetBPlayTranCommRateHistory", ReplyAction="http://tempuri.org/IBPlayService/SetBPlayTranCommRateHistoryResponse")]
+        RollsMary.BPlay.BPlayService.SetBPlayTranCommRateHistoryRp SetBPlayTranCommRateHistory(RollsMary.BPlay.BPlayService.SetBPlayTranCommRateHistoryRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBPlayService/SetBPlayTranCommRateHistory", ReplyAction="http://tempuri.org/IBPlayService/SetBPlayTranCommRateHistoryResponse")]
+        System.Threading.Tasks.Task<RollsMary.BPlay.BPlayService.SetBPlayTranCommRateHistoryRp> SetBPlayTranCommRateHistoryAsync(RollsMary.BPlay.BPlayService.SetBPlayTranCommRateHistoryRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -11160,6 +11733,30 @@ namespace RollsMary.BPlay.BPlayService {
         
         public System.Threading.Tasks.Task<RollsMary.BPlay.BPlayService.GetExcelExportRp> ExcelExportAsync(RollsMary.BPlay.BPlayService.GetExcelExportRt rt) {
             return base.Channel.ExcelExportAsync(rt);
+        }
+        
+        public RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryRp GetBPlayTranCommRateHistory(RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryRt pRt) {
+            return base.Channel.GetBPlayTranCommRateHistory(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryRp> GetBPlayTranCommRateHistoryAsync(RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryRt pRt) {
+            return base.Channel.GetBPlayTranCommRateHistoryAsync(pRt);
+        }
+        
+        public RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryLstRp GetBPlayTranCommRateHistoryLst(RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryLstRt pRt) {
+            return base.Channel.GetBPlayTranCommRateHistoryLst(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryLstRp> GetBPlayTranCommRateHistoryLstAsync(RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryLstRt pRt) {
+            return base.Channel.GetBPlayTranCommRateHistoryLstAsync(pRt);
+        }
+        
+        public RollsMary.BPlay.BPlayService.SetBPlayTranCommRateHistoryRp SetBPlayTranCommRateHistory(RollsMary.BPlay.BPlayService.SetBPlayTranCommRateHistoryRt pRt) {
+            return base.Channel.SetBPlayTranCommRateHistory(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.BPlay.BPlayService.SetBPlayTranCommRateHistoryRp> SetBPlayTranCommRateHistoryAsync(RollsMary.BPlay.BPlayService.SetBPlayTranCommRateHistoryRt pRt) {
+            return base.Channel.SetBPlayTranCommRateHistoryAsync(pRt);
         }
     }
 }

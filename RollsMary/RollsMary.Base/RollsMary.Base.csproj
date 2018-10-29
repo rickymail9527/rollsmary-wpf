@@ -200,6 +200,7 @@
     <Compile Include="Model\CRMBarScheduleTableLst.cs" />
     <Compile Include="Model\CRMUploadFileModel.cs" />
     <Compile Include="Model\Extend\GetAgentLabelResult.cs" />
+    <Compile Include="Model\Extend\GetAgentRemarkHisForAgentSummayResult.cs" />
     <Compile Include="Model\Extend\GetIVRActionVerifyRequestDtlResult.cs" />
     <Compile Include="Model\Extend\GetMDAgentList_MDD_V2Result.cs" />
     <Compile Include="Model\Extend\GetUsrSMSTel_ByAgentCodeInResult.cs" />
@@ -2275,6 +2276,9 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetAgentRp_Base.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetApiGoogleTranslateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetDeptCommunicationRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -2390,21 +2394,6 @@
     <WCFMetadataStorage Include="Service References\IVRService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\IVRService\IVRService.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\IVRService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\IVRService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\IVRService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Service References\BaseService\BaseService.disco" />
   </ItemGroup>
   <ItemGroup>
@@ -2415,6 +2404,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\BaseService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\IVRService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

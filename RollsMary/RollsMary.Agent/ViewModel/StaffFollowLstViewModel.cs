@@ -61,9 +61,9 @@ namespace RollsMary.Agent.ViewModel {
                         pText_Text = Lang.global_txtName
                     });
                     var _statusList = new List<Option>();
+                    _statusList.Add(new Option() { Title = Lang.global_txtAll, Key = "" });
                     _statusList.Add(new Option() { Title = Lang.typeStatus_A, Key = "A" });
                     _statusList.Add(new Option() { Title = Lang.typeStatus_T, Key = "T" });
-                    _statusList.Add(new Option() { Title = Lang.global_txtAll, Key = "" });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = _statusList });
                 }
                 return _spvm;

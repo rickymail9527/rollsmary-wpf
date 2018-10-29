@@ -109,8 +109,34 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         public override void Run_AddCommand() {
-            ModelBase _param = new EditSettleItemDrinkSetMessage() { RowId = -1, bActionType = ActionType.INSERT, pActionType = 'I' };
-            CreatePageSettleItemDrinkSetDtl(_param);
+            GetSettleItemDrinkSetLstResult sResult = new GetSettleItemDrinkSetLstResult();
+            try {
+                IsBusy = true;
+                GetSettleItemDrinkSetLstRt _rt = new GetSettleItemDrinkSetLstRt();
+                _rt.pCompNo = 0;
+                _rt.pCurrCode = "";
+                _rt.pAgentCodeIn = "";
+                _rt.pLineGrp = LoginInfo.wLineGrp;
+                _rt.pIsDefault = "Y";
+                _rt.bPageNum = 1;
+                _rt.bPageSize = 100;
+                GetSettleItemDrinkSetLstRp _c =  _repository.GetSettleItemDrinkSetLst(_rt);
+                
+                if (_c.msg == "OK") {
+                    if (_c.wRecordCount > 0) {
+                        sResult = _c.wLst.FirstOrDefault();                     
+                    } 
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _c.msg);
+                }
+                IsBusy = false;
+            } catch (System.Exception) {
+                throw;
+            } finally {
+                IsBusy = false;
+                ModelBase _param = new EditSettleItemDrinkSetMessage() { RowId = -1, bActionType = ActionType.INSERT, pActionType = 'I', bData = sResult };
+                CreatePageSettleItemDrinkSetDtl(_param);
+            }
             base.Run_AddCommand();
         }
 
@@ -148,9 +174,10 @@ namespace RollsMary.Settlement.ViewModel {
                 _rt.pCurrCode = _spvm.UcCompanyVM.wCurrCode;
                 _rt.pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn ?? "";
                 _rt.pLineGrp = LoginInfo.wLineGrp;
+                _rt.pIsDefault = "N";
                 _rt.bPageNum = _UcPagerVM.PageNum;
                 _rt.bPageSize = _UcPagerVM.PageSize;
-                GetSettleItemDrinkSetLstRp _c = await _repository.GetSettleItemDrinkSetLst(_rt);
+                GetSettleItemDrinkSetLstRp _c = await _repository.GetSettleItemDrinkSetLstAsync(_rt);
                 if (_c.msg == "OK") {
                     if (_c.wRecordCount > 0) {
                         SettleItemDrinkSetLstResult = new ObservableCollection<GetSettleItemDrinkSetLstResult>(_c.wLst);

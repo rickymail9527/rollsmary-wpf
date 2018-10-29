@@ -794,6 +794,9 @@
     <Compile Include="Helper\CustomException.cs" />
     <Compile Include="Helper\Data\DataRowAdapterFactory.cs" />
     <Compile Include="Helper\Data\IDataRowAdapter.cs" />
+    <Compile Include="Helper\GoogleTranslate\GoogleTranslate.cs" />
+    <Compile Include="Helper\GoogleTranslate\GoogleTranslateLang.cs" />
+    <Compile Include="Helper\GoogleTranslate\GoogleTranslateMsg.cs" />
     <Compile Include="Helper\IActiveReportFormat.cs" />
     <Compile Include="Helper\IEnumerableUtil.cs" />
     <Compile Include="Helper\IVRMsg.cs" />
@@ -1638,7 +1641,18 @@
       <SubType>Designer</SubType>
     </Page>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Models\GoogleTranslate\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\icoTranslateZhToEn.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\icoCheckedDisEnable.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_Cage.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PreBuildEvent>if exist "$(TargetPath).locked" del "$(TargetPath).locked"</PreBuildEvent>

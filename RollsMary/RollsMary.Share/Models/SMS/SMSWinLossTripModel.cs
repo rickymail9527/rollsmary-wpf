@@ -277,7 +277,7 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wRollingStr {
             get {
-                return "\r\n" + "轉碼數：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wThisRolling), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
+                return "\r\n" + "轉碼數：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wThisRolling), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wOrgCurrCode;
             }
             set { wRollingStr = value; }
         }
@@ -387,11 +387,12 @@ namespace RollsMary.Share.Models.SMS {
                 //}
 
                 _cap = string.Join(" + ", wDataList.Where(m => !string.IsNullOrEmpty(m.wCapitalRemark)).Select(s => s.wCapitalRemark));
-                _leave = string.Join(" + ", wDataList.Where(m => !string.IsNullOrEmpty(m.wLeaveRemark)).Select(s => s.wLeaveRemark));
-
                 _cap += !string.IsNullOrEmpty(_cap) ? " " + wOrgCurrCode : "";
-                _leave += !string.IsNullOrEmpty(_leave) ? " " + wOrgCurrCode : "";
 
+                if (wStatus == "C") {
+                    _leave = string.Join(" + ", wDataList.Where(m => !string.IsNullOrEmpty(m.wLeaveRemark)).Select(s => s.wLeaveRemark));
+                    _leave += !string.IsNullOrEmpty(_leave) ? " " + wOrgCurrCode : "";
+                }
                 _rtn = (_cap.Length == 0 ? "" : ("<wtxtCapital>" + "：" + _cap)) + (_leave.Length == 0 ? "" : ("\r\n" + "<wtxtExitTable>" + "：" + _leave));
 
                 return _rtn;

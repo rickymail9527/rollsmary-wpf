@@ -89,7 +89,7 @@
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="wSubCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
@@ -260,7 +260,7 @@
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="wSubCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
@@ -301,7 +301,7 @@
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="wSubCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
@@ -419,7 +419,7 @@
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="wSubCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
@@ -728,7 +728,7 @@
       <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wCustEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
@@ -744,7 +744,7 @@
       <Column Name="wIDType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wIDNationality" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wHavephoto" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wLikeRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
@@ -794,7 +794,7 @@
       <Column Name="wRelateAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAgentLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wLang1" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
@@ -1051,7 +1051,7 @@
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wNationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
@@ -1105,7 +1105,7 @@
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wSubCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
@@ -1347,7 +1347,7 @@
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetAgentSummary_PaymentSolutionDtlResult">
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
       <Column Name="wIOUOverdue" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="wPenalty" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
@@ -1373,7 +1373,7 @@
       <Column Name="wShift" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wCapitalTranRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
       <Column Name="wFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
@@ -1466,7 +1466,7 @@
       <Column Name="wSettleCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUserCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wGroupAllTotal_Real" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
@@ -1591,7 +1591,7 @@
       <Column Name="wCardCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
       <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
       <Column Name="wViewGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
@@ -1923,7 +1923,7 @@
       <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
       <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="wCustEName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
@@ -1977,7 +1977,7 @@
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetCreditControlAgentResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wBossCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wNationality" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
       <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
@@ -2040,7 +2040,7 @@
       <Column Name="wCrtDept" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="wForCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wCrtByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
@@ -2108,7 +2108,7 @@
       <Column Name="wYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
       <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wDnAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wDnAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wRollTypeCodeCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
@@ -2198,7 +2198,7 @@
       <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wDnAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wDnAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wDnAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
@@ -2345,7 +2345,7 @@
       <Column Name="wIOURefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAllLevelAgentCodeIn" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
@@ -2455,7 +2455,7 @@
       <Column Name="wCageCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wHasIOUBonusHold" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
       <Column Name="wBorrower" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
@@ -2522,7 +2522,7 @@
       <Column Name="wIOURefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAllLevelAgentCodeIn" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
@@ -2588,7 +2588,7 @@
     <ElementType Name="GetRollChkSum_ByCurrCodeResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wCompName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
@@ -2624,7 +2624,7 @@
     <ElementType Name="GetRollChkSum_ByCurrCode_InstantResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wCompName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
@@ -2655,7 +2655,7 @@
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wTel" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
@@ -2726,7 +2726,7 @@
       <Column Name="wAgentCodeIn_Display" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wFreezeAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wFreezeAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
@@ -2874,7 +2874,7 @@
       <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUpdEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
       <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
@@ -2925,7 +2925,7 @@
       <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUpdEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
       <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
@@ -2983,15 +2983,6 @@
       <Column Name="wMType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
-  </Function>
-  <Function Name="spa.ActionUpdateTelRequestAgent" Method="ActionUpdateTelRequestAgent">
-    <Parameter Name="pGuid" Type="System.String" DbType="VarChar(200)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <Return Type="System.Int32" />
   </Function>
   <Function Name="spq.GetIOUPenalty_Grp_AgentType" Method="GetIOUPenalty_Grp_AgentType">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
@@ -3090,30 +3081,11 @@
       <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wCreatedByCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetTeamMemberListByAgent" Method="GetTeamMemberListByAgent">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pDeptRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pTeamRid" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetTeamMemberListByAgentResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wDeptRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentFollowRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
   <Function Name="spq.GetAgentSummary_Exist" Method="GetAgentSummary_Exist">
@@ -3349,169 +3321,6 @@
       <Column Name="wSubject" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentSummary_MDBoss" Method="GetAgentSummary_MDBoss">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="GetAgentSummary_MDBossResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wSubCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wAddress" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wTel" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
-      <Column Name="wTelSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wTelSMS_Roll" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wIDType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wIDNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wNationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wProvince" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wLang1" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wLang2" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wEmail" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
-      <Column Name="wGroupRemark" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
-      <Column Name="wWebPassword" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
-      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wIntroducerCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wIntroducerCodeIn2" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wIntroducerRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wAllLevelAgentCodeIn" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wMemberCardNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wAuComm" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAuStore" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAuIOU" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAuRoom" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAuTicket" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAuExp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAuStoreBook" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAuOther" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAuOtherRemark" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wRelateAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wAccountType1" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wTerminateDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wCurAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCurAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wTelSMS_IOU" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wStoreLock" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wStoreNegative" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wSort1" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wSort2" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wSort3" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wShareJoinDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wIsShareGrp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wShareLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wStoreAmt" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
-      <Column Name="wStoreNoInt" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wTelSMS_Exp" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wSmsSingleRoom" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wTelOther" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wIntroducerStaff" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wCity" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAuthBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wInternalRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wGroupNo" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
-      <Column Name="wAgentNo" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wShareGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wInternalUse" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAcctType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wAppliedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wTitle" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wTitleOther" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wLastName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wFirstName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wPinyin" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wPhoneOthers" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wPhoneSameAsSms" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wSmsTested" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wWeibo" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wQQ" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wFacebook" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wOtherSocialMedia" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wPostalCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wStaffReferral" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wSpokenLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wSpokenOther" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wWrittenLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wContactMethod" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wHasNameCard" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="wDtCrt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wDtApproved" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wCountry" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wTempAppId" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wPassptExpiry" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wApprovedby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCrtby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCanBeElite" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wIsInterestedInGoft" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wIsBindingMobileSunApps" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wIsNameCardProvided" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wOverseasVIPExp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wOverseasVIPExpDtl" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wLevelType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wHoldStoreCashChip" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
-      <Column Name="wOperateAppsPwd" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
-      <Column Name="wFailCnt" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
-      <Column Name="wOperateAppsDeviceID" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
-      <Column Name="wTelSMS_OpIntroducer" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wStoreNegativeAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIVRPwd" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
-      <Column Name="wOccupation" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAssetsReport" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wOverseasTimes" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wOverseasArea" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wOverseasFrequency" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wOtherCageCredit" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wOtherCage" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wOtherCageType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wPost" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAuShopping" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wTelSMS_Foreign" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wCounty" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wIOUContractNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wCashIOUContractNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wRelation" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wRelativeName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wRelativeDepartment" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAgentCreateAmt" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wOperateBidPwd" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
-      <Column Name="wPercentAgent" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wPercentPlayer" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wIsDirectCreditAcc" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wNoIVR" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wImportRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wFormNumber" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wViewGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wWeChat" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wIDExpireDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wExpTerminate" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wExpAutoTransfer" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wSMS_Remark" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wWhatsapp" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wLine" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wExpireDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wEliteMember" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wLangName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetAgentContract" Method="SetAgentContract">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
@@ -3628,7 +3437,7 @@
       <Column Name="wIOURefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAllLevelAgentCodeIn" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
@@ -3974,7 +3783,7 @@
       <Column Name="wCardCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
       <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
       <Column Name="wViewGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
@@ -4107,7 +3916,7 @@
       <Column Name="wSolution" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
       <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
@@ -4148,7 +3957,7 @@
       <Column Name="wSettleCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUserCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wGroupAllTotal_Real" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
@@ -4420,7 +4229,7 @@
       <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wMemberCardNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wShopName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wCurCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
@@ -4534,7 +4343,7 @@
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wUplvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wPlace" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
       <Column Name="wLang1" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
@@ -4596,7 +4405,7 @@
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wUplvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wPlace" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
       <Column Name="wLang1" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
@@ -4658,7 +4467,7 @@
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wUplvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wPlace" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
       <Column Name="wLang1" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
@@ -4734,22 +4543,6 @@
       <Column Name="RecordState" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentFollowDtl" Method="GetAgentFollowDtl">
-    <Parameter Name="pAgentFollowRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
-    <ElementType Name="GetAgentFollowDtlResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentFollowRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wADAccount" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetSMSAgentFollow" Method="GetSMSAgentFollow">
     <Parameter Name="pSmsType" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pReferRid" Type="System.Int64" DbType="BigInt" />
@@ -4789,7 +4582,7 @@
     <ElementType Name="GetCustWinLossTranLogResult">
       <Column Name="wStep" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wDealCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wPlayRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
@@ -4819,7 +4612,7 @@
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="wSubCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
@@ -5492,7 +5285,7 @@
       <Column Name="wAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wAgentIOUContractNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wGroupNo" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
       <Column Name="wAgentNo" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
     </ElementType>
@@ -5624,7 +5417,7 @@
       <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wAgentCode_SrcStr" Type="System.String" DbType="NVarChar(43)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAllLevelAgentCodeIn" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
@@ -5699,7 +5492,7 @@
       <Column Name="wAgentCode_Display" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wNickName" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
       <Column Name="wSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wTel" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
@@ -5753,7 +5546,7 @@
     <ElementType Name="ProcessAgentTypeImportResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentType_Org" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wAgentType_New" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
@@ -5786,7 +5579,7 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentType_Org" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentType_New" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
@@ -5905,7 +5698,7 @@
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wDayIssueInterest" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
       <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
       <Column Name="wCurrCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
@@ -5978,7 +5771,7 @@
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="wSubCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
@@ -6251,7 +6044,7 @@
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAllLevelAgentCodeIn" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
@@ -6344,7 +6137,7 @@
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAllLevelAgentCodeIn" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
@@ -6391,7 +6184,7 @@
       <Column Name="wCrtDept" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="wForCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wCrtByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
@@ -6443,7 +6236,7 @@
       <Column Name="wCrtDept" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="wForCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wCrtByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
@@ -6475,7 +6268,7 @@
       <Column Name="wCrtDept" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="wForCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wCrtByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
@@ -6506,7 +6299,7 @@
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(42)" CanBeNull="true" />
       <Column Name="wSubCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
@@ -6673,7 +6466,7 @@
       <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wAgentCode_SrcStr" Type="System.String" DbType="NVarChar(43)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAllLevelAgentCodeIn" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
@@ -6708,7 +6501,7 @@
     <ElementType Name="GetStaffFollowDtlResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
@@ -6953,5 +6746,216 @@
       <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wSetAmtDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
     </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentSummary_MDBoss" Method="GetAgentSummary_MDBoss">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetAgentSummary_MDBossResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wSubCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wAddress" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="wTelSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wTelSMS_Roll" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wIDType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wIDNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wNationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wProvince" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wLang1" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wLang2" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wEmail" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wGroupRemark" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="wWebPassword" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
+      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wIntroducerCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wIntroducerCodeIn2" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wIntroducerRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wAllLevelAgentCodeIn" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wMemberCardNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAuComm" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAuStore" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAuIOU" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAuRoom" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAuTicket" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuExp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuStoreBook" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuOther" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuOtherRemark" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wRelateAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAccountType1" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wTerminateDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCurAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wTelSMS_IOU" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wStoreLock" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wStoreNegative" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wSort1" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wSort2" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wSort3" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wShareJoinDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wIsShareGrp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wShareLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wStoreAmt" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wStoreNoInt" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wTelSMS_Exp" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wSmsSingleRoom" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTelOther" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wIntroducerStaff" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCity" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAuthBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wInternalRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wGroupNo" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="wAgentNo" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wShareGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wInternalUse" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAcctType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wAppliedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTitleOther" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wLastName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wFirstName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wPinyin" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wPhoneOthers" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wPhoneSameAsSms" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wSmsTested" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wWeibo" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wQQ" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wFacebook" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wOtherSocialMedia" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wPostalCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wStaffReferral" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wSpokenLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wSpokenOther" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wWrittenLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wContactMethod" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wHasNameCard" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="wDtCrt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wDtApproved" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCountry" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTempAppId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPassptExpiry" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wApprovedby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCrtby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCanBeElite" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsInterestedInGoft" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsBindingMobileSunApps" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsNameCardProvided" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wOverseasVIPExp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wOverseasVIPExpDtl" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wLevelType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wHoldStoreCashChip" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wOperateAppsPwd" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
+      <Column Name="wFailCnt" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="wOperateAppsDeviceID" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
+      <Column Name="wTelSMS_OpIntroducer" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wStoreNegativeAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIVRPwd" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
+      <Column Name="wOccupation" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAssetsReport" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wOverseasTimes" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wOverseasArea" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wOverseasFrequency" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wOtherCageCredit" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wOtherCage" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wOtherCageType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wPost" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAuShopping" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wTelSMS_Foreign" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wCounty" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIOUContractNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCashIOUContractNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRelation" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRelativeName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRelativeDepartment" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentCreateAmt" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wOperateBidPwd" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
+      <Column Name="wPercentAgent" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wPercentPlayer" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wIsDirectCreditAcc" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wNoIVR" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wImportRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wFormNumber" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wViewGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wWeChat" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIDExpireDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wExpTerminate" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wExpAutoTransfer" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wSMS_Remark" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wWhatsapp" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wLine" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wExpireDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wEliteMember" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wLangName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentFollowDtl" Method="GetAgentFollowDtl">
+    <Parameter Name="pAgentFollowRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="GetAgentFollowDtlResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentFollowRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsComm" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsNewComm" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wADAccount" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetTeamMemberListByAgent" Method="GetTeamMemberListByAgent">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDeptRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTeamRid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetTeamMemberListByAgentResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wDeptRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentFollowRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsComm" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.ActionUpdateTelRequestAgent" Method="ActionUpdateTelRequestAgent">
+    <Parameter Name="pGuid" Type="System.String" DbType="VarChar(200)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
   </Function>
 </Database>

@@ -1333,20 +1333,20 @@ namespace RollsMary.Data.Infos.Place {
         /// <summary>
         /// 版面：ipad客人詳細左面借貸單List下半部分界一半顯示相關户口 (跟信貸監控相關戶口同埋其他戶口)
         /// </summary>
-        public List<GetAgentRelation_ByAgentCodeInResult> GetAgentRelation_ByAgentCodeIn(GetAgentRelation_ByAgentCodeInRt pRt, ref string pMsg) {
-            List<GetAgentRelation_ByAgentCodeInResult> _rtnList = null;
-            try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
-                    _rtnList = _dc.GetAgentRelation_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //public List<GetAgentRelation_ByAgentCodeInResult> GetAgentRelation_ByAgentCodeIn(GetAgentRelation_ByAgentCodeInRt pRt, ref string pMsg) {
+        //    List<GetAgentRelation_ByAgentCodeInResult> _rtnList = null;
+        //    try {
+        //        using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+        //            _rtnList = _dc.GetAgentRelation_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+        //        }
+        //        pMsg = "OK";
+        //        return _rtnList;
+        //    } catch (Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
         public long SetCustWinLossReading(SetCustWinLossReadingRt pRt, ref int? pErrCode, ref string pMsg) {
             long? _rtnRowId = null;

@@ -330,40 +330,42 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             try {
                 using (var _dc = new SUNVIPDataContext(__cs_API)) {
-                    List<GetTipsTranFilterResult> TipsTranFilter_result = _dc.GetTipsTranFilter(pRt.pUsrID, pRt.pFromDate, pRt.pToDate, status).ToList();
 
-                    foreach (GetTipsTranFilterResult tipsTranFilter in TipsTranFilter_result) {
+                    List<SUNVIP_GetTipsTranFilterResult> TipsTranFilter_result = _dc.SUNVIP_GetTipsTranFilter(pRt.pUsrID, pRt.pFromDate, pRt.pToDate, status).ToList();
+
+                    foreach (SUNVIP_GetTipsTranFilterResult tipsTranFilter in TipsTranFilter_result.GroupBy(a => a.RowID).Select(a => a.First())) {
 
                         List<AgentLstFilterDataModel> AgentDataList = new List<AgentLstFilterDataModel>();
                         List<UsrLstFilterDataModel> usrDataList = new List<UsrLstFilterDataModel>();
 
-                        if (tipsTranFilter.wAgentLst != null) {
-                            List<string> AgentLst = tipsTranFilter.wAgentLst.Split(',').ToList();
-                            foreach (string AgentCodeIn in AgentLst) {
-                                GetAgent_ByKeyResult AgentData = _dc.GetAgent_ByKey(AgentCodeIn).FirstOrDefault();
-                                if (AgentData != null) {
-                                    AgentLstFilterDataModel AgentDataConvert = new AgentLstFilterDataModel() {
-                                        pAgentCodeIn = AgentData.wAgentCodeIn,
-                                        pAgentCodeDisplay = AgentData.wAgentCode_Display,
-                                        pName = AgentData.wCName,
-                                        pNickName = AgentData.wNickName
-                                    };
-                                    AgentDataList.Add(AgentDataConvert);
-                                }
+
+                        List<SUNVIP_GetTipsTranFilterResult> agentData = new List<SUNVIP_GetTipsTranFilterResult>();
+                        agentData = TipsTranFilter_result.Where(a => a.RowID == tipsTranFilter.RowID && a.wdtl_type == "AGENT").ToList();
+
+                        List<SUNVIP_GetTipsTranFilterResult> staffData = new List<SUNVIP_GetTipsTranFilterResult>();
+                        staffData = TipsTranFilter_result.Where(a => a.RowID == tipsTranFilter.RowID && a.wdtl_type == "STAFF").ToList();
+
+
+                        if (agentData.Count != 0) {
+                            foreach (SUNVIP_GetTipsTranFilterResult agent in agentData) {
+                                AgentLstFilterDataModel AgentDataConvert = new AgentLstFilterDataModel() {
+                                    pAgentCodeIn = agent.wdtl_Agent_wAgentCodeIn,
+                                    pAgentCodeDisplay = agent.wdtl_Agent_wAgentCode_Display,
+                                    pName = agent.wdtl_Agent_wCName,
+                                    pNickName = agent.wdtl_Agent_wNickName
+                                };
+                                AgentDataList.Add(AgentDataConvert);
                             }
                         }
-                        if (tipsTranFilter.wUserLst != null) {
-                            List<string> UsrLst = tipsTranFilter.wUserLst.Split(',').ToList();
-                            foreach (string UsrRowID in UsrLst) {
-                                GetUsr_ByRowIDResult UsrData = _dc.GetUsr_ByRowID(long.Parse(UsrRowID)).FirstOrDefault();
-                                if (UsrData != null) {
-                                    UsrLstFilterDataModel UsrDataConvert = new UsrLstFilterDataModel() {
-                                        pUsrID = UsrData.RowID,
-                                        pUsrCName = UsrData.wCName,
-                                        pUsrEName = UsrData.wName
-                                    };
-                                    usrDataList.Add(UsrDataConvert);
-                                }
+
+                        if (staffData.Count != 0) {
+                            foreach (SUNVIP_GetTipsTranFilterResult staff in staffData) {
+                                UsrLstFilterDataModel UsrDataConvert = new UsrLstFilterDataModel() {
+                                    pUsrID = staff.wdtl_Usr_RowID ?? 0,
+                                    pUsrCName = staff.wdtl_Usr_wCName,
+                                    pUsrEName = staff.wdtl_Usr_wName
+                                };
+                                usrDataList.Add(UsrDataConvert);
                             }
                         }
 
@@ -376,6 +378,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             pCurrencyCode = tipsTranFilter.wCurrCode_Org,
                             pAmount = tipsTranFilter.wAmount_Org,
                             pPaymentMethod = tipsTranFilter.wPaymentMethod,
+                            pPaymentMethodName = tipsTranFilter.wPaymentMethodName,
                             pManagerRemark = tipsTranFilter.wRemark_Org,
                             pManagerUsrId = tipsTranFilter.wCrtBy,
                             pManagerCName = tipsTranFilter.wCrtByCName,
@@ -587,7 +590,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     wCName = item.wCName,
                     wIsMainInCharge = item.wIsMainInCharge ?? 'N',
                     wName = item.wName,
-                    wTeamName = item.wTeamName
+                    wTeamName = item.wTeamName,
+                    wEmpNo = item.wUsrId,
+                    wADAccount = item.wADAccount
                 });
             }
 
@@ -736,7 +741,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _Model.Add(new GetVIPRollTranInTouchListModel_StaffList {
                     wUsrId = item.wUsrRID,
                     wUsrCName = item.wCName,
-                    wUsrEName = item.wName
+                    wUsrEName = item.wName,
+                    wUsrEmpNo = item.wUsrId
                 });
             }
 
@@ -1245,9 +1251,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         List<StaffLstDetailDataModel> StaffList_Model = new List<StaffLstDetailDataModel>();
                         foreach (GetVIPServiceStaffResult staffData in StaffLst) {
                             StaffLstDetailDataModel staff = new StaffLstDetailDataModel() {
-                                wUsrID = staffData.wUsrRID.GetValueOrDefault(),
+                                wUsrID = staffData.wUsrRID,
                                 wUsrCName = staffData.wCName,
-                                wUsrEName = staffData.wEName
+                                wUsrEName = staffData.wEName,
+                                wUsrEmpNo = staffData.wUsrId
                             };
                             StaffList_Model.Add(staff);
                         }
@@ -1272,6 +1279,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 wUpdateUsrCName = AuditLogdata.wUpdByCName,
                                 wUpdateUsrEName = AuditLogdata.wUpdByEName,
                                 wUpdateDatetime = AuditLogdata.wUpdDt.GetValueOrDefault(),
+                                wUpdateUsrEmpNo = AuditLogdata.wUsrId
                             };
                             AuditLog_Model.Add(auditLog);
                         }
@@ -1512,7 +1520,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             RowID = -1,
                             wTableRid = pRt.pRowID ?? 0,
                             wTableName = "eVIPRealTimeWork",
-                            wUsrRID = null
+                            wUsrRID = 0
                         });
                     }
                     _pXMLStr = Transform.ToXML(ServiceStaffResult).InnerXml;
@@ -1589,7 +1597,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         List<StaffLstDetailDataModel> StaffList_Model = new List<StaffLstDetailDataModel>();
                         foreach (GetVIPServiceStaffResult staffData in StaffLst) {
                             StaffLstDetailDataModel staff = new StaffLstDetailDataModel() {
-                                wUsrID = staffData.wUsrRID.GetValueOrDefault(),
+                                wUsrID = staffData.wUsrRID,
                                 wUsrCName = staffData.wCName,
                                 wUsrEName = staffData.wEName
                             };

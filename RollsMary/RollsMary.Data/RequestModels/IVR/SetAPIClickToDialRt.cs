@@ -22,5 +22,8 @@ namespace RollsMary.Data.RequestModels.IVR {
 
         [DataMember]
         public string pAppCode { get; set; }
+
+        [DataMember]
+        public long pUpdBy { get; set; }
     }
 }

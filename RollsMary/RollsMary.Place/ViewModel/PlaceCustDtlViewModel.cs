@@ -41,6 +41,8 @@ namespace RollsMary.Place.ViewModel {
         private string __GuidType = "CWL";
         private string __Guid = "";
 
+        private string smsStatusLog = "";
+
         #region private properties
 
         private IPlaceRepository __repository;
@@ -1041,17 +1043,15 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
-            Task.Run(async () => { await OnLoadPlaceShiftCut(); }).Wait();
-            //Task.Run(async () => { await OnLoadPlaceShiftCut(); }).Wait;
+            //Task.Run(async () => { await OnLoadPlaceShiftCut(); }).Wait();
 
-
-            GetPlaceShiftResult ShiftCutStartData = PlaceShiftCutDataList.Where(a => a.wDate == CustWinLossData.wDate).FirstOrDefault();
+            //GetPlaceShiftResult ShiftCutStartData = PlaceShiftCutDataList.Where(a => a.wDate == CustWinLossData.wDate).FirstOrDefault();
             //GetPlaceShiftResult ShiftCutEndData = PlaceShiftCutDataList.Where(a => a.wDate == LoginInfo.wPlaceDate && a.wComplete == 1).FirstOrDefault();
 
-            if (ShiftCutStartData != default(GetPlaceShiftResult) && StartUcDateVM.wDateTime < ShiftCutStartData.wEndDateTime) {
-                ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutStartTime);
-                return false;
-            }
+            //if (ShiftCutStartData != default(GetPlaceShiftResult) && StartUcDateVM.wDateTime < ShiftCutStartData.wEndDateTime) {
+            //    ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutStartTime);
+            //    return false;
+            //}
 
             //if (ShiftCutEndData != default(GetPlaceShiftResult) && EndUcDateVM.wDateTime < ShiftCutEndData.wEndDateTime) {
             //    ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutSEndTime);
@@ -1775,12 +1775,19 @@ namespace RollsMary.Place.ViewModel {
                         bool _isOpenSMS = false;
                         bool _isUpdateCapital = false;
 
-                        if (_CurRemarkCount == 1 && (CapitalAmt != PreCapitalAmt || _CurRemarkCount != _PreRemarkCount)) {
+                        if (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O')
+                            _isUpdateSMSTrip = true;
+
+                        smsStatusLog += "V1 _CurRemarkCount : " + _CurRemarkCount + " _PreRemarkCount : " + _PreRemarkCount + " CapitalAmt : " + CapitalAmt + " PreCapitalAmt : " + PreCapitalAmt;
+                        smsStatusLog += " wLastStatus : " + CustWinLossData.wLastStatus + " wStatus : " + CustWinLossData.wStatus + " IsUpdateCapital : " + IsUpdateCapital();
+
+                        if (_CurRemarkCount == 1 && (CapitalAmt != PreCapitalAmt || _CurRemarkCount != _PreRemarkCount || (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O'))) {
                             _isOpenSMS = true;
                             _isUpdateSMS = true;
                             _isAddCapital = false;
-                        } else if (_CurRemarkCount != _PreRemarkCount || IsUpdateCapital()) {
-                            if (CapitalAmt == PreCapitalAmt || CapitalAmt < PreCapitalAmt || _CurRemarkCount <= _PreRemarkCount) {
+                        } else if (_CurRemarkCount != _PreRemarkCount || IsUpdateCapital() || (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O')) {
+                            if (CapitalAmt == PreCapitalAmt || CapitalAmt < PreCapitalAmt || _CurRemarkCount <= _PreRemarkCount ||
+                                (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O')) {
                                 _isPreStatusAddCap = true;
                                 _isUpdateSMS = true;
                                 _isUpdateCapital = true;
@@ -1812,6 +1819,14 @@ namespace RollsMary.Place.ViewModel {
                         }
 
 
+
+                        smsStatusLog += " _isOpenSMS : " + _isOpenSMS;
+                        smsStatusLog += " _isUpdateSMS : " + _isUpdateSMS;
+                        smsStatusLog += " _isAddCapital : " + _isAddCapital;
+                        smsStatusLog += " _isPreStatusAddCap : " + _isPreStatusAddCap;
+                        smsStatusLog += " _isUpdateCapital : " + _isUpdateCapital;
+
+
                         //if (_isUpdateCapital && CapitalAmt > PreCapitalAmt) {
                         //    _isAddCapital = true;
                         //} else if ((_isUpdateCapital || IsUpdateOpen()) && ((CustWinLossData.RowID == CustWinLossData.wLastRowID ? CustWinLossData.wStatus : CustWinLossData.wLastStatus) != 'C' || PrevStatus != 'O')) {
@@ -1825,7 +1840,7 @@ namespace RollsMary.Place.ViewModel {
 
                     string[] __compExcludeCompNo = __compExclude.Split(',').Select(x => x).ToArray();
 
-                    if (PreCustWinLossData.wOpenSMSStatus == 'N')
+                    if (PreCustWinLossData.wOpenSMSStatus == 'N' && pSPActionType != 'D')
                         pSPActionType = 'I';
 
                     if ((!string.IsNullOrEmpty(CustWinLossData.wOperateType) || CustWinLossData.wIsOperateTran == 'Y' ||
@@ -2105,6 +2120,9 @@ namespace RollsMary.Place.ViewModel {
                     if (wEndTime != null)
                         _returnStr += "<wtxtExitTime>：" + Func.ConvertDateFormat(((DateTime)wEndTime), ConstantString.STR_DATEMINUTE, "Y") + Environment.NewLine;
 
+                    if (PostCustWinLossData.wStatus == 'O')
+                        _returnStr += "<wtxtStatus>：<wtxtExit>" + Environment.NewLine;
+
                     if (wEndTime != null && wStartTime != null) {
                         wStartTime = GetOrgValueByProp("wStartTime", false);
                         wEndTime = GetOrgValueByProp("wEndTime", false);
@@ -2212,6 +2230,9 @@ namespace RollsMary.Place.ViewModel {
 
                         _returnStr += _rtn;
                     }
+
+                    if (PostCustWinLossData.wStatus == 'O')
+                        _returnStr += "\r\n" + "<wtxtStatus>：<wtxtExit>" + Environment.NewLine;
                 }
 
                 var _preWinLoss = PreCustWinLossData.wWinLoss ?? 0;
@@ -2433,6 +2454,7 @@ namespace RollsMary.Place.ViewModel {
                     _smsModel.pPrevStatus = PrevStatus;
                     _smsModel.pIsAddCapital = pIsAddCapital;
                     _smsModel.pIsPreStatusAddCap = _isPreStatusAddCap;
+                    _smsModel.pRemark = smsStatusLog;
                     //_smsModel.pSMSWinLossModel = pCustWinLossData.CastWithPropertyNames<SMSWinLossModel>();
 
                     _smsModel.pCustWinLossDiffStr = pSmsDiff;

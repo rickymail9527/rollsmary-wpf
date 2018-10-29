@@ -390,5 +390,33 @@ namespace RollsMary.Base.ViewModel {
             SMS.ViewModel.SMSProcess _sms = new SMS.ViewModel.SMSProcess();
             _sms.SetSMSRecoveryRequestAsync(model);
         }
+
+        public void SendChangedPwdSMS() {
+            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+            _smsModel.wAgentCodeIn = __PageAgentCodeIn;
+            _smsModel.SMSType = SMSTemplateType.SMS_CHANGEPWD;
+            _smsModel.MainCompNo = LoginInfo.wCompNo;
+            _smsModel.ActionType = 'I';
+            //_smsModel.pUpdBy = UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0);
+            smsModelList.Add(_smsModel);
+
+            BaseSetSMS(smsModelList);
+        }
+        //public void SendChangedPwdSMS(string pAgentCodeIn, long pUpdBy) {
+        public void SendChangedPwdSMS(string pAgentCodeIn) {
+            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+            _smsModel.wAgentCodeIn = pAgentCodeIn;
+            _smsModel.SMSType = SMSTemplateType.SMS_CHANGEPWD;
+            _smsModel.MainCompNo = LoginInfo.wCompNo;
+            _smsModel.ActionType = 'I';
+            //_smsModel.pUpdBy = pUpdBy;
+            smsModelList.Add(_smsModel);
+
+            BaseSetSMS(smsModelList);
+        }
     }
 }

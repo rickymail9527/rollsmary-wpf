@@ -172,12 +172,6 @@
     <None Include="Service References\SMSService\SMSService4.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SMSService\SMSService41.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SMSService\SMSService42.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\SMSService\SMSService5.xsd">
       <SubType>Designer</SubType>
     </None>

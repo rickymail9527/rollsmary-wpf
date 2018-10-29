@@ -1174,5 +1174,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/CheckAgentIsCreateQualified")]
         ResponseModels.SetBaseRp CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetApiGoogleTranslate")]
+        SetApiGoogleTranslateRp SetApiGoogleTranslate(SetApiGoogleTranslateRt pRt);
     }
 }

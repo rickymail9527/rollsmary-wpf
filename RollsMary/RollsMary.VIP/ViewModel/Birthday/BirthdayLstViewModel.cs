@@ -604,7 +604,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
             var _rp = pAgentCodeInLst?.Length > 0 ? __repositoty.GetAgentFollow(_rt) : null;
 
-            return _rp?.wLst;
+            return _rp?.wLst?.Where(item => item.wUsrRid > 0).ToArray();
         }
 
         private void LoadVIPPersonBirthdayCallback(GetBirthdayLstRp _rp, GetAgentFollowForVIPResult[] pAgentFollowLst) {

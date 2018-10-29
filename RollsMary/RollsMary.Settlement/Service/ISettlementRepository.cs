@@ -49,7 +49,9 @@ namespace RollsMary.Settlement.Service {
 
         Task<decimal?> GetIOUPenaltyOutstanding(int pCompNo, string pAgentCodeIn, string pCurrCode);
 
-        Task<GetSettleItemDrinkSetLstRp> GetSettleItemDrinkSetLst(GetSettleItemDrinkSetLstRt pRt);
+        Task<GetSettleItemDrinkSetLstRp> GetSettleItemDrinkSetLstAsync(GetSettleItemDrinkSetLstRt pRt);
+
+        GetSettleItemDrinkSetLstRp GetSettleItemDrinkSetLst(GetSettleItemDrinkSetLstRt pRt);
 
         Task<GetSettleItemDrinkSetRp> GetSettleItemDrinkSet(GetSettleItemDrinkSetRt pRt);
 

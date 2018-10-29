@@ -247,7 +247,7 @@ namespace CRM.Share.ViewModel.Popup {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
                 return false;
             }
-            if (ParamIn.bPageActionType?.ToString() == SMSTemplateType.SMS_CRM_PURCHASE_REMINDER && string.IsNullOrEmpty(wExtraNumber) && (AgentAuthTelListData == null || AgentAuthTelListData?.Count <= 0 || string.IsNullOrWhiteSpace(string.Join(",", AgentAuthTelListData.Select(s => s.wTel))))) {
+            if (ParamIn.bPageActionType?.ToString() == SMSTemplateType.SMS_CRM_PURCHASE_REMINDER && (AgentAuthTelListData == null || AgentAuthTelListData?.Count <= 0 || string.IsNullOrWhiteSpace(string.Join(",", AgentAuthTelListData.Select(s => s.wTel))))) {
                 ShowMessage(DialogType.Error, Lang.msgInfoIVRMissingTelExt);
                 return false;
             }
@@ -474,6 +474,20 @@ namespace CRM.Share.ViewModel.Popup {
                             AgentAuthTelListData = new ObservableCollection<GetAgentAuthTelByCodeInResult>(_agentRp.wLst);
                         }
                     }
+                    //庫存採購 短訊預覽界面 添加貨到通知人
+                    if (ParamIn.bPageActionType?.ToString() == SMSTemplateType.SMS_CRM_PURCHASE_REMINDER && !string.IsNullOrWhiteSpace(ParamIn.bMsg)) {
+
+                        GetAgentAuthTelByCodeInResult _rec = new GetAgentAuthTelByCodeInResult() {
+                            wAuthIdentityName = "",
+                            wCName = ParamIn.bMsg,
+                            wTel = string.IsNullOrWhiteSpace(_sms?.wTelNo) ? "" : _sms.wTelNo
+                        };
+
+                        if (AgentAuthTelListData == null)
+                            AgentAuthTelListData = new ObservableCollection<ShareService.GetAgentAuthTelByCodeInResult>();
+
+                        AgentAuthTelListData.Add(_rec);
+                    }
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgErrSMS + ex.Message);
@@ -526,11 +540,7 @@ namespace CRM.Share.ViewModel.Popup {
             List<RollsMary.Share.Models.SMS.eSMSTelDtl> _agentTelList = new List<RollsMary.Share.Models.SMS.eSMSTelDtl>();
             _sendNumber = wExtraNumber;
             if (ParamIn.bPageActionType?.ToString() == SMSTemplateType.SMS_CRM_PURCHASE_REMINDER) {
-                if (string.IsNullOrEmpty(_sendNumber)) {
-                    _sendNumber = string.Join(",", AgentAuthTelListData.Select(s => s.wTel));
-                } else {
-                    _sendNumber += (AgentAuthTelListData?.Count > 0) ? "," + (string.Join(",", AgentAuthTelListData.Select(s => s.wTel))) : "";
-                }
+                _sendNumber = string.Join(",", AgentAuthTelListData.Select(s => s.wTel));
             } else {
                 _sendNumber += (!string.IsNullOrEmpty(wExtraNumber) && !string.IsNullOrEmpty(wExtraTelNo)) ? "," + wExtraTelNo : wExtraTelNo;
             }

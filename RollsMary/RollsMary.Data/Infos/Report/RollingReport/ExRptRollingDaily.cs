@@ -35,6 +35,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             string pCurrCode = string.Empty;
             string pPlayType = string.Empty;
             string pCustType = string.Empty;
+            string pIsIncludeSecLine = "";
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pAgentID"] is string) pAgentCode = __valCollect["pAgentID"].ToString();
@@ -60,6 +61,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             if (__valCollect["pCustType"] is string) pCustType = __valCollect["pCustType"].ToString();
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pIsCompAcc"] is string) pIsCompAcc = __valCollect["pIsCompAcc"].ToString();
+            if (__valCollect["pIsIncludeSecLine"] is string) pIsIncludeSecLine = __valCollect["pIsIncludeSecLine"].ToString();
 
             string _groupByCardCode = "N";
             if (__valCollect["pGroupByCardCode"] is string) _groupByCardCode = __valCollect["pGroupByCardCode"].ToString();
@@ -129,7 +131,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 //*wcf start
                 List<GetRptRollingSumDailyResult> _allLst = _info.GetRollingSumDaily(pAgentLevel, pAgentCodeIn, pCages, pShowLineGrp, pShowSubLevel, pSelectedCompany, pDate,
                                                                                  pIncludeOthLineGrp, pLineGrp, _groupByCardCode, pShowTour, pRtnCur, pLocationGrp, pChipType,
-                                                                                 pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pAgentCodeIn_CompRelate, pLangCode).ToList();
+                                                                                 pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pAgentCodeIn_CompRelate, pLangCode, pIsIncludeSecLine).ToList();
                 Dictionary<string, List<GetRptRollingSumDailyResult>> _dict = new Dictionary<string, List<GetRptRollingSumDailyResult>>();
 
                 if (pSelectedCompany != "0") {

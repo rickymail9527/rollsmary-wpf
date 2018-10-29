@@ -1,11 +1,9 @@
-﻿using System;
-using System.Drawing;
-using System.Collections.Generic;
+﻿using DataDynamics.ActiveReports;
 using DataDynamics.ActiveReports.Document;
 using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share.Resources;
-using DataDynamics.ActiveReports.DataSources;
-using DataDynamics.ActiveReports;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 
 namespace RollsMary.Data.ReportTemplate.ActiveReport {
@@ -126,6 +124,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             CheckField(wDnAgentAll_CommSettle);
 
             CheckField(wAgentAll_ExtraComm);
+            CheckField(wAgentAll_ExtraCommBF);
+            CheckField(wAgentAll_ExtraComm_CurHold);
+            CheckField(wAgentAll_ExtraComm_CurExpire);
         }
 
         private void reportFooter1_Format(object sender, EventArgs e) {

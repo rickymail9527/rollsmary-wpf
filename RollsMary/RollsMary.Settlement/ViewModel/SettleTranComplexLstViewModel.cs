@@ -921,7 +921,7 @@ namespace RollsMary.Settlement.ViewModel {
                         __reportName = "rSalaryStatement";
                         strExtend = string.Format("pReport={0}&pAgentCodeIns={1}&pYearMth={2}&pCompNo={3}&pLineGrp={4}&pUpdBy={5}&pUseOldFormat={6}&pWatermark=COPY&pLocationGrp={7}&" +
                                                          "pIsIncludeSummaryDownDtl={8}&pIsIncludeFoodDrinkBF={9}&pIsIncludeMarkerRpt={10}&pIsIncludeExpenseBF={11}&pIsIncludeMthEndExpense={12}&" +
-                                                         "pTryRun={13}&pIsIncludeRewards={14}",
+                                                         "pTryRun={13}&pIsIncludeRewards={14}&pLangCode={15}&pIsExtraComm={16}",
                                             __reportName, _data.wAgentCodeIn,
                                             _data.wYearMth,
                                             LoginInfo.wCompNo,   //_data.wPaidCompNo,
@@ -935,7 +935,10 @@ namespace RollsMary.Settlement.ViewModel {
                                             IsIncludeExpenseBF ? "Y" : "N",
                                             IsIncludeMthEndExpense ? "Y" : "N",
                                             "N",
-                                            IsIncludeRewards ? "Y" : "N"
+                                            IsIncludeRewards ? "Y" : "N",
+                                            LoginInfo.wPrintoutLang,
+                                            (_data.wIsExtraComm == 'Y') ? "Y" : "N"
+
                                             );
 
                     } else {

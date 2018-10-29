@@ -155,8 +155,8 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws.Cells["AB" + _rowNumStr].Value = item.wDiffAmt / _sBase;
                             }
                             _ws.Cells["AC" + _rowNumStr].Value = item.wRemark ?? "";
-                            if (item.wExchangeStatus == 'Y') {
-                                _ws.Cells["AD" + _rowNumStr].Value = "Y";
+                            if (!string.IsNullOrWhiteSpace(item.wExchangeStatus)) {
+                                _ws.Cells["AD" + _rowNumStr].Value = item.wExchangeStatus;
                             }
 
                             _ws.Cells["AE" + _rowNumStr].Value = item.wRollTranYearMth;

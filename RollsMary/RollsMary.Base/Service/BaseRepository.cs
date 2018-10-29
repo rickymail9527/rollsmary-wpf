@@ -2349,5 +2349,17 @@ namespace RollsMary.Base.Service {
             }
             return _rtn;
         }
+
+        public async Task<SetApiGoogleTranslateRp> SetApiGoogleTranslate(SetApiGoogleTranslateRt pRt) {
+            SetApiGoogleTranslateRp _rtn = new SetApiGoogleTranslateRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetApiGoogleTranslateAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

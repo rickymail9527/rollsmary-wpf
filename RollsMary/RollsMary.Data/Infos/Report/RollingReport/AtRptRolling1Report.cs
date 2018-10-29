@@ -37,9 +37,17 @@ namespace RollsMary.Data.Infos.Report {
             string pCustType = "";
 
             string pIsCompAcc = "";
+            string pIsSCMTelB = "";
+
+            string pIsSpecialCashAcc = "";
+            string pIsSpecialMAcc = "";
+
+            string pIsSpecAppMAcc = "";
+            string pIsEasyBet = "";
 
             string pIsFromAPI = "N";
-            string pIsSCMTelB = "";
+
+            string pIsIncludeSecLine = "";
 
             int pAgentLevel = 0;
             string pShowLineGrp = "";
@@ -77,6 +85,13 @@ namespace RollsMary.Data.Infos.Report {
 
             if (__valCollect["pIsCompAcc"] is string) pIsCompAcc = __valCollect["pIsCompAcc"].ToString();
             if (__valCollect["pIsSCMTelB"] is string) pIsSCMTelB = __valCollect["pIsSCMTelB"].ToString();
+
+            if (__valCollect["pIsSpecialCashAcc"] is string) pIsSpecialCashAcc = __valCollect["pIsSpecialCashAcc"].ToString();
+            if (__valCollect["pIsSpecialMAcc"] is string) pIsSpecialMAcc = __valCollect["pIsSpecialMAcc"].ToString();
+
+            if (__valCollect["pIsSpecAppMAcc"] is string) pIsSpecAppMAcc = __valCollect["pIsSpecAppMAcc"].ToString();
+            if (__valCollect["pIsEasyBet"] is string) pIsEasyBet = __valCollect["pIsEasyBet"].ToString();
+            if (__valCollect["pIsIncludeSecLine"] is string) pIsIncludeSecLine = __valCollect["pIsIncludeSecLine"].ToString();
 
             if (string.IsNullOrEmpty(pLocation)) {
                 pLocation = "macau";
@@ -184,9 +199,14 @@ namespace RollsMary.Data.Infos.Report {
 
             //if (companyList.Length > 0)
             //    pCompaniesStr = string.Join(",", companyList);
+
+            //2018-10-19 補全參數，跟匯出ExRptRolling1
             List<GetRptRollingSumResult> _allLst = _info.GetRollingSum(pAgentLevel, pAgentCodeIn, pShowLineGrp, pShowSubLevel, pCompanies, pCages, pFDate, pTDate, pYearMth,
                                                                        (pAmt * 10000), pIncludeOthLineGrp, pLineGrp, _groupByCardCode, _groupByMType, pShowTour, pRtnCur, pLocationGrp, pChipType,
-                                                                       pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, pLangCode).ToList();
+                                                                       pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, "", pIsSpecialCashAcc, pIsSpecialMAcc, pIsSpecAppMAcc, pIsEasyBet, pLangCode, pIsIncludeSecLine).ToList();
+            //List<GetRptRollingSumResult> _allLst = _info.GetRollingSum(pAgentLevel, pAgentCodeIn, pShowLineGrp, pShowSubLevel, pCompanies, pCages, pFDate, pTDate, pYearMth,
+            //                                                           (pAmt * 10000), pIncludeOthLineGrp, pLineGrp, _groupByCardCode, _groupByMType, pShowTour, pRtnCur, pLocationGrp, pChipType,
+            //                                                           pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, pLangCode).ToList();
             //List<GetRptRollingSumResult> _allLst = _info.GetRollingSum(0, pAgentCodeIn, "", pShowSubLevel, pCompanies, pFDate, pTDate, pYearMth,
             //                                                       (pAmt * 10000), "Y", pLineGrp, _groupByCardCode, _groupByMType,"","","mac01","","","","","","N","N",pLangCode).ToList();
             Dictionary<string, List<GetRptRollingSumResult>> _dict = new Dictionary<string, List<GetRptRollingSumResult>>();

@@ -11755,22 +11755,22 @@
     <value>總信貸額: 股本 + 月息 + 娛樂場額 + 信貨額 + U可簽額</value>
   </data>
   <data name="txtToolTip_TotalRealOutstanding" xml:space="preserve">
-    <value>已簽額: 下線 扣後尚欠(對減 股本,月息,凍M) 累加至上線     股本已簽額 + U已簽額 + 個人借貸 + 營運已簽額 + 海外已簽額    (*不包括* 營運/海外 - 未結算,暫存/未取)   </value>
+    <value>已簽額: 下線(對減股本、月息、凍M、凍結佣金借貸)後尚欠借貸累加至上線的股本已簽額 + 月息已簽額 + 娛樂場已簽額 + 信貸已簽額 + U已簽額 + 營運已簽額 + 海外已簽額(不包括海外和營運未結算減暫存未取)   </value>
   </data>
   <data name="txtToolTip_TotalRealOutstanding1" xml:space="preserve">
     <value>已簽額: 下線 扣後尚欠(對減 股本,月息,凍M) 累加至上線     股本已簽額 + U已簽額 + 個人借貸 + 營運已簽額 + 海外已簽額  (*不包括* 海外 - 暫存/未取) (*不包括* 營運 - 未結算,暫存/未取)   </value>
   </data>
   <data name="txtToolTip_TotalRealOutstanding_F" xml:space="preserve">
-    <value>海外已簽額: *不包括* 未結算,暫存/未取   </value>
+    <value>海外已簽額: 海外已簽借貸 (*不包括* 營運/海外-未結算減暫存/未取) </value>
   </data>
   <data name="txtToolTip_TotalRealOutstanding_IO" xml:space="preserve">
     <value>U已簽額: 公司U + IOU   </value>
   </data>
   <data name="txtToolTip_TotalRealOutstanding_SO" xml:space="preserve">
-    <value>股本已簽額:   股本 + 股本M + 批額 +  凍結柴出M + 月息 + 月息M   </value>
+    <value>股本已簽額: 股本 + 股本M + 月息 + 月息M + 批額 </value>
   </data>
   <data name="txtToolTip_TotalRealOutstanding_Y" xml:space="preserve">
-    <value>營運已簽額: *不包括* 未結算,暫存/未取   </value>
+    <value>營運已簽額: 營運已簽借貸 (*不包括* 營運/海外-未結算減暫存/未取)   </value>
   </data>
   <data name="txtTopPlaceCapitalHKD" xml:space="preserve">
     <value>最高入場金額HKD</value>
@@ -29200,6 +29200,9 @@
   <data name="msgAmountMustMultipleOf5k" xml:space="preserve">
     <value>提取金額必須為5千倍數或全部提取</value>
   </data>
+  <data name="typeMDCOMMFOLLOWRPT_Report" xml:space="preserve">
+    <value>業績歸屬報表</value>
+  </data>
   <data name="txtInTouchDateTimeEnterDateTime" xml:space="preserve">
     <value>接觸時間不可早於入場日期/時間</value>
   </data>
@@ -29299,6 +29302,18 @@
   <data name="typeKPIMDCOMMISSIONDTLRPT_OP_Report" xml:space="preserve">
     <value>MD佣金明細報表(營運)</value>
   </data>
+  <data name="txtSearchBySerial" xml:space="preserve">
+    <value>編碼搜尋</value>
+  </data>
+  <data name="txtSearchByItem" xml:space="preserve">
+    <value>產品搜尋</value>
+  </data>
+  <data name="txtSearchByLotNo" xml:space="preserve">
+    <value>批次搜尋</value>
+  </data>
+  <data name="txtAddStockAdjustItem" xml:space="preserve">
+    <value>添加&gt;&gt;</value>
+  </data>
   <data name="txtDeducted" xml:space="preserve">
     <value>扣除</value>
   </data>
@@ -29306,7 +29321,7 @@
     <value>未到期</value>
   </data>
   <data name="txtExpireSpecialComm" xml:space="preserve">
-    <value>前佣金差額(公司)</value>
+    <value>過期佣金差額</value>
   </data>
   <data name="txtBfSpecialComm" xml:space="preserve">
     <value>前佣金差額</value>
@@ -29319,5 +29334,98 @@
   </data>
   <data name="txtIsRecovered" xml:space="preserve">
     <value>已恢復</value>
+  </data>
+  <data name="txtNoPermission" xml:space="preserve">
+    <value>沒有權限</value>
+  </data>
+  <data name="txtNotEnoughPoint" xml:space="preserve">
+    <value>沒有足夠積分</value>
+  </data>
+  <data name="txtRequestChecking" xml:space="preserve">
+    <value>等待認證</value>
+  </data>
+  <data name="typeMDAGENTINFOENQUIRYHISTORYRPT_Report" xml:space="preserve">
+    <value>客戶背景資料查詢報表</value>
+  </data>
+  <data name="txtAgentInfoRefNo" xml:space="preserve">
+    <value>資料編號</value>
+  </data>
+  <data name="txtOpenAccountLocation" xml:space="preserve">
+    <value>開戶地點</value>
+  </data>
+  <data name="txtTotalRealOutstanding_Sum" xml:space="preserve">
+    <value>總已簽額</value>
+  </data>
+  <data name="txtToolTip_OverOutstanding" xml:space="preserve">
+    <value>剩餘信貸額 : 總信貸額 - 已簽額</value>
+  </data>
+  <data name="txtToolTip_RealOutstanding_OD_Sum" xml:space="preserve">
+    <value>過期 : 已過期借貸「下線(對減股本、月息、凍M、凍結佣金借貸)後尚欠借貸累加至上線的股本已簽額 + 月息已簽額 + 娛樂場已簽額 + 信貸已簽額 + U已簽額 + 營運已簽額 + 海外已簽額(不包括海外和營運未結算減暫存未取)」</value>
+  </data>
+  <data name="txtToolTip_Outstanding_NSettle" xml:space="preserve">
+    <value>未結算 : 海外 + 營運 (未結算)</value>
+  </data>
+  <data name="txtToolTip_Outstanding_Store" xml:space="preserve">
+    <value>暫存/未取 : 海外 + 營運 (暫存/未取)</value>
+  </data>
+  <data name="txtToolTip_TotalRealOutstanding_Sum" xml:space="preserve">
+    <value>總已簽額: 已簽額 + 未結算</value>
+  </data>
+  <data name="typeKPIMDCREDITROLLINGRATIORPT_Report" xml:space="preserve">
+    <value>MD 批額轉碼倍數報表</value>
+  </data>
+  <data name="txtIncludeCreditRatioTarget" xml:space="preserve">
+    <value>批額不達標戶口</value>
+  </data>
+  <data name="typeMDTEAMACHIEVEDATARPT_Report" xml:space="preserve">
+    <value>MD 組別管理業績數據報表</value>
+  </data>
+  <data name="Msg_ChangePickupMethod" xml:space="preserve">
+    <value>確定更改提貨方式，將移除已提取的產品記錄</value>
+  </data>
+  <data name="txtCreditRollingRatioNonStd" xml:space="preserve">
+    <value>批額轉碼不達標</value>
+  </data>
+  <data name="txtGoogleTranslate" xml:space="preserve">
+    <value>Google Translate</value>
+  </data>
+  <data name="txtIncludeSecLine" xml:space="preserve">
+    <value>包下線連二線</value>
+  </data>
+  <data name="txtDefaultCommRateSet_C" xml:space="preserve">
+    <value>(現金)佣金預設值</value>
+  </data>
+  <data name="txtDefaultCommRateSet_CI" xml:space="preserve">
+    <value>(公司IOU)佣金預設值</value>
+  </data>
+  <data name="txtDefaultCommRateSet_I" xml:space="preserve">
+    <value>(IOU)佣金預設值</value>
+  </data>
+  <data name="txtDefaultCommRateSet_MI" xml:space="preserve">
+    <value>(月息)佣金預設值</value>
+  </data>
+  <data name="txtDefaultCommRateSet_S" xml:space="preserve">
+    <value>(股東)佣金預設值</value>
+  </data>
+  <data name="txtDefaultPointSet_C" xml:space="preserve">
+    <value>(現金)積分預設值</value>
+  </data>
+  <data name="txtDefaultPointSet_CI" xml:space="preserve">
+    <value>(公司IOU)積分預設值</value>
+  </data>
+  <data name="txtDefaultPointSet_I" xml:space="preserve">
+    <value>(IOU)積分預設值</value>
+  </data>
+  <data name="txtDefaultPointSet_MI" xml:space="preserve">
+    <value>(月息)積分預設值</value>
+  </data>
+  <data name="txtDefaultPointSet_S" xml:space="preserve">
+    <value>(股東)積分預設值</value>
+  </data>
+  <data name="txtTelebetWalletReset" xml:space="preserve">
+    <value>清空錢包</value>
+  </data>
+  <data name="txtBfExpireSpecialComm" xml:space="preserve">
+    <value>前過期佣金差額</value>
   </data>
 </root>

@@ -166,6 +166,7 @@ namespace RollsMary.Base.ViewModel {
                                     _smsCentreModel.pGuid = _result.wGUID ?? pGuid;
                                     _smsCentreModel.wAgentCodeIn = _result.wTranAgentCodeIn;
                                     _smsCentreModel.pIsVoid = _result.wTransferTranType == TransferTranType.VOID.ToString() ? "Y" : "N";
+                                    _smsCentreModel.wTelebetWalletRowID = _result.wTelebetWalletRowID;
                                     smsCentreModelList.Add(_smsCentreModel);
                                 }
                             }

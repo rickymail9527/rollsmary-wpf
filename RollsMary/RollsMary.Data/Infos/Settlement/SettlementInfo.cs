@@ -384,7 +384,7 @@ namespace RollsMary.Data.Infos.Settlement {
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetSettleItemDrinkSetLst(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pLineGrp, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetSettleItemDrinkSetLst(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pLineGrp, pRt.pIsDefault, pRt.bPageNum, pRt.bPageSize).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
@@ -2551,7 +2551,7 @@ namespace RollsMary.Data.Infos.Settlement {
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetSettleInstantCardSetLst_ByAgent(pRt.pAgentCodeIn).ToList();
+                    _rtn = _dc.GetSettleInstantCardSetLst_ByAgent(pRt.pAgentCodeIn, pRt.pLocationGrp).ToList();
                     pMsg = "OK";
 
                 }

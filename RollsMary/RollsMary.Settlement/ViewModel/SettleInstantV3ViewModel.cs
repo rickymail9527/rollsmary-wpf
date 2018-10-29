@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Xml.Serialization;
@@ -256,8 +257,7 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         private string _wRemark;
-        public string wRemark
-        {
+        public string wRemark {
             get { return _wRemark; }
             set { Set(() => wRemark, ref _wRemark, value); }
         }
@@ -565,7 +565,8 @@ namespace RollsMary.Settlement.ViewModel {
             Is_CardInfo_Busy = true;
 
             GetSettleInstantCardSetLst_ByAgentRt pCRt = new GetSettleInstantCardSetLst_ByAgentRt() {
-                pAgentCodeIn = UcAgentVM.wAgentCodeIn
+                pAgentCodeIn = UcAgentVM.wAgentCodeIn,
+                pLocationGrp = LoginInfo.wCompLocationGrp
             };
 
             __curYearMth = YearMonthVM.YearMth;
@@ -660,8 +661,8 @@ namespace RollsMary.Settlement.ViewModel {
                 _pLst.Add(new eCurrLst() {
                     wTableType = "",
                     wCurr = _data.wCurrCode,
-                    wFxRate = _data.wFxRateDaily,
-                    wFxRateDivide = _data.wFxRateDivideDaily,
+                    wFxRate = _data.wFxRate,
+                    wFxRateDivide = _data.wFxRateDivide,
                     wFxRateDaily = _data.wFxRateDaily,//OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
                     wFxRateDivideDaily = _data.wFxRateDivideDaily,
                     wToCurr = _data.wToCurrCode
@@ -752,6 +753,9 @@ namespace RollsMary.Settlement.ViewModel {
             decimal? _totRollingBPlay = 0;
 
             __updByUserRid = base.UpdateUserRid ?? 0;
+            if (__customerRid == 0) {
+                var _sStatus = await SetUpdateCustomerForSettleTranInstant();
+            }
 
             if (SettleInstantInfoLst != null && SettleInstantInfoLst.Count > 0) {
                 foreach (var e in SettleInstantInfoLst) {
@@ -906,7 +910,7 @@ namespace RollsMary.Settlement.ViewModel {
                 pSettleTranNo = pSettleTranNo
             };
 
-            SendTransferSMS(pSettleTranNo);
+            //SendTransferSMS(pSettleTranNo);
 
             var rp = await _repository.GetSettleTranInstantBySettleTranNo(pRt);
             var s = new RollsMary.Base.Model.SMSPreviewModel();
@@ -920,6 +924,15 @@ namespace RollsMary.Settlement.ViewModel {
             _smsModel.ActionType = 'I';
             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
             smsModelList.Add(_smsModel);
+            //支出即出佣SMS
+            _smsModel = new Share.Models.SMS.SetSMSModel();
+            _smsModel.pSettleTranNo = pSettleTranNo;
+            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+            _smsModel.ActionType = 'I';
+            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+            _smsModel.SMSType = SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_TO;
+            smsModelList.Add(_smsModel);
+
             BaseSetSMS(smsModelList);
 
             IsBusy = false;
@@ -937,6 +950,24 @@ namespace RollsMary.Settlement.ViewModel {
             Call_ActiveReport(_strExtend, base.FunctionCd);
 
             Run_SearchCommand();
+        }
+
+        private async Task<int> SetUpdateCustomerForSettleTranInstant() {
+            int _rtn = 0;
+            var pRt = new SetUpdateCustomerForSettleTranInstantRt() {
+                wCustomerCName = (!string.IsNullOrEmpty(UcCustomerVM.wCustCName)) ? UcCustomerVM.wCustCName : UcAgentVM.wAgentCName,
+                wAgentCodeIn = UcAgentVM.wAgentCodeIn,
+                wCompNo = LoginInfo.wCompNo,
+                wIDNo = string.Empty,
+                wUpdBy = base.UpdateUserRid ?? 0,
+                wUpdDt = DateTime.UtcNow.AddHours(8)
+            };
+            var rp = await _repository.SetUpdateCustomerForSettleTranInstant(pRt);
+            if (rp.msg == "OK") {
+                __customerRid = rp.wNewRow;
+            }
+            _rtn = 1;
+            return _rtn;
         }
 
         private async void SendTransferSMS(string pSettleTranNo) {

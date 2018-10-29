@@ -275,7 +275,7 @@ namespace RollsMary.Settlement.ViewModel.Popup {
                     SettleInstantCommSet.wAgentCodeIn = "";
                 }
 
-                SettleInstantCommSet.wLineGrp = SettleInstantCommSet.wLineGrp ?? "";
+                SettleInstantCommSet.wLineGrp = SettleInstantCommSet.wType == "D" ? (SettleInstantCommSet.wLineGrp ?? "") : "";
                 SettleInstantCommSet.wUpdBy = LoginInfo.wUserRid;
                 SettleInstantCommSet.wUpdDt = DateTime.UtcNow.AddHours(8);
 

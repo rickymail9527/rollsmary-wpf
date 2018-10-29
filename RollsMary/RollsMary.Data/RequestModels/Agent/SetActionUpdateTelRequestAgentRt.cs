@@ -9,5 +9,7 @@ namespace RollsMary.Data.RequestModels.Agent {
         public string pGuid { get; set; }
         [DataMember]
         public string pAgentCodeIn { get; set; }
+        [DataMember]
+        public long? pUpdBy { get; set; }
     }
 }
