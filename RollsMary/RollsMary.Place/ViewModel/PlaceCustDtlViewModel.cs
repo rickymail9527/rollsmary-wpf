@@ -1840,7 +1840,7 @@ namespace RollsMary.Place.ViewModel {
 
                     string[] __compExcludeCompNo = __compExclude.Split(',').Select(x => x).ToArray();
 
-                    if (PreCustWinLossData.wOpenSMSStatus == 'N')
+                    if (PreCustWinLossData.wOpenSMSStatus == 'N' && pSPActionType != 'D')
                         pSPActionType = 'I';
 
                     if ((!string.IsNullOrEmpty(CustWinLossData.wOperateType) || CustWinLossData.wIsOperateTran == 'Y' ||

@@ -347,17 +347,19 @@
                     Style="{StaticResource SwitchToggleButtonStyle}"
                     IsChecked="{Binding Source={StaticResource FilterReadedReqRoomRequestProxy}, Path=Value, Mode=TwoWay, IsAsync=True}" />
                 <Button
+                    Name="DeptReqRoomLogButton"
                     Width="90"
                     Height="26"
                     Margin="20,0"
                     Background="#FF9D61A9"
-                    Style="{StaticResource StandardButtonStyle}">
+                    Style="{StaticResource StandardButtonStyle}"
+                    crm_util:Visual.AncestorName="RootGrid">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
                             <crm_util:CallMethodAction MethodName="AddChildren" TargetObject="{Binding Source={x:Static crm_util:Visual.Panel}}">
                                 <crm_util:CallMethodAction.Parameter>
                                     <i:ParameterCollection>
-                                        <i:Parameter Key="parent" Value="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=3}}" />
+                                        <i:Parameter Key="parent" Value="{Binding ElementName=DeptReqRoomLogButton, Path=(crm_util:Visual.Ancestor)}" />
                                         <i:Parameter Key="childrenType" Value="{x:Type local:DeptReqRoomLogView}" />
                                     </i:ParameterCollection>
                                 </crm_util:CallMethodAction.Parameter>

@@ -2357,21 +2357,60 @@
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Header="{x:Static lang:Lang.txtRemarkContent}">
+                                            <GridViewColumn Header="">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <Rectangle
-                                                                Width="5"
-                                                                Margin="0,0,5,0"
-                                                                HorizontalAlignment="Center"
-                                                                Fill="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" />
-                                                            <TextBlock
-                                                                MinWidth="500"
-                                                                MaxWidth="500"
-                                                                Foreground="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}"
-                                                                Text="{Binding wRemark}"
-                                                                TextWrapping="Wrap" />
+                                                        <Button
+                                                            Command="{Binding Path=DataContext.TranslateCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                            CommandParameter="{Binding}"
+                                                            Style="{StaticResource ButtonStyle_TranslateThToEn}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="680" Header="{x:Static lang:Lang.txtRemarkContent}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Vertical">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <Rectangle
+                                                                    Width="5"
+                                                                    Margin="0,0,5,0"
+                                                                    HorizontalAlignment="Center"
+                                                                    Fill="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" />
+                                                                <TextBlock
+                                                                    MinWidth="500"
+                                                                    MaxWidth="500"
+                                                                    Foreground="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}"
+                                                                    Text="{Binding wRemark}"
+                                                                    TextWrapping="Wrap" />
+                                                            </StackPanel>
+                                                            <DockPanel Visibility="{Binding wIsShowTranslate, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                <DockPanel DockPanel.Dock="Right">
+                                                                    <StackPanel
+                                                                        Height="22"
+                                                                        MinWidth="50"
+                                                                        VerticalAlignment="Top"
+                                                                        DockPanel.Dock="Top"
+                                                                        Orientation="Horizontal">
+                                                                        <Image Source="/RollsMary.Share;Component/Resources/Images/icoCheckedDisEnable.png" Stretch="None" />
+                                                                        <TextBlock Text="{x:Static lang:Lang.txtGoogleTranslate}" />
+                                                                    </StackPanel>
+                                                                </DockPanel>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Rectangle
+                                                                        Width="5"
+                                                                        Margin="0,0,5,0"
+                                                                        HorizontalAlignment="Center"
+                                                                        Fill="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" />
+                                                                    <TextBlock
+                                                                        MinWidth="500"
+                                                                        MaxWidth="500"
+                                                                        Foreground="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}"
+                                                                        Text="{Binding wTranslateRemark}"
+                                                                        TextWrapping="Wrap" />
+
+                                                                </StackPanel>
+                                                            </DockPanel>
                                                         </StackPanel>
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
@@ -4940,8 +4979,10 @@
                                         Header="{x:Static lang:Lang.wOverOutstanding_10K}">
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock FontSize="16" Text="{Binding RowData.Row.wOverOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                   ToolTip="{x:Static lang:Lang.txtToolTip_OverOutstanding}"        />
+                                                <TextBlock
+                                                    FontSize="16"
+                                                    Text="{Binding RowData.Row.wOverOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    ToolTip="{x:Static lang:Lang.txtToolTip_OverOutstanding}" />
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
@@ -4979,8 +5020,10 @@
                                         Header="{x:Static lang:Lang.wSettleStatusOutstanding_10K}">
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding RowData.Row.wOutstanding_NSettle, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                ToolTip="{x:Static lang:Lang.txtToolTip_Outstanding_NSettle}">
+                                                <TextBlock
+                                                    Style="{StaticResource TextStyle_Path}"
+                                                    Text="{Binding RowData.Row.wOutstanding_NSettle, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    ToolTip="{x:Static lang:Lang.txtToolTip_Outstanding_NSettle}">
                                                     <TextBlock.InputBindings>
                                                         <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
                                                             <MouseBinding.CommandParameter>
@@ -5003,7 +5046,10 @@
                                         Header="{x:Static lang:Lang.wIOUStore_10K}">
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding RowData.Row.wOutstanding_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" ToolTip="{x:Static lang:Lang.txtToolTip_Outstanding_Store}">
+                                                <TextBlock
+                                                    Style="{StaticResource TextStyle_Path}"
+                                                    Text="{Binding RowData.Row.wOutstanding_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    ToolTip="{x:Static lang:Lang.txtToolTip_Outstanding_Store}">
                                                     <TextBlock.InputBindings>
                                                         <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
                                                             <MouseBinding.CommandParameter>
@@ -5055,7 +5101,8 @@
                                             <DataTemplate>
                                                 <TextBlock
                                                     FontSize="16"
-                                                    Text="{Binding RowData.Row.wTotalRealOutstanding_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding_Sum}"/>
+                                                    Text="{Binding RowData.Row.wTotalRealOutstanding_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding_Sum}" />
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>

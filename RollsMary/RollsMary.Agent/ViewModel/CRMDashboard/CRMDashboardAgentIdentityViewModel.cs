@@ -12,6 +12,7 @@ using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper.GoogleTranslate;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -119,6 +120,16 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
+        private ICommand _TranslateCommand;
+
+        public ICommand TranslateCommand {
+            get {
+                if (_TranslateCommand == null) {
+                    _TranslateCommand = new RelayCommand<object>((param) => TranslateData(param));
+                }
+                return _TranslateCommand;
+            }
+        }
         #endregion commands
 
         #region getters and setters
@@ -1714,7 +1725,31 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
         }
 
+        private async void TranslateData(object pRecord) {
+            if (pRecord != null && pRecord is GetAgentRemarkHisForAgentSummay_MDDResult) {
+                GetAgentRemarkHisForAgentSummay_MDDResult _model = (GetAgentRemarkHisForAgentSummay_MDDResult)pRecord;
+                _model.wIsShowTranslate = !_model.wIsShowTranslate;
+                if (_model.wIsShowTranslate) {
+                    if (string.IsNullOrEmpty(_model.wTranslateRemark) && !string.IsNullOrEmpty(_model.wRemark)) {//翻譯過就不需要重新翻譯了
+                        try {
+                            SetApiGoogleTranslateRt _rt = new SetApiGoogleTranslateRt() { pSourceStr = _model.wRemark, pTargeLang = GoogleTranslateLang.English };
+                            SetApiGoogleTranslateRp _rp = await __repository.SetApiGoogleTranslate(_rt);
+                            if (_rp.msg == "OK") {
+                                _model.wTranslateRemark = _rp.wTargetStr;
+                            } else {
+                                ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
+                            }
+                        } catch (Exception _ex) {
+                            ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
+                        } finally {
 
+                        }
+                    }
+                }
+
+            }
+
+        }
 
 
 

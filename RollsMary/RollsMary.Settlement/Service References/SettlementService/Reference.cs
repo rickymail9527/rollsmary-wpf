@@ -18697,7 +18697,7 @@ namespace RollsMary.Settlement.SettlementService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long RowIDField;
+        private System.Nullable<long> RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCodeInField;
@@ -18709,19 +18709,43 @@ namespace RollsMary.Settlement.SettlementService {
         private string wCompCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wCompNoField;
+        private System.Nullable<int> wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wDefaultCommRateField;
+        private System.Nullable<decimal> wDefaultCommRate_CField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wDefaultPointField;
+        private System.Nullable<decimal> wDefaultCommRate_CIField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wIsDivestmentField;
+        private System.Nullable<decimal> wDefaultCommRate_IField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wDefaultCommRate_MIField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wDefaultCommRate_SField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wDefaultPoint_CField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wDefaultPoint_CIField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wDefaultPoint_IField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wDefaultPoint_MIField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wDefaultPoint_SField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsDivestmentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLocationField;
@@ -18730,19 +18754,34 @@ namespace RollsMary.Settlement.SettlementService {
         private System.Nullable<int> wRecordCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wRefRowID_CField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wRefRowID_CIField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wRefRowID_IField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wRefRowID_MIField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wRefRowID_SField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wShareGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wStatusField;
+        private System.Nullable<char> wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wUpdByField;
+        private System.Nullable<long> wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUpdByCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wUpdDtField;
+        private System.Nullable<System.DateTime> wUpdDtField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -18755,7 +18794,7 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long RowID {
+        public System.Nullable<long> RowID {
             get {
                 return this.RowIDField;
             }
@@ -18807,7 +18846,7 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wCompNo {
+        public System.Nullable<int> wCompNo {
             get {
                 return this.wCompNoField;
             }
@@ -18833,33 +18872,137 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wDefaultCommRate {
+        public System.Nullable<decimal> wDefaultCommRate_C {
             get {
-                return this.wDefaultCommRateField;
+                return this.wDefaultCommRate_CField;
             }
             set {
-                if ((this.wDefaultCommRateField.Equals(value) != true)) {
-                    this.wDefaultCommRateField = value;
-                    this.RaisePropertyChanged("wDefaultCommRate");
+                if ((this.wDefaultCommRate_CField.Equals(value) != true)) {
+                    this.wDefaultCommRate_CField = value;
+                    this.RaisePropertyChanged("wDefaultCommRate_C");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wDefaultPoint {
+        public System.Nullable<decimal> wDefaultCommRate_CI {
             get {
-                return this.wDefaultPointField;
+                return this.wDefaultCommRate_CIField;
             }
             set {
-                if ((this.wDefaultPointField.Equals(value) != true)) {
-                    this.wDefaultPointField = value;
-                    this.RaisePropertyChanged("wDefaultPoint");
+                if ((this.wDefaultCommRate_CIField.Equals(value) != true)) {
+                    this.wDefaultCommRate_CIField = value;
+                    this.RaisePropertyChanged("wDefaultCommRate_CI");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wIsDivestment {
+        public System.Nullable<decimal> wDefaultCommRate_I {
+            get {
+                return this.wDefaultCommRate_IField;
+            }
+            set {
+                if ((this.wDefaultCommRate_IField.Equals(value) != true)) {
+                    this.wDefaultCommRate_IField = value;
+                    this.RaisePropertyChanged("wDefaultCommRate_I");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wDefaultCommRate_MI {
+            get {
+                return this.wDefaultCommRate_MIField;
+            }
+            set {
+                if ((this.wDefaultCommRate_MIField.Equals(value) != true)) {
+                    this.wDefaultCommRate_MIField = value;
+                    this.RaisePropertyChanged("wDefaultCommRate_MI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wDefaultCommRate_S {
+            get {
+                return this.wDefaultCommRate_SField;
+            }
+            set {
+                if ((this.wDefaultCommRate_SField.Equals(value) != true)) {
+                    this.wDefaultCommRate_SField = value;
+                    this.RaisePropertyChanged("wDefaultCommRate_S");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wDefaultPoint_C {
+            get {
+                return this.wDefaultPoint_CField;
+            }
+            set {
+                if ((this.wDefaultPoint_CField.Equals(value) != true)) {
+                    this.wDefaultPoint_CField = value;
+                    this.RaisePropertyChanged("wDefaultPoint_C");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wDefaultPoint_CI {
+            get {
+                return this.wDefaultPoint_CIField;
+            }
+            set {
+                if ((this.wDefaultPoint_CIField.Equals(value) != true)) {
+                    this.wDefaultPoint_CIField = value;
+                    this.RaisePropertyChanged("wDefaultPoint_CI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wDefaultPoint_I {
+            get {
+                return this.wDefaultPoint_IField;
+            }
+            set {
+                if ((this.wDefaultPoint_IField.Equals(value) != true)) {
+                    this.wDefaultPoint_IField = value;
+                    this.RaisePropertyChanged("wDefaultPoint_I");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wDefaultPoint_MI {
+            get {
+                return this.wDefaultPoint_MIField;
+            }
+            set {
+                if ((this.wDefaultPoint_MIField.Equals(value) != true)) {
+                    this.wDefaultPoint_MIField = value;
+                    this.RaisePropertyChanged("wDefaultPoint_MI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wDefaultPoint_S {
+            get {
+                return this.wDefaultPoint_SField;
+            }
+            set {
+                if ((this.wDefaultPoint_SField.Equals(value) != true)) {
+                    this.wDefaultPoint_SField = value;
+                    this.RaisePropertyChanged("wDefaultPoint_S");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsDivestment {
             get {
                 return this.wIsDivestmentField;
             }
@@ -18898,6 +19041,71 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wRefRowID_C {
+            get {
+                return this.wRefRowID_CField;
+            }
+            set {
+                if ((this.wRefRowID_CField.Equals(value) != true)) {
+                    this.wRefRowID_CField = value;
+                    this.RaisePropertyChanged("wRefRowID_C");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wRefRowID_CI {
+            get {
+                return this.wRefRowID_CIField;
+            }
+            set {
+                if ((this.wRefRowID_CIField.Equals(value) != true)) {
+                    this.wRefRowID_CIField = value;
+                    this.RaisePropertyChanged("wRefRowID_CI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wRefRowID_I {
+            get {
+                return this.wRefRowID_IField;
+            }
+            set {
+                if ((this.wRefRowID_IField.Equals(value) != true)) {
+                    this.wRefRowID_IField = value;
+                    this.RaisePropertyChanged("wRefRowID_I");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wRefRowID_MI {
+            get {
+                return this.wRefRowID_MIField;
+            }
+            set {
+                if ((this.wRefRowID_MIField.Equals(value) != true)) {
+                    this.wRefRowID_MIField = value;
+                    this.RaisePropertyChanged("wRefRowID_MI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wRefRowID_S {
+            get {
+                return this.wRefRowID_SField;
+            }
+            set {
+                if ((this.wRefRowID_SField.Equals(value) != true)) {
+                    this.wRefRowID_SField = value;
+                    this.RaisePropertyChanged("wRefRowID_S");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wShareGrp {
             get {
                 return this.wShareGrpField;
@@ -18911,7 +19119,7 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wStatus {
+        public System.Nullable<char> wStatus {
             get {
                 return this.wStatusField;
             }
@@ -18924,7 +19132,7 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wUpdBy {
+        public System.Nullable<long> wUpdBy {
             get {
                 return this.wUpdByField;
             }
@@ -18950,7 +19158,7 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wUpdDt {
+        public System.Nullable<System.DateTime> wUpdDt {
             get {
                 return this.wUpdDtField;
             }
@@ -20761,6 +20969,9 @@ namespace RollsMary.Settlement.SettlementService {
         private string pCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsDefaultField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLineGrpField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -20790,6 +21001,16 @@ namespace RollsMary.Settlement.SettlementService {
             }
             set {
                 this.pCurrCodeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsDefault {
+            get {
+                return this.pIsDefaultField;
+            }
+            set {
+                this.pIsDefaultField = value;
             }
         }
         

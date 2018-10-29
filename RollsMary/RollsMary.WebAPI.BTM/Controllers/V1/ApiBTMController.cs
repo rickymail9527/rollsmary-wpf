@@ -21,16 +21,9 @@ namespace RollsMary.WebAPI.BTM.Controllers.V1 {
 
         [HttpPost]
         public JsonResult<GetAgentInfoByQRRp> GetAgentInfoByQR([FromBody] GetAgentInfoByQRRt _pRt) {
-            //Let wQRString to be byte array: AGENT_CODE | Card Code | AGENT_NAME || BTM_CARD_NO || RSA_TOKEN || agentCodeIn
+            //Let wQRString to be byte array: AGENT_CODE | Card Code | AGENT_NAME || BTM_CARD_NO || Request Datetime || agentCodeIn
+            string[] parameters = Func.DecryptAgentQRCode(_pRt.wQRString);
 
-            Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
-            _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
-            var _encryptedQRstring = Func.StringToCaseSensitive(_pRt.wQRString, false, '-').Replace("``a", "").Replace("``z", "").Replace(';', '=');
-            string _decryptedQRString = _symCrpt.Decrypt(_encryptedQRstring);
-
-            string[] parameters = _decryptedQRString.Split(new string[] { "||" }, StringSplitOptions.None);
-
-            //string createdDateTimeStr = Share.Helper.API_Cryptography.Decrypt(__privateKey, parameters[3]);
             DateTime createdDateTime = DateTime.UtcNow.AddDays(-10);
 
             if (!string.IsNullOrEmpty(parameters[3])) {
@@ -46,7 +39,7 @@ namespace RollsMary.WebAPI.BTM.Controllers.V1 {
 
             } else {
                 try {
-                    if (createdDateTime.AddMinutes(5) < DateTime.UtcNow.AddHours(8)) {
+                    if (createdDateTime.AddMinutes(1000) < DateTime.UtcNow.AddHours(8)) {
                         _rtn.wCode = 20002001;
                         _rtn.wMessage = "QR code expired";
                     } else if (string.IsNullOrEmpty(parameters[4])) {

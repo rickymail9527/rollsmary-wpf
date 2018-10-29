@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Xml.Serialization;
@@ -752,6 +753,9 @@ namespace RollsMary.Settlement.ViewModel {
             decimal? _totRollingBPlay = 0;
 
             __updByUserRid = base.UpdateUserRid ?? 0;
+            if (__customerRid == 0) {
+                var _sStatus = await SetUpdateCustomerForSettleTranInstant();
+            }
 
             if (SettleInstantInfoLst != null && SettleInstantInfoLst.Count > 0) {
                 foreach (var e in SettleInstantInfoLst) {
@@ -946,6 +950,24 @@ namespace RollsMary.Settlement.ViewModel {
             Call_ActiveReport(_strExtend, base.FunctionCd);
 
             Run_SearchCommand();
+        }
+
+        private async Task<int> SetUpdateCustomerForSettleTranInstant() {
+            int _rtn = 0;
+            var pRt = new SetUpdateCustomerForSettleTranInstantRt() {
+                wCustomerCName = (!string.IsNullOrEmpty(UcCustomerVM.wCustCName)) ? UcCustomerVM.wCustCName : UcAgentVM.wAgentCName,
+                wAgentCodeIn = UcAgentVM.wAgentCodeIn,
+                wCompNo = LoginInfo.wCompNo,
+                wIDNo = string.Empty,
+                wUpdBy = base.UpdateUserRid ?? 0,
+                wUpdDt = DateTime.UtcNow.AddHours(8)
+            };
+            var rp = await _repository.SetUpdateCustomerForSettleTranInstant(pRt);
+            if (rp.msg == "OK") {
+                __customerRid = rp.wNewRow;
+            }
+            _rtn = 1;
+            return _rtn;
         }
 
         private async void SendTransferSMS(string pSettleTranNo) {
