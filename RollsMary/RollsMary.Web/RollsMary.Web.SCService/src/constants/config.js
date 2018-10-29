@@ -3,8 +3,8 @@
 // export const apitg_root = "http://localhost/RollsMary.WebAPI.TG";
 
 //UAT
-export const apisc_root = "http://localhost:8902";
-export const apitg_root = "http://localhost:8908";
+export const apisc_root = "http://10.201.80.11:8902";
+export const apitg_root = "http://10.201.80.11:8908";
 
 //Live
 // export const apisc_root = "http://localhost/RollsMary.WebAPI.SC";
