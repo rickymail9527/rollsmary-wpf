@@ -5994,21 +5994,27 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                             FormatFreeStyle(_ws, "C", CurrRow, Color.White, Color.White, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 2, 4);
                             _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 550;
 
+                            string[] stringSeparators = new string[] { "\n" };
+
                             CurrRow++;
                             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtInvest + Environment.NewLine + Lang.wContent;
                             _ws.Cells["C" + (CurrRow + 1)].Value = itemdtl.wContent;
                             FormatFreeStyle(_ws, "B", CurrRow, Color.White, _SubTitleColor_Part2, _TitleTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 1, 1, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin, pWrapTextheight: 3);
                             FormatFreeStyle(_ws, "C", CurrRow, Color.White, _SubTitleColor_Part2, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "H", true, 2, 9, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 500, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin, pWrapTextheight: 2);
-                            if (itemdtl.wContent.Count() > 20 && (rowBaseHeight * ((itemdtl.wContent.Count() / 20) + 1)) > _ws.Cells["C" + (CurrRow + 1)].Row.Height)
+                            if ((itemdtl.wContent.Count() > 20 && (rowBaseHeight * ((itemdtl.wContent.Count() / 20) + 1)) > _ws.Cells["C" + (CurrRow + 1)].Row.Height))
                                 _ws.Cells["C" + (CurrRow + 1)].Row.Height = rowBaseHeight * ((itemdtl.wContent.Count() / 20) + 1);
+                            else if (itemdtl.wContent.Split(stringSeparators, StringSplitOptions.None).Count() + 1 > 2)
+                                _ws.Cells["C" + (CurrRow + 1)].Row.Height = rowBaseHeight * (itemdtl.wContent.Split(stringSeparators, StringSplitOptions.None).Count() + 1);
 
                             CurrRow++;
                             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtSolve + Environment.NewLine + Lang.wContent;
                             _ws.Cells["C" + (CurrRow + 1)].Value = itemdtl.wSolveContent;
                             FormatFreeStyle(_ws, "B", CurrRow, Color.White, _SubTitleColor_Part2, _TitleTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 1, 1, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin, pWrapTextheight: 3);
                             FormatFreeStyle(_ws, "C", CurrRow, Color.White, _SubTitleColor_Part2, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "H", true, 2, 9, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 500, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin, pWrapTextheight: 2);
-                            if (itemdtl.wContent.Count() > 20 && (rowBaseHeight * ((itemdtl.wContent.Count() / 20) + 1)) > _ws.Cells["C" + (CurrRow + 1)].Row.Height)
-                                _ws.Cells["C" + (CurrRow + 1)].Row.Height = rowBaseHeight * ((itemdtl.wContent.Count() / 20) + 1);
+                            if (itemdtl.wSolveContent.Count() > 20 && (rowBaseHeight * ((itemdtl.wSolveContent.Count() / 20) + 1)) > _ws.Cells["C" + (CurrRow + 1)].Row.Height)
+                                _ws.Cells["C" + (CurrRow + 1)].Row.Height = rowBaseHeight * ((itemdtl.wSolveContent.Count() / 20) + 1);
+                            else if (itemdtl.wSolveContent.Split(stringSeparators, StringSplitOptions.None).Count() + 1 > 2)
+                                _ws.Cells["C" + (CurrRow + 1)].Row.Height = rowBaseHeight * (itemdtl.wSolveContent.Split(stringSeparators, StringSplitOptions.None).Count() + 1);
 
 
                             CurrRow++;
@@ -6016,8 +6022,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                             _ws.Cells["C" + (CurrRow + 1)].Value = itemdtl.wPreventContent;
                             FormatFreeStyle(_ws, "B", CurrRow, Color.White, _SubTitleColor_Part2, _TitleTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 1, 1, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin, pWrapTextheight: 3);
                             FormatFreeStyle(_ws, "C", CurrRow, Color.White, _SubTitleColor_Part2, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "H", true, 2, 9, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 500, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin, pWrapTextheight: 2);
-                            if (itemdtl.wContent.Count() > 20 && (rowBaseHeight * ((itemdtl.wContent.Count() / 20) + 1)) > _ws.Cells["C" + (CurrRow + 1)].Row.Height)
-                                _ws.Cells["C" + (CurrRow + 1)].Row.Height = rowBaseHeight * ((itemdtl.wContent.Count() / 20) + 1);
+                            if (itemdtl.wPreventContent.Count() > 20 && (rowBaseHeight * ((itemdtl.wPreventContent.Count() / 20) + 1)) > _ws.Cells["C" + (CurrRow + 1)].Row.Height)
+                                _ws.Cells["C" + (CurrRow + 1)].Row.Height = rowBaseHeight * ((itemdtl.wPreventContent.Count() / 20) + 1);
+                            else if (itemdtl.wPreventContent.Split(stringSeparators, StringSplitOptions.None).Count() + 1 > 2)
+                                _ws.Cells["C" + (CurrRow + 1)].Row.Height = rowBaseHeight * (itemdtl.wPreventContent.Split(stringSeparators, StringSplitOptions.None).Count() + 1);
                         }
                     }
                     #endregion
