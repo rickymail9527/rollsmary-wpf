@@ -2100,9 +2100,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.wMessage += "Missing parameter: PreferenceFlag; ";
                         _isValid = false;
                     }
-
-
-
                 }
                 if (_isValid) {
                     ValCollect["pAgentCodeIn"] = pRt.wAgentCodeIn;

@@ -96,15 +96,15 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             string pIncludeSubAgentFlag = __valCollect["pIncludeSubAgentFlag"];
             string pProfileFlag = __valCollect["pProfileFlag"];
-            string pProvideServiceFlag = __valCollect["pProvideServiceFlag"];
+            string pRequestFlag = __valCollect["pRequestFlag"];
+            string pPerformanceFlag = __valCollect["pPerformanceFlag"];
+            string pCheckInFlag = __valCollect["pCheckInFlag"];
             string pCreditFlag = __valCollect["pCreditFlag"];
             string pAssetsFlag = __valCollect["pAssetsFlag"];
-            string pPerformanceFlag = __valCollect["pPerformanceFlag"];
-            string pRequestFlag = __valCollect["pRequestFlag"];
-            string pUsrRid = __valCollect["pUsrRid"];
             string pExpensesFlag = __valCollect["pExpensesFlag"];
+            string pProvideServiceFlag = __valCollect["pProvideServiceFlag"];
             string pPreferenceFlag = __valCollect["pPreferenceFlag"];
-            string pCheckInFlag = __valCollect["pCheckInFlag"];
+            string pUsrRid = __valCollect["pUsrRid"];
 
             long _tempid = 0;
             long _usrRid = Int64.TryParse(pUsrRid, out _tempid) ? Convert.ToInt64(pUsrRid) : 0;
