@@ -592,7 +592,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     IsVisaPassenger = false;
                     IsRefundVisible = true;
                     BookingFlightTypeName = passengerInfo.BookingFlightTypeName;
-                    UcRouteDtlVM.IsVisibileAddFlightBtn = BookingFlightTypeName == BookingFlightType.MULTI.ToString();
+                    // UcRouteDtlVM.IsVisibileAddFlightBtn = BookingFlightTypeName == BookingFlightType.MULTI.ToString();
                     Currency = passengerInfo.Currency;
                     UpdateCancelReasonAndCancelDate();
 
@@ -1102,6 +1102,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     _route.RowID = item.RowID;
                     _route.wFlightType = string.Empty;
                     _route.wUpdDt = RollsMary.Share.Utils.Now;
+                    _route.wIsDestination = item.IsDestination ? 'Y' : 'N';
                     _routLst.Add(_route);
                 }
                 _ucPassengerInfoModel.AirTicketRoutesResultList = _routLst;
@@ -1190,6 +1191,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                         _route.wFlightType = string.Empty; //This is field is useless
                         _route.wUpdBy = _route.wCrtBy = (long)(base.UpdateUserRid ?? 0);
                         _route.wUpdDt = RollsMary.Share.Utils.Now;
+                        _route.wIsDestination = item.IsDestination ? 'Y' : 'N';
                         _routeLst.Add(_route);
                     }
                     _rt.pAirTicketRouteLst = _routeLst.ToArray();
@@ -1958,8 +1960,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 switch (BookingType) {
                     case BookingType.AIRTICKET:
                         BookingFlightTypeName = PassengerInfo.BookingFlightTypeName;
-                        if (BookingFlightTypeName == BookingFlightType.MULTI.ToString())
-                            UcRouteDtlVM.IsVisibileAddFlightBtn = true;
+                        // UcRouteDtlVM.IsVisibileAddFlightBtn = BookingFlightTypeName == BookingFlightType.MULTI.ToString();
                         Currency = PassengerInfo.Currency;
 
                         if (PassengerInfo.IsPassengerType)
@@ -2056,6 +2057,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             IsAirTicketAmountEnable = true;
             IsAirTicketNoEnable = true;
             UcRouteDtlVM.IsEnableAirRoute = false;
+            UcRouteDtlVM.IsVisibileAddFlightBtn = false;
             UcRouteDtlVM.IsEnableAirTravelClass = true;
 
             switch (PassengerBookingStatus) {
@@ -2107,6 +2109,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     IsAirTicketAmountEnable = false;
                     IsAirTicketNoEnable = true;
                     UcRouteDtlVM.IsEnableAirRoute = true;
+                    UcRouteDtlVM.IsVisibileAddFlightBtn = BookingFlightTypeName == BookingFlightType.MULTI.ToString();
                     if (PassengerInfo.BookingType == BookingType.AIRTICKET)
                         UcRouteDtlVM.IsEnableAirTravelClass = true;
 

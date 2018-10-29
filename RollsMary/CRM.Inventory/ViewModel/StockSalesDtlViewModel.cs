@@ -95,7 +95,6 @@ namespace CRM.Inventory.ViewModel {
 
         public StockSalesDtlViewModel(IInventoryRepository pRepository) {
             __repository = pRepository;
-            SelectLotNoLstTemp = new List<GetStockSalesDtlLstResult>();
         }
 
         private RollsMary.Base.ViewModel.UserControls.UcAgentViewModel __ucAgentVM;
@@ -294,14 +293,27 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-        private ICommand __isSelect;
-        public ICommand IsSelect {
-            get { return __isSelect ?? (__isSelect = new RelayCommand<object>((param) => SelectedData(param))); }
+        private ICommand __selectedLotNoItemCommand;
+        public ICommand SelectedLotNoItemCommand {
+            get {
+                return __selectedLotNoItemCommand ?? (__selectedLotNoItemCommand = new RelayCommand<bool>(value => {
+                    this.IsSelectedAllItem = this.LotNoItemLst.All(item => item.wIsSelected);
+                }));
+            }
         }
 
         private ICommand __okCommand;
         public ICommand OKCommand {
-            get { return __okCommand ?? (__okCommand = new RelayCommand<object>((param) => OkCommand(param))); }
+            get { return __okCommand ?? (__okCommand = new RelayCommand(OkCommand)); }
+        }
+
+        private ICommand __selectedAllLotNoItemCommand;
+        public ICommand SelectedAllLotNoItemCommand {
+            get {
+                return __selectedAllLotNoItemCommand ?? (__selectedAllLotNoItemCommand = new RelayCommand<bool>(value => {
+                    this.LotNoItemLst.Foreach(item => item.wIsSelected = value);
+                }));
+            }
         }
 
         private string __wStaff;
@@ -810,6 +822,18 @@ namespace CRM.Inventory.ViewModel {
             set { Set(() => StockSalesItemLstByAgent, ref __stockSalesItemLstByAgent, value); }
         }
 
+        private ObservableCollection<GetStockSalesDtlLstResult> __lotNoItemLst;
+        public ObservableCollection<GetStockSalesDtlLstResult> LotNoItemLst {
+            get { return __lotNoItemLst ?? (__lotNoItemLst = new ObservableCollection<GetStockSalesDtlLstResult>()); }
+            set { Set(() => LotNoItemLst, ref __lotNoItemLst, value); }
+        }
+
+        private bool __isSelectedAllItem;
+        public bool IsSelectedAllItem {
+            get { return __isSelectedAllItem; }
+            set { Set(() => IsSelectedAllItem, ref __isSelectedAllItem, value); }
+        }
+
         private GetPurchaseByLotNoResult __purchaseByLotResult;
         public GetPurchaseByLotNoResult PurchaseByLotResult {
             get { return __purchaseByLotResult; }
@@ -983,6 +1007,7 @@ namespace CRM.Inventory.ViewModel {
             get { return __itemLstResult; }
             set { Set(() => ItemLstResult, ref __itemLstResult, value); }
         }
+
         private Option __selectedhouse;
         public Option Selectedhouse {
             get { return this.__selectedhouse; }
@@ -1173,12 +1198,6 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-        private ObservableCollection<TabItem> __tabItem;
-        public ObservableCollection<TabItem> TabItems {
-            get { return __tabItem; }
-            set { Set(() => TabItems, ref __tabItem, value); }
-        }
-
         private int __startUpTab = 0;
         public int StartUpTab {
             get { return __startUpTab; }
@@ -1190,8 +1209,6 @@ namespace CRM.Inventory.ViewModel {
             get { return __tabControl; }
             set { Set(() => tabControl, ref __tabControl, value); }
         }
-
-        public static List<GetStockSalesDtlLstResult> SelectLotNoLstTemp { get; set; }
 
         private string __selectedLotNoLst_Pickup;
         public string SelectedLotNoLst_Pickup {
@@ -1686,20 +1703,14 @@ namespace CRM.Inventory.ViewModel {
 
                         }
 
-
-                        TabItems = new ObservableCollection<TabItem>();
-                        tabControl = new TabControl();
-                        TabItems.Add(new TabItem { IsAllSelected = false, TabHeader = Lang.txtItemLotNo, DataList = new ObservableCollection<GetStockSalesDtlLstResult>(_lvData) });
-                        tabControl.Items.Add(TabItems);
-
+                        this.IsSelectedAllItem = false;
+                        this.LotNoItemLst.Clear();
+                        this.LotNoItemLst.AddRange(_lvData?.Foreach(item => item.wIsSelected = false));
                     } else {
-                        tabControl = new TabControl();
-                        TabItems = new ObservableCollection<TabItem>();
-                        tabControl.Items.Add(TabItems);
+                        this.LotNoItemLst.Clear();
                     }
                 } else {
                     ShowMessage(DialogType.Caution, Lang.global_msgErrRecordNotFound);
-                    return;
                 }
                 this.IsBusy = false;
                 return;
@@ -1847,11 +1858,10 @@ namespace CRM.Inventory.ViewModel {
 
                 StockSalesDtlLstResult = StockSalesDtlLst.FirstOrDefault();
             } else {
-                this.IsBusy = false;
                 ShowMessage(DialogType.Caution, Lang.global_msgErrRecordNotFound);
-                return;
             }
             this.IsBusy = false;
+            return;
         }
 
         private void NewItemDtl() {
@@ -3172,6 +3182,7 @@ namespace CRM.Inventory.ViewModel {
                     }
                     StockSalesResult.wSalesTotalPrice = 0;
                     StockSalesResult.wExpenseAmount = 0;
+                    StockSalesResult.wTotalCost = 0;
                 }
             }
             if (SelectedSalesType == "PICKUP") {
@@ -3185,6 +3196,8 @@ namespace CRM.Inventory.ViewModel {
             StockSalesDtlLst = new ObservableCollection<GetStockSalesDtlLstResult>();
             StockSalesItemLst = new DataList<GetStockSalesItemLstResult>();
             StockSalesItemLstTmp = new DataList<GetStockSalesItemLstResult>();
+            StockSalesItemLstByAgent = new ObservableCollection<GetStockSalesItemLstByAgentResult>();
+            LotNoItemLst = new ObservableCollection<GetStockSalesDtlLstResult>();
             IsEnable_Warehouse = true;
         }
         #region original Data
@@ -3296,22 +3309,18 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-        private void SelectedData(object pRecord) {
-            GetStockSalesDtlLstResult result = (GetStockSalesDtlLstResult)pRecord;
-            if (SelectLotNoLstTemp.Contains(result) == false) {
-                SelectLotNoLstTemp.Add(result);
-            } else {
-                SelectLotNoLstTemp.RemoveAll(x => x.wLotNo == result.wLotNo && x.wItemRid == result.wItemRid);
-            }
-        }
-
-        private void OkCommand(object pRecord) {
+        private void OkCommand() {
             if (StockSalesDtlLst == null)
                 StockSalesDtlLst = new ObservableCollection<GetStockSalesDtlLstResult>();
 
-            foreach (var item in SelectLotNoLstTemp) {
-                if (StockSalesDtlLst.Count(x => x.wLotNo == item.wLotNo && x.wItemRid == item.wItemRid) == 0) {
-                    StockSalesDtlLst.Add((GetStockSalesDtlLstResult)RollsMary.Share.Utils.CloneObject(item));
+            var _lst = this.LotNoItemLst?.Where(item => item.wIsSelected).Where(item => StockSalesDtlLst.FirstOrDefault(x => x.wLotNo == item.wLotNo && x.wItemRid == item.wItemRid) == null).ToArray();
+
+            if (_lst != null) {
+                foreach (var item in _lst) {
+                    // 同一批次採購的產品，只能添加一條記錄
+                    if (StockSalesDtlLst.Count(x => x.wLotNo == item.wLotNo && x.wItemRid == item.wItemRid) == 0) {
+                        StockSalesDtlLst.Add((GetStockSalesDtlLstResult)RollsMary.Share.Utils.CloneObject(item));
+                    }
                 }
             }
 
@@ -3327,39 +3336,6 @@ namespace CRM.Inventory.ViewModel {
             StockSalesDtlLstResult = StockSalesDtlLst.FirstOrDefault();
 
             StockSalesDtlLst?.ToList().ForEach(fe => fe.wConfirmQty = fe.wOrgQty);
-        }
-    }
-
-    public sealed class TabItem {
-        public ObservableCollection<GetStockSalesDtlLstResult> DataList { get; set; }
-        public string TabHeader { get; set; }
-        public string Content { get; set; }
-
-        private bool __isAllSelected;
-        public bool IsAllSelected {
-            get { return __isAllSelected; }
-            set {
-                __isAllSelected = value;
-                SelectAllCommand();
-                if (!__isAllSelected) {
-                    DataList?.Foreach(item => item.wIsSelected = false);
-                }
-            }
-        }
-
-        private void SelectAllCommand() {
-
-            if (IsAllSelected)
-                StockSalesDtlViewModel.SelectLotNoLstTemp = DataList.Foreach(item => item.wIsSelected = true).ToList();
-            else
-                StockSalesDtlViewModel.SelectLotNoLstTemp = new List<GetStockSalesDtlLstResult>();
-
-        }
-
-        //if miss it, the typeName will return.
-        public override string ToString() {
-            //return TabHeader.ToString();
-            return string.Empty;
         }
     }
 

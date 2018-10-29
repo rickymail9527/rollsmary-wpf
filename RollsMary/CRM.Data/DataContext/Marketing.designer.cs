@@ -14626,6 +14626,8 @@ namespace CRM.Data.DataContext.MarketingDataContext
 		
 		private string _wAgentCodeIn;
 		
+		private System.Nullable<decimal> _wCost;
+		
 		private System.Nullable<int> _wRecordCount;
 		
 		public GetGiftLstResult()
@@ -15220,6 +15222,22 @@ namespace CRM.Data.DataContext.MarketingDataContext
 				if ((this._wAgentCodeIn != value))
 				{
 					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCost", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCost
+		{
+			get
+			{
+				return this._wCost;
+			}
+			set
+			{
+				if ((this._wCost != value))
+				{
+					this._wCost = value;
 				}
 			}
 		}
