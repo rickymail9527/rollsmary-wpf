@@ -1,6 +1,14 @@
-export const api_root = "http://localhost:8887";
-export const apisc_root = "http://localhost/RollsMary.WebAPI.SC";
-export const apitg_root = "http://localhost/RollsMary.WebAPI.TG";
+//Local
+// export const apisc_root = "http://localhost/RollsMary.WebAPI.SC";
+// export const apitg_root = "http://localhost/RollsMary.WebAPI.TG";
+
+//UAT
+export const apisc_root = "http://localhost:8902";
+export const apitg_root = "http://localhost:8908";
+
+//Live
+// export const apisc_root = "http://localhost/RollsMary.WebAPI.SC";
+// export const apitg_root = "http://localhost/RollsMary.WebAPI.TG";
   
 
 export function getLicenseKey(sys_source) {

@@ -2,7 +2,6 @@
   "name": "scservice",
   "version": "0.1.0",
   "private": true,
-  "homepage": "/RollsMary.WebAPI.SCService/",
   "dependencies": {
     "bootstrap": "^4.1.1",
     "es6-promise": "^4.2.4",
