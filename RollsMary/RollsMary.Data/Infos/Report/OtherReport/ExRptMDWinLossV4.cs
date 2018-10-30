@@ -2926,7 +2926,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _TitleBackColor, Color.White,
                640, HorizontalAlignmentStyle.Center, false, "", true, 4, 6, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, Color.White,
-               340, HorizontalAlignmentStyle.Right);
+               340, HorizontalAlignmentStyle.Right, IsWrapText: true, pWrapTextheight: 1);
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
             _ws.Cells["B" + (CurrRow + 1)].Row.Height += 200;
@@ -3257,7 +3257,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
               true, "H");
             FormatFreeStyle(_ws, "D", 0, _TitleBackColor, _TitleBackColor, Color.White, 640, HorizontalAlignmentStyle.Center,
               false, "", true, 3, 5, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
-            FormatFreeStyle(_ws, "I", 0, _TitleBackColor, _TitleBackColor, Color.White, 320, HorizontalAlignmentStyle.Center);
+            FormatFreeStyle(_ws, "I", 0, _TitleBackColor, _TitleBackColor, Color.White, 320, HorizontalAlignmentStyle.Center, IsWrapText: true, pWrapTextheight: 1);
 
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
@@ -5179,10 +5179,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["G1"].Value = Lang.wActivity + " • " + Lang.txtInterest;
             _ws.Cells["O1"].Value = pUpdBy + Environment.NewLine + pPrintDate;
             FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _TitleBackColor, Color.White, 480, HorizontalAlignmentStyle.Center, true, "N", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
-            FormatFreeStyle(_ws, "A", 0, _TitleBackColor, _TitleBackColor, Color.White, 440, HorizontalAlignmentStyle.Center, false, "", true, 6, 10);
+            FormatFreeStyle(_ws, "A", 0, _TitleBackColor, _TitleBackColor, Color.White, 440, HorizontalAlignmentStyle.Center, false, "", true, 6, 10, true);
             FormatFreeStyle(_ws, "O", 0, _TitleBackColor, _TitleBackColor, Color.White, 280, HorizontalAlignmentStyle.Right, false, "", true, 14, 17, true, pWrapTextheight: 1);
 
-            _ws.Cells["G1"].Row.Height = _ws.Cells["G1"].Row.Height + 800;
+            //_ws.Cells["G1"].Row.Height = _ws.Cells["G1"].Row.Height + 800;
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
             #region 喜好
@@ -5261,7 +5261,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, Color.White, 640, HorizontalAlignmentStyle.Center,
              false, "", true, 6, 7, true);
             FormatFreeStyle(_ws, "K", CurrRow, _TitleBackColor, _TitleBackColor, Color.White, 320, HorizontalAlignmentStyle.Right,
-                false, "", true, 10, 12);
+                false, "", true, 10, 12, true, pWrapTextheight: 1);
             _ws.Cells["K1"].Style.Indent += 1;
 
 
@@ -5575,7 +5575,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
              true, "H", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
             FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, Color.White, 640, HorizontalAlignmentStyle.Center,
              false, "", true, 4, 5, true);
-            FormatFreeStyle(_ws, "I", CurrRow, _TitleBackColor, _TitleBackColor, Color.White, 320, HorizontalAlignmentStyle.Right);
+            FormatFreeStyle(_ws, "I", CurrRow, _TitleBackColor, _TitleBackColor, Color.White, 320, HorizontalAlignmentStyle.Right, IsWrapText: true, pWrapTextheight: 1);
             _ws.Cells["I1"].Style.Indent += 1;
 
 
@@ -6173,9 +6173,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
              true, "N", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "A", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Center,
               false, "", true, 6, 10);
-            FormatFreeStyle(_ws, "Q", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 280, HorizontalAlignmentStyle.Right, false, "", true, 14, 16);
+            FormatFreeStyle(_ws, "Q", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 280, HorizontalAlignmentStyle.Right, false, "", true, 14, 16, true);
 
-            _ws.Cells["G1"].Row.Height = _ws.Cells["G1"].Row.Height + 800;
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
             //戶口
@@ -6477,9 +6476,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
              true, "N", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "A", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Center,
               false, "", true, 6, 10);
-            FormatFreeStyle(_ws, "Q", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 280, HorizontalAlignmentStyle.Right, false, "", true, 14, 16);
+            FormatFreeStyle(_ws, "Q", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 280, HorizontalAlignmentStyle.Right, false, "", true, 14, 16, true);
 
-            _ws.Cells["G1"].Row.Height = _ws.Cells["G1"].Row.Height + 800;
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
 
@@ -6839,10 +6837,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
              true, "N", false, 0, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "H", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Center,
               false, "", true, 7, 16);
-            FormatFreeStyle(_ws, "Y", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 280, HorizontalAlignmentStyle.Right, false, "", true, 17, 24);
+            FormatFreeStyle(_ws, "Y", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 280, HorizontalAlignmentStyle.Right, false, "", true, 17, 24, true);
             FormatFreeStyle(_ws, "Z", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 280, HorizontalAlignmentStyle.General, false, "", false, 25, 25);
 
-            _ws.Cells["H1"].Row.Height = _ws.Cells["H1"].Row.Height + 800;
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
 
@@ -7241,10 +7238,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["P1"].Value = pUpdBy + Environment.NewLine + pPrintDate;
             FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Center, true, "N", false, 0, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "E", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Center, false, "", true, 4, 10);
-            FormatFreeStyle(_ws, "L", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 280, HorizontalAlignmentStyle.Right, false, "", true, 11, 15);
+            FormatFreeStyle(_ws, "L", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 280, HorizontalAlignmentStyle.Right, false, "", true, 11, 15, true);
 
 
-            _ws.Cells["H1"].Row.Height = _ws.Cells["H1"].Row.Height + 800;
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
 
