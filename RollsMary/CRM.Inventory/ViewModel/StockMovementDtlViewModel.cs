@@ -1059,6 +1059,11 @@ namespace CRM.Inventory.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.wStockMovementMsg);
                 return false;
             }
+            //提貨數量必須大於0
+            if (StockMovementDtlLstData?.Count(obj => obj.wItemQty <= 0) > 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgErrMinLargerThanMax, string.Concat(Lang.wItemQuantity), 0));
+                return false;
+            }
 
             if (StockMovementResultData.wMovementStatus == "OPEN" && SelectedMovementStatus == "STOCK_OUT") {
                 ObservableCollection<GetStockMovementDtlLstResult> temDtl = new ObservableCollection<GetStockMovementDtlLstResult>();
