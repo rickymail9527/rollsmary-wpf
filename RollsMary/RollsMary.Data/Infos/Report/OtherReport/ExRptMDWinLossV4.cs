@@ -340,8 +340,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 // 7. 消費記錄, Sheet: ExpPoint_Exp, ExpPoint_Point
                 /*TODO*/
                 if (pExpensesFlag == "Y") {
-                    GenExpPoint_Exp(_PrintDate, __excel.Worksheets["ExpPoint_Exp"], GetAgentExpensesLst, GetRptMDV4ExpCatRankLst, GetRptMDV4ExpRecordLst);
-                    __excel.Worksheets["ExpPoint_Exp"].Name = Lang.txtExpenseRecord;
+                    GenExpPoint_Exp1(_PrintDate, __excel.Worksheets["ExpPoint_Exp1"], GetAgentExpensesLst, GetRptMDV4ExpCatRankLst);
+                    __excel.Worksheets["ExpPoint_Exp1"].Name = Lang.txtExpPoint_Exp;
+
+                    GenExpPoint_Exp2(_PrintDate, __excel.Worksheets["ExpPoint_Exp2"], GetRptMDV4ExpRecordLst);
+                    __excel.Worksheets["ExpPoint_Exp2"].Name = Lang.txtExpenseRecord;
 
                     GenExpPoint_Point(_PrintDate, __excel.Worksheets["ExpPoint_Point"], LstMDpoint);
                     __excel.Worksheets["ExpPoint_Point"].Name = Lang.txtPoint;
@@ -4098,8 +4101,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             #endregion
         }
 
-        // 7. 消費
-        private void GenExpPoint_Exp(string pPrintDate, ExcelWorksheet _ws, List<SUNCRM_GetAgentExpensesResult> pGetAgentExpensesLst, List<GetRptMDV4ExpCatRankResult> pGetRptMDV4ExpCatRankLst, List<GetRptMDV4ExpRecordLstResult> pGetRptMDV4ExpRecordLst) {
+        // 7. 消費分析
+        private void GenExpPoint_Exp1(string pPrintDate, ExcelWorksheet _ws, List<SUNCRM_GetAgentExpensesResult> pGetAgentExpensesLst, List<GetRptMDV4ExpCatRankResult> pGetRptMDV4ExpCatRankLst) {
             //-------設置列寬，總寬度 = 52500------------
             _ws.Columns[0].Width = 550;
             _ws.Columns[1].Width = 950;
@@ -4272,7 +4275,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             // 空行
             _row++;
 
-            #region 消費記錄
+            #region 消費排行TOP10
             var _eatRow = 0;
             var _stayRow = 0;
             var _tranRow = 0;
@@ -4292,45 +4295,6 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         ws.Rows[subRow].Cells["F"].Value = item.wTitle;
                         ws.Rows[subRow].Cells["AC"].Value = $"{item.wCnt}{Lang.txtTimes}";
                         ws.Rows[subRow].SetHeight(contentHeiht, LengthUnit.Pixel);
-
-                        subRow++;
-                    }
-
-                    if (row != subRow)
-                        subRow--;
-                }
-
-                if (!(expLst?.Count() > 0)) {
-                    FormatFreeStyle(ws, "E", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Left, false, "", true, 4, 31, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
-                    ws.Rows[subRow].Cells["E"].Value = Lang.txtNoRelativeData;
-                    ws.Rows[subRow].SetHeight(contentHeiht, LengthUnit.Pixel);
-                }
-
-                FormatFreeStyle_MergeRow(ws, "A", row, titleColor, titleColor, Color.White, _contentFontSize, HorizontalAlignmentStyle.Center, false, "", true, row, subRow, 0, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
-                ws.Rows[row].Cells["A"].Value = title;
-                ws.Rows[row].Cells["A"].Style.Font.Weight = ExcelFont.BoldWeight;
-
-                return subRow;
-            });
-            // 打印消費記錄詳細
-            var _printExpDtlResult = new Func<ExcelWorksheet, string, Color, int, int, IEnumerable<GetRptMDV4ExpRecordLstResult>, string, int>((ws, title, titleColor, contentHeiht, row, expLst, expCategory) => {
-                var subRow = row;
-
-                if (expLst != null) {
-                    foreach (var item in expLst.Where(item => item.wExpCategory == expCategory).OrderBy(item => item.wDate.GetValueOrDefault())) {
-                        FormatFreeStyle(ws, "A", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Center, true, "AH", pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
-                        FormatFreeStyle(ws, "E", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Center, false, "", true, 4, 8, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
-                        FormatFreeStyle(ws, "J", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Left, false, "", true, 9, 31, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
-
-                        ws.Rows[subRow].Cells["E"].Value = item.wDate?.ToString("yyyy-MM-dd");
-                        ws.Rows[subRow].Cells["J"].Value = item.wRemark.Trim();
-                        ws.Rows[subRow].Cells["J"].Style.WrapText = true;
-                        ws.Rows[subRow].AutoFit();
-
-                        // 行高
-                        var height = ws.Rows[subRow].Height / (628 * 1.4);
-                        height = height < 1 ? 1 : height;
-                        ws.Rows[subRow].SetHeight(contentHeiht * height, LengthUnit.Pixel);
 
                         subRow++;
                     }
@@ -4436,11 +4400,123 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _printGapLine(_ws, _shopRow, _shopRow, 2, 33, _gapLineColor);
             _printGapLine(_ws, _funRow, _funRow, 2, 33, _gapLineColor);
             #endregion
+            #endregion
+        }
+
+        // 7. 消費記錄
+        private void GenExpPoint_Exp2(string pPrintDate, ExcelWorksheet _ws, List<GetRptMDV4ExpRecordLstResult> pGetRptMDV4ExpRecordLst) {
+            //-------設置列寬，總寬度 = 52500------------
+            _ws.Columns[0].Width = 550;
+            _ws.Columns[1].Width = 950;
+            _ws.Columns[2].Width = 950;
+            _ws.Columns[3].Width = 850;
+            _ws.Columns[30].Width = 850;
+            _ws.Columns[31].Width = 950;
+            _ws.Columns[32].Width = 950;
+            _ws.Columns[33].Width = 550;
+            for (int i = 4; i < 30; i++)
+                _ws.Columns[i].Width = 1700;
+            //------END 設置列寬，總寬度 = 52500----------
+
+            var _row = 0;
+            var _background = Color.FromArgb(255, 255, 255);
+
+            var _mainTitleBackground = Color.FromArgb(100, 148, 49); // 大標題背景色 
+            var _subTitleBackground = Color.FromArgb(176, 213, 137); // 小標題背景色
+            var _tableHeaderBackground = Color.FromArgb(214, 238, 190); // 表格頭背景色
+
+            var _mainTitleForeground = Color.FromArgb(255, 255, 255); // 大標題字體顏色 
+            var _subTitleForeground = Color.FromArgb(73, 68, 61); // 小標題字體顏色
+            var _tableTitleBackground = Color.FromArgb(73, 68, 61); // 表格頭背景色
+            var _bodyTitleForground = Color.FromArgb(100, 148, 49); // 內容標題顏色
+            var _bodyContentForground = Color.FromArgb(114, 114, 114);//內容顏色
+            var _gapLineColor = Color.FromArgb(216, 216, 216);//分隔線顏色
+
+            var _mainTitleHeight = 100;
+            var _subTitleHeight = 90;
+            var _contentHeiht = 64;
+
+            var _mainTitleFontSize = 640;
+            var _subTitleFontSize = 500;
+            var _contentFontSize = 500;
+
+            var _eatTitle = Lang.txtEat;
+            var _stayTitle = Lang.txtLive;
+            var _tranTitle = Lang.txtWalk;
+            var _shopTitle = Lang.txtShopping;
+            var _funTitle = Lang.txtFun;
+
+            var _eatColor = Color.FromArgb(218, 130, 202);
+            var _stayColor = Color.FromArgb(230, 184, 87);
+            var _tranColor = Color.FromArgb(213, 92, 92);
+            var _shopColor = Color.FromArgb(109, 158, 52);
+            var _funColor = Color.FromArgb(93, 199, 214);
+
+            // 不顯示網絡線
+            _ws.ViewOptions.ShowGridLines = false;
+
+            #region 大標題
+            FormatFreeStyle(_ws, "A", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, _mainTitleFontSize, HorizontalAlignmentStyle.Center, true, "AH", pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
+            FormatFreeStyle(_ws, "B", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, _mainTitleFontSize, HorizontalAlignmentStyle.Center, false, "", true, 1, 7, pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
+            FormatFreeStyle(_ws, "AA", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, 320, HorizontalAlignmentStyle.Right, false, "", true, 26, 32, IsWrapText: true, pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
+            FormatFreeStyle(_ws, "I", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, _mainTitleFontSize, HorizontalAlignmentStyle.Center, false, "", true, 8, 25, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
+            _ws.Rows[_row].Cells["I"].Value = $"{Lang.txtExpenseRecord} • {Lang.txtPoint}";
+            _ws.Rows[_row].Cells["AA"].Value = $"{(string.IsNullOrWhiteSpace(pUpdBy) ? string.Empty : $"{pUpdBy}{Environment.NewLine}")}{pPrintDate}";
+            _ws.Rows[_row].SetHeight(_mainTitleHeight, LengthUnit.Pixel);
+            #endregion
 
             // 空行
             _row++;
 
             #region 消費記錄
+            // 打印消費記錄詳細
+            var _printExpDtlResult = new Func<ExcelWorksheet, string, Color, int, int, IEnumerable<GetRptMDV4ExpRecordLstResult>, string, int>((ws, title, titleColor, contentHeiht, row, expLst, expCategory) => {
+                var subRow = row;
+
+                if (expLst != null) {
+                    foreach (var item in expLst.Where(item => item.wExpCategory == expCategory).OrderBy(item => item.wDate.GetValueOrDefault())) {
+                        FormatFreeStyle(ws, "A", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Center, true, "AH", pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
+                        FormatFreeStyle(ws, "E", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Center, false, "", true, 4, 8, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
+                        FormatFreeStyle(ws, "J", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Left, false, "", true, 9, 31, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
+
+                        ws.Rows[subRow].Cells["E"].Value = item.wDate?.ToString("yyyy-MM-dd");
+                        ws.Rows[subRow].Cells["J"].Value = item.wRemark.Trim();
+                        ws.Rows[subRow].Cells["J"].Style.WrapText = true;
+                        ws.Rows[subRow].AutoFit();
+
+                        // 行高
+                        var height = ws.Rows[subRow].Height / (628 * 1.4);
+                        height = height < 1 ? 1 : height;
+                        ws.Rows[subRow].SetHeight(contentHeiht * height, LengthUnit.Pixel);
+
+                        subRow++;
+                    }
+
+                    if (row != subRow)
+                        subRow--;
+                }
+
+                if (!(expLst?.Count() > 0)) {
+                    FormatFreeStyle(ws, "E", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Left, false, "", true, 4, 31, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
+                    ws.Rows[subRow].Cells["E"].Value = Lang.txtNoRelativeData;
+                    ws.Rows[subRow].SetHeight(contentHeiht, LengthUnit.Pixel);
+                }
+
+                FormatFreeStyle_MergeRow(ws, "A", row, titleColor, titleColor, Color.White, _contentFontSize, HorizontalAlignmentStyle.Center, false, "", true, row, subRow, 0, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
+                ws.Rows[row].Cells["A"].Value = title;
+                ws.Rows[row].Cells["A"].Style.Font.Weight = ExcelFont.BoldWeight;
+
+                return subRow;
+            });
+            // 打印分隔線
+            var _printGapLine = new Action<ExcelWorksheet, int, int, int, int, Color>((ws, fromRow, toRow, fromColumn, toColumn, color) => {
+                for (int row = fromRow; row <= toRow; row++) {
+                    for (int column = fromColumn; column <= toColumn; column++) {
+                        ws.Rows[row].Cells[column].Style.Borders.SetBorders(MultipleBorders.Bottom, color, GemBox.Spreadsheet.LineStyle.Thin);
+                    }
+                }
+            });
+
             // 子標題
             _row++;
             FormatFreeStyle(_ws, "A", _row, _subTitleBackground, _subTitleBackground, _subTitleForeground, _subTitleFontSize, HorizontalAlignmentStyle.Center, true, "AH", pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
@@ -4480,8 +4556,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             // 分隔線
             _printGapLine(_ws, _beginRow, _row, 2, 33, _gapLineColor);
             #endregion
-            #endregion
         }
+
 
         // 7. 積分餘額
         private void GenExpPoint_Point(string pPrintDate, ExcelWorksheet _ws, List<GetAgentPointExp_V2Result> pGetAgentPointExpLst) {
