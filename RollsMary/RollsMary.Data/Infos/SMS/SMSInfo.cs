@@ -3490,8 +3490,8 @@ namespace RollsMary.Data.Infos.SMS {
                                         if (pRt.pSMSType == SMSTemplateType.SMS_ROLLING_CASH) {
                                             if ((_smsDataObj as SMSRollingCashModel).wOutStandingAmt == 0 &&
                                                 _IOU.wAgentCodeIn != pRt.pAgentCodeIn &&
-                                                !_SMSLineBPlayList.Where(s => s.wRatio > 0).Select(s => s.wAgentCodeIn).Contains(_IOU.wAgentCodeIn) &&
-                                                (_IOU.wAgentLevel != 3 || (_SMSLineBPlayList.Count() == 0 && _IOU.wAgentLevel == 3))) {
+                                                !_SMSLineBPlayList.Where(s => s.wRatio > 0).Select(s => s.wAgentCodeIn).Contains(_IOU.wAgentCodeIn) /*&&
+                                                (_IOU.wAgentLevel != 3 || (_SMSLineBPlayList.Count() == 0 && _IOU.wAgentLevel == 3))*/) {
                                                 smsSend = false;
                                             }
                                         }
@@ -3500,8 +3500,8 @@ namespace RollsMary.Data.Infos.SMS {
                                                 (_smsDataObj as SMSRollingModel).wCapitalIOU == 0 && (_smsDataObj as SMSRollingModel).wCapitalShare == 0 &&
                                                 (_smsDataObj as SMSRollingModel).wCapitalMIOU == 0 &&
                                                 _IOU.wAgentCodeIn != pRt.pAgentCodeIn &&
-                                                !_SMSLineBPlayList.Where(s => s.wRatio > 0).Select(s => s.wAgentCodeIn).Contains(_IOU.wAgentCodeIn) &&
-                                                (_IOU.wAgentLevel != 3 || (_SMSLineBPlayList.Count() == 0 && _IOU.wAgentLevel == 3))) {
+                                                !_SMSLineBPlayList.Where(s => s.wRatio > 0).Select(s => s.wAgentCodeIn).Contains(_IOU.wAgentCodeIn) /*&&
+                                                (_IOU.wAgentLevel != 3 || (_SMSLineBPlayList.Count() == 0 && _IOU.wAgentLevel == 3))*/) {
                                                 smsSend = false;
                                             }
                                         }
