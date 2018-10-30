@@ -30,6 +30,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         NameValueCollection __valCollect = new NameValueCollection();
 
         public static string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
+        public static string __cs_rpt = ConfigurationManager.ConnectionStrings["RollsMaryRptConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryRptConnectionString"].ConnectionString;
         public static string __cs_api = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
 
         //private const string __publickey_BTM = "BgIAAACkAABSU0ExAAQAAAEAAQB9E4Jxn3kSwDlpAtwvhanHXckMzmefIP0Aa/niokISCu+uoGcnBeR3Uy4yA7jxEDS/remmf//d15LRRRb1gYm2s0t+gDe+WnZ/1etQevau8ckeD0WObWVI+bNFgXNSsTQPf/50/r4T4zDH2XdwyeQsyKS/QC6SQAPUEuTRtQMK0w==";
@@ -4611,7 +4612,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         public List<SUN_GetAgentMDWinLossMthDtlResult> SUN_GetAgentMDWinLossMthDtl(SUN_GetAgentMDWinLossRt _rt) {
             List<SUN_GetAgentMDWinLossMthDtlResult> result = null;
-            using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
+            using (SUNDataContext dc = new SUNDataContext(__cs_rpt)) {
                 dc.CommandTimeout = 300;
                 result = dc.SUN_GetAgentMDWinLossMthDtl(_rt.agent_codein, _rt.showsublevel).ToList();
             }
