@@ -4300,8 +4300,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         subRow--;
                 }
 
-                if (!(expLst?.Count() > 0))
+                if (!(expLst?.Count() > 0)) {
+                    FormatFreeStyle(ws, "E", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Left, false, "", true, 4, 31, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
+                    ws.Rows[subRow].Cells["E"].Value = Lang.txtNoRelativeData;
                     ws.Rows[subRow].SetHeight(contentHeiht, LengthUnit.Pixel);
+                }
 
                 FormatFreeStyle_MergeRow(ws, "A", row, titleColor, titleColor, Color.White, _contentFontSize, HorizontalAlignmentStyle.Center, false, "", true, row, subRow, 0, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
                 ws.Rows[row].Cells["A"].Value = title;
@@ -4336,8 +4339,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         subRow--;
                 }
 
-                if (!(expLst?.Count() > 0))
+                if (!(expLst?.Count() > 0)) {
+                    FormatFreeStyle(ws, "E", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Left, false, "", true, 4, 31, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
+                    ws.Rows[subRow].Cells["E"].Value = Lang.txtNoRelativeData;
                     ws.Rows[subRow].SetHeight(contentHeiht, LengthUnit.Pixel);
+                }
 
                 FormatFreeStyle_MergeRow(ws, "A", row, titleColor, titleColor, Color.White, _contentFontSize, HorizontalAlignmentStyle.Center, false, "", true, row, subRow, 0, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
                 ws.Rows[row].Cells["A"].Value = title;
@@ -5736,8 +5742,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         subRow--;
                 }
 
-                if (!(lst?.Count() > 0))
+                if (!(lst?.Count() > 0)) {
+                    FormatFreeStyle(ws, "B", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Left, false, "", true, 1, 31, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
+                    ws.Rows[subRow].Cells["B"].Value = Lang.txtNoRelativeData;
                     ws.Rows[subRow].SetHeight(_contentHeiht, LengthUnit.Pixel);
+                }
 
                 return subRow;
             });
