@@ -154,6 +154,7 @@
       <LastGenOutput>SUNMDKPI.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="ExcelTemplate\RptMDWinLossFormV4.xlsx" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
