@@ -38,6 +38,15 @@ namespace RollsMary.Agent.Model {
             }
         }
 
+        private string _wRegionGrp;
+        public string wRegionGrp {
+            get { return _wRegionGrp; }
+            set {
+                _wRegionGrp = value;
+                OnPropertyChanged("wRegionGrp");
+            }
+        }
+
         private string _wCashGrade;
         public string wCashGrade {
             get { return _wCashGrade; }

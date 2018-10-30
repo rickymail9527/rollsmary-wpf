@@ -20,9 +20,41 @@
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </DockPanel.Resources>
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-            <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.wAgentCode}" />
+
+        <StackPanel
+            Margin="0,0,0,5"
+            DockPanel.Dock="Top"
+            Orientation="Horizontal">
+            <uc:UcAgentView DataContext="{Binding UcAgentCdVM}" />
         </StackPanel>
+
+        <DockPanel DockPanel.Dock="Top">
+            <StackPanel
+                Margin="0,0,0,5"
+                HorizontalAlignment="Left"
+                Orientation="Horizontal">
+                <uc:UcAgentView DataContext="{Binding UcDownLineAgentCdVM}" />
+            </StackPanel>
+            <StackPanel
+                Margin="0,0,0,5"
+                HorizontalAlignment="Right"
+                Orientation="Horizontal">
+                <Button
+                    Height="24"
+                    MinWidth="24"
+                    Margin="10,0"
+                    Command="{Binding AddAgentSubLevelCommand}"
+                    ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                    <Image
+                        Width="20"
+                        Height="20"
+                        Margin="0"
+                        Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
+                </Button>
+            </StackPanel>
+        </DockPanel>
+
+
         <AdornerDecorator>
             <b:ListViewEx
                 x:Name="lvAgentProfileMthEndUtil"
@@ -30,23 +62,14 @@
                 VerticalAlignment="Stretch"
                 b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                 b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                ItemsSource="{Binding AgentProfileMthEndUtilLstResult}"
+                ItemsSource="{Binding AgentSubLevelLst}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                 ScrollViewer.VerticalScrollBarVisibility="Visible"
                 SelectionMode="Single">
                 <b:ListViewEx.View>
                     <GridView>
-                        <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
-                        <GridViewColumn>
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                        <CheckBox Visibility="{Binding Path=wCanEditRecord, Converter={StaticResource BoolToVisibilityConverter}}"
-                    						    IsChecked="{Binding wIsSelected,Mode=TwoWay}"/>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
+                        <GridViewColumn DisplayMemberBinding="{Binding wAgentCode_Old}" Header="{x:Static lang:Lang.global_txtAgent}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.wName}" />
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

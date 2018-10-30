@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
@@ -19,12 +20,40 @@
         <StackPanel DockPanel.Dock="Top">
             <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{Binding TitleName}" />
         </StackPanel>
-        <StackPanel DockPanel.Dock="Top" Orientation="Vertical">
-            <!--  戶口  -->
-            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                <uc:UcAgentView DataContext="{Binding UcAgentCdVM}" />
+        <DockPanel DockPanel.Dock="Top">
+            <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                <!--  戶口  -->
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <uc:UcAgentView DataContext="{Binding UcAgentCdVM}" />
+                </StackPanel>
             </StackPanel>
-        </StackPanel>
+            <CheckBox
+                Margin="10,0,0,0"
+                VerticalAlignment="Center"
+                VerticalContentAlignment="Center"
+                Content="{x:Static lang:Lang.txtSelf}"
+                IsChecked="{Binding IsSelf}" />
+            <CheckBox
+                Margin="10,0,0,0"
+                VerticalAlignment="Center"
+                VerticalContentAlignment="Center"
+                Content="{x:Static lang:Lang.txtUnderAgent}"
+                IsChecked="{Binding IsDownLine}" />
+            <Button
+                Height="25"
+                MinWidth="20"
+                Margin="10,0"
+                HorizontalAlignment="Left"
+                Command="{Binding AddProfileAgent_MthEndCommand}"
+                ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                <Image
+                    Width="20"
+                    Height="20"
+                    Margin="0"
+                    Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
+            </Button>
+
+        </DockPanel>
         <AdornerDecorator>
             <b:ListViewEx
                 x:Name="lvAgentProfileMthEndUtil"
@@ -32,7 +61,7 @@
                 VerticalAlignment="Stretch"
                 b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                 b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                ItemsSource="{Binding AgentProfileMthEndUtilLstResult}"
+                ItemsSource="{Binding ProfileAgent_MthEndLst}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                 ScrollViewer.VerticalScrollBarVisibility="Visible"
                 SelectionMode="Single">
@@ -67,6 +96,20 @@
                                             DisplayMemberPath="Title"
                                             ItemsSource="{x:Static opt:ProfileAgentSetTypeOptLst.Options}"
                                             SelectedValue="{Binding wSetType, Mode=TwoWay}"
+                                            SelectedValuePath="Key" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.wDistrictCd}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="3" Orientation="Horizontal">
+                                        <ComboBox
+                                            MinWidth="80"
+                                            DisplayMemberPath="Title"
+                                            ItemsSource="{x:Static opt:ProfileAgentRegionGrpOptLst.Options}"
+                                            SelectedValue="{Binding wRegionGrp, Mode=TwoWay}"
                                             SelectedValuePath="Key" />
                                     </StackPanel>
                                 </DataTemplate>
@@ -159,9 +202,10 @@
                                     <StackPanel Margin="3" Orientation="Horizontal">
                                         <Button
                                             MinWidth="120"
-                                            Command="{Binding DataContext.ExcludeCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            Command="{Binding DataContext.ExcludeAgentListCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                             CommandParameter="{Binding}"
-                                            Content="{x:Static lang:Lang.txtEXCLUDE_AGENT}" />
+                                            Content="{x:Static lang:Lang.txtEXCLUDE_AGENT}"
+                                            Visibility="{Binding wSetType, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter='AGENTDN'}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>

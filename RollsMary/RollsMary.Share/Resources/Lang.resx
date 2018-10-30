@@ -29422,20 +29422,20 @@
   <data name="typePROFILEAGENTMTHENDMSTLST_Core" xml:space="preserve">
     <value>公司月結佣金設定管理</value>
   </data>
- <data name="typePROFILEAGENTMTHENDMSTDTL_Core" xml:space="preserve">
+  <data name="typePROFILEAGENTMTHENDMSTDTL_Core" xml:space="preserve">
     <value>公司月結佣金設定記錄</value>
   </data>
-<data name="typePROFILEAGENTMTHENDLST_Core" xml:space="preserve">
+  <data name="typePROFILEAGENTMTHENDLST_Core" xml:space="preserve">
     <value>戶口個人化設定管理</value>
   </data>
-<data name="typePROFILEAGENTMTHENDDTL_Core" xml:space="preserve">
+  <data name="typePROFILEAGENTMTHENDDTL_Core" xml:space="preserve">
     <value>戶口個人化設定記錄</value>
   </data>
   <data name="global_btnSelectExclude" xml:space="preserve">
     <value>選擇不包括</value>
   </data>
   <data name="txtCashGrade" xml:space="preserve">
-    <value>現金糧</value>
+    <value>現金&amp;#x0a;條件級別</value>
   </data>
   <data name="txtClass_1" xml:space="preserve">
     <value>1級</value>
@@ -29447,15 +29447,21 @@
     <value>3級</value>
   </data>
   <data name="txtCommAdj" xml:space="preserve">
-    <value>佣金調整</value>
+    <value>佣金(+/-)</value>
   </data>
   <data name="txtMarkerGrade" xml:space="preserve">
-    <value>簽碼糧</value>
+    <value>簽碼&amp;#x0a;條件級別</value>
   </data>
   <data name="txtPointAdj" xml:space="preserve">
-    <value>積分調整</value>
+    <value>積分(+/-)</value>
   </data>
   <data name="typePROFILEAGENTMTHENDUTIL_Core" xml:space="preserve">
-    <value>戶口個人化設定util</value>
+    <value>月結設定工具</value>
+  </data>
+  <data name="global_msgCannotAddNotDownLineAgent" xml:space="preserve">
+    <value>不是下線戶口，不能添加</value>
+  </data>
+  <data name="typePOPUPEXCLUDEAGENTLIST_Core" xml:space="preserve">
+    <value>不包括戶口</value>
   </data>
 </root>

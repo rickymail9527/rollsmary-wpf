@@ -106,6 +106,7 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<ProfileAgentMthEndLstViewModel>();
                 SimpleIoc.Default.Register<ProfileAgentMthEndDtlViewModel>();
                 SimpleIoc.Default.Register<ProfileAgentMthEndUtilViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupExcludeAgentListViewModel>();
             } else {
                 SimpleIoc.Default.Register<Service.IAgentRepository, Service.AgentRepository>();
                 SimpleIoc.Default.Register<AgentDtlViewModel>();
@@ -179,6 +180,7 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<ProfileAgentMthEndLstViewModel>();
                 SimpleIoc.Default.Register<ProfileAgentMthEndDtlViewModel>();
                 SimpleIoc.Default.Register<ProfileAgentMthEndUtilViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupExcludeAgentListViewModel>();
             }
 
 
@@ -566,6 +568,13 @@ namespace RollsMary.Agent.ViewModel {
             return _vm;
         }
 
+        public static Popup.PopupExcludeAgentListViewModel PopupExcludeAgentList(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupExcludeAgentListViewModel>(pKey);
+            Popup.PopupExcludeAgentListViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupExcludeAgentListViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.IAgentRepository>();
             SimpleIoc.Default.Unregister<AgentDtlViewModel>();
@@ -642,6 +651,7 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Unregister<ProfileAgentMthEndLstViewModel>();
             SimpleIoc.Default.Unregister<ProfileAgentMthEndDtlViewModel>();
             SimpleIoc.Default.Unregister<ProfileAgentMthEndUtilViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupExcludeAgentListViewModel>();
         }
     }
 }

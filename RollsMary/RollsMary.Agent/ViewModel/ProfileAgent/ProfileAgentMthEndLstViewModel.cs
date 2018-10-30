@@ -181,7 +181,7 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
         }
 
         private void OnPopUnil() {
-
+            CreatePage(typeof(ProfileAgentMthEndUtilView).Module.Name, typeof(ProfileAgentMthEndUtilView).FullName, ViewModelCode.PROFILEAGENTMTHENDUTIL, new ModelBase() { });
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {

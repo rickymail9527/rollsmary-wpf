@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -4089,6 +4089,15 @@ namespace RollsMary.Share.Resources {
         public static string global_msgBuyChipRequestNotReady {
             get {
                 return ResourceManager.GetString("global_msgBuyChipRequestNotReady", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不是下線戶口，不能添加.
+        /// </summary>
+        public static string global_msgCannotAddNotDownLineAgent {
+            get {
+                return ResourceManager.GetString("global_msgCannotAddNotDownLineAgent", resourceCulture);
             }
         }
         
@@ -22735,7 +22744,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 現金糧.
+        ///   Looks up a localized string similar to 現金&amp;#x0a;條件級別.
         /// </summary>
         public static string txtCashGrade {
             get {
@@ -23691,7 +23700,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 佣金調整.
+        ///   Looks up a localized string similar to 佣金(+/-).
         /// </summary>
         public static string txtCommAdj {
             get {
@@ -36140,7 +36149,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 簽碼糧.
+        ///   Looks up a localized string similar to 簽碼&amp;#x0a;條件級別.
         /// </summary>
         public static string txtMarkerGrade {
             get {
@@ -43262,7 +43271,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 積分調整.
+        ///   Looks up a localized string similar to 積分(+/-).
         /// </summary>
         public static string txtPointAdj {
             get {
@@ -66497,6 +66506,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 不包括戶口.
+        /// </summary>
+        public static string typePOPUPEXCLUDEAGENTLIST_Core {
+            get {
+                return ResourceManager.GetString("typePOPUPEXCLUDEAGENTLIST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 出M批核日誌.
         /// </summary>
         public static string typePOPUPIOUREJECT_Core {
@@ -66749,7 +66767,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 戶口個人化設定util.
+        ///   Looks up a localized string similar to 月結設定工具.
         /// </summary>
         public static string typePROFILEAGENTMTHENDUTIL_Core {
             get {

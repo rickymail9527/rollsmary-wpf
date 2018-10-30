@@ -1,22 +1,23 @@
-﻿using GalaSoft.MvvmLight.CommandWpf;
+﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Model;
 using RollsMary.Agent.Service;
-using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
+using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System.Collections.Generic;
+using System;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
 using System.Windows.Input;
 
 namespace RollsMary.Agent.ViewModel.Popup {
     public class PopupExcludeAgentListViewModel : ViewModelBase {
         public override void Cleanup() {
+            if (UcAgentCdVM != null) {
+                UcAgentCdVM.Cleanup();
+            }
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopupAgentListViewModel>(TypeKey);
@@ -36,12 +37,19 @@ namespace RollsMary.Agent.ViewModel.Popup {
         #region public function
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.PROFILEAGENTMTHENDUTIL;
+            FunctionCd = ViewModelCode.POPUPEXCLUDEAGENTLIST;
+            ModuleTitle = Lang.typePOPUPEXCLUDEAGENTLIST_Core;
+            SetDtlTitleName(Lang.typePOPUPEXCLUDEAGENTLIST_Core);
 
             base.Set_ViewModel();
         }
 
         public override void Preload() {
+            if (ParamIn != null && ParamIn.bData != null && ParamIn.bData is ProfileAgent_MthEndModel) {
+                ParamInData = ParamIn.bData as ProfileAgent_MthEndModel;
+                UcAgentCdVM.wAgentCodeIn = ParamInData.wAgentCodeIn;
+            }
+            LoadData();
             base.Preload();
         }
 
@@ -63,6 +71,18 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
         #endregion
 
+        #region ICommands
+        private ICommand _AddAgentSubLevelCommand;
+        public ICommand AddAgentSubLevelCommand {
+            get {
+                if (_AddAgentSubLevelCommand == null) {
+                    _AddAgentSubLevelCommand = new RelayCommand(() => OnAddAgentSubLevel());
+                }
+                return _AddAgentSubLevelCommand;
+            }
+        }
+        #endregion
+
         #region Getter / Setter
         private ObservableCollection<GetAgentSubLevelList_ByAgentCodeInResult> _AgentSubLevelLst;
         public ObservableCollection<GetAgentSubLevelList_ByAgentCodeInResult> AgentSubLevelLst {
@@ -74,20 +94,107 @@ namespace RollsMary.Agent.ViewModel.Popup {
             }
             set { Set(() => AgentSubLevelLst, ref _AgentSubLevelLst, value); }
         }
+
+        private ObservableCollection<GetAgentSubLevelList_ByAgentCodeInResult> _AllAgentSubLevelLst;
+        public ObservableCollection<GetAgentSubLevelList_ByAgentCodeInResult> AllAgentSubLevelLst {
+            get {
+                if (_AllAgentSubLevelLst == null) {
+                    _AllAgentSubLevelLst = new ObservableCollection<GetAgentSubLevelList_ByAgentCodeInResult>();
+                }
+                return _AllAgentSubLevelLst;
+            }
+            set { Set(() => AgentSubLevelLst, ref _AllAgentSubLevelLst, value); }
+        }
+
+        private UcAgentViewModel __ucAgentCdVM;
+        public UcAgentViewModel UcAgentCdVM {
+            get {
+                //Load when using control
+                if (__ucAgentCdVM == null) {
+                    __ucAgentCdVM = new UcAgentViewModel();
+                    __ucAgentCdVM.wIsEnabled = false;
+                }
+                return __ucAgentCdVM;
+            }
+        }
+
+        private UcAgentViewModel __ucDownLineAgentCdVM;
+        public UcAgentViewModel UcDownLineAgentCdVM {
+            get {
+                //Load when using control
+                if (__ucDownLineAgentCdVM == null) {
+                    __ucDownLineAgentCdVM = new UcAgentViewModel();
+                }
+                return __ucDownLineAgentCdVM;
+            }
+        }
+
+        private ProfileAgent_MthEndModel __ParamInData;
+        public ProfileAgent_MthEndModel ParamInData {
+            get {
+                if (__ParamInData == null) {
+                    __ParamInData = new ProfileAgent_MthEndModel();
+                }
+                return __ParamInData;
+            }
+            set {
+                Set(() => ParamInData, ref __ParamInData, value);
+            }
+        }
         #endregion
 
         #region private Function
         private async void LoadData() {
-            //var _rp = await __repository.GetMOpFollowShift_ByRowID(new GetMOpFollowShift_ByRowIDRt() { pRowID = ParamIn.bRowID });
-            //if (_rp.msg == "OK") {
-            //    OpFollowShiftResult = _rp.wLst;
-            //} else {
-            //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
-            //}
+            IsBusy = true;
+            try {
+                GetAgentSubLevelList_ByAgentCodeInRt _rt = new GetAgentSubLevelList_ByAgentCodeInRt() {
+                    pAgentCodeIn = ParamInData.wAgentCodeIn
+                };
 
+                var _rp = await __repository.GetAgentSubLevelList_ByAgentCodeIn(_rt);
+
+                if (_rp.msg != "OK") {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                } else {
+                    if (_rp.wRecordCount > 0) {
+                        AllAgentSubLevelLst = new ObservableCollection<GetAgentSubLevelList_ByAgentCodeInResult>(_rp.wLst);
+                        if (!string.IsNullOrEmpty(ParamInData.wExcludeAgentList)) {
+                            string[] _excluedeAgentList = ParamInData.wExcludeAgentList.Split(',');
+                            foreach (string temp in _excluedeAgentList) {
+                                AgentSubLevelLst.Add(AllAgentSubLevelLst.Where(s => s.wAgentCode_Old == temp).FirstOrDefault());
+                            }
+                        }
+                    } else {
+                        if (AllAgentSubLevelLst != null) {
+                            AllAgentSubLevelLst.Clear();
+                        }
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
         }
 
-        private async void SaveData() {
+        private void OnAddAgentSubLevel() {
+            if (UcDownLineAgentCdVM.wAgentCodeIn == null) {
+                ShowMessage(DialogType.Caution, Lang.global_msgMissData);
+                return;
+            }
+
+            if (!AllAgentSubLevelLst.Where(s => s.wAgentCodeIn == UcDownLineAgentCdVM.wAgentCodeIn).Any()) {
+                ShowMessage(DialogType.Caution, Lang.global_msgCannotAddNotDownLineAgent);
+                return;
+            }
+
+            AgentSubLevelLst.Add(AllAgentSubLevelLst.Where(s => s.wAgentCodeIn == UcDownLineAgentCdVM.wAgentCodeIn).FirstOrDefault());
+        }
+
+        private void SaveData() {
+            ParamOut = new ModelBase() { bData = string.Join(",", AgentSubLevelLst.Select(s => s.wAgentCode_Old).ToArray()) };
+            Run_CloseCommand(PopupResultType.Success);
             //OpFollowShiftResult.wUpdBy = base.UpdateUserRid ?? 0;
             //OpFollowShiftResult.RecordState = PageActionType == ActionType.INSERT ? 'I' : 'U';
             //OpFollowShiftResult.wIsStartNextDay = OpFollowShiftResult.wStartTime.Ticks == 0 ? "Y" : "N";
