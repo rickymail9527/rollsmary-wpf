@@ -4303,7 +4303,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         subRow--;
                 }
 
-                if (!(expLst?.Count() > 0)) {
+                if (!(expLst?.Count(item => item.wExpCategory == expCategory) > 0)) {
                     FormatFreeStyle(ws, "E", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Left, false, "", true, 4, 31, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
                     ws.Rows[subRow].Cells["E"].Value = Lang.txtNoRelativeData;
                     ws.Rows[subRow].SetHeight(contentHeiht, LengthUnit.Pixel);
@@ -4496,7 +4496,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         subRow--;
                 }
 
-                if (!(expLst?.Count() > 0)) {
+                if (!(expLst?.Count(item => item.wExpCategory == expCategory) > 0)) {
                     FormatFreeStyle(ws, "E", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Left, false, "", true, 4, 31, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
                     ws.Rows[subRow].Cells["E"].Value = Lang.txtNoRelativeData;
                     ws.Rows[subRow].SetHeight(contentHeiht, LengthUnit.Pixel);
@@ -5720,7 +5720,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             var _contentHeiht = 64;
 
             var _mainTitleFontSize = 640;
-            var _subTitleFontSize = 500;
+            var _subTitleFontSize = 640;
             var _contentFontSize = 500;
 
             var _commentLst = pGetRptMDV4UnFinishedAdviceLst?.Where(item => item.wTypeCName == "意見");
