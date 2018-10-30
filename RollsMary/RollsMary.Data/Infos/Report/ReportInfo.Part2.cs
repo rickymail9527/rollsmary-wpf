@@ -2225,6 +2225,44 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
+        public List<GetRptMDV4CheckInInfoResult> GetRptMDV4CheckInInfo(string pAgentCodeIn) {
+            List<GetRptMDV4CheckInInfoResult> _rtnList = new List<GetRptMDV4CheckInInfoResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV4CheckInInfo(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4CheckInInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+        public List<GetRptMDV4LastTranLstResult> GetRptMDV4LastTranLst(string pAgentCodeIn) {
+            List<GetRptMDV4LastTranLstResult> _rtnList = new List<GetRptMDV4LastTranLstResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV4LastTranLst(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4LastTranLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+        public List<GetRptMDV4BookingCatLabelResult> GetRptMDV4BookingCatLabel(string pAgentCodeIn, DateTime pStartDateTime, DateTime pEndDateTime) {
+            List<GetRptMDV4BookingCatLabelResult> _rtnList = new List<GetRptMDV4BookingCatLabelResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV4BookingCatLabel(pAgentCodeIn, pStartDateTime, pEndDateTime).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4BookingCatLabel", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+       
+
         public List<GetMDAssetByCurrCodeV2Result> GetMDAssetByCurrCodeV2(string pAgentCodeIn, string pYear, string pMonth, string pShowSubLevel) {
             try {
                 List<GetMDAssetByCurrCodeV2Result> _return = null;
@@ -2411,5 +2449,32 @@ namespace RollsMary.Data.Infos {
         }
         #endregion
 
+        //還款方案 概況
+        public List<GetRptMDV4CreditControlContactResult> GetRptMDV4CreditControlContact(string pAgentCodeIn) {
+            try {
+                List<GetRptMDV4CreditControlContactResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDV4CreditControlContact(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4CreditControlContact", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        //還款方案 Label
+        public List<GetRptMDV4CreditControlContactLabelResult> GetRptMDV4CreditControlContactLabel(string pAgentCodeIn) {
+            try {
+                List<GetRptMDV4CreditControlContactLabelResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDV4CreditControlContactLabel(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4CreditControlContactLabel", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

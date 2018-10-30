@@ -13966,4 +13966,91 @@
       <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptMDV4CheckInInfo" Method="GetRptMDV4CheckInInfo">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptMDV4CheckInInfoResult">
+      <Column Name="wRollCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTotalWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMaxRollingKey" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wDaysAfterLastCheckIn" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDaysAfterLastCheckInDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wTotalWinLossRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wActivePeriodInDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAvgCheckinStayInDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAvgCheckinAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCheckinCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wLabel" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wLabelTextColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wLabelBGColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wTripStartDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wTripEndDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wTripPlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIsCageFirst" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wTripRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTripWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTripCapital" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTripWinLossRollingRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGiftAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wHotelLst" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDV4BookingCatLabel" Method="GetRptMDV4BookingCatLabel">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pStartDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pEndDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="GetRptMDV4BookingCatLabelResult">
+      <Column Name="wExpCategory" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wBackColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wTextColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDV4LastTranLst" Method="GetRptMDV4LastTranLst">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptMDV4LastTranLstResult">
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wTranType" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDV4CreditControlContact" Method="GetRptMDV4CreditControlContact">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptMDV4CreditControlContactResult">
+      <Column Name="wAmountHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wOverdueHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wFreezeAmtHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wIOUPenaltyHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wDayPassed" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCreditDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wCreditExpiryDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wLatestContactDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCCCRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wResponse" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wSolution" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wFollowDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wAppointmentDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wSolutionExpDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wAppointmentStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wResponseStatus" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCannotContactDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wAppointmentDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wLastNoticeDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDV4CreditControlContactLabel" Method="GetRptMDV4CreditControlContactLabel">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptMDV4CreditControlContactLabelResult">
+      <Column Name="wCCCRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wLabelCode" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wLabelTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wBackGroundColorA" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wBackGroundColorB" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wForeGroundColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

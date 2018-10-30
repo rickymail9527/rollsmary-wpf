@@ -29563,4 +29563,61 @@
   <data name="txtMDV4Preference" xml:space="preserve">
     <value>活動(海外團 + 節目 ) + 喜好</value>
   </data>
+  <data name="txtActivePeriodInDays" xml:space="preserve">
+    <value>週期活躍</value>
+  </data>
+  <data name="txtBeginContactByDT" xml:space="preserve">
+    <value>從{0}開始聯絡</value>
+  </data>
+  <data name="txtBookingService" xml:space="preserve">
+    <value>預約服務</value>
+  </data>
+  <data name="txtCheckInAnalysis" xml:space="preserve">
+    <value>戶口入場分析</value>
+  </data>
+  <data name="txtCheckInHotelInfo" xml:space="preserve">
+    <value>入住酒店資訊</value>
+  </data>
+  <data name="txtCustWin" xml:space="preserve">
+    <value>客上</value>
+  </data>
+  <data name="txtDaysAfterLastCheckIn" xml:space="preserve">
+    <value>距離上次入場</value>
+  </data>
+  <data name="txtLastGiftAmout" xml:space="preserve">
+    <value>上次禮遇金額</value>
+  </data>
+  <data name="txtLastTranLst" xml:space="preserve">
+    <value>最近交易紀錄</value>
+  </data>
+  <data name="txtLatest5TranLst" xml:space="preserve">
+    <value>最近五次交易</value>
+  </data>
+  <data name="txtMaxCreditDay" xml:space="preserve">
+    <value>最長天數</value>
+  </data>
+  <data name="txtNextTimeFollowDate" xml:space="preserve">
+    <value>下次跟進日期</value>
+  </data>
+  <data name="txtTripTotCapital" xml:space="preserve">
+    <value>行程總本金</value>
+  </data>
+  <data name="txtTripTotRolling" xml:space="preserve">
+    <value>行程總轉碼</value>
+  </data>
+  <data name="txtTripTotWinLoss" xml:space="preserve">
+    <value>行程總輸贏</value>
+  </data>
+  <data name="txtWakIn" xml:space="preserve">
+    <value>Walk-In</value>
+  </data>
+  <data name="wAppointmentDay" xml:space="preserve">
+    <value>約見次數</value>
+  </data>
+  <data name="wBooking" xml:space="preserve">
+    <value>預約</value>
+  </data>
+  <data name="wLastNoticeDate" xml:space="preserve">
+    <value>最後通報日期</value>
+  </data>
 </root>
