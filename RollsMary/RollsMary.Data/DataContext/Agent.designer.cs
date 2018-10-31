@@ -1967,6 +1967,13 @@ namespace RollsMary.Data.DataContext.AgentContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRegionGrp, pCompNo, pCageCodeIn);
 			return ((ISingleResult<GetProfileAgent_PointSetMstListResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetProfileAgent_BPlayMstList")]
+		public ISingleResult<GetProfileAgent_BPlayMstListResult> GetProfileAgent_BPlayMstList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pRegionGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRegionGrp, pCompNo, pCageCodeIn, pCurrCode);
+			return ((ISingleResult<GetProfileAgent_BPlayMstListResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetCustomerMergerResult
@@ -94340,6 +94347,176 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wPointPeriod != value))
 				{
 					this._wPointPeriod = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(30)")]
+		public string wUpdByCName
+		{
+			get
+			{
+				return this._wUpdByCName;
+			}
+			set
+			{
+				if ((this._wUpdByCName != value))
+				{
+					this._wUpdByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetProfileAgent_BPlayMstListResult
+	{
+		
+		private string _wRegionGrp;
+		
+		private System.Nullable<int> _wCompNo;
+		
+		private string _wCageCodeIn;
+		
+		private string _wCageName;
+		
+		private string _wCurrCode;
+		
+		private System.Nullable<decimal> _wCash_MaxRate;
+		
+		private System.Nullable<decimal> _wMarker_MaxRate;
+		
+		private string _wUpdByCName;
+		
+		private System.Nullable<System.DateTime> _wUpdDt;
+		
+		public GetProfileAgent_BPlayMstListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionGrp", DbType="VarChar(15)")]
+		public string wRegionGrp
+		{
+			get
+			{
+				return this._wRegionGrp;
+			}
+			set
+			{
+				if ((this._wRegionGrp != value))
+				{
+					this._wRegionGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
+		public System.Nullable<int> wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCodeIn", DbType="VarChar(14)")]
+		public string wCageCodeIn
+		{
+			get
+			{
+				return this._wCageCodeIn;
+			}
+			set
+			{
+				if ((this._wCageCodeIn != value))
+				{
+					this._wCageCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageName", DbType="NVarChar(30)")]
+		public string wCageName
+		{
+			get
+			{
+				return this._wCageName;
+			}
+			set
+			{
+				if ((this._wCageName != value))
+				{
+					this._wCageName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCash_MaxRate", DbType="Decimal(10,2)")]
+		public System.Nullable<decimal> wCash_MaxRate
+		{
+			get
+			{
+				return this._wCash_MaxRate;
+			}
+			set
+			{
+				if ((this._wCash_MaxRate != value))
+				{
+					this._wCash_MaxRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMarker_MaxRate", DbType="Decimal(10,2)")]
+		public System.Nullable<decimal> wMarker_MaxRate
+		{
+			get
+			{
+				return this._wMarker_MaxRate;
+			}
+			set
+			{
+				if ((this._wMarker_MaxRate != value))
+				{
+					this._wMarker_MaxRate = value;
 				}
 			}
 		}
