@@ -1946,6 +1946,13 @@ namespace RollsMary.Data.DataContext.AgentContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<GetProfileAgent_MthEndDtlResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetProfileAgent_SettleInstantDtlList")]
+		public ISingleResult<GetProfileAgent_SettleInstantDtlListResult> GetProfileAgent_SettleInstantDtlList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pProfileSetType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pProfileSetType, pAgentCodeIn);
+			return ((ISingleResult<GetProfileAgent_SettleInstantDtlListResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetCustomerMergerResult
@@ -12555,7 +12562,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wIDCopy
 		{
 			get
@@ -27011,7 +27018,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wIDCopy
 		{
 			get
@@ -56245,7 +56252,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -57225,7 +57232,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -58205,7 +58212,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -63921,7 +63928,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -64271,7 +64278,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -64953,7 +64960,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -65305,7 +65312,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -65739,7 +65746,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -93715,6 +93722,374 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wAgentDiscountPoint != value))
 				{
 					this._wAgentDiscountPoint = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetProfileAgent_SettleInstantDtlListResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wSetType;
+		
+		private string _wRegionGrp;
+		
+		private string _wGroupName;
+		
+		private System.Nullable<int> _wLocSeq;
+		
+		private string _wCash_Grade;
+		
+		private System.Nullable<decimal> _wCash_Comm_Base;
+		
+		private System.Nullable<decimal> _wCash_Point_Base;
+		
+		private System.Nullable<decimal> _wCash_Comm_Adj;
+		
+		private System.Nullable<decimal> _wCash_Point_Adj;
+		
+		private string _wMarker_Grade;
+		
+		private System.Nullable<decimal> _wMarker_Comm_Base;
+		
+		private System.Nullable<decimal> _wMarker_Point_Base;
+		
+		private System.Nullable<decimal> _wMarker_Comm_Adj;
+		
+		private System.Nullable<decimal> _wMarker_Point_Adj;
+		
+		private string _wInstant_Grade;
+		
+		private System.Nullable<decimal> _wInstant_Comm_Base;
+		
+		private System.Nullable<decimal> _wInstant_Point_Base;
+		
+		private System.Nullable<decimal> _wInstant_Comm_Adj;
+		
+		private System.Nullable<decimal> _wInstant_Point_Adj;
+		
+		public GetProfileAgent_SettleInstantDtlListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSetType", DbType="VarChar(10)")]
+		public string wSetType
+		{
+			get
+			{
+				return this._wSetType;
+			}
+			set
+			{
+				if ((this._wSetType != value))
+				{
+					this._wSetType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionGrp", DbType="VarChar(15)")]
+		public string wRegionGrp
+		{
+			get
+			{
+				return this._wRegionGrp;
+			}
+			set
+			{
+				if ((this._wRegionGrp != value))
+				{
+					this._wRegionGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupName", DbType="NVarChar(20)")]
+		public string wGroupName
+		{
+			get
+			{
+				return this._wGroupName;
+			}
+			set
+			{
+				if ((this._wGroupName != value))
+				{
+					this._wGroupName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocSeq", DbType="Int")]
+		public System.Nullable<int> wLocSeq
+		{
+			get
+			{
+				return this._wLocSeq;
+			}
+			set
+			{
+				if ((this._wLocSeq != value))
+				{
+					this._wLocSeq = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCash_Grade", DbType="VarChar(15)")]
+		public string wCash_Grade
+		{
+			get
+			{
+				return this._wCash_Grade;
+			}
+			set
+			{
+				if ((this._wCash_Grade != value))
+				{
+					this._wCash_Grade = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCash_Comm_Base", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCash_Comm_Base
+		{
+			get
+			{
+				return this._wCash_Comm_Base;
+			}
+			set
+			{
+				if ((this._wCash_Comm_Base != value))
+				{
+					this._wCash_Comm_Base = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCash_Point_Base", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCash_Point_Base
+		{
+			get
+			{
+				return this._wCash_Point_Base;
+			}
+			set
+			{
+				if ((this._wCash_Point_Base != value))
+				{
+					this._wCash_Point_Base = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCash_Comm_Adj", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCash_Comm_Adj
+		{
+			get
+			{
+				return this._wCash_Comm_Adj;
+			}
+			set
+			{
+				if ((this._wCash_Comm_Adj != value))
+				{
+					this._wCash_Comm_Adj = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCash_Point_Adj", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCash_Point_Adj
+		{
+			get
+			{
+				return this._wCash_Point_Adj;
+			}
+			set
+			{
+				if ((this._wCash_Point_Adj != value))
+				{
+					this._wCash_Point_Adj = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMarker_Grade", DbType="VarChar(15)")]
+		public string wMarker_Grade
+		{
+			get
+			{
+				return this._wMarker_Grade;
+			}
+			set
+			{
+				if ((this._wMarker_Grade != value))
+				{
+					this._wMarker_Grade = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMarker_Comm_Base", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wMarker_Comm_Base
+		{
+			get
+			{
+				return this._wMarker_Comm_Base;
+			}
+			set
+			{
+				if ((this._wMarker_Comm_Base != value))
+				{
+					this._wMarker_Comm_Base = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMarker_Point_Base", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wMarker_Point_Base
+		{
+			get
+			{
+				return this._wMarker_Point_Base;
+			}
+			set
+			{
+				if ((this._wMarker_Point_Base != value))
+				{
+					this._wMarker_Point_Base = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMarker_Comm_Adj", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wMarker_Comm_Adj
+		{
+			get
+			{
+				return this._wMarker_Comm_Adj;
+			}
+			set
+			{
+				if ((this._wMarker_Comm_Adj != value))
+				{
+					this._wMarker_Comm_Adj = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMarker_Point_Adj", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wMarker_Point_Adj
+		{
+			get
+			{
+				return this._wMarker_Point_Adj;
+			}
+			set
+			{
+				if ((this._wMarker_Point_Adj != value))
+				{
+					this._wMarker_Point_Adj = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInstant_Grade", DbType="VarChar(15)")]
+		public string wInstant_Grade
+		{
+			get
+			{
+				return this._wInstant_Grade;
+			}
+			set
+			{
+				if ((this._wInstant_Grade != value))
+				{
+					this._wInstant_Grade = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInstant_Comm_Base", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wInstant_Comm_Base
+		{
+			get
+			{
+				return this._wInstant_Comm_Base;
+			}
+			set
+			{
+				if ((this._wInstant_Comm_Base != value))
+				{
+					this._wInstant_Comm_Base = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInstant_Point_Base", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wInstant_Point_Base
+		{
+			get
+			{
+				return this._wInstant_Point_Base;
+			}
+			set
+			{
+				if ((this._wInstant_Point_Base != value))
+				{
+					this._wInstant_Point_Base = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInstant_Comm_Adj", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wInstant_Comm_Adj
+		{
+			get
+			{
+				return this._wInstant_Comm_Adj;
+			}
+			set
+			{
+				if ((this._wInstant_Comm_Adj != value))
+				{
+					this._wInstant_Comm_Adj = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInstant_Point_Adj", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wInstant_Point_Adj
+		{
+			get
+			{
+				return this._wInstant_Point_Adj;
+			}
+			set
+			{
+				if ((this._wInstant_Point_Adj != value))
+				{
+					this._wInstant_Point_Adj = value;
 				}
 			}
 		}

@@ -7076,4 +7076,30 @@
       <Column Name="wAgentDiscountPoint" Type="System.Decimal" DbType="Decimal(4,4)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetProfileAgent_SettleInstantDtlList" Method="GetProfileAgent_SettleInstantDtlList">
+    <Parameter Name="pProfileSetType" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetProfileAgent_SettleInstantDtlListResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wSetType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wRegionGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wGroupName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wLocSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCash_Grade" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCash_Comm_Base" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCash_Point_Base" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCash_Comm_Adj" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCash_Point_Adj" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMarker_Grade" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wMarker_Comm_Base" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMarker_Point_Base" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMarker_Comm_Adj" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMarker_Point_Adj" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wInstant_Grade" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wInstant_Comm_Base" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wInstant_Point_Base" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wInstant_Comm_Adj" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wInstant_Point_Adj" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
