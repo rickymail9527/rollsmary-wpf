@@ -66805,7 +66805,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 公司月結佣金設定記錄.
+        ///   Looks up a localized string similar to 月結條件記錄.
         /// </summary>
         public static string typePROFILEAGENTMTHENDMSTDTL_Core {
             get {
@@ -66814,7 +66814,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 公司月結佣金設定管理.
+        ///   Looks up a localized string similar to 月結條件管理.
         /// </summary>
         public static string typePROFILEAGENTMTHENDMSTLST_Core {
             get {
@@ -66828,6 +66828,24 @@ namespace RollsMary.Share.Resources {
         public static string typePROFILEAGENTMTHENDUTIL_Core {
             get {
                 return ResourceManager.GetString("typePROFILEAGENTMTHENDUTIL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 即出條件記錄.
+        /// </summary>
+        public static string typePROFILEAGENTSETTLEINSTANTMSTDTL_Core {
+            get {
+                return ResourceManager.GetString("typePROFILEAGENTSETTLEINSTANTMSTDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 即出條件管理.
+        /// </summary>
+        public static string typePROFILEAGENTSETTLEINSTANTMSTLST_Core {
+            get {
+                return ResourceManager.GetString("typePROFILEAGENTSETTLEINSTANTMSTLST_Core", resourceCulture);
             }
         }
         

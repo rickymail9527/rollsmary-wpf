@@ -107,6 +107,8 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<ProfileAgentMthEndDtlViewModel>();
                 SimpleIoc.Default.Register<ProfileAgentMthEndUtilViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupExcludeAgentListViewModel>();
+                SimpleIoc.Default.Register<ProfileAgentSettleInstantMstLstViewModel>();
+                SimpleIoc.Default.Register<ProfileAgentSettleInstantMstDtlViewModel>();
             } else {
                 SimpleIoc.Default.Register<Service.IAgentRepository, Service.AgentRepository>();
                 SimpleIoc.Default.Register<AgentDtlViewModel>();
@@ -181,6 +183,8 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<ProfileAgentMthEndDtlViewModel>();
                 SimpleIoc.Default.Register<ProfileAgentMthEndUtilViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupExcludeAgentListViewModel>();
+                SimpleIoc.Default.Register<ProfileAgentSettleInstantMstLstViewModel>();
+                SimpleIoc.Default.Register<ProfileAgentSettleInstantMstDtlViewModel>();
             }
 
 
@@ -547,6 +551,20 @@ namespace RollsMary.Agent.ViewModel {
             return _vm;
         }
 
+        public static ProfileAgentSettleInstantMstLstViewModel ProfileAgentSettleInstantMstLst(string pKey) {
+            string _key = Func.Get_RealKey<ProfileAgentSettleInstantMstLstViewModel>(pKey);
+            ProfileAgentSettleInstantMstLstViewModel _vm = ServiceLocator.Current.GetInstance<ProfileAgentSettleInstantMstLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static ProfileAgentSettleInstantMstDtlViewModel ProfileAgentSettleInstantMstDtl(string pKey) {
+            string _key = Func.Get_RealKey<ProfileAgentSettleInstantMstDtlViewModel>(pKey);
+            ProfileAgentSettleInstantMstDtlViewModel _vm = ServiceLocator.Current.GetInstance<ProfileAgentSettleInstantMstDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static ProfileAgentMthEndLstViewModel ProfileAgentMthEndLst(string pKey) {
             string _key = Func.Get_RealKey<ProfileAgentMthEndLstViewModel>(pKey);
             ProfileAgentMthEndLstViewModel _vm = ServiceLocator.Current.GetInstance<ProfileAgentMthEndLstViewModel>(_key);
@@ -652,6 +670,8 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Unregister<ProfileAgentMthEndDtlViewModel>();
             SimpleIoc.Default.Unregister<ProfileAgentMthEndUtilViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupExcludeAgentListViewModel>();
+            SimpleIoc.Default.Unregister<ProfileAgentSettleInstantMstLstViewModel>();
+            SimpleIoc.Default.Unregister<ProfileAgentSettleInstantMstDtlViewModel>();
         }
     }
 }
