@@ -4237,6 +4237,23 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetProfileAgent_BPlayMstDtlListRp GetProfileAgent_BPlayMstDtlList(GetProfileAgent_BPlayMstDtlListRt pRt) {
+            GetProfileAgent_BPlayMstDtlListRp _rp = new GetProfileAgent_BPlayMstDtlListRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetProfileAgent_BPlayMstDtlList(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }
 

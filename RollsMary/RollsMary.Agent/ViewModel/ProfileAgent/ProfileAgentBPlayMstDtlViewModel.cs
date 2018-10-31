@@ -89,8 +89,8 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             try {
                 var _rp = await __repository.GetProfileAgent_MthEndMstDtl(new GetProfileAgent_MthEndMstDtlRt() { pSetType = "MTHEND", pLocGrp = (string)ParamIn.bData });
                 var _rp2 = await __repository.GetProfileAgent_MthEndMstDtlList(new GetProfileAgent_MthEndMstDtlListRt() { pSetType = "MTHEND", pLocGrp = (string)ParamIn.bData });
-                var _rpPointSetDtlList = await __repository.GetProfileAgent_PointSetDtlList(new GetProfileAgent_PointSetDtlListRt() { pAgentCodeIn = "" });
-                if (_rp.msg == "OK" && _rp2.msg == "OK" && _rpPointSetDtlList.msg == "OK") {
+
+                if (_rp.msg == "OK" && _rp2.msg == "OK") {
                     ProfileAgentMthEndMstDtlResult = _rp.wLst[0];
                     ProfileAgent_MthEndMstDtlListResult = new ObservableCollection<GetProfileAgent_MthEndMstDtlListResult>(_rp2.wLst);
                 } else {

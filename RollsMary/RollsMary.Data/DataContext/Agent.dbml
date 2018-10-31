@@ -7135,6 +7135,7 @@
     <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
     <ElementType Name="GetProfileAgent_BPlayMstListResult">
       <Column Name="wRegionGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wLocGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wCageName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
@@ -7143,6 +7144,16 @@
       <Column Name="wMarker_MaxRate" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetProfileAgent_BPlayMstDtlList" Method="GetProfileAgent_BPlayMstDtlList">
+    <Parameter Name="pLocGrp" Type="System.String" DbType="VarChar(15)" />
+    <ElementType Name="GetProfileAgent_BPlayMstDtlListResult">
+      <Column Name="wRegionGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wLocGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCash_MaxRate" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wMarker_MaxRate" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

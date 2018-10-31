@@ -1706,6 +1706,7 @@
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Agent\GenAgentSpecialCreateSMSRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSubLevelList_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Agent\GetProfileAgent_BPlayMstDtlListRt.cs" />
     <Compile Include="RequestModels\Agent\GetProfileAgent_BPlayMstListRt.cs" />
     <Compile Include="RequestModels\Agent\GetProfileAgent_MthEndDtlListRt.cs" />
     <Compile Include="RequestModels\Agent\GetProfileAgent_MthEndListRt.cs" />

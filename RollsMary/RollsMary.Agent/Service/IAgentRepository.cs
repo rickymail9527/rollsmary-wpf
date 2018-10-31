@@ -382,5 +382,6 @@ namespace RollsMary.Agent.Service {
 
         Task<GetProfileAgent_PointSetDtlListRp> GetProfileAgent_PointSetDtlList(GetProfileAgent_PointSetDtlListRt pRt);
         Task<GetProfileAgent_BPlayMstListRp> GetProfileAgent_BPlayMstList(GetProfileAgent_BPlayMstListRt pRt);
+        Task<GetProfileAgent_BPlayMstDtlListRp> GetProfileAgent_BPlayMstDtlList(GetProfileAgent_BPlayMstDtlListRt pRt);
     }
 }

@@ -1227,5 +1227,9 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetProfileAgent_BPlayMstList")]
         GetProfileAgent_BPlayMstListRp GetProfileAgent_BPlayMstList(GetProfileAgent_BPlayMstListRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetProfileAgent_BPlayMstDtlList")]
+        GetProfileAgent_BPlayMstDtlListRp GetProfileAgent_BPlayMstDtlList(GetProfileAgent_BPlayMstDtlListRt pRt);
     }
 }

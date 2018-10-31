@@ -185,7 +185,7 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
 
-            CreatePage(typeof(ProfileAgentBPlayMstDtlView).Module.Name, typeof(ProfileAgentBPlayMstLstViewModel).FullName, MenuFunctionCd, pParam, pParam.bActionType);
+            CreatePage(typeof(ProfileAgentBPlayMstDtlView).Module.Name, typeof(ProfileAgentBPlayMstDtlView).FullName, MenuFunctionCd, pParam, pParam.bActionType);
 
         }
 
