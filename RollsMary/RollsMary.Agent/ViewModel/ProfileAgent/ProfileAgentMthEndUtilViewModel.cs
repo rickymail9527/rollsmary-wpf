@@ -6,12 +6,16 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Windows.Input;
 
 namespace RollsMary.Agent.ViewModel.ProfileAgent {
 
     public class ProfileAgentMthEndUtilViewModel : RollsMary.Base.ViewModel.ViewModelBase {
         public override void Cleanup() {
+            if (UcAgentCdVM != null) {
+                UcAgentCdVM.Cleanup();
+            }
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<ProfileAgentMthEndUtilViewModel>(TypeKey);
@@ -33,7 +37,7 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.PROFILEAGENTMTHENDUTIL;
             ModuleTitle = Lang.typePROFILEAGENTMTHENDUTIL_Core;
-            SetDtlTitleName(Lang.typePROFILEAGENTMTHENDUTIL_Core);
+            TitleName = Lang.typePROFILEAGENTMTHENDUTIL_Core;
 
             base.Set_ViewModel();
         }
@@ -55,14 +59,9 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             base.Run_SaveCommand();
         }
 
-        public override void Run_CloseCommand() {
-            base.Run_CloseCommand();
-        }
-
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
             if (pRtnType == PopupResultType.Success) {
-                if (pFunctionCd == "PROFILEAGENTMTHENDUTIL") {
+                if (pFunctionCd == "POPUPEXCLUDEAGENTLIST") {
                     if (pRtn != null && pRtn.bData is string) {
                         if (SelectedExcludeProfileAgent_MthEnd != null) {
                             SelectedExcludeProfileAgent_MthEnd.wExcludeAgentList = pRtn.bData.ToString();
@@ -70,6 +69,7 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
                     }
                 }
             }
+            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
         #endregion
 
@@ -122,7 +122,7 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             get {
                 //Load when using control
                 if (__ucAgentCdVM == null) {
-                    __ucAgentCdVM = new UcAgentViewModel();
+                    __ucAgentCdVM = new UcAgentViewModel(this.FunctionCd);
                 }
                 return __ucAgentCdVM;
             }
@@ -165,21 +165,7 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
         }
 
         private async void SaveData() {
-            //OpFollowShiftResult.wUpdBy = base.UpdateUserRid ?? 0;
-            //OpFollowShiftResult.RecordState = PageActionType == ActionType.INSERT ? 'I' : 'U';
-            //OpFollowShiftResult.wIsStartNextDay = OpFollowShiftResult.wStartTime.Ticks == 0 ? "Y" : "N";
-            //List<GetMOpFollowShift_ByRowIDResult> lst = new List<GetMOpFollowShift_ByRowIDResult>();
-            //lst.Add(OpFollowShiftResult);
-            //var _rtn = await __repository.SetProcessMOpFollowShift(new SetProcessMOpFollowShiftRt() {
-            //    pMOpFollowShiftLst = lst.ToArray(),
-            //    pReturnResultSet = 'N'
-            //});
-            //if (_rtn.msg == "OK") {
-            //    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-            //    base.Run_CloseCommand();
-            //} else {
-            //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
-            //}
+            base.Run_CloseCommand();
         }
 
         private void OnAddProfileAgent_MthEnd() {
@@ -189,19 +175,31 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             }
 
             if (IsSelf) {
+                if (ProfileAgent_MthEndLst.Where(s => s.wAgentCodeIn == UcAgentCdVM.wAgentCodeIn && s.wSetType == "AGENT").Any()) {
+                    ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
+                    return;
+                }
                 ProfileAgent_MthEndModel _newSelfModel = new ProfileAgent_MthEndModel() {
                     wSetType = "AGENT",
                     wAgentCodeIn = UcAgentCdVM.wAgentCodeIn,
-                    wAgentCode_Display = UcAgentCdVM.wAgentCode_DisPlay
+                    wAgentCode_Display = UcAgentCdVM.wAgentCode_DisPlay,
+                    wCashGrade = "CLASS_1",
+                    wMarkerGrade = "CLASS_3"
                 };
                 ProfileAgent_MthEndLst.Add(_newSelfModel);
             }
 
             if (IsDownLine) {
+                if (ProfileAgent_MthEndLst.Where(s => s.wAgentCodeIn == UcAgentCdVM.wAgentCodeIn && s.wSetType == "AGENTDN").Any()) {
+                    ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
+                    return;
+                }
                 ProfileAgent_MthEndModel _newDownLineModel = new ProfileAgent_MthEndModel() {
                     wSetType = "AGENTDN",
                     wAgentCodeIn = UcAgentCdVM.wAgentCodeIn,
-                    wAgentCode_Display = UcAgentCdVM.wAgentCode_DisPlay
+                    wAgentCode_Display = UcAgentCdVM.wAgentCode_DisPlay,
+                    wCashGrade = "CLASS_1",
+                    wMarkerGrade = "CLASS_3"
                 };
                 ProfileAgent_MthEndLst.Add(_newDownLineModel);
             }
@@ -215,9 +213,9 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             SelectedExcludeProfileAgent_MthEnd = pParam;
             ModelBase _paramIn = new ModelBase() {
                 bData = pParam,
-                bFunctionCd = ViewModelCode.PROFILEAGENTMTHENDUTIL
+                bFunctionCd = ViewModelCode.POPUPEXCLUDEAGENTLIST
             };
-            CreatePopup(typeof(RollsMary.Agent.View.Popup.PopupExcludeAgentListView), "", _paramIn);
+            CreatePopup("RollsMary.Agent.dll", "RollsMary.Agent.View.Popup.PopupExcludeAgentListView", ViewModelCode.POPUPCRMUPLOADFILE, _paramIn, true, _paramIn.bActionType, true, false);
         }
         #endregion
     }

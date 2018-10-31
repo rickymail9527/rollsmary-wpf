@@ -18,6 +18,9 @@ namespace RollsMary.Agent.ViewModel.Popup {
             if (UcAgentCdVM != null) {
                 UcAgentCdVM.Cleanup();
             }
+            if (UcDownLineAgentCdVM != null) {
+                UcDownLineAgentCdVM.Cleanup();
+            }
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopupAgentListViewModel>(TypeKey);
@@ -39,7 +42,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.POPUPEXCLUDEAGENTLIST;
             ModuleTitle = Lang.typePOPUPEXCLUDEAGENTLIST_Core;
-            SetDtlTitleName(Lang.typePOPUPEXCLUDEAGENTLIST_Core);
+            TitleName = Lang.typePOPUPEXCLUDEAGENTLIST_Core;
 
             base.Set_ViewModel();
         }
@@ -66,8 +69,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
             base.Run_SaveCommand();
         }
 
-        public override void Run_CloseCommand() {
-            base.Run_CloseCommand();
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
         #endregion
 
@@ -79,6 +82,16 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     _AddAgentSubLevelCommand = new RelayCommand(() => OnAddAgentSubLevel());
                 }
                 return _AddAgentSubLevelCommand;
+            }
+        }
+
+        private ICommand _DelAgentSubLevelCommand;
+        public ICommand DelAgentSubLevelCommand {
+            get {
+                if (_DelAgentSubLevelCommand == null) {
+                    _DelAgentSubLevelCommand = new RelayCommand<GetAgentSubLevelList_ByAgentCodeInResult>((param) => OnDelAgentSubLevel(param));
+                }
+                return _DelAgentSubLevelCommand;
             }
         }
         #endregion
@@ -111,7 +124,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
             get {
                 //Load when using control
                 if (__ucAgentCdVM == null) {
-                    __ucAgentCdVM = new UcAgentViewModel();
+                    __ucAgentCdVM = new UcAgentViewModel(this.FunctionCd);
                     __ucAgentCdVM.wIsEnabled = false;
                 }
                 return __ucAgentCdVM;
@@ -123,7 +136,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
             get {
                 //Load when using control
                 if (__ucDownLineAgentCdVM == null) {
-                    __ucDownLineAgentCdVM = new UcAgentViewModel();
+                    __ucDownLineAgentCdVM = new UcAgentViewModel(this.FunctionCd);
                 }
                 return __ucDownLineAgentCdVM;
             }
@@ -184,6 +197,11 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 return;
             }
 
+            if (AgentSubLevelLst.Where(s => s.wAgentCodeIn == UcDownLineAgentCdVM.wAgentCodeIn).Any()) {
+                ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
+                return;
+            }
+
             if (!AllAgentSubLevelLst.Where(s => s.wAgentCodeIn == UcDownLineAgentCdVM.wAgentCodeIn).Any()) {
                 ShowMessage(DialogType.Caution, Lang.global_msgCannotAddNotDownLineAgent);
                 return;
@@ -192,9 +210,13 @@ namespace RollsMary.Agent.ViewModel.Popup {
             AgentSubLevelLst.Add(AllAgentSubLevelLst.Where(s => s.wAgentCodeIn == UcDownLineAgentCdVM.wAgentCodeIn).FirstOrDefault());
         }
 
+        private void OnDelAgentSubLevel(GetAgentSubLevelList_ByAgentCodeInResult pParam) {
+            AgentSubLevelLst.Remove(pParam);
+        }
+
         private void SaveData() {
             ParamOut = new ModelBase() { bData = string.Join(",", AgentSubLevelLst.Select(s => s.wAgentCode_Old).ToArray()) };
-            Run_CloseCommand(PopupResultType.Success);
+            base.Run_CloseCommand(PopupResultType.Success);
             //OpFollowShiftResult.wUpdBy = base.UpdateUserRid ?? 0;
             //OpFollowShiftResult.RecordState = PageActionType == ActionType.INSERT ? 'I' : 'U';
             //OpFollowShiftResult.wIsStartNextDay = OpFollowShiftResult.wStartTime.Ticks == 0 ? "Y" : "N";

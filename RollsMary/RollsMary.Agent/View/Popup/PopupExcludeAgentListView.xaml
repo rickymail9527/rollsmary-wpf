@@ -22,7 +22,7 @@
         </DockPanel.Resources>
 
         <StackPanel
-            Margin="0,0,0,5"
+            Margin="50,0,0,5"
             DockPanel.Dock="Top"
             Orientation="Horizontal">
             <uc:UcAgentView DataContext="{Binding UcAgentCdVM}" />
@@ -33,14 +33,23 @@
                 Margin="0,0,0,5"
                 HorizontalAlignment="Left"
                 Orientation="Horizontal">
+                <TextBlock
+                    MinWidth="46.7"
+                    MaxWidth="46.7"
+                    Style="{StaticResource LabelStyle}"
+                    Text="{x:Static lang:Lang.txtUnderAgent}" />
+            </StackPanel>
+            <StackPanel
+                Margin="0,0,0,5"
+                HorizontalAlignment="Left"
+                Orientation="Horizontal">
                 <uc:UcAgentView DataContext="{Binding UcDownLineAgentCdVM}" />
             </StackPanel>
             <StackPanel
                 Margin="0,0,0,5"
-                HorizontalAlignment="Right"
+                HorizontalAlignment="Left"
                 Orientation="Horizontal">
                 <Button
-                    Height="24"
                     MinWidth="24"
                     Margin="10,0"
                     Command="{Binding AddAgentSubLevelCommand}"
@@ -68,8 +77,32 @@
                 SelectionMode="Single">
                 <b:ListViewEx.View>
                     <GridView>
-                        <GridViewColumn DisplayMemberBinding="{Binding wAgentCode_Old}" Header="{x:Static lang:Lang.global_txtAgent}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.wName}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.global_btnDelete}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="3" Orientation="Horizontal">
+                                        <Button
+                                            MinWidth="24"
+                                            Command="{Binding DataContext.DelAgentSubLevelCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}"
+                                            ToolTip="{x:Static lang:Lang.global_btnDelete}">
+                                            <Image
+                                                Width="20"
+                                                Height="20"
+                                                Source="/RollsMary.Share;Component/Resources/Images/icoDelete.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn
+                            Width="100"
+                            DisplayMemberBinding="{Binding wAgentCode_Old}"
+                            Header="{x:Static lang:Lang.global_txtAgent}" />
+                        <GridViewColumn
+                            Width="100"
+                            DisplayMemberBinding="{Binding wCName}"
+                            Header="{x:Static lang:Lang.wName}" />
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

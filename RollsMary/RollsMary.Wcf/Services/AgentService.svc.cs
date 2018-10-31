@@ -4078,6 +4078,7 @@ namespace RollsMary.Wcf.Services {
             try {
                 AgentInfo _info = new AgentInfo();
                 _rp.wLst = _info.GetAgentSubLevelList_ByAgentCodeIn(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
