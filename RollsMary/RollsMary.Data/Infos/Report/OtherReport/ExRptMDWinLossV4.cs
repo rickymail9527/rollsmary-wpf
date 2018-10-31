@@ -4610,6 +4610,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             var _subTitleForeground = Color.FromArgb(73, 68, 61); // 小標題字體顏色
             var _bodyTitleForground = Color.FromArgb(100, 148, 49); // 內容標題顏色
             var _bodyContentForground = Color.FromArgb(114, 114, 114);//內容顏色
+            var _redForeground = Color.FromArgb(255, 0, 0);// 紅色字體
 
             var _mainTitleHeight = 100;
             var _subTitleHeight = 100;
@@ -4695,6 +4696,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Rows[_row].Cells["R"].Value = _CNYTitle;
             _ws.Rows[_row].Cells["U"].Value = $"{_CNYRemainAmt}（{_CNYExpireAmt}）";
             _ws.Rows[_row].SetHeight(_contentHeiht, LengthUnit.Pixel);
+            // 餘額為負數，顯示紅色字體
+            if (_HKDRemainAmt.StartsWith("-"))
+                _ws.Rows[_row].Cells["G"].GetCharacters(0, _HKDRemainAmt.Length).Font.Color = _redForeground;
+            if (_CNYRemainAmt.StartsWith("-"))
+                _ws.Rows[_row].Cells["U"].GetCharacters(0, _CNYRemainAmt.Length).Font.Color = _redForeground;
 
             // 美金、澳元
             _row++;
@@ -4708,6 +4714,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Rows[_row].Cells["R"].Value = _AUDTitle;
             _ws.Rows[_row].Cells["U"].Value = $"{_AUDRemainAmt}（{_AUDExpireAmt}）";
             _ws.Rows[_row].SetHeight(_contentHeiht, LengthUnit.Pixel);
+            // 餘額為負數，顯示紅色字體
+            if (_USDRemainAmt.StartsWith("-"))
+                _ws.Rows[_row].Cells["G"].GetCharacters(0, _USDRemainAmt.Length).Font.Color = _redForeground;
+            if (_AUDRemainAmt.StartsWith("-"))
+                _ws.Rows[_row].Cells["U"].GetCharacters(0, _AUDRemainAmt.Length).Font.Color = _redForeground;
 
             // 披索、新台幣
             _row++;
@@ -4721,6 +4732,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Rows[_row].Cells["R"].Value = _TWDTitle;
             _ws.Rows[_row].Cells["U"].Value = $"{_TWDRemainAmt}（{_TWDExpireAmt}）";
             _ws.Rows[_row].SetHeight(_contentHeiht, LengthUnit.Pixel);
+            // 餘額為負數，顯示紅色字體
+            if (_PHPRemainAmt.StartsWith("-"))
+                _ws.Rows[_row].Cells["G"].GetCharacters(0, _PHPRemainAmt.Length).Font.Color = _redForeground;
+            if (_TWDRemainAmt.StartsWith("-"))
+                _ws.Rows[_row].Cells["U"].GetCharacters(0, _TWDRemainAmt.Length).Font.Color = _redForeground;
 
             // 韓幣
             _row++;
@@ -4732,6 +4748,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Rows[_row].Cells["D"].Value = _KRWTitle;
             _ws.Rows[_row].Cells["G"].Value = $"{_KRWRemainAmt}（{_KRWExpireAmt}）";
             _ws.Rows[_row].SetHeight(_contentHeiht, LengthUnit.Pixel);
+            // 餘額為負數，顯示紅色字體
+            if (_KRWRemainAmt.StartsWith("-"))
+                _ws.Rows[_row].Cells["G"].GetCharacters(0, _KRWRemainAmt.Length).Font.Color = _redForeground;
             #endregion
 
             // 空行
@@ -4758,6 +4777,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Rows[_row].Cells["D"].Value = _HKDTitle;
             _ws.Rows[_row].Cells["G"].Value = _WYHKDRemainAmt;
             _ws.Rows[_row].SetHeight(_contentHeiht, LengthUnit.Pixel);
+            // 餘額為負數，顯示紅色字體
+            if (_WYHKDRemainAmt.StartsWith("-"))
+                _ws.Rows[_row].Cells["G"].GetCharacters(0, _WYHKDRemainAmt.Length).Font.Color = _redForeground;
             #endregion
         }
 
@@ -6226,7 +6248,7 @@ false, "", true, 6, 10);
                 false, "", true, 14, 16, true, pWrapTextheight: 1);
             _ws.Cells["Q1"].Style.Indent += 1;
 
-           // _ws.Cells["G1"].Row.Height = _MainTitle_RowHeight;
+            // _ws.Cells["G1"].Row.Height = _MainTitle_RowHeight;
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
 
