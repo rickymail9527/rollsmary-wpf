@@ -47,6 +47,12 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             set { Set(() => ProfileAgentMthEndDtlDnLstResult, ref _ProfileAgentMthEndDtlDnLstResult, value); }
         }
 
+        private ObservableCollection<GetProfileAgent_PointSetDtlListResult> _ProfileAgent_PointSetDtlListResult;
+        public ObservableCollection<GetProfileAgent_PointSetDtlListResult> ProfileAgent_PointSetDtlListResult {
+            get { return _ProfileAgent_PointSetDtlListResult; }
+            set { Set(() => ProfileAgent_PointSetDtlListResult, ref _ProfileAgent_PointSetDtlListResult, value); }
+        }
+
         private int _PointCash;
         public int PointCash {
             get { return _PointCash; }
@@ -203,6 +209,13 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
                     ProfileAgentMthEndDtlDnLstResult = new ObservableCollection<GetProfileAgent_MthEndDtlListResult>(_rpMthEnd.wLst.Where(w => w.wSetType == "AGENTDN"));
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rpMthEnd.msg);
+                }
+
+                var _rpMthEndDtlList = await __repository.GetProfileAgent_PointSetDtlList(new GetProfileAgent_PointSetDtlListRt() { pAgentCodeIn = ParamIn.bAgentCodeIn });
+                if (_rpMthEndDtlList.msg == "OK") {
+                    ProfileAgent_PointSetDtlListResult = new ObservableCollection<GetProfileAgent_PointSetDtlListResult>(_rpMthEndDtlList.wLst);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rpMthEndDtlList.msg);
                 }
 
                 //即出條件
