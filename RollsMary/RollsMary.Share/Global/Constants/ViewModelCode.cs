@@ -57,6 +57,8 @@
         public const string PROFILEAGENTMTHENDDTL = "PROFILEAGENTMTHENDDTL";
         public const string PROFILEAGENTMTHENDUTIL = "PROFILEAGENTMTHENDUTIL";
         public const string POPUPEXCLUDEAGENTLIST = "POPUPEXCLUDEAGENTLIST";
+        public const string PROFILEAGENTBPLAYMSTLST = "PROFILEAGENTBPLAYMSTLST";
+        public const string PROFILEAGENTBPLAYMSTDTL = "PROFILEAGENTBPLAYMSTDTL";
 
         //Place
         public const string PLACE = "PLACE";

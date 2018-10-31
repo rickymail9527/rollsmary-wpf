@@ -107,6 +107,8 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<ProfileAgentMthEndDtlViewModel>();
                 SimpleIoc.Default.Register<ProfileAgentMthEndUtilViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupExcludeAgentListViewModel>();
+                SimpleIoc.Default.Register<ProfileAgentBPlayMstLstViewModel>();
+                SimpleIoc.Default.Register<ProfileAgentBPlayMstDtlViewModel>();
             } else {
                 SimpleIoc.Default.Register<Service.IAgentRepository, Service.AgentRepository>();
                 SimpleIoc.Default.Register<AgentDtlViewModel>();
@@ -181,6 +183,9 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<ProfileAgentMthEndDtlViewModel>();
                 SimpleIoc.Default.Register<ProfileAgentMthEndUtilViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupExcludeAgentListViewModel>();
+                SimpleIoc.Default.Register<ProfileAgentBPlayMstLstViewModel>();
+                SimpleIoc.Default.Register<ProfileAgentBPlayMstDtlViewModel>();
+
             }
 
 
@@ -575,6 +580,20 @@ namespace RollsMary.Agent.ViewModel {
             return _vm;
         }
 
+        public static ProfileAgentBPlayMstLstViewModel ProfileAgentBPlayMstLst(string pKey) {
+            string _key = Func.Get_RealKey<ProfileAgentBPlayMstLstViewModel>(pKey);
+            ProfileAgentBPlayMstLstViewModel _vm = ServiceLocator.Current.GetInstance<ProfileAgentBPlayMstLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static ProfileAgentBPlayMstDtlViewModel ProfileAgentBPlayMstDtl(string pKey) {
+            string _key = Func.Get_RealKey<ProfileAgentBPlayMstDtlViewModel>(pKey);
+            ProfileAgentBPlayMstDtlViewModel _vm = ServiceLocator.Current.GetInstance<ProfileAgentBPlayMstDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.IAgentRepository>();
             SimpleIoc.Default.Unregister<AgentDtlViewModel>();
@@ -652,6 +671,8 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Unregister<ProfileAgentMthEndDtlViewModel>();
             SimpleIoc.Default.Unregister<ProfileAgentMthEndUtilViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupExcludeAgentListViewModel>();
+            SimpleIoc.Default.Unregister<ProfileAgentBPlayMstLstViewModel>();
+            SimpleIoc.Default.Unregister<ProfileAgentBPlayMstDtlViewModel>();
         }
     }
 }

@@ -1,0 +1,76 @@
+﻿<local:BaseCore x:Class="RollsMary.Agent.View.ProfileAgent.ProfileAgentBPlayMstDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:inputTookkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d ignore">
+    <StackPanel Orientation="Vertical">
+        <StackPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </StackPanel.Resources>
+        <StackPanel>
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{Binding TitleName}" />
+        </StackPanel>
+        <StackPanel Margin="0,10,0,5" Orientation="Horizontal">
+            <TextBlock Style="{StaticResource LabelStyle}" Text="地區組" />
+            <TextBox
+                IsEnabled="False"
+                Style="{StaticResource TextBoxStyle}"
+                Text="{Binding ProfileAgentMthEndMstDtlResult.wRegionSetName}" />
+        </StackPanel>
+        <b:ListViewEx
+            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+            ItemsSource="{Binding ProfileAgent_MthEndMstDtlListResult}"
+            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+            ScrollViewer.VerticalScrollBarVisibility="Visible"
+            SelectionMode="Single">
+            <b:ListViewEx.View>
+                <GridView>
+                    <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
+                    <GridViewColumn Header="即出&#x0a;佣金">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox
+                                    MinWidth="100"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Text="{Binding wClass1_CommBase, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="即出&#x0a;積分">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox
+                                    MinWidth="100"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Text="{Binding wClass1_PointBase, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </b:ListViewEx.View>
+        </b:ListViewEx>
+        <StackPanel Margin="0,10,0,5" Orientation="Horizontal">
+            <TextBlock Style="{StaticResource LabelStyle}" Text="狀態" />
+            <ComboBox
+                MinWidth="120"
+                DisplayMemberPath="Title"
+                IsEnabled="False"
+                ItemsSource="{x:Static opt:ActiveStatusLst.Options}"
+                SelectedValue="{Binding ProfileAgentMthEndMstDtlResult.wStatus}"
+                SelectedValuePath="Key" />
+        </StackPanel>
+    </StackPanel>
+</local:BaseCore>

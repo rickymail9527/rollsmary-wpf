@@ -29483,5 +29483,11 @@
   </data>
   <data name="txtMarkerGrade2" xml:space="preserve">
     <value>2級糧</value>
+  </data>  
+  <data name="typePROFILEAGENTBPLAYMSTLST_Core" xml:space="preserve">
+    <value>B佣條件管理</value>
+  </data>
+  <data name="typePROFILEAGENTBPLAYMSTDTL_Core" xml:space="preserve">
+    <value>B佣條件記錄</value>
   </data>
 </root>

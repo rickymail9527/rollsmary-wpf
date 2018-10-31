@@ -215,6 +215,8 @@
     <Compile Include="ViewModel\Popup\PopUpIOURejectLogViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupIOURejectSMSPreviewViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupMarkerCalculatorViewModel.cs" />
+    <Compile Include="ViewModel\ProfileAgent\ProfileAgentBPlayMstDtlViewModel.cs" />
+    <Compile Include="ViewModel\ProfileAgent\ProfileAgentBPlayMstLstViewModel.cs" />
     <Compile Include="ViewModel\ProfileAgent\ProfileAgentMthEndDtlViewModel.cs" />
     <Compile Include="ViewModel\ProfileAgent\ProfileAgentMthEndLstViewModel.cs" />
     <Compile Include="ViewModel\ProfileAgent\ProfileAgentMthEndMstDtlViewModel.cs" />
@@ -360,6 +362,12 @@
     </Compile>
     <Compile Include="View\Popup\PopupMarkerCalculatorView.xaml.cs">
       <DependentUpon>PopupMarkerCalculatorView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ProfileAgent\ProfileAgentBPlayMstDtlView.xaml.cs">
+      <DependentUpon>ProfileAgentBPlayMstDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ProfileAgent\ProfileAgentBPlayMstLstView.xaml.cs">
+      <DependentUpon>ProfileAgentBPlayMstLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ProfileAgent\ProfileAgentMthEndDtlView.xaml.cs">
       <DependentUpon>ProfileAgentMthEndDtlView.xaml</DependentUpon>
@@ -620,6 +628,14 @@
     <Page Include="View\Popup\PopupMarkerCalculatorView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ProfileAgent\ProfileAgentBPlayMstDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ProfileAgent\ProfileAgentBPlayMstLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\ProfileAgent\ProfileAgentMthEndDtlView.xaml">
       <SubType>Designer</SubType>

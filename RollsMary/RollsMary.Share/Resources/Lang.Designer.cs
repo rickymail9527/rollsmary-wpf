@@ -66787,6 +66787,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to B佣條件記錄.
+        /// </summary>
+        public static string typePROFILEAGENTBPLAYMSTDTL_Core {
+            get {
+                return ResourceManager.GetString("typePROFILEAGENTBPLAYMSTDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to B佣條件管理.
+        /// </summary>
+        public static string typePROFILEAGENTBPLAYMSTLST_Core {
+            get {
+                return ResourceManager.GetString("typePROFILEAGENTBPLAYMSTLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶口個人化設定記錄.
         /// </summary>
         public static string typePROFILEAGENTMTHENDDTL_Core {
