@@ -220,6 +220,8 @@
     <Compile Include="ViewModel\ProfileAgent\ProfileAgentMthEndMstDtlViewModel.cs" />
     <Compile Include="ViewModel\ProfileAgent\ProfileAgentMthEndMstLstViewModel.cs" />
     <Compile Include="ViewModel\ProfileAgent\ProfileAgentMthEndUtilViewModel.cs" />
+    <Compile Include="ViewModel\ProfileAgent\ProfileAgentSettleInstantMstDtlViewModel.cs" />
+    <Compile Include="ViewModel\ProfileAgent\ProfileAgentSettleInstantMstLstViewModel.cs" />
     <Compile Include="ViewModel\StaffFollowDtlViewModel.cs" />
     <Compile Include="ViewModel\AgentFollowDtlViewModel.cs" />
     <Compile Include="ViewModel\StaffFollowLstViewModel.cs" />
@@ -375,6 +377,12 @@
     </Compile>
     <Compile Include="View\ProfileAgent\ProfileAgentMthEndUtilView.xaml.cs">
       <DependentUpon>ProfileAgentMthEndUtilView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ProfileAgent\ProfileAgentSettleInstantMstDtlView.xaml.cs">
+      <DependentUpon>ProfileAgentSettleInstantMstDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ProfileAgent\ProfileAgentSettleInstantMstLstView.xaml.cs">
+      <DependentUpon>ProfileAgentSettleInstantMstLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\StaffFollowDtlView.xaml.cs">
       <DependentUpon>StaffFollowDtlView.xaml</DependentUpon>
@@ -638,6 +646,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\ProfileAgent\ProfileAgentMthEndUtilView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ProfileAgent\ProfileAgentSettleInstantMstDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ProfileAgent\ProfileAgentSettleInstantMstLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
