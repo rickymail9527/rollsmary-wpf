@@ -197,7 +197,7 @@
                               IsChecked="{Binding wIsLocalCapital, Converter={StaticResource CheckBoxValConverter}}" >
                             </CheckBox>
                             <CheckBox VerticalAlignment="Center" VerticalContentAlignment="Center" Content="{x:Static lang:Lang.txtNonDoubleIdentity}" Margin="40,0,0,0" 
-                              IsChecked="{Binding wIsCustType, Converter={StaticResource CheckBoxValConverter}}" Visibility="{Binding VisCustType}">
+                              IsChecked="{Binding wIsCustType, Converter={StaticResource CheckBoxValConverter}}">
                             </CheckBox>
                         </StackPanel>
 
