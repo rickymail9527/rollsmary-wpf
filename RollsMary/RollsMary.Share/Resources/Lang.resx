@@ -29435,7 +29435,8 @@
     <value>選擇不包括</value>
   </data>
   <data name="txtCashGrade" xml:space="preserve">
-    <value>現金&#x0a;條件級別</value>
+    <value>現金
+條件級別</value>
   </data>
   <data name="txtClass_1" xml:space="preserve">
     <value>1級</value>
@@ -29450,7 +29451,8 @@
     <value>佣金(+/-)</value>
   </data>
   <data name="txtMarkerGrade" xml:space="preserve">
-    <value>簽碼&#x0a;條件級別</value>
+    <value>簽碼
+條件級別</value>
   </data>
   <data name="txtPointAdj" xml:space="preserve">
     <value>積分(+/-)</value>
@@ -29469,5 +29471,8 @@
   </data>
   <data name="txtProfileAgentNotSet" xml:space="preserve">
     <value>未設</value>
+  </data>
+  <data name="typePROFILEAGENT_Core" xml:space="preserve">
+    <value>個人化設定</value>
   </data>
 </root>

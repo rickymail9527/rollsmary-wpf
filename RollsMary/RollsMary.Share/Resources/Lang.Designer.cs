@@ -66751,6 +66751,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 個人化設定.
+        /// </summary>
+        public static string typePROFILEAGENT_Core {
+            get {
+                return ResourceManager.GetString("typePROFILEAGENT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶口個人化設定記錄.
         /// </summary>
         public static string typePROFILEAGENTMTHENDDTL_Core {
