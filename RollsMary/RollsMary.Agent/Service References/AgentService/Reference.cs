@@ -21279,6 +21279,26 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetProfileAgent_PointSetMstDtlListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetProfileAgent_PointSetMstDtlListRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLocGrpField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLocGrp {
+            get {
+                return this.pLocGrpField;
+            }
+            set {
+                this.pLocGrpField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummary_PermitRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
     public partial class GetAgentSummary_PermitRt : RollsMary.Base.BaseService.BaseListRt {
@@ -55711,6 +55731,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<int> wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLocGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wPointPeriodField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -55770,6 +55793,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wCompNoField.Equals(value) != true)) {
                     this.wCompNoField = value;
                     this.RaisePropertyChanged("wCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLocGrp {
+            get {
+                return this.wLocGrpField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLocGrpField, value) != true)) {
+                    this.wLocGrpField = value;
+                    this.RaisePropertyChanged("wLocGrp");
                 }
             }
         }
@@ -56173,6 +56209,119 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wRegionGrpField, value) != true)) {
                     this.wRegionGrpField = value;
                     this.RaisePropertyChanged("wRegionGrp");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetProfileAgent_PointSetMstDtlListRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetProfileAgent_PointSetMstDtlListRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Agent.AgentService.GetProfileAgent_PointSetMstDtlListResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Agent.AgentService.GetProfileAgent_PointSetMstDtlListResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetProfileAgent_PointSetMstDtlListResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.AgentContext")]
+    [System.SerializableAttribute()]
+    public partial class GetProfileAgent_PointSetMstDtlListResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGroupNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wPointPeriodField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRegionGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGroupName {
+            get {
+                return this.wGroupNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGroupNameField, value) != true)) {
+                    this.wGroupNameField = value;
+                    this.RaisePropertyChanged("wGroupName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wPointPeriod {
+            get {
+                return this.wPointPeriodField;
+            }
+            set {
+                if ((this.wPointPeriodField.Equals(value) != true)) {
+                    this.wPointPeriodField = value;
+                    this.RaisePropertyChanged("wPointPeriod");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRegionGrp {
+            get {
+                return this.wRegionGrpField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRegionGrpField, value) != true)) {
+                    this.wRegionGrpField = value;
+                    this.RaisePropertyChanged("wRegionGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wType {
+            get {
+                return this.wTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTypeField, value) != true)) {
+                    this.wTypeField = value;
+                    this.RaisePropertyChanged("wType");
                 }
             }
         }
@@ -101381,6 +101530,12 @@ namespace RollsMary.Agent.AgentService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetProfileAgent_BPlayMstDtlList", ReplyAction="http://tempuri.org/IAgentService/GetProfileAgent_BPlayMstDtlListResponse")]
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetProfileAgent_BPlayMstDtlListRp> GetProfileAgent_BPlayMstDtlListAsync(RollsMary.Agent.AgentService.GetProfileAgent_BPlayMstDtlListRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetProfileAgent_PointSetMstDtlList", ReplyAction="http://tempuri.org/IAgentService/GetProfileAgent_PointSetMstDtlListResponse")]
+        RollsMary.Agent.AgentService.GetProfileAgent_PointSetMstDtlListRp GetProfileAgent_PointSetMstDtlList(RollsMary.Agent.AgentService.GetProfileAgent_PointSetMstDtlListRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetProfileAgent_PointSetMstDtlList", ReplyAction="http://tempuri.org/IAgentService/GetProfileAgent_PointSetMstDtlListResponse")]
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetProfileAgent_PointSetMstDtlListRp> GetProfileAgent_PointSetMstDtlListAsync(RollsMary.Agent.AgentService.GetProfileAgent_PointSetMstDtlListRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentSummary_Permit", ReplyAction="http://tempuri.org/IAgentService/GetAgentSummary_PermitResponse")]
         RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt);
         
@@ -102997,6 +103152,14 @@ namespace RollsMary.Agent.AgentService {
         
         public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetProfileAgent_BPlayMstDtlListRp> GetProfileAgent_BPlayMstDtlListAsync(RollsMary.Agent.AgentService.GetProfileAgent_BPlayMstDtlListRt pRt) {
             return base.Channel.GetProfileAgent_BPlayMstDtlListAsync(pRt);
+        }
+        
+        public RollsMary.Agent.AgentService.GetProfileAgent_PointSetMstDtlListRp GetProfileAgent_PointSetMstDtlList(RollsMary.Agent.AgentService.GetProfileAgent_PointSetMstDtlListRt pRt) {
+            return base.Channel.GetProfileAgent_PointSetMstDtlList(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetProfileAgent_PointSetMstDtlListRp> GetProfileAgent_PointSetMstDtlListAsync(RollsMary.Agent.AgentService.GetProfileAgent_PointSetMstDtlListRt pRt) {
+            return base.Channel.GetProfileAgent_PointSetMstDtlListAsync(pRt);
         }
         
         public RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt) {

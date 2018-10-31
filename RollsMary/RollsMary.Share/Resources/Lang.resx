@@ -29483,7 +29483,7 @@
   </data>
   <data name="txtMarkerGrade2" xml:space="preserve">
     <value>2級糧</value>
-  </data>  
+  </data>
   <data name="typePROFILEAGENTBPLAYMSTLST_Core" xml:space="preserve">
     <value>B佣條件管理</value>
   </data>
@@ -29495,5 +29495,11 @@
   </data>
   <data name="typePROFILEAGENTSETTLEINSTANTMSTLST_Core" xml:space="preserve">
     <value>即出條件管理</value>
+  </data>
+  <data name="typePROFILEAGENTPOINTSETMSTDTL_Core" xml:space="preserve">
+    <value>積分期限設定記錄</value>
+  </data>
+  <data name="typePROFILEAGENTPOINTSETMSTLST_Core" xml:space="preserve">
+    <value>積分期限設定管理</value>
   </data>
 </root>

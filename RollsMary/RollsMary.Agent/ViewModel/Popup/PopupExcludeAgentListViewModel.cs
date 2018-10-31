@@ -23,7 +23,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
             }
             base.Cleanup();
 
-            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopupAgentListViewModel>(TypeKey);
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopupExcludeAgentListViewModel>(TypeKey);
         }
 
         #region Constructor

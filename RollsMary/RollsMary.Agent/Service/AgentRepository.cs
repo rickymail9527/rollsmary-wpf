@@ -3252,6 +3252,30 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public async Task<GetProfileAgent_PointSetMstListRp> GetProfileAgent_PointSetMstList(GetProfileAgent_PointSetMstListRt pRt) {
+            GetProfileAgent_PointSetMstListRp _rtn = new GetProfileAgent_PointSetMstListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetProfileAgent_PointSetMstListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetProfileAgent_PointSetMstDtlListRp> GetProfileAgent_PointSetMstDtlList(GetProfileAgent_PointSetMstDtlListRt pRt) {
+            GetProfileAgent_PointSetMstDtlListRp _rtn = new GetProfileAgent_PointSetMstDtlListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetProfileAgent_PointSetMstDtlListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetProfileAgent_BPlayMstListRp> GetProfileAgent_BPlayMstList(GetProfileAgent_BPlayMstListRt pRt) {
             GetProfileAgent_BPlayMstListRp _rtn = new GetProfileAgent_BPlayMstListRp();
             using (var _client = CreateClient()) {

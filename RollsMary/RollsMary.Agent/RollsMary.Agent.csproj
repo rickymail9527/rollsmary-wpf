@@ -222,6 +222,8 @@
     <Compile Include="ViewModel\ProfileAgent\ProfileAgentMthEndMstDtlViewModel.cs" />
     <Compile Include="ViewModel\ProfileAgent\ProfileAgentMthEndMstLstViewModel.cs" />
     <Compile Include="ViewModel\ProfileAgent\ProfileAgentMthEndUtilViewModel.cs" />
+    <Compile Include="ViewModel\ProfileAgent\ProfileAgentPointSetMstDtlViewModel.cs" />
+    <Compile Include="ViewModel\ProfileAgent\ProfileAgentPointSetMstLstViewModel.cs" />
     <Compile Include="ViewModel\ProfileAgent\ProfileAgentSettleInstantMstDtlViewModel.cs" />
     <Compile Include="ViewModel\ProfileAgent\ProfileAgentSettleInstantMstLstViewModel.cs" />
     <Compile Include="ViewModel\StaffFollowDtlViewModel.cs" />
@@ -385,6 +387,12 @@
     </Compile>
     <Compile Include="View\ProfileAgent\ProfileAgentMthEndUtilView.xaml.cs">
       <DependentUpon>ProfileAgentMthEndUtilView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ProfileAgent\ProfileAgentPointSetMstDtlView.xaml.cs">
+      <DependentUpon>ProfileAgentPointSetMstDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ProfileAgent\ProfileAgentPointSetMstLstView.xaml.cs">
+      <DependentUpon>ProfileAgentPointSetMstLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ProfileAgent\ProfileAgentSettleInstantMstDtlView.xaml.cs">
       <DependentUpon>ProfileAgentSettleInstantMstDtlView.xaml</DependentUpon>
@@ -662,6 +670,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\ProfileAgent\ProfileAgentMthEndUtilView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ProfileAgent\ProfileAgentPointSetMstDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ProfileAgent\ProfileAgentPointSetMstLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

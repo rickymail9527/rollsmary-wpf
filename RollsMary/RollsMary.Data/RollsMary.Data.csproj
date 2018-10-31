@@ -1714,6 +1714,7 @@
     <Compile Include="RequestModels\Agent\GetProfileAgent_MthEndMstDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetProfileAgent_MthEndMstListRt.cs" />
     <Compile Include="RequestModels\Agent\GetProfileAgent_PointSetDtlListRt.cs" />
+    <Compile Include="RequestModels\Agent\GetProfileAgent_PointSetMstDtlListRt.cs" />
     <Compile Include="RequestModels\Agent\GetProfileAgent_PointSetMstListRt.cs" />
     <Compile Include="RequestModels\Agent\GetProfileAgent_SettleInstantDtlListRt.cs" />
     <Compile Include="RequestModels\Agent\SetApiGoogleTranslateRt.cs" />
