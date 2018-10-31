@@ -118,7 +118,7 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
                 if (_spvm == null) {
                     _spvm = new SearchPanelViewModel(this.FunctionCd);
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Company, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pCompIsShowLocation = true, pCompIsShowCurrCode = true, pCompIsShowAllLocation = true, pCompIsShowAllCurrency = false });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Company, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pCompIsShowLocation = true, pCompIsShowCurrCode = false, pCompIsShowAllLocation = true, pCompIsShowAllCurrency = false });
                     _spvm.UcCompanyVM.wCompNo = 0;
                     _spvm.UcCompanyVM.PropertyChanged += UcCompanyVM_PropertyChanged;
 

@@ -6,6 +6,7 @@ namespace RollsMary.Agent.View.ProfileAgent {
     /// </summary>
     public partial class ProfileAgentPointSetMstDtlView : BaseCore {
         public ProfileAgentPointSetMstDtlView() {
+            this.DataContext = ViewModel.ViewModelLocator.ProfileAgentPointSetMstDtl(null);
             InitializeComponent();
         }
 

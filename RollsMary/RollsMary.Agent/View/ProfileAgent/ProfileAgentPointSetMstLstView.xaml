@@ -23,6 +23,13 @@
             Style="{StaticResource TextStyle_ModuleHeader}"
             Text="{Binding TitleName}" />
 
+        <StackPanel
+            HorizontalAlignment="Stretch"
+            DockPanel.Dock="Top"
+            Orientation="Horizontal">
+            <local:SearchPanelView d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" DataContext="{Binding SearchPanelVM}" />
+        </StackPanel>
+
         <uc:UcPagerView
             HorizontalAlignment="Right"
             DataContext="{Binding UcPagerVM}"
@@ -32,7 +39,7 @@
             <b:ListViewEx
                 b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                 b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                ItemsSource="{Binding ProfileAgentMthEndMstLstResult}"
+                ItemsSource="{Binding ProfileAgent_PointSetMstListResult}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                 ScrollViewer.VerticalScrollBarVisibility="Visible"
                 SelectionMode="Single">
