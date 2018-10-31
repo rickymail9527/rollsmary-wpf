@@ -29384,7 +29384,7 @@
     <value>確定更改提貨方式，將移除已提取的產品記錄</value>
   </data>
   <data name="txtCreditRollingRatioNonStd" xml:space="preserve">
-    <value>批額轉碼不達標</value>
+    <value>轉碼不達標</value>
   </data>
   <data name="txtDestination" xml:space="preserve">
     <value>最終目的地</value>
