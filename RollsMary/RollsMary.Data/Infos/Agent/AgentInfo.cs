@@ -4952,5 +4952,21 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetProfileAgent_PointSetDtlListResult> GetProfileAgent_PointSetDtlList(GetProfileAgent_PointSetDtlListRt pRt, ref string pMsg) {
+            List<GetProfileAgent_PointSetDtlListResult> _rtn = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetProfileAgent_PointSetDtlList(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }
