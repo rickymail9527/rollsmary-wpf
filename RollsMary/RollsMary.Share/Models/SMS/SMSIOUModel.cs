@@ -329,6 +329,8 @@ namespace RollsMary.Share.Models.SMS {
 
         public decimal? wRatio { get; set; }
 
+        private string __wRatioStr = "";
+
         public string wRatioStr {
             get {
                 if (wRatio == null) {
@@ -337,6 +339,7 @@ namespace RollsMary.Share.Models.SMS {
                     return "- " + Convert.ToInt32(wRatio.Value).ToString() + "%";
                 }
             }
+            set { __wRatioStr = value; }
         }
 
         #region V2
