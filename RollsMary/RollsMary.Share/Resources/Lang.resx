@@ -29464,4 +29464,10 @@
   <data name="typePOPUPEXCLUDEAGENTLIST_Core" xml:space="preserve">
     <value>不包括戶口</value>
   </data>
+  <data name="txtProfileAgentIsSet" xml:space="preserve">
+    <value>已設</value>
+  </data>
+  <data name="txtProfileAgentNotSet" xml:space="preserve">
+    <value>未設</value>
+  </data>
 </root>

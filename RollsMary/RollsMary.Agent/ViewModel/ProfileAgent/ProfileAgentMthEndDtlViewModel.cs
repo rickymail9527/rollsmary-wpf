@@ -25,16 +25,22 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
 
         #region getters and setters
 
-        private ObservableCollection<GetProfileAgent_MthEndDtlListResult> _ProfileAgentMthEndDtlResult;
-        public ObservableCollection<GetProfileAgent_MthEndDtlListResult> ProfileAgentMthEndDtlResult {
+        private GetProfileAgent_MthEndDtlResult _ProfileAgentMthEndDtlResult;
+        public GetProfileAgent_MthEndDtlResult ProfileAgentMthEndDtlResult {
             get { return _ProfileAgentMthEndDtlResult; }
             set { Set(() => ProfileAgentMthEndDtlResult, ref _ProfileAgentMthEndDtlResult, value); }
         }
 
-        private ObservableCollection<GetProfileAgent_MthEndDtlListResult> _ProfileAgentMthEndDtlUperResult;
-        public ObservableCollection<GetProfileAgent_MthEndDtlListResult> ProfileAgentMthEndDtlUperResult {
-            get { return _ProfileAgentMthEndDtlUperResult; }
-            set { Set(() => ProfileAgentMthEndDtlUperResult, ref _ProfileAgentMthEndDtlUperResult, value); }
+        private ObservableCollection<GetProfileAgent_MthEndDtlListResult> _ProfileAgentMthEndDtlLstResult;
+        public ObservableCollection<GetProfileAgent_MthEndDtlListResult> ProfileAgentMthEndDtlLstResult {
+            get { return _ProfileAgentMthEndDtlLstResult; }
+            set { Set(() => ProfileAgentMthEndDtlLstResult, ref _ProfileAgentMthEndDtlLstResult, value); }
+        }
+
+        private ObservableCollection<GetProfileAgent_MthEndDtlListResult> _ProfileAgentMthEndDtlDnLstResult;
+        public ObservableCollection<GetProfileAgent_MthEndDtlListResult> ProfileAgentMthEndDtlDnLstResult {
+            get { return _ProfileAgentMthEndDtlDnLstResult; }
+            set { Set(() => ProfileAgentMthEndDtlDnLstResult, ref _ProfileAgentMthEndDtlDnLstResult, value); }
         }
 
         #endregion
@@ -107,10 +113,14 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
         private async void LoadData() {
             IsBusy = true;
             try {
+                var _rpAgent = await __repository.GetProfileAgent_MthEndDtl(new GetProfileAgent_MthEndDtlRt() { pAgentCodeIn = ParamIn.bAgentCodeIn });
+                if (_rpAgent.msg == "OK") {
+                    ProfileAgentMthEndDtlResult = _rpAgent.wLst;
+                }
                 var _rp = await __repository.GetProfileAgent_MthEndDtlList(new GetProfileAgent_MthEndDtlListRt() { pSetType = "MTHEND", pAgentCodeIn = ParamIn.bAgentCodeIn });
                 if (_rp.msg == "OK") {
-                    ProfileAgentMthEndDtlResult = new ObservableCollection<GetProfileAgent_MthEndDtlListResult>(_rp.wLst.Where(w => w.wSetType == "AGENT"));
-                    ProfileAgentMthEndDtlUperResult = new ObservableCollection<GetProfileAgent_MthEndDtlListResult>(_rp.wLst.Where(w => w.wSetType == "AGENTDN"));
+                    ProfileAgentMthEndDtlLstResult = new ObservableCollection<GetProfileAgent_MthEndDtlListResult>(_rp.wLst.Where(w => w.wSetType == "AGENT"));
+                    ProfileAgentMthEndDtlDnLstResult = new ObservableCollection<GetProfileAgent_MthEndDtlListResult>(_rp.wLst.Where(w => w.wSetType == "AGENTDN"));
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
                 }

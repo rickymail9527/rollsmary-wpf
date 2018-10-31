@@ -4894,7 +4894,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetProfileAgent_MthEndList(pRt.pAgentCodeIn, pRt.pIncludeSubAgent).ToList();
+                    _rtn = _dc.GetProfileAgent_MthEndList(pRt.pAgentCodeIn, pRt.pIncludeSubAgent, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtn;
@@ -4911,6 +4911,22 @@ namespace RollsMary.Data.Infos.Agent {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtn = _dc.GetProfileAgent_MthEndDtlList(pRt.pSetType, pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetProfileAgent_MthEndDtlResult GetProfileAgent_MthEndDtl(GetProfileAgent_MthEndDtlRt pRt, ref string pMsg) {
+            GetProfileAgent_MthEndDtlResult _rtn = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetProfileAgent_MthEndDtl(pRt.pAgentCodeIn).FirstOrDefault();
                 }
                 pMsg = "OK";
                 return _rtn;

@@ -56,16 +56,16 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode_PopAgentCodeIn}"/>
-                        <GridViewColumn DisplayMemberBinding="{Binding wSetType_MthEnd}" 
+                        <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wIsMthEndSet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
                                                     Header="月結條件" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wSetType_Instant}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wIsSettleInstantSet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
                                                     Header="即出條件" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wSetType_Point}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wIsPointSet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
                                                     Header="積分期限" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wSetType_BPlay}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wIsBPlaySet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
                                                     Header="B佣條件" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wSetType_Penalty}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wIsPenaltySet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
                                                     Header="罰息設定" />
                     </GridView>
                 </b:ListViewEx.View>

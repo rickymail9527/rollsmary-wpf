@@ -1719,6 +1719,7 @@
     <Compile Include="RequestModels\BPlay\SetBPlayTranCommRateHistoryRt.cs" />
     <Compile Include="RequestModels\Core\GetAppSIPTelInfoBySIPNumberRt.cs" />
     <Compile Include="RequestModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRt.cs" />
+    <Compile Include="RequestModels\Agent\GetProfileAgent_MthEndDtlRt.cs" />
     <Compile Include="RequestModels\IVR\BaseIVRListRt.cs" />
     <Compile Include="RequestModels\IVR\GetApiLookUpRt.cs" />
     <Compile Include="RequestModels\IVR\GetByRowIdRt_IVR_Base.cs" />

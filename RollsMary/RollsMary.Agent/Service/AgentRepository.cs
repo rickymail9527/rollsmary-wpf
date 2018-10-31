@@ -3215,5 +3215,17 @@ namespace RollsMary.Agent.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetProfileAgent_MthEndDtlRp> GetProfileAgent_MthEndDtl(GetProfileAgent_MthEndDtlRt pRt) {
+            GetProfileAgent_MthEndDtlRp _rtn = new GetProfileAgent_MthEndDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetProfileAgent_MthEndDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

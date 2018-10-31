@@ -504,6 +504,7 @@
     <Compile Include="ResponseModels\Agent\GetExpTran_DtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
     <Compile Include="ResponseModels\Agent\GetProfileAgent_MthEndDtlListRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetProfileAgent_MthEndDtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetProfileAgent_MthEndListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetProfileAgent_MthEndMstDtlListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetProfileAgent_MthEndMstDtlRp.cs" />

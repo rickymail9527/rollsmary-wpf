@@ -7032,20 +7032,6 @@
       <Column Name="wMarker_Point_Adj" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetProfileAgent_MthEndList" Method="GetProfileAgent_MthEndList">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pIncludeSubAgent" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="GetProfileAgent_MthEndListResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wSetType_MthEnd" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wSetType_Instant" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wSetType_Point" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wSetType_BPlay" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wSetType_Penalty" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgentSubLevelList_ByAgentCodeIn" Method="GetAgentSubLevelList_ByAgentCodeIn">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pType" Type="System.Char" DbType="Char(1)" />
@@ -7057,6 +7043,37 @@
       <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetProfileAgent_MthEndList" Method="GetProfileAgent_MthEndList">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIncludeSubAgent" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetProfileAgent_MthEndListResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wIsMthEndSet" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsSettleInstantSet" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsPointSet" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsBPlaySet" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsPenaltySet" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsOthersSet" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetProfileAgent_MthEndDtl" Method="GetProfileAgent_MthEndDtl">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetProfileAgent_MthEndDtlResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wIsIncludeDnSet" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wDiscountPoint" Type="System.Decimal" DbType="Decimal(4,4)" CanBeNull="true" />
+      <Column Name="wShareDiscountPoint" Type="System.Decimal" DbType="Decimal(4,4)" CanBeNull="true" />
+      <Column Name="wAgentDiscountPoint" Type="System.Decimal" DbType="Decimal(4,4)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

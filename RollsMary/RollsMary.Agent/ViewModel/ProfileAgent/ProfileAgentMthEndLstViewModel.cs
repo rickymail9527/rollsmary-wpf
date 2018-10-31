@@ -10,6 +10,7 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Windows.Input;
 
 namespace RollsMary.Agent.ViewModel.ProfileAgent {
@@ -24,7 +25,6 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             }
             _spvm.Cleanup();
             base.Cleanup();
-
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RoveLstViewModel>(TypeKey);
         }
 
@@ -151,12 +151,12 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
                 _rt.pIncludeSubAgent = _spvm.wCheckBox1 ?? "N";
 
                 _rt.bPageNum = _UcPagerVM.PageNum;
-                _rt.bPageSize = 9999;
+                _rt.bPageSize = _UcPagerVM.PageSize;
                 GetProfileAgent_MthEndListRp _a = await _repository.GetProfileAgent_MthEndList(_rt);
                 if (_a.msg == "OK") {
-                    if (_a.wLst != null && _a.wLst.Length > 0) {
+                    if (_a.wLst.Count() > 0) {
                         ProfileAgentMthEndLstResult = new ObservableCollection<GetProfileAgent_MthEndListResult>(_a.wLst);
-                        _UcPagerVM.RecordCount = ProfileAgentMthEndLstResult.Count;
+                        _UcPagerVM.RecordCount = ProfileAgentMthEndLstResult.Select(s => s.wRecordCount).FirstOrDefault() ?? 0; ;
                         if (_spvm != null) {
                             _spvm.ShowShortSearchPanel();
                         }

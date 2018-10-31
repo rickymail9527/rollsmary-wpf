@@ -1926,18 +1926,25 @@ namespace RollsMary.Data.DataContext.AgentContext
 			return ((ISingleResult<GetProfileAgent_MthEndDtlListResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetProfileAgent_MthEndList")]
-		public ISingleResult<GetProfileAgent_MthEndListResult> GetProfileAgent_MthEndList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIncludeSubAgent)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pIncludeSubAgent);
-			return ((ISingleResult<GetProfileAgent_MthEndListResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentSubLevelList_ByAgentCodeIn")]
 		public ISingleResult<GetAgentSubLevelList_ByAgentCodeInResult> GetAgentSubLevelList_ByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pType)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pType);
 			return ((ISingleResult<GetAgentSubLevelList_ByAgentCodeInResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetProfileAgent_MthEndList")]
+		public ISingleResult<GetProfileAgent_MthEndListResult> GetProfileAgent_MthEndList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIncludeSubAgent, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pIncludeSubAgent, pPageNum, pPageSize);
+			return ((ISingleResult<GetProfileAgent_MthEndListResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetProfileAgent_MthEndDtl")]
+		public ISingleResult<GetProfileAgent_MthEndDtlResult> GetProfileAgent_MthEndDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetProfileAgent_MthEndDtlResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -12548,7 +12555,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wIDCopy
 		{
 			get
@@ -27004,7 +27011,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wIDCopy
 		{
 			get
@@ -56238,7 +56245,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -57218,7 +57225,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -58198,7 +58205,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -63914,7 +63921,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -64264,7 +64271,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -64946,7 +64953,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -65298,7 +65305,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -65732,7 +65739,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -93239,158 +93246,6 @@ namespace RollsMary.Data.DataContext.AgentContext
 		}
 	}
 	
-	public partial class GetProfileAgent_MthEndListResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		private string _wAgentCode_Display;
-		
-		private string _wAgentCode_Old;
-		
-		private string _wSetType_MthEnd;
-		
-		private string _wSetType_Instant;
-		
-		private string _wSetType_Point;
-		
-		private string _wSetType_BPlay;
-		
-		private string _wSetType_Penalty;
-		
-		public GetProfileAgent_MthEndListResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
-		public string wAgentCode_Display
-		{
-			get
-			{
-				return this._wAgentCode_Display;
-			}
-			set
-			{
-				if ((this._wAgentCode_Display != value))
-				{
-					this._wAgentCode_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
-		public string wAgentCode_Old
-		{
-			get
-			{
-				return this._wAgentCode_Old;
-			}
-			set
-			{
-				if ((this._wAgentCode_Old != value))
-				{
-					this._wAgentCode_Old = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSetType_MthEnd", DbType="VarChar(1)")]
-		public string wSetType_MthEnd
-		{
-			get
-			{
-				return this._wSetType_MthEnd;
-			}
-			set
-			{
-				if ((this._wSetType_MthEnd != value))
-				{
-					this._wSetType_MthEnd = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSetType_Instant", DbType="VarChar(1)")]
-		public string wSetType_Instant
-		{
-			get
-			{
-				return this._wSetType_Instant;
-			}
-			set
-			{
-				if ((this._wSetType_Instant != value))
-				{
-					this._wSetType_Instant = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSetType_Point", DbType="VarChar(1)")]
-		public string wSetType_Point
-		{
-			get
-			{
-				return this._wSetType_Point;
-			}
-			set
-			{
-				if ((this._wSetType_Point != value))
-				{
-					this._wSetType_Point = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSetType_BPlay", DbType="VarChar(1)")]
-		public string wSetType_BPlay
-		{
-			get
-			{
-				return this._wSetType_BPlay;
-			}
-			set
-			{
-				if ((this._wSetType_BPlay != value))
-				{
-					this._wSetType_BPlay = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSetType_Penalty", DbType="VarChar(1)")]
-		public string wSetType_Penalty
-		{
-			get
-			{
-				return this._wSetType_Penalty;
-			}
-			set
-			{
-				if ((this._wSetType_Penalty != value))
-				{
-					this._wSetType_Penalty = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetAgentSubLevelList_ByAgentCodeInResult
 	{
 		
@@ -93520,6 +93375,346 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wUpdDt != value))
 				{
 					this._wUpdDt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetProfileAgent_MthEndListResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wAgentCode_Old;
+		
+		private System.Nullable<int> _wRecordCount;
+		
+		private string _wIsMthEndSet;
+		
+		private string _wIsSettleInstantSet;
+		
+		private string _wIsPointSet;
+		
+		private string _wIsBPlaySet;
+		
+		private string _wIsPenaltySet;
+		
+		private string _wIsOthersSet;
+		
+		public GetProfileAgent_MthEndListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
+		public string wAgentCode_Old
+		{
+			get
+			{
+				return this._wAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wAgentCode_Old != value))
+				{
+					this._wAgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
+		public System.Nullable<int> wRecordCount
+		{
+			get
+			{
+				return this._wRecordCount;
+			}
+			set
+			{
+				if ((this._wRecordCount != value))
+				{
+					this._wRecordCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsMthEndSet", DbType="VarChar(1)")]
+		public string wIsMthEndSet
+		{
+			get
+			{
+				return this._wIsMthEndSet;
+			}
+			set
+			{
+				if ((this._wIsMthEndSet != value))
+				{
+					this._wIsMthEndSet = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsSettleInstantSet", DbType="VarChar(1)")]
+		public string wIsSettleInstantSet
+		{
+			get
+			{
+				return this._wIsSettleInstantSet;
+			}
+			set
+			{
+				if ((this._wIsSettleInstantSet != value))
+				{
+					this._wIsSettleInstantSet = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsPointSet", DbType="VarChar(1)")]
+		public string wIsPointSet
+		{
+			get
+			{
+				return this._wIsPointSet;
+			}
+			set
+			{
+				if ((this._wIsPointSet != value))
+				{
+					this._wIsPointSet = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsBPlaySet", DbType="VarChar(1)")]
+		public string wIsBPlaySet
+		{
+			get
+			{
+				return this._wIsBPlaySet;
+			}
+			set
+			{
+				if ((this._wIsBPlaySet != value))
+				{
+					this._wIsBPlaySet = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsPenaltySet", DbType="VarChar(1)")]
+		public string wIsPenaltySet
+		{
+			get
+			{
+				return this._wIsPenaltySet;
+			}
+			set
+			{
+				if ((this._wIsPenaltySet != value))
+				{
+					this._wIsPenaltySet = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsOthersSet", DbType="VarChar(1)")]
+		public string wIsOthersSet
+		{
+			get
+			{
+				return this._wIsOthersSet;
+			}
+			set
+			{
+				if ((this._wIsOthersSet != value))
+				{
+					this._wIsOthersSet = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetProfileAgent_MthEndDtlResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wAgentCode;
+		
+		private string _wAgentCode_Old;
+		
+		private string _wIsIncludeDnSet;
+		
+		private System.Nullable<decimal> _wDiscountPoint;
+		
+		private System.Nullable<decimal> _wShareDiscountPoint;
+		
+		private System.Nullable<decimal> _wAgentDiscountPoint;
+		
+		public GetProfileAgent_MthEndDtlResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
+		public string wAgentCode_Old
+		{
+			get
+			{
+				return this._wAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wAgentCode_Old != value))
+				{
+					this._wAgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsIncludeDnSet", DbType="VarChar(1)")]
+		public string wIsIncludeDnSet
+		{
+			get
+			{
+				return this._wIsIncludeDnSet;
+			}
+			set
+			{
+				if ((this._wIsIncludeDnSet != value))
+				{
+					this._wIsIncludeDnSet = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDiscountPoint", DbType="Decimal(4,4)")]
+		public System.Nullable<decimal> wDiscountPoint
+		{
+			get
+			{
+				return this._wDiscountPoint;
+			}
+			set
+			{
+				if ((this._wDiscountPoint != value))
+				{
+					this._wDiscountPoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShareDiscountPoint", DbType="Decimal(4,4)")]
+		public System.Nullable<decimal> wShareDiscountPoint
+		{
+			get
+			{
+				return this._wShareDiscountPoint;
+			}
+			set
+			{
+				if ((this._wShareDiscountPoint != value))
+				{
+					this._wShareDiscountPoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentDiscountPoint", DbType="Decimal(4,4)")]
+		public System.Nullable<decimal> wAgentDiscountPoint
+		{
+			get
+			{
+				return this._wAgentDiscountPoint;
+			}
+			set
+			{
+				if ((this._wAgentDiscountPoint != value))
+				{
+					this._wAgentDiscountPoint = value;
 				}
 			}
 		}
