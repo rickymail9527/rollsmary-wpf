@@ -3272,6 +3272,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "D", 0, _TitleBackColor, _TitleBackColor, Color.White, 640, HorizontalAlignmentStyle.Center,
               false, "", true, 3, 5, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
             FormatFreeStyle(_ws, "I", 0, _TitleBackColor, _TitleBackColor, Color.White, 320, HorizontalAlignmentStyle.Center, IsWrapText: true, pWrapTextheight: 1);
+            _ws.Cells["I1"].Style.Indent += 1;
 
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
@@ -4814,6 +4815,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "A", 0, _TitleBackColor_Part2, _TitleBackColor_Part2, Color.White, 640, HorizontalAlignmentStyle.Center, true, "H");
             FormatFreeStyle(_ws, "D", 0, _TitleBackColor_Part2, _TitleBackColor_Part2, Color.White, 640, HorizontalAlignmentStyle.Center, false, "", true, 3, 7, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
             FormatFreeStyle(_ws, "I", 0, _TitleBackColor_Part2, _TitleBackColor_Part2, Color.White, 320, HorizontalAlignmentStyle.Right, IsWrapText: true, pWrapTextheight: 1);
+            _ws.Cells["I1"].Style.Indent += 1;
 
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
@@ -4955,6 +4957,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "A", 0, _TitleBackColor_Part2, _TitleBackColor_Part2, Color.White, 640, HorizontalAlignmentStyle.Center, false, "", true, 0, 1);
             FormatFreeStyle(_ws, "C", 0, _TitleBackColor_Part2, _TitleBackColor_Part2, Color.White, 640, HorizontalAlignmentStyle.Center, false, "", true, 2, 7, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
             FormatFreeStyle(_ws, "I", 0, _TitleBackColor_Part2, _TitleBackColor_Part2, Color.White, 320, HorizontalAlignmentStyle.Right, false, "", true, 8, 9, true, pWrapTextheight: 1);
+            _ws.Cells["J1"].Style.Indent += 1;
 
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
@@ -5088,6 +5091,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "A", 0, _TitleBackColor_Part2, _TitleBackColor_Part2, Color.White, 640, HorizontalAlignmentStyle.Center, false, "", true, 0, 2);
             FormatFreeStyle(_ws, "D", 0, _TitleBackColor_Part2, _TitleBackColor_Part2, Color.White, 640, HorizontalAlignmentStyle.Center, false, "", true, 3, 7, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
             FormatFreeStyle(_ws, "I", 0, _TitleBackColor_Part2, _TitleBackColor_Part2, Color.White, 320, HorizontalAlignmentStyle.Right, false, "", true, 8, 8, true, pWrapTextheight: 1);
+            _ws.Cells["I1"].Style.Indent += 1;
 
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
@@ -5231,6 +5235,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _TitleBackColor, Color.White, 640, HorizontalAlignmentStyle.Center, true, "N", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
             FormatFreeStyle(_ws, "A", 0, _TitleBackColor, _TitleBackColor, Color.White, 640, HorizontalAlignmentStyle.Center, false, "", true, 6, 10, true);
             FormatFreeStyle(_ws, "O", 0, _TitleBackColor, _TitleBackColor, Color.White, 320, HorizontalAlignmentStyle.Right, false, "", true, 14, 17, true, pWrapTextheight: 1);
+            _ws.Cells["R1"].Style.Indent += 1;
 
             //_ws.Cells["G1"].Row.Height = _ws.Cells["G1"].Row.Height + 800;
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
@@ -5956,6 +5961,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "A", 0, _TitleBackColor_Part2, _TitleBackColor_Part2, Color.White, 640, HorizontalAlignmentStyle.Center, false, "", true, 0, 1);
             FormatFreeStyle(_ws, "C", 0, _TitleBackColor_Part2, _TitleBackColor_Part2, Color.White, 640, HorizontalAlignmentStyle.Center, false, "", true, 2, 7, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
             FormatFreeStyle(_ws, "I", 0, _TitleBackColor_Part2, _TitleBackColor_Part2, Color.White, 320, HorizontalAlignmentStyle.Right, false, "", true, 8, 9, true, pWrapTextheight: 1);
+            _ws.Cells["J1"].Style.Indent += 1;
 
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
