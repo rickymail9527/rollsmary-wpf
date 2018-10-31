@@ -62,7 +62,7 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn DisplayMemberBinding="{Binding wCash_Grade}" Header="現金&#x0a;條件級別" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCash_Grade,Converter={StaticResource OptionConverter} ,ConverterParameter={x:Static opt:TreatmentGradeOptLst.Options}}" Header="現金&#x0a;條件級別" />
                                 <GridViewColumn Header="佣金(+/-)">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
@@ -83,7 +83,7 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn DisplayMemberBinding="{Binding wMarker_Grade}" Header="簽碼&#x0a;條件級別" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wMarker_Grade,Converter={StaticResource OptionConverter} ,ConverterParameter={x:Static opt:TreatmentGradeOptLst.Options}}" Header="簽碼&#x0a;條件級別" />
                                 <GridViewColumn Header="佣金(+/-)">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
@@ -136,7 +136,7 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn DisplayMemberBinding="{Binding wCash_Grade}" Header="現金&#x0a;條件級別" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCash_Grade,Converter={StaticResource OptionConverter} ,ConverterParameter={x:Static opt:TreatmentGradeOptLst.Options}}" Header="現金&#x0a;條件級別" />
                                     <GridViewColumn Header="佣金(+/-)">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
@@ -157,7 +157,7 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn DisplayMemberBinding="{Binding wMarker_Grade}" Header="簽碼&#x0a;條件級別" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wMarker_Grade,Converter={StaticResource OptionConverter} ,ConverterParameter={x:Static opt:TreatmentGradeOptLst.Options}}" Header="簽碼&#x0a;條件級別" />
                                     <GridViewColumn Header="佣金(+/-)">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
@@ -250,7 +250,7 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn DisplayMemberBinding="{Binding wCash_Grade}" Header="現金&#x0a;條件級別" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCash_Grade,Converter={StaticResource OptionConverter} ,ConverterParameter={x:Static opt:TreatmentGradeOptLst.Options}}" Header="現金&#x0a;條件級別" />
                                 <GridViewColumn Header="佣金(+/-)">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
@@ -271,7 +271,7 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn DisplayMemberBinding="{Binding wMarker_Grade}" Header="簽碼&#x0a;條件級別" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wMarker_Grade,Converter={StaticResource OptionConverter} ,ConverterParameter={x:Static opt:TreatmentGradeOptLst.Options}}" Header="簽碼&#x0a;條件級別" />
                                 <GridViewColumn Header="佣金(+/-)">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
@@ -292,7 +292,7 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn DisplayMemberBinding="{Binding wMarker_Grade}" Header="即出&#x0a;條件級別" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wMarker_Grade,Converter={StaticResource OptionConverter} ,ConverterParameter={x:Static opt:TreatmentGradeOptLst.Options}}" Header="即出&#x0a;條件級別" />
                                 <GridViewColumn Header="佣金(+/-)">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
@@ -345,7 +345,7 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn DisplayMemberBinding="{Binding wCash_Grade}" Header="現金&#x0a;條件級別" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCash_Grade,Converter={StaticResource OptionConverter} ,ConverterParameter={x:Static opt:TreatmentGradeOptLst.Options}}" Header="現金&#x0a;條件級別" />
                                     <GridViewColumn Header="佣金(+/-)">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
@@ -366,7 +366,7 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn DisplayMemberBinding="{Binding wMarker_Grade}" Header="簽碼&#x0a;條件級別" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wMarker_Grade,Converter={StaticResource OptionConverter} ,ConverterParameter={x:Static opt:TreatmentGradeOptLst.Options}}" Header="簽碼&#x0a;條件級別" />
                                     <GridViewColumn Header="佣金(+/-)">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
@@ -387,7 +387,7 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn DisplayMemberBinding="{Binding wMarker_Grade}" Header="即出&#x0a;條件級別" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wMarker_Grade,Converter={StaticResource OptionConverter} ,ConverterParameter={x:Static opt:TreatmentGradeOptLst.Options}}" Header="即出&#x0a;條件級別" />
                                     <GridViewColumn Header="佣金(+/-)">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>

@@ -1390,6 +1390,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetNewAgentCodeListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetProfileAgent_BPlayMstListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetProfileAgent_MthEndDtlListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1408,7 +1411,13 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetProfileAgent_MthEndMstListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetProfileAgent_PointSetDtlListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetProfileAgent_PointSetDtlListRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetProfileAgent_PointSetMstListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetProfileAgent_SettleInstantDtlListRp.datasource">

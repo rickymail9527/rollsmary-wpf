@@ -74,11 +74,11 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             base.Run_SearchCommand();
         }
 
-        private ObservableCollection<GetProfileAgent_MthEndMstListResult> _ProfileAgentMthEndMstLstResult;
+        private ObservableCollection<GetProfileAgent_BPlayMstListResult> _ProfileAgent_BPlayMstListResult;
 
-        public ObservableCollection<GetProfileAgent_MthEndMstListResult> ProfileAgentMthEndMstLstResult {
-            get { return _ProfileAgentMthEndMstLstResult; }
-            set { Set(() => ProfileAgentMthEndMstLstResult, ref _ProfileAgentMthEndMstLstResult, value); }
+        public ObservableCollection<GetProfileAgent_BPlayMstListResult> ProfileAgent_BPlayMstListResult {
+            get { return _ProfileAgent_BPlayMstListResult; }
+            set { Set(() => ProfileAgent_BPlayMstListResult, ref _ProfileAgent_BPlayMstListResult, value); }
         }
 
         //Search Panel Binding
@@ -145,8 +145,7 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
         private async void LoadData() {
             try {
                 IsBusy = true;
-                GetProfileAgent_MthEndMstListRt _rt = new GetProfileAgent_MthEndMstListRt() { };
-                _rt.pSetType = "MTHEND";
+                GetProfileAgent_BPlayMstListRt _rt = new GetProfileAgent_BPlayMstListRt() { };
                 _rt.pCageCodeIn = _spvm.UcCompanyVM.wCageCodeIn;
                 _rt.pCompNo = _spvm.UcCompanyVM.wCompNo;
                 _rt.pCurrCode = _spvm.UcCompanyVM.wCurrCode;
@@ -154,18 +153,18 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
 
                 _rt.bPageNum = _UcPagerVM.PageNum;
                 _rt.bPageSize = _UcPagerVM.PageSize;
-                GetProfileAgent_MthEndMstListRp _c = await _repository.GetProfileAgent_MthEndMstList(_rt);
+                GetProfileAgent_BPlayMstListRp _c = await _repository.GetProfileAgent_BPlayMstList(_rt);
                 if (_c.msg == "OK") {
                     if (_c.wLst != null && _c.wLst.Length > 0) {
-                        ProfileAgentMthEndMstLstResult = new ObservableCollection<GetProfileAgent_MthEndMstListResult>(_c.wLst);
-                        _UcPagerVM.RecordCount = ProfileAgentMthEndMstLstResult.Count;
+                        ProfileAgent_BPlayMstListResult = new ObservableCollection<GetProfileAgent_BPlayMstListResult>(_c.wLst);
+                        _UcPagerVM.RecordCount = ProfileAgent_BPlayMstListResult.Count;
                         if (_spvm != null) {
                             _spvm.ShowShortSearchPanel();
                         }
                     } else {
                         _UcPagerVM.RecordCount = 0;
-                        if (ProfileAgentMthEndMstLstResult != null) {
-                            ProfileAgentMthEndMstLstResult.Clear();
+                        if (ProfileAgent_BPlayMstListResult != null) {
+                            ProfileAgent_BPlayMstListResult.Clear();
                         }
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
@@ -180,7 +179,7 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
         }
 
         private void EditData(object pRecord) {
-            Check_ActionCodeProcess("EDIT", new ModelBase() { bData = ((GetProfileAgent_MthEndMstListResult)pRecord).wLocGrp, bActionType = ActionType.EDIT });
+            Check_ActionCodeProcess("EDIT", new ModelBase() { bData = ((GetProfileAgent_BPlayMstListResult)pRecord).wRegionGrp, bActionType = ActionType.EDIT });
         }
 
 

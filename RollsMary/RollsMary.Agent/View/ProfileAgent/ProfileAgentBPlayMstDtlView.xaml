@@ -49,7 +49,7 @@
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
-                    <GridViewColumn Header="即出&#x0a;積分">
+                    <GridViewColumn Header="積分">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBox
