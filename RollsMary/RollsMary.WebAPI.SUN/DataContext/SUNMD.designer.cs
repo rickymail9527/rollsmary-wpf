@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
     #endregion
 		
 		public SUNMDDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMary.Data.Properties.Settings.RollsMaryConnectionString"].ConnectionString, mappingSource)
+				base(global::RollsMary.WebAPI.SUN.Properties.Settings.Default.RollsMaryConnectionString2, mappingSource)
 		{
 			OnCreated();
 		}
@@ -457,6 +457,15 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pType, pCompNo, pRollTranNo, pAgentCodeIn, pIPAddress, pLatitude, pLongitude);
 			return ((ISingleResult<SUNMD_GetCurActiveRollTranV2_LocationResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_CheckAccessRightByUser")]
+		public ISingleResult<SUNMD_CheckAccessRightByUserResult> SUNMD_CheckAccessRightByUser([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pUsrID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAgentListXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrID, pAgentListXML, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((ISingleResult<SUNMD_CheckAccessRightByUserResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -13147,6 +13156,50 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 				if ((this._wStatus != value))
 				{
 					this._wStatus = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNMD_CheckAccessRightByUserResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wHasAccessRight;
+		
+		public SUNMD_CheckAccessRightByUserResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasAccessRight", DbType="VarChar(1)")]
+		public string wHasAccessRight
+		{
+			get
+			{
+				return this._wHasAccessRight;
+			}
+			set
+			{
+				if ((this._wHasAccessRight != value))
+				{
+					this._wHasAccessRight = value;
 				}
 			}
 		}
