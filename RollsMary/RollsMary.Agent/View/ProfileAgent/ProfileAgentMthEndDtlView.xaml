@@ -24,7 +24,7 @@
         </StackPanel>
         <StackPanel Margin="0,10,0,5" Orientation="Horizontal">
             <TextBlock Style="{StaticResource LabelStyle}" MinWidth="0" Text="戶口：" />
-            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding ProfileAgentMthEndDtlResult.wAgentCode_Display}" />
+            <TextBox MinWidth="100" Text="{Binding ProfileAgentMthEndDtlResult.wAgentCode_Display}"  IsReadOnly="True"   Style="{StaticResource TextBoxStyle}"/>
         </StackPanel>
         <TabControl>
             <TabItem Header="月結" >
@@ -44,7 +44,10 @@
                                                 <TextBlock.InputBindings>
                                                     <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
                                                         <MouseBinding.CommandParameter>
-                                                            <Binding Path="wRegionGrp"/>
+                                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                <Binding Source="MthEnd" />
+                                                                <Binding Path="wRegionGrp"/>
+                                                            </MultiBinding>
                                                         </MouseBinding.CommandParameter>
                                                     </MouseBinding>
                                                 </TextBlock.InputBindings>
@@ -104,7 +107,10 @@
                                                     <TextBlock.InputBindings>
                                                         <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
                                                             <MouseBinding.CommandParameter>
-                                                                <Binding Path="wRegionGrp"/>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding Source="MthEnd" />
+                                                                    <Binding Path="wRegionGrp"/>
+                                                                </MultiBinding>
                                                             </MouseBinding.CommandParameter>
                                                         </MouseBinding>
                                                     </TextBlock.InputBindings>
@@ -145,22 +151,26 @@
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>
-                        <StackPanel Margin="0,20,0,0" Orientation="Horizontal">
-                            <TextBlock MinWidth="150" Style="{StaticResource LabelStyle}" Text="積分折現 : " />
-                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="70%" />
-                        </StackPanel>
-                        <StackPanel  Orientation="Horizontal">
-                            <TextBlock MinWidth="150" Style="{StaticResource LabelStyle}" Text="特批Marker佣金 : " />
-                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="Y/N" />
-                        </StackPanel>
-                        <StackPanel  Orientation="Horizontal">
-                            <TextBlock  MinWidth="150" Style="{StaticResource LabelStyle}" Text="轉碼金額達標 : " />
-                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="999萬" />
-                        </StackPanel>
-                        <StackPanel  Orientation="Horizontal">
-                            <TextBlock  MinWidth="150" Style="{StaticResource LabelStyle}" Text="達標簽碼條件 : " />
-                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="1級糧 / 2級糧" />
-                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Margin="0,20,0,0" Orientation="Horizontal">
+                        <TextBlock MinWidth="135" Style="{StaticResource LabelStyle}" Text="積分折現" />
+                        <ComboBox ItemsSource="{x:Static opt:ProfileAgentPointCashOptLst.Options}" 
+                                    DisplayMemberPath="Title" SelectedValuePath="Key" 
+                                    SelectedValue="{Binding PointCash}"/>
+                    </StackPanel>
+                    <StackPanel  Orientation="Horizontal">
+                        <TextBlock MinWidth="135" Style="{StaticResource LabelStyle}" Text="特批Marker佣金" />
+                        <CheckBox IsChecked="{Binding IsSpecialMarkerComm, Mode=TwoWay}"></CheckBox>
+                    </StackPanel>
+                    <StackPanel  Orientation="Horizontal">
+                        <TextBlock  MinWidth="135" Style="{StaticResource LabelStyle}" Text="轉碼金額達標(萬)" />
+                        <TextBox Text="{Binding RollingAmt, Mode=TwoWay}" Width="100"   Style="{StaticResource TextBoxStyle}"/>
+                    </StackPanel>
+                    <StackPanel  Orientation="Horizontal">
+                        <TextBlock  MinWidth="135" Style="{StaticResource LabelStyle}" Text="達標簽碼條件" />
+                        <ComboBox ItemsSource="{x:Static opt:ProfileAgentMarkerGradeOptLst.Options}" 
+                                    DisplayMemberPath="Title" SelectedValuePath="Key" 
+                                    SelectedValue="{Binding MarkerGrade, Mode=TwoWay}"/>
                     </StackPanel>
                 </StackPanel>
             </TabItem>
@@ -313,12 +323,12 @@
                     </b:ListViewEx>
 
                     <StackPanel Margin="0,20,0,0" Orientation="Horizontal">
-                        <TextBlock  MinWidth="250" Style="{StaticResource LabelStyle}" Text="全球即出月結佣 : " />
-                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="Y/N" />
+                        <TextBlock  MinWidth="250" Style="{StaticResource LabelStyle}" Text="全球即出月結佣" />
+                        <CheckBox IsChecked="{Binding IsCheck}"></CheckBox>
                     </StackPanel>
                     <StackPanel  Orientation="Horizontal">
-                        <TextBlock  MinWidth="250" Style="{StaticResource LabelStyle}" Text="特批即出Marker碼(以現金佣出) : " />
-                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="Y/N" />
+                        <TextBlock  MinWidth="250" Style="{StaticResource LabelStyle}" Text="特批即出Marker碼(以現金佣出)" />
+                        <CheckBox IsChecked="{Binding IsCheck}"></CheckBox>
                     </StackPanel>
                 </StackPanel>
             </TabItem>
@@ -338,8 +348,8 @@
                         </Border>
                         <Border BorderBrush="Gray" BorderThickness="1">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource LabelStyle}" Text="月息不檢查業績出：" />
-                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="Y/N" />
+                                <TextBlock MinWidth="200" Style="{StaticResource LabelStyle}" Text="月息不檢查業績出" />
+                                <CheckBox IsChecked="{Binding IsCheck}"></CheckBox>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -351,8 +361,8 @@
                         </Border>
                         <Border BorderBrush="Gray" BorderThickness="1">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource LabelStyle}" Text="戶口可消費：" />
-                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="Y/N" />
+                                <TextBlock MinWidth="200"  Style="{StaticResource LabelStyle}" Text="戶口可消費" />
+                                <CheckBox IsChecked="{Binding IsCheck}"></CheckBox>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -365,12 +375,12 @@
                         <Border BorderBrush="Gray" BorderThickness="1">
                             <StackPanel>
                                  <StackPanel Orientation="Horizontal">
-                                    <TextBlock Style="{StaticResource LabelStyle}" Text="買碼不出轉碼飛：" />
-                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="Y/N" />
+                                    <TextBlock MinWidth="200"  Style="{StaticResource LabelStyle}" Text="買碼不出轉碼飛" />
+                                    <CheckBox IsChecked="{Binding IsCheck}"></CheckBox>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Style="{StaticResource LabelStyle}" Text="戶口任何人不能查數：" />
-                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="Y/N" />
+                                    <TextBlock MinWidth="200"  Style="{StaticResource LabelStyle}" Text="戶口任何人不能查數" />
+                                    <CheckBox IsChecked="{Binding IsCheck}"></CheckBox>
                                 </StackPanel>
                             </StackPanel>
                         </Border>

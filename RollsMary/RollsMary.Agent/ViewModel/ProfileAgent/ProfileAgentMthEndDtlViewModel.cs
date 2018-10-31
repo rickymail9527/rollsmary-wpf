@@ -1,10 +1,14 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Service;
+using RollsMary.Base.Model;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows.Controls;
+using System.Windows.Data;
 
 namespace RollsMary.Agent.ViewModel.ProfileAgent {
     public class ProfileAgentMthEndDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -43,6 +47,29 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             set { Set(() => ProfileAgentMthEndDtlDnLstResult, ref _ProfileAgentMthEndDtlDnLstResult, value); }
         }
 
+        private int _PointCash;
+        public int PointCash {
+            get { return _PointCash; }
+            set { Set(() => PointCash, ref _PointCash, value); }
+        }
+
+        private bool _IsSpecialMarkerComm;
+        public bool IsSpecialMarkerComm {
+            get { return _IsSpecialMarkerComm; }
+            set { Set(() => IsSpecialMarkerComm, ref _IsSpecialMarkerComm, value); }
+        }
+
+        private decimal _RollingAmt;
+        public decimal RollingAmt {
+            get { return _RollingAmt; }
+            set { Set(() => RollingAmt, ref _RollingAmt, value); }
+        }
+
+        private string _MarkerGrade;
+        public string MarkerGrade {
+            get { return _MarkerGrade; }
+            set { Set(() => MarkerGrade, ref _MarkerGrade, value); }
+        }
         #endregion
 
         private RelayCommand<object> __popPageCommand;
@@ -56,10 +83,46 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             }
         }
 
-        private void OnPopPageCommand(object pItem) {
-            string tranNo = (string)pItem;
+        private async void OnPopPageCommand(object pItem) {
+            string _pType = (pItem as object[])[0].ToString();
+            string _pValue = (pItem as object[])[1].ToString();
             //CreatePopupCustom(typeof(View.Popup.PopupOperateTranFollowDtlView), this.FunctionCd, new ModelBase() { bRefNo = tranNo },
             //                  false, ActionType.NONE, true, true, false);
+            var _GridView = new GridView();
+
+            GridViewColumn _Col_wCageName = new GridViewColumn { Header = "公司編號", DisplayMemberBinding = new Binding("wCageName") };
+            GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = "貨幣", DisplayMemberBinding = new Binding("wCurrCode") };
+            GridViewColumn _Col_wClass1_CommBase = new GridViewColumn { Header = "1級\r\n佣金", DisplayMemberBinding = new Binding("wClass1_CommBase") { StringFormat = ConstantString.STR_AMT_FORMAT } };
+            GridViewColumn _Col_wClass1_PointBase = new GridViewColumn { Header = "積分", DisplayMemberBinding = new Binding("wClass1_PointBase") { StringFormat = ConstantString.STR_AMT_FORMAT } };
+            GridViewColumn _Col_wClass2_CommBase = new GridViewColumn { Header = "2級\r\n佣金", DisplayMemberBinding = new Binding("wClass2_CommBase") { StringFormat = ConstantString.STR_AMT_FORMAT } };
+            GridViewColumn _Col_wClass2_PointBase = new GridViewColumn { Header = "積分", DisplayMemberBinding = new Binding("wClass2_PointBase") { StringFormat = ConstantString.STR_AMT_FORMAT } };
+            GridViewColumn _Col_wClass3_CommBase = new GridViewColumn { Header = "3級\r\n佣金", DisplayMemberBinding = new Binding("wClass3_CommBase") { StringFormat = ConstantString.STR_AMT_FORMAT } };
+            GridViewColumn _Col_wClass3_PointBase = new GridViewColumn { Header = "積分", DisplayMemberBinding = new Binding("wClass3_PointBase") { StringFormat = ConstantString.STR_AMT_FORMAT } };
+
+            if (_pType == "MthEnd") {
+                _GridView.Columns.Add(_Col_wCageName);
+                _GridView.Columns.Add(_Col_wCurrCode);
+                _GridView.Columns.Add(_Col_wClass1_CommBase);
+                _GridView.Columns.Add(_Col_wClass1_PointBase);
+                _GridView.Columns.Add(_Col_wClass2_CommBase);
+                _GridView.Columns.Add(_Col_wClass2_PointBase);
+                _GridView.Columns.Add(_Col_wClass3_CommBase);
+                _GridView.Columns.Add(_Col_wClass3_PointBase);
+
+                var _rp = await __repository.GetProfileAgent_MthEndMstList(new GetProfileAgent_MthEndMstListRt() { pSetType = "MTHEND", pRegionGrp = _pValue, pCompNo = 0, pCageCodeIn = "", pCurrCode = "" });
+                if (_rp.msg == "OK") {
+                    List<object> data = new List<object>(_rp.wLst);
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = data,
+                        pTitle = Lang.txtDetailInfo
+                    });
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
+                }
+            } else {
+
+            }
         }
 
         #region public function
@@ -116,6 +179,8 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
                 var _rpAgent = await __repository.GetProfileAgent_MthEndDtl(new GetProfileAgent_MthEndDtlRt() { pAgentCodeIn = ParamIn.bAgentCodeIn });
                 if (_rpAgent.msg == "OK") {
                     ProfileAgentMthEndDtlResult = _rpAgent.wLst;
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rpAgent.msg);
                 }
                 var _rp = await __repository.GetProfileAgent_MthEndDtlList(new GetProfileAgent_MthEndDtlListRt() { pSetType = "MTHEND", pAgentCodeIn = ParamIn.bAgentCodeIn });
                 if (_rp.msg == "OK") {

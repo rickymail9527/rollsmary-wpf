@@ -41,32 +41,57 @@
                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
                               b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                               VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
-                <i:Interaction.Triggers>
-                    <i:EventTrigger EventName="SelectionChanged">
-                        <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvUpperAgent}" />
-                    </i:EventTrigger>
-                </i:Interaction.Triggers>
                 <b:ListViewEx.View>
                     <GridView>
                         <GridViewColumn Header="">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                            CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
-                        <GridViewColumn DisplayMemberBinding="{Binding wIsMthEndSet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
-                                                    Header="月結條件" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wIsSettleInstantSet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
-                                                    Header="即出條件" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wIsPointSet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
-                                                    Header="積分期限" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wIsBPlaySet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
-                                                    Header="B佣條件" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wIsPenaltySet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
-                                                    Header="罰息設定" />
+                        <GridViewColumn Header="月結條件">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding wIsMthEndSet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
+                                               Foreground="{Binding wIsMthEndSetColor}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="即出條件">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding wIsSettleInstantSet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
+                                               Foreground="{Binding wIsSettleInstantSetColor}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="積分期限">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding wIsPointSet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
+                                               Foreground="{Binding wIsPointSetColor}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="B佣條件">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding wIsBPlaySet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
+                                               Foreground="{Binding wIsBPlaySetColor}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="罰息設定">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding wIsPenaltySet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
+                                               Foreground="{Binding wIsPenaltySetColor}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

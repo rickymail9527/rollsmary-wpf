@@ -29478,4 +29478,10 @@
   <data name="global_btnAddExcludeAgentList" xml:space="preserve">
     <value>加入不包括戶口</value>
   </data>
+  <data name="txtMarkerGrade1" xml:space="preserve">
+    <value>1級糧</value>
+  </data>
+  <data name="txtMarkerGrade2" xml:space="preserve">
+    <value>2級糧</value>
+  </data>
 </root>
