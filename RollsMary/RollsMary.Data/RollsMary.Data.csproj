@@ -1711,6 +1711,7 @@
     <Compile Include="RequestModels\Agent\GetProfileAgent_MthEndMstDtlListRt.cs" />
     <Compile Include="RequestModels\Agent\GetProfileAgent_MthEndMstDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetProfileAgent_MthEndMstListRt.cs" />
+    <Compile Include="RequestModels\Agent\GetProfileAgent_SettleInstantDtlListRt.cs" />
     <Compile Include="RequestModels\Agent\SetApiGoogleTranslateRt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessAgentStatusChangeSMSRt.cs" />
     <Compile Include="RequestModels\Base\SetApiGoogleTranslateRt.cs" />

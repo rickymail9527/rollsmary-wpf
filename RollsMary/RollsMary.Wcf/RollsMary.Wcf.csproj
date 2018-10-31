@@ -509,6 +509,7 @@
     <Compile Include="ResponseModels\Agent\GetProfileAgent_MthEndMstDtlListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetProfileAgent_MthEndMstDtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetProfileAgent_MthEndMstListRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetProfileAgent_SettleInstantDtlListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetUsr_ByRowIDForAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\SetApiGoogleTranslateRp.cs" />
     <Compile Include="ResponseModels\Base\SetApiGoogleTranslateRp.cs" />

@@ -4936,5 +4936,21 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetProfileAgent_SettleInstantDtlListResult> GetProfileAgent_SettleInstantDtlList(GetProfileAgent_SettleInstantDtlListRt pRt, ref string pMsg) {
+            List<GetProfileAgent_SettleInstantDtlListResult> _rtn = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetProfileAgent_SettleInstantDtlList(pRt.pProfileSetType, pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }
