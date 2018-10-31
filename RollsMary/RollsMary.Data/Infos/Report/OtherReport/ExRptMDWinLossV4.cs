@@ -4128,7 +4128,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Columns[32].Width = 950;
             _ws.Columns[33].Width = 550;
             for (int i = 4; i < 30; i++)
-                _ws.Columns[i].Width = 1700;
+                _ws.Columns[i].Width = 1765;
             //------END 設置列寬，總寬度 = 52500----------
 
             var _row = 0;
@@ -4176,10 +4176,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "A", row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, _mainTitleFontSize, HorizontalAlignmentStyle.Center, true, "AH", pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
                 FormatFreeStyle(_ws, "B", row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, _mainTitleFontSize, HorizontalAlignmentStyle.Center, false, "", true, 1, 7, pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
                 FormatFreeStyle(_ws, "AA", row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, 320, HorizontalAlignmentStyle.Right, false, "", true, 26, 32, IsWrapText: true, pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
-                FormatFreeStyle(_ws, "I", row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, _mainTitleFontSize, HorizontalAlignmentStyle.Center, false, "", true, 8, 25, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
+                FormatFreeStyle(_ws, "I", row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, _mainTitleFontSize, HorizontalAlignmentStyle.Center, false, "", true, 8, 25, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
                 _ws.Rows[row].Cells["I"].Value = $"{Lang.txtExpenseRecord} • {Lang.txtPoint}";
-                _ws.Rows[row].Cells["AA"].Value = $"{(string.IsNullOrWhiteSpace(pUpdBy) ? string.Empty : $"{pUpdBy}{Environment.NewLine}")}{pPrintDate}";
-                _ws.Rows[row].SetHeight(_mainTitleHeight, LengthUnit.Pixel);
+                _ws.Rows[row].Cells["AA"].Value = $"{pUpdBy}{Environment.NewLine}{pPrintDate}";
+                //_ws.Rows[row].SetHeight(_mainTitleHeight, LengthUnit.Pixel);
+                _ws.Rows[row].Cells["AB"].Style.Indent += 1;
                 return true;
                 #endregion
             });
@@ -4665,10 +4666,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "A", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, _mainTitleFontSize, HorizontalAlignmentStyle.Center, true, "AH", pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
             FormatFreeStyle(_ws, "B", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, _mainTitleFontSize, HorizontalAlignmentStyle.Center, false, "", true, 1, 7, pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
             FormatFreeStyle(_ws, "AA", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, 320, HorizontalAlignmentStyle.Right, false, "", true, 26, 32, IsWrapText: true, pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
-            FormatFreeStyle(_ws, "I", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, _mainTitleFontSize, HorizontalAlignmentStyle.Center, false, "", true, 8, 25, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
+            FormatFreeStyle(_ws, "I", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, _mainTitleFontSize, HorizontalAlignmentStyle.Center, false, "", true, 8, 25, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None, pWrapTextheight: 1);
             _ws.Rows[_row].Cells["I"].Value = $"{Lang.txtExpenseRecord} • {Lang.txtPoint}";
-            _ws.Rows[_row].Cells["AA"].Value = $"{(string.IsNullOrWhiteSpace(pUpdBy) ? string.Empty : $"{pUpdBy}{Environment.NewLine}")}{pPrintDate}";
-            _ws.Rows[_row].SetHeight(_mainTitleHeight, LengthUnit.Pixel);
+            _ws.Rows[_row].Cells["AA"].Value = $"{pUpdBy}{Environment.NewLine}{pPrintDate}";
+            //_ws.Rows[_row].SetHeight(_mainTitleHeight, LengthUnit.Pixel);
+            _ws.Rows[_row].Cells["AB"].Style.Indent += 1;
             #endregion
 
             // 空行
@@ -5891,8 +5893,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "AA", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, 320, HorizontalAlignmentStyle.Right, false, "", true, 26, 32, IsWrapText: true, pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
             FormatFreeStyle(_ws, "I", _row, _mainTitleBackground, _mainTitleBackground, _mainTitleForeground, _mainTitleFontSize, HorizontalAlignmentStyle.Center, false, "", true, 8, 25, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
             _ws.Rows[_row].Cells["I"].Value = $"{Lang.txtComplain} • {Lang.txtRequest} • {Lang.txtComment}";
-            _ws.Rows[_row].Cells["AA"].Value = $"{(string.IsNullOrWhiteSpace(pUpdBy) ? string.Empty : $"{pUpdBy}{Environment.NewLine}")}{pPrintDate}";
-            _ws.Rows[_row].SetHeight(_mainTitleHeight, LengthUnit.Pixel);
+            _ws.Rows[_row].Cells["AA"].Value = $"{pUpdBy}{Environment.NewLine}{pPrintDate}";
+            //_ws.Rows[_row].SetHeight(_mainTitleHeight, LengthUnit.Pixel);
+            _ws.Rows[_row].Cells["AB"].Style.Indent += 1;
             #endregion
 
             // 空行
