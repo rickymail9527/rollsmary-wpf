@@ -179,7 +179,7 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
         }
 
         private void EditData(object pRecord) {
-            Check_ActionCodeProcess("EDIT", new ModelBase() { bData = ((GetProfileAgent_BPlayMstListResult)pRecord).wRegionGrp, bActionType = ActionType.EDIT });
+            Check_ActionCodeProcess("EDIT", new ModelBase() { bData = ((GetProfileAgent_BPlayMstListResult)pRecord).wLocGrp, bActionType = ActionType.EDIT });
         }
 
 

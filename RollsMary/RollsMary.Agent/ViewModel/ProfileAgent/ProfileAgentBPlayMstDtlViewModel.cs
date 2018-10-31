@@ -29,10 +29,10 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             set { Set(() => ProfileAgentMthEndMstDtlResult, ref _ProfileAgentMthEndMstDtlResult, value); }
         }
 
-        private ObservableCollection<GetProfileAgent_MthEndMstDtlListResult> _ProfileAgent_MthEndMstDtlListResult;
-        public ObservableCollection<GetProfileAgent_MthEndMstDtlListResult> ProfileAgent_MthEndMstDtlListResult {
-            get { return _ProfileAgent_MthEndMstDtlListResult; }
-            set { Set(() => ProfileAgent_MthEndMstDtlListResult, ref _ProfileAgent_MthEndMstDtlListResult, value); }
+        private ObservableCollection<GetProfileAgent_BPlayMstDtlListResult> _ProfileAgent_BPlayMstDtlListResult;
+        public ObservableCollection<GetProfileAgent_BPlayMstDtlListResult> ProfileAgent_BPlayMstDtlListResult {
+            get { return _ProfileAgent_BPlayMstDtlListResult; }
+            set { Set(() => ProfileAgent_BPlayMstDtlListResult, ref _ProfileAgent_BPlayMstDtlListResult, value); }
         }
 
         #endregion
@@ -88,11 +88,10 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             IsBusy = true;
             try {
                 var _rp = await __repository.GetProfileAgent_MthEndMstDtl(new GetProfileAgent_MthEndMstDtlRt() { pSetType = "MTHEND", pLocGrp = (string)ParamIn.bData });
-                var _rp2 = await __repository.GetProfileAgent_MthEndMstDtlList(new GetProfileAgent_MthEndMstDtlListRt() { pSetType = "MTHEND", pLocGrp = (string)ParamIn.bData });
-
+                var _rp2 = await __repository.GetProfileAgent_BPlayMstDtlList(new GetProfileAgent_BPlayMstDtlListRt() { pLocGrp = (string)ParamIn.bData });
                 if (_rp.msg == "OK" && _rp2.msg == "OK") {
                     ProfileAgentMthEndMstDtlResult = _rp.wLst[0];
-                    ProfileAgent_MthEndMstDtlListResult = new ObservableCollection<GetProfileAgent_MthEndMstDtlListResult>(_rp2.wLst);
+                    ProfileAgent_BPlayMstDtlListResult = new ObservableCollection<GetProfileAgent_BPlayMstDtlListResult>(_rp2.wLst);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg + "  " + _rp2.msg);
                 }

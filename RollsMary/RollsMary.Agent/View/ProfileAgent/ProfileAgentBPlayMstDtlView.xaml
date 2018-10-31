@@ -32,7 +32,7 @@
         <b:ListViewEx
             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
             b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-            ItemsSource="{Binding ProfileAgent_MthEndMstDtlListResult}"
+            ItemsSource="{Binding ProfileAgent_BPlayMstDtlListResult}"
             ScrollViewer.HorizontalScrollBarVisibility="Auto"
             ScrollViewer.VerticalScrollBarVisibility="Visible"
             SelectionMode="Single">
@@ -45,7 +45,7 @@
                                 <TextBox
                                     MinWidth="100"
                                     Style="{StaticResource TextBoxStyle}"
-                                    Text="{Binding wClass1_CommBase, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    Text="{Binding wCash_MaxRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
@@ -55,7 +55,7 @@
                                 <TextBox
                                     MinWidth="100"
                                     Style="{StaticResource TextBoxStyle}"
-                                    Text="{Binding wClass1_PointBase, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    Text="{Binding wMarker_MaxRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
