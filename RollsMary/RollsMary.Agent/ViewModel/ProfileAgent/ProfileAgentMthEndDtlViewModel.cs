@@ -53,6 +53,12 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             set { Set(() => ProfileAgent_PointSetDtlListResult, ref _ProfileAgent_PointSetDtlListResult, value); }
         }
 
+        private ObservableCollection<GetProfileAgent_BPlayDtlListResult> _ProfileAgent_BPlayDtlListResult;
+        public ObservableCollection<GetProfileAgent_BPlayDtlListResult> ProfileAgent_BPlayDtlListResult {
+            get { return _ProfileAgent_BPlayDtlListResult; }
+            set { Set(() => _ProfileAgent_BPlayDtlListResult, ref _ProfileAgent_BPlayDtlListResult, value); }
+        }
+
         private int _PointCash;
         public int PointCash {
             get { return _PointCash; }
@@ -225,6 +231,14 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
                     ProfileAgent_SettleInstantDtlListDnResult = new ObservableCollection<GetProfileAgent_SettleInstantDtlListResult>(_rpInstant.wLst.Where(w => w.wSetType == "AGENTDN"));
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rpInstant.msg);
+                }
+
+                //B佣
+                var _rpBPlay = await __repository.GetProfileAgent_BPlayDtlList(new GetProfileAgent_BPlayDtlListRt() { pSetType = "BPLAY", pAgentCodeIn = ParamIn.bAgentCodeIn });
+                if (_rpBPlay.msg=="OK") {
+                    ProfileAgent_BPlayDtlListResult = new ObservableCollection<GetProfileAgent_BPlayDtlListResult>(_rpBPlay.wLst);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rpBPlay.msg);
                 }
             } catch (System.Exception) {
 

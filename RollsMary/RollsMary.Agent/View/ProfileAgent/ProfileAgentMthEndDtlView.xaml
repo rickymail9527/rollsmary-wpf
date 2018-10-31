@@ -453,7 +453,63 @@
                 </b:ListViewEx>
             </TabItem>
             <TabItem Header="B佣條件">
-                <StackPanel />
+                <StackPanel>
+                    <b:ListViewEx
+                        ItemsSource="{Binding ProfileAgent_BPlayDtlListResult}"
+                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                        ScrollViewer.VerticalScrollBarVisibility="Visible"
+                        SelectionMode="Single">
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn Header="地點">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wGroupName}">
+                                                <TextBlock.InputBindings>
+                                                    <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
+                                                        <MouseBinding.CommandParameter>
+                                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                <Binding Source="MthEnd" />
+                                                                <Binding Path="wRegionGrp" />
+                                                            </MultiBinding>
+                                                        </MouseBinding.CommandParameter>
+                                                    </MouseBinding>
+                                                </TextBlock.InputBindings>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn DisplayMemberBinding="{Binding wRegionSetName}" Header="場地" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="貨幣" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wIsAllowSecretPlay}" Header="可偷食" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCash_MaxRateDefault}" Header="現金&#x0a;最高佔成 " />
+                                <GridViewColumn Header="">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox
+                                                MinWidth="100"
+                                                Style="{StaticResource TextBoxStyle}"
+                                                Text="{Binding wCash_MaxRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn DisplayMemberBinding="{Binding wCash_Condition}" Header="條件" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wMarker_MaxRateDefault}" Header="簽碼&#x0a;最高佔成 " />
+                                <GridViewColumn Header="">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox
+                                                MinWidth="100"
+                                                Style="{StaticResource TextBoxStyle}"
+                                                Text="{Binding wMarker_MaxRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn DisplayMemberBinding="{Binding wMarker_Condition}" Header="條件" />
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </StackPanel>
             </TabItem>
             <TabItem Header="罰息設定">
                 <StackPanel>

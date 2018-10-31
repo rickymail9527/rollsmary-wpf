@@ -21299,6 +21299,39 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetProfileAgent_BPlayDtlListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetProfileAgent_BPlayDtlListRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pSetTypeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pSetType {
+            get {
+                return this.pSetTypeField;
+            }
+            set {
+                this.pSetTypeField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummary_PermitRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
     public partial class GetAgentSummary_PermitRt : RollsMary.Base.BaseService.BaseListRt {
@@ -56322,6 +56355,247 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wTypeField, value) != true)) {
                     this.wTypeField = value;
                     this.RaisePropertyChanged("wType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetProfileAgent_BPlayDtlListRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetProfileAgent_BPlayDtlListRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Agent.AgentService.GetProfileAgent_BPlayDtlListResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Agent.AgentService.GetProfileAgent_BPlayDtlListResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetProfileAgent_BPlayDtlListResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.AgentContext")]
+    [System.SerializableAttribute()]
+    public partial class GetProfileAgent_BPlayDtlListResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RegionSetField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCash_ConditionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCash_MaxRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCash_MaxRateDefaultField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGroupNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsAllowSecretPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMarker_ConditionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wMarker_MaxRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMarker_MaxRateDefaultField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRegionGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRegionSetNameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RegionSet {
+            get {
+                return this.RegionSetField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RegionSetField, value) != true)) {
+                    this.RegionSetField = value;
+                    this.RaisePropertyChanged("RegionSet");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCash_Condition {
+            get {
+                return this.wCash_ConditionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCash_ConditionField, value) != true)) {
+                    this.wCash_ConditionField = value;
+                    this.RaisePropertyChanged("wCash_Condition");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCash_MaxRate {
+            get {
+                return this.wCash_MaxRateField;
+            }
+            set {
+                if ((this.wCash_MaxRateField.Equals(value) != true)) {
+                    this.wCash_MaxRateField = value;
+                    this.RaisePropertyChanged("wCash_MaxRate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCash_MaxRateDefault {
+            get {
+                return this.wCash_MaxRateDefaultField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCash_MaxRateDefaultField, value) != true)) {
+                    this.wCash_MaxRateDefaultField = value;
+                    this.RaisePropertyChanged("wCash_MaxRateDefault");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCurrCode {
+            get {
+                return this.wCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
+                    this.wCurrCodeField = value;
+                    this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGroupName {
+            get {
+                return this.wGroupNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGroupNameField, value) != true)) {
+                    this.wGroupNameField = value;
+                    this.RaisePropertyChanged("wGroupName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsAllowSecretPlay {
+            get {
+                return this.wIsAllowSecretPlayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsAllowSecretPlayField, value) != true)) {
+                    this.wIsAllowSecretPlayField = value;
+                    this.RaisePropertyChanged("wIsAllowSecretPlay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMarker_Condition {
+            get {
+                return this.wMarker_ConditionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMarker_ConditionField, value) != true)) {
+                    this.wMarker_ConditionField = value;
+                    this.RaisePropertyChanged("wMarker_Condition");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wMarker_MaxRate {
+            get {
+                return this.wMarker_MaxRateField;
+            }
+            set {
+                if ((this.wMarker_MaxRateField.Equals(value) != true)) {
+                    this.wMarker_MaxRateField = value;
+                    this.RaisePropertyChanged("wMarker_MaxRate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMarker_MaxRateDefault {
+            get {
+                return this.wMarker_MaxRateDefaultField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMarker_MaxRateDefaultField, value) != true)) {
+                    this.wMarker_MaxRateDefaultField = value;
+                    this.RaisePropertyChanged("wMarker_MaxRateDefault");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRegionGrp {
+            get {
+                return this.wRegionGrpField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRegionGrpField, value) != true)) {
+                    this.wRegionGrpField = value;
+                    this.RaisePropertyChanged("wRegionGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRegionSetName {
+            get {
+                return this.wRegionSetNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRegionSetNameField, value) != true)) {
+                    this.wRegionSetNameField = value;
+                    this.RaisePropertyChanged("wRegionSetName");
                 }
             }
         }
@@ -101536,6 +101810,12 @@ namespace RollsMary.Agent.AgentService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetProfileAgent_PointSetMstDtlList", ReplyAction="http://tempuri.org/IAgentService/GetProfileAgent_PointSetMstDtlListResponse")]
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetProfileAgent_PointSetMstDtlListRp> GetProfileAgent_PointSetMstDtlListAsync(RollsMary.Agent.AgentService.GetProfileAgent_PointSetMstDtlListRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetProfileAgent_BPlayDtlList", ReplyAction="http://tempuri.org/IAgentService/GetProfileAgent_BPlayDtlListResponse")]
+        RollsMary.Agent.AgentService.GetProfileAgent_BPlayDtlListRp GetProfileAgent_BPlayDtlList(RollsMary.Agent.AgentService.GetProfileAgent_BPlayDtlListRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetProfileAgent_BPlayDtlList", ReplyAction="http://tempuri.org/IAgentService/GetProfileAgent_BPlayDtlListResponse")]
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetProfileAgent_BPlayDtlListRp> GetProfileAgent_BPlayDtlListAsync(RollsMary.Agent.AgentService.GetProfileAgent_BPlayDtlListRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentSummary_Permit", ReplyAction="http://tempuri.org/IAgentService/GetAgentSummary_PermitResponse")]
         RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt);
         
@@ -103160,6 +103440,14 @@ namespace RollsMary.Agent.AgentService {
         
         public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetProfileAgent_PointSetMstDtlListRp> GetProfileAgent_PointSetMstDtlListAsync(RollsMary.Agent.AgentService.GetProfileAgent_PointSetMstDtlListRt pRt) {
             return base.Channel.GetProfileAgent_PointSetMstDtlListAsync(pRt);
+        }
+        
+        public RollsMary.Agent.AgentService.GetProfileAgent_BPlayDtlListRp GetProfileAgent_BPlayDtlList(RollsMary.Agent.AgentService.GetProfileAgent_BPlayDtlListRt pRt) {
+            return base.Channel.GetProfileAgent_BPlayDtlList(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetProfileAgent_BPlayDtlListRp> GetProfileAgent_BPlayDtlListAsync(RollsMary.Agent.AgentService.GetProfileAgent_BPlayDtlListRt pRt) {
+            return base.Channel.GetProfileAgent_BPlayDtlListAsync(pRt);
         }
         
         public RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt) {

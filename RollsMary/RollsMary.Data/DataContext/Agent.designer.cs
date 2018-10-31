@@ -1988,6 +1988,13 @@ namespace RollsMary.Data.DataContext.AgentContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLocGrp);
 			return ((ISingleResult<GetProfileAgent_PointSetMstDtlListResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetProfileAgent_BPlayDtlList")]
+		public ISingleResult<GetProfileAgent_BPlayDtlListResult> GetProfileAgent_BPlayDtlList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pSetType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSetType, pAgentCodeIn);
+			return ((ISingleResult<GetProfileAgent_BPlayDtlListResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetCustomerMergerResult
@@ -12597,7 +12604,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wIDCopy
 		{
 			get
@@ -27053,7 +27060,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wIDCopy
 		{
 			get
@@ -56287,7 +56294,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -57267,7 +57274,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -58247,7 +58254,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -63963,7 +63970,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -64313,7 +64320,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -64995,7 +65002,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -65347,7 +65354,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -65781,7 +65788,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -94777,6 +94784,230 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wPointPeriod != value))
 				{
 					this._wPointPeriod = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetProfileAgent_BPlayDtlListResult
+	{
+		
+		private string _wRegionGrp;
+		
+		private string _wGroupName;
+		
+		private string _RegionSet;
+		
+		private string _wRegionSetName;
+		
+		private string _wCurrCode;
+		
+		private string _wIsAllowSecretPlay;
+		
+		private string _wCash_MaxRateDefault;
+		
+		private System.Nullable<decimal> _wCash_MaxRate;
+		
+		private string _wCash_Condition;
+		
+		private string _wMarker_MaxRateDefault;
+		
+		private System.Nullable<decimal> _wMarker_MaxRate;
+		
+		private string _wMarker_Condition;
+		
+		public GetProfileAgent_BPlayDtlListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionGrp", DbType="VarChar(15)")]
+		public string wRegionGrp
+		{
+			get
+			{
+				return this._wRegionGrp;
+			}
+			set
+			{
+				if ((this._wRegionGrp != value))
+				{
+					this._wRegionGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupName", DbType="NVarChar(20)")]
+		public string wGroupName
+		{
+			get
+			{
+				return this._wGroupName;
+			}
+			set
+			{
+				if ((this._wGroupName != value))
+				{
+					this._wGroupName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RegionSet", DbType="VarChar(100)")]
+		public string RegionSet
+		{
+			get
+			{
+				return this._RegionSet;
+			}
+			set
+			{
+				if ((this._RegionSet != value))
+				{
+					this._RegionSet = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionSetName", DbType="NVarChar(500)")]
+		public string wRegionSetName
+		{
+			get
+			{
+				return this._wRegionSetName;
+			}
+			set
+			{
+				if ((this._wRegionSetName != value))
+				{
+					this._wRegionSetName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAllowSecretPlay", DbType="VarChar(1)")]
+		public string wIsAllowSecretPlay
+		{
+			get
+			{
+				return this._wIsAllowSecretPlay;
+			}
+			set
+			{
+				if ((this._wIsAllowSecretPlay != value))
+				{
+					this._wIsAllowSecretPlay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCash_MaxRateDefault", DbType="VarChar(10)")]
+		public string wCash_MaxRateDefault
+		{
+			get
+			{
+				return this._wCash_MaxRateDefault;
+			}
+			set
+			{
+				if ((this._wCash_MaxRateDefault != value))
+				{
+					this._wCash_MaxRateDefault = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCash_MaxRate", DbType="Decimal(10,2)")]
+		public System.Nullable<decimal> wCash_MaxRate
+		{
+			get
+			{
+				return this._wCash_MaxRate;
+			}
+			set
+			{
+				if ((this._wCash_MaxRate != value))
+				{
+					this._wCash_MaxRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCash_Condition", DbType="VarChar(10)")]
+		public string wCash_Condition
+		{
+			get
+			{
+				return this._wCash_Condition;
+			}
+			set
+			{
+				if ((this._wCash_Condition != value))
+				{
+					this._wCash_Condition = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMarker_MaxRateDefault", DbType="VarChar(10)")]
+		public string wMarker_MaxRateDefault
+		{
+			get
+			{
+				return this._wMarker_MaxRateDefault;
+			}
+			set
+			{
+				if ((this._wMarker_MaxRateDefault != value))
+				{
+					this._wMarker_MaxRateDefault = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMarker_MaxRate", DbType="Decimal(10,2)")]
+		public System.Nullable<decimal> wMarker_MaxRate
+		{
+			get
+			{
+				return this._wMarker_MaxRate;
+			}
+			set
+			{
+				if ((this._wMarker_MaxRate != value))
+				{
+					this._wMarker_MaxRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMarker_Condition", DbType="VarChar(10)")]
+		public string wMarker_Condition
+		{
+			get
+			{
+				return this._wMarker_Condition;
+			}
+			set
+			{
+				if ((this._wMarker_Condition != value))
+				{
+					this._wMarker_Condition = value;
 				}
 			}
 		}

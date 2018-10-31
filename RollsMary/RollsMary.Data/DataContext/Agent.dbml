@@ -7166,4 +7166,22 @@
       <Column Name="wPointPeriod" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetProfileAgent_BPlayDtlList" Method="GetProfileAgent_BPlayDtlList">
+    <Parameter Name="pSetType" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetProfileAgent_BPlayDtlListResult">
+      <Column Name="wRegionGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wGroupName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="RegionSet" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="wRegionSetName" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wIsAllowSecretPlay" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCash_MaxRateDefault" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCash_MaxRate" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wCash_Condition" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wMarker_MaxRateDefault" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wMarker_MaxRate" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wMarker_Condition" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
