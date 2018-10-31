@@ -1,0 +1,70 @@
+﻿
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd = 'PROFILEAGENT' )
+BEGIN
+	INSERT INTO dbo.mFunction ( wFunctionCd,
+								wParentCd,
+								wNamespace,
+								wActionType,
+								wStatus,
+								wDllName,
+								wSort,
+								wChkStaffCard,
+								wChkActionCode,
+								wChkAuthStaffCard,
+								wChkAuthActionCode,
+								wChkIVR,
+								wIsKeepLog,
+								wReqAgentLock,
+								wDesc )
+	VALUES ( 'PROFILEAGENT', -- wFunctionCd - varchar(40)
+			 'AGENT', -- wParentCd - varchar(40)
+			 '', -- wNamespace - varchar(100)
+			 'MENU', -- wActionType - varchar(15)
+			 'A', -- wStatus - char(1)
+			 '', -- wDllName - varchar(30)
+			 1,  -- wSort - int
+			 'N', -- wChkStaffCard - char(1)
+			 'N', -- wChkActionCode - char(1)
+			 'N', -- wChkAuthStaffCard - char(1)
+			 'N', -- wChkAuthActionCode - char(1)
+			 'N', -- wChkIVR - char(1)
+			 'N', -- wIsKeepLog - char(1)
+			 'N', -- wReqAgentLock - char(1)
+			 N'月结佣金设定Sub Menu' -- wDesc - nvarchar(50)
+		)
+
+		--AgentProfileMthEndLstView
+		INSERT INTO dbo.mFunction ( wFunctionCd,
+								wParentCd,
+								wNamespace,
+								wActionType,
+								wStatus,
+								wDllName,
+								wSort,
+								wChkStaffCard,
+								wChkActionCode,
+								wChkAuthStaffCard,
+								wChkAuthActionCode,
+								wChkIVR,
+								wIsKeepLog,
+								wReqAgentLock,
+								wDesc )
+	VALUES ( 'AGENTPROFILEMTHENDLST', -- wFunctionCd - varchar(40)
+			 'PROFILEAGENT', -- wParentCd - varchar(40)
+			 'RollsMary.Agent.View.ProfileAgent.AgentProfileMthEndLstView', -- wNamespace - varchar(100)
+			 'MENU', -- wActionType - varchar(15)
+			 'A', -- wStatus - char(1)
+			 'RollsMary.Agent.dll', -- wDllName - varchar(30)
+			 2,  -- wSort - int
+			 'N', -- wChkStaffCard - char(1)
+			 'N', -- wChkActionCode - char(1)
+			 'N', -- wChkAuthStaffCard - char(1)
+			 'N', -- wChkAuthActionCode - char(1)
+			 'N', -- wChkIVR - char(1)
+			 'N', -- wIsKeepLog - char(1)
+			 'N', -- wReqAgentLock - char(1)
+			 N'Agent 個人化設定首頁' -- wDesc - nvarchar(50)
+		)
+
+
+END

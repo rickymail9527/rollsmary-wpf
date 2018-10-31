@@ -29420,10 +29420,10 @@
     <value>清空錢包</value>
   </data>
   <data name="typePROFILEAGENTMTHENDMSTLST_Core" xml:space="preserve">
-    <value>公司月結佣金設定管理</value>
+    <value>月結條件管理</value>
   </data>
   <data name="typePROFILEAGENTMTHENDMSTDTL_Core" xml:space="preserve">
-    <value>公司月結佣金設定記錄</value>
+    <value>月結條件記錄</value>
   </data>
   <data name="typePROFILEAGENTMTHENDLST_Core" xml:space="preserve">
     <value>戶口個人化設定管理</value>
@@ -29489,5 +29489,11 @@
   </data>
   <data name="typePROFILEAGENTBPLAYMSTDTL_Core" xml:space="preserve">
     <value>B佣條件記錄</value>
+  </data>
+  <data name="typePROFILEAGENTSETTLEINSTANTMSTDTL_Core" xml:space="preserve">
+    <value>即出條件記錄</value>
+  </data>
+  <data name="typePROFILEAGENTSETTLEINSTANTMSTLST_Core" xml:space="preserve">
+    <value>即出條件管理</value>
   </data>
 </root>
