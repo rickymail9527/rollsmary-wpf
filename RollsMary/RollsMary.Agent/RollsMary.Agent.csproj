@@ -1376,6 +1376,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetProfileAgent_MthEndMstListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetProfileAgent_SettleInstantDtlListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetQuestByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

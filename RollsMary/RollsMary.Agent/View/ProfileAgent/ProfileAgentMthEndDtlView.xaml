@@ -27,7 +27,7 @@
             <TextBox MinWidth="100" Text="{Binding ProfileAgentMthEndDtlResult.wAgentCode_Display}"  IsReadOnly="True"   Style="{StaticResource TextBoxStyle}"/>
         </StackPanel>
         <TabControl>
-            <TabItem Header="月結" >
+            <TabItem Header="月結條件" >
                 <StackPanel>
                     <b:ListViewEx
                         ItemsSource="{Binding ProfileAgentMthEndDtlLstResult}"
@@ -36,8 +36,7 @@
                         SelectionMode="Single">
                         <b:ListViewEx.View>
                             <GridView>
-                                <GridViewColumn DisplayMemberBinding="{Binding wRegionGrp}" Header="區域" />
-                                <GridViewColumn Header="場地" >
+                                <GridViewColumn Header="區域" >
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wGroupName}">
@@ -99,8 +98,7 @@
                             SelectionMode="Single">
                             <b:ListViewEx.View>
                                 <GridView>
-                                    <GridViewColumn DisplayMemberBinding="{Binding wRegionGrp}" Header="區域" />
-                                    <GridViewColumn Header="場地" >
+                                    <GridViewColumn Header="區域" >
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wGroupName}">
@@ -174,24 +172,26 @@
                     </StackPanel>
                 </StackPanel>
             </TabItem>
-            <TabItem Header="即出">
+            <TabItem Header="即出條件">
                 <StackPanel>
                     <b:ListViewEx
-                        ItemsSource="{Binding ProfileAgentMthEndMstLstResult}"
+                        ItemsSource="{Binding ProfileAgent_SettleInstantDtlListResult}"
                         ScrollViewer.HorizontalScrollBarVisibility="Auto"
                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                         SelectionMode="Single">
                         <b:ListViewEx.View>
                             <GridView>
-                                <GridViewColumn DisplayMemberBinding="{Binding wRegionGrp}" Header="區域" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wGroupName}" Header="場地" >
+                                <GridViewColumn Header="區域" >
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wGroupName}">
                                                 <TextBlock.InputBindings>
                                                     <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
                                                         <MouseBinding.CommandParameter>
-                                                            <Binding Path="wRegionGrp"/>
+                                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                <Binding Source="InstantDtl" />
+                                                                <Binding Path="wRegionGrp"/>
+                                                            </MultiBinding>
                                                         </MouseBinding.CommandParameter>
                                                     </MouseBinding>
                                                 </TextBlock.InputBindings>
@@ -233,95 +233,98 @@
                                 <GridViewColumn Header="佣金(+/-)" >
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBox Text="{Binding wMarker_Comm_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
+                                            <TextBox Text="{Binding wInstant_Comm_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn Header="積分(+/-)" >
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBox Text="{Binding wMarker_Point_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
+                                            <TextBox Text="{Binding wInstant_Point_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                             </GridView>
                         </b:ListViewEx.View>
                     </b:ListViewEx>
-                    <StackPanel Margin="0,20,0,5" Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="下線預設：" />
+                    <StackPanel  Visibility="{Binding ProfileAgentMthEndDtlResult.wIsIncludeDnSet, Converter={StaticResource YesNoToVisibilityConverter}}">
+                        <StackPanel Margin="0,20,0,5" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="下線預設：" />
+                        </StackPanel>
+                        <b:ListViewEx
+                            ItemsSource="{Binding ProfileAgent_SettleInstantDtlListDnResult}"
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            ScrollViewer.VerticalScrollBarVisibility="Visible"
+                            SelectionMode="Single">
+                            <b:ListViewEx.View>
+                                <GridView>
+                                    <GridViewColumn Header="區域" >
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wGroupName}">
+                                                    <TextBlock.InputBindings>
+                                                        <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
+                                                            <MouseBinding.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding Source="InstantDtl" />
+                                                                    <Binding Path="wRegionGrp"/>
+                                                                </MultiBinding>
+                                                            </MouseBinding.CommandParameter>
+                                                        </MouseBinding>
+                                                    </TextBlock.InputBindings>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCash_Grade}" Header="現金&#x0a;條件級別"/>
+                                    <GridViewColumn Header="佣金(+/-)" >
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox Text="{Binding wCash_Comm_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="積分(+/-)" >
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox Text="{Binding wCash_Point_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn DisplayMemberBinding="{Binding wMarker_Grade}" Header="簽碼&#x0a;條件級別"/>
+                                    <GridViewColumn Header="佣金(+/-)" >
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox Text="{Binding wMarker_Comm_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="積分(+/-)" >
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox Text="{Binding wMarker_Point_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn DisplayMemberBinding="{Binding wMarker_Grade}" Header="即出&#x0a;條件級別"/>
+                                    <GridViewColumn Header="佣金(+/-)" >
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox Text="{Binding wInstant_Comm_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="積分(+/-)" >
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox Text="{Binding wInstant_Point_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
                     </StackPanel>
-                    <b:ListViewEx
-                        ItemsSource="{Binding ProfileAgentMthEndMstLstResult}"
-                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                        ScrollViewer.VerticalScrollBarVisibility="Visible"
-                        SelectionMode="Single">
-                        <b:ListViewEx.View>
-                            <GridView>
-                                <GridViewColumn DisplayMemberBinding="{Binding wRegionGrp}" Header="區域" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wGroupName}" Header="場地" >
-                                    <GridViewColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wGroupName}">
-                                                <TextBlock.InputBindings>
-                                                    <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
-                                                        <MouseBinding.CommandParameter>
-                                                            <Binding Path="wRegionGrp"/>
-                                                        </MouseBinding.CommandParameter>
-                                                    </MouseBinding>
-                                                </TextBlock.InputBindings>
-                                            </TextBlock>
-                                        </DataTemplate>
-                                    </GridViewColumn.CellTemplate>
-                                </GridViewColumn>
-                                <GridViewColumn DisplayMemberBinding="{Binding wCash_Grade}" Header="現金&#x0a;條件級別"/>
-                                <GridViewColumn Header="佣金(+/-)" >
-                                    <GridViewColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <TextBox Text="{Binding wCash_Comm_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
-                                        </DataTemplate>
-                                    </GridViewColumn.CellTemplate>
-                                </GridViewColumn>
-                                <GridViewColumn Header="積分(+/-)" >
-                                    <GridViewColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <TextBox Text="{Binding wCash_Point_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
-                                        </DataTemplate>
-                                    </GridViewColumn.CellTemplate>
-                                </GridViewColumn>
-                                <GridViewColumn DisplayMemberBinding="{Binding wMarker_Grade}" Header="簽碼&#x0a;條件級別"/>
-                                <GridViewColumn Header="佣金(+/-)" >
-                                    <GridViewColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <TextBox Text="{Binding wMarker_Comm_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
-                                        </DataTemplate>
-                                    </GridViewColumn.CellTemplate>
-                                </GridViewColumn>
-                                <GridViewColumn Header="積分(+/-)" >
-                                    <GridViewColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <TextBox Text="{Binding wMarker_Point_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
-                                        </DataTemplate>
-                                    </GridViewColumn.CellTemplate>
-                                </GridViewColumn>
-                                <GridViewColumn DisplayMemberBinding="{Binding wMarker_Grade}" Header="即出&#x0a;條件級別"/>
-                                <GridViewColumn Header="佣金(+/-)" >
-                                    <GridViewColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <TextBox Text="{Binding wMarker_Comm_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
-                                        </DataTemplate>
-                                    </GridViewColumn.CellTemplate>
-                                </GridViewColumn>
-                                <GridViewColumn Header="積分(+/-)" >
-                                    <GridViewColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <TextBox Text="{Binding wMarker_Point_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
-                                        </DataTemplate>
-                                    </GridViewColumn.CellTemplate>
-                                </GridViewColumn>
-                            </GridView>
-                        </b:ListViewEx.View>
-                    </b:ListViewEx>
-
                     <StackPanel Margin="0,20,0,0" Orientation="Horizontal">
                         <TextBlock  MinWidth="250" Style="{StaticResource LabelStyle}" Text="全球即出月結佣" />
                         <CheckBox IsChecked="{Binding IsCheck}"></CheckBox>
@@ -332,11 +335,109 @@
                     </StackPanel>
                 </StackPanel>
             </TabItem>
-            <TabItem Header="罰息">
+            <TabItem Header="積分期限">
                 <Grid Background="#FFE5E5E5"/>
             </TabItem>
-            <TabItem Header="積分">
-                <Grid Background="#FFE5E5E5"/>
+            <TabItem Header="B佣條件">
+                <StackPanel>
+                    
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="罰息設定">
+                <StackPanel>
+                    <b:ListViewEx
+                        ItemsSource="{Binding AAResult}"
+                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                        ScrollViewer.VerticalScrollBarVisibility="Visible"
+                        SelectionMode="Single">
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn Header="區域" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wGroupName}">
+                                                <TextBlock.InputBindings>
+                                                    <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
+                                                        <MouseBinding.CommandParameter>
+                                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                <Binding Source="InstantDtl" />
+                                                                <Binding Path="wRegionGrp"/>
+                                                            </MultiBinding>
+                                                        </MouseBinding.CommandParameter>
+                                                    </MouseBinding>
+                                                </TextBlock.InputBindings>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn DisplayMemberBinding="{Binding wCash_Grade}" Header="貨幣"/>
+                                <GridViewColumn Header="月息來源&#x0a;本戶天期" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Text="{Binding wCash_Comm_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="本戶息率" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Text="{Binding wCash_Point_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="其他來源&#x0a;本戶天期" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Text="{Binding wMarker_Comm_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="本戶息率" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Text="{Binding wMarker_Point_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="月息來源&#x0a;下線天期" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Text="{Binding wInstant_Comm_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="下線息率" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Text="{Binding wInstant_Point_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="其他來源&#x0a;下線天期" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Text="{Binding wInstant_Comm_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="下線息率" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Text="{Binding wInstant_Point_Adj, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="備註" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Text="{Binding wInstant_Point_Adj, Mode=TwoWay}" Style="{StaticResource TextBoxStyle}" MinWidth="100"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </StackPanel>
             </TabItem>
             <TabItem Header="其他">
                 <StackPanel>

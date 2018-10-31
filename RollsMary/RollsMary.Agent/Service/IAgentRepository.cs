@@ -378,5 +378,6 @@ namespace RollsMary.Agent.Service {
         Task<GetProfileAgent_MthEndDtlListRp> GetProfileAgent_MthEndDtlList(GetProfileAgent_MthEndDtlListRt pRt);
         Task<GetProfileAgent_MthEndListRp> GetProfileAgent_MthEndList(GetProfileAgent_MthEndListRt pRt);
         Task<GetProfileAgent_MthEndDtlRp> GetProfileAgent_MthEndDtl(GetProfileAgent_MthEndDtlRt pRt);
+        Task<GetProfileAgent_SettleInstantDtlListRp> GetProfileAgent_SettleInstantDtlList(GetProfileAgent_SettleInstantDtlListRt pRt);
     }
 }

@@ -70,6 +70,18 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             get { return _MarkerGrade; }
             set { Set(() => MarkerGrade, ref _MarkerGrade, value); }
         }
+
+        private ObservableCollection<GetProfileAgent_SettleInstantDtlListResult> _ProfileAgent_SettleInstantDtlListResult;
+        public ObservableCollection<GetProfileAgent_SettleInstantDtlListResult> ProfileAgent_SettleInstantDtlListResult {
+            get { return _ProfileAgent_SettleInstantDtlListResult; }
+            set { Set(() => ProfileAgent_SettleInstantDtlListResult, ref _ProfileAgent_SettleInstantDtlListResult, value); }
+        }
+
+        private ObservableCollection<GetProfileAgent_SettleInstantDtlListResult> _ProfileAgent_SettleInstantDtlListDnResult;
+        public ObservableCollection<GetProfileAgent_SettleInstantDtlListResult> ProfileAgent_SettleInstantDtlListDnResult {
+            get { return _ProfileAgent_SettleInstantDtlListDnResult; }
+            set { Set(() => ProfileAgent_SettleInstantDtlListDnResult, ref _ProfileAgent_SettleInstantDtlListDnResult, value); }
+        }
         #endregion
 
         private RelayCommand<object> __popPageCommand;
@@ -176,18 +188,30 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
         private async void LoadData() {
             IsBusy = true;
             try {
+                //Agent信息
                 var _rpAgent = await __repository.GetProfileAgent_MthEndDtl(new GetProfileAgent_MthEndDtlRt() { pAgentCodeIn = ParamIn.bAgentCodeIn });
                 if (_rpAgent.msg == "OK") {
                     ProfileAgentMthEndDtlResult = _rpAgent.wLst;
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rpAgent.msg);
                 }
-                var _rp = await __repository.GetProfileAgent_MthEndDtlList(new GetProfileAgent_MthEndDtlListRt() { pSetType = "MTHEND", pAgentCodeIn = ParamIn.bAgentCodeIn });
-                if (_rp.msg == "OK") {
-                    ProfileAgentMthEndDtlLstResult = new ObservableCollection<GetProfileAgent_MthEndDtlListResult>(_rp.wLst.Where(w => w.wSetType == "AGENT"));
-                    ProfileAgentMthEndDtlDnLstResult = new ObservableCollection<GetProfileAgent_MthEndDtlListResult>(_rp.wLst.Where(w => w.wSetType == "AGENTDN"));
+
+                //月結條件
+                var _rpMthEnd = await __repository.GetProfileAgent_MthEndDtlList(new GetProfileAgent_MthEndDtlListRt() { pSetType = "MTHEND", pAgentCodeIn = ParamIn.bAgentCodeIn });
+                if (_rpMthEnd.msg == "OK") {
+                    ProfileAgentMthEndDtlLstResult = new ObservableCollection<GetProfileAgent_MthEndDtlListResult>(_rpMthEnd.wLst.Where(w => w.wSetType == "AGENT"));
+                    ProfileAgentMthEndDtlDnLstResult = new ObservableCollection<GetProfileAgent_MthEndDtlListResult>(_rpMthEnd.wLst.Where(w => w.wSetType == "AGENTDN"));
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rpMthEnd.msg);
+                }
+
+                //即出條件
+                var _rpInstant = await __repository.GetProfileAgent_SettleInstantDtlList(new GetProfileAgent_SettleInstantDtlListRt() { pProfileSetType = "INSTANTSETTLE", pAgentCodeIn = ParamIn.bAgentCodeIn });
+                if (_rpInstant.msg == "OK") {
+                    ProfileAgent_SettleInstantDtlListResult = new ObservableCollection<GetProfileAgent_SettleInstantDtlListResult>(_rpInstant.wLst.Where(w => w.wSetType == "AGENT"));
+                    ProfileAgent_SettleInstantDtlListDnResult = new ObservableCollection<GetProfileAgent_SettleInstantDtlListResult>(_rpInstant.wLst.Where(w => w.wSetType == "AGENTDN"));
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rpInstant.msg);
                 }
             } catch (System.Exception) {
 
