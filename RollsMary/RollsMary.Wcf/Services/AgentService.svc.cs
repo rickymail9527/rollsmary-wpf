@@ -4204,6 +4204,23 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetProfileAgent_PointSetMstListRp GetProfileAgent_PointSetMstList(GetProfileAgent_PointSetMstListRt pRt) {
+            GetProfileAgent_PointSetMstListRp _rp = new GetProfileAgent_PointSetMstListRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetProfileAgent_PointSetMstList(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }
 
