@@ -29703,4 +29703,10 @@
   <data name="wLastNoticeDate" xml:space="preserve">
     <value>最後通報日期</value>
   </data>
+  <data name="txtConditionCash" xml:space="preserve">
+    <value>現金</value>
+  </data>
+  <data name="txtConditionMarker" xml:space="preserve">
+    <value>簽碼</value>
+  </data>
 </root>

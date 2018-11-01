@@ -55,8 +55,26 @@
                         </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wCageName}" Header="公司編號" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.global_txtCurrCode}"/>
-                        <GridViewColumn DisplayMemberBinding="{Binding wCash_MaxRate,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="即出&#x0a;佣金" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wMarker_MaxRate,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="積分" />
+                        <GridViewColumn Header="現金&#x0a;最高佔成" >
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding wCash_MaxRate,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"></TextBlock>
+                                        <TextBlock Text="%"></TextBlock>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="簽碼&#x0a;最高佔成" >
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding wMarker_MaxRate,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"></TextBlock>
+                                        <TextBlock Text="%"></TextBlock>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdDt,StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
                     </GridView>

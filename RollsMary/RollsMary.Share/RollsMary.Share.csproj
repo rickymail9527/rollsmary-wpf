@@ -162,6 +162,7 @@
     <Compile Include="Global\OptionLst\KPIDevelopmentRateLst.cs" />
     <Compile Include="Global\OptionLst\PaymentMethodOptLst.cs" />
     <Compile Include="Global\OptionLst\PointTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\ProfileAgentConditionOptLst.cs" />
     <Compile Include="Global\OptionLst\ProfileAgentIsSetOptLst.cs" />
     <Compile Include="Global\OptionLst\ProfileAgentMarkerGradeOptLst.cs" />
     <Compile Include="Global\OptionLst\ProfileAgentPointCashOptLst.cs" />

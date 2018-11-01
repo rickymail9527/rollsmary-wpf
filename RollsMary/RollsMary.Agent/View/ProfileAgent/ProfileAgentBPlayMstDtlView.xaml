@@ -39,7 +39,7 @@
             <b:ListViewEx.View>
                 <GridView>
                     <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
-                    <GridViewColumn Header="即出&#x0a;佣金">
+                    <GridViewColumn Header="現金&#x0a;最高佔成(%)">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBox
@@ -49,7 +49,7 @@
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
-                    <GridViewColumn Header="積分">
+                    <GridViewColumn Header="簽碼&#x0a;最高佔成(%)">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBox
