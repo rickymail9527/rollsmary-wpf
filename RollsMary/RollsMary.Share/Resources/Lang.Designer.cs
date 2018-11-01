@@ -25239,7 +25239,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 批額轉碼不達標.
+        ///   Looks up a localized string similar to 轉碼不達標.
         /// </summary>
         public static string txtCreditRollingRatioNonStd {
             get {
