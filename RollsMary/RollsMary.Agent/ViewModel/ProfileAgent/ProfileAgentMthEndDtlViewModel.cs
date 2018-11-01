@@ -65,7 +65,7 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             set { Set(() => ProfileAgent_PenaltySetDtlListResult, ref _ProfileAgent_PenaltySetDtlListResult, value); }
         }
 
-        private int _PointCash;
+        private int _PointCash = 50;
         public int PointCash {
             get { return _PointCash; }
             set { Set(() => PointCash, ref _PointCash, value); }
@@ -77,13 +77,13 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             set { Set(() => IsSpecialMarkerComm, ref _IsSpecialMarkerComm, value); }
         }
 
-        private decimal _RollingAmt;
+        private decimal _RollingAmt = 999;
         public decimal RollingAmt {
             get { return _RollingAmt; }
             set { Set(() => RollingAmt, ref _RollingAmt, value); }
         }
 
-        private string _MarkerGrade;
+        private string _MarkerGrade = "1";
         public string MarkerGrade {
             get { return _MarkerGrade; }
             set { Set(() => MarkerGrade, ref _MarkerGrade, value); }
