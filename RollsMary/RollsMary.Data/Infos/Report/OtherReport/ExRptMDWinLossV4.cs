@@ -6252,14 +6252,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Columns[2].Width = 5235;
             _ws.Columns[3].Width = 261;
             _ws.Columns[4].Width = 5235;
-            _ws.Columns[5].Width = 2617;
+            _ws.Columns[5].Width = 261;
             _ws.Columns[6].Width = 5235;
             _ws.Columns[7].Width = 261;
             _ws.Columns[8].Width = 5235;
             _ws.Columns[9].Width = 261;
             _ws.Columns[10].Width = 5235;
             _ws.Columns[11].Width = 261;
-            _ws.Columns[12].Width = 4581;
+            _ws.Columns[12].Width = 6937;
             _ws.Columns[13].Width = 261;
             _ws.Columns[14].Width = 4581;
             _ws.Columns[15].Width = 261;
