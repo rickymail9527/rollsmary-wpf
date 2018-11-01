@@ -123,6 +123,11 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             GridViewColumn _Col_wClass3_CommBase = new GridViewColumn { Header = "3級\r\n佣金", DisplayMemberBinding = new Binding("wClass3_CommBase") { StringFormat = ConstantString.STR_AMT_FORMAT } };
             GridViewColumn _Col_wClass3_PointBase = new GridViewColumn { Header = "積分", DisplayMemberBinding = new Binding("wClass3_PointBase") { StringFormat = ConstantString.STR_AMT_FORMAT } };
 
+            GridViewColumn _Col_wInstant_Comm_Adj = new GridViewColumn { Header = "即出\r\n佣金", DisplayMemberBinding = new Binding("wClass3_CommBase") { StringFormat = ConstantString.STR_AMT_FORMAT } };
+            GridViewColumn _Col_wInstant_Point_Adj = new GridViewColumn { Header = "積分", DisplayMemberBinding = new Binding("wClass3_PointBase") { StringFormat = ConstantString.STR_AMT_FORMAT } };
+
+            GridViewColumn _Col_wCash_MaxRate = new GridViewColumn { Header = "現金\r\n最高占成", DisplayMemberBinding = new Binding("wClass1_CommBase") { StringFormat = ConstantString.STR_AMT_FORMAT } };
+            GridViewColumn _Col_wMarker_MaxRate = new GridViewColumn { Header = "簽碼\r\n最高占成", DisplayMemberBinding = new Binding("wClass1_PointBase") { StringFormat = ConstantString.STR_AMT_FORMAT } };
             if (_pType == "MthEnd") {
                 _GridView.Columns.Add(_Col_wCageName);
                 _GridView.Columns.Add(_Col_wCurrCode);
@@ -132,20 +137,34 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
                 _GridView.Columns.Add(_Col_wClass2_PointBase);
                 _GridView.Columns.Add(_Col_wClass3_CommBase);
                 _GridView.Columns.Add(_Col_wClass3_PointBase);
+            } else if (_pType == "Instant") {
+                _GridView.Columns.Add(_Col_wCageName);
+                _GridView.Columns.Add(_Col_wCurrCode);
+                _GridView.Columns.Add(_Col_wClass1_CommBase);
+                _GridView.Columns.Add(_Col_wClass1_PointBase);
+                _GridView.Columns.Add(_Col_wClass2_CommBase);
+                _GridView.Columns.Add(_Col_wClass2_PointBase);
+                _GridView.Columns.Add(_Col_wClass3_CommBase);
+                _GridView.Columns.Add(_Col_wClass3_PointBase);
+                _GridView.Columns.Add(_Col_wInstant_Comm_Adj);
+                _GridView.Columns.Add(_Col_wInstant_Point_Adj);
+            } else if (_pType == "BPlay") {
+                _GridView.Columns.Add(_Col_wCageName);
+                _GridView.Columns.Add(_Col_wCurrCode);
+                _GridView.Columns.Add(_Col_wCash_MaxRate);
+                _GridView.Columns.Add(_Col_wMarker_MaxRate);
+            }
 
-                var _rp = await __repository.GetProfileAgent_MthEndMstList(new GetProfileAgent_MthEndMstListRt() { pSetType = "MTHEND", pRegionGrp = _pValue, pCompNo = 0, pCageCodeIn = "", pCurrCode = "" });
-                if (_rp.msg == "OK") {
-                    List<object> data = new List<object>(_rp.wLst);
-                    CreatePopup_List(new PopupListModel() {
-                        pView = _GridView,
-                        pDataSet = data,
-                        pTitle = Lang.txtDetailInfo
-                    });
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
-                }
+            var _rp = await __repository.GetProfileAgent_MthEndMstList(new GetProfileAgent_MthEndMstListRt() { pSetType = "MTHEND", pRegionGrp = _pValue, pCompNo = 0, pCageCodeIn = "", pCurrCode = "" });
+            if (_rp.msg == "OK") {
+                List<object> data = new List<object>(_rp.wLst);
+                CreatePopup_List(new PopupListModel() {
+                    pView = _GridView,
+                    pDataSet = data,
+                    pTitle = Lang.txtDetailInfo
+                });
             } else {
-
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
             }
         }
 
@@ -235,7 +254,7 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
 
                 //B佣
                 var _rpBPlay = await __repository.GetProfileAgent_BPlayDtlList(new GetProfileAgent_BPlayDtlListRt() { pSetType = "BPLAY", pAgentCodeIn = ParamIn.bAgentCodeIn });
-                if (_rpBPlay.msg=="OK") {
+                if (_rpBPlay.msg == "OK") {
                     ProfileAgent_BPlayDtlListResult = new ObservableCollection<GetProfileAgent_BPlayDtlListResult>(_rpBPlay.wLst);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rpBPlay.msg);

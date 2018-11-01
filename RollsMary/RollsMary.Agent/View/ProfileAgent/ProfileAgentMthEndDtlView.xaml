@@ -240,7 +240,7 @@
                                                     <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
                                                         <MouseBinding.CommandParameter>
                                                             <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                <Binding Source="InstantDtl" />
+                                                                <Binding Source="Instant" />
                                                                 <Binding Path="wRegionGrp" />
                                                             </MultiBinding>
                                                         </MouseBinding.CommandParameter>
@@ -335,7 +335,7 @@
                                                         <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
                                                             <MouseBinding.CommandParameter>
                                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                    <Binding Source="InstantDtl" />
+                                                                    <Binding Source="Instant" />
                                                                     <Binding Path="wRegionGrp" />
                                                                 </MultiBinding>
                                                             </MouseBinding.CommandParameter>
@@ -469,7 +469,7 @@
                                                     <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
                                                         <MouseBinding.CommandParameter>
                                                             <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                <Binding Source="MthEnd" />
+                                                                <Binding Source="BPlay" />
                                                                 <Binding Path="wRegionGrp" />
                                                             </MultiBinding>
                                                         </MouseBinding.CommandParameter>
