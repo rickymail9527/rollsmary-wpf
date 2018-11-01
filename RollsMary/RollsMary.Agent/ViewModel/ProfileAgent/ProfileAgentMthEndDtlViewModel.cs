@@ -56,7 +56,7 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
         private ObservableCollection<GetProfileAgent_BPlayDtlListResult> _ProfileAgent_BPlayDtlListResult;
         public ObservableCollection<GetProfileAgent_BPlayDtlListResult> ProfileAgent_BPlayDtlListResult {
             get { return _ProfileAgent_BPlayDtlListResult; }
-            set { Set(() => _ProfileAgent_BPlayDtlListResult, ref _ProfileAgent_BPlayDtlListResult, value); }
+            set { Set(() => ProfileAgent_BPlayDtlListResult, ref _ProfileAgent_BPlayDtlListResult, value); }
         }
 
         private int _PointCash;
