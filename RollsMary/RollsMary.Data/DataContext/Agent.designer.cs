@@ -1995,6 +1995,13 @@ namespace RollsMary.Data.DataContext.AgentContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSetType, pAgentCodeIn);
 			return ((ISingleResult<GetProfileAgent_BPlayDtlListResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetProfileAgent_PenaltySetDtlList")]
+		public ISingleResult<GetProfileAgent_PenaltySetDtlListResult> GetProfileAgent_PenaltySetDtlList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pSetType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSetType, pAgentCodeIn);
+			return ((ISingleResult<GetProfileAgent_PenaltySetDtlListResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetCustomerMergerResult
@@ -12604,7 +12611,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wIDCopy
 		{
 			get
@@ -27060,7 +27067,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wIDCopy
 		{
 			get
@@ -56294,7 +56301,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -57274,7 +57281,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -58254,7 +58261,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -63970,7 +63977,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -64320,7 +64327,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -65002,7 +65009,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -65354,7 +65361,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -65788,7 +65795,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -95008,6 +95015,230 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wMarker_Condition != value))
 				{
 					this._wMarker_Condition = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetProfileAgent_PenaltySetDtlListResult
+	{
+		
+		private string _wRegionGrp;
+		
+		private string _wGroupName;
+		
+		private string _wCurrCode;
+		
+		private System.Nullable<int> _wMthEnd_CreditDay;
+		
+		private System.Nullable<decimal> _wMthEnd_PenaltyRate;
+		
+		private System.Nullable<int> _wOther_CreditDay;
+		
+		private System.Nullable<decimal> _wOther_PenaltyRate;
+		
+		private System.Nullable<int> _wDnMthEnd_CreditDay;
+		
+		private System.Nullable<decimal> _wDnMthEnd_PenaltyRate;
+		
+		private System.Nullable<int> _wDnOther_CreditDay;
+		
+		private System.Nullable<decimal> _wDnOther_PenaltyRate;
+		
+		private string _wRmark;
+		
+		public GetProfileAgent_PenaltySetDtlListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionGrp", DbType="VarChar(15)")]
+		public string wRegionGrp
+		{
+			get
+			{
+				return this._wRegionGrp;
+			}
+			set
+			{
+				if ((this._wRegionGrp != value))
+				{
+					this._wRegionGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupName", DbType="NVarChar(20)")]
+		public string wGroupName
+		{
+			get
+			{
+				return this._wGroupName;
+			}
+			set
+			{
+				if ((this._wGroupName != value))
+				{
+					this._wGroupName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMthEnd_CreditDay", DbType="Int")]
+		public System.Nullable<int> wMthEnd_CreditDay
+		{
+			get
+			{
+				return this._wMthEnd_CreditDay;
+			}
+			set
+			{
+				if ((this._wMthEnd_CreditDay != value))
+				{
+					this._wMthEnd_CreditDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMthEnd_PenaltyRate", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wMthEnd_PenaltyRate
+		{
+			get
+			{
+				return this._wMthEnd_PenaltyRate;
+			}
+			set
+			{
+				if ((this._wMthEnd_PenaltyRate != value))
+				{
+					this._wMthEnd_PenaltyRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOther_CreditDay", DbType="Int")]
+		public System.Nullable<int> wOther_CreditDay
+		{
+			get
+			{
+				return this._wOther_CreditDay;
+			}
+			set
+			{
+				if ((this._wOther_CreditDay != value))
+				{
+					this._wOther_CreditDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOther_PenaltyRate", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wOther_PenaltyRate
+		{
+			get
+			{
+				return this._wOther_PenaltyRate;
+			}
+			set
+			{
+				if ((this._wOther_PenaltyRate != value))
+				{
+					this._wOther_PenaltyRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDnMthEnd_CreditDay", DbType="Int")]
+		public System.Nullable<int> wDnMthEnd_CreditDay
+		{
+			get
+			{
+				return this._wDnMthEnd_CreditDay;
+			}
+			set
+			{
+				if ((this._wDnMthEnd_CreditDay != value))
+				{
+					this._wDnMthEnd_CreditDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDnMthEnd_PenaltyRate", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wDnMthEnd_PenaltyRate
+		{
+			get
+			{
+				return this._wDnMthEnd_PenaltyRate;
+			}
+			set
+			{
+				if ((this._wDnMthEnd_PenaltyRate != value))
+				{
+					this._wDnMthEnd_PenaltyRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDnOther_CreditDay", DbType="Int")]
+		public System.Nullable<int> wDnOther_CreditDay
+		{
+			get
+			{
+				return this._wDnOther_CreditDay;
+			}
+			set
+			{
+				if ((this._wDnOther_CreditDay != value))
+				{
+					this._wDnOther_CreditDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDnOther_PenaltyRate", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wDnOther_PenaltyRate
+		{
+			get
+			{
+				return this._wDnOther_PenaltyRate;
+			}
+			set
+			{
+				if ((this._wDnOther_PenaltyRate != value))
+				{
+					this._wDnOther_PenaltyRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRmark", DbType="NVarChar(500)")]
+		public string wRmark
+		{
+			get
+			{
+				return this._wRmark;
+			}
+			set
+			{
+				if ((this._wRmark != value))
+				{
+					this._wRmark = value;
 				}
 			}
 		}

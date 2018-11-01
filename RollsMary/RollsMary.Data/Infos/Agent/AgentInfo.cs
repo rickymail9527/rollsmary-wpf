@@ -5049,5 +5049,21 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+        public List<GetProfileAgent_PenaltySetDtlListResult> GetProfileAgent_PenaltySetDtlList(GetProfileAgent_PenaltySetDtlListRt pRt, ref string pMsg) {
+            List<GetProfileAgent_PenaltySetDtlListResult> _rtn = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetProfileAgent_PenaltySetDtlList(pRt.pSetType, pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

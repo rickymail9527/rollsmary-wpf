@@ -7184,4 +7184,22 @@
       <Column Name="wMarker_Condition" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetProfileAgent_PenaltySetDtlList" Method="GetProfileAgent_PenaltySetDtlList">
+    <Parameter Name="pSetType" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetProfileAgent_PenaltySetDtlListResult">
+      <Column Name="wRegionGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wGroupName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wMthEnd_CreditDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMthEnd_PenaltyRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOther_CreditDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wOther_PenaltyRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wDnMthEnd_CreditDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDnMthEnd_PenaltyRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wDnOther_CreditDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDnOther_PenaltyRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRmark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

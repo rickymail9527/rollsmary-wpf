@@ -3311,5 +3311,17 @@ namespace RollsMary.Agent.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetProfileAgent_PenaltySetDtlListRp> GetProfileAgent_PenaltySetDtlList(GetProfileAgent_PenaltySetDtlListRt pRt) {
+            GetProfileAgent_PenaltySetDtlListRp _rtn = new GetProfileAgent_PenaltySetDtlListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetProfileAgent_PenaltySetDtlListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }
