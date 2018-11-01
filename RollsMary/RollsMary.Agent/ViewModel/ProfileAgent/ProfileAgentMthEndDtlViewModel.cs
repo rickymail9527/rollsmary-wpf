@@ -59,6 +59,12 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
             set { Set(() => ProfileAgent_BPlayDtlListResult, ref _ProfileAgent_BPlayDtlListResult, value); }
         }
 
+        private ObservableCollection<GetProfileAgent_PenaltySetDtlListResult> _ProfileAgent_PenaltySetDtlListResult;
+        public ObservableCollection<GetProfileAgent_PenaltySetDtlListResult> ProfileAgent_PenaltySetDtlListResult {
+            get { return _ProfileAgent_PenaltySetDtlListResult; }
+            set { Set(() => ProfileAgent_PenaltySetDtlListResult, ref _ProfileAgent_PenaltySetDtlListResult, value); }
+        }
+
         private int _PointCash;
         public int PointCash {
             get { return _PointCash; }
@@ -217,11 +223,12 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rpMthEnd.msg);
                 }
 
-                var _rpMthEndDtlList = await __repository.GetProfileAgent_PointSetDtlList(new GetProfileAgent_PointSetDtlListRt() { pAgentCodeIn = ParamIn.bAgentCodeIn });
-                if (_rpMthEndDtlList.msg == "OK") {
-                    ProfileAgent_PointSetDtlListResult = new ObservableCollection<GetProfileAgent_PointSetDtlListResult>(_rpMthEndDtlList.wLst);
+                //積分期限
+                var _rpPointSetDtl = await __repository.GetProfileAgent_PointSetDtlList(new GetProfileAgent_PointSetDtlListRt() { pAgentCodeIn = ParamIn.bAgentCodeIn });
+                if (_rpPointSetDtl.msg == "OK") {
+                    ProfileAgent_PointSetDtlListResult = new ObservableCollection<GetProfileAgent_PointSetDtlListResult>(_rpPointSetDtl.wLst);
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rpMthEndDtlList.msg);
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rpPointSetDtl.msg);
                 }
 
                 //即出條件
@@ -235,10 +242,18 @@ namespace RollsMary.Agent.ViewModel.ProfileAgent {
 
                 //B佣
                 var _rpBPlay = await __repository.GetProfileAgent_BPlayDtlList(new GetProfileAgent_BPlayDtlListRt() { pSetType = "BPLAY", pAgentCodeIn = ParamIn.bAgentCodeIn });
-                if (_rpBPlay.msg=="OK") {
+                if (_rpBPlay.msg == "OK") {
                     ProfileAgent_BPlayDtlListResult = new ObservableCollection<GetProfileAgent_BPlayDtlListResult>(_rpBPlay.wLst);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rpBPlay.msg);
+                }
+
+                //罚息设定
+                var _rpPenaltySetDtl = await __repository.GetProfileAgent_PenaltySetDtlList(new GetProfileAgent_PenaltySetDtlListRt() { pSetType = "PENALTYSET", pAgentCodeIn = ParamIn.bAgentCodeIn });
+                if (_rpPenaltySetDtl.msg == "OK") {
+                    ProfileAgent_PenaltySetDtlListResult = new ObservableCollection<GetProfileAgent_PenaltySetDtlListResult>(_rpPenaltySetDtl.wLst);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rpPenaltySetDtl.msg);
                 }
             } catch (System.Exception) {
 

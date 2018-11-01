@@ -21332,6 +21332,39 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetProfileAgent_PenaltySetDtlListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetProfileAgent_PenaltySetDtlListRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pSetTypeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pSetType {
+            get {
+                return this.pSetTypeField;
+            }
+            set {
+                this.pSetTypeField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummary_PermitRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
     public partial class GetAgentSummary_PermitRt : RollsMary.Base.BaseService.BaseListRt {
@@ -56596,6 +56629,247 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wRegionSetNameField, value) != true)) {
                     this.wRegionSetNameField = value;
                     this.RaisePropertyChanged("wRegionSetName");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetProfileAgent_PenaltySetDtlListRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetProfileAgent_PenaltySetDtlListRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Agent.AgentService.GetProfileAgent_PenaltySetDtlListResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Agent.AgentService.GetProfileAgent_PenaltySetDtlListResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetProfileAgent_PenaltySetDtlListResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.AgentContext")]
+    [System.SerializableAttribute()]
+    public partial class GetProfileAgent_PenaltySetDtlListResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wDnMthEnd_CreditDayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wDnMthEnd_PenaltyRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wDnOther_CreditDayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wDnOther_PenaltyRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGroupNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wMthEnd_CreditDayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wMthEnd_PenaltyRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wOther_CreditDayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wOther_PenaltyRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRegionGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRmarkField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCurrCode {
+            get {
+                return this.wCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
+                    this.wCurrCodeField = value;
+                    this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wDnMthEnd_CreditDay {
+            get {
+                return this.wDnMthEnd_CreditDayField;
+            }
+            set {
+                if ((this.wDnMthEnd_CreditDayField.Equals(value) != true)) {
+                    this.wDnMthEnd_CreditDayField = value;
+                    this.RaisePropertyChanged("wDnMthEnd_CreditDay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wDnMthEnd_PenaltyRate {
+            get {
+                return this.wDnMthEnd_PenaltyRateField;
+            }
+            set {
+                if ((this.wDnMthEnd_PenaltyRateField.Equals(value) != true)) {
+                    this.wDnMthEnd_PenaltyRateField = value;
+                    this.RaisePropertyChanged("wDnMthEnd_PenaltyRate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wDnOther_CreditDay {
+            get {
+                return this.wDnOther_CreditDayField;
+            }
+            set {
+                if ((this.wDnOther_CreditDayField.Equals(value) != true)) {
+                    this.wDnOther_CreditDayField = value;
+                    this.RaisePropertyChanged("wDnOther_CreditDay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wDnOther_PenaltyRate {
+            get {
+                return this.wDnOther_PenaltyRateField;
+            }
+            set {
+                if ((this.wDnOther_PenaltyRateField.Equals(value) != true)) {
+                    this.wDnOther_PenaltyRateField = value;
+                    this.RaisePropertyChanged("wDnOther_PenaltyRate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGroupName {
+            get {
+                return this.wGroupNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGroupNameField, value) != true)) {
+                    this.wGroupNameField = value;
+                    this.RaisePropertyChanged("wGroupName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wMthEnd_CreditDay {
+            get {
+                return this.wMthEnd_CreditDayField;
+            }
+            set {
+                if ((this.wMthEnd_CreditDayField.Equals(value) != true)) {
+                    this.wMthEnd_CreditDayField = value;
+                    this.RaisePropertyChanged("wMthEnd_CreditDay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wMthEnd_PenaltyRate {
+            get {
+                return this.wMthEnd_PenaltyRateField;
+            }
+            set {
+                if ((this.wMthEnd_PenaltyRateField.Equals(value) != true)) {
+                    this.wMthEnd_PenaltyRateField = value;
+                    this.RaisePropertyChanged("wMthEnd_PenaltyRate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wOther_CreditDay {
+            get {
+                return this.wOther_CreditDayField;
+            }
+            set {
+                if ((this.wOther_CreditDayField.Equals(value) != true)) {
+                    this.wOther_CreditDayField = value;
+                    this.RaisePropertyChanged("wOther_CreditDay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wOther_PenaltyRate {
+            get {
+                return this.wOther_PenaltyRateField;
+            }
+            set {
+                if ((this.wOther_PenaltyRateField.Equals(value) != true)) {
+                    this.wOther_PenaltyRateField = value;
+                    this.RaisePropertyChanged("wOther_PenaltyRate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRegionGrp {
+            get {
+                return this.wRegionGrpField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRegionGrpField, value) != true)) {
+                    this.wRegionGrpField = value;
+                    this.RaisePropertyChanged("wRegionGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRmark {
+            get {
+                return this.wRmarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRmarkField, value) != true)) {
+                    this.wRmarkField = value;
+                    this.RaisePropertyChanged("wRmark");
                 }
             }
         }
@@ -101816,6 +102090,12 @@ namespace RollsMary.Agent.AgentService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetProfileAgent_BPlayDtlList", ReplyAction="http://tempuri.org/IAgentService/GetProfileAgent_BPlayDtlListResponse")]
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetProfileAgent_BPlayDtlListRp> GetProfileAgent_BPlayDtlListAsync(RollsMary.Agent.AgentService.GetProfileAgent_BPlayDtlListRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetProfileAgent_PenaltySetDtlList", ReplyAction="http://tempuri.org/IAgentService/GetProfileAgent_PenaltySetDtlListResponse")]
+        RollsMary.Agent.AgentService.GetProfileAgent_PenaltySetDtlListRp GetProfileAgent_PenaltySetDtlList(RollsMary.Agent.AgentService.GetProfileAgent_PenaltySetDtlListRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetProfileAgent_PenaltySetDtlList", ReplyAction="http://tempuri.org/IAgentService/GetProfileAgent_PenaltySetDtlListResponse")]
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetProfileAgent_PenaltySetDtlListRp> GetProfileAgent_PenaltySetDtlListAsync(RollsMary.Agent.AgentService.GetProfileAgent_PenaltySetDtlListRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentSummary_Permit", ReplyAction="http://tempuri.org/IAgentService/GetAgentSummary_PermitResponse")]
         RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt);
         
@@ -103448,6 +103728,14 @@ namespace RollsMary.Agent.AgentService {
         
         public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetProfileAgent_BPlayDtlListRp> GetProfileAgent_BPlayDtlListAsync(RollsMary.Agent.AgentService.GetProfileAgent_BPlayDtlListRt pRt) {
             return base.Channel.GetProfileAgent_BPlayDtlListAsync(pRt);
+        }
+        
+        public RollsMary.Agent.AgentService.GetProfileAgent_PenaltySetDtlListRp GetProfileAgent_PenaltySetDtlList(RollsMary.Agent.AgentService.GetProfileAgent_PenaltySetDtlListRt pRt) {
+            return base.Channel.GetProfileAgent_PenaltySetDtlList(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetProfileAgent_PenaltySetDtlListRp> GetProfileAgent_PenaltySetDtlListAsync(RollsMary.Agent.AgentService.GetProfileAgent_PenaltySetDtlListRt pRt) {
+            return base.Channel.GetProfileAgent_PenaltySetDtlListAsync(pRt);
         }
         
         public RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt) {
