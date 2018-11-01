@@ -8,7 +8,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
         static ProfileAgentRateStatusOptLst() {
             _lst.Add(new Option() { Key = "DEFAULT", Title = Lang.txtRateStatusDefault });
-
+            _lst.Add(new Option() { Key = "-", Title = "-" });
         }
 
         public static List<Option> Options {
