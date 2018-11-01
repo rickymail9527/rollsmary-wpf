@@ -29502,4 +29502,10 @@
   <data name="typePROFILEAGENTPOINTSETMSTLST_Core" xml:space="preserve">
     <value>積分期限設定管理</value>
   </data>
+  <data name="txtConditionCash" xml:space="preserve">
+    <value>現金</value>
+  </data>
+  <data name="txtConditionMarker" xml:space="preserve">
+    <value>簽碼</value>
+  </data>
 </root>
