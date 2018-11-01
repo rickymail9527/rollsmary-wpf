@@ -1583,27 +1583,6 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
-  <Function Name="spq.GetComplexCommSummary" Method="GetComplexCommSummary">
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pUserLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pAgentCName" Type="System.String" DbType="NVarChar(30)" />
-    <Parameter Name="pPaidCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPaidDateFrom" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pPaidDateTo" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pShowType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pIsTryRun" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="GetComplexCommSummaryResult">
-      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wLocationName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wCurrCodeCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wPaidComm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetDefaultInstantCardByAgentCodeIn" Method="GetDefaultInstantCardByAgentCodeIn">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetDefaultInstantCardByAgentCodeInResult">
@@ -5126,6 +5105,27 @@
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetComplexCommSummary" Method="GetComplexCommSummary">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pUserLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pPaidCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPaidDateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pPaidDateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pShowType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pIsTryRun" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetComplexCommSummaryResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(25)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wLocationName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCurrCodeCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wPaidComm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

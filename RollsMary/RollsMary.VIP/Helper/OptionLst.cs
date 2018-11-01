@@ -1,5 +1,4 @@
 ﻿using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -24,7 +23,9 @@ namespace RollsMary.VIP.Helper {
         }
 
         public static ReadOnlyCollection<Option> LoadAuthIdentity(bool pEmptyOption = false) {
-            var _lst = new List<Option> (RollsMary.Share.Global.OptionLst.AuthIdentityLst.Options);
+            var _lst = new List<Option>(RollsMary.Share.Global.OptionLst.AuthIdentityLst.Options);
+
+            _lst.Insert(0, new Option { Key = "RM_AGENT", Title = Lang.txtRM_AgentCode });
 
             if (pEmptyOption)
                 _lst.Insert(0, new Option { Key = string.Empty, Title = string.Empty });

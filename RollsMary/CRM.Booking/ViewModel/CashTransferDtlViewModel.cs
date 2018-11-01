@@ -63,6 +63,7 @@ namespace CRM.Booking.ViewModel {
         private IBookingRepository __repository;
         private string __nonceGuid = Guid.NewGuid().ToString();
         private string __CustomerRID = "";
+        private string __LoginCurrCd = "";
         private bool AmountLock = false;
         private bool IsStoreCard = false; //Check if Store Card then unlock Checking --如果公司內部卡, 需要顯示相同場館ONLY
         private bool IsStoreNegative = false;
@@ -174,8 +175,16 @@ namespace CRM.Booking.ViewModel {
                 if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
                     IsShowCashTransfer = value;
 
-                    if (UcAmountVM_To != null && UcAmountVM_To.wAmount_Win > 0) {
-                        UcAmountVM_To.wAmount_Win = 0;
+                    if (UcAmountVM_To != null) {
+                        if (UcAmountVM_To.wAmount_Win > 0)
+                            UcAmountVM_To.wAmount_Win = 0;
+
+                        if (!string.IsNullOrEmpty(__LoginCurrCd) && UcAmountVM_To.CurrCodeResult?.FirstOrDefault(obj => obj.wCurrCode == __LoginCurrCd) != null) {
+                            UcAmountVM_To.wCurrCode = __LoginCurrCd;
+                        } else {
+                            UcAmountVM_To.wCurrCode = "HKD";
+                        }
+
                     }
                     if (UcCustomerVM != null) {
                         UcCustomerVM.wCustCName = string.Empty;
@@ -186,7 +195,12 @@ namespace CRM.Booking.ViewModel {
                             UcAmountVM.wAmount_Win = 0;
                         if (UcAmountVM.wAmount > 0)
                             UcAmountVM.wAmount = 0;
-                        UcAmountVM.wCurrCode = "";
+
+                        if (!string.IsNullOrEmpty(__LoginCurrCd) && UcAmountVM.CurrCodeResult?.FirstOrDefault(obj => obj.wCurrCode == __LoginCurrCd) != null) {
+                            UcAmountVM.wCurrCode = __LoginCurrCd;
+                        } else {
+                            UcAmountVM.wCurrCode = "HKD";
+                        }
                     }
                     if (CashTransferResultData != null && !string.IsNullOrEmpty(CashTransferResultData.wRemark)) {
                         CashTransferResultData.wRemark = CashTransferResultData.wRefNo;
@@ -739,8 +753,8 @@ namespace CRM.Booking.ViewModel {
             } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
                 _isFirstLoad = true;
                 IsEnable = true;
-                UcAmountVM.wCurrCode = "";
                 TransferGuid = GenGuid("CTC");
+                __LoginCurrCd = SysInfo.mServiceCounter.Where(obj => obj.RowID == LoginInfo.wServiceCounterRid).Select(obj => obj.wCurrCode).FirstOrDefault();
                 CashTransferResultData.wCrtDt = DateTime.Now;
                 CashTransferResultData.wRefNo = __repository.GetCashTransferRefNo();
                 CashTransferResultData.wRemark = string.IsNullOrEmpty(CashTransferResultData.wRefNo) ? CashTransferResultData.wRemark : string.Concat(CashTransferResultData.wRefNo, "\r\n", CashTransferResultData.wRemark);

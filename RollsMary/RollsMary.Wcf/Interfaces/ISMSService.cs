@@ -53,10 +53,15 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetMonthlyInterest_MissingSMS")]
         void GetMonthlyInterest_MissingSMS(GetMonthlyInterest_MissingSMSRt pRt);
-		
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetTransferSMSCRM")]
         SetTransferSMSRp SetTransferSMSCRM(SetTransferSMSCRMRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetSMSRecovery")]
+        string SetSMSRecovery(SetSMSRecoveryRt pRt);
     }
 }

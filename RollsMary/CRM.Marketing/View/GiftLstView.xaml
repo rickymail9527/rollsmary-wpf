@@ -77,6 +77,7 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wSubType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='GIFT_SUB_TYPE'}" Header="{x:Static lang:Lang.wSubType}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.wCurrCode}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmount}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCost}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wReasonCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='GIFT_REASON'}" Header="{x:Static lang:Lang.txtGiftReason}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wIsReceived}">
                                 <GridViewColumn.CellTemplate>

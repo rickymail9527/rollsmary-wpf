@@ -60,6 +60,8 @@ namespace RollsMary.Master.ViewModel {
 
                 SimpleIoc.Default.Register<CurrencyRateLstBatchViewModel>();
                 SimpleIoc.Default.Register<CompanyGPSViewModel>();
+
+                SimpleIoc.Default.Register<SMSRecoveryLstViewModel>();
             } else {
                 SimpleIoc.Default.Register<Master.Service.IMasterRepository, Master.Service.MasterRepository>();
                 SimpleIoc.Default.Register<AgentCategoryDtlViewModel>();
@@ -111,6 +113,8 @@ namespace RollsMary.Master.ViewModel {
 
                 SimpleIoc.Default.Register<CurrencyRateLstBatchViewModel>();
                 SimpleIoc.Default.Register<CompanyGPSViewModel>();
+
+                SimpleIoc.Default.Register<SMSRecoveryLstViewModel>();
             }
 
         }
@@ -443,6 +447,13 @@ namespace RollsMary.Master.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        public static SMSRecoveryLstViewModel SMSRecoveryLst(string pKey) {
+            string _key = Func.Get_RealKey<SMSRecoveryLstViewModel>(pKey);
+            SMSRecoveryLstViewModel _vm = ServiceLocator.Current.GetInstance<SMSRecoveryLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Master.Service.IMasterRepository>();
             SimpleIoc.Default.Unregister<AgentCategoryDtlViewModel>();
@@ -489,6 +500,7 @@ namespace RollsMary.Master.ViewModel {
             SimpleIoc.Default.Register<CurrencyRateLstBatchViewModel>();
             SimpleIoc.Default.Unregister<CompanyGPSViewModel>();
 
+            SimpleIoc.Default.Unregister<SMSRecoveryLstViewModel>();
         }
     }
 }

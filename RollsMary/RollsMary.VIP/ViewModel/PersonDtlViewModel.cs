@@ -327,9 +327,9 @@ namespace RollsMary.VIP.ViewModel {
                     this.UcAgentVM.IncludeTerminate = string.Empty;
                 }
 
-                // 把關係中的不適用T掉
-                var _lst = this.RelationshipLst.Where(item => item.Key != "000").ToList();
-                this.RelationshipLst = new ReadOnlyCollection<Option>(_lst);
+                // 把關係中的[本人]T掉
+                //var _lst = this.RelationshipLst.Where(item => item.Key != "000").ToList();
+                //this.RelationshipLst = new ReadOnlyCollection<Option>(_lst);
 
             } else if (ParamIn.bActionType == ActionType.UPDATE) {
                 var _result = ParamIn.bData as GetVIPPersonLstResult;
@@ -694,12 +694,12 @@ namespace RollsMary.VIP.ViewModel {
                 this.AuthorizerLst = new ReadOnlyCollection<Option>(_lst);
             }
 
-            // 關係（普通客戶沒有【不適用】選擇）
-            if (result.wRelationship != "000") {
-                var _lst = this.RelationshipLst.Where(item => item.Key != "000").ToList();
+            // 關係（普通客戶沒有【本人】選擇）
+            //if (result.wRelationship != "000") {
+            //    var _lst = this.RelationshipLst.Where(item => item.Key != "000").ToList();
 
-                this.RelationshipLst = new ReadOnlyCollection<Option>(_lst);
-            }
+            //    this.RelationshipLst = new ReadOnlyCollection<Option>(_lst);
+            //}
 
             this.__vipPersonRid = result.RowID;
             this.PersonName = result.wPersonName;

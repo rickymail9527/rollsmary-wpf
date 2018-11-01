@@ -174,7 +174,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             tbEXTRACOMM_COMM_TWD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_COMM" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             tbEXTRACOMM_COMM_USD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_COMM" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
 
-            tbTotalExtraCommHKD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_ALL_TOTAL").Sum(s => s.wAmountHKD ?? 0);
+            tbTotalExtraCommHKD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_COMM").Sum(s => s.wAmountHKD ?? 0);
 
             if (__DataList.Where(w => w.wDataType == "DrinkToCash" && w.wAmount > 0).Any()) {
                 if (__LangCode == "en-GB") {
