@@ -7813,6 +7813,9 @@ namespace CRM.Booking.BookingService {
         private string wFlightTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsDestinationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsReturnField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -8033,6 +8036,19 @@ namespace CRM.Booking.BookingService {
                 if ((object.ReferenceEquals(this.wFlightTypeField, value) != true)) {
                     this.wFlightTypeField = value;
                     this.RaisePropertyChanged("wFlightType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsDestination {
+            get {
+                return this.wIsDestinationField;
+            }
+            set {
+                if ((this.wIsDestinationField.Equals(value) != true)) {
+                    this.wIsDestinationField = value;
+                    this.RaisePropertyChanged("wIsDestination");
                 }
             }
         }
@@ -24472,6 +24488,9 @@ namespace CRM.Booking.BookingService {
         private long wDepartureAirportRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsDestinationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsReturnField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -24638,6 +24657,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.wDepartureAirportRidField.Equals(value) != true)) {
                     this.wDepartureAirportRidField = value;
                     this.RaisePropertyChanged("wDepartureAirportRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsDestination {
+            get {
+                return this.wIsDestinationField;
+            }
+            set {
+                if ((this.wIsDestinationField.Equals(value) != true)) {
+                    this.wIsDestinationField = value;
+                    this.RaisePropertyChanged("wIsDestination");
                 }
             }
         }
@@ -77964,6 +77996,9 @@ namespace CRM.Booking.BookingService {
         private long wDepartureAirportRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsDestinationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsReturnField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -78117,6 +78152,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.wDepartureAirportRidField.Equals(value) != true)) {
                     this.wDepartureAirportRidField = value;
                     this.RaisePropertyChanged("wDepartureAirportRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsDestination {
+            get {
+                return this.wIsDestinationField;
+            }
+            set {
+                if ((this.wIsDestinationField.Equals(value) != true)) {
+                    this.wIsDestinationField = value;
+                    this.RaisePropertyChanged("wIsDestination");
                 }
             }
         }

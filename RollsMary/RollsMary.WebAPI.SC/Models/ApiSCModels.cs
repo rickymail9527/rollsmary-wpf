@@ -740,6 +740,21 @@ public class TelInfo {
     public string wTel { get; set; }
 }
 
+public class BTMSubmitExpenseRt {
+
+    public string wAgentCodeIn { get; set; }
+    public string wRequestAgentCodeIn { get; set; }
+
+    public EXP_TYPE wType { get; set; }
+
+    public string wCurrCode { get; set; }
+    public Decimal wExpenseAmount { get; set; }
+
+    public string wRemark { get; set; }
+    public string wExpLocation { get; set; }
+    public string wCardCodeIn { get; set; }
+}
+
 public enum EXP_TYPE {
     LIMO,
     HOTEL,
@@ -753,7 +768,9 @@ public enum EXP_TYPE {
     LEADING,
     PICKUP,
     TOUR_GUIDE,
-    VISA
+    VISA,
+    I,
+    O
 }
 
 public enum EXP_CATEGORY {
@@ -769,4 +786,10 @@ public enum OPERATION {
     INSERT,
     UPDATE,
     REFUND
+}
+
+public class BTMInfoSuccessRt {
+    public string deviceId { get; set; }
+    public long requestId { get; set; }
+    public string token { get; set; }
 }

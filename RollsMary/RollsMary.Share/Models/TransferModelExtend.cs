@@ -5,6 +5,8 @@
         /// Transfer Detail
         /// </summary>
         public EasybetDataModel wEasybetData { get; set; }
+
+        public long wTelebetWalletRowID { get; set; }
     }
 
     public class EasybetDataModel {

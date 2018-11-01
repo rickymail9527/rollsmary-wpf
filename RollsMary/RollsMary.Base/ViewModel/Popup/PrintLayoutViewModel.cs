@@ -64,6 +64,10 @@ namespace RollsMary.Base.ViewModel.Popup {
                 PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/chipDepositWynn.jpg")));
                 Width = 804;
                 Height = 502;
+            } else if (Msg.wTableName == "Marker_Cage") {//2018-10-22 OP#21891 星際場館Marker單更改
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_Cage.png")));
+                Width = 680;
+                Height = 394;
             }
         }
 

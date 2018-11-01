@@ -312,11 +312,23 @@ namespace RollsMary.Settlement.Service {
             }
         }
 
-        public async Task<GetSettleItemDrinkSetLstRp> GetSettleItemDrinkSetLst(GetSettleItemDrinkSetLstRt pRt) {
+        public async Task<GetSettleItemDrinkSetLstRp> GetSettleItemDrinkSetLstAsync(GetSettleItemDrinkSetLstRt pRt) {
             GetSettleItemDrinkSetLstRp _rtnList = new GetSettleItemDrinkSetLstRp();
             using (var _client = CreateClient()) {
                 try {
                     _rtnList = await _client.GetSettleItemDrinkSetLstAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
+
+        public GetSettleItemDrinkSetLstRp GetSettleItemDrinkSetLst(GetSettleItemDrinkSetLstRt pRt) {
+            GetSettleItemDrinkSetLstRp _rtnList = new GetSettleItemDrinkSetLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = _client.GetSettleItemDrinkSetLst(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }

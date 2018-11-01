@@ -33,6 +33,6 @@ namespace RollsMary.Share.Models.SMS {
         public decimal wRealAmount { get; set; }
 
         public string wWalletTotalBalStr { get; set; }
-
+        public string wRatioStr { get; set; }
     }
 }

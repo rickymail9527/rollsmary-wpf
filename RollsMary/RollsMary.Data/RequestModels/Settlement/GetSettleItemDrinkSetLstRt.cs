@@ -16,5 +16,8 @@ namespace RollsMary.Data.RequestModels.Settlement {
 
         [DataMember]
         public string pLineGrp { get; set; }
+
+        [DataMember]
+        public string pIsDefault { get; set; }
     }
 }

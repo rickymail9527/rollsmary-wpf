@@ -1656,6 +1656,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetSMSRecoveryRp GetSMSRecovery(GetSMSRecoveryRt pRt) {
+            GetSMSRecoveryRp _rp = new GetSMSRecoveryRp();
+            string _msg = string.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetSMSRecovery(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         #region 場館GPS
         public GetCompanyGPSLstRp GetCompanyGPSLst(GetCompanyGPSLstRt pRt) {
             GetCompanyGPSLstRp _rp = new GetCompanyGPSLstRp();
@@ -1673,7 +1690,6 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
-
         #endregion
 
 

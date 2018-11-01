@@ -69,6 +69,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public JsonResult<CheckAccessRightByUserRp> CheckAccessRightByUser([FromBody] CheckAccessRightByUserRt pRt) {
             CheckAccessRightByUserRp _rp = new CheckAccessRightByUserRp();
 
+            string _msg = "";
+            int? _errCode = 0;
             if (string.IsNullOrEmpty(pRt.pUserID)) {
                 _rp.wCode = 1000;
                 _rp.wSuccess = false;
@@ -78,15 +80,32 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rp.wResult = new AccessRightByUserRpDataModel();
                     _rp.wResult.wAccessList = new List<AccessRightByUserRtDataModel>();
                     _rp.wResult.wdenyList = new List<AccessRightByUserRtDataModel>();
+                    List<AccessRightByUserRtDataModel> _denyList = new List<AccessRightByUserRtDataModel>();
+                    List<AccessRightByUserRtDataModel> _accessList = new List<AccessRightByUserRtDataModel>();
 
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
+                        XElement pXMLAgentCodeIn = null;
+                        string _pXMLAgentCodeInStr = Transform.ToXML<AccessRightByUserRtDataModel>(pRt.pCheckAgentList).InnerXml;
+                        pXMLAgentCodeIn = XElement.Parse(_pXMLAgentCodeInStr);
+
+                        List<SUNMD_CheckAccessRightByUserResult> _lst = _dc.SUNMD_CheckAccessRightByUser(pRt.pUserID, pXMLAgentCodeIn, ref _errCode, ref _msg).ToList();
+                        foreach (var item in _lst) {
+                            if (item.wHasAccessRight == "Y") {
+                                _accessList.Add(new AccessRightByUserRtDataModel { wAgentCodeIn = item.wAgentCodeIn });
+                            } else {
+                                _denyList.Add(new AccessRightByUserRtDataModel { wAgentCodeIn = item.wAgentCodeIn });
+                            }
+                        }
+                    }
                     if (pRt.pCheckAgentList.Any()) {
                         // Temp set all agent is allow access.
-                        _rp.wResult.wAccessList = pRt.pCheckAgentList;
+                        _rp.wResult.wdenyList = _denyList;
+                        _rp.wResult.wAccessList = _accessList;
 
                     }
-                    _rp.wCode = 0;
+                    _rp.wCode = _errCode ?? 0;
                     _rp.wSuccess = true;
-                    _rp.wMessage = "";
+                    _rp.wMessage = _msg;
 
                 } catch (Exception _ex) {
                     _rp.wCode = 999;

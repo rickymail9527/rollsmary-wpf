@@ -97,5 +97,7 @@ namespace RollsMary.Share.Models.SMS {
         public bool pResend { get; set; }
 
         public SMSIOURejectModel pSMSIOURejectModel { get; set; }
+
+        public SMSRecoveryModel pSMSRecoveryModel { get; set; }
     }
 }

@@ -28150,13 +28150,13 @@
     <value>舊曆</value>
   </data>
   <data name="txtBirthday" xml:space="preserve">
-    <value>慶生日期</value>
+    <value>真實生日日期</value>
   </data>
   <data name="txtBirthdayMonth" xml:space="preserve">
-    <value>慶生月份</value>
+    <value>真實生日月份</value>
   </data>
   <data name="txtBirthdayYearMonth" xml:space="preserve">
-    <value>慶生年月</value>
+    <value>真實生日年月</value>
   </data>
   <data name="txtAgentFollowTeam" xml:space="preserve">
     <value>組別</value>
@@ -29321,13 +29321,19 @@
     <value>未到期</value>
   </data>
   <data name="txtExpireSpecialComm" xml:space="preserve">
-    <value>前佣金差額(公司)</value>
+    <value>過期佣金差額</value>
   </data>
   <data name="txtBfSpecialComm" xml:space="preserve">
     <value>前佣金差額</value>
   </data>
   <data name="txtHoldSpecialComm" xml:space="preserve">
     <value>保留佣金差額</value>
+  </data>
+  <data name="typeSMSRECOVERYLST_Core" xml:space="preserve">
+    <value>SMS恢復及重發</value>
+  </data>
+  <data name="txtIsRecovered" xml:space="preserve">
+    <value>已恢復</value>
   </data>
   <data name="txtNoPermission" xml:space="preserve">
     <value>沒有權限</value>
@@ -29378,7 +29384,61 @@
     <value>確定更改提貨方式，將移除已提取的產品記錄</value>
   </data>
   <data name="txtCreditRollingRatioNonStd" xml:space="preserve">
-    <value>批額轉碼不達標</value>
+    <value>轉碼不達標</value>
+  </data>
+  <data name="txtDestination" xml:space="preserve">
+    <value>最終目的地</value>
+  </data>
+  <data name="txtRM_AgentCode" xml:space="preserve">
+    <value>戶口</value>
+  </data>
+  <data name="txtGoogleTranslate" xml:space="preserve">
+    <value>Google Translate</value>
+  </data>
+  <data name="txtIncludeSecLine" xml:space="preserve">
+    <value>包下線連二線</value>
+  </data>
+  <data name="txtDefaultCommRateSet_C" xml:space="preserve">
+    <value>(現金)佣金預設值</value>
+  </data>
+  <data name="txtDefaultCommRateSet_CI" xml:space="preserve">
+    <value>(公司IOU)佣金預設值</value>
+  </data>
+  <data name="txtDefaultCommRateSet_I" xml:space="preserve">
+    <value>(IOU)佣金預設值</value>
+  </data>
+  <data name="txtDefaultCommRateSet_MI" xml:space="preserve">
+    <value>(月息)佣金預設值</value>
+  </data>
+  <data name="txtDefaultCommRateSet_S" xml:space="preserve">
+    <value>(股東)佣金預設值</value>
+  </data>
+  <data name="txtDefaultPointSet_C" xml:space="preserve">
+    <value>(現金)積分預設值</value>
+  </data>
+  <data name="txtDefaultPointSet_CI" xml:space="preserve">
+    <value>(公司IOU)積分預設值</value>
+  </data>
+  <data name="txtDefaultPointSet_I" xml:space="preserve">
+    <value>(IOU)積分預設值</value>
+  </data>
+  <data name="txtDefaultPointSet_MI" xml:space="preserve">
+    <value>(月息)積分預設值</value>
+  </data>
+  <data name="txtDefaultPointSet_S" xml:space="preserve">
+    <value>(股東)積分預設值</value>
+  </data>
+  <data name="txtTelebetWalletReset" xml:space="preserve">
+    <value>清空錢包</value>
+  </data>
+  <data name="txtBfExpireSpecialComm" xml:space="preserve">
+    <value>前過期佣金差額</value>
+  </data>
+  <data name="global_txtExpireSpecCommission" xml:space="preserve">
+    <value>本月過期佣金差額</value>
+  </data>
+  <data name="global_txtHoldSpecCommission" xml:space="preserve">
+    <value>本月保留佣金差額</value>
   </data>
   <data name="typeRMDWINLOSSRPTV4_REPORT" xml:space="preserve">
     <value>MD殺數報表V4</value>

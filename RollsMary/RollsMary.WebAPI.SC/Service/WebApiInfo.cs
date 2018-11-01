@@ -924,6 +924,38 @@ namespace RollsMary.WebAPI.SC.Service {
             return _tr;
         }
 
+        public void SetQRCodeToken(string pAgentCodeIn, string pGuid, long pRequestId, ref int? pErrCode, ref string pMsg) {
+            List<GetAgentByCodeInResult> _rtn = new List<GetAgentByCodeInResult>();
+            try {
+                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString)) {
+                    _dc.SetQRCodeToken(pAgentCodeIn, null, pGuid, pRequestId, 'U', ref pErrCode, ref pMsg);
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetQRCodeToken", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public SC_GetQRCodeRequestResult SC_GetQRCodeRequest(string pGuid, char pCheckStatus) {
+            List<SC_GetQRCodeRequestResult> _rtnList = new List<SC_GetQRCodeRequestResult>();
+
+            try {
+                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString_api)) {
+                    _rtnList = _dc.SC_GetQRCodeRequest(pGuid, pCheckStatus).ToList();
+
+                    if (_rtnList.Count() > 0) {
+                        return _rtnList.FirstOrDefault();
+                    } else {
+                        return null;
+                    }
+
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SC_GetQRCodeRequest", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
     }
 }
