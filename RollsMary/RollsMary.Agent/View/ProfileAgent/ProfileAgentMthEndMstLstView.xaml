@@ -53,15 +53,14 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn DisplayMemberBinding="{Binding wLocGrp}" Header="區域分組" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCageName}" Header="公司編號" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCageName}" Header="{x:Static lang:Lang.global_txtCompNo}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.global_txtCurrCode}"/>
-                        <GridViewColumn DisplayMemberBinding="{Binding wClass1_CommBase,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="1級 &#x0a;佣金" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wClass1_PointBase,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="積分" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wClass2_CommBase,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="2級 &#x0a;佣金" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wClass2_PointBase,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="積分" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wClass3_CommBase,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="3級 &#x0a;佣金" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wClass3_PointBase,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="積分" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wClass1_CommBase,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtClass1_Comm}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wClass1_PointBase,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPoint}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wClass2_CommBase,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtClass2_Comm}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wClass2_PointBase,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPoint}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wClass3_CommBase,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtClass3_Comm}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wClass3_PointBase,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPoint}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdDt,StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
                     </GridView>

@@ -33,9 +33,9 @@
                 SelectionMode="Single">
                 <b:ListViewEx.View>
                     <GridView>
-                        <GridViewColumn DisplayMemberBinding="{Binding wGroupName}" Header="地點" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PointTypeOptLst.Options}}" Header="類型" />
-                        <GridViewColumn Header="積分期">
+                        <GridViewColumn DisplayMemberBinding="{Binding wGroupName}" Header="{x:Static lang:Lang.wLocation}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PointTypeOptLst.Options}}" Header="{x:Static lang:Lang.global_txtTypeCode}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.txtPointPeriod}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBox

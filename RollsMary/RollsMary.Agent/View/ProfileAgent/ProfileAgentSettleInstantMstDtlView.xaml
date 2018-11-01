@@ -23,7 +23,7 @@
             <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{Binding TitleName}" />
         </StackPanel>
         <StackPanel Margin="0,10,0,5" Orientation="Horizontal">
-            <TextBlock Style="{StaticResource LabelStyle}" Text="地區組" />
+            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtRegionSetName}" />
             <TextBox
                 IsEnabled="False"
                 Style="{StaticResource TextBoxStyle}"
@@ -39,7 +39,7 @@
             <b:ListViewEx.View>
                 <GridView>
                     <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
-                    <GridViewColumn Header="即出&#x0a;佣金">
+                    <GridViewColumn Header="{x:Static lang:Lang.txtClass1_CommBase}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBox
@@ -49,7 +49,7 @@
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
-                    <GridViewColumn Header="積分">
+                    <GridViewColumn Header="{x:Static lang:Lang.txtPoint}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBox
@@ -63,7 +63,7 @@
             </b:ListViewEx.View>
         </b:ListViewEx>
         <StackPanel Margin="0,10,0,5" Orientation="Horizontal">
-            <TextBlock Style="{StaticResource LabelStyle}" Text="狀態" />
+            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}" />
             <ComboBox
                 MinWidth="120"
                 DisplayMemberPath="Title"

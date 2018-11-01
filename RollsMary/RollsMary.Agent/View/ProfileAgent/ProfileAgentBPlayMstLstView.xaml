@@ -53,9 +53,9 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn DisplayMemberBinding="{Binding wCageName}" Header="公司編號" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCageName}" Header="{x:Static lang:Lang.global_txtCompNo}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.global_txtCurrCode}"/>
-                        <GridViewColumn Header="現金&#x0a;最高佔成" >
+                        <GridViewColumn Header="{x:Static lang:Lang.txtCash_MaxRate}" >
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
@@ -65,7 +65,7 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="簽碼&#x0a;最高佔成" >
+                        <GridViewColumn Header="{x:Static lang:Lang.txtMarker_MaxRate}" >
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">

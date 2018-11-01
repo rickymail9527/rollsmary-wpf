@@ -28,7 +28,7 @@
             <local:SearchPanelView d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" DataContext="{Binding SearchPanelVM}" />
         </StackPanel>
         <StackPanel DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="5,5,5,5">
-            <Button Content="月結設定工具" Command="{Binding PopUnilCommand}" ></Button>
+            <Button Content="{x:Static lang:Lang.txtBtnUnil}" Command="{Binding PopUnilCommand}" ></Button>
         </StackPanel>
         <uc:UcPagerView
             HorizontalAlignment="Right"
@@ -52,7 +52,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
-                        <GridViewColumn Header="月結條件">
+                        <GridViewColumn Header="{x:Static lang:Lang.txtMthEndSet}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding wIsMthEndSet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
@@ -60,7 +60,7 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="即出條件">
+                        <GridViewColumn Header="{x:Static lang:Lang.txtSettleInstantSet}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding wIsSettleInstantSet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
@@ -68,7 +68,7 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="積分期限">
+                        <GridViewColumn Header="{x:Static lang:Lang.txtPointSet}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding wIsPointSet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
@@ -76,7 +76,7 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="B佣條件">
+                        <GridViewColumn Header="{x:Static lang:Lang.txtBPlaySet}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding wIsBPlaySet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 
@@ -84,7 +84,7 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="罰息設定">
+                        <GridViewColumn Header="{x:Static lang:Lang.txtPenaltySet}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding wIsPenaltySet,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentIsSetOptLst.Options}}" 

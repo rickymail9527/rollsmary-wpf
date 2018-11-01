@@ -29709,7 +29709,111 @@
   <data name="txtConditionMarker" xml:space="preserve">
     <value>簽碼</value>
   </data>
-<data name="txtRateStatusDefault" xml:space="preserve">
+  <data name="txtRateStatusDefault" xml:space="preserve">
     <value>預設</value>
+  </data>
+  <data name="txtRegionSetName" xml:space="preserve">
+    <value>地區組</value>
+  </data>
+  <data name="txtCash_MaxRate" xml:space="preserve">
+    <value>現金
+最高佔成</value>
+  </data>
+  <data name="txtMarker_MaxRate" xml:space="preserve">
+    <value>簽碼
+最高佔成</value>
+  </data>
+  <data name="txtBtnUnil" xml:space="preserve">
+    <value>月結設定工具</value>
+  </data>
+  <data name="txtMthEndSet" xml:space="preserve">
+    <value>月結條件</value>
+  </data>
+  <data name="txtSettleInstantSet" xml:space="preserve">
+    <value>即出條件</value>
+  </data>
+  <data name="txtPointSet" xml:space="preserve">
+    <value>積分期限</value>
+  </data>
+  <data name="txtBPlaySet" xml:space="preserve">
+    <value>B佣條件</value>
+  </data>
+  <data name="txtPenaltySet" xml:space="preserve">
+    <value>罰息設定</value>
+  </data>
+  <data name="txtClass1_Comm" xml:space="preserve">
+    <value>1級
+佣金</value>
+  </data>
+  <data name="txtClass2_Comm" xml:space="preserve">
+    <value>2級
+佣金</value>
+  </data>
+  <data name="txtClass3_Comm" xml:space="preserve">
+    <value>3級
+佣金</value>
+  </data>
+  <data name="txtPointPeriod" xml:space="preserve">
+    <value>積分期</value>
+  </data>  
+  <data name="txtClass1_CommBase" xml:space="preserve">
+    <value>即出
+佣金</value>
+  </data>
+<data name="txtComGroupName" xml:space="preserve">
+    <value>區域</value>
+  </data>  
+<data name="txtAgentDnSet" xml:space="preserve">
+    <value>下線預設</value>
+  </data> 
+<data name="txtPointCash" xml:space="preserve">
+    <value>積分折現</value>
+  </data> 
+<data name="txtSpecialMarkerComm" xml:space="preserve">
+    <value>特批Marker佣金</value>
+  </data>
+<data name="txtRollingAmtArr" xml:space="preserve">
+    <value>轉碼金額達標(萬)</value>
+  </data>
+<data name="txtMarkerGradeCon" xml:space="preserve">
+    <value>達標簽碼條件</value>
+  </data>
+<data name="txtInstantGrade" xml:space="preserve">
+    <value>即出
+條件級別</value>
+  </data>
+<data name="txtGlobalInstantComm" xml:space="preserve">
+    <value>全球即出月結佣</value>
+  </data>
+<data name="txtSpecialInstantMarker" xml:space="preserve">
+    <value>特批即出Marker碼(以現金佣出)</value>
+  </data>
+<data name="txtAllowSecretPlay" xml:space="preserve">
+    <value>可偷食</value>
+  </data>
+<data name="txtCondition" xml:space="preserve">
+    <value>條件</value>
+  </data>
+<data name="txtMthEndCreditDay" xml:space="preserve">
+    <value>月息來源
+本戶天期</value>
+  </data>
+<data name="txtOtherCreditDay" xml:space="preserve">
+    <value>其他來源
+本戶天期</value>
+  </data>
+<data name="txtDnMthEndCreditDay" xml:space="preserve">
+    <value>月息來源
+下線天期</value>
+  </data>
+<data name="txtDnOtherCreditDay" xml:space="preserve">
+    <value>其他來源
+下線天期</value>
+  </data>
+<data name="txtMthEndPenaltyRate" xml:space="preserve">
+    <value>本戶息率</value>
+  </data>
+<data name="txtDnMthEndPenaltyRate" xml:space="preserve">
+    <value>下線息率</value>
   </data>
 </root>
