@@ -628,12 +628,15 @@
     <Compile Include="Extend\SMS\GetSMSPickupDropOffBookingResult.cs" />
     <Compile Include="Extend\SMS\GetSMSRestaurantBookingResult.cs" />
     <Compile Include="Extend\SMS\GetSMSRoomBookingResult.cs" />
+    <Compile Include="Extend\SMS\GetSMSRecoveryResult.cs" />
     <Compile Include="Extend\SMS\GetSMSShowBookingResult.cs" />
     <Compile Include="Extend\SMS\GetSMSTourGuideBookingResult.cs" />
     <Compile Include="Extend\SMS\GetSMSVisaBookingResult.cs" />
     <Compile Include="Extend\SMS\GetTelbCustomer_ByRowIDResult.cs" />
     <Compile Include="Extend\SMS\GetSMSChipResult.cs" />
     <Compile Include="Extend\SMS\GetSMSIOUResult.cs" />
+    <Compile Include="Extend\SMS\SMSRecoveryBaseModel.cs" />
+    <Compile Include="Extend\SMS\SMSWinLossTripRecoveryModel.cs" />
     <Compile Include="Extend\Store\GetCapitalTran_ByAgent_FreezeResult.cs" />
     <Compile Include="Extend\Store\GetCapitalTran_ByAgent_GroupMResult.cs" />
     <Compile Include="Extend\Store\GetIVRActionVerifyRequestDtlByRid_StoreResult.cs" />
@@ -696,10 +699,13 @@
     <Compile Include="Infos\Report\AgentReport\ExRptAgentSpecialCreate.cs" />
     <Compile Include="Infos\Report\KPIReport\ExRptKPIMDAgentYearMthReturnLostRpt.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentInfoAccessHistory.cs" />
+    <Compile Include="Infos\Report\OtherReport\ChartSeriesModel.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDCOMMRpt.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExAllKPICommSetTemplate.cs" />
     <Compile Include="Infos\Report\KPIReport\ExRptCreditRollingRatioRpt.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptTeamAchieveData.cs" />
+    <Compile Include="Infos\Report\OtherReport\ExRptMDWinLossV4.cs" />
+    <Compile Include="Infos\Report\OtherReport\RptMDWinLossV4.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptTipsTranReport.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptExtraCommissionByIOU.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptRollTranInTouch.cs" />
@@ -1749,6 +1755,7 @@
     <Compile Include="RequestModels\Marketing\GetKPIReturnMCommSetRt.cs" />
     <Compile Include="RequestModels\Master\GetCompanyGPSLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPICommSetRt.cs" />
+    <Compile Include="RequestModels\Master\GetSMSRecoveryRt.cs" />
     <Compile Include="RequestModels\PitPad\CheckCustWinLossSeatRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentByAgentCodeUCRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentByKeyRt.cs" />
@@ -1821,6 +1828,7 @@
     <Compile Include="RequestModels\Settlement\GetSettleInstant_ChipTranGuidRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleTranMthForOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\SMS\GetSMSPurchase_ReminderRt.cs" />
+    <Compile Include="RequestModels\SMS\SetSMSRecoveryRt.cs" />
     <Compile Include="RequestModels\Store\CheckAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Store\GetAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRt.cs" />

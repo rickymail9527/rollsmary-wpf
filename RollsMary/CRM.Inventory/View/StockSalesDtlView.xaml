@@ -776,7 +776,7 @@
                         DockPanel.Dock="Top"
                         Orientation="Horizontal"
                         Visibility="{Binding IsVisibleCnt}">
-                        <b:ListViewEx x:Name="lvRecord" ItemsSource="{Binding TabItems[0].DataList}">
+                        <b:ListViewEx x:Name="lvRecord" ItemsSource="{Binding LotNoItemLst}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="SelectionChanged">
                                     <i:InvokeCommandAction Command="{Binding Path=DataContext.SelectionChangedCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding SelectedItem, ElementName=lvRecord}" />
@@ -785,16 +785,20 @@
                             <b:ListViewEx.View>
                                 <GridView>
                                     <GridViewColumn>
-                                        <CheckBox IsChecked="{Binding TabItems[0].IsAllSelected}" />
+                                        <GridViewColumnHeader HorizontalContentAlignment="Left">
+                                            <CheckBox
+                                                HorizontalAlignment="Left"
+                                                IsChecked="{Binding IsSelectedAllItem, Mode=TwoWay}"
+                                                Command="{Binding SelectedAllLotNoItemCommand}"
+                                                CommandParameter="{Binding IsChecked, RelativeSource={RelativeSource Self}}" />
+                                        </GridViewColumnHeader>
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
-                                                <StackPanel Width="20" Orientation="Horizontal">
-                                                    <CheckBox
-                                                        Margin="1,0,0,0"
-                                                        Command="{Binding Path=DataContext.IsSelect, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        IsChecked="{Binding wIsSelected}" />
-                                                </StackPanel>
+                                                <CheckBox
+                                                    Margin="2,0,0,0"
+                                                    IsChecked="{Binding wIsSelected, Mode=TwoWay}"
+                                                    Command="{Binding DataContext.SelectedLotNoItemCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                                    CommandParameter="{Binding IsChecked, RelativeSource={RelativeSource Self}}" />
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>

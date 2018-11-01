@@ -200,6 +200,7 @@
     <None Include="DataContext\BTM.dbml.layout">
       <DependentUpon>BTM.dbml</DependentUpon>
     </None>
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -222,10 +223,6 @@
     <ProjectReference Include="..\AcsFabric.Data\AcsFabric.Data.csproj">
       <Project>{6f647b59-df08-4cef-bee0-eb9dae39259d}</Project>
       <Name>AcsFabric.Data</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\RollsMary.Data\RollsMary.Data.csproj">
-      <Project>{a3ad43ae-44fc-4ffd-949c-0dd2b51c7cf5}</Project>
-      <Name>RollsMary.Data</Name>
     </ProjectReference>
     <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>

@@ -3984,12 +3984,4 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             public bool wTick { get; set; }
         }
     }
-
-    public class ChartSeriesModel {
-
-        public string wTitle { get; set; }
-        public Color wColor { get; set; }
-        public decimal wPoint { get; set; }
-
-    }
 }

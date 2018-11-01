@@ -30,6 +30,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         NameValueCollection __valCollect = new NameValueCollection();
 
         public static string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
+        public static string __cs_rpt = ConfigurationManager.ConnectionStrings["RollsMaryRptConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryRptConnectionString"].ConnectionString;
         public static string __cs_api = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
 
         //private const string __publickey_BTM = "BgIAAACkAABSU0ExAAQAAAEAAQB9E4Jxn3kSwDlpAtwvhanHXckMzmefIP0Aa/niokISCu+uoGcnBeR3Uy4yA7jxEDS/remmf//d15LRRRb1gYm2s0t+gDe+WnZ/1etQevau8ckeD0WObWVI+bNFgXNSsTQPf/50/r4T4zDH2XdwyeQsyKS/QC6SQAPUEuTRtQMK0w==";
@@ -707,7 +708,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
 
                     //List<SUN_GetAgentPointResult> _resultLst = _webApiInfo.SUN_GetAgentPoint(_rp, ref __errMsg);
-
+                    _dc_api.CommandTimeout = 180;
                     List<SUN_GetAgentPointResult> _resultLst = _dc_api.SUN_GetAgentPoint(_rp.agent_codein, _rp.yearmth).ToList();
 
                     #region OP#11788 需要ROLLBACK 到之前的版本然後 把卡消費的數字*1.25 再扣  20180323
@@ -1227,7 +1228,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public AgentSpecDiffCommDetailByTypeLst GetAgentSpecDiffCommDetailByType(string pData) {
             AgentSpecDiffCommDetailByTypeLst _rtn = new AgentSpecDiffCommDetailByTypeLst();
             List<AgentSpecDiffCommDetailByType> _list = new List<AgentSpecDiffCommDetailByType>();
-            bool _isValid = false;
+            //OP#21934 API [一熊API] M特批佣金差額和明細Details
+            bool _isValid = true;
             try {
                 SUN_GetAgentSpecDiffCommDetailByTypeRt _rt = JsonConvert.DeserializeObject<SUN_GetAgentSpecDiffCommDetailByTypeRt>(pData);
 
@@ -4610,7 +4612,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         public List<SUN_GetAgentMDWinLossMthDtlResult> SUN_GetAgentMDWinLossMthDtl(SUN_GetAgentMDWinLossRt _rt) {
             List<SUN_GetAgentMDWinLossMthDtlResult> result = null;
-            using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
+            using (SUNDataContext dc = new SUNDataContext(__cs_rpt)) {
                 dc.CommandTimeout = 300;
                 result = dc.SUN_GetAgentMDWinLossMthDtl(_rt.agent_codein, _rt.showsublevel).ToList();
             }

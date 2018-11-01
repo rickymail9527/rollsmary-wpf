@@ -410,6 +410,7 @@
     <Content Include="ExcelTemplate\RptTeamAchieveData.xlsx" />
     <Content Include="ExcelTemplate\RptAgentSpecialCreate.xlsx" />
     <Content Include="ExcelTemplate\RptMDAgentInfoEnquiryHistory.xlsx" />
+    <Content Include="ExcelTemplate\RptMDWinLossFormV4.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -834,6 +835,7 @@
     <Compile Include="ResponseModels\Marketing\SetEReturnMCommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\SUNVIP_SetVIPServiceRecordRp.cs" />
     <Compile Include="ResponseModels\Master\GetCompanyGPSLstRp.cs" />
+    <Compile Include="ResponseModels\Master\GetSMSRecoveryRp.cs" />
     <Compile Include="ResponseModels\Master\SetCurrencyRateBatchRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHisListRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHis_ByRowIDRp.cs" />

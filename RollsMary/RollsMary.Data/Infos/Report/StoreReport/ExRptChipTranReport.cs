@@ -49,6 +49,7 @@ namespace RollsMary.Data.Infos.Report.Store {
             if (__valCollect["pDepositor"] is string) pDepositor = __valCollect["pDepositor"].ToString();
             if (__valCollect["pIsInternalUse"] is string) pIsInternalUse = __valCollect["pIsInternalUse"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
+            if (__valCollect["pIsSysTran"] is string) pIsSysTran = __valCollect["pIsSysTran"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptChipTranTemp.xlsx";
             var _info = new ReportInfo();

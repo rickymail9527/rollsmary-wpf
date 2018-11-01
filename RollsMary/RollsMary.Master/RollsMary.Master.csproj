@@ -97,6 +97,7 @@
     <Compile Include="Model\Extend\GetCurrencyRateResult.cs" />
     <Compile Include="Model\Extend\GetDeviceListResult.cs" />
     <Compile Include="Model\Extend\GetRoleFunctionList_ByFunctionCdResult.cs" />
+    <Compile Include="Model\Extend\GetSMSRecoveryResult.cs" />
     <Compile Include="Model\Extend\GetSpecialSMSWorkLstResult.cs" />
     <Compile Include="Model\FunctionColumnActionTypeModel.cs" />
     <Compile Include="Model\FunctionRowItemExtModel.cs" />
@@ -135,6 +136,7 @@
     <Compile Include="ViewModel\SpecialDiscountAgentCategoryDtlViewModel.cs" />
     <Compile Include="ViewModel\SpecialDiscountAgentCategoryLstViewModel.cs" />
     <Compile Include="ViewModel\SpecialSMSEditViewModel.cs" />
+    <Compile Include="ViewModel\SMSRecoveryLstViewModel.cs" />
     <Compile Include="ViewModel\SpecialSMSWorkLstViewModel.cs" />
     <Compile Include="ViewModel\SysSMSEditViewModel.cs" />
     <Compile Include="ViewModel\MonitorPhotoDtlViewModel.cs" />
@@ -220,6 +222,9 @@
     </Compile>
     <Compile Include="View\SpecialSMSEditView.xaml.cs">
       <DependentUpon>SpecialSMSEditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SMSRecoveryLstView.xaml.cs">
+      <DependentUpon>SMSRecoveryLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SpecialSMSWorkLstView.xaml.cs">
       <DependentUpon>SpecialSMSWorkLstView.xaml</DependentUpon>
@@ -379,6 +384,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\SpecialSMSEditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SMSRecoveryLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -693,6 +702,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetShiftUser_RowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetSMSRecoveryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetSpecialSMSSetLstRp.datasource">

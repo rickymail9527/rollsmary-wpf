@@ -652,6 +652,22 @@ namespace RollsMary.Data.DataContext.SMSContext
 			return ((ISingleResult<GetSMSCRMCashTransferCounterResult>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetSMSRecovery")]
+		public ISingleResult<SetSMSRecoveryResult> SetSMSRecovery([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pMainCompNo, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<SetSMSRecoveryResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSRecovery")]
+		public ISingleResult<GetSMSRecoveryResult> GetSMSRecovery([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pReferRidLst, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFmDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsRecovered)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pReferRidLst, pType, pFmDateTime, pToDateTime, pIsRecovered);
+			return ((ISingleResult<GetSMSRecoveryResult>)(result.ReturnValue));
+		}
+		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSSettleTranInstant")]
 		public ISingleResult<GetSMSSettleTranInstantResult> GetSMSSettleTranInstant([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pSettleTranNo)
 		{
@@ -685,6 +701,13 @@ namespace RollsMary.Data.DataContext.SMSContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), sRecipients, sSubject, sMessage);
 			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetSendSysSMS")]
+		public ISingleResult<SetSendSysSMSResult> SetSendSysSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(200)")] string pRecipients, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(255)")] string sSubject, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pMessage)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRecipients, sSubject, pMessage);
+			return ((ISingleResult<SetSendSysSMSResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -34836,6 +34859,184 @@ namespace RollsMary.Data.DataContext.SMSContext
 		}
 	}
 	
+	public partial class SetSMSRecoveryResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetSMSRecoveryResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSRecoveryResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private System.Nullable<long> _wReferRid;
+		
+		private string _wType;
+		
+		private System.Nullable<System.DateTime> _wCurDateTime;
+		
+		private System.Nullable<char> _wIsRecovered;
+		
+		private System.Nullable<System.DateTime> _wRecoverDateTime;
+		
+		private string _wJsonRequest;
+		
+		private string _wJsonContent;
+		
+		public GetSMSRecoveryResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReferRid", DbType="BigInt")]
+		public System.Nullable<long> wReferRid
+		{
+			get
+			{
+				return this._wReferRid;
+			}
+			set
+			{
+				if ((this._wReferRid != value))
+				{
+					this._wReferRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wCurDateTime
+		{
+			get
+			{
+				return this._wCurDateTime;
+			}
+			set
+			{
+				if ((this._wCurDateTime != value))
+				{
+					this._wCurDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsRecovered", DbType="Char(1)")]
+		public System.Nullable<char> wIsRecovered
+		{
+			get
+			{
+				return this._wIsRecovered;
+			}
+			set
+			{
+				if ((this._wIsRecovered != value))
+				{
+					this._wIsRecovered = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecoverDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wRecoverDateTime
+		{
+			get
+			{
+				return this._wRecoverDateTime;
+			}
+			set
+			{
+				if ((this._wRecoverDateTime != value))
+				{
+					this._wRecoverDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wJsonRequest", DbType="NVarChar(MAX)")]
+		public string wJsonRequest
+		{
+			get
+			{
+				return this._wJsonRequest;
+			}
+			set
+			{
+				if ((this._wJsonRequest != value))
+				{
+					this._wJsonRequest = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wJsonContent", DbType="NVarChar(MAX)")]
+		public string wJsonContent
+		{
+			get
+			{
+				return this._wJsonContent;
+			}
+			set
+			{
+				if ((this._wJsonContent != value))
+				{
+					this._wJsonContent = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetSMSSettleTranInstantResult
 	{
 		
@@ -38481,6 +38682,32 @@ namespace RollsMary.Data.DataContext.SMSContext
 				if ((this._wMthInterestAmtStr != value))
 				{
 					this._wMthInterestAmtStr = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetSendSysSMSResult
+	{
+		
+		private System.Nullable<int> _wErrCode;
+		
+		public SetSendSysSMSResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wErrCode", DbType="Int")]
+		public System.Nullable<int> wErrCode
+		{
+			get
+			{
+				return this._wErrCode;
+			}
+			set
+			{
+				if ((this._wErrCode != value))
+				{
+					this._wErrCode = value;
 				}
 			}
 		}

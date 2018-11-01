@@ -386,6 +386,11 @@ namespace RollsMary.Base.ViewModel {
             return _contentChangeStr;
         }
 
+        public void SetSMSRecoveryJsonRequest(Share.Models.SMS.SetSMSModel model) {
+            SMS.ViewModel.SMSProcess _sms = new SMS.ViewModel.SMSProcess();
+            _sms.SetSMSRecoveryRequestAsync(model);
+        }
+
         public void SendChangedPwdSMS() {
             List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
