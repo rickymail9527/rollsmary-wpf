@@ -56,7 +56,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wCageName}" Header="公司編號" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PointTypeOptLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PointTypeOptLst.Options}}" Header="類型" />
                         <GridViewColumn DisplayMemberBinding="{Binding wPointPeriod}" Header="積分期" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
