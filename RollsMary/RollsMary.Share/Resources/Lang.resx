@@ -29709,4 +29709,7 @@
   <data name="txtConditionMarker" xml:space="preserve">
     <value>簽碼</value>
   </data>
+<data name="txtRateStatusDefault" xml:space="preserve">
+    <value>預設</value>
+  </data>
 </root>

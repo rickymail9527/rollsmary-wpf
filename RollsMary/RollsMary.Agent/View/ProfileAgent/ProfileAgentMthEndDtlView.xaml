@@ -488,7 +488,7 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn DisplayMemberBinding="{Binding wCash_MaxRateDefault}" Header="現金&#x0a;最高佔成" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCash_MaxRateDefault, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentRateStatusOptLst.Options}}" Header="現金&#x0a;最高佔成" />
                                 <GridViewColumn Header="">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
@@ -510,7 +510,7 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn DisplayMemberBinding="{Binding wMarker_MaxRateDefault}" Header="簽碼&#x0a;最高佔成" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wMarker_MaxRateDefault, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProfileAgentRateStatusOptLst.Options}}" Header="簽碼&#x0a;最高佔成" />
                                 <GridViewColumn Header="">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>

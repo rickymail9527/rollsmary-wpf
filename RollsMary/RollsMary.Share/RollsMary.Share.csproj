@@ -166,6 +166,7 @@
     <Compile Include="Global\OptionLst\ProfileAgentIsSetOptLst.cs" />
     <Compile Include="Global\OptionLst\ProfileAgentMarkerGradeOptLst.cs" />
     <Compile Include="Global\OptionLst\ProfileAgentPointCashOptLst.cs" />
+    <Compile Include="Global\OptionLst\ProfileAgentRateStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\ProfileAgentRegionGrpOptLst.cs" />
     <Compile Include="Global\OptionLst\ProfileAgentSetTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />

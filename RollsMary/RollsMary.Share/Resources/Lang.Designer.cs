@@ -46910,6 +46910,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 預設.
+        /// </summary>
+        public static string txtRateStatusDefault {
+            get {
+                return ResourceManager.GetString("txtRateStatusDefault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to B數公司上/下數報表..
         /// </summary>
         public static string txtRBPlayCompWLReport {
