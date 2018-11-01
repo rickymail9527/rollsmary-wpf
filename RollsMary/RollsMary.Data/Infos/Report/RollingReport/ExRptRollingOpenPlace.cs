@@ -33,7 +33,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
                 string _companiesStr = "";
                 if (pShareGrpStr.Contains("XX")) {
-                    _companiesStr += "XX" + " [" + _info.GetRptFnCompaniesStr(String.Empty, String.Empty, "21,25,26", StatusType.ALL) + "], ";
+                    _companiesStr += "XX" + " [" + _info.GetRptFnCompaniesStr(String.Empty, String.Empty, "21,25,26,80", StatusType.ALL) + "], ";
                 }
                 if (pShareGrpStr.Contains("ZZ")) {
                     _companiesStr += "ZZ" + " [" + _info.GetRptFnCompaniesStr(String.Empty, String.Empty, "80,85", StatusType.ALL) + "], ";
