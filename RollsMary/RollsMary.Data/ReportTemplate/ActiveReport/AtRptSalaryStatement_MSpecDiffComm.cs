@@ -106,6 +106,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 wRecType.Text = "本月保留";
             } else if (wRecType.Text == "LAST_HOLD_COMM") {
                 wRecType.Text = "上月保留";
+            } else if  (wRecType.Text == "BF_COMM") {
+                wRecType.Text = "上月應得";
             }
         }
 
