@@ -101,7 +101,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             if (wRecType.Text == "CUR_COMM") {
                 wRecType.Text = "本月應得";
             } else if (wRecType.Text == "EXPIRE_COMM") {
-                wRecType.Text = "本月過期";
+                wRecType.Text = "本月扣減";
             } else if (wRecType.Text == "HOLD_COMM") {
                 wRecType.Text = "本月保留";
             } else if (wRecType.Text == "LAST_HOLD_COMM") {
