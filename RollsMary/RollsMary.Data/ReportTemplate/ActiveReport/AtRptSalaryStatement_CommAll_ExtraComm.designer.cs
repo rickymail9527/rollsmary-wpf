@@ -1475,7 +1475,7 @@
             this.textBox12.Name = "textBox12";
             this.textBox12.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
     "tical-align: middle; ddo-char-set: 136";
-            this.textBox12.Text = "上月所得";
+            this.textBox12.Text = "上月應得";
             this.textBox12.Top = 0.406F;
             this.textBox12.Width = 0.9029999F;
             // 

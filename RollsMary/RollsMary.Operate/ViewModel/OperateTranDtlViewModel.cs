@@ -2508,7 +2508,11 @@ namespace RollsMary.Operate.ViewModel {
                 //這里改為自動發送SMS的原因是怕造假,場面狀態要為確認的才發，不是確認要到場面-->場面管理那邊確認，並且dbo.mSysTable 的 wItemCode='IS_OPERATESMS_SEND_BY_PLACE' 為 'Y'才發
                 //admin mode做的任何修改都不發SMS
                 if (_rp.wOpeateTranDtlResult != null && _rp.wOpeateTranDtlResult.wStatusPlace == "2" && OperateTranDtl.wIsAdminMode != "Y") {
-                    SendSMS(_rp.wOpeateTranDtlResult);
+                    if (__statusOperate == "5" && (OperateTranDtl.wCapitalTemp ?? 0) <= 0) {
+                        //因為發現如果是加彩確認之後，再入界面修改任何地方都會發SMS，所以改為有加彩金額並且確認才發SMS
+                    } else {
+                        SendSMS(_rp.wOpeateTranDtlResult);
+                    }
                 }
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 Run_CloseCommand();
