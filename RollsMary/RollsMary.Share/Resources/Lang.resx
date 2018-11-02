@@ -29816,4 +29816,22 @@
 <data name="txtDnMthEndPenaltyRate" xml:space="preserve">
     <value>下線息率</value>
   </data>
+<data name="txtMembership" xml:space="preserve">
+    <value>會藉</value>
+  </data>
+<data name="txtCounter" xml:space="preserve">
+    <value>賬房</value>
+  </data>
+ <data name="txtMthEndNoCheck" xml:space="preserve">
+    <value>月息不檢查業績出</value>
+  </data> 
+<data name="txtAgentExpense" xml:space="preserve">
+    <value>戶口可消費</value>
+  </data>
+<data name="txtMakerRollingFly" xml:space="preserve">
+    <value>買碼不出轉碼飛</value>
+  </data>
+<data name="txtAgentInfoCanNotSee" xml:space="preserve">
+    <value>戶口任何人不能查數</value>
+  </data>
 </root>
