@@ -3965,7 +3965,7 @@
             this.textBox24.Name = "textBox24";
             this.textBox24.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: center; vertical-align: bottom" +
     "; ddo-char-set: 0";
-            this.textBox24.Text = "本月扣減";
+            this.textBox24.Text = "本月過期";
             this.textBox24.Top = 0.42F;
             this.textBox24.Width = 1.161F;
             // 
