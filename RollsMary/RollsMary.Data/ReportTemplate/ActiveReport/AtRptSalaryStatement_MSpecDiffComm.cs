@@ -108,6 +108,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 wRecType.Text = "上月保留";
             } else if  (wRecType.Text == "BF_COMM") {
                 wRecType.Text = "上月應得";
+            } else if (wRecType.Text == "BF_EXPIRE_COMM") {
+                wRecType.Text = "上月扣減";
             }
         }
 
