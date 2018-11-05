@@ -4608,9 +4608,7 @@ namespace RollsMary.Agent.ViewModel {
                                 }
                             }
                                                   
-                            if (CompareIsTelChange(_oldAgent.wTel, _newAgent.wTel)) {
-                                 _contentChangeStr += "<wtxtAgentTel> \r\n<wtxtFr> " + _oldAgent.wTel + " <wtxtChangeTo> " + _newAgent.wTel + Environment.NewLine;
-                             }
+                       
                       
                             if (CompareIsTelChange(_oldAgent.wTel, _newAgent.wTel)) {
                                 _contentChangeStr += "<wtxtAgentTel> \r\n<wtxtFr> " + _oldAgent.wTel + " <wtxtChangeTo> " + _newAgent.wTel + Environment.NewLine;
