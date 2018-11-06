@@ -66,6 +66,23 @@
                     <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding PurchaseResult.wBatchNo, Mode=TwoWay}" />
                 </StackPanel>
                 <StackPanel
+                    DockPanel.Dock="Top"
+                    Margin="25,0,0,5"
+                    Orientation="Horizontal"
+                    IsEnabled="{Binding IsEnable}">
+                    <TextBlock Style="{StaticResource LabelStyle}" Margin="0" Text="{x:Static lang:Lang.txtPurchaseServiceCounter}" />
+                    <editors:AutoCompleteTextBox
+                        MinWidth="220"
+                        Height="26"
+                        CharacterCasing="Upper"
+                        DisplayMember="Title"
+                        IsEnabled="False"
+                        ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                        Text="{Binding PurchaseCounterName, Mode=TwoWay}"
+                        Provider="{Binding ServiceCounterLst, Mode=OneWay, Converter={OptionSuggestionProvider}}"
+                        SelectedItem="{Binding SelectedPurchaseCounter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+                </StackPanel>
+                <StackPanel
                     Margin="25,0,0,5"
                     IsEnabled="{Binding IsEnable}"
                     Orientation="Horizontal"

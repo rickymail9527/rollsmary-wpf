@@ -344,7 +344,7 @@ namespace CRM.Data.Infos.Inventory {
                         _warehouseRidXML = XElement.Parse(_pXMLStr);
                     }
                     _rtnList = _dc.GetPurchaseLst(pRt.pLotNo, pRt.pVendorRid, pRt.pWarehouseRid, pRt.pAgentCodeIn, pRt.pGuestCodeIn, pRt.pCategoryRid, pRt.pFromDt, pRt.pToDt,
-                                                  pRt.pFromExpiryDt, pRt.pToExpiryDt, pRt.pType, pRt.pIsExpired, pRt.pPurchaseStatus, pRt.pDepartmentCode, _warehouseRidXML, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                                                  pRt.pFromExpiryDt, pRt.pToExpiryDt, pRt.pType, pRt.pIsExpired, pRt.pPurchaseStatus, pRt.pDepartmentCode, pRt.pSaleStatus, _warehouseRidXML, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

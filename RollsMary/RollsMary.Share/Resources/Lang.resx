@@ -29431,4 +29431,7 @@
   <data name="Msg_txtAskDeleteCashTransferDtl" xml:space="preserve">
     <value>是否確定刪除交易？</value>
   </data>
+  <data name="txtPurchaseServiceCounter" xml:space="preserve">
+    <value>落單服務櫃台</value>
+  </data>
 </root>

@@ -133,6 +133,27 @@ namespace CRM.Inventory.ViewModel {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
         }
 
+        private ObservableCollection<Option> __serviceCounterLst;
+        public ObservableCollection<Option> ServiceCounterLst {
+            get { return __serviceCounterLst; }
+            set { Set(() => ServiceCounterLst, ref __serviceCounterLst, value); }
+        }
+
+        private Option __selectedPurchaseCounter;
+        public Option SelectedPurchaseCounter {
+            get { return __selectedPurchaseCounter; }
+            set {
+                Set(() => SelectedPurchaseCounter, ref __selectedPurchaseCounter, value);
+                PurchaseResult.wPurchaseCounterRid = (value?.Key).TryParse<long>();
+            }
+        }
+
+        private string __purchaseCounterName;
+        public string PurchaseCounterName {
+            get { return __purchaseCounterName; }
+            set { Set(() => PurchaseCounterName, ref __purchaseCounterName, value); }
+        }
+
         #region New Item Command
         private ICommand __newDtlCmd;
         public ICommand NewDtlCmd {
@@ -580,6 +601,10 @@ namespace CRM.Inventory.ViewModel {
                         Selectedhouse = WarehouseLst.Where(obj => obj.Key == SelectedWarehouse).FirstOrDefault();
                     }
                 }
+
+                this.SelectedPurchaseCounter = this.ServiceCounterLst?.FirstOrDefault(item => item.Key == LoginInfo.wServiceCounterRid.ToString());
+            } else {
+                this.SelectedPurchaseCounter = this.ServiceCounterLst?.FirstOrDefault(item => item.Key == PurchaseResult.wPurchaseCounterRid?.ToString());
             }
 
             if (PurchaseResult.wPurchaseStatus.ToString() == "COMPLETE") {
@@ -601,31 +626,41 @@ namespace CRM.Inventory.ViewModel {
 
         private async Task LoadDropDownData() {
             try {
+                ObservableCollection<Option> _statusLst = null;
                 ObservableCollection<Option> _vendorLst = null;
                 ObservableCollection<Option> _warehouselst = null;
                 ObservableCollection<Option> _purchaseTypeLst = null;
                 ObservableCollection<Option> _purchaseStatusLst = null;
-                ObservableCollection<Option> _statusLst = null;
+                ObservableCollection<Option> _serviceCounterLst = null;
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
+                        () => _statusLst = this.LoadStatus(),
                         () => _vendorLst = this.LoadVendor(),
                         () => _warehouselst = this.LoadWarehouse(),
                         () => _purchaseTypeLst = this.LoadPurchaseType(),
                         () => _purchaseStatusLst = this.LoadPurchaseStatus(),
-                        () => _statusLst = this.LoadStatus());
+                        () => _serviceCounterLst = this.LoadServiceCounter());
                 });
 
+                StatusLst = _statusLst;
                 VendorLst = _vendorLst;
                 WarehouseLst = _warehouselst;
                 InWarehouseLst = _warehouselst;
                 PurchaseTypeLst = _purchaseTypeLst;
                 PurchaseStatusLst = _purchaseStatusLst;
-                StatusLst = _statusLst;
+                ServiceCounterLst = _serviceCounterLst;
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typePURCHASEDTL_Core, ParamIn.bActionType.ToString(), e.Message));
             }
 
+        }
+
+        private DataList<Option> LoadServiceCounter() {
+            var _serviceCounterLst = new DataList<Option>();
+            _serviceCounterLst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
+
+            return _serviceCounterLst;
         }
 
         private async Task<bool> LoadDetailData(long pPurchaseId) {
@@ -975,6 +1010,19 @@ namespace CRM.Inventory.ViewModel {
                     return false;
                 }
             }
+
+            //落單服務櫃台
+            if (SelectedPurchaseCounter == null) {
+                if (!string.IsNullOrWhiteSpace(PurchaseCounterName)) {
+                    SelectedPurchaseCounter = ServiceCounterLst?.FirstOrDefault(item => item.Title == PurchaseCounterName);
+                    if (SelectedPurchaseCounter == null) {
+                        PurchaseCounterName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, Lang.txtPurchaseServiceCounter));
+                        return false;
+                    }
+                }
+            }
+
             if (string.IsNullOrEmpty(InputLotNo)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wLotNo)));
                 return false;
@@ -1412,7 +1460,9 @@ namespace CRM.Inventory.ViewModel {
 
             GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 99999, bIp = LoginInfo.wCurrentIp });
             if (_rp != null && _rp.wLst.Count() > 0) {
-                foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) || (q.wDepartmentCode == LoginInfo.wDept && q.wCounterRid == LoginInfo.wServiceCounterRid)))) {
+                //foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) || (q.wDepartmentCode == LoginInfo.wDept && q.wCounterRid == LoginInfo.wServiceCounterRid)))) {
+                // R#53017，開放同部門下的 其他櫃台的倉庫，讓用戶可以為其他服務櫃台旳同事填入資料
+                foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) || (q.wDepartmentCode == LoginInfo.wDept)))) {
                     WarehouseLstResult.Add(result);
                     _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
                 }

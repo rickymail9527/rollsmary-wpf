@@ -43964,6 +43964,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 落單服務櫃台.
+        /// </summary>
+        public static string txtPurchaseServiceCounter {
+            get {
+                return ResourceManager.GetString("txtPurchaseServiceCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 效益.
         /// </summary>
         public static string txtPurpose {

@@ -43,6 +43,7 @@ namespace CRM.Data.RequestModels.Inventory {
         public DateTime? pToExpiryDt { get; set; }
         [DataMember]
         public string pIsExpired { get; set; }
-
+        [DataMember]
+        public string pSaleStatus { get; set; }
     }
 }

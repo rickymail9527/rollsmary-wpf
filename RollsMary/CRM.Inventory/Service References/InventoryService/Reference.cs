@@ -1903,6 +1903,9 @@ namespace CRM.Inventory.InventoryService {
         private string pPurchaseStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pSaleStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> pStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2040,6 +2043,16 @@ namespace CRM.Inventory.InventoryService {
             }
             set {
                 this.pPurchaseStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pSaleStatus {
+            get {
+                return this.pSaleStatusField;
+            }
+            set {
+                this.pSaleStatusField = value;
             }
         }
         
@@ -2563,6 +2576,9 @@ namespace CRM.Inventory.InventoryService {
         private System.DateTime wPayExpiryDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wPurchaseCounterRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPurchaseStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2844,6 +2860,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((this.wPayExpiryDtField.Equals(value) != true)) {
                     this.wPayExpiryDtField = value;
                     this.RaisePropertyChanged("wPayExpiryDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wPurchaseCounterRid {
+            get {
+                return this.wPurchaseCounterRidField;
+            }
+            set {
+                if ((this.wPurchaseCounterRidField.Equals(value) != true)) {
+                    this.wPurchaseCounterRidField = value;
+                    this.RaisePropertyChanged("wPurchaseCounterRid");
                 }
             }
         }
