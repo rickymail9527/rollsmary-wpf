@@ -34,6 +34,9 @@
                     <convert:CRMStatusToVisibilityConverter x:Key="StatusToVisibilityConverter" />
                     <convert:CRMContactTranStatusConverter x:Key="CRMContactTranStatusConverterKey" />
                     <convert:CRMStatusIsDisable x:Key="StatusIsDisable" />
+                    <Style TargetType="TextBlock">
+                        <Setter Property="TextWrapping" Value="Wrap" />
+                    </Style>
                 </DockPanel.Resources>
                 <b:ListViewEx
                     x:Name="lvContactTran"
@@ -82,6 +85,10 @@
                                 b:GridViewSort.PropertyName="wLocation"
                                 DisplayMemberBinding="{Binding wLocation}"
                                 Header="{x:Static lang:Lang.wLocation}" />
+                            <GridViewColumn
+                                Width="300"
+                                DisplayMemberBinding="{Binding wRemark}"
+                                Header="{x:Static lang:Lang.txtQueryRemark}" />
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wContactStatus"
                                 DisplayMemberBinding="{Binding wContactStatus, Converter={StaticResource CRMContactTranStatusConverterKey}}"
