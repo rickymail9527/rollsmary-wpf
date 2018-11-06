@@ -3,8 +3,10 @@ using CRM.Inventory.Provider;
 using CRM.Inventory.Service;
 using CRM.Inventory.View;
 using CRM.Share.Model;
+using CRM.Share.ShareService;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
+using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
@@ -48,6 +50,11 @@ namespace CRM.Inventory.ViewModel {
             if (__ucAgentVM_GusetAccount != null) {
                 __ucAgentVM_GusetAccount.Reset();
                 __ucAgentVM_GusetAccount = null;
+            }
+
+            if (__ucTaskSheetLstVM != null) {
+                __ucTaskSheetLstVM.Cleanup();
+                __ucTaskSheetLstVM = null;
             }
 
             base.Cleanup();
@@ -116,6 +123,15 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private UcTaskSheetLstViewModel __ucTaskSheetLstVM;
+        public UcTaskSheetLstViewModel UcTaskSheetLstVM {
+            get { return __ucTaskSheetLstVM ?? (__ucTaskSheetLstVM = new UcTaskSheetLstViewModel()); }
+        }
+
+        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
+        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+            get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
+        }
 
         #region New Item Command
         private ICommand __newDtlCmd;
@@ -500,6 +516,10 @@ namespace CRM.Inventory.ViewModel {
                 }
                 // 客户订货 如果「到期日」欄位為空，需要預設日期為 --> 當日+90日
                 PurchaseResult.wMaturityDate = string.IsNullOrEmpty(PurchaseResult.wAgentCodeIn) ? null : (PurchaseResult.wPurchaseStatus == "COMPLETE" && (PurchaseResult.wMaturityDate?.Date == null || PurchaseResult.wMaturityDate?.Date.ToString("yyyy-MM-dd") == "0001-01-01")) ? DateTime.Now.AddDays(90) : PurchaseResult.wMaturityDate;
+
+                // 工作日誌
+                TaskSheetLstRt.pRelatedRid = PurchaseResult.RowID;
+                TaskSheetLstRt.pRelatedType = "ePurchase";
             } else {
                 PurchaseResult.wStatus = 'A';
                 SelectedPurchaseStatus = PurchaseResult.wPurchaseStatus;
@@ -1181,7 +1201,7 @@ namespace CRM.Inventory.ViewModel {
                         return false;
                     }
                 } else {
-                    if (_rp != null && _rp.wLst.Count() > 0) {
+                    if (_rp.wLst?.Length > 0) {
                         PurchaseResult.RowID = _rp.wLst.FirstOrDefault().RowID;
                         CurrentRid = PurchaseResult.RowID;
                         LastCurrCode = PurchaseResult.wCurrCode;
@@ -1189,30 +1209,35 @@ namespace CRM.Inventory.ViewModel {
                         OrgPurchaseStatus = PurchaseResult.wPurchaseStatus;
                         OrgCurrCode = PurchaseResult.wCurrCode;
                         OrgFxRate = PurchaseResult.wCurrRate;
-                    }
-                    //设置初始数据 check click Esc button 要改成詢問是否跳出
-                    SetOriginalData();
-                    ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
 
-                    // 工作日誌
-                    if (__original_Status == "OPEN" && PurchaseResult.wPurchaseStatus == "COMPLETE") {
-                        var _param = new TaskSheetModel() {
-                            bRowID = PurchaseResult.RowID,
-                            bActionType = ActionType.INSERT,
-                            bPageActionType = "ePurchase",
-                            bAgentCodeIn = PurchaseResult.wAgentCodeIn.IsNull("0"),
-                            pRelatedType = "ePurchase",
-                            pRelateAgentCodeIn = PurchaseResult.wAgentCodeIn.IsNull("0")
-                        };
-                        CreatePopup(typeof(TaskSheetDtlView), string.Empty, _param, true, ActionType.INSERT);
-                    }
+                        // 工作日誌
+                        TaskSheetLstRt.pRelatedRid = PurchaseResult.RowID;
+                        TaskSheetLstRt.pRelatedType = "ePurchase";
 
-                    // SMS
-                    if (IsCustomerOrder && __original_Status == "OPEN" && PurchaseResult.wPurchaseStatus == "COMPLETE"
-                        && __original_Status != PurchaseResult.wPurchaseStatus) {
-                        this.SendSMS(PurchaseResult.RowID);
+                        //设置初始数据 check click Esc button 要改成詢問是否跳出
+                        SetOriginalData();
+                        ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+
+                        // 工作日誌
+                        if (__original_Status == "OPEN" && PurchaseResult.wPurchaseStatus == "COMPLETE") {
+                            var _param = new TaskSheetModel() {
+                                bRowID = PurchaseResult.RowID,
+                                bActionType = ActionType.INSERT,
+                                bPageActionType = "ePurchase",
+                                bAgentCodeIn = PurchaseResult.wAgentCodeIn.IsNull("0"),
+                                pRelatedType = "ePurchase",
+                                pRelateAgentCodeIn = PurchaseResult.wAgentCodeIn.IsNull("0")
+                            };
+                            CreatePopup(typeof(TaskSheetDtlView), string.Empty, _param, true, ActionType.INSERT);
+                        }
+
+                        // SMS
+                        if (IsCustomerOrder && __original_Status == "OPEN" && PurchaseResult.wPurchaseStatus == "COMPLETE"
+                            && __original_Status != PurchaseResult.wPurchaseStatus) {
+                            this.SendSMS(PurchaseResult.RowID);
+                        }
+                        __original_Status = PurchaseResult.wPurchaseStatus;
                     }
-                    __original_Status = PurchaseResult.wPurchaseStatus;
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Purchase Details", ParamIn.bActionType.ToString(), ex.Message));
@@ -1485,6 +1510,8 @@ namespace CRM.Inventory.ViewModel {
                     if (IsCustomerOrder == false && PurchaseResult.wPurchaseStatus == "OPEN") {
                         IsCustomerOrder = true;
                     }
+
+                    this.TaskSheetLstRt.pRelateAgentCodeIn = IsCustomerOrder ? UcAgentVM.wAgentCodeIn.IsNull(string.Empty) : string.Empty;
                     break;
                 default:
                     break;
