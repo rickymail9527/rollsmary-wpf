@@ -637,9 +637,153 @@ namespace RollsMary.CreditControl.CreditControlService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BaseListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetByAgentCodeIn))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlAgentContactHistoryRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlAgentContactHistoryV2Rt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlAgentContactPersonRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlAgentDocumentRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlAgentIOUOutstandingRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlContact_ByAgentCodeInRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControl_AgentCreditRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlBookmarkRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlAgent_PenaltyRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControl_FreezeRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControl_FreezeDtlRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlAssessRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlAssessV2Rt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlAgentRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControl_CapitalTran_DtlRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControl_ChipTran_DtlRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControl_BAmountByCurrCodeRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControl_AmountByCurrCodeRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControl_HoldChipAmtByCurrCodeRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetChipTranRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlAgent_UpLvlRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlAgent_UpLvl_AgentLevelRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlAgent_UpLvl_DtlRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetMonthlyInterestRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlAgentRollingRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlMarkerDtlRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlMarkerSummaryRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlMarkerSummaryDtlRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControl_AllIOUTraceRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlCustWinLossTranListRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlNotice_ByAgentCodeInRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlPenaltyProblem_ByAgentCodeInRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlTmpCredit_ByAgentCodeInRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlMarkerAnalysisRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlMarkerAnalysisChartRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControl_MthInterestByCompRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControl_AgentSummaryRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlCapitalRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCapitalTranDtl_ByCompRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetAgentCredit_AgentCodeInRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlAgentListByFilterSetRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlFilterSetRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlCreditSumRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetAgentCapitalRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetAgentSummary_MthInterestByCompRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetAgentSummary_CapitalTran_DtlRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetDocumentByRefRidRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetCreditControlAppointmentRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetLyncsonReportLstRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.CreditControl.CreditControlService.GetBFTranOutstanding_ByAgentCodeInRt))]
+    public partial class BaseListRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string bLangCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int bPageNumField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int bPageSizeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string bSortField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string bLangCd {
+            get {
+                return this.bLangCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.bLangCdField, value) != true)) {
+                    this.bLangCdField = value;
+                    this.RaisePropertyChanged("bLangCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int bPageNum {
+            get {
+                return this.bPageNumField;
+            }
+            set {
+                if ((this.bPageNumField.Equals(value) != true)) {
+                    this.bPageNumField = value;
+                    this.RaisePropertyChanged("bPageNum");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int bPageSize {
+            get {
+                return this.bPageSizeField;
+            }
+            set {
+                if ((this.bPageSizeField.Equals(value) != true)) {
+                    this.bPageSizeField = value;
+                    this.RaisePropertyChanged("bPageSize");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string bSort {
+            get {
+                return this.bSortField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.bSortField, value) != true)) {
+                    this.bSortField = value;
+                    this.RaisePropertyChanged("bSort");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetByAgentCodeIn", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
     [System.SerializableAttribute()]
-    public partial class GetByAgentCodeIn : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetByAgentCodeIn : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -650,7 +794,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
     }
@@ -660,7 +807,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlAgentContactHistoryRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlAgentContactHistoryRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlAgentContactHistoryRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -677,7 +824,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -687,7 +837,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIncludeSubsidiaryField;
             }
             set {
-                this.pIncludeSubsidiaryField = value;
+                if ((this.pIncludeSubsidiaryField.Equals(value) != true)) {
+                    this.pIncludeSubsidiaryField = value;
+                    this.RaisePropertyChanged("pIncludeSubsidiary");
+                }
             }
         }
         
@@ -697,7 +850,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIsEndedField;
             }
             set {
-                this.pIsEndedField = value;
+                if ((object.ReferenceEquals(this.pIsEndedField, value) != true)) {
+                    this.pIsEndedField = value;
+                    this.RaisePropertyChanged("pIsEnded");
+                }
             }
         }
     }
@@ -707,7 +863,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlAgentContactHistoryV2Rt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlAgentContactHistoryV2Rt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlAgentContactHistoryV2Rt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -724,7 +880,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -734,7 +893,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIncludeSubsidiaryField;
             }
             set {
-                this.pIncludeSubsidiaryField = value;
+                if ((this.pIncludeSubsidiaryField.Equals(value) != true)) {
+                    this.pIncludeSubsidiaryField = value;
+                    this.RaisePropertyChanged("pIncludeSubsidiary");
+                }
             }
         }
         
@@ -744,7 +906,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIsAllField;
             }
             set {
-                this.pIsAllField = value;
+                if ((this.pIsAllField.Equals(value) != true)) {
+                    this.pIsAllField = value;
+                    this.RaisePropertyChanged("pIsAll");
+                }
             }
         }
     }
@@ -754,7 +919,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlAgentContactPersonRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlAgentContactPersonRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlAgentContactPersonRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -765,7 +930,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
     }
@@ -775,7 +943,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlAgentDocumentRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlAgentDocumentRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlAgentDocumentRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -792,7 +960,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -802,7 +973,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIncludeSubsidiaryField;
             }
             set {
-                this.pIncludeSubsidiaryField = value;
+                if ((this.pIncludeSubsidiaryField.Equals(value) != true)) {
+                    this.pIncludeSubsidiaryField = value;
+                    this.RaisePropertyChanged("pIncludeSubsidiary");
+                }
             }
         }
         
@@ -812,7 +986,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pStatusField;
             }
             set {
-                this.pStatusField = value;
+                if ((this.pStatusField.Equals(value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
             }
         }
     }
@@ -822,7 +999,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlAgentIOUOutstandingRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlAgentIOUOutstandingRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlAgentIOUOutstandingRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -845,7 +1022,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -855,7 +1035,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pBadDebtOnlyField;
             }
             set {
-                this.pBadDebtOnlyField = value;
+                if ((this.pBadDebtOnlyField.Equals(value) != true)) {
+                    this.pBadDebtOnlyField = value;
+                    this.RaisePropertyChanged("pBadDebtOnly");
+                }
             }
         }
         
@@ -865,7 +1048,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIncludeSubsidiaryField;
             }
             set {
-                this.pIncludeSubsidiaryField = value;
+                if ((this.pIncludeSubsidiaryField.Equals(value) != true)) {
+                    this.pIncludeSubsidiaryField = value;
+                    this.RaisePropertyChanged("pIncludeSubsidiary");
+                }
             }
         }
         
@@ -875,7 +1061,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pOverdueOnlyField;
             }
             set {
-                this.pOverdueOnlyField = value;
+                if ((this.pOverdueOnlyField.Equals(value) != true)) {
+                    this.pOverdueOnlyField = value;
+                    this.RaisePropertyChanged("pOverdueOnly");
+                }
             }
         }
         
@@ -885,7 +1074,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pPenaltyOnlyField;
             }
             set {
-                this.pPenaltyOnlyField = value;
+                if ((this.pPenaltyOnlyField.Equals(value) != true)) {
+                    this.pPenaltyOnlyField = value;
+                    this.RaisePropertyChanged("pPenaltyOnly");
+                }
             }
         }
     }
@@ -895,7 +1087,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlContact_ByAgentCodeInRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlContact_ByAgentCodeInRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlContact_ByAgentCodeInRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -906,7 +1098,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
     }
@@ -916,7 +1111,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControl_AgentCreditRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControl_AgentCreditRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControl_AgentCreditRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -933,7 +1128,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -943,7 +1141,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pLocationGrpField;
             }
             set {
-                this.pLocationGrpField = value;
+                if ((object.ReferenceEquals(this.pLocationGrpField, value) != true)) {
+                    this.pLocationGrpField = value;
+                    this.RaisePropertyChanged("pLocationGrp");
+                }
             }
         }
         
@@ -953,7 +1154,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pStatusField;
             }
             set {
-                this.pStatusField = value;
+                if ((this.pStatusField.Equals(value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
             }
         }
     }
@@ -963,7 +1167,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlBookmarkRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlBookmarkRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlBookmarkRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -980,7 +1184,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -990,7 +1197,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pBookmarkTeamField;
             }
             set {
-                this.pBookmarkTeamField = value;
+                if ((this.pBookmarkTeamField.Equals(value) != true)) {
+                    this.pBookmarkTeamField = value;
+                    this.RaisePropertyChanged("pBookmarkTeam");
+                }
             }
         }
         
@@ -1000,7 +1210,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pTypeField;
             }
             set {
-                this.pTypeField = value;
+                if ((object.ReferenceEquals(this.pTypeField, value) != true)) {
+                    this.pTypeField = value;
+                    this.RaisePropertyChanged("pType");
+                }
             }
         }
     }
@@ -1010,7 +1223,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlAgent_PenaltyRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlAgent_PenaltyRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlAgent_PenaltyRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -1024,7 +1237,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -1034,7 +1250,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIncludeSubsidiaryField;
             }
             set {
-                this.pIncludeSubsidiaryField = value;
+                if ((this.pIncludeSubsidiaryField.Equals(value) != true)) {
+                    this.pIncludeSubsidiaryField = value;
+                    this.RaisePropertyChanged("pIncludeSubsidiary");
+                }
             }
         }
     }
@@ -1044,7 +1263,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControl_FreezeRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControl_FreezeRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControl_FreezeRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -1064,7 +1283,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -1074,7 +1296,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIsFreezedField;
             }
             set {
-                this.pIsFreezedField = value;
+                if ((this.pIsFreezedField.Equals(value) != true)) {
+                    this.pIsFreezedField = value;
+                    this.RaisePropertyChanged("pIsFreezed");
+                }
             }
         }
         
@@ -1084,7 +1309,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pShowSubsidiaryField;
             }
             set {
-                this.pShowSubsidiaryField = value;
+                if ((this.pShowSubsidiaryField.Equals(value) != true)) {
+                    this.pShowSubsidiaryField = value;
+                    this.RaisePropertyChanged("pShowSubsidiary");
+                }
             }
         }
         
@@ -1094,7 +1322,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pShowTypeField;
             }
             set {
-                this.pShowTypeField = value;
+                if ((this.pShowTypeField.Equals(value) != true)) {
+                    this.pShowTypeField = value;
+                    this.RaisePropertyChanged("pShowType");
+                }
             }
         }
     }
@@ -1104,7 +1335,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControl_FreezeDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControl_FreezeDtlRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControl_FreezeDtlRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -1127,7 +1358,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -1137,7 +1371,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCurrCodeField;
             }
             set {
-                this.pCurrCodeField = value;
+                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
+                    this.pCurrCodeField = value;
+                    this.RaisePropertyChanged("pCurrCode");
+                }
             }
         }
         
@@ -1147,7 +1384,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIOUAgentCodeInField;
             }
             set {
-                this.pIOUAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pIOUAgentCodeInField, value) != true)) {
+                    this.pIOUAgentCodeInField = value;
+                    this.RaisePropertyChanged("pIOUAgentCodeIn");
+                }
             }
         }
         
@@ -1157,7 +1397,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIsFreezedField;
             }
             set {
-                this.pIsFreezedField = value;
+                if ((this.pIsFreezedField.Equals(value) != true)) {
+                    this.pIsFreezedField = value;
+                    this.RaisePropertyChanged("pIsFreezed");
+                }
             }
         }
         
@@ -1167,7 +1410,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pShowSubsidiaryField;
             }
             set {
-                this.pShowSubsidiaryField = value;
+                if ((this.pShowSubsidiaryField.Equals(value) != true)) {
+                    this.pShowSubsidiaryField = value;
+                    this.RaisePropertyChanged("pShowSubsidiary");
+                }
             }
         }
     }
@@ -1177,7 +1423,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlAssessRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlAssessRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlAssessRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -1191,7 +1437,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -1201,7 +1450,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pDeptField;
             }
             set {
-                this.pDeptField = value;
+                if ((object.ReferenceEquals(this.pDeptField, value) != true)) {
+                    this.pDeptField = value;
+                    this.RaisePropertyChanged("pDept");
+                }
             }
         }
     }
@@ -1211,7 +1463,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlAssessV2Rt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlAssessV2Rt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlAssessV2Rt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -1228,7 +1480,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -1238,7 +1493,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pDeptField;
             }
             set {
-                this.pDeptField = value;
+                if ((object.ReferenceEquals(this.pDeptField, value) != true)) {
+                    this.pDeptField = value;
+                    this.RaisePropertyChanged("pDept");
+                }
             }
         }
         
@@ -1248,7 +1506,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIsAllField;
             }
             set {
-                this.pIsAllField = value;
+                if ((this.pIsAllField.Equals(value) != true)) {
+                    this.pIsAllField = value;
+                    this.RaisePropertyChanged("pIsAll");
+                }
             }
         }
     }
@@ -1258,7 +1519,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlAgentRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlAgentRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlAgentRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -1269,7 +1530,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
     }
@@ -1279,7 +1543,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControl_CapitalTran_DtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControl_CapitalTran_DtlRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControl_CapitalTran_DtlRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCNameField;
@@ -1341,7 +1605,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCNameField;
             }
             set {
-                this.pAgentCNameField = value;
+                if ((object.ReferenceEquals(this.pAgentCNameField, value) != true)) {
+                    this.pAgentCNameField = value;
+                    this.RaisePropertyChanged("pAgentCName");
+                }
             }
         }
         
@@ -1351,7 +1618,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -1361,7 +1631,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCageCodeInField;
             }
             set {
-                this.pCageCodeInField = value;
+                if ((object.ReferenceEquals(this.pCageCodeInField, value) != true)) {
+                    this.pCageCodeInField = value;
+                    this.RaisePropertyChanged("pCageCodeIn");
+                }
             }
         }
         
@@ -1371,7 +1644,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCompNoField;
             }
             set {
-                this.pCompNoField = value;
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
             }
         }
         
@@ -1381,7 +1657,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCurrCodeField;
             }
             set {
-                this.pCurrCodeField = value;
+                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
+                    this.pCurrCodeField = value;
+                    this.RaisePropertyChanged("pCurrCode");
+                }
             }
         }
         
@@ -1391,7 +1670,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pDayIssueInterestField;
             }
             set {
-                this.pDayIssueInterestField = value;
+                if ((this.pDayIssueInterestField.Equals(value) != true)) {
+                    this.pDayIssueInterestField = value;
+                    this.RaisePropertyChanged("pDayIssueInterest");
+                }
             }
         }
         
@@ -1401,7 +1683,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pFmDateField;
             }
             set {
-                this.pFmDateField = value;
+                if ((this.pFmDateField.Equals(value) != true)) {
+                    this.pFmDateField = value;
+                    this.RaisePropertyChanged("pFmDate");
+                }
             }
         }
         
@@ -1411,7 +1696,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIOUTypeField;
             }
             set {
-                this.pIOUTypeField = value;
+                if ((object.ReferenceEquals(this.pIOUTypeField, value) != true)) {
+                    this.pIOUTypeField = value;
+                    this.RaisePropertyChanged("pIOUType");
+                }
             }
         }
         
@@ -1421,7 +1709,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIsInternalField;
             }
             set {
-                this.pIsInternalField = value;
+                if ((this.pIsInternalField.Equals(value) != true)) {
+                    this.pIsInternalField = value;
+                    this.RaisePropertyChanged("pIsInternal");
+                }
             }
         }
         
@@ -1431,7 +1722,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pLineGrpField;
             }
             set {
-                this.pLineGrpField = value;
+                if ((object.ReferenceEquals(this.pLineGrpField, value) != true)) {
+                    this.pLineGrpField = value;
+                    this.RaisePropertyChanged("pLineGrp");
+                }
             }
         }
         
@@ -1441,7 +1735,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pLocationField;
             }
             set {
-                this.pLocationField = value;
+                if ((object.ReferenceEquals(this.pLocationField, value) != true)) {
+                    this.pLocationField = value;
+                    this.RaisePropertyChanged("pLocation");
+                }
             }
         }
         
@@ -1451,7 +1748,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pLocationGrpField;
             }
             set {
-                this.pLocationGrpField = value;
+                if ((object.ReferenceEquals(this.pLocationGrpField, value) != true)) {
+                    this.pLocationGrpField = value;
+                    this.RaisePropertyChanged("pLocationGrp");
+                }
             }
         }
         
@@ -1461,7 +1761,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pRefNoField;
             }
             set {
-                this.pRefNoField = value;
+                if ((object.ReferenceEquals(this.pRefNoField, value) != true)) {
+                    this.pRefNoField = value;
+                    this.RaisePropertyChanged("pRefNo");
+                }
             }
         }
         
@@ -1471,7 +1774,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pShowStoreOutstandingField;
             }
             set {
-                this.pShowStoreOutstandingField = value;
+                if ((this.pShowStoreOutstandingField.Equals(value) != true)) {
+                    this.pShowStoreOutstandingField = value;
+                    this.RaisePropertyChanged("pShowStoreOutstanding");
+                }
             }
         }
         
@@ -1481,7 +1787,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pStatusField;
             }
             set {
-                this.pStatusField = value;
+                if ((this.pStatusField.Equals(value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
             }
         }
         
@@ -1491,7 +1800,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pToDateField;
             }
             set {
-                this.pToDateField = value;
+                if ((this.pToDateField.Equals(value) != true)) {
+                    this.pToDateField = value;
+                    this.RaisePropertyChanged("pToDate");
+                }
             }
         }
         
@@ -1501,7 +1813,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pTranTypeField;
             }
             set {
-                this.pTranTypeField = value;
+                if ((object.ReferenceEquals(this.pTranTypeField, value) != true)) {
+                    this.pTranTypeField = value;
+                    this.RaisePropertyChanged("pTranType");
+                }
             }
         }
         
@@ -1511,7 +1826,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pTypeField;
             }
             set {
-                this.pTypeField = value;
+                if ((this.pTypeField.Equals(value) != true)) {
+                    this.pTypeField = value;
+                    this.RaisePropertyChanged("pType");
+                }
             }
         }
     }
@@ -1521,7 +1839,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControl_ChipTran_DtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControl_ChipTran_DtlRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControl_ChipTran_DtlRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCNameField;
@@ -1568,7 +1886,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCNameField;
             }
             set {
-                this.pAgentCNameField = value;
+                if ((object.ReferenceEquals(this.pAgentCNameField, value) != true)) {
+                    this.pAgentCNameField = value;
+                    this.RaisePropertyChanged("pAgentCName");
+                }
             }
         }
         
@@ -1578,7 +1899,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -1588,7 +1912,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCageCodeField;
             }
             set {
-                this.pCageCodeField = value;
+                if ((object.ReferenceEquals(this.pCageCodeField, value) != true)) {
+                    this.pCageCodeField = value;
+                    this.RaisePropertyChanged("pCageCode");
+                }
             }
         }
         
@@ -1598,7 +1925,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCompNoField;
             }
             set {
-                this.pCompNoField = value;
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
             }
         }
         
@@ -1608,7 +1938,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCurrCodeField;
             }
             set {
-                this.pCurrCodeField = value;
+                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
+                    this.pCurrCodeField = value;
+                    this.RaisePropertyChanged("pCurrCode");
+                }
             }
         }
         
@@ -1618,7 +1951,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pFmDateField;
             }
             set {
-                this.pFmDateField = value;
+                if ((this.pFmDateField.Equals(value) != true)) {
+                    this.pFmDateField = value;
+                    this.RaisePropertyChanged("pFmDate");
+                }
             }
         }
         
@@ -1628,7 +1964,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIsInternalField;
             }
             set {
-                this.pIsInternalField = value;
+                if ((this.pIsInternalField.Equals(value) != true)) {
+                    this.pIsInternalField = value;
+                    this.RaisePropertyChanged("pIsInternal");
+                }
             }
         }
         
@@ -1638,7 +1977,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pLocationField;
             }
             set {
-                this.pLocationField = value;
+                if ((object.ReferenceEquals(this.pLocationField, value) != true)) {
+                    this.pLocationField = value;
+                    this.RaisePropertyChanged("pLocation");
+                }
             }
         }
         
@@ -1648,7 +1990,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pLocationGrpField;
             }
             set {
-                this.pLocationGrpField = value;
+                if ((object.ReferenceEquals(this.pLocationGrpField, value) != true)) {
+                    this.pLocationGrpField = value;
+                    this.RaisePropertyChanged("pLocationGrp");
+                }
             }
         }
         
@@ -1658,7 +2003,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pStatusField;
             }
             set {
-                this.pStatusField = value;
+                if ((this.pStatusField.Equals(value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
             }
         }
         
@@ -1668,7 +2016,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pToDateField;
             }
             set {
-                this.pToDateField = value;
+                if ((this.pToDateField.Equals(value) != true)) {
+                    this.pToDateField = value;
+                    this.RaisePropertyChanged("pToDate");
+                }
             }
         }
         
@@ -1678,7 +2029,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pTranTypeField;
             }
             set {
-                this.pTranTypeField = value;
+                if ((object.ReferenceEquals(this.pTranTypeField, value) != true)) {
+                    this.pTranTypeField = value;
+                    this.RaisePropertyChanged("pTranType");
+                }
             }
         }
         
@@ -1688,7 +2042,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pTypeField;
             }
             set {
-                this.pTypeField = value;
+                if ((this.pTypeField.Equals(value) != true)) {
+                    this.pTypeField = value;
+                    this.RaisePropertyChanged("pType");
+                }
             }
         }
     }
@@ -1698,7 +2055,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControl_BAmountByCurrCodeRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControl_BAmountByCurrCodeRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControl_BAmountByCurrCodeRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -1715,7 +2072,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -1725,7 +2085,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCurrCodeField;
             }
             set {
-                this.pCurrCodeField = value;
+                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
+                    this.pCurrCodeField = value;
+                    this.RaisePropertyChanged("pCurrCode");
+                }
             }
         }
         
@@ -1735,7 +2098,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pLocationField;
             }
             set {
-                this.pLocationField = value;
+                if ((object.ReferenceEquals(this.pLocationField, value) != true)) {
+                    this.pLocationField = value;
+                    this.RaisePropertyChanged("pLocation");
+                }
             }
         }
     }
@@ -1745,7 +2111,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControl_AmountByCurrCodeRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControl_AmountByCurrCodeRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControl_AmountByCurrCodeRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -1756,7 +2122,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
     }
@@ -1766,7 +2135,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControl_HoldChipAmtByCurrCodeRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControl_HoldChipAmtByCurrCodeRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControl_HoldChipAmtByCurrCodeRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -1777,7 +2146,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
     }
@@ -1787,7 +2159,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetChipTranRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetChipTranRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetChipTranRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCNameField;
@@ -1843,7 +2215,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCNameField;
             }
             set {
-                this.pAgentCNameField = value;
+                if ((object.ReferenceEquals(this.pAgentCNameField, value) != true)) {
+                    this.pAgentCNameField = value;
+                    this.RaisePropertyChanged("pAgentCName");
+                }
             }
         }
         
@@ -1853,7 +2228,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -1863,7 +2241,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCageCodeInField;
             }
             set {
-                this.pCageCodeInField = value;
+                if ((object.ReferenceEquals(this.pCageCodeInField, value) != true)) {
+                    this.pCageCodeInField = value;
+                    this.RaisePropertyChanged("pCageCodeIn");
+                }
             }
         }
         
@@ -1873,7 +2254,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCompNoField;
             }
             set {
-                this.pCompNoField = value;
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
             }
         }
         
@@ -1883,7 +2267,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCurrCodeField;
             }
             set {
-                this.pCurrCodeField = value;
+                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
+                    this.pCurrCodeField = value;
+                    this.RaisePropertyChanged("pCurrCode");
+                }
             }
         }
         
@@ -1893,7 +2280,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pDepositorField;
             }
             set {
-                this.pDepositorField = value;
+                if ((object.ReferenceEquals(this.pDepositorField, value) != true)) {
+                    this.pDepositorField = value;
+                    this.RaisePropertyChanged("pDepositor");
+                }
             }
         }
         
@@ -1903,7 +2293,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pFmDateField;
             }
             set {
-                this.pFmDateField = value;
+                if ((this.pFmDateField.Equals(value) != true)) {
+                    this.pFmDateField = value;
+                    this.RaisePropertyChanged("pFmDate");
+                }
             }
         }
         
@@ -1913,7 +2306,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIsIncForeignGrpField;
             }
             set {
-                this.pIsIncForeignGrpField = value;
+                if ((object.ReferenceEquals(this.pIsIncForeignGrpField, value) != true)) {
+                    this.pIsIncForeignGrpField = value;
+                    this.RaisePropertyChanged("pIsIncForeignGrp");
+                }
             }
         }
         
@@ -1923,7 +2319,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIsInternalField;
             }
             set {
-                this.pIsInternalField = value;
+                if ((object.ReferenceEquals(this.pIsInternalField, value) != true)) {
+                    this.pIsInternalField = value;
+                    this.RaisePropertyChanged("pIsInternal");
+                }
             }
         }
         
@@ -1933,7 +2332,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIsShowBPlay_BField;
             }
             set {
-                this.pIsShowBPlay_BField = value;
+                if ((object.ReferenceEquals(this.pIsShowBPlay_BField, value) != true)) {
+                    this.pIsShowBPlay_BField = value;
+                    this.RaisePropertyChanged("pIsShowBPlay_B");
+                }
             }
         }
         
@@ -1943,7 +2345,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pLocationField;
             }
             set {
-                this.pLocationField = value;
+                if ((object.ReferenceEquals(this.pLocationField, value) != true)) {
+                    this.pLocationField = value;
+                    this.RaisePropertyChanged("pLocation");
+                }
             }
         }
         
@@ -1953,7 +2358,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pLocationGrpField;
             }
             set {
-                this.pLocationGrpField = value;
+                if ((object.ReferenceEquals(this.pLocationGrpField, value) != true)) {
+                    this.pLocationGrpField = value;
+                    this.RaisePropertyChanged("pLocationGrp");
+                }
             }
         }
         
@@ -1963,7 +2371,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pStatusField;
             }
             set {
-                this.pStatusField = value;
+                if ((this.pStatusField.Equals(value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
             }
         }
         
@@ -1973,7 +2384,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pToDateField;
             }
             set {
-                this.pToDateField = value;
+                if ((this.pToDateField.Equals(value) != true)) {
+                    this.pToDateField = value;
+                    this.RaisePropertyChanged("pToDate");
+                }
             }
         }
         
@@ -1983,7 +2397,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pTranTypeField;
             }
             set {
-                this.pTranTypeField = value;
+                if ((object.ReferenceEquals(this.pTranTypeField, value) != true)) {
+                    this.pTranTypeField = value;
+                    this.RaisePropertyChanged("pTranType");
+                }
             }
         }
         
@@ -1993,7 +2410,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pTypeField;
             }
             set {
-                this.pTypeField = value;
+                if ((this.pTypeField.Equals(value) != true)) {
+                    this.pTypeField = value;
+                    this.RaisePropertyChanged("pType");
+                }
             }
         }
     }
@@ -2003,7 +2423,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlAgent_UpLvlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlAgent_UpLvlRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlAgent_UpLvlRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2017,7 +2437,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2027,7 +2450,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIsUpAgentField;
             }
             set {
-                this.pIsUpAgentField = value;
+                if ((object.ReferenceEquals(this.pIsUpAgentField, value) != true)) {
+                    this.pIsUpAgentField = value;
+                    this.RaisePropertyChanged("pIsUpAgent");
+                }
             }
         }
     }
@@ -2037,7 +2463,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlAgent_UpLvl_AgentLevelRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlAgent_UpLvl_AgentLevelRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlAgent_UpLvl_AgentLevelRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2051,7 +2477,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2061,7 +2490,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIsUpAgentField;
             }
             set {
-                this.pIsUpAgentField = value;
+                if ((object.ReferenceEquals(this.pIsUpAgentField, value) != true)) {
+                    this.pIsUpAgentField = value;
+                    this.RaisePropertyChanged("pIsUpAgent");
+                }
             }
         }
     }
@@ -2071,7 +2503,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlAgent_UpLvl_DtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlAgent_UpLvl_DtlRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlAgent_UpLvl_DtlRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2085,7 +2517,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2095,7 +2530,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIsUpAgentField;
             }
             set {
-                this.pIsUpAgentField = value;
+                if ((object.ReferenceEquals(this.pIsUpAgentField, value) != true)) {
+                    this.pIsUpAgentField = value;
+                    this.RaisePropertyChanged("pIsUpAgent");
+                }
             }
         }
     }
@@ -2105,7 +2543,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetMonthlyInterestRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetMonthlyInterestRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetMonthlyInterestRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2119,7 +2557,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2129,7 +2570,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pStatusField;
             }
             set {
-                this.pStatusField = value;
+                if ((object.ReferenceEquals(this.pStatusField, value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
             }
         }
     }
@@ -2139,7 +2583,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlAgentRollingRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlAgentRollingRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlAgentRollingRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2156,7 +2600,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2166,7 +2613,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIncludeDownLineField;
             }
             set {
-                this.pIncludeDownLineField = value;
+                if ((this.pIncludeDownLineField.Equals(value) != true)) {
+                    this.pIncludeDownLineField = value;
+                    this.RaisePropertyChanged("pIncludeDownLine");
+                }
             }
         }
         
@@ -2176,7 +2626,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pYearMthField;
             }
             set {
-                this.pYearMthField = value;
+                if ((object.ReferenceEquals(this.pYearMthField, value) != true)) {
+                    this.pYearMthField = value;
+                    this.RaisePropertyChanged("pYearMth");
+                }
             }
         }
     }
@@ -2186,7 +2639,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlMarkerDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlMarkerDtlRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlMarkerDtlRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2200,7 +2653,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2210,7 +2666,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pReturnTypeField;
             }
             set {
-                this.pReturnTypeField = value;
+                if ((object.ReferenceEquals(this.pReturnTypeField, value) != true)) {
+                    this.pReturnTypeField = value;
+                    this.RaisePropertyChanged("pReturnType");
+                }
             }
         }
     }
@@ -2220,7 +2679,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlMarkerSummaryRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlMarkerSummaryRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlMarkerSummaryRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2234,7 +2693,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2244,7 +2706,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pReturnTypeField;
             }
             set {
-                this.pReturnTypeField = value;
+                if ((object.ReferenceEquals(this.pReturnTypeField, value) != true)) {
+                    this.pReturnTypeField = value;
+                    this.RaisePropertyChanged("pReturnType");
+                }
             }
         }
     }
@@ -2254,7 +2719,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlMarkerSummaryDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlMarkerSummaryDtlRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlMarkerSummaryDtlRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2274,7 +2739,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2284,7 +2752,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCurrCodeField;
             }
             set {
-                this.pCurrCodeField = value;
+                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
+                    this.pCurrCodeField = value;
+                    this.RaisePropertyChanged("pCurrCode");
+                }
             }
         }
         
@@ -2294,7 +2765,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pDateField;
             }
             set {
-                this.pDateField = value;
+                if ((this.pDateField.Equals(value) != true)) {
+                    this.pDateField = value;
+                    this.RaisePropertyChanged("pDate");
+                }
             }
         }
         
@@ -2304,7 +2778,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pReturnTypeField;
             }
             set {
-                this.pReturnTypeField = value;
+                if ((object.ReferenceEquals(this.pReturnTypeField, value) != true)) {
+                    this.pReturnTypeField = value;
+                    this.RaisePropertyChanged("pReturnType");
+                }
             }
         }
     }
@@ -2314,7 +2791,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControl_AllIOUTraceRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControl_AllIOUTraceRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControl_AllIOUTraceRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2337,7 +2814,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2347,7 +2827,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pDnAgentCodeInField;
             }
             set {
-                this.pDnAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pDnAgentCodeInField, value) != true)) {
+                    this.pDnAgentCodeInField = value;
+                    this.RaisePropertyChanged("pDnAgentCodeIn");
+                }
             }
         }
         
@@ -2357,7 +2840,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIncludeTraceTypeField;
             }
             set {
-                this.pIncludeTraceTypeField = value;
+                if ((object.ReferenceEquals(this.pIncludeTraceTypeField, value) != true)) {
+                    this.pIncludeTraceTypeField = value;
+                    this.RaisePropertyChanged("pIncludeTraceType");
+                }
             }
         }
         
@@ -2367,7 +2853,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pShow2ndShareIOUField;
             }
             set {
-                this.pShow2ndShareIOUField = value;
+                if ((object.ReferenceEquals(this.pShow2ndShareIOUField, value) != true)) {
+                    this.pShow2ndShareIOUField = value;
+                    this.RaisePropertyChanged("pShow2ndShareIOU");
+                }
             }
         }
         
@@ -2377,7 +2866,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pStartDateTimeField;
             }
             set {
-                this.pStartDateTimeField = value;
+                if ((this.pStartDateTimeField.Equals(value) != true)) {
+                    this.pStartDateTimeField = value;
+                    this.RaisePropertyChanged("pStartDateTime");
+                }
             }
         }
     }
@@ -2387,7 +2879,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlCustWinLossTranListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlCustWinLossTranListRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlCustWinLossTranListRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2416,7 +2908,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2426,7 +2921,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pChipTypeField;
             }
             set {
-                this.pChipTypeField = value;
+                if ((object.ReferenceEquals(this.pChipTypeField, value) != true)) {
+                    this.pChipTypeField = value;
+                    this.RaisePropertyChanged("pChipType");
+                }
             }
         }
         
@@ -2436,7 +2934,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pEndDateField;
             }
             set {
-                this.pEndDateField = value;
+                if ((this.pEndDateField.Equals(value) != true)) {
+                    this.pEndDateField = value;
+                    this.RaisePropertyChanged("pEndDate");
+                }
             }
         }
         
@@ -2446,7 +2947,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIncludeDownLineField;
             }
             set {
-                this.pIncludeDownLineField = value;
+                if ((this.pIncludeDownLineField.Equals(value) != true)) {
+                    this.pIncludeDownLineField = value;
+                    this.RaisePropertyChanged("pIncludeDownLine");
+                }
             }
         }
         
@@ -2456,7 +2960,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pLineGrpField;
             }
             set {
-                this.pLineGrpField = value;
+                if ((object.ReferenceEquals(this.pLineGrpField, value) != true)) {
+                    this.pLineGrpField = value;
+                    this.RaisePropertyChanged("pLineGrp");
+                }
             }
         }
         
@@ -2466,7 +2973,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pPlayTypeField;
             }
             set {
-                this.pPlayTypeField = value;
+                if ((object.ReferenceEquals(this.pPlayTypeField, value) != true)) {
+                    this.pPlayTypeField = value;
+                    this.RaisePropertyChanged("pPlayType");
+                }
             }
         }
         
@@ -2476,7 +2986,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pStartDateField;
             }
             set {
-                this.pStartDateField = value;
+                if ((this.pStartDateField.Equals(value) != true)) {
+                    this.pStartDateField = value;
+                    this.RaisePropertyChanged("pStartDate");
+                }
             }
         }
     }
@@ -2486,7 +2999,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlNotice_ByAgentCodeInRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlNotice_ByAgentCodeInRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlNotice_ByAgentCodeInRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2500,7 +3013,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2510,7 +3026,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIsAllField;
             }
             set {
-                this.pIsAllField = value;
+                if ((this.pIsAllField.Equals(value) != true)) {
+                    this.pIsAllField = value;
+                    this.RaisePropertyChanged("pIsAll");
+                }
             }
         }
     }
@@ -2520,7 +3039,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlPenaltyProblem_ByAgentCodeInRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlPenaltyProblem_ByAgentCodeInRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlPenaltyProblem_ByAgentCodeInRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2534,7 +3053,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2544,7 +3066,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIsAllField;
             }
             set {
-                this.pIsAllField = value;
+                if ((this.pIsAllField.Equals(value) != true)) {
+                    this.pIsAllField = value;
+                    this.RaisePropertyChanged("pIsAll");
+                }
             }
         }
     }
@@ -2554,7 +3079,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlTmpCredit_ByAgentCodeInRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlTmpCredit_ByAgentCodeInRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlTmpCredit_ByAgentCodeInRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2568,7 +3093,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2578,7 +3106,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIsAllField;
             }
             set {
-                this.pIsAllField = value;
+                if ((this.pIsAllField.Equals(value) != true)) {
+                    this.pIsAllField = value;
+                    this.RaisePropertyChanged("pIsAll");
+                }
             }
         }
     }
@@ -2588,7 +3119,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlMarkerAnalysisRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlMarkerAnalysisRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlMarkerAnalysisRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2599,7 +3130,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
     }
@@ -2609,7 +3143,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlMarkerAnalysisChartRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlMarkerAnalysisChartRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlMarkerAnalysisChartRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2623,7 +3157,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2633,7 +3170,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pYearField;
             }
             set {
-                this.pYearField = value;
+                if ((object.ReferenceEquals(this.pYearField, value) != true)) {
+                    this.pYearField = value;
+                    this.RaisePropertyChanged("pYear");
+                }
             }
         }
     }
@@ -2643,7 +3183,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControl_MthInterestByCompRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControl_MthInterestByCompRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControl_MthInterestByCompRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2654,7 +3194,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
     }
@@ -2664,7 +3207,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControl_AgentSummaryRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControl_AgentSummaryRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControl_AgentSummaryRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2675,7 +3218,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
     }
@@ -2685,7 +3231,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlCapitalRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlCapitalRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlCapitalRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2696,7 +3242,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
     }
@@ -2706,7 +3255,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCapitalTranDtl_ByCompRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCapitalTranDtl_ByCompRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCapitalTranDtl_ByCompRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2735,7 +3284,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2745,7 +3297,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCageCodeInField;
             }
             set {
-                this.pCageCodeInField = value;
+                if ((object.ReferenceEquals(this.pCageCodeInField, value) != true)) {
+                    this.pCageCodeInField = value;
+                    this.RaisePropertyChanged("pCageCodeIn");
+                }
             }
         }
         
@@ -2755,7 +3310,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCompNoField;
             }
             set {
-                this.pCompNoField = value;
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
             }
         }
         
@@ -2765,7 +3323,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCurrCodeField;
             }
             set {
-                this.pCurrCodeField = value;
+                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
+                    this.pCurrCodeField = value;
+                    this.RaisePropertyChanged("pCurrCode");
+                }
             }
         }
         
@@ -2775,7 +3336,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pStatusField;
             }
             set {
-                this.pStatusField = value;
+                if ((this.pStatusField.Equals(value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
             }
         }
         
@@ -2785,7 +3349,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pToCurrCodeField;
             }
             set {
-                this.pToCurrCodeField = value;
+                if ((object.ReferenceEquals(this.pToCurrCodeField, value) != true)) {
+                    this.pToCurrCodeField = value;
+                    this.RaisePropertyChanged("pToCurrCode");
+                }
             }
         }
         
@@ -2795,7 +3362,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pTypeField;
             }
             set {
-                this.pTypeField = value;
+                if ((this.pTypeField.Equals(value) != true)) {
+                    this.pTypeField = value;
+                    this.RaisePropertyChanged("pType");
+                }
             }
         }
     }
@@ -2805,7 +3375,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentCredit_AgentCodeInRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetAgentCredit_AgentCodeInRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetAgentCredit_AgentCodeInRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2819,7 +3389,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2829,7 +3402,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pLineGrpField;
             }
             set {
-                this.pLineGrpField = value;
+                if ((object.ReferenceEquals(this.pLineGrpField, value) != true)) {
+                    this.pLineGrpField = value;
+                    this.RaisePropertyChanged("pLineGrp");
+                }
             }
         }
     }
@@ -2839,7 +3415,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlAgentListByFilterSetRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlAgentListByFilterSetRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlAgentListByFilterSetRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2856,7 +3432,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2866,7 +3445,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pLineGrpField;
             }
             set {
-                this.pLineGrpField = value;
+                if ((object.ReferenceEquals(this.pLineGrpField, value) != true)) {
+                    this.pLineGrpField = value;
+                    this.RaisePropertyChanged("pLineGrp");
+                }
             }
         }
         
@@ -2876,7 +3458,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pShowSubsidiaryField;
             }
             set {
-                this.pShowSubsidiaryField = value;
+                if ((this.pShowSubsidiaryField.Equals(value) != true)) {
+                    this.pShowSubsidiaryField = value;
+                    this.RaisePropertyChanged("pShowSubsidiary");
+                }
             }
         }
     }
@@ -2886,7 +3471,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlFilterSetRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlFilterSetRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlFilterSetRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int pVersionNumberField;
@@ -2897,7 +3482,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pVersionNumberField;
             }
             set {
-                this.pVersionNumberField = value;
+                if ((this.pVersionNumberField.Equals(value) != true)) {
+                    this.pVersionNumberField = value;
+                    this.RaisePropertyChanged("pVersionNumber");
+                }
             }
         }
     }
@@ -2907,7 +3495,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlCreditSumRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlCreditSumRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlCreditSumRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2921,7 +3509,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2931,7 +3522,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pLineGrpField;
             }
             set {
-                this.pLineGrpField = value;
+                if ((object.ReferenceEquals(this.pLineGrpField, value) != true)) {
+                    this.pLineGrpField = value;
+                    this.RaisePropertyChanged("pLineGrp");
+                }
             }
         }
     }
@@ -2941,7 +3535,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentCapitalRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetAgentCapitalRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetAgentCapitalRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2955,7 +3549,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2965,7 +3562,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCurrCodeField;
             }
             set {
-                this.pCurrCodeField = value;
+                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
+                    this.pCurrCodeField = value;
+                    this.RaisePropertyChanged("pCurrCode");
+                }
             }
         }
     }
@@ -2975,7 +3575,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummary_MthInterestByCompRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetAgentSummary_MthInterestByCompRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetAgentSummary_MthInterestByCompRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2989,7 +3589,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2999,7 +3602,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCurrCodeField;
             }
             set {
-                this.pCurrCodeField = value;
+                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
+                    this.pCurrCodeField = value;
+                    this.RaisePropertyChanged("pCurrCode");
+                }
             }
         }
     }
@@ -3009,7 +3615,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummary_CapitalTran_DtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetAgentSummary_CapitalTran_DtlRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetAgentSummary_CapitalTran_DtlRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCNameField;
@@ -3071,7 +3677,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCNameField;
             }
             set {
-                this.pAgentCNameField = value;
+                if ((object.ReferenceEquals(this.pAgentCNameField, value) != true)) {
+                    this.pAgentCNameField = value;
+                    this.RaisePropertyChanged("pAgentCName");
+                }
             }
         }
         
@@ -3081,7 +3690,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -3091,7 +3703,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCageCodeInField;
             }
             set {
-                this.pCageCodeInField = value;
+                if ((object.ReferenceEquals(this.pCageCodeInField, value) != true)) {
+                    this.pCageCodeInField = value;
+                    this.RaisePropertyChanged("pCageCodeIn");
+                }
             }
         }
         
@@ -3101,7 +3716,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCompNoField;
             }
             set {
-                this.pCompNoField = value;
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
             }
         }
         
@@ -3111,7 +3729,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCurrCodeField;
             }
             set {
-                this.pCurrCodeField = value;
+                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
+                    this.pCurrCodeField = value;
+                    this.RaisePropertyChanged("pCurrCode");
+                }
             }
         }
         
@@ -3121,7 +3742,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pDayIssueInterestField;
             }
             set {
-                this.pDayIssueInterestField = value;
+                if ((this.pDayIssueInterestField.Equals(value) != true)) {
+                    this.pDayIssueInterestField = value;
+                    this.RaisePropertyChanged("pDayIssueInterest");
+                }
             }
         }
         
@@ -3131,7 +3755,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pFmDateField;
             }
             set {
-                this.pFmDateField = value;
+                if ((this.pFmDateField.Equals(value) != true)) {
+                    this.pFmDateField = value;
+                    this.RaisePropertyChanged("pFmDate");
+                }
             }
         }
         
@@ -3141,7 +3768,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIOUTypeField;
             }
             set {
-                this.pIOUTypeField = value;
+                if ((object.ReferenceEquals(this.pIOUTypeField, value) != true)) {
+                    this.pIOUTypeField = value;
+                    this.RaisePropertyChanged("pIOUType");
+                }
             }
         }
         
@@ -3151,7 +3781,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pIsInternalField;
             }
             set {
-                this.pIsInternalField = value;
+                if ((this.pIsInternalField.Equals(value) != true)) {
+                    this.pIsInternalField = value;
+                    this.RaisePropertyChanged("pIsInternal");
+                }
             }
         }
         
@@ -3161,7 +3794,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pLineGrpField;
             }
             set {
-                this.pLineGrpField = value;
+                if ((object.ReferenceEquals(this.pLineGrpField, value) != true)) {
+                    this.pLineGrpField = value;
+                    this.RaisePropertyChanged("pLineGrp");
+                }
             }
         }
         
@@ -3171,7 +3807,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pLocationField;
             }
             set {
-                this.pLocationField = value;
+                if ((object.ReferenceEquals(this.pLocationField, value) != true)) {
+                    this.pLocationField = value;
+                    this.RaisePropertyChanged("pLocation");
+                }
             }
         }
         
@@ -3181,7 +3820,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pLocationGrpField;
             }
             set {
-                this.pLocationGrpField = value;
+                if ((object.ReferenceEquals(this.pLocationGrpField, value) != true)) {
+                    this.pLocationGrpField = value;
+                    this.RaisePropertyChanged("pLocationGrp");
+                }
             }
         }
         
@@ -3191,7 +3833,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pRefNoField;
             }
             set {
-                this.pRefNoField = value;
+                if ((object.ReferenceEquals(this.pRefNoField, value) != true)) {
+                    this.pRefNoField = value;
+                    this.RaisePropertyChanged("pRefNo");
+                }
             }
         }
         
@@ -3201,7 +3846,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pShowStoreOutstandingField;
             }
             set {
-                this.pShowStoreOutstandingField = value;
+                if ((this.pShowStoreOutstandingField.Equals(value) != true)) {
+                    this.pShowStoreOutstandingField = value;
+                    this.RaisePropertyChanged("pShowStoreOutstanding");
+                }
             }
         }
         
@@ -3211,7 +3859,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pStatusField;
             }
             set {
-                this.pStatusField = value;
+                if ((this.pStatusField.Equals(value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
             }
         }
         
@@ -3221,7 +3872,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pToDateField;
             }
             set {
-                this.pToDateField = value;
+                if ((this.pToDateField.Equals(value) != true)) {
+                    this.pToDateField = value;
+                    this.RaisePropertyChanged("pToDate");
+                }
             }
         }
         
@@ -3231,7 +3885,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pTranTypeField;
             }
             set {
-                this.pTranTypeField = value;
+                if ((object.ReferenceEquals(this.pTranTypeField, value) != true)) {
+                    this.pTranTypeField = value;
+                    this.RaisePropertyChanged("pTranType");
+                }
             }
         }
         
@@ -3241,7 +3898,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pTypeField;
             }
             set {
-                this.pTypeField = value;
+                if ((this.pTypeField.Equals(value) != true)) {
+                    this.pTypeField = value;
+                    this.RaisePropertyChanged("pType");
+                }
             }
         }
     }
@@ -3251,7 +3911,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetDocumentByRefRidRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetDocumentByRefRidRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetDocumentByRefRidRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pCategoryField;
@@ -3265,7 +3925,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCategoryField;
             }
             set {
-                this.pCategoryField = value;
+                if ((object.ReferenceEquals(this.pCategoryField, value) != true)) {
+                    this.pCategoryField = value;
+                    this.RaisePropertyChanged("pCategory");
+                }
             }
         }
         
@@ -3275,7 +3938,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pRefRIDField;
             }
             set {
-                this.pRefRIDField = value;
+                if ((this.pRefRIDField.Equals(value) != true)) {
+                    this.pRefRIDField = value;
+                    this.RaisePropertyChanged("pRefRID");
+                }
             }
         }
     }
@@ -3285,7 +3951,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlAppointmentRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetCreditControlAppointmentRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCreditControlAppointmentRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -3296,7 +3962,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
     }
@@ -3306,7 +3975,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetLyncsonReportLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetLyncsonReportLstRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetLyncsonReportLstRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -3338,7 +4007,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -3348,7 +4020,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pCityField;
             }
             set {
-                this.pCityField = value;
+                if ((object.ReferenceEquals(this.pCityField, value) != true)) {
+                    this.pCityField = value;
+                    this.RaisePropertyChanged("pCity");
+                }
             }
         }
         
@@ -3358,7 +4033,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pLyncsonRIDField;
             }
             set {
-                this.pLyncsonRIDField = value;
+                if ((this.pLyncsonRIDField.Equals(value) != true)) {
+                    this.pLyncsonRIDField = value;
+                    this.RaisePropertyChanged("pLyncsonRID");
+                }
             }
         }
         
@@ -3368,7 +4046,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pNameField;
             }
             set {
-                this.pNameField = value;
+                if ((object.ReferenceEquals(this.pNameField, value) != true)) {
+                    this.pNameField = value;
+                    this.RaisePropertyChanged("pName");
+                }
             }
         }
         
@@ -3378,7 +4059,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pPersonIDField;
             }
             set {
-                this.pPersonIDField = value;
+                if ((object.ReferenceEquals(this.pPersonIDField, value) != true)) {
+                    this.pPersonIDField = value;
+                    this.RaisePropertyChanged("pPersonID");
+                }
             }
         }
         
@@ -3388,7 +4072,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pProvinceField;
             }
             set {
-                this.pProvinceField = value;
+                if ((object.ReferenceEquals(this.pProvinceField, value) != true)) {
+                    this.pProvinceField = value;
+                    this.RaisePropertyChanged("pProvince");
+                }
             }
         }
         
@@ -3398,7 +4085,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pStatusField;
             }
             set {
-                this.pStatusField = value;
+                if ((object.ReferenceEquals(this.pStatusField, value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
             }
         }
         
@@ -3408,7 +4098,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pTypeField;
             }
             set {
-                this.pTypeField = value;
+                if ((object.ReferenceEquals(this.pTypeField, value) != true)) {
+                    this.pTypeField = value;
+                    this.RaisePropertyChanged("pType");
+                }
             }
         }
     }
@@ -3418,7 +4111,7 @@ namespace RollsMary.CreditControl.CreditControlService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetBFTranOutstanding_ByAgentCodeInRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetBFTranOutstanding_ByAgentCodeInRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetBFTranOutstanding_ByAgentCodeInRt : RollsMary.CreditControl.CreditControlService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -3429,7 +4122,10 @@ namespace RollsMary.CreditControl.CreditControlService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
     }

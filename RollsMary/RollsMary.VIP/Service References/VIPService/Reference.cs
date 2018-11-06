@@ -2582,9 +2582,122 @@ namespace RollsMary.VIP.VIPService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BaseListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.GetVIPPersonLstRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.GetBirthdayLstRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.GetTipsTranFilterRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.GetAgent_ByKeyRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.GetUsr_ByRowIDRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.SetTipsTranRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.GetVIPServiceListRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.GetVIPServiceStaffListRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.SetVIPRollTranInTouchRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.GetVIPRollTranInTouchRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.GetVIPRollTranRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.GetVIPServiceDtlRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.GetVIPServiceRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.SUNVIP_SetVIPServiceRecordRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.SUNVIP_SetVIPRealTimeWorkRecordRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.GetVIPInTouchAgentIdentityRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.GetVIPServiceStaffRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.GetRollTranInTouchLstRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.GetRollTranInTouchLst_HistoryRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.VIP.VIPService.GetVIPRealTimeWorkRecordListRt))]
+    public partial class BaseListRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string bLangCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int bPageNumField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int bPageSizeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string bSortField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string bLangCd {
+            get {
+                return this.bLangCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.bLangCdField, value) != true)) {
+                    this.bLangCdField = value;
+                    this.RaisePropertyChanged("bLangCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int bPageNum {
+            get {
+                return this.bPageNumField;
+            }
+            set {
+                if ((this.bPageNumField.Equals(value) != true)) {
+                    this.bPageNumField = value;
+                    this.RaisePropertyChanged("bPageNum");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int bPageSize {
+            get {
+                return this.bPageSizeField;
+            }
+            set {
+                if ((this.bPageSizeField.Equals(value) != true)) {
+                    this.bPageSizeField = value;
+                    this.RaisePropertyChanged("bPageSize");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string bSort {
+            get {
+                return this.bSortField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.bSortField, value) != true)) {
+                    this.bSortField = value;
+                    this.RaisePropertyChanged("bSort");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPPersonLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
     [System.SerializableAttribute()]
-    public partial class GetVIPPersonLstRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetVIPPersonLstRt : RollsMary.VIP.VIPService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pXMLFilterField;
@@ -2595,7 +2708,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pXMLFilterField;
             }
             set {
-                this.pXMLFilterField = value;
+                if ((object.ReferenceEquals(this.pXMLFilterField, value) != true)) {
+                    this.pXMLFilterField = value;
+                    this.RaisePropertyChanged("pXMLFilter");
+                }
             }
         }
     }
@@ -2604,7 +2720,7 @@ namespace RollsMary.VIP.VIPService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetBirthdayLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
     [System.SerializableAttribute()]
-    public partial class GetBirthdayLstRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetBirthdayLstRt : RollsMary.VIP.VIPService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pXMLFilterField;
@@ -2615,7 +2731,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pXMLFilterField;
             }
             set {
-                this.pXMLFilterField = value;
+                if ((object.ReferenceEquals(this.pXMLFilterField, value) != true)) {
+                    this.pXMLFilterField = value;
+                    this.RaisePropertyChanged("pXMLFilter");
+                }
             }
         }
     }
@@ -2624,7 +2743,7 @@ namespace RollsMary.VIP.VIPService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetTipsTranFilterRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
     [System.SerializableAttribute()]
-    public partial class GetTipsTranFilterRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetTipsTranFilterRt : RollsMary.VIP.VIPService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRefNoField;
@@ -2650,7 +2769,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.wRefNoField;
             }
             set {
-                this.wRefNoField = value;
+                if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
+                    this.wRefNoField = value;
+                    this.RaisePropertyChanged("wRefNo");
+                }
             }
         }
         
@@ -2660,7 +2782,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.wRegionField;
             }
             set {
-                this.wRegionField = value;
+                if ((object.ReferenceEquals(this.wRegionField, value) != true)) {
+                    this.wRegionField = value;
+                    this.RaisePropertyChanged("wRegion");
+                }
             }
         }
         
@@ -2670,7 +2795,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.wStatusField;
             }
             set {
-                this.wStatusField = value;
+                if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
+                }
             }
         }
         
@@ -2680,7 +2808,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.wTipsTranAgentIDField;
             }
             set {
-                this.wTipsTranAgentIDField = value;
+                if ((this.wTipsTranAgentIDField.Equals(value) != true)) {
+                    this.wTipsTranAgentIDField = value;
+                    this.RaisePropertyChanged("wTipsTranAgentID");
+                }
             }
         }
         
@@ -2690,7 +2821,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.wTipsTranUsrIDField;
             }
             set {
-                this.wTipsTranUsrIDField = value;
+                if ((this.wTipsTranUsrIDField.Equals(value) != true)) {
+                    this.wTipsTranUsrIDField = value;
+                    this.RaisePropertyChanged("wTipsTranUsrID");
+                }
             }
         }
         
@@ -2700,7 +2834,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.wYearMthField;
             }
             set {
-                this.wYearMthField = value;
+                if ((object.ReferenceEquals(this.wYearMthField, value) != true)) {
+                    this.wYearMthField = value;
+                    this.RaisePropertyChanged("wYearMth");
+                }
             }
         }
     }
@@ -2709,7 +2846,7 @@ namespace RollsMary.VIP.VIPService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgent_ByKeyRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
     [System.SerializableAttribute()]
-    public partial class GetAgent_ByKeyRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetAgent_ByKeyRt : RollsMary.VIP.VIPService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2720,7 +2857,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
     }
@@ -2729,7 +2869,7 @@ namespace RollsMary.VIP.VIPService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetUsr_ByRowIDRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
     [System.SerializableAttribute()]
-    public partial class GetUsr_ByRowIDRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetUsr_ByRowIDRt : RollsMary.VIP.VIPService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pRowIDField;
@@ -2740,7 +2880,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pRowIDField;
             }
             set {
-                this.pRowIDField = value;
+                if ((this.pRowIDField.Equals(value) != true)) {
+                    this.pRowIDField = value;
+                    this.RaisePropertyChanged("pRowID");
+                }
             }
         }
     }
@@ -2749,7 +2892,7 @@ namespace RollsMary.VIP.VIPService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetTipsTranRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
     [System.SerializableAttribute()]
-    public partial class SetTipsTranRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class SetTipsTranRt : RollsMary.VIP.VIPService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -2808,7 +2951,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -2818,7 +2964,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pAgentListField;
             }
             set {
-                this.pAgentListField = value;
+                if ((object.ReferenceEquals(this.pAgentListField, value) != true)) {
+                    this.pAgentListField = value;
+                    this.RaisePropertyChanged("pAgentList");
+                }
             }
         }
         
@@ -2828,7 +2977,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pAmountField;
             }
             set {
-                this.pAmountField = value;
+                if ((this.pAmountField.Equals(value) != true)) {
+                    this.pAmountField = value;
+                    this.RaisePropertyChanged("pAmount");
+                }
             }
         }
         
@@ -2838,7 +2990,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pCurrencyCodeField;
             }
             set {
-                this.pCurrencyCodeField = value;
+                if ((object.ReferenceEquals(this.pCurrencyCodeField, value) != true)) {
+                    this.pCurrencyCodeField = value;
+                    this.RaisePropertyChanged("pCurrencyCode");
+                }
             }
         }
         
@@ -2848,7 +3003,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pDepositorRemarkField;
             }
             set {
-                this.pDepositorRemarkField = value;
+                if ((object.ReferenceEquals(this.pDepositorRemarkField, value) != true)) {
+                    this.pDepositorRemarkField = value;
+                    this.RaisePropertyChanged("pDepositorRemark");
+                }
             }
         }
         
@@ -2858,7 +3016,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pDepositorUsrIdField;
             }
             set {
-                this.pDepositorUsrIdField = value;
+                if ((this.pDepositorUsrIdField.Equals(value) != true)) {
+                    this.pDepositorUsrIdField = value;
+                    this.RaisePropertyChanged("pDepositorUsrId");
+                }
             }
         }
         
@@ -2868,7 +3029,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pLocationField;
             }
             set {
-                this.pLocationField = value;
+                if ((object.ReferenceEquals(this.pLocationField, value) != true)) {
+                    this.pLocationField = value;
+                    this.RaisePropertyChanged("pLocation");
+                }
             }
         }
         
@@ -2878,7 +3042,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pManagerRemarkField;
             }
             set {
-                this.pManagerRemarkField = value;
+                if ((object.ReferenceEquals(this.pManagerRemarkField, value) != true)) {
+                    this.pManagerRemarkField = value;
+                    this.RaisePropertyChanged("pManagerRemark");
+                }
             }
         }
         
@@ -2888,7 +3055,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pManagerUsrIdField;
             }
             set {
-                this.pManagerUsrIdField = value;
+                if ((this.pManagerUsrIdField.Equals(value) != true)) {
+                    this.pManagerUsrIdField = value;
+                    this.RaisePropertyChanged("pManagerUsrId");
+                }
             }
         }
         
@@ -2898,7 +3068,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pPaymentMethodField;
             }
             set {
-                this.pPaymentMethodField = value;
+                if ((object.ReferenceEquals(this.pPaymentMethodField, value) != true)) {
+                    this.pPaymentMethodField = value;
+                    this.RaisePropertyChanged("pPaymentMethod");
+                }
             }
         }
         
@@ -2908,7 +3081,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pRefAmountField;
             }
             set {
-                this.pRefAmountField = value;
+                if ((this.pRefAmountField.Equals(value) != true)) {
+                    this.pRefAmountField = value;
+                    this.RaisePropertyChanged("pRefAmount");
+                }
             }
         }
         
@@ -2918,7 +3094,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pRefCurrencyCodeField;
             }
             set {
-                this.pRefCurrencyCodeField = value;
+                if ((object.ReferenceEquals(this.pRefCurrencyCodeField, value) != true)) {
+                    this.pRefCurrencyCodeField = value;
+                    this.RaisePropertyChanged("pRefCurrencyCode");
+                }
             }
         }
         
@@ -2928,7 +3107,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pRefInvoiceNoField;
             }
             set {
-                this.pRefInvoiceNoField = value;
+                if ((object.ReferenceEquals(this.pRefInvoiceNoField, value) != true)) {
+                    this.pRefInvoiceNoField = value;
+                    this.RaisePropertyChanged("pRefInvoiceNo");
+                }
             }
         }
         
@@ -2938,7 +3120,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pRowIDField;
             }
             set {
-                this.pRowIDField = value;
+                if ((this.pRowIDField.Equals(value) != true)) {
+                    this.pRowIDField = value;
+                    this.RaisePropertyChanged("pRowID");
+                }
             }
         }
         
@@ -2948,7 +3133,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pStaffListField;
             }
             set {
-                this.pStaffListField = value;
+                if ((object.ReferenceEquals(this.pStaffListField, value) != true)) {
+                    this.pStaffListField = value;
+                    this.RaisePropertyChanged("pStaffList");
+                }
             }
         }
         
@@ -2958,7 +3146,10 @@ namespace RollsMary.VIP.VIPService {
                 return this.pStatusField;
             }
             set {
-                this.pStatusField = value;
+                if ((this.pStatusField.Equals(value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
             }
         }
         
@@ -2968,7 +3159,876 @@ namespace RollsMary.VIP.VIPService {
                 return this.pUpdUsrIdField;
             }
             set {
-                this.pUpdUsrIdField = value;
+                if ((this.pUpdUsrIdField.Equals(value) != true)) {
+                    this.pUpdUsrIdField = value;
+                    this.RaisePropertyChanged("pUpdUsrId");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPServiceListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
+    [System.SerializableAttribute()]
+    public partial class GetVIPServiceListRt : RollsMary.VIP.VIPService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pFromDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> pStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pToDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pUsrIdField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pFromDate {
+            get {
+                return this.pFromDateField;
+            }
+            set {
+                if ((this.pFromDateField.Equals(value) != true)) {
+                    this.pFromDateField = value;
+                    this.RaisePropertyChanged("pFromDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pRowID {
+            get {
+                return this.pRowIDField;
+            }
+            set {
+                if ((this.pRowIDField.Equals(value) != true)) {
+                    this.pRowIDField = value;
+                    this.RaisePropertyChanged("pRowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                if ((this.pStatusField.Equals(value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pToDate {
+            get {
+                return this.pToDateField;
+            }
+            set {
+                if ((this.pToDateField.Equals(value) != true)) {
+                    this.pToDateField = value;
+                    this.RaisePropertyChanged("pToDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pUsrId {
+            get {
+                return this.pUsrIdField;
+            }
+            set {
+                if ((this.pUsrIdField.Equals(value) != true)) {
+                    this.pUsrIdField = value;
+                    this.RaisePropertyChanged("pUsrId");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPServiceStaffListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
+    [System.SerializableAttribute()]
+    public partial class GetVIPServiceStaffListRt : RollsMary.VIP.VIPService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTableNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pTableRowIdField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTableName {
+            get {
+                return this.pTableNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTableNameField, value) != true)) {
+                    this.pTableNameField = value;
+                    this.RaisePropertyChanged("pTableName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pTableRowId {
+            get {
+                return this.pTableRowIdField;
+            }
+            set {
+                if ((this.pTableRowIdField.Equals(value) != true)) {
+                    this.pTableRowIdField = value;
+                    this.RaisePropertyChanged("pTableRowId");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetVIPRollTranInTouchRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
+    [System.SerializableAttribute()]
+    public partial class SetVIPRollTranInTouchRt : RollsMary.VIP.VIPService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.VIP.VIPService.GetVIPInTouchAgentIdentityResult[] AgentIdentityDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char InsertUpdate_ModeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.VIP.VIPService.GetVIPRollTranInTouchResult[] RollTranInTouchDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.VIP.VIPService.GetVIPServiceStaffResult[] StaffDataField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.VIP.VIPService.GetVIPInTouchAgentIdentityResult[] AgentIdentityData {
+            get {
+                return this.AgentIdentityDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AgentIdentityDataField, value) != true)) {
+                    this.AgentIdentityDataField = value;
+                    this.RaisePropertyChanged("AgentIdentityData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CompNo {
+            get {
+                return this.CompNoField;
+            }
+            set {
+                if ((this.CompNoField.Equals(value) != true)) {
+                    this.CompNoField = value;
+                    this.RaisePropertyChanged("CompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char InsertUpdate_Mode {
+            get {
+                return this.InsertUpdate_ModeField;
+            }
+            set {
+                if ((this.InsertUpdate_ModeField.Equals(value) != true)) {
+                    this.InsertUpdate_ModeField = value;
+                    this.RaisePropertyChanged("InsertUpdate_Mode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.VIP.VIPService.GetVIPRollTranInTouchResult[] RollTranInTouchData {
+            get {
+                return this.RollTranInTouchDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RollTranInTouchDataField, value) != true)) {
+                    this.RollTranInTouchDataField = value;
+                    this.RaisePropertyChanged("RollTranInTouchData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.VIP.VIPService.GetVIPServiceStaffResult[] StaffData {
+            get {
+                return this.StaffDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.StaffDataField, value) != true)) {
+                    this.StaffDataField = value;
+                    this.RaisePropertyChanged("StaffData");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPRollTranInTouchRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
+    [System.SerializableAttribute()]
+    public partial class GetVIPRollTranInTouchRt : RollsMary.VIP.VIPService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pRowIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pRowID {
+            get {
+                return this.pRowIDField;
+            }
+            set {
+                if ((this.pRowIDField.Equals(value) != true)) {
+                    this.pRowIDField = value;
+                    this.RaisePropertyChanged("pRowID");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPRollTranRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
+    [System.SerializableAttribute()]
+    public partial class GetVIPRollTranRt : RollsMary.VIP.VIPService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgendCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pInDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pPageNumField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pPageSizeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgendCodeIn {
+            get {
+                return this.pAgendCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgendCodeInField, value) != true)) {
+                    this.pAgendCodeInField = value;
+                    this.RaisePropertyChanged("pAgendCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pInDateTime {
+            get {
+                return this.pInDateTimeField;
+            }
+            set {
+                if ((this.pInDateTimeField.Equals(value) != true)) {
+                    this.pInDateTimeField = value;
+                    this.RaisePropertyChanged("pInDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pPageNum {
+            get {
+                return this.pPageNumField;
+            }
+            set {
+                if ((this.pPageNumField.Equals(value) != true)) {
+                    this.pPageNumField = value;
+                    this.RaisePropertyChanged("pPageNum");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pPageSize {
+            get {
+                return this.pPageSizeField;
+            }
+            set {
+                if ((this.pPageSizeField.Equals(value) != true)) {
+                    this.pPageSizeField = value;
+                    this.RaisePropertyChanged("pPageSize");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPServiceDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
+    [System.SerializableAttribute()]
+    public partial class GetVIPServiceDtlRt : RollsMary.VIP.VIPService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> pStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pVIPServiceRidField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pRowID {
+            get {
+                return this.pRowIDField;
+            }
+            set {
+                if ((this.pRowIDField.Equals(value) != true)) {
+                    this.pRowIDField = value;
+                    this.RaisePropertyChanged("pRowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                if ((this.pStatusField.Equals(value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pVIPServiceRid {
+            get {
+                return this.pVIPServiceRidField;
+            }
+            set {
+                if ((this.pVIPServiceRidField.Equals(value) != true)) {
+                    this.pVIPServiceRidField = value;
+                    this.RaisePropertyChanged("pVIPServiceRid");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPServiceRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
+    [System.SerializableAttribute()]
+    public partial class GetVIPServiceRt : RollsMary.VIP.VIPService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pRowIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pRowID {
+            get {
+                return this.pRowIDField;
+            }
+            set {
+                if ((this.pRowIDField.Equals(value) != true)) {
+                    this.pRowIDField = value;
+                    this.RaisePropertyChanged("pRowID");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SUNVIP_SetVIPServiceRecordRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
+    [System.SerializableAttribute()]
+    public partial class SUNVIP_SetVIPServiceRecordRt : RollsMary.VIP.VIPService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.VIP.VIPService.GetVIPInTouchAgentIdentityResult[] AgentIdentityDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.VIP.VIPService.GetVIPServiceResult[] GetVIPServiceDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.VIP.VIPService.GetVIPServiceDtlResult[] GetVIPServiceDtlDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char InsertUpdate_ModeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.VIP.VIPService.GetVIPServiceStaffResult[] StaffDataField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.VIP.VIPService.GetVIPInTouchAgentIdentityResult[] AgentIdentityData {
+            get {
+                return this.AgentIdentityDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AgentIdentityDataField, value) != true)) {
+                    this.AgentIdentityDataField = value;
+                    this.RaisePropertyChanged("AgentIdentityData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CompNo {
+            get {
+                return this.CompNoField;
+            }
+            set {
+                if ((this.CompNoField.Equals(value) != true)) {
+                    this.CompNoField = value;
+                    this.RaisePropertyChanged("CompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.VIP.VIPService.GetVIPServiceResult[] GetVIPServiceData {
+            get {
+                return this.GetVIPServiceDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.GetVIPServiceDataField, value) != true)) {
+                    this.GetVIPServiceDataField = value;
+                    this.RaisePropertyChanged("GetVIPServiceData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.VIP.VIPService.GetVIPServiceDtlResult[] GetVIPServiceDtlData {
+            get {
+                return this.GetVIPServiceDtlDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.GetVIPServiceDtlDataField, value) != true)) {
+                    this.GetVIPServiceDtlDataField = value;
+                    this.RaisePropertyChanged("GetVIPServiceDtlData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char InsertUpdate_Mode {
+            get {
+                return this.InsertUpdate_ModeField;
+            }
+            set {
+                if ((this.InsertUpdate_ModeField.Equals(value) != true)) {
+                    this.InsertUpdate_ModeField = value;
+                    this.RaisePropertyChanged("InsertUpdate_Mode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.VIP.VIPService.GetVIPServiceStaffResult[] StaffData {
+            get {
+                return this.StaffDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.StaffDataField, value) != true)) {
+                    this.StaffDataField = value;
+                    this.RaisePropertyChanged("StaffData");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SUNVIP_SetVIPRealTimeWorkRecordRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
+    [System.SerializableAttribute()]
+    public partial class SUNVIP_SetVIPRealTimeWorkRecordRt : RollsMary.VIP.VIPService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.VIP.VIPService.GetVIPServiceAgentListResult[] AgentDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.Models.VIPRealTimeWorkRecordHdrModel[] GetVIPServiceDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.VIP.VIPService.GetVIPRealTimeWorkRecordListResult[] GetVIPServiceDtlDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.VIP.VIPService.GetVIPServiceStaffResult[] StaffDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pActionTypeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.VIP.VIPService.GetVIPServiceAgentListResult[] AgentData {
+            get {
+                return this.AgentDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AgentDataField, value) != true)) {
+                    this.AgentDataField = value;
+                    this.RaisePropertyChanged("AgentData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Share.Models.VIPRealTimeWorkRecordHdrModel[] GetVIPServiceData {
+            get {
+                return this.GetVIPServiceDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.GetVIPServiceDataField, value) != true)) {
+                    this.GetVIPServiceDataField = value;
+                    this.RaisePropertyChanged("GetVIPServiceData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.VIP.VIPService.GetVIPRealTimeWorkRecordListResult[] GetVIPServiceDtlData {
+            get {
+                return this.GetVIPServiceDtlDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.GetVIPServiceDtlDataField, value) != true)) {
+                    this.GetVIPServiceDtlDataField = value;
+                    this.RaisePropertyChanged("GetVIPServiceDtlData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.VIP.VIPService.GetVIPServiceStaffResult[] StaffData {
+            get {
+                return this.StaffDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.StaffDataField, value) != true)) {
+                    this.StaffDataField = value;
+                    this.RaisePropertyChanged("StaffData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pActionType {
+            get {
+                return this.pActionTypeField;
+            }
+            set {
+                if ((this.pActionTypeField.Equals(value) != true)) {
+                    this.pActionTypeField = value;
+                    this.RaisePropertyChanged("pActionType");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPInTouchAgentIdentityRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
+    [System.SerializableAttribute()]
+    public partial class GetVIPInTouchAgentIdentityRt : RollsMary.VIP.VIPService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTableNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pTableRIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pRowID {
+            get {
+                return this.pRowIDField;
+            }
+            set {
+                if ((this.pRowIDField.Equals(value) != true)) {
+                    this.pRowIDField = value;
+                    this.RaisePropertyChanged("pRowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTableName {
+            get {
+                return this.pTableNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTableNameField, value) != true)) {
+                    this.pTableNameField = value;
+                    this.RaisePropertyChanged("pTableName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pTableRID {
+            get {
+                return this.pTableRIDField;
+            }
+            set {
+                if ((this.pTableRIDField.Equals(value) != true)) {
+                    this.pTableRIDField = value;
+                    this.RaisePropertyChanged("pTableRID");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPServiceStaffRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
+    [System.SerializableAttribute()]
+    public partial class GetVIPServiceStaffRt : RollsMary.VIP.VIPService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTableNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pTableRIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pRowID {
+            get {
+                return this.pRowIDField;
+            }
+            set {
+                if ((this.pRowIDField.Equals(value) != true)) {
+                    this.pRowIDField = value;
+                    this.RaisePropertyChanged("pRowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTableName {
+            get {
+                return this.pTableNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTableNameField, value) != true)) {
+                    this.pTableNameField = value;
+                    this.RaisePropertyChanged("pTableName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pTableRID {
+            get {
+                return this.pTableRIDField;
+            }
+            set {
+                if ((this.pTableRIDField.Equals(value) != true)) {
+                    this.pTableRIDField = value;
+                    this.RaisePropertyChanged("pTableRID");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRollTranInTouchLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
+    [System.SerializableAttribute()]
+    public partial class GetRollTranInTouchLstRt : RollsMary.VIP.VIPService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> pCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pInDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pStatusField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pInDate {
+            get {
+                return this.pInDateField;
+            }
+            set {
+                if ((this.pInDateField.Equals(value) != true)) {
+                    this.pInDateField = value;
+                    this.RaisePropertyChanged("pInDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pStatusField, value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRollTranInTouchLst_HistoryRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
+    [System.SerializableAttribute()]
+    public partial class GetRollTranInTouchLst_HistoryRt : RollsMary.VIP.VIPService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRollTranNoField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRollTranNo {
+            get {
+                return this.pRollTranNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRollTranNoField, value) != true)) {
+                    this.pRollTranNoField = value;
+                    this.RaisePropertyChanged("pRollTranNo");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPRealTimeWorkRecordListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
+    [System.SerializableAttribute()]
+    public partial class GetVIPRealTimeWorkRecordListRt : RollsMary.VIP.VIPService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pFromDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pTeamRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pToDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pUsrRidField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pFromDate {
+            get {
+                return this.pFromDateField;
+            }
+            set {
+                if ((this.pFromDateField.Equals(value) != true)) {
+                    this.pFromDateField = value;
+                    this.RaisePropertyChanged("pFromDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pTeamRid {
+            get {
+                return this.pTeamRidField;
+            }
+            set {
+                if ((this.pTeamRidField.Equals(value) != true)) {
+                    this.pTeamRidField = value;
+                    this.RaisePropertyChanged("pTeamRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pToDate {
+            get {
+                return this.pToDateField;
+            }
+            set {
+                if ((this.pToDateField.Equals(value) != true)) {
+                    this.pToDateField = value;
+                    this.RaisePropertyChanged("pToDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pUsrRid {
+            get {
+                return this.pUsrRidField;
+            }
+            set {
+                if ((this.pUsrRidField.Equals(value) != true)) {
+                    this.pUsrRidField = value;
+                    this.RaisePropertyChanged("pUsrRid");
+                }
             }
         }
     }
@@ -3059,196 +4119,6 @@ namespace RollsMary.VIP.VIPService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPServiceListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
-    [System.SerializableAttribute()]
-    public partial class GetVIPServiceListRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pFromDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pRowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> pStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pToDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pUsrIdField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCodeIn {
-            get {
-                return this.pAgentCodeInField;
-            }
-            set {
-                this.pAgentCodeInField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pFromDate {
-            get {
-                return this.pFromDateField;
-            }
-            set {
-                this.pFromDateField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pRowID {
-            get {
-                return this.pRowIDField;
-            }
-            set {
-                this.pRowIDField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> pStatus {
-            get {
-                return this.pStatusField;
-            }
-            set {
-                this.pStatusField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pToDate {
-            get {
-                return this.pToDateField;
-            }
-            set {
-                this.pToDateField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pUsrId {
-            get {
-                return this.pUsrIdField;
-            }
-            set {
-                this.pUsrIdField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPServiceStaffListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
-    [System.SerializableAttribute()]
-    public partial class GetVIPServiceStaffListRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pTableNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pTableRowIdField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pTableName {
-            get {
-                return this.pTableNameField;
-            }
-            set {
-                this.pTableNameField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pTableRowId {
-            get {
-                return this.pTableRowIdField;
-            }
-            set {
-                this.pTableRowIdField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetVIPRollTranInTouchRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
-    [System.SerializableAttribute()]
-    public partial class SetVIPRollTranInTouchRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.VIP.VIPService.GetVIPInTouchAgentIdentityResult[] AgentIdentityDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int CompNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char InsertUpdate_ModeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.VIP.VIPService.GetVIPRollTranInTouchResult[] RollTranInTouchDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.VIP.VIPService.GetVIPServiceStaffResult[] StaffDataField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.VIP.VIPService.GetVIPInTouchAgentIdentityResult[] AgentIdentityData {
-            get {
-                return this.AgentIdentityDataField;
-            }
-            set {
-                this.AgentIdentityDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int CompNo {
-            get {
-                return this.CompNoField;
-            }
-            set {
-                this.CompNoField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char InsertUpdate_Mode {
-            get {
-                return this.InsertUpdate_ModeField;
-            }
-            set {
-                this.InsertUpdate_ModeField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.VIP.VIPService.GetVIPRollTranInTouchResult[] RollTranInTouchData {
-            get {
-                return this.RollTranInTouchDataField;
-            }
-            set {
-                this.RollTranInTouchDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.VIP.VIPService.GetVIPServiceStaffResult[] StaffData {
-            get {
-                return this.StaffDataField;
-            }
-            set {
-                this.StaffDataField = value;
             }
         }
     }
@@ -3752,236 +4622,6 @@ namespace RollsMary.VIP.VIPService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPRollTranInTouchRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
-    [System.SerializableAttribute()]
-    public partial class GetVIPRollTranInTouchRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pRowIDField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pRowID {
-            get {
-                return this.pRowIDField;
-            }
-            set {
-                this.pRowIDField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPRollTranRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
-    [System.SerializableAttribute()]
-    public partial class GetVIPRollTranRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgendCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pInDateTimeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int pPageNumField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int pPageSizeField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgendCodeIn {
-            get {
-                return this.pAgendCodeInField;
-            }
-            set {
-                this.pAgendCodeInField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pInDateTime {
-            get {
-                return this.pInDateTimeField;
-            }
-            set {
-                this.pInDateTimeField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int pPageNum {
-            get {
-                return this.pPageNumField;
-            }
-            set {
-                this.pPageNumField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int pPageSize {
-            get {
-                return this.pPageSizeField;
-            }
-            set {
-                this.pPageSizeField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPServiceDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
-    [System.SerializableAttribute()]
-    public partial class GetVIPServiceDtlRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pRowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> pStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pVIPServiceRidField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pRowID {
-            get {
-                return this.pRowIDField;
-            }
-            set {
-                this.pRowIDField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> pStatus {
-            get {
-                return this.pStatusField;
-            }
-            set {
-                this.pStatusField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pVIPServiceRid {
-            get {
-                return this.pVIPServiceRidField;
-            }
-            set {
-                this.pVIPServiceRidField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPServiceRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
-    [System.SerializableAttribute()]
-    public partial class GetVIPServiceRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pRowIDField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pRowID {
-            get {
-                return this.pRowIDField;
-            }
-            set {
-                this.pRowIDField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SUNVIP_SetVIPServiceRecordRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
-    [System.SerializableAttribute()]
-    public partial class SUNVIP_SetVIPServiceRecordRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.VIP.VIPService.GetVIPInTouchAgentIdentityResult[] AgentIdentityDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int CompNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.VIP.VIPService.GetVIPServiceResult[] GetVIPServiceDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.VIP.VIPService.GetVIPServiceDtlResult[] GetVIPServiceDtlDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char InsertUpdate_ModeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.VIP.VIPService.GetVIPServiceStaffResult[] StaffDataField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.VIP.VIPService.GetVIPInTouchAgentIdentityResult[] AgentIdentityData {
-            get {
-                return this.AgentIdentityDataField;
-            }
-            set {
-                this.AgentIdentityDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int CompNo {
-            get {
-                return this.CompNoField;
-            }
-            set {
-                this.CompNoField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.VIP.VIPService.GetVIPServiceResult[] GetVIPServiceData {
-            get {
-                return this.GetVIPServiceDataField;
-            }
-            set {
-                this.GetVIPServiceDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.VIP.VIPService.GetVIPServiceDtlResult[] GetVIPServiceDtlData {
-            get {
-                return this.GetVIPServiceDtlDataField;
-            }
-            set {
-                this.GetVIPServiceDtlDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char InsertUpdate_Mode {
-            get {
-                return this.InsertUpdate_ModeField;
-            }
-            set {
-                this.InsertUpdate_ModeField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.VIP.VIPService.GetVIPServiceStaffResult[] StaffData {
-            get {
-                return this.StaffDataField;
-            }
-            set {
-                this.StaffDataField = value;
             }
         }
     }
@@ -4520,78 +5160,6 @@ namespace RollsMary.VIP.VIPService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SUNVIP_SetVIPRealTimeWorkRecordRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
-    [System.SerializableAttribute()]
-    public partial class SUNVIP_SetVIPRealTimeWorkRecordRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.VIP.VIPService.GetVIPServiceAgentListResult[] AgentDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Share.Models.VIPRealTimeWorkRecordHdrModel[] GetVIPServiceDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.VIP.VIPService.GetVIPRealTimeWorkRecordListResult[] GetVIPServiceDtlDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.VIP.VIPService.GetVIPServiceStaffResult[] StaffDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char pActionTypeField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.VIP.VIPService.GetVIPServiceAgentListResult[] AgentData {
-            get {
-                return this.AgentDataField;
-            }
-            set {
-                this.AgentDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Share.Models.VIPRealTimeWorkRecordHdrModel[] GetVIPServiceData {
-            get {
-                return this.GetVIPServiceDataField;
-            }
-            set {
-                this.GetVIPServiceDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.VIP.VIPService.GetVIPRealTimeWorkRecordListResult[] GetVIPServiceDtlData {
-            get {
-                return this.GetVIPServiceDtlDataField;
-            }
-            set {
-                this.GetVIPServiceDtlDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.VIP.VIPService.GetVIPServiceStaffResult[] StaffData {
-            get {
-                return this.StaffDataField;
-            }
-            set {
-                this.StaffDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char pActionType {
-            get {
-                return this.pActionTypeField;
-            }
-            set {
-                this.pActionTypeField = value;
             }
         }
     }
@@ -5354,236 +5922,6 @@ namespace RollsMary.VIP.VIPService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPInTouchAgentIdentityRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
-    [System.SerializableAttribute()]
-    public partial class GetVIPInTouchAgentIdentityRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pRowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pTableNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pTableRIDField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pRowID {
-            get {
-                return this.pRowIDField;
-            }
-            set {
-                this.pRowIDField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pTableName {
-            get {
-                return this.pTableNameField;
-            }
-            set {
-                this.pTableNameField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pTableRID {
-            get {
-                return this.pTableRIDField;
-            }
-            set {
-                this.pTableRIDField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPServiceStaffRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
-    [System.SerializableAttribute()]
-    public partial class GetVIPServiceStaffRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pRowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pTableNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pTableRIDField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pRowID {
-            get {
-                return this.pRowIDField;
-            }
-            set {
-                this.pRowIDField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pTableName {
-            get {
-                return this.pTableNameField;
-            }
-            set {
-                this.pTableNameField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pTableRID {
-            get {
-                return this.pTableRIDField;
-            }
-            set {
-                this.pTableRIDField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetRollTranInTouchLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
-    [System.SerializableAttribute()]
-    public partial class GetRollTranInTouchLstRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> pCompNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pInDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pStatusField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCodeIn {
-            get {
-                return this.pAgentCodeInField;
-            }
-            set {
-                this.pAgentCodeInField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> pCompNo {
-            get {
-                return this.pCompNoField;
-            }
-            set {
-                this.pCompNoField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pInDate {
-            get {
-                return this.pInDateField;
-            }
-            set {
-                this.pInDateField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pStatus {
-            get {
-                return this.pStatusField;
-            }
-            set {
-                this.pStatusField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetRollTranInTouchLst_HistoryRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
-    [System.SerializableAttribute()]
-    public partial class GetRollTranInTouchLst_HistoryRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRollTranNoField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pRollTranNo {
-            get {
-                return this.pRollTranNoField;
-            }
-            set {
-                this.pRollTranNoField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPRealTimeWorkRecordListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
-    [System.SerializableAttribute()]
-    public partial class GetVIPRealTimeWorkRecordListRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pFromDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pTeamRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pToDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pUsrRidField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pFromDate {
-            get {
-                return this.pFromDateField;
-            }
-            set {
-                this.pFromDateField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pTeamRid {
-            get {
-                return this.pTeamRidField;
-            }
-            set {
-                this.pTeamRidField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pToDate {
-            get {
-                return this.pToDateField;
-            }
-            set {
-                this.pToDateField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pUsrRid {
-            get {
-                return this.pUsrRidField;
-            }
-            set {
-                this.pUsrRidField = value;
             }
         }
     }

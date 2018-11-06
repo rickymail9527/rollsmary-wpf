@@ -650,6 +650,10 @@
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
       <Name>RollsMary.Share</Name>
     </ProjectReference>
+    <ProjectReference Include="..\RollsMary.SMS\RollsMary.SMS.csproj">
+      <Project>{FE2515E9-941F-4A96-A592-B0D96A7A0DBE}</Project>
+      <Name>RollsMary.SMS</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <Page Include="View\CCAgentAssessHistoryV2View.xaml">

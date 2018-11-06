@@ -154,7 +154,7 @@ namespace RollsMary.Base.Service {
 
         Task<GetAgentIOURp> GetAgentIOUAsync(GetAgentIOURt pRt);
 
-        Task<GetAgentCreditRp> GetAgentCreditAsync(GetAgentCreditRt pRt);
+        //Task<GetAgentCreditRp> GetAgentCreditAsync(GetAgentCreditRt pRt);
 
         Task<GetAgentTypeCRMDashRp> GetAgentTypeCRMDashAsync(GetAgentTypeCRMDashRt pRt);
 

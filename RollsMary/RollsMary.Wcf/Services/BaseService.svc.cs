@@ -1331,22 +1331,22 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentCreditRp GetAgentCredit(GetAgentCreditRt pRt) {
-            GetAgentCreditRp _rp = new GetAgentCreditRp();
-            string _msg = String.Empty;
+        //public GetAgentCreditRp GetAgentCredit(GetAgentCreditRt pRt) {
+        //    GetAgentCreditRp _rp = new GetAgentCreditRp();
+        //    string _msg = String.Empty;
 
-            try {
-                BaseInfo _info = new BaseInfo();
-                _rp.wLst = _info.GetAgentCredit(pRt, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        //    try {
+        //        BaseInfo _info = new BaseInfo();
+        //        _rp.wLst = _info.GetAgentCredit(pRt, ref _msg);
+        //        _rp.wRecordCount = _rp.wLst.Count;
+        //        _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //        _rp.wLst = null;
+        //    }
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
         public GetAgentTypeCRMDashRp GetAgentTypeCRMDash(GetAgentTypeCRMDashRt pRt) {
             GetAgentTypeCRMDashRp _rp = new GetAgentTypeCRMDashRp();

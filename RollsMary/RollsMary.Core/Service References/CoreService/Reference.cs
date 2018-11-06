@@ -2785,9 +2785,117 @@ namespace RollsMary.Core.CoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BaseListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetUserRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetChipListRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetCompShiftListRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetLevelSetLstRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.CheckUpdateAppFileRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetManilaCompRollComboRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetDocumentLstRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetDepositByRefNoRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetIOURefNoRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetCRMBookingByBookingRefNoRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetCRMLookUpRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetCRMDBLookupRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetCustExternalRollDtlRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetDeptNoticficationListRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetDeviceListRt))]
+    public partial class BaseListRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string bLangCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int bPageNumField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int bPageSizeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string bSortField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string bLangCd {
+            get {
+                return this.bLangCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.bLangCdField, value) != true)) {
+                    this.bLangCdField = value;
+                    this.RaisePropertyChanged("bLangCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int bPageNum {
+            get {
+                return this.bPageNumField;
+            }
+            set {
+                if ((this.bPageNumField.Equals(value) != true)) {
+                    this.bPageNumField = value;
+                    this.RaisePropertyChanged("bPageNum");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int bPageSize {
+            get {
+                return this.bPageSizeField;
+            }
+            set {
+                if ((this.bPageSizeField.Equals(value) != true)) {
+                    this.bPageSizeField = value;
+                    this.RaisePropertyChanged("bPageSize");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string bSort {
+            get {
+                return this.bSortField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.bSortField, value) != true)) {
+                    this.bSortField = value;
+                    this.RaisePropertyChanged("bSort");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetUserRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
-    public partial class GetUserRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetUserRt : RollsMary.Core.CoreService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLineGrpField;
@@ -2801,7 +2909,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pLineGrpField;
             }
             set {
-                this.pLineGrpField = value;
+                if ((object.ReferenceEquals(this.pLineGrpField, value) != true)) {
+                    this.pLineGrpField = value;
+                    this.RaisePropertyChanged("pLineGrp");
+                }
             }
         }
         
@@ -2811,7 +2922,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pUsrIDField;
             }
             set {
-                this.pUsrIDField = value;
+                if ((object.ReferenceEquals(this.pUsrIDField, value) != true)) {
+                    this.pUsrIDField = value;
+                    this.RaisePropertyChanged("pUsrID");
+                }
             }
         }
     }
@@ -2820,7 +2934,7 @@ namespace RollsMary.Core.CoreService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetChipListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
-    public partial class GetChipListRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetChipListRt : RollsMary.Core.CoreService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> pCompNoField;
@@ -2831,7 +2945,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pCompNoField;
             }
             set {
-                this.pCompNoField = value;
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
             }
         }
     }
@@ -2840,7 +2957,7 @@ namespace RollsMary.Core.CoreService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCompShiftListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
-    public partial class GetCompShiftListRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCompShiftListRt : RollsMary.Core.CoreService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pCageCodeInField;
@@ -2857,7 +2974,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pCageCodeInField;
             }
             set {
-                this.pCageCodeInField = value;
+                if ((object.ReferenceEquals(this.pCageCodeInField, value) != true)) {
+                    this.pCageCodeInField = value;
+                    this.RaisePropertyChanged("pCageCodeIn");
+                }
             }
         }
         
@@ -2867,7 +2987,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pCompNoField;
             }
             set {
-                this.pCompNoField = value;
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
             }
         }
         
@@ -2877,7 +3000,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pPeriodCodeInField;
             }
             set {
-                this.pPeriodCodeInField = value;
+                if ((object.ReferenceEquals(this.pPeriodCodeInField, value) != true)) {
+                    this.pPeriodCodeInField = value;
+                    this.RaisePropertyChanged("pPeriodCodeIn");
+                }
             }
         }
     }
@@ -2886,7 +3012,7 @@ namespace RollsMary.Core.CoreService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetLevelSetLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
-    public partial class GetLevelSetLstRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetLevelSetLstRt : RollsMary.Core.CoreService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wAgentLevelField;
@@ -2897,7 +3023,10 @@ namespace RollsMary.Core.CoreService {
                 return this.wAgentLevelField;
             }
             set {
-                this.wAgentLevelField = value;
+                if ((this.wAgentLevelField.Equals(value) != true)) {
+                    this.wAgentLevelField = value;
+                    this.RaisePropertyChanged("wAgentLevel");
+                }
             }
         }
     }
@@ -2906,7 +3035,7 @@ namespace RollsMary.Core.CoreService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="CheckUpdateAppFileRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
-    public partial class CheckUpdateAppFileRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class CheckUpdateAppFileRt : RollsMary.Core.CoreService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.Dictionary<string, System.DateTime> wFileInfoDictField;
@@ -2920,7 +3049,10 @@ namespace RollsMary.Core.CoreService {
                 return this.wFileInfoDictField;
             }
             set {
-                this.wFileInfoDictField = value;
+                if ((object.ReferenceEquals(this.wFileInfoDictField, value) != true)) {
+                    this.wFileInfoDictField = value;
+                    this.RaisePropertyChanged("wFileInfoDict");
+                }
             }
         }
         
@@ -2930,7 +3062,10 @@ namespace RollsMary.Core.CoreService {
                 return this.wFolderNameField;
             }
             set {
-                this.wFolderNameField = value;
+                if ((object.ReferenceEquals(this.wFolderNameField, value) != true)) {
+                    this.wFolderNameField = value;
+                    this.RaisePropertyChanged("wFolderName");
+                }
             }
         }
     }
@@ -2939,7 +3074,7 @@ namespace RollsMary.Core.CoreService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetManilaCompRollComboRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
-    public partial class GetManilaCompRollComboRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetManilaCompRollComboRt : RollsMary.Core.CoreService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> pCompNoField;
@@ -2950,7 +3085,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pCompNoField;
             }
             set {
-                this.pCompNoField = value;
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
             }
         }
     }
@@ -2959,7 +3097,7 @@ namespace RollsMary.Core.CoreService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetDocumentLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
-    public partial class GetDocumentLstRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetDocumentLstRt : RollsMary.Core.CoreService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> pCompNoField;
@@ -2970,7 +3108,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pCompNoField;
             }
             set {
-                this.pCompNoField = value;
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
             }
         }
     }
@@ -2979,7 +3120,7 @@ namespace RollsMary.Core.CoreService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetDepositByRefNoRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
-    public partial class GetDepositByRefNoRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetDepositByRefNoRt : RollsMary.Core.CoreService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRefNoField;
@@ -2996,7 +3137,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pRefNoField;
             }
             set {
-                this.pRefNoField = value;
+                if ((object.ReferenceEquals(this.pRefNoField, value) != true)) {
+                    this.pRefNoField = value;
+                    this.RaisePropertyChanged("pRefNo");
+                }
             }
         }
         
@@ -3006,7 +3150,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pTypeField;
             }
             set {
-                this.pTypeField = value;
+                if ((this.pTypeField.Equals(value) != true)) {
+                    this.pTypeField = value;
+                    this.RaisePropertyChanged("pType");
+                }
             }
         }
         
@@ -3016,7 +3163,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pUserLineGrpField;
             }
             set {
-                this.pUserLineGrpField = value;
+                if ((object.ReferenceEquals(this.pUserLineGrpField, value) != true)) {
+                    this.pUserLineGrpField = value;
+                    this.RaisePropertyChanged("pUserLineGrp");
+                }
             }
         }
     }
@@ -3025,7 +3175,7 @@ namespace RollsMary.Core.CoreService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetIOURefNoRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
-    public partial class GetIOURefNoRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetIOURefNoRt : RollsMary.Core.CoreService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRefNoField;
@@ -3036,7 +3186,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pRefNoField;
             }
             set {
-                this.pRefNoField = value;
+                if ((object.ReferenceEquals(this.pRefNoField, value) != true)) {
+                    this.pRefNoField = value;
+                    this.RaisePropertyChanged("pRefNo");
+                }
             }
         }
     }
@@ -3045,7 +3198,7 @@ namespace RollsMary.Core.CoreService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCRMBookingByBookingRefNoRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
-    public partial class GetCRMBookingByBookingRefNoRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCRMBookingByBookingRefNoRt : RollsMary.Core.CoreService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pBookingRefNoField;
@@ -3056,7 +3209,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pBookingRefNoField;
             }
             set {
-                this.pBookingRefNoField = value;
+                if ((object.ReferenceEquals(this.pBookingRefNoField, value) != true)) {
+                    this.pBookingRefNoField = value;
+                    this.RaisePropertyChanged("pBookingRefNo");
+                }
             }
         }
     }
@@ -3065,7 +3221,7 @@ namespace RollsMary.Core.CoreService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCRMLookUpRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
-    public partial class GetCRMLookUpRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCRMLookUpRt : RollsMary.Core.CoreService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pActiveField;
@@ -3091,7 +3247,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pActiveField;
             }
             set {
-                this.pActiveField = value;
+                if ((object.ReferenceEquals(this.pActiveField, value) != true)) {
+                    this.pActiveField = value;
+                    this.RaisePropertyChanged("pActive");
+                }
             }
         }
         
@@ -3101,7 +3260,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pCodeField;
             }
             set {
-                this.pCodeField = value;
+                if ((object.ReferenceEquals(this.pCodeField, value) != true)) {
+                    this.pCodeField = value;
+                    this.RaisePropertyChanged("pCode");
+                }
             }
         }
         
@@ -3111,7 +3273,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pLineGrpField;
             }
             set {
-                this.pLineGrpField = value;
+                if ((object.ReferenceEquals(this.pLineGrpField, value) != true)) {
+                    this.pLineGrpField = value;
+                    this.RaisePropertyChanged("pLineGrp");
+                }
             }
         }
         
@@ -3121,7 +3286,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pRowIDField;
             }
             set {
-                this.pRowIDField = value;
+                if ((this.pRowIDField.Equals(value) != true)) {
+                    this.pRowIDField = value;
+                    this.RaisePropertyChanged("pRowID");
+                }
             }
         }
         
@@ -3131,7 +3299,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pTitleField;
             }
             set {
-                this.pTitleField = value;
+                if ((object.ReferenceEquals(this.pTitleField, value) != true)) {
+                    this.pTitleField = value;
+                    this.RaisePropertyChanged("pTitle");
+                }
             }
         }
         
@@ -3141,7 +3312,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pTypeField;
             }
             set {
-                this.pTypeField = value;
+                if ((object.ReferenceEquals(this.pTypeField, value) != true)) {
+                    this.pTypeField = value;
+                    this.RaisePropertyChanged("pType");
+                }
             }
         }
     }
@@ -3150,7 +3324,7 @@ namespace RollsMary.Core.CoreService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCRMDBLookupRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
-    public partial class GetCRMDBLookupRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCRMDBLookupRt : RollsMary.Core.CoreService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLangField;
@@ -3161,7 +3335,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pLangField;
             }
             set {
-                this.pLangField = value;
+                if ((object.ReferenceEquals(this.pLangField, value) != true)) {
+                    this.pLangField = value;
+                    this.RaisePropertyChanged("pLang");
+                }
             }
         }
     }
@@ -3170,7 +3347,7 @@ namespace RollsMary.Core.CoreService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCustExternalRollDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
-    public partial class GetCustExternalRollDtlRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetCustExternalRollDtlRt : RollsMary.Core.CoreService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -3202,7 +3379,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeInField = value;
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
             }
         }
         
@@ -3212,7 +3392,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pCompNoField;
             }
             set {
-                this.pCompNoField = value;
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
             }
         }
         
@@ -3222,7 +3405,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pCustExternalRollRidField;
             }
             set {
-                this.pCustExternalRollRidField = value;
+                if ((this.pCustExternalRollRidField.Equals(value) != true)) {
+                    this.pCustExternalRollRidField = value;
+                    this.RaisePropertyChanged("pCustExternalRollRid");
+                }
             }
         }
         
@@ -3232,7 +3418,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pCustomerRidField;
             }
             set {
-                this.pCustomerRidField = value;
+                if ((this.pCustomerRidField.Equals(value) != true)) {
+                    this.pCustomerRidField = value;
+                    this.RaisePropertyChanged("pCustomerRid");
+                }
             }
         }
         
@@ -3242,7 +3431,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pLineGrpField;
             }
             set {
-                this.pLineGrpField = value;
+                if ((object.ReferenceEquals(this.pLineGrpField, value) != true)) {
+                    this.pLineGrpField = value;
+                    this.RaisePropertyChanged("pLineGrp");
+                }
             }
         }
         
@@ -3252,7 +3444,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pStatusField;
             }
             set {
-                this.pStatusField = value;
+                if ((this.pStatusField.Equals(value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
             }
         }
         
@@ -3262,7 +3457,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pSysStatusField;
             }
             set {
-                this.pSysStatusField = value;
+                if ((this.pSysStatusField.Equals(value) != true)) {
+                    this.pSysStatusField = value;
+                    this.RaisePropertyChanged("pSysStatus");
+                }
             }
         }
         
@@ -3272,7 +3470,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pTypeField;
             }
             set {
-                this.pTypeField = value;
+                if ((object.ReferenceEquals(this.pTypeField, value) != true)) {
+                    this.pTypeField = value;
+                    this.RaisePropertyChanged("pType");
+                }
             }
         }
     }
@@ -3281,7 +3482,7 @@ namespace RollsMary.Core.CoreService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptNoticficationListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
-    public partial class GetDeptNoticficationListRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetDeptNoticficationListRt : RollsMary.Core.CoreService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int pCompNoField;
@@ -3304,7 +3505,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pCompNoField;
             }
             set {
-                this.pCompNoField = value;
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
             }
         }
         
@@ -3314,7 +3518,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pFmDeptRidField;
             }
             set {
-                this.pFmDeptRidField = value;
+                if ((this.pFmDeptRidField.Equals(value) != true)) {
+                    this.pFmDeptRidField = value;
+                    this.RaisePropertyChanged("pFmDeptRid");
+                }
             }
         }
         
@@ -3324,7 +3531,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pStatusField;
             }
             set {
-                this.pStatusField = value;
+                if ((this.pStatusField.Equals(value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
             }
         }
         
@@ -3334,7 +3544,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pToCompNoField;
             }
             set {
-                this.pToCompNoField = value;
+                if ((this.pToCompNoField.Equals(value) != true)) {
+                    this.pToCompNoField = value;
+                    this.RaisePropertyChanged("pToCompNo");
+                }
             }
         }
         
@@ -3344,7 +3557,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pToDeptRidField;
             }
             set {
-                this.pToDeptRidField = value;
+                if ((this.pToDeptRidField.Equals(value) != true)) {
+                    this.pToDeptRidField = value;
+                    this.RaisePropertyChanged("pToDeptRid");
+                }
             }
         }
     }
@@ -3353,7 +3569,7 @@ namespace RollsMary.Core.CoreService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetDeviceListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
-    public partial class GetDeviceListRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetDeviceListRt : RollsMary.Core.CoreService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pCageCodeInField;
@@ -3364,7 +3580,10 @@ namespace RollsMary.Core.CoreService {
                 return this.pCageCodeInField;
             }
             set {
-                this.pCageCodeInField = value;
+                if ((object.ReferenceEquals(this.pCageCodeInField, value) != true)) {
+                    this.pCageCodeInField = value;
+                    this.RaisePropertyChanged("pCageCodeIn");
+                }
             }
         }
     }
