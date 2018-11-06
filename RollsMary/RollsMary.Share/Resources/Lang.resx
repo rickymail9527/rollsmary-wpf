@@ -29428,4 +29428,7 @@
   <data name="txtBfExpireSpecialComm" xml:space="preserve">
     <value>前過期佣金差額</value>
   </data>
+  <data name="Msg_txtAskDeleteCashTransferDtl" xml:space="preserve">
+    <value>是否確定刪除交易？</value>
+  </data>
 </root>
