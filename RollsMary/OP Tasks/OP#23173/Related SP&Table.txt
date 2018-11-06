@@ -2,69 +2,43 @@
 IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd = 'PROFILEAGENT' )
 BEGIN
 	INSERT INTO dbo.mFunction ( wFunctionCd,
-								wParentCd,
-								wNamespace,
-								wActionType,
-								wStatus,
-								wDllName,
-								wSort,
-								wChkStaffCard,
-								wChkActionCode,
-								wChkAuthStaffCard,
-								wChkAuthActionCode,
-								wChkIVR,
-								wIsKeepLog,
-								wReqAgentLock,
-								wDesc )
-	VALUES ( 'PROFILEAGENT', -- wFunctionCd - varchar(40)
-			 'AGENT', -- wParentCd - varchar(40)
-			 '', -- wNamespace - varchar(100)
-			 'MENU', -- wActionType - varchar(15)
-			 'A', -- wStatus - char(1)
-			 '', -- wDllName - varchar(30)
-			 1,  -- wSort - int
-			 'N', -- wChkStaffCard - char(1)
-			 'N', -- wChkActionCode - char(1)
-			 'N', -- wChkAuthStaffCard - char(1)
-			 'N', -- wChkAuthActionCode - char(1)
-			 'N', -- wChkIVR - char(1)
-			 'N', -- wIsKeepLog - char(1)
-			 'N', -- wReqAgentLock - char(1)
-			 N'月结佣金设定Sub Menu' -- wDesc - nvarchar(50)
-		)
-
-		--AgentProfileMthEndLstView
-		INSERT INTO dbo.mFunction ( wFunctionCd,
-								wParentCd,
-								wNamespace,
-								wActionType,
-								wStatus,
-								wDllName,
-								wSort,
-								wChkStaffCard,
-								wChkActionCode,
-								wChkAuthStaffCard,
-								wChkAuthActionCode,
-								wChkIVR,
-								wIsKeepLog,
-								wReqAgentLock,
-								wDesc )
-	VALUES ( 'AGENTPROFILEMTHENDLST', -- wFunctionCd - varchar(40)
-			 'PROFILEAGENT', -- wParentCd - varchar(40)
-			 'RollsMary.Agent.View.ProfileAgent.AgentProfileMthEndLstView', -- wNamespace - varchar(100)
-			 'MENU', -- wActionType - varchar(15)
-			 'A', -- wStatus - char(1)
-			 'RollsMary.Agent.dll', -- wDllName - varchar(30)
-			 2,  -- wSort - int
-			 'N', -- wChkStaffCard - char(1)
-			 'N', -- wChkActionCode - char(1)
-			 'N', -- wChkAuthStaffCard - char(1)
-			 'N', -- wChkAuthActionCode - char(1)
-			 'N', -- wChkIVR - char(1)
-			 'N', -- wIsKeepLog - char(1)
-			 'N', -- wReqAgentLock - char(1)
-			 N'Agent 個人化設定首頁' -- wDesc - nvarchar(50)
-		)
+                            wParentCd,
+                            wNamespace,
+                            wActionType,
+                            wStatus,
+                            wDllName,
+                            wSort,
+                            wChkStaffCard,
+                            wChkActionCode,
+                            wChkAuthStaffCard,
+                            wChkAuthActionCode,
+                            wChkIVR,
+                            wIsKeepLog,
+                            wReqAgentLock,
+                            wDesc )
+VALUES 
+( 'PROFILEAGENT', 'AGENT', '', 'MENU', 'A', '', 1, 'N', 'N', 'N', 'N', 'N', 'N', 'N', N'月结佣金设定Sub Menu' ), 
+( 'PROFILEAGENTBPLAYMSTDTL', 'PROFILEAGENTBPLAYMSTLST', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentBPlayMstDtlView', 'UPDATE', 'A', 'RollsMary.Agent.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', NULL ), 
+( 'PROFILEAGENTBPLAYMSTLST', 'PROFILEAGENT', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentBPlayMstLstView', 'EDIT', 'A', 'RollsMary.Agent.dll', 5, 'N', 'N', 'N', 'N', 'N', 'N', 'N', NULL ), 
+( 'PROFILEAGENTBPLAYMSTLST', 'PROFILEAGENT', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentBPlayMstLstView', 'MENU', 'A', 'RollsMary.Agent.dll', 5, 'N', 'N', 'N', 'N', 'N', 'N', 'N', NULL ), 
+( 'PROFILEAGENTBPLAYMSTLST', 'PROFILEAGENT', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentBPlayMstLstView', 'SEARCH', 'A', 'RollsMary.Agent.dll', 5, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', NULL ), 
+( 'PROFILEAGENTMTHENDDTL', 'PROFILEAGENTMTHENDLST', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentMthEndDtlView', 'UPDATE', 'A', 'RollsMary.Agent.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', NULL ), 
+( 'PROFILEAGENTMTHENDLST', 'PROFILEAGENT', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentMthEndLstView', 'EDIT', 'A', 'RollsMary.Agent.dll', 5, 'N', 'N', 'N', 'N', 'N', 'N', 'N', NULL ), 
+( 'PROFILEAGENTMTHENDLST', 'PROFILEAGENT', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentMthEndLstView', 'MENU', 'A', 'RollsMary.Agent.dll', 5, 'N', 'N', 'N', 'N', 'N', 'N', 'N', NULL ), 
+( 'PROFILEAGENTMTHENDLST', 'PROFILEAGENT', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentMthEndLstView', 'SEARCH', 'A', 'RollsMary.Agent.dll', 5, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', NULL ), 
+( 'PROFILEAGENTMTHENDMSTDTL', 'PROFILEAGENTMTHENDMSTLST', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentMthEndMstDtlView', 'UPDATE', 'A', 'RollsMary.Agent.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', NULL ), 
+( 'PROFILEAGENTMTHENDMSTLST', 'PROFILEAGENT', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentMthEndMstLstView', 'EDIT', 'A', 'RollsMary.Agent.dll', 1, 'N', 'N', 'N', 'N', 'N', 'N', 'N', NULL ), 
+( 'PROFILEAGENTMTHENDMSTLST', 'PROFILEAGENT', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentMthEndMstLstView', 'MENU', 'A', 'RollsMary.Agent.dll', 1, 'N', 'N', 'N', 'N', 'N', 'N', 'N', NULL ), 
+( 'PROFILEAGENTMTHENDMSTLST', 'PROFILEAGENT', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentMthEndMstLstView', 'SEARCH', 'A', 'RollsMary.Agent.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', NULL ), 
+( 'PROFILEAGENTMTHENDUTIL', 'PROFILEAGENTMTHENDLST', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentMthEndUtilView', 'UPDATE', 'A', 'RollsMary.Agent.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', NULL ), 
+( 'PROFILEAGENTPOINTSETMSTDTL', 'PROFILEAGENTPOINTSETMSTLST', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentPointSetMstDtlView', 'UPDATE', 'A', 'RollsMary.Agent.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', NULL ), 
+( 'PROFILEAGENTPOINTSETMSTLST', 'PROFILEAGENT', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentPointSetMstLstView', 'EDIT', 'A', 'RollsMary.Agent.dll', 4, 'N', 'N', 'N', 'N', 'N', 'N', 'N', NULL ), 
+( 'PROFILEAGENTPOINTSETMSTLST', 'PROFILEAGENT', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentPointSetMstLstView', 'MENU', 'A', 'RollsMary.Agent.dll', 4, 'N', 'N', 'N', 'N', 'N', 'N', 'N', NULL ), 
+( 'PROFILEAGENTPOINTSETMSTLST', 'PROFILEAGENT', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentPointSetMstLstView', 'SEARCH', 'A', 'RollsMary.Agent.dll', 4, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', NULL ), 
+( 'PROFILEAGENTSETTLEINSTANTMSTDTL', 'PROFILEAGENTSETTLEINSTANTMSTLST', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentSettleInstantMstDtlView', 'UPDATE', 'A', 'RollsMary.Agent.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', N'即出條件管理Dtl  (master)' ), 
+( 'PROFILEAGENTSETTLEINSTANTMSTLST', 'PROFILEAGENT', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentSettleInstantMstLstView', 'EDIT', 'A', 'RollsMary.Agent.dll', 3, 'N', 'N', 'N', 'N', 'N', 'N', 'N', N'即出條件管理  (master)' ), 
+( 'PROFILEAGENTSETTLEINSTANTMSTLST', 'PROFILEAGENT', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentSettleInstantMstLstView', 'MENU', 'A', 'RollsMary.Agent.dll', 3, 'N', 'N', 'N', 'N', 'N', 'N', 'N', N'即出條件管理  (master)' ), 
+( 'PROFILEAGENTSETTLEINSTANTMSTLST', 'PROFILEAGENT', 'RollsMary.Agent.View.ProfileAgent.ProfileAgentSettleInstantMstLstView', 'SEARCH', 'A', 'RollsMary.Agent.dll', 3, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', N'即出條件管理  (master)' )
 
 
 END
