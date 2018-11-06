@@ -2,6 +2,8 @@
 using CRM.Inventory.Provider;
 using CRM.Inventory.Service;
 using CRM.Inventory.View;
+using CRM.Share.Model;
+using CRM.Share.View;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
@@ -719,8 +721,13 @@ namespace CRM.Inventory.ViewModel {
         public override void Run_Ext1Command() {
             switch (Ext1ActionType) {
                 case "COMPLETE":
+                    var _oldPurchaseStatus = SelectedPurchaseStatus;
                     SelectedPurchaseStatus = "COMPLETE";
-                    Set_CommandEnable(CommandLst.Ext1Command, false);
+                    if (Before_SaveCommand()) {
+                        Set_CommandEnable(CommandLst.Ext1Command, false);
+                    } else {
+                        SelectedPurchaseStatus = _oldPurchaseStatus;
+                    }
                     break;
             }
         }
@@ -1187,6 +1194,20 @@ namespace CRM.Inventory.ViewModel {
                     SetOriginalData();
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
 
+                    // 工作日誌
+                    if (__original_Status == "OPEN" && PurchaseResult.wPurchaseStatus == "COMPLETE") {
+                        var _param = new TaskSheetModel() {
+                            bRowID = PurchaseResult.RowID,
+                            bActionType = ActionType.INSERT,
+                            bPageActionType = "ePurchase",
+                            bAgentCodeIn = PurchaseResult.wAgentCodeIn.IsNull("0"),
+                            pRelatedType = "ePurchase",
+                            pRelateAgentCodeIn = PurchaseResult.wAgentCodeIn.IsNull("0")
+                        };
+                        CreatePopup(typeof(TaskSheetDtlView), string.Empty, _param, true, ActionType.INSERT);
+                    }
+
+                    // SMS
                     if (IsCustomerOrder && __original_Status == "OPEN" && PurchaseResult.wPurchaseStatus == "COMPLETE"
                         && __original_Status != PurchaseResult.wPurchaseStatus) {
                         this.SendSMS(PurchaseResult.RowID);
