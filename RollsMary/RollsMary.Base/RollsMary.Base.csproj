@@ -1889,9 +1889,6 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCreditLabelRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCreditRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCredit_SUNCRMRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

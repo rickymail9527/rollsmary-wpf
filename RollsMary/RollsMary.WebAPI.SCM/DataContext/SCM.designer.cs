@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SCM.DataContext
     #endregion
 		
 		public SCMDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString, mappingSource)
+				base(global::RollsMary.WebAPI.SCM.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
 		{
 			OnCreated();
 		}

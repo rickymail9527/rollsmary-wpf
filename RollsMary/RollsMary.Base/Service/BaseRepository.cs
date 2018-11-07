@@ -1104,18 +1104,18 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public async Task<GetAgentCreditRp> GetAgentCreditAsync(GetAgentCreditRt pRt) {
-            GetAgentCreditRp _rtn = new GetAgentCreditRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetAgentCreditAsync(pRt);
-                } catch (Exception) {
-                    throw;
-                }
-            }
+        //public async Task<GetAgentCreditRp> GetAgentCreditAsync(GetAgentCreditRt pRt) {
+        //    GetAgentCreditRp _rtn = new GetAgentCreditRp();
+        //    using (var _client = CreateClient()) {
+        //        try {
+        //            _rtn = await _client.GetAgentCreditAsync(pRt);
+        //        } catch (Exception) {
+        //            throw;
+        //        }
+        //    }
 
-            return _rtn;
-        }
+        //    return _rtn;
+        //}
 
         public async Task<GetAgentTypeCRMDashRp> GetAgentTypeCRMDashAsync(GetAgentTypeCRMDashRt pRt) {
             GetAgentTypeCRMDashRp _rtn = new GetAgentTypeCRMDashRp();

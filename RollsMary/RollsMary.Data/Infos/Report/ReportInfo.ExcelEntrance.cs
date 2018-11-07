@@ -862,7 +862,7 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptSettleItemSet(__valCollect);
                     // _rtnArr = ExportAtRptSettleItemSet(pIsReturnStream);
                     break;
-                // 月結出總量表            --ok
+                // 月結出糧總表            --ok
                 case "RSALARYSETTLELSTRPT":
                     _rpt = new ExRptSalarySettlementLst(__valCollect);
                     // _rtnArr = ExportAtRptSalarySettlementLst(pIsReturnStream);

@@ -676,7 +676,6 @@
     <Compile Include="ResponseModels\Base\GetAgentAuth_UserControlRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentCreditLabelRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentLock_ByAgentActionRp.cs" />
-    <Compile Include="ResponseModels\Base\GetAgentCreditRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentCustWLSettleInstantRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentIOURp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentRollingFlowRp.cs" />

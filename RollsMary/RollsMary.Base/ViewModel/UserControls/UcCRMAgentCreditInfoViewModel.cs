@@ -215,28 +215,28 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
         #endregion
 
-        private ObservableCollection<GetAgentCreditResult> __AgentCreditList;
-        public ObservableCollection<GetAgentCreditResult> AgentCreditList {
-            get { return __AgentCreditList; }
-            set {
-                if (AgentCreditList == value) return;
-                Set(() => AgentCreditList, ref __AgentCreditList, value);
-            }
-        }
+        //private ObservableCollection<GetAgentCreditResult> __AgentCreditList;
+        //public ObservableCollection<GetAgentCreditResult> AgentCreditList {
+        //    get { return __AgentCreditList; }
+        //    set {
+        //        if (AgentCreditList == value) return;
+        //        Set(() => AgentCreditList, ref __AgentCreditList, value);
+        //    }
+        //}
 
-        private GetAgentCreditResult __AgentCreditData = new GetAgentCreditResult();
-        public GetAgentCreditResult AgentCreditData {
-            get {
-                if (__AgentCreditData == null)
-                    __AgentCreditData = new GetAgentCreditResult();
+        //private GetAgentCreditResult __AgentCreditData = new GetAgentCreditResult();
+        //public GetAgentCreditResult AgentCreditData {
+        //    get {
+        //        if (__AgentCreditData == null)
+        //            __AgentCreditData = new GetAgentCreditResult();
 
-                return __AgentCreditData;
-            }
-            set {
-                if (AgentCreditData == value) return;
-                Set(() => AgentCreditData, ref __AgentCreditData, value);
-            }
-        }
+        //        return __AgentCreditData;
+        //    }
+        //    set {
+        //        if (AgentCreditData == value) return;
+        //        Set(() => AgentCreditData, ref __AgentCreditData, value);
+        //    }
+        //}
 
         private ObservableCollection<GetAgentIOUResult> __AgentIOUList;
         public ObservableCollection<GetAgentIOUResult> AgentIOUList {
@@ -265,25 +265,25 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         #region Function
         private async void Load_AgentCredit() {
-            if (!string.IsNullOrEmpty(wAgentCodeIn)) {
-                GetAgentCreditRp _u = await __repository.GetAgentCreditAsync(
-                    new GetAgentCreditRt() {
-                        pAgentCodeIn = wAgentCodeIn
-                    });
+            //if (!string.IsNullOrEmpty(wAgentCodeIn)) {
+            //    GetAgentCreditRp _u = await __repository.GetAgentCreditAsync(
+            //        new GetAgentCreditRt() {
+            //            pAgentCodeIn = wAgentCodeIn
+            //        });
 
-                if (_u.wRecordCount > 0) {
-                    AgentCreditList = new ObservableCollection<GetAgentCreditResult>(_u.wLst);
-                    AgentCreditData = AgentCreditList.FirstOrDefault();
-                    wCreditAmt = ((AgentCreditData.wCapitalAmt ?? 0) + (AgentCreditData.wCashLoanAmt ?? 0) + (AgentCreditData.wCreditAmt ?? 0) + (AgentCreditData.wCreditAmtForeign ?? 0) +
-                                (AgentCreditData.wCreditAmtYellow ?? 0) + (AgentCreditData.wCreditCapitalAmt ?? 0) + (AgentCreditData.wForeignCapitalAmt ?? 0) + (AgentCreditData.wMasterCasinoCreditAmt ?? 0) +
-                                (AgentCreditData.wMthInterestAmt ?? 0));
-                    wAvaibleCreditAmt = wCreditAmt - wOutstanding;
-                } else {
-                    AgentCreditList = null;
-                }
-            } else {
-                AgentCreditList = null;
-            }
+            //    if (_u.wRecordCount > 0) {
+            //        AgentCreditList = new ObservableCollection<GetAgentCreditResult>(_u.wLst);
+            //        AgentCreditData = AgentCreditList.FirstOrDefault();
+            //        wCreditAmt = ((AgentCreditData.wCapitalAmt ?? 0) + (AgentCreditData.wCashLoanAmt ?? 0) + (AgentCreditData.wCreditAmt ?? 0) + (AgentCreditData.wCreditAmtForeign ?? 0) +
+            //                    (AgentCreditData.wCreditAmtYellow ?? 0) + (AgentCreditData.wCreditCapitalAmt ?? 0) + (AgentCreditData.wForeignCapitalAmt ?? 0) + (AgentCreditData.wMasterCasinoCreditAmt ?? 0) +
+            //                    (AgentCreditData.wMthInterestAmt ?? 0));
+            //        wAvaibleCreditAmt = wCreditAmt - wOutstanding;
+            //    } else {
+            //        AgentCreditList = null;
+            //    }
+            //} else {
+            //    AgentCreditList = null;
+            //}
         }
 
         private async void Load_AgentIOU() {

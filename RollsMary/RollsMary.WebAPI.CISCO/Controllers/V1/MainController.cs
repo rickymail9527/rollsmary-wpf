@@ -22,6 +22,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
 
     public class MainController : ApiController {
         public string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
+        public string __csAPI = ConfigurationManager.ConnectionStrings["RollsMaryAPIConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryAPIConnectionString"].ConnectionString;
 
         [HttpPost]
         public string GetVersion() {
@@ -492,7 +493,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
             GetCallerInfoResultModel _rtn = new GetCallerInfoResultModel();
             bool _isValid = true;
             try {
-                using (CoreDataContext _dc = new CoreDataContext(__cs)) {
+                using (CoreDataContext _dc = new CoreDataContext(__csAPI)) {
                     string _ciscoKey = _dc.GetSysTable_ByItemCode("CISCO_LICENSE_KEY").Select(s => s.wValue).FirstOrDefault() ?? "";
                     //Data.RequestModels.WebApi.SC_GetCallerInfoRt _rp = JsonConvert.DeserializeObject<Data.RequestModels.WebApi.SC_GetCallerInfoRt>(pData);
 

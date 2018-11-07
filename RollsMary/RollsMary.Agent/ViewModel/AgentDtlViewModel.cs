@@ -3203,7 +3203,7 @@ namespace RollsMary.Agent.ViewModel {
         private void UcNationVMCountry_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "EnteredCountry") {
                 if (UcNationVM.EnteredCountry != null && AgentExtResult != null && AgentDtlResult != null) {
-                    if (UcNationVM.EnteredCountry.wCountryCode != "CHN") {
+                    if (UcNationVM.EnteredCountry.wCountryCode != "CHN" && UcNationVM.EnteredCountry.wCountryCode != null) {
                         AgentExtResult.wProvinceCode = "";
                         AgentExtResult.wProvinceDesc = "";
                         AgentDtlResult.wProvince = "";

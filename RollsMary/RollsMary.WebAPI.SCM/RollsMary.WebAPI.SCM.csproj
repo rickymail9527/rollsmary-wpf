@@ -136,6 +136,7 @@
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\V2\SCMController.cs" />
+    <Compile Include="Controllers\V3\SCMController.cs" />
     <Compile Include="DataContext\Extend\SCM_GetTelebetTranInfo_EasyBetResult.cs" />
     <Compile Include="DataContext\Extend\SCM_GetTelebetTranCheckOutResult.cs" />
     <Compile Include="DataContext\Extend\GetUsrSMSGroupSet_WebApiResult.cs" />
@@ -144,6 +145,11 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>SCM.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="DataContext\SCM_SUNERP.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SCM_SUNERP.dbml</DependentUpon>
     </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -186,6 +192,11 @@
     <Compile Include="Models\ResponseModels\GetCustSummaryRp.cs" />
     <Compile Include="Models\ResponseModels\NewTelebetCustomerRp.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
     <Compile Include="SystemClass\WebApiLogHandler.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -196,8 +207,20 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="NLog.config" />
+    <Content Include="DataContext\SCM_SUNERP.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>SCM_SUNERP.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="DataContext\SCM_SUNERP.dbml.layout">
+      <DependentUpon>SCM_SUNERP.dbml</DependentUpon>
+    </None>
     <None Include="Properties\PublishProfiles\Rollsmary.WebAPI.SCM.pubxml" />
     <None Include="Properties\PublishProfiles\SCM.pubxml" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

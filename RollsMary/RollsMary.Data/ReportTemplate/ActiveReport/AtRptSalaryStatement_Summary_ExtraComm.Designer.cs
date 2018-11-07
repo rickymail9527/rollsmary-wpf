@@ -3037,7 +3037,7 @@
             this.textBox14.Name = "textBox14";
             this.textBox14.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: center; vertical-align: bottom" +
     "; ddo-char-set: 0";
-            this.textBox14.Text = "今月保留";
+            this.textBox14.Text = "本月保留";
             this.textBox14.Top = 0.4200001F;
             this.textBox14.Width = 1.128F;
             // 
@@ -3976,7 +3976,7 @@
             this.textBox39.Name = "textBox39";
             this.textBox39.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: center; vertical-align: bottom" +
     "; ddo-char-set: 0";
-            this.textBox39.Text = "本月實得";
+            this.textBox39.Text = "本月應得";
             this.textBox39.Top = 0.42F;
             this.textBox39.Width = 1.16F;
             // 

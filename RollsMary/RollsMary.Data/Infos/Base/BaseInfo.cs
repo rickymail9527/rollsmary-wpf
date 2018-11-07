@@ -2010,25 +2010,25 @@ namespace RollsMary.Data.Infos.Base
             }
         }
 
-        public List<GetAgentCreditResult> GetAgentCredit(GetAgentCreditRt pRt, ref string pMsg)
-        {
-            List<GetAgentCreditResult> _rtnList = null;
-            try
-            {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt))
-                {
-                    _rtnList = _dc.GetAgentCredit(pRt.pAgentCodeIn).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            }
-            catch (System.Exception _ex)
-            {
-                pMsg = _ex.Message;
-                //AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //public List<GetAgentCreditResult> GetAgentCredit(GetAgentCreditRt pRt, ref string pMsg)
+        //{
+        //    List<GetAgentCreditResult> _rtnList = null;
+        //    try
+        //    {
+        //        using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt))
+        //        {
+        //            _rtnList = _dc.GetAgentCredit(pRt.pAgentCodeIn).ToList();
+        //        }
+        //        pMsg = "OK";
+        //        return _rtnList;
+        //    }
+        //    catch (System.Exception _ex)
+        //    {
+        //        pMsg = _ex.Message;
+        //        //AcsUtils.WriteEvtLog("", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
         public List<GetAgentTypeCRMDashResult> GetAgentTypeCRMDash(GetAgentTypeCRMDashRt pRt, ref string pMsg)
         {

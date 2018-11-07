@@ -197,6 +197,9 @@
     <None Include="Service References\EnquiryService\EnquiryService7.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\EnquiryService\EnquiryService71.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\EnquiryService\RollsMary.Enquiry.EnquiryService.GetApiAuthTranDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
