@@ -218,6 +218,16 @@
                     </editors:AutoCompleteTextBox>
                 </StackPanel>
                 <StackPanel Margin="25,0,0,5" Orientation="Horizontal" DockPanel.Dock="Top">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtStoreWarehouse}" />
+                    <TextBox
+                        Height="Auto"
+                        MinHeight="32"
+                        IsEnabled="False"
+                        VerticalContentAlignment="Center"
+                        Style="{StaticResource TextBoxMultiple}"
+                        Text="{Binding PurchaseResult.wStoreWarehouse, Mode=OneWay}"/>
+                </StackPanel>
+                <StackPanel Margin="25,0,0,5" Orientation="Horizontal" DockPanel.Dock="Top">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStoreLocation}" />
                     <TextBox
                         HorizontalAlignment="Left"

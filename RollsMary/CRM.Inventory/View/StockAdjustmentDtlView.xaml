@@ -31,47 +31,59 @@
                     <Run Text="{x:Static lang:Lang.wStatus}" />
                     <Run Text="{Binding StockAdjustmentResult.wAdjustmentStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='INVENTORY_ADJUSTMENT'}" />
                 </TextBlock>
-                <StackPanel DockPanel.Dock="Top" IsEnabled="{Binding IsDetailEnable}">
-                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtWarehouse}" />
-                        <editors:AutoCompleteTextBox
-                            MinWidth="220"
-                            Height="26"
-                            CharacterCasing="Upper"
-                            DisplayMember="Title"
-                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                            IsEnabled="{Binding IsWarehouseEnable}"
-                            Provider="{Binding WarehouseProvider, Mode=OneWay}"
-                            Text="{Binding WarehouseName, Mode=TwoWay}"
-                            SelectedItem="{Binding SelectedWarehouse, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
-                    </StackPanel>
-                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtApprovePerson}" />
-                        <uc:UcUserView DataContext="{Binding UcUserVM}" />
-                    </StackPanel>
-                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAdjustDt}" />
-                        <TextBox
-                            Width="220"
-                            Margin="5,0,0,0"
-                            Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding StockAdjustmentResult.wAdjustDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
-                            <i:Interaction.Behaviors>
-                                <behavior:ClickSelectAllBehavior />
-                            </i:Interaction.Behaviors>
-                        </TextBox>
-                    </StackPanel>
-                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />
-                        <TextBox
-                            HorizontalAlignment="Left"
-                            AcceptsReturn="True"
-                            TextWrapping="Wrap"
-                            Style="{StaticResource TextBoxMultiple}"
-                            Text="{Binding StockAdjustmentResult.wRemarks, Mode=TwoWay}"
-                            VerticalScrollBarVisibility="Visible" />
-                    </StackPanel>
+
+                <StackPanel
+                    DockPanel.Dock="Top"
+                    Margin="0,0,0,5"
+                    Orientation="Horizontal"
+                    IsEnabled="{Binding IsDetailEnable}">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtWarehouse}" />
+                    <editors:AutoCompleteTextBox
+                        MinWidth="220"
+                        Height="26"
+                        CharacterCasing="Upper"
+                        DisplayMember="Title"
+                        ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                        IsEnabled="{Binding IsWarehouseEnable}"
+                        Provider="{Binding WarehouseOptionLst, Mode=OneWay, Converter={OptionSuggestionProvider}}"
+                        Text="{Binding WarehouseName, Mode=TwoWay}"
+                        SelectedItem="{Binding SelectedWarehouse, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
                 </StackPanel>
+                <StackPanel
+                    DockPanel.Dock="Top"
+                    Margin="0,0,0,5"
+                    Orientation="Horizontal"
+                    IsEnabled="{Binding IsDetailEnable}">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtApprovePerson}" />
+                    <uc:UcUserView DataContext="{Binding UcUserVM}" />
+                </StackPanel>
+                <StackPanel
+                    DockPanel.Dock="Top"
+                    Margin="0,0,0,5"
+                    Orientation="Horizontal"
+                    IsEnabled="{Binding IsDetailEnable}">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAdjustDt}" />
+                    <TextBox
+                        Width="220"
+                        Margin="5,0,0,0"
+                        Style="{StaticResource TextBoxStyle}"
+                        Text="{Binding StockAdjustmentResult.wAdjustDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                        <i:Interaction.Behaviors>
+                            <behavior:ClickSelectAllBehavior />
+                        </i:Interaction.Behaviors>
+                    </TextBox>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />
+                    <TextBox
+                        HorizontalAlignment="Left"
+                        AcceptsReturn="True"
+                        TextWrapping="Wrap"
+                        Style="{StaticResource TextBoxMultiple}"
+                        Text="{Binding StockAdjustmentResult.wRemarks, Mode=TwoWay}"
+                        VerticalScrollBarVisibility="Visible" />
+                </StackPanel>
+
                 <TextBlock
                     DockPanel.Dock="Top"
                     Height="32"

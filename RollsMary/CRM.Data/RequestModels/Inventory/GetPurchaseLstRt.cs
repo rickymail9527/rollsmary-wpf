@@ -10,8 +10,6 @@ namespace CRM.Data.RequestModels.Inventory {
         [DataMember]
         public long? pVendorRid { get; set; }
         [DataMember]
-        public long? pWarehouseRid { get; set; }
-        [DataMember]
         public long? pCategoryRid { get; set; }
         [DataMember]
         public string pAgentCodeIn { get; set; }

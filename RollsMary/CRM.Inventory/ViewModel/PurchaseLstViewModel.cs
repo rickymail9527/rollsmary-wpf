@@ -48,7 +48,6 @@ namespace CRM.Inventory.ViewModel {
 
         private string __lotNoKey = "";
         private string __vendorKey = "";
-        private string __warehouseKey = "";
         private string __categoryKey = "";
         private string __agentCodeKey = "";
         private string __guestCodeKey = "";
@@ -256,7 +255,6 @@ namespace CRM.Inventory.ViewModel {
         private void GetFilterResult(bool pIsInit) {
             __lotNoKey = "";
             __vendorKey = "";
-            __warehouseKey = "";
             __categoryKey = "";
             __agentCodeKey = "";
             __guestCodeKey = "";
@@ -276,7 +274,6 @@ namespace CRM.Inventory.ViewModel {
             if (!pIsInit) {
                 __lotNoKey = SearchPanelVM.wText1;
                 __vendorKey = SearchPanelVM.UcList1VM.Key;
-                // __warehouseKey = __spvm.UcList2VM.Key;
                 __categoryKey = SearchPanelVM.UcList3VM.Key;
                 __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(SearchPanelVM.UcAgentCodeVM.wAgentCodeIn) ? "" : SearchPanelVM.UcAgentCodeVM.wAgentCodeIn);
                 __guestCodeKey = Convert.ToString(string.IsNullOrEmpty(SearchPanelVM.UcAgentCodeVM2.wAgentCodeIn) ? "" : SearchPanelVM.UcAgentCodeVM2.wAgentCodeIn);
@@ -472,7 +469,6 @@ namespace CRM.Inventory.ViewModel {
             GetPurchaseLstRt _rt = new GetPurchaseLstRt() {
                 pLotNo = string.IsNullOrEmpty(__lotNoKey) ? "" : __lotNoKey,
                 pVendorRid = string.IsNullOrEmpty(__vendorKey) ? 0 : Convert.ToInt64(__vendorKey),
-                pWarehouseRid = string.IsNullOrEmpty(__warehouseKey) ? 0 : Convert.ToInt64(__warehouseKey),
                 pCategoryRid = string.IsNullOrEmpty(__categoryKey) ? 0 : Convert.ToInt64(__categoryKey),
                 pAgentCodeIn = __agentCodeKey,
                 pGuestCodeIn = __guestCodeKey,
@@ -509,6 +505,11 @@ namespace CRM.Inventory.ViewModel {
                         item.wPurchaseStatusName = PurchaseStatusLst.Where(v => v.Key == item.wPurchaseStatus).FirstOrDefault()?.Title ?? "";
                         item.wMaturityDate = string.IsNullOrEmpty(item.wAgentCodeIn) ? null : ((item.wMaturityDate?.Date == null || item.wMaturityDate?.Date.ToString("yyyy-MM-dd") == "0001-01-01") && item.wPurchaseStatus == "COMPLETE") ? DateTime.Now.AddDays(90) : item.wMaturityDate;
                         item.wStockStatus = item.wMaturityDate?.Date == null ? null : DateTime.Now.Date.CompareTo(item.wMaturityDate?.Date) < 0 ? Lang.global_txtNotExpired : Lang.global_txtExpired;
+
+                        // 落單服務櫃台
+                        var _serviceCounter = SysInfo.mServiceCounter?.FirstOrDefault(x => x.RowID == item.wPurchaseCounter.TryParse<long>());
+                        if (_serviceCounter != null)
+                            item.wPurchaseCounter = $"{_serviceCounter.wCode} - {_serviceCounter.wName}";
                     }
 
                     return _rp.wLst;

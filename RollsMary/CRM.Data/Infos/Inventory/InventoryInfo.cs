@@ -343,8 +343,26 @@ namespace CRM.Data.Infos.Inventory {
                         _pXMLStr = Transform.ToXML(pRt.pWarehouseRidXML).InnerXml;
                         _warehouseRidXML = XElement.Parse(_pXMLStr);
                     }
-                    _rtnList = _dc.GetPurchaseLst(pRt.pLotNo, pRt.pVendorRid, pRt.pWarehouseRid, pRt.pAgentCodeIn, pRt.pGuestCodeIn, pRt.pCategoryRid, pRt.pFromDt, pRt.pToDt,
-                                                  pRt.pFromExpiryDt, pRt.pToExpiryDt, pRt.pType, pRt.pIsExpired, pRt.pPurchaseStatus, pRt.pDepartmentCode, pRt.pSaleStatus, _warehouseRidXML, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                    _rtnList = _dc.GetPurchaseLst(
+                        pRt.pLotNo,
+                        pRt.pVendorRid,
+                        pRt.pAgentCodeIn,
+                        pRt.pGuestCodeIn,
+                        pRt.pCategoryRid,
+                        pRt.pFromDt,
+                        pRt.pToDt,
+                        pRt.pFromExpiryDt,
+                        pRt.pToExpiryDt,
+                        pRt.pType,
+                        pRt.pIsExpired,
+                        pRt.pPurchaseStatus,
+                        pRt.pDepartmentCode,
+                        pRt.pSaleStatus,
+                        _warehouseRidXML,
+                        pRt.pStatus,
+                        pRt.pLang,
+                        pRt.pPageNum,
+                        pRt.pPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -375,7 +393,7 @@ namespace CRM.Data.Infos.Inventory {
             try {
                 using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetPurchase(pRt.pRowID).ToList();
+                    _rtnList = _dc.GetPurchase(pRt.pRowID, pRt.bLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -507,7 +525,7 @@ namespace CRM.Data.Infos.Inventory {
 
                             // For Recal Inventory                                
                             if (pRt != null && pRt.pLst.Count > 0 && pRt.pLst.Select(s => s.RowID).FirstOrDefault() > 0) {
-                                List<GetPurchaseResult> _hdrLst = _dc.GetPurchase(pRt.pLst.Select(s => s.RowID).FirstOrDefault()).ToList();
+                                List<GetPurchaseResult> _hdrLst = _dc.GetPurchase(pRt.pLst.Select(s => s.RowID).FirstOrDefault(), pRt.bLangCd).ToList();
                                 if (_hdrLst != null && _hdrLst.Count() > 0) {
                                     GetPurchaseResult _hdrRec = _hdrLst.FirstOrDefault();
                                     _hdrRec.wUpdDt = !string.IsNullOrEmpty(pRt.pLst[0]?.wUpDateTime) ? Convert.ToDateTime(pRt.pLst[0].wUpDateTime) : DateTime.Now;
@@ -581,7 +599,7 @@ namespace CRM.Data.Infos.Inventory {
                                     }
 
                                     // Get Header
-                                    List<GetPurchaseResult> _hdrList = _dc.GetPurchase(_refRid).ToList();
+                                    List<GetPurchaseResult> _hdrList = _dc.GetPurchase(_refRid, pRt.bLangCd).ToList();
                                     if (_hdrList != null && _hdrList.Count() > 0) {
                                         GetPurchaseResult _hdrRec = _hdrList.FirstOrDefault();
                                         _hdrRec.wCost = _hdrRec.wCurrRate == 0 ? 0 : (_totalCost / _hdrRec.wCurrRate);
@@ -620,7 +638,7 @@ namespace CRM.Data.Infos.Inventory {
                                 }
 
                                 // For Recal Inventory                                
-                                List<GetPurchaseResult> _hdrLst = _dc.GetPurchase(_refRid).ToList();
+                                List<GetPurchaseResult> _hdrLst = _dc.GetPurchase(_refRid, pRt.bLangCd).ToList();
                                 if (_hdrLst != null && _hdrLst.Count() > 0) {
                                     GetPurchaseResult _hdrRec = _hdrLst.FirstOrDefault();
                                     _hdrRec.wUpdDt = DateTime.Now;

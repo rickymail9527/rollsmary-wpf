@@ -1451,7 +1451,9 @@ namespace CRM.Inventory.ViewModel {
 
             GetWarehouseLstRp _rp = warehouseLst;
             if (_rp != null && _rp.wLst?.Length > 0) {
-                foreach (GetWarehouseLstResult result in _rp.wLst.Where(item => item.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse) || (item.wStatus == 'A' && item.wDepartmentCode == LoginInfo.wDept && item.wCounterRid == LoginInfo.wServiceCounterRid))) {
+                // R#53017，開放同部門下的 其他櫃台的倉庫，讓用戶可以為其他服務櫃台旳同事填入資料
+                // foreach (GetWarehouseLstResult result in _rp.wLst.Where(item => item.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse) || (item.wStatus == 'A' && item.wDepartmentCode == LoginInfo.wDept && item.wCounterRid == LoginInfo.wServiceCounterRid))) {
+                foreach (GetWarehouseLstResult result in _rp.wLst.Where(item => item.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse) || (item.wStatus == 'A' && item.wDepartmentCode == LoginInfo.wDept))) {
                     WarehouseLstResultData.Add(result);
                     _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
                 }

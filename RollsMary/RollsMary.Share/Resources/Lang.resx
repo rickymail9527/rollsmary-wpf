@@ -29434,4 +29434,7 @@
   <data name="txtPurchaseServiceCounter" xml:space="preserve">
     <value>落單服務櫃台</value>
   </data>
+  <data name="txtStoreWarehouse" xml:space="preserve">
+    <value>現存倉庫</value>
+  </data>
 </root>
