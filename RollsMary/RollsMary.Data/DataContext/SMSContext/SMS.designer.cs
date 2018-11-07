@@ -709,6 +709,13 @@ namespace RollsMary.Data.DataContext.SMSContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRecipients, sSubject, pMessage);
 			return ((ISingleResult<SetSendSysSMSResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSCompanyLineGrp")]
+		public ISingleResult<GetSMSCompanyLineGrpResult> GetSMSCompanyLineGrp([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pLineGrp)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pLineGrp);
+			return ((ISingleResult<GetSMSCompanyLineGrpResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class CheckGetTelFromCRMResult
@@ -38708,6 +38715,158 @@ namespace RollsMary.Data.DataContext.SMSContext
 				if ((this._wErrCode != value))
 				{
 					this._wErrCode = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSCompanyLineGrpResult
+	{
+		
+		private int _wCompNo;
+		
+		private string _wCageCodeIn;
+		
+		private string _wLineGrp;
+		
+		private string _wLineGrpCompCName;
+		
+		private string _wLineGrpCompEName;
+		
+		private string _wCompCName_IOU;
+		
+		private string _wCompCName_Agent;
+		
+		private string _wExpireYearMth;
+		
+		public GetSMSCompanyLineGrpResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
+		public int wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wCageCodeIn
+		{
+			get
+			{
+				return this._wCageCodeIn;
+			}
+			set
+			{
+				if ((this._wCageCodeIn != value))
+				{
+					this._wCageCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLineGrp", DbType="NVarChar(10)")]
+		public string wLineGrp
+		{
+			get
+			{
+				return this._wLineGrp;
+			}
+			set
+			{
+				if ((this._wLineGrp != value))
+				{
+					this._wLineGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLineGrpCompCName", DbType="NVarChar(40)")]
+		public string wLineGrpCompCName
+		{
+			get
+			{
+				return this._wLineGrpCompCName;
+			}
+			set
+			{
+				if ((this._wLineGrpCompCName != value))
+				{
+					this._wLineGrpCompCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLineGrpCompEName", DbType="NVarChar(50)")]
+		public string wLineGrpCompEName
+		{
+			get
+			{
+				return this._wLineGrpCompEName;
+			}
+			set
+			{
+				if ((this._wLineGrpCompEName != value))
+				{
+					this._wLineGrpCompEName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName_IOU", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
+		public string wCompCName_IOU
+		{
+			get
+			{
+				return this._wCompCName_IOU;
+			}
+			set
+			{
+				if ((this._wCompCName_IOU != value))
+				{
+					this._wCompCName_IOU = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName_Agent", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
+		public string wCompCName_Agent
+		{
+			get
+			{
+				return this._wCompCName_Agent;
+			}
+			set
+			{
+				if ((this._wCompCName_Agent != value))
+				{
+					this._wCompCName_Agent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpireYearMth", DbType="VarChar(6)")]
+		public string wExpireYearMth
+		{
+			get
+			{
+				return this._wExpireYearMth;
+			}
+			set
+			{
+				if ((this._wExpireYearMth != value))
+				{
+					this._wExpireYearMth = value;
 				}
 			}
 		}

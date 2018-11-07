@@ -2709,6 +2709,14 @@ namespace RollsMary.Data.Infos.SMS {
                             else
                                 _globalModel.wEnquiryTel += "+63 2299 1988";
                         }
+
+                        if (pRt.pSMSType == SMSTemplateType.SMS_TABLEROLL && _agent.wLineGrp == "外OW") {
+                            List<GetSMSCompanyLineGrpResult> compLineGrpLst = _dc.GetSMSCompanyLineGrp(pRt.pCompNo, pRt.pCageCodeIn, _agent.wLineGrp).ToList();
+                            if (compLineGrpLst.Count() > 0) {
+                                _globalModel.wLineGrpCompCName = compLineGrpLst.FirstOrDefault().wLineGrpCompCName;
+                                _globalModel.wLineGrpCompEName = compLineGrpLst.FirstOrDefault().wLineGrpCompEName;
+                            }
+                        }
                         #endregion
                         if (pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP &&
                             pRt.pSMSType != SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF && pRt.pSMSType != SMSTemplateType.SMS_BECOMESHAREHOLDER &&

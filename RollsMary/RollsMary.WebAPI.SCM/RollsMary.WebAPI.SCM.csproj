@@ -166,6 +166,7 @@
     <Compile Include="Models\RequestModels\NewTelebetRollingRequestRt.cs" />
     <Compile Include="Models\RequestModels\SetTelebetRollingRequestRt.cs" />
     <Compile Include="Models\RequestModels\CustPlayExitRt.cs" />
+    <Compile Include="Models\RequestModels\SyncGameHistRt.cs" />
     <Compile Include="Models\RequestModels\TelebetPremiumAssignPointRequestRt.cs" />
     <Compile Include="Models\RequestModels\TelebetAgentWalletAssignPointRequestRt.cs" />
     <Compile Include="Models\RequestModels\TelebetMonitoringSMSRt.cs" />
@@ -183,6 +184,7 @@
     <Compile Include="Models\ResponseModels\GetTelebetTranInfoRp.cs" />
     <Compile Include="Models\ResponseModels\GetTelebet_Agent_WalletBalRp.cs" />
     <Compile Include="Models\ResponseModels\NewTelebetRollingRequestRp.cs" />
+    <Compile Include="Models\ResponseModels\SyncGameHistRp.cs" />
     <Compile Include="Models\ResponseModels\TelebetPremiumAssignPointRequestRp.cs" />
     <Compile Include="Models\ResponseModels\TelebetAgentWalletAssignPointRequestRp.cs" />
     <Compile Include="Models\ResponseModels\TelebetMonitoringSMSRp.cs" />
