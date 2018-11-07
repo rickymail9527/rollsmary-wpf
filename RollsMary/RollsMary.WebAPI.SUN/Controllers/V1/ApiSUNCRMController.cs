@@ -2753,7 +2753,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     wRollingTelebetACNY = _m.wTelAPlayCNY ?? 0,
                     wRollingBCNY = _m.wRollingBPlayCNY ?? 0,
                     wRollingOperationBCNY = _m.wOperateBPlayCNY ?? 0,
-                    wRollingTelebetBCNY = _m.wTelBPlayCNY ?? 0
+                    wRollingTelebetBCNY = _m.wTelBPlayCNY ?? 0,
+                    wRollingEasyBetAHKD = _m.wEasyBetSettledAPlayHKD ?? 0,
+                    wRollingEasyBetBHKD = _m.wEasyBetSettledBPlayHKD ?? 0,
+                    wRollingEasyBetACNY = _m.wEasyBetSettledAPlayCNY ?? 0,
+                    wRollingEasyBetBCNY = _m.wEasyBetSettledBPlayCNY ?? 0
                 });
             }
 
@@ -2780,7 +2784,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     wRollingTelebetACNY = _m.wTelAPlayCNY ?? 0,
                     wRollingBCNY = _m.wRollingBPlayCNY ?? 0,
                     wRollingOperationBCNY = _m.wOperateBPlayCNY ?? 0,
-                    wRollingTelebetBCNY = _m.wTelBPlayCNY ?? 0
+                    wRollingTelebetBCNY = _m.wTelBPlayCNY ?? 0,
+                    wRollingEasyBetAHKD = _m.wEasyBetSettledAPlayHKD ?? 0,
+                    wRollingEasyBetBHKD = _m.wEasyBetSettledBPlayHKD ?? 0,
+                    wRollingEasyBetACNY = _m.wEasyBetSettledAPlayCNY ?? 0,
+                    wRollingEasyBetBCNY = _m.wEasyBetSettledBPlayCNY ?? 0
                 });
             }
 
