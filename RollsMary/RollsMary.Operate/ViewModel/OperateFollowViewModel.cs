@@ -108,17 +108,6 @@ namespace RollsMary.Operate.ViewModel {
             set { Set(() => MenuLst, ref _MenuLst, value); }
         }
 
-        private List<Option> _OperateShiftLst;
-        public List<Option> OperateShiftLst {
-            get {
-                if (_OperateShiftLst == null) {
-                    var lst = _repository.GetAllLookUpByTypeLst(new GetAllLookUpByTypeLstRt { pType = "OPERATESHIFT" });
-                    _OperateShiftLst = lst.wLst.Select(s => new Option { Key = s.wCode, Title = s.wTitle }).ToList();
-                }
-                return _OperateShiftLst;
-            }
-        }
-
         private RelayCommand<object> __locationMovementCommand;
 
         public RelayCommand<object> LocationMovementCommand {

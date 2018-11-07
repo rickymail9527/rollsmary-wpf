@@ -28938,6 +28938,9 @@ namespace RollsMary.Operate.OperateDbService {
         private int wShiftField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShiftNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStatusField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -29102,6 +29105,19 @@ namespace RollsMary.Operate.OperateDbService {
                 if ((this.wShiftField.Equals(value) != true)) {
                     this.wShiftField = value;
                     this.RaisePropertyChanged("wShift");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShiftName {
+            get {
+                return this.wShiftNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShiftNameField, value) != true)) {
+                    this.wShiftNameField = value;
+                    this.RaisePropertyChanged("wShiftName");
                 }
             }
         }
@@ -29559,7 +29575,7 @@ namespace RollsMary.Operate.OperateDbService {
         private string wDutySiteNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wEndDateTimeField;
+        private System.Nullable<System.DateTime> wEndDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wShiftField;
@@ -29681,7 +29697,7 @@ namespace RollsMary.Operate.OperateDbService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wEndDateTime {
+        public System.Nullable<System.DateTime> wEndDateTime {
             get {
                 return this.wEndDateTimeField;
             }

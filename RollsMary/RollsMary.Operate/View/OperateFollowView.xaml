@@ -86,7 +86,7 @@
                             </GridViewColumn>
                             <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" 
                                             Header="{x:Static lang:Lang.wDate}" b:GridViewSort.PropertyName="wDate" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wShift,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ShiftLst.Options_Follow}}" 
+                            <GridViewColumn DisplayMemberBinding="{Binding wShiftName}" 
                                             Header="{x:Static lang:Lang.wTime}"  b:GridViewSort.PropertyName="wShift" />
                             <GridViewColumn DisplayMemberBinding="{Binding wFollowByCName}" 
                                             Header="{x:Static lang:Lang.global_txtName}"  b:GridViewSort.PropertyName="wFollowByCName" />

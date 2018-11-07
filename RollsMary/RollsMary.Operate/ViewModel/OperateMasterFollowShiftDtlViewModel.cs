@@ -96,7 +96,8 @@ namespace RollsMary.Operate.ViewModel {
             lst.Add(OpFollowShiftResult);
             var _rtn = await __repository.SetProcessMOpFollowShift(new SetProcessMOpFollowShiftRt() {
                 pMOpFollowShiftLst = lst.ToArray(),
-                pReturnResultSet = 'N'
+                pReturnResultSet = 'Y',
+                bMainCompNo = Share.Global.LoginInfo.wCompMainNo
             });
             if (_rtn.msg == "OK") {
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
