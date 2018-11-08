@@ -435,7 +435,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 System.Drawing.Bitmap bitmap = new System.Drawing.Bitmap(new MemoryStream(Utils.ResampleJPG2(outStream.ToArray(), pMaxHeight, pMaxWidth)));
 
 
-                int height = 350;
+                int height = 470;
                 int width = 450;
                 Bitmap bmpCrop = bitmap.Clone(new Rectangle(0, 0, (bitmap.Width > width ? width : bitmap.Width), (bitmap.Height > height ? height : bitmap.Height)), bitmap.PixelFormat);
 
@@ -3260,7 +3260,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             Color _SubTitleColor = Color.FromArgb(193, 213, 235);
             Color _GridHeaderColor = Color.FromArgb(225, 239, 255);
             Color _GridHdrTextColor = Color.FromArgb(75, 70, 63);
-         //   Color _ValueTextColor = Color.FromArgb(142, 142, 142);
+            //   Color _ValueTextColor = Color.FromArgb(142, 142, 142);
             Color _ValueTextColor = Color.FromArgb(75, 70, 63);
 
 
@@ -5193,7 +5193,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     CurrRow++;
                     _ws.Cells["B" + (CurrRow + 1)].Value = item.wStartDate.ToString("yyyy-MM-dd");
                     _ws.Cells["C" + (CurrRow + 1)].Value = item.wGameSiteCName;
-                    _ws.Cells["I" + (CurrRow + 1)].Value = Convert.ToInt32(item.wCapitalAmt/10000);
+                    _ws.Cells["I" + (CurrRow + 1)].Value = Convert.ToInt32(item.wCapitalAmt / 10000);
                     FormatFreeStyle(_ws, "A", CurrRow, Color.White, _ValueTextColor_Part2, _ValueTextColor_Part2, 500, HorizontalAlignmentStyle.Left, true, "H", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 500, MultipleBorders.Horizontal);
                     FormatFreeStyle(_ws, "B", CurrRow, Color.White, _ValueTextColor_Part2, _ValueTextColor_Part2, 500, HorizontalAlignmentStyle.Left, true, "H", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 500, MultipleBorders.Horizontal);
                     FormatFreeStyle(_ws, "C", CurrRow, Color.White, _ValueTextColor_Part2, _ValueTextColor_Part2, 500, HorizontalAlignmentStyle.Left, false, "H", true, 2, 7, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 500, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin, pWrapTextheight: 1);
@@ -6290,7 +6290,7 @@ false, "", true, 6, 10);
 
             _ws.Cells["G1"].Value = Lang.global_txtAgentInfo;
             _ws.Cells["Q1"].Value = pUpdBy + Environment.NewLine + pPrintDate;
-            FormatFreeStyle(_ws , "A", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 640, HorizontalAlignmentStyle.Center,
+            FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 640, HorizontalAlignmentStyle.Center,
              true, "J", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
             FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 640, HorizontalAlignmentStyle.Center,
              false, "", true, 4, 13, true);
@@ -6438,17 +6438,14 @@ false, "", true, 6, 10);
                 _image.BeginInit();
                 _image.StreamSource = wPhoto;
                 _image.EndInit();
-           
-            if (_image.Width> _image.Height) {
-                    _imageSizeRate = 450 / _image.Width;
 
-                } else {
-                    _imageSizeRate = 350 / _image.Height;
 
-                }
+                _imageSizeRate = 450 / _image.Width;
+
+
                 _imageResizeWidth = _image.Width * _imageSizeRate;
                 _imageResizeHeight = _image.Height * _imageSizeRate;
-                
+
 
                 //_image.StreamSource = ;
 
@@ -6460,12 +6457,9 @@ false, "", true, 6, 10);
                 _imageBoss.StreamSource = wBossPhoto;
                 _imageBoss.EndInit();
 
-                if (_imageBoss.Width > _imageBoss.Height) {
-                    _imageBossSizeRate = 450 / _imageBoss.Width;
-               } else {
-                    _imageBossSizeRate = 350 / _imageBoss.Height;
 
-                }
+                _imageBossSizeRate = 450 / _imageBoss.Width;
+
                 _imageBossResizeWidth = _imageBoss.Width * _imageBossSizeRate;
                 _imageBossResizeHeight = _imageBoss.Height * _imageBossSizeRate;
             }
@@ -6480,7 +6474,7 @@ false, "", true, 6, 10);
 
 
                 _ws.Pictures.Add(_imageMem, PositioningMode.FreeFloating,
-                    new AnchorCell(_ws.Columns["M"], _ws.Rows[6], 100000, 0), (int)_ImageWidth, (int)_ImageHeight,
+                    new AnchorCell(_ws.Columns["M"], _ws.Rows[4], 100000, 0), (int)_ImageWidth, (int)_ImageHeight,
                     ExcelPictureFormat.Jpeg);
             }
 
@@ -7747,7 +7741,7 @@ false, "", true, 6, 10);
             public bool wTick { get; set; }
         }
 
-        private void CheckInInfo(string pPrintDate, string pYear, ExcelWorksheet _ws, List<GetRptMDV4CheckInInfoResult> LstCheckInInfo, List<GetRptMDV4LastTranLstResult> LstLastTran,List<GetRptMDV4WinLossInfoResult>LstWinLossInfo) {
+        private void CheckInInfo(string pPrintDate, string pYear, ExcelWorksheet _ws, List<GetRptMDV4CheckInInfoResult> LstCheckInInfo, List<GetRptMDV4LastTranLstResult> LstLastTran, List<GetRptMDV4WinLossInfoResult> LstWinLossInfo) {
             int CurrRow = 0;
             int _MainTitle_RowHeight = 1425;
             Color _TitleBackColor = Color.FromArgb(138, 66, 66);
@@ -7981,165 +7975,163 @@ false, "", true, 6, 10);
                 CurrRow++;
             }
             #endregion
-            if (LstWinLossInfo.Count > 0) {
-                GetRptMDV4WinLossInfoResult winLossInfo = LstWinLossInfo.FirstOrDefault();
-                if (!string.IsNullOrEmpty(winLossInfo.wAgentIdentity)) {
-                    if (winLossInfo.wAgentIdentity == "GAMBLERS" || winLossInfo.wAgentIdentity == " CREDIT_GAMBLERS" || winLossInfo.wAgentIdentity == " SEC_GAMBLERS") {
-
-                     // 前行程資訊
-                     #region
-
-            _ws.Cells["A" + (CurrRow + 1)].Row.Height = 200;
-
-            CurrRow++;
-
-            _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtLastTravelInfo;
-            _ws.Cells["Q" + (CurrRow + 1)].Value = Lang.txtHKD + " | " + Lang.txtUnitM;
-
-            //FormatFreeStyle(_ws, "A", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _SubMainTextColor, 400, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-            FormatFreeStyle(_ws, "B", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _SubMainTextColor, 550, HorizontalAlignmentStyle.Left, false, "", true, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-            FormatFreeStyle(_ws, "C", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _SubMainTextColor, 550, HorizontalAlignmentStyle.Left, false, "", true, 2, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-            FormatFreeStyle(_ws, "Q", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _SubMainTextColor, 400, HorizontalAlignmentStyle.Right, false, "", true, 16, 17, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.NormalWeight);
-            FormatFreeStyle(_ws, "S", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _SubMainTextColor, 550, HorizontalAlignmentStyle.Right, false, "", true, 18, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-            _ws.Cells["A" + (CurrRow + 1)].Row.Height = _MainTitle_RowHeight;
 
 
+            // 前行程資訊
+            #region
+            var agentIdentity = LstWinLossInfo.Select(s => s.wAgentIdentity).FirstOrDefault();
 
-            if (LstCheckInInfo.Count > 0) {
-                GetRptMDV4CheckInInfoResult _rc = LstCheckInInfo.FirstOrDefault();
-                ReportInfo _info = new ReportInfo();
-                List<GetRptMDV4BookingCatLabelResult> _labelLst = new List<GetRptMDV4BookingCatLabelResult>();
-                _labelLst = _info.GetRptMDV4BookingCatLabel(pAgentCodeIn, _rc.wTripStartDateTime ?? DateTime.Now, _rc.wTripEndDateTime ?? DateTime.Now);
+            if (agentIdentity == "GAMBLERS" || agentIdentity == "CREDIT_GAMBLERS" || agentIdentity == "SEC_GAMBLERS") {
 
-                CurrRow++;
-                FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHeaderTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 _ws.Cells["A" + (CurrRow + 1)].Row.Height = 200;
 
                 CurrRow++;
-                _ws.Cells["C" + (CurrRow + 1)].Value = (_rc.wTripStartDateTime != null ? _rc.wTripStartDateTime.Value.ToString(ConstantString.STR_DATE) : "") + Lang.txtTo + (_rc.wTripEndDateTime != null ? _rc.wTripEndDateTime.Value.ToString(ConstantString.STR_DATE) : "");
-                _ws.Cells["R" + (CurrRow + 1)].Value = _rc.wTripPlayType == "WALKIN" ? Lang.txtWakIn : Lang.wBooking;
-                FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHeaderTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHeaderTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 2, 16, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "R", CurrRow, _TitleBackColor, _TitleBackColor, !string.IsNullOrEmpty(_rc.wTripPlayType) ? _TitleTextColor : _GridHeaderTextColor, 350, HorizontalAlignmentStyle.Center, false, "", true, 17, 17, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "S", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHeaderTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 18, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                _ws.Cells["A" + (CurrRow + 1)].Row.Height += 500;
 
-                CurrRow++;
-                FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHeaderTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 1, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                _ws.Cells["A" + (CurrRow + 1)].Row.Height = 200;
+                _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtLastTravelInfo;
+                _ws.Cells["Q" + (CurrRow + 1)].Value = Lang.txtHKD + " | " + Lang.txtUnitM;
 
-                CurrRow++;
-                _ws.Cells["A" + (CurrRow + 1)].Row.Height = 200;
-
-                //場館
-                CurrRow++;
-
-                _ws.Cells["C" + (CurrRow + 1)].Value = Lang.wServiceCounter;
-                _ws.Cells["D" + (CurrRow + 1)].Value = _rc.wCompCName;
-                _ws.Cells["L" + (CurrRow + 1)].Value = Lang.txtTripTotWinLoss;
-                _ws.Cells["O" + (CurrRow + 1)].Value = (_rc.wTripWinLoss == 0) ? "0" : (FormatAgentInfoAmount((decimal)_rc.wTripWinLoss, ConstantString.STR_AMT_FORMAT) + Lang.global_txt10k + " " + (_rc.wTripWinLoss < 0 ? Lang.txtCustLoss : Lang.txtCustWin));
-                FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", false, 2, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "D", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 3, 10, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "L", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 11, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "O", CurrRow, _ItemBackColor, _ItemBackColor, _rc.wTripWinLoss < 0 ? Color.Red : _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 14, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                _ws.Cells["A" + (CurrRow + 1)].Row.Height += 550;
-
-                //本月入場
-                CurrRow++;
-                _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtMthCheckIn;
-                _ws.Cells["D" + (CurrRow + 1)].Value = Lang.global_txtNumber + (_rc.wRollCount ?? 0) + Lang.txtTimes;
-                _ws.Cells["L" + (CurrRow + 1)].Value = Lang.txtTripTotRolling;
-                _ws.Cells["O" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wTripRolling ?? 0), ConstantString.STR_AMT_FORMAT) + " " + Lang.global_txt10k;
-                FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", false, 2, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "D", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 3, 10, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "L", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 11, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "O", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 14, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                _ws.Cells["A" + (CurrRow + 1)].Row.Height += 550;
-
-                //距離上次入場
-                CurrRow++;
-                _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtDaysAfterLastCheckIn;
-                _ws.Cells["D" + (CurrRow + 1)].Value = ((int)_rc.wDaysAfterLastCheckIn).ToString(ConstantString.STR_AMT_FORMAT) + Lang.txtTimes;
-                _ws.Cells["L" + (CurrRow + 1)].Value = Lang.txtTripTotCapital;
-                _ws.Cells["O" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wTripCapital, ConstantString.STR_AMT_FORMAT) + " " + Lang.global_txt10k;
-                FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", false, 2, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "D", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 3, 10, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "L", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 11, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "O", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 14, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                _ws.Cells["A" + (CurrRow + 1)].Row.Height += 550;
+                //FormatFreeStyle(_ws, "A", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _SubMainTextColor, 400, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                FormatFreeStyle(_ws, "B", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _SubMainTextColor, 550, HorizontalAlignmentStyle.Left, false, "", true, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                FormatFreeStyle(_ws, "C", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _SubMainTextColor, 550, HorizontalAlignmentStyle.Left, false, "", true, 2, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                FormatFreeStyle(_ws, "Q", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _SubMainTextColor, 400, HorizontalAlignmentStyle.Right, false, "", true, 16, 17, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.NormalWeight);
+                FormatFreeStyle(_ws, "S", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _SubMainTextColor, 550, HorizontalAlignmentStyle.Right, false, "", true, 18, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                _ws.Cells["A" + (CurrRow + 1)].Row.Height = _MainTitle_RowHeight;
 
 
-                //最後開工日
-                CurrRow++;
-                _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtLastWorkingDay;
-                _ws.Cells["D" + (CurrRow + 1)].Value = _rc.wDaysAfterLastCheckInDate.Value.ToString(ConstantString.STR_DATE);
-                _ws.Cells["L" + (CurrRow + 1)].Value = Lang.global_WinLossPercertage + "(" + Lang.txtCompany + ")";
-                _ws.Cells["O" + (CurrRow + 1)].Value = ((decimal)_rc.wTripWinLossRollingRatio).ToString(ConstantString.STR_RATE_FORMAT) + Lang.txtPercentageSign;
-                FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", false, 2, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "D", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 3, 10, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "L", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 11, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "O", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 14, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                _ws.Cells["A" + (CurrRow + 1)].Row.Height += 550;
 
-                //預約服務
-                CurrRow++;
-                _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtBookingService;
-                string[] _strCol = { "D", "F", "H", "J" };
-                int[] _valueCol = { 3, 5, 7, 9 };
-                int _cnt = 0;
+                if (LstCheckInInfo.Count > 0) {
+                    GetRptMDV4CheckInInfoResult _rc = LstCheckInInfo.FirstOrDefault();
+                    ReportInfo _info = new ReportInfo();
+                    List<GetRptMDV4BookingCatLabelResult> _labelLst = new List<GetRptMDV4BookingCatLabelResult>();
+                    _labelLst = _info.GetRptMDV4BookingCatLabel(pAgentCodeIn, _rc.wTripStartDateTime ?? DateTime.Now, _rc.wTripEndDateTime ?? DateTime.Now);
 
-                foreach (GetRptMDV4BookingCatLabelResult _rec in _labelLst) {
-                    _ws.Cells[_strCol[_cnt] + (CurrRow + 1)].Value = _rec.wExpCategory;
-                    FormatFreeStyle(_ws, _strCol[_cnt], CurrRow,
-                        System.Drawing.ColorTranslator.FromHtml(_rec.wBackColor), System.Drawing.ColorTranslator.FromHtml(_rec.wBackColor), System.Drawing.ColorTranslator.FromHtml(_rec.wTextColor), 600,
-                        HorizontalAlignmentStyle.Center, false, "", true, _valueCol[_cnt], _valueCol[_cnt], false, VerticalAlignmentStyle.Top, UnderlineStyle.None, ExcelFont.BoldWeight);
-                    _cnt++;
-                }
+                    CurrRow++;
+                    FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHeaderTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    _ws.Cells["A" + (CurrRow + 1)].Row.Height = 200;
 
-                _ws.Cells["L" + (CurrRow + 1)].Value = Lang.txtLastGiftAmout;
-                _ws.Cells["O" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wGiftAmount, ConstantString.STR_AMT_FORMAT) + " " + Lang.global_txt10k;
-                FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", false, 2, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                //FormatFreeStyle(_ws, "D", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 300, HorizontalAlignmentStyle.Left, false, "", true, 3, 10, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "L", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 11, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "O", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 14, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                _ws.Cells["A" + (CurrRow + 1)].Row.Height += 600;
+                    CurrRow++;
+                    _ws.Cells["C" + (CurrRow + 1)].Value = (_rc.wTripStartDateTime != null ? _rc.wTripStartDateTime.Value.ToString(ConstantString.STR_DATE) : "") + Lang.txtTo + (_rc.wTripEndDateTime != null ? _rc.wTripEndDateTime.Value.ToString(ConstantString.STR_DATE) : "");
+                    _ws.Cells["R" + (CurrRow + 1)].Value = _rc.wTripPlayType == "WALKIN" ? Lang.txtWakIn : Lang.wBooking;
+                    FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHeaderTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHeaderTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 2, 16, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "R", CurrRow, _TitleBackColor, _TitleBackColor, !string.IsNullOrEmpty(_rc.wTripPlayType) ? _TitleTextColor : _GridHeaderTextColor, 350, HorizontalAlignmentStyle.Center, false, "", true, 17, 17, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "S", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHeaderTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 18, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    _ws.Cells["A" + (CurrRow + 1)].Row.Height += 500;
 
-                CurrRow++;
-                _ws.Cells["A" + (CurrRow + 1)].Row.Height = 100;
+                    CurrRow++;
+                    FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHeaderTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 1, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    _ws.Cells["A" + (CurrRow + 1)].Row.Height = 200;
 
-                //入住酒店資訊
-                CurrRow++;
-                _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtCheckInHotelInfo;
-                _ws.Cells["D" + (CurrRow + 1)].Value = _rc.wHotelLst;
-                FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", false, 2, 2, false, VerticalAlignmentStyle.Top, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "D", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 3, 18, true, VerticalAlignmentStyle.Top, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    CurrRow++;
+                    _ws.Cells["A" + (CurrRow + 1)].Row.Height = 200;
 
-                CurrRow++;
-                _ws.Cells["A" + (CurrRow + 1)].Row.Height = 100;
+                    //場館
+                    CurrRow++;
 
-            } else {
-                CurrRow++;
-                _ws.Cells["A" + (CurrRow + 1)].Row.Height = 100;
-                CurrRow++;
-                _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtNoRelativeData;
-                FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 1, 18);
-                CurrRow++;
-                _ws.Cells["A" + (CurrRow + 1)].Row.Height = 100;
-                CurrRow++;
-            }
-            //botton bar
-            CurrRow++;
-            FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 300, HorizontalAlignmentStyle.Right, false, "", true, 0, 18);
-            _ws.Cells["A" + (CurrRow + 1)].Row.Height = 300;
+                    _ws.Cells["C" + (CurrRow + 1)].Value = Lang.wServiceCounter;
+                    _ws.Cells["D" + (CurrRow + 1)].Value = _rc.wCompCName;
+                    _ws.Cells["L" + (CurrRow + 1)].Value = Lang.txtTripTotWinLoss;
+                    _ws.Cells["O" + (CurrRow + 1)].Value = (_rc.wTripWinLoss == 0) ? "0" : (FormatAgentInfoAmount((decimal)_rc.wTripWinLoss, ConstantString.STR_AMT_FORMAT) + Lang.global_txt10k + " " + (_rc.wTripWinLoss < 0 ? Lang.txtCustLoss : Lang.txtCustWin));
+                    FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", false, 2, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "D", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 3, 10, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "L", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 11, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "O", CurrRow, _ItemBackColor, _ItemBackColor, _rc.wTripWinLoss < 0 ? Color.Red : _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 14, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    _ws.Cells["A" + (CurrRow + 1)].Row.Height += 550;
 
-                        #endregion
+                    //本月入場
+                    CurrRow++;
+                    _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtMthCheckIn;
+                    _ws.Cells["D" + (CurrRow + 1)].Value = Lang.global_txtNumber + (_rc.wRollCount ?? 0) + Lang.txtTimes;
+                    _ws.Cells["L" + (CurrRow + 1)].Value = Lang.txtTripTotRolling;
+                    _ws.Cells["O" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wTripRolling ?? 0), ConstantString.STR_AMT_FORMAT) + " " + Lang.global_txt10k;
+                    FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", false, 2, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "D", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 3, 10, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "L", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 11, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "O", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 14, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    _ws.Cells["A" + (CurrRow + 1)].Row.Height += 550;
+
+                    //距離上次入場
+                    CurrRow++;
+                    _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtDaysAfterLastCheckIn;
+                    _ws.Cells["D" + (CurrRow + 1)].Value = ((int)_rc.wDaysAfterLastCheckIn).ToString(ConstantString.STR_AMT_FORMAT) + Lang.txtTimes;
+                    _ws.Cells["L" + (CurrRow + 1)].Value = Lang.txtTripTotCapital;
+                    _ws.Cells["O" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wTripCapital, ConstantString.STR_AMT_FORMAT) + " " + Lang.global_txt10k;
+                    FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", false, 2, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "D", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 3, 10, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "L", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 11, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "O", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 14, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    _ws.Cells["A" + (CurrRow + 1)].Row.Height += 550;
 
 
+                    //最後開工日
+                    CurrRow++;
+                    _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtLastWorkingDay;
+                    _ws.Cells["D" + (CurrRow + 1)].Value = _rc.wDaysAfterLastCheckInDate.Value.ToString(ConstantString.STR_DATE);
+                    _ws.Cells["L" + (CurrRow + 1)].Value = Lang.global_WinLossPercertage + "(" + Lang.txtCompany + ")";
+                    _ws.Cells["O" + (CurrRow + 1)].Value = ((decimal)_rc.wTripWinLossRollingRatio).ToString(ConstantString.STR_RATE_FORMAT) + Lang.txtPercentageSign;
+                    FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", false, 2, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "D", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 3, 10, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "L", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 11, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "O", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 14, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    _ws.Cells["A" + (CurrRow + 1)].Row.Height += 550;
+
+                    //預約服務
+                    CurrRow++;
+                    _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtBookingService;
+                    string[] _strCol = { "D", "F", "H", "J" };
+                    int[] _valueCol = { 3, 5, 7, 9 };
+                    int _cnt = 0;
+
+                    foreach (GetRptMDV4BookingCatLabelResult _rec in _labelLst) {
+                        _ws.Cells[_strCol[_cnt] + (CurrRow + 1)].Value = _rec.wExpCategory;
+                        FormatFreeStyle(_ws, _strCol[_cnt], CurrRow,
+                            System.Drawing.ColorTranslator.FromHtml(_rec.wBackColor), System.Drawing.ColorTranslator.FromHtml(_rec.wBackColor), System.Drawing.ColorTranslator.FromHtml(_rec.wTextColor), 600,
+                            HorizontalAlignmentStyle.Center, false, "", true, _valueCol[_cnt], _valueCol[_cnt], false, VerticalAlignmentStyle.Top, UnderlineStyle.None, ExcelFont.BoldWeight);
+                        _cnt++;
                     }
 
+                    _ws.Cells["L" + (CurrRow + 1)].Value = Lang.txtLastGiftAmout;
+                    _ws.Cells["O" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wGiftAmount, ConstantString.STR_AMT_FORMAT) + " " + Lang.global_txt10k;
+                    FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", false, 2, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    //FormatFreeStyle(_ws, "D", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 300, HorizontalAlignmentStyle.Left, false, "", true, 3, 10, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "L", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 11, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "O", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 14, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    _ws.Cells["A" + (CurrRow + 1)].Row.Height += 600;
 
+                    CurrRow++;
+                    _ws.Cells["A" + (CurrRow + 1)].Row.Height = 100;
+
+                    //入住酒店資訊
+                    CurrRow++;
+                    _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtCheckInHotelInfo;
+                    _ws.Cells["D" + (CurrRow + 1)].Value = _rc.wHotelLst;
+                    FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", false, 2, 2, false, VerticalAlignmentStyle.Top, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "D", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 3, 18, true, VerticalAlignmentStyle.Top, UnderlineStyle.None, ExcelFont.BoldWeight);
+
+                    CurrRow++;
+                    _ws.Cells["A" + (CurrRow + 1)].Row.Height = 100;
+
+                } else {
+                    CurrRow++;
+                    _ws.Cells["A" + (CurrRow + 1)].Row.Height = 100;
+                    CurrRow++;
+                    _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtNoRelativeData;
+                    FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 1, 18);
+                    CurrRow++;
+                    _ws.Cells["A" + (CurrRow + 1)].Row.Height = 100;
+                    CurrRow++;
                 }
+                //botton bar
+                CurrRow++;
+                FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 300, HorizontalAlignmentStyle.Right, false, "", true, 0, 18);
+                _ws.Cells["A" + (CurrRow + 1)].Row.Height = 300;
             }
+
+            #endregion
+
+
+
+
 
 
         }
