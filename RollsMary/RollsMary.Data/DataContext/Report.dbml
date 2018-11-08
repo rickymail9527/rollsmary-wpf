@@ -13819,14 +13819,6 @@
       <Column Name="wPreventContent" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptMDV4ExpRecordLst" Method="GetRptMDV4ExpRecordLst">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="GetRptMDV4ExpRecordLstResult">
-      <Column Name="wDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
-      <Column Name="wExpCategory" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptMDV4UnFinishedAdviceLst" Method="GetRptMDV4UnFinishedAdviceLst">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetRptMDV4UnFinishedAdviceLstResult">
@@ -14053,6 +14045,15 @@
       <Column Name="wGameSiteCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wTourTypeCName" Type="System.String" DbType="NVarChar(3) NOT NULL" CanBeNull="false" />
       <Column Name="wCapitalAmt" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDV4ExpRecordLst" Method="GetRptMDV4ExpRecordLst">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptMDV4ExpRecordLstResult">
+      <Column Name="wDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wExpCategory" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wFollowedUsr" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

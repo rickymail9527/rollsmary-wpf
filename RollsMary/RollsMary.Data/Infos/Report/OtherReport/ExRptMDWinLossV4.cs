@@ -4340,6 +4340,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "AA", row, _subTitleBackground, _subTitleBackground, _subTitleForeground, 400, HorizontalAlignmentStyle.Right, false, "", true, 26, 32, IsWrapText: false, pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
                 FormatFreeStyle(_ws, "C", row, _subTitleBackground, _subTitleBackground, _subTitleForeground, _subTitleFontSize, HorizontalAlignmentStyle.Left, false, "", true, 2, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
                 FormatFreeStyle(_ws, "H", row, _subTitleBackground, _subTitleBackground, _subTitleForeground, 400, HorizontalAlignmentStyle.Left, false, "", true, 7, 25, IsWrapText: false, pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
+
                 _ws.Rows[row].Cells["C"].Value = Lang.txtExpenseRecord;
                 _ws.Rows[row].Cells["H"].Value = $"（{Lang.txtNear}10{Lang.txtTimes}）";
                 _ws.Rows[row].SetHeight(_subTitleHeight, LengthUnit.Pixel);
@@ -4348,9 +4349,12 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 row++;
                 FormatFreeStyle(_ws, "A", row, _tableHeaderBackground, _tableHeaderBackground, _tableTitleBackground, _contentFontSize, HorizontalAlignmentStyle.Center, true, "AH", pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
                 FormatFreeStyle(_ws, "E", row, _tableHeaderBackground, _tableHeaderBackground, _tableTitleBackground, _contentFontSize, HorizontalAlignmentStyle.Center, false, "", true, 4, 8, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
-                FormatFreeStyle(_ws, "J", row, _tableHeaderBackground, _tableHeaderBackground, _tableTitleBackground, _contentFontSize, HorizontalAlignmentStyle.Left, false, "", true, 9, 31, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
+                FormatFreeStyle(_ws, "J", row, _tableHeaderBackground, _tableHeaderBackground, _tableTitleBackground, _contentFontSize, HorizontalAlignmentStyle.Left, false, "", true, 9, 26, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
+                FormatFreeStyle(_ws, "AB", row, _tableHeaderBackground, _tableHeaderBackground, _tableTitleBackground, _contentFontSize, HorizontalAlignmentStyle.Center, false, "", true, 27, 32, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 640, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
+
                 _ws.Rows[row].Cells["E"].Value = Lang.wExpenseDate;
                 _ws.Rows[row].Cells["J"].Value = Lang.wRemark;
+                _ws.Rows[row].Cells["AB"].Value = Lang.wStaffReqForBooking;
                 _ws.Rows[row].SetHeight(_subTitleHeight, LengthUnit.Pixel);
 
                 row++;
@@ -4425,11 +4429,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     foreach (var item in expLst.Where(item => item.wExpCategory == expCategory).OrderBy(item => item.wDate.GetValueOrDefault())) {
                         FormatFreeStyle(ws, "A", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Center, true, "AH", pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
                         FormatFreeStyle(ws, "E", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Center, false, "", true, 4, 8, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
-                        FormatFreeStyle(ws, "J", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Left, false, "", true, 9, 31, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
+                        FormatFreeStyle(ws, "J", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Left, false, "", true, 9, 26, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
+                        FormatFreeStyle(ws, "AB", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Center, false, "", true, 27, 32, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
 
                         ws.Rows[subRow].Cells["E"].Value = item.wDate?.ToString("yyyy-MM-dd");
                         ws.Rows[subRow].Cells["J"].Value = item.wRemark.Trim();
                         ws.Rows[subRow].Cells["J"].Style.WrapText = true;
+                        ws.Rows[subRow].Cells["AB"].Value = item.wFollowedUsr;
+     
                         ws.Rows[subRow].AutoFit();
 
                         // 行高
@@ -4459,11 +4466,15 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                             FormatFreeStyle(ws, "A", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Center, true, "AH", pMultipleBorders: MultipleBorders.None, pBorderStyle: GemBox.Spreadsheet.LineStyle.None);
                             FormatFreeStyle(ws, "E", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Center, false, "", true, 4, 8, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
-                            FormatFreeStyle(ws, "J", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Left, false, "", true, 9, 31, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
+                            FormatFreeStyle(ws, "J", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Left, false, "", true, 9, 26, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
+                            FormatFreeStyle(ws, "AB", subRow, Color.White, Color.White, _bodyContentForground, _contentFontSize, HorizontalAlignmentStyle.Center, false, "", true, 27, 32, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
 
                             ws.Rows[subRow].Cells["E"].Value = item.wDate?.ToString("yyyy-MM-dd");
                             ws.Rows[subRow].Cells["J"].Value = item.wRemark.Trim();
                             ws.Rows[subRow].Cells["J"].Style.WrapText = true;
+                            ws.Rows[subRow].Cells["AB"].Value = item.wFollowedUsr;
+                          
+                            //item.wFollowedUsr
                             ws.Rows[subRow].AutoFit();
 
                             // 行高
@@ -4587,6 +4598,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _row = _printExpDtlResult(_ws, _stayTitle, _stayColor, _contentHeiht, _row, pGetRptMDV4ExpRecordLst, "STAY");
             _row++;
             // 行
+
             _row = _printExpDtlResult(_ws, _tranTitle, _tranColor, _contentHeiht, _row, pGetRptMDV4ExpRecordLst, "TRAVEL");
             _row++;
             // 購
