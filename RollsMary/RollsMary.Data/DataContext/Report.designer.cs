@@ -3306,13 +3306,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<GetRptMDV4CorpEventLstResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDV4ForeignTourLst")]
-		public ISingleResult<GetRptMDV4ForeignTourLstResult> GetRptMDV4ForeignTourLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
-			return ((ISingleResult<GetRptMDV4ForeignTourLstResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentExpenses")]
 		public ISingleResult<SUNCRM_GetAgentExpensesResult> SUNCRM_GetAgentExpenses([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
@@ -3451,6 +3444,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pYearMth, pShowDiffRateList, pShowDiffCommProblemList, pRateCheckList, pLineGrp, pLocationGrp, pIsTryRun, pIsShowResultInOneGrid);
 			return ((ISingleResult<spqCheckMthEndCommBalResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDV4ForeignTourLst")]
+		public ISingleResult<GetRptMDV4ForeignTourLstResult> GetRptMDV4ForeignTourLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetRptMDV4ForeignTourLstResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -182652,68 +182652,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 	}
 	
-	public partial class GetRptMDV4ForeignTourLstResult
-	{
-		
-		private System.DateTime _wStartDate;
-		
-		private string _wGameSiteCName;
-		
-		private string _wTourTypeCName;
-		
-		public GetRptMDV4ForeignTourLstResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStartDate", DbType="Date NOT NULL")]
-		public System.DateTime wStartDate
-		{
-			get
-			{
-				return this._wStartDate;
-			}
-			set
-			{
-				if ((this._wStartDate != value))
-				{
-					this._wStartDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGameSiteCName", DbType="NVarChar(50)")]
-		public string wGameSiteCName
-		{
-			get
-			{
-				return this._wGameSiteCName;
-			}
-			set
-			{
-				if ((this._wGameSiteCName != value))
-				{
-					this._wGameSiteCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTourTypeCName", DbType="NVarChar(3) NOT NULL", CanBeNull=false)]
-		public string wTourTypeCName
-		{
-			get
-			{
-				return this._wTourTypeCName;
-			}
-			set
-			{
-				if ((this._wTourTypeCName != value))
-				{
-					this._wTourTypeCName = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SUNCRM_GetAgentExpensesResult
 	{
 		
@@ -190573,6 +190511,86 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wPlayTypeName != value))
 				{
 					this._wPlayTypeName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptMDV4ForeignTourLstResult
+	{
+		
+		private System.DateTime _wStartDate;
+		
+		private string _wGameSiteCName;
+		
+		private string _wTourTypeCName;
+		
+		private System.Nullable<decimal> _wCapitalAmt;
+		
+		public GetRptMDV4ForeignTourLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStartDate", DbType="Date NOT NULL")]
+		public System.DateTime wStartDate
+		{
+			get
+			{
+				return this._wStartDate;
+			}
+			set
+			{
+				if ((this._wStartDate != value))
+				{
+					this._wStartDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGameSiteCName", DbType="NVarChar(50)")]
+		public string wGameSiteCName
+		{
+			get
+			{
+				return this._wGameSiteCName;
+			}
+			set
+			{
+				if ((this._wGameSiteCName != value))
+				{
+					this._wGameSiteCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTourTypeCName", DbType="NVarChar(3) NOT NULL", CanBeNull=false)]
+		public string wTourTypeCName
+		{
+			get
+			{
+				return this._wTourTypeCName;
+			}
+			set
+			{
+				if ((this._wTourTypeCName != value))
+				{
+					this._wTourTypeCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalAmt", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wCapitalAmt
+		{
+			get
+			{
+				return this._wCapitalAmt;
+			}
+			set
+			{
+				if ((this._wCapitalAmt != value))
+				{
+					this._wCapitalAmt = value;
 				}
 			}
 		}
