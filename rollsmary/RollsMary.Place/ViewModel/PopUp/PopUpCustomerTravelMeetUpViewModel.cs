@@ -1008,7 +1008,12 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 serviceTouchInvisible = false;
                 CommunicationInvisible = false;
                 CommunicationVisible = true;
-                IsNickNameEnabled = true;
+                if (_AuthIdentityKey == "AGENT" || _AuthIdentityKey == "MDBOSS") {
+                    IsNickNameEnabled = true;
+
+                } else {
+                    IsNickNameEnabled = false;
+                }
                 isMeetUpAgentTypeEnalbed = true;
                  SwitchedCommStr = string.Empty;
             } else {
@@ -1019,7 +1024,12 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 serviceTouchInvisible = false;
                 CommunicationInvisible = false;
                 CommunicationVisible = true;
-                IsNickNameEnabled = true;
+                if (_AuthIdentityKey == "AGENT" || _AuthIdentityKey == "MDBOSS") {
+                    IsNickNameEnabled = true;
+
+                } else {
+                    IsNickNameEnabled = false;
+                }
                 isMeetUpAgentTypeEnalbed = true;
                 MeetUpReasonCBStr = string.Empty;
 
