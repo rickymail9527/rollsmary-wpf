@@ -516,12 +516,12 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             if (AgentExtResult_ORG != null) {
-                if (AgentDtlResult.wNationality == "CHN" && !string.IsNullOrEmpty(AgentExtResult_ORG.wProvinceCode) && string.IsNullOrEmpty(UcNationVM.EnteredProvince.wCountryCode)) {
+                if (UcNationVM.EnteredCountry.wCountryCode == "CHN" && !string.IsNullOrEmpty(AgentExtResult_ORG.wProvinceCode) && string.IsNullOrEmpty(UcNationVM.EnteredProvince.wCountryCode)) {
                     ShowMessage(DialogType.Error, Lang.msgAgent_Province_Error);
                     return false;
                 }
             } else {
-                if (AgentDtlResult.wNationality == "CHN" && string.IsNullOrEmpty(UcNationVM.EnteredProvince.wCountryCode)) {
+                if (UcNationVM.EnteredCountry.wCountryCode == "CHN" && string.IsNullOrEmpty(UcNationVM.EnteredProvince.wCountryCode)) {
                     ShowMessage(DialogType.Error, Lang.msgAgent_Province_Error);
                     return false;
                 }
