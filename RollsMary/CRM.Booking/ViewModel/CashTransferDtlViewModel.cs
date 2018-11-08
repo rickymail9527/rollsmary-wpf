@@ -1128,6 +1128,7 @@ namespace CRM.Booking.ViewModel {
                         if (!_u.msg.Equals("OK")) {
                             ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Cash Transfer Delete", _rp.msg));
                         } else {
+                            Set_CommandEnable(CommandLst.DelCommand, this.CanDelete && CashTransferResultData.wCashTransferStatus != "DL");
                             ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);
                         }
                     }
