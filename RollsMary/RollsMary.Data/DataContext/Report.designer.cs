@@ -3306,13 +3306,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<GetRptMDV4CorpEventLstResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDV4ForeignTourLst")]
-		public ISingleResult<GetRptMDV4ForeignTourLstResult> GetRptMDV4ForeignTourLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
-			return ((ISingleResult<GetRptMDV4ForeignTourLstResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentExpenses")]
 		public ISingleResult<SUNCRM_GetAgentExpensesResult> SUNCRM_GetAgentExpenses([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
@@ -3397,13 +3390,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<GetRptMDV4UnFinishedComplaintFollowResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDV4ExpRecordLst")]
-		public ISingleResult<GetRptMDV4ExpRecordLstResult> GetRptMDV4ExpRecordLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
-			return ((ISingleResult<GetRptMDV4ExpRecordLstResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDV4UnFinishedAdviceLst")]
 		public ISingleResult<GetRptMDV4UnFinishedAdviceLstResult> GetRptMDV4UnFinishedAdviceLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
@@ -3451,6 +3437,20 @@ namespace RollsMary.Data.DataContext.ReportContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pYearMth, pShowDiffRateList, pShowDiffCommProblemList, pRateCheckList, pLineGrp, pLocationGrp, pIsTryRun, pIsShowResultInOneGrid);
 			return ((ISingleResult<spqCheckMthEndCommBalResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDV4ForeignTourLst")]
+		public ISingleResult<GetRptMDV4ForeignTourLstResult> GetRptMDV4ForeignTourLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetRptMDV4ForeignTourLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDV4ExpRecordLst")]
+		public ISingleResult<GetRptMDV4ExpRecordLstResult> GetRptMDV4ExpRecordLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetRptMDV4ExpRecordLstResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -182652,68 +182652,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 	}
 	
-	public partial class GetRptMDV4ForeignTourLstResult
-	{
-		
-		private System.DateTime _wStartDate;
-		
-		private string _wGameSiteCName;
-		
-		private string _wTourTypeCName;
-		
-		public GetRptMDV4ForeignTourLstResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStartDate", DbType="Date NOT NULL")]
-		public System.DateTime wStartDate
-		{
-			get
-			{
-				return this._wStartDate;
-			}
-			set
-			{
-				if ((this._wStartDate != value))
-				{
-					this._wStartDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGameSiteCName", DbType="NVarChar(50)")]
-		public string wGameSiteCName
-		{
-			get
-			{
-				return this._wGameSiteCName;
-			}
-			set
-			{
-				if ((this._wGameSiteCName != value))
-				{
-					this._wGameSiteCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTourTypeCName", DbType="NVarChar(3) NOT NULL", CanBeNull=false)]
-		public string wTourTypeCName
-		{
-			get
-			{
-				return this._wTourTypeCName;
-			}
-			set
-			{
-				if ((this._wTourTypeCName != value))
-				{
-					this._wTourTypeCName = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SUNCRM_GetAgentExpensesResult
 	{
 		
@@ -187328,68 +187266,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 	}
 	
-	public partial class GetRptMDV4ExpRecordLstResult
-	{
-		
-		private System.Nullable<System.DateTime> _wDate;
-		
-		private string _wRemark;
-		
-		private string _wExpCategory;
-		
-		public GetRptMDV4ExpRecordLstResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wDate
-		{
-			get
-			{
-				return this._wDate;
-			}
-			set
-			{
-				if ((this._wDate != value))
-				{
-					this._wDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(500)")]
-		public string wRemark
-		{
-			get
-			{
-				return this._wRemark;
-			}
-			set
-			{
-				if ((this._wRemark != value))
-				{
-					this._wRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpCategory", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
-		public string wExpCategory
-		{
-			get
-			{
-				return this._wExpCategory;
-			}
-			set
-			{
-				if ((this._wExpCategory != value))
-				{
-					this._wExpCategory = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetRptMDV4UnFinishedAdviceLstResult
 	{
 		
@@ -190573,6 +190449,166 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wPlayTypeName != value))
 				{
 					this._wPlayTypeName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptMDV4ForeignTourLstResult
+	{
+		
+		private System.DateTime _wStartDate;
+		
+		private string _wGameSiteCName;
+		
+		private string _wTourTypeCName;
+		
+		private System.Nullable<decimal> _wCapitalAmt;
+		
+		public GetRptMDV4ForeignTourLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStartDate", DbType="Date NOT NULL")]
+		public System.DateTime wStartDate
+		{
+			get
+			{
+				return this._wStartDate;
+			}
+			set
+			{
+				if ((this._wStartDate != value))
+				{
+					this._wStartDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGameSiteCName", DbType="NVarChar(50)")]
+		public string wGameSiteCName
+		{
+			get
+			{
+				return this._wGameSiteCName;
+			}
+			set
+			{
+				if ((this._wGameSiteCName != value))
+				{
+					this._wGameSiteCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTourTypeCName", DbType="NVarChar(3) NOT NULL", CanBeNull=false)]
+		public string wTourTypeCName
+		{
+			get
+			{
+				return this._wTourTypeCName;
+			}
+			set
+			{
+				if ((this._wTourTypeCName != value))
+				{
+					this._wTourTypeCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalAmt", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wCapitalAmt
+		{
+			get
+			{
+				return this._wCapitalAmt;
+			}
+			set
+			{
+				if ((this._wCapitalAmt != value))
+				{
+					this._wCapitalAmt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptMDV4ExpRecordLstResult
+	{
+		
+		private System.Nullable<System.DateTime> _wDate;
+		
+		private string _wRemark;
+		
+		private string _wExpCategory;
+		
+		private string _wFollowedUsr;
+		
+		public GetRptMDV4ExpRecordLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wDate
+		{
+			get
+			{
+				return this._wDate;
+			}
+			set
+			{
+				if ((this._wDate != value))
+				{
+					this._wDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(4000)")]
+		public string wRemark
+		{
+			get
+			{
+				return this._wRemark;
+			}
+			set
+			{
+				if ((this._wRemark != value))
+				{
+					this._wRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpCategory", DbType="VarChar(50)")]
+		public string wExpCategory
+		{
+			get
+			{
+				return this._wExpCategory;
+			}
+			set
+			{
+				if ((this._wExpCategory != value))
+				{
+					this._wExpCategory = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowedUsr", DbType="NVarChar(30)")]
+		public string wFollowedUsr
+		{
+			get
+			{
+				return this._wFollowedUsr;
+			}
+			set
+			{
+				if ((this._wFollowedUsr != value))
+				{
+					this._wFollowedUsr = value;
 				}
 			}
 		}
