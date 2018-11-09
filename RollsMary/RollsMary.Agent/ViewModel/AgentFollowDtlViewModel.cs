@@ -306,6 +306,7 @@ namespace RollsMary.Agent.ViewModel {
                         UcAgentCodeVM.wIsEnabled = true;
                         EnableDepartmentLst = true;
                         DeptRid = LoginInfo.wDeptRid ?? 0;
+                        wDepartmentCode = LoginInfo.wDept;
                         break;
                 }
                 base.Preload();
