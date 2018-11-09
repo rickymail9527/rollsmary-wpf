@@ -1301,15 +1301,15 @@ namespace CRM.Share.ViewModel.UserControls {
 
         #region Event
 
-        private async void UcAgentVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+        private void UcAgentVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             if (e.PropertyName == "AgentData") {
                 if (sender != null) {
                     this.IsBusy2 = true;
 
                     if (UcAgentVM.AgentData?.wAgentCodeIn != null) {
                         wAccountRequested = UcAgentVM.AgentData.wAgentCodeIn;
-
-                        AccountRequestAgentLst = await Task.Factory.StartNew(() => __repository.GetAgentAuthList_AgentCode(new GetAgentAuthList_AgentCode_ShareRt() { pAgentCode = UcAgentVM.AgentData.wAgentCodeIn, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp }));
+                        // 此處不能用異步處理，否則如果Get使用戶口比較慢，扣數戶口比較快的時候，使用戶口會把扣數戶口覆蓋掉
+                        AccountRequestAgentLst = __repository.GetAgentAuthList_AgentCode(new GetAgentAuthList_AgentCode_ShareRt() { pAgentCode = UcAgentVM.AgentData.wAgentCodeIn, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                         if (AccountRequestAgentLst.msg == "OK") {
                             //Get the account owner
                             var accountOwner = AccountRequestAgentLst.wLst.FirstOrDefault(item => item.wAuthIdentity == AUTH_IDENTITY.OWNER);
@@ -1424,14 +1424,15 @@ namespace CRM.Share.ViewModel.UserControls {
             }
         }
 
-        private async void UcAgentVM1_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private void UcAgentVM1_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "AgentData") {
                 if (sender != null) {
                     if (UcAgentVM1.AgentData != null && UcAgentVM1.AgentData.wAgentCodeIn != null) {
                         IsEnableClientReqDetail = true;
                         wDebitAccount = UcAgentVM1.AgentData.wAgentCodeIn;
                         wDebitAccountName = UcAgentVM1.AgentData.wCName;
-                        DebitAccountRequestLst = await Task.Factory.StartNew(() => __repository.GetAgentAuthList_AgentCode(new GetAgentAuthList_AgentCode_ShareRt() { pAgentCode = UcAgentVM1.AgentData.wAgentCodeIn, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp }));
+                        // 此處不能用異步處理，否則如果Get使用戶口比較慢，扣數戶口比較快的時候，使用戶口會把扣數戶口覆蓋掉
+                        DebitAccountRequestLst = __repository.GetAgentAuthList_AgentCode(new GetAgentAuthList_AgentCode_ShareRt() { pAgentCode = UcAgentVM1.AgentData.wAgentCodeIn, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                         if (DebitAccountRequestLst.msg.Equals("OK") && DebitAccountRequestLst.wRecordCount > 0) {
                             GetAgentAuthList_ByAgentCodeInResult accountOwner = DebitAccountRequestLst.wLst.Where(obj => obj.wAuthIdentity == AUTH_IDENTITY.OWNER).FirstOrDefault();
                             string accountOwnerName = (accountOwner != null && !string.IsNullOrWhiteSpace(accountOwner.wCName)) ? accountOwner.wCName : string.Empty;
