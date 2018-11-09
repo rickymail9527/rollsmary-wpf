@@ -821,6 +821,18 @@ namespace RollsMary.Data.Infos.VIP {
                                 wStatus = pRt.pStatus
                             };
 
+                            if (DepositMode) {
+                                TipsTran.wRefNo = pRt.pRefInvoiceNo;
+                                TipsTran.wCurrCode = pRt.pRefCurrencyCode;
+                                TipsTran.wAmount = pRt.pRefAmount;
+                                TipsTran.wRemark = pRt.pDepositorRemark;
+                                TipsTran.wTranDateTime = DateTime.Now;
+                                TipsTran.wTranBy = pRt.pDepositorUsrId;
+                                TipsTran.wUpdBy = pRt.pUpdUsrId;
+                                TipsTran.wUpdDt = DateTime.Now;
+                                TipsTran.wStatus = pRt.pStatus;
+                            }
+
                             //insert TipsTran table
                             TipsTranLst.Add(TipsTran);
                             _pXMLStr = Transform.ToXML(TipsTranLst).InnerXml;

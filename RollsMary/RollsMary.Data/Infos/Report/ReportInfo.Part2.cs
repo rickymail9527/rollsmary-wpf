@@ -2108,7 +2108,6 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-
         public List<GetRptSettleTranIOUSpecialCommResult> GetRptSettleTranIOUSpecialComm(string pYearMth, string pAgentCodeIn, string pTryRunMode) {
             try {
                 List<GetRptSettleTranIOUSpecialCommResult> _return = null;

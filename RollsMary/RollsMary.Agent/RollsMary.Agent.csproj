@@ -172,6 +172,7 @@
     <Compile Include="Model\PopupAgentListModel.cs" />
     <Compile Include="Model\PopupDLAgentExpCreditListModel.cs" />
     <Compile Include="Model\PopupEmptyMemberCardModel.cs" />
+    <Compile Include="Model\SMSTelNoModel.cs" />
     <Compile Include="Service References\AgentService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

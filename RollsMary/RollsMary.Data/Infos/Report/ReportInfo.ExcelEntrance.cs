@@ -1427,14 +1427,11 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptAgentSpecialCreate(__valCollect);
                     break;
                 #endregion
-
                 #region 業績歸屬報表
                 case "MDCOMMFOLLOWRPT": //業績歸屬報表
                     _rpt = new ExRptMDCOMMRpt(__valCollect);
                     break;
                 #endregion
-
-
 
                 #region MD 批額轉碼倍數報表
                 case "KPIMDCREDITROLLINGRATIORPT": //MD 批額轉碼倍數報表
