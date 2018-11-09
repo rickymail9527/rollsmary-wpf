@@ -2515,7 +2515,7 @@ namespace CRM.Inventory.ViewModel {
                 return false;
             }
             //提貨數量不能為0 
-            if (SelectedSalesType == "PICKUP" && StockSalesDtlLst?.Count(obj => obj.wConfirmQty <= 0) > 0) {
+            if (SelectedSalesType == "PICKUP" && StockSalesDtlLst?.Count(obj => obj.wQty <= 0) > 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgErrMinLargerThanMax, string.Concat(Lang.wItemQuantity), 0));
                 return false;
             }
