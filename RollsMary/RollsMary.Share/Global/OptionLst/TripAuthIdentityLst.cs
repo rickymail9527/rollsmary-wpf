@@ -13,7 +13,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "AGENT", Title = Lang.global_AuthIdentityOWNER });
             __lst.Add(new Option() { Key = "BOSS", Title = Lang.global_AuthIdentityBOSS });
             __lst.Add(new Option() { Key = "MDBOSS", Title = Lang.txtMDBoss });
-
+            __lst.Add(new Option() { Key = "CLIENT", Title = Lang.AuthIdentityCLIENT });
         }
 
         public static List<Option> Options { get { return __lst; } }

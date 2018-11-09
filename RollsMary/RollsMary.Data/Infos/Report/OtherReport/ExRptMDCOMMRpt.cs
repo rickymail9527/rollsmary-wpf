@@ -47,10 +47,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     _ws.Cells["A" + currentRowStr].Value = rec.wTeamName;
                     _ws.Cells["B" + currentRowStr].Value = rec.wUsrName;
                     _ws.Cells["C" + currentRowStr].Value = rec.wUsrId;
-                    _ws.Cells["D" + currentRowStr].Value = rec.wAgentCode_Display;
-                    _ws.Cells["E" + currentRowStr].Value = rec.wAgentName;
-                    _ws.Cells["F" + currentRowStr].Value = rec.wStatus;
-                    _ws.Cells["G" + currentRowStr].Value = rec.wIsComm;
+                    _ws.Cells["D" + currentRowStr].Value = rec.wAgentCodeIn;
+                    _ws.Cells["E" + currentRowStr].Value = rec.wAgentCode_Display;
+                    _ws.Cells["F" + currentRowStr].Value = rec.wAgentName;
+                    _ws.Cells["G" + currentRowStr].Value = rec.wStatus;
+                    _ws.Cells["H" + currentRowStr].Value = rec.wIsComm;
 
                     currentRow++;
                     currentRowStr = currentRow.ToString();
