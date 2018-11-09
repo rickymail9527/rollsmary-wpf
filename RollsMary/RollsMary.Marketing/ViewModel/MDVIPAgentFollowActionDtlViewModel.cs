@@ -403,9 +403,9 @@ namespace RollsMary.Marketing.ViewModel {
                 }
 
                 //LoadTeamList();
-                LoadTeamMemberListAndMovementDtlAsync();
+                LoadTeamMemberListAndMovementDtl();
                 LoadTeamOptionList();
-
+                LoadTeamList();
             }
 
             base.Preload();
@@ -553,6 +553,19 @@ namespace RollsMary.Marketing.ViewModel {
             MDAgentFollowMovementDtPagePvList = null;
             int _startIndex = (UcPagerVM.PageNum - 1) * UcPagerVM.PageSize;
             int _endIndex = (UcPagerVM.PageNum) * UcPagerVM.PageSize - 1;
+
+            MDAgentFollowMovementDtPageList.Where(m => m.wAction == 'I').ToList().ForEach(e => {
+                e.wImportTeamName = TeamLst.Where(m => m.RowID == e.wTeamRid).Select(s => s.wName).FirstOrDefault() ?? "";
+                e.wImportUsrId = __AllTeamMemberList.Where(m => m.wUsrRID == e.wUsrRid).Select(s => s.wUsrId).FirstOrDefault() ?? "";
+            }
+                    );
+
+            MDAgentFollowMovementDtPageList.Where(m => m.wAction == 'U' || m.wAction == 'D').ToList().ForEach(e => {
+                e.wImportTeamName = TeamLst.Where(m => m.RowID == e.wTeamRid_org).Select(s => s.wName).FirstOrDefault() ?? "";
+                e.wImportUsrId = __AllTeamMemberList.Where(m => m.wUsrRID == e.wUsrRid_org).Select(s => s.wUsrId).FirstOrDefault() ?? "";
+            }
+            );
+
             MDAgentFollowMovementDtPagePvList = new DataList<GetMDAgentFollowMovementDtlResult>(MDAgentFollowMovementDtPageList.Where(s => s.wIndex_z >= _startIndex && s.wIndex_z <= _endIndex));
         }
 
@@ -971,11 +984,11 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
 
-        private async void LoadTeamMemberListAndMovementDtlAsync() {
+        private void LoadTeamMemberListAndMovementDtl() {
 
             try {
                 GetTeamMemberList_MarketingRt _rt = new GetTeamMemberList_MarketingRt() { pTeamRid = 0 };
-                GetTeamMemberList_MarketingRp _rp = await _repository.GetTeamMemberList_MarketingAsync(_rt);
+                GetTeamMemberList_MarketingRp _rp = _repository.GetTeamMemberList_Marketing(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
                         __AllTeamMemberList = _rp.wLst.ToList();
@@ -1309,6 +1322,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         private bool CheckSameData() {
             bool b = true;
+            string[] delActionCode = new string[] { "DELGRP", "DELALLMEM", "DELMEM" };
 
             //1.同一戶口,同一跟進級別, 不能有相同的跟員工
             List<GetMDAgentFollowMovementDtlResult> _Lst = (from o in MDAgentFollowMovementDtlAllList
@@ -1329,7 +1343,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             //2.同一戶口,同一跟進級別, 只有一個主跟進
             _Lst = (from o in MDAgentFollowMovementDtlAllList
-                    where (o.wTeamRid != null || o.wTeamRid > 0) && o.wIsMainInCharge == 'Y' && !string.IsNullOrEmpty(o.wAgentCodeIn)
+                    where (o.wTeamRid != null || o.wTeamRid > 0) && o.wIsMainInCharge == 'Y' && !string.IsNullOrEmpty(o.wAgentCodeIn) && !delActionCode.Contains(o.wActionCode)
                     group o by new { o.wAgentCodeIn, o.wTeamRid, o.wIsMainInCharge } into g
                     select new GetMDAgentFollowMovementDtlResult {
                         wAgentCodeIn = g.Key.wAgentCodeIn,
@@ -1353,7 +1367,7 @@ namespace RollsMary.Marketing.ViewModel {
             }
             InitControl();
             LoadMDAgentFollowMovementData();
-            LoadTeamMemberListAndMovementDtlAsync();
+            LoadTeamMemberListAndMovementDtl();
             //LoadTeamList();
 
         }
