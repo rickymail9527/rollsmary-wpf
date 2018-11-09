@@ -58,6 +58,16 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private string __wDepartmentCode;
+        public string wDepartmentCode {
+            get { return __wDepartmentCode; }
+            set {
+                Set(() => wDepartmentCode, ref __wDepartmentCode, value);
+
+            }
+        }
+
+
         private long __DeptRid = 0;
         public long DeptRid {
             get { return __DeptRid; }
@@ -283,6 +293,7 @@ namespace RollsMary.Agent.ViewModel {
                         UcAgentCodeVM.wAgentCodeIn = AgentFollowData.wAgentCodeIn;
                         UcAgentCodeVM.wIsEnabled = false;
                         EnableDepartmentLst = false;
+                        wDepartmentCode = AgentFollowData.wDepartmentCode;
 
                         UcCopyDepartmentVM.wDepartmentRid = DeptRid;
                         //LoadData();
@@ -295,6 +306,7 @@ namespace RollsMary.Agent.ViewModel {
                         UcAgentCodeVM.wIsEnabled = true;
                         EnableDepartmentLst = true;
                         DeptRid = LoginInfo.wDeptRid ?? 0;
+                        wDepartmentCode = LoginInfo.wDept;
                         break;
                 }
                 base.Preload();
@@ -638,7 +650,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private void SelectMainInCharge(object pRecord) {
             var _r = pRecord as GetAgentFollowDtlResult;
-        
+
             if (AgentFollowDtlListFinal.Where(a => a.wIsMainInCharge == 'Y' && a.wAgentFollowRid == _r.wAgentFollowRid).Count() > 1) {
                 AgentFollowDtlListFinal.Where(a => a.wIsMainInCharge == 'Y' && a.wAgentFollowRid == _r.wAgentFollowRid).ToList().ForEach(s => { s.wIsMainInCharge = 'N'; s.RecordState = 'U'; });
                 _r.wIsMainInCharge = 'Y';
@@ -646,10 +658,10 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             AgentFollowDtlListFinal.Where(_dtl => _dtl.wAgentFollowRid == _r.wAgentFollowRid && _dtl.wUsrRid == _r.wUsrRid && _dtl.RowID > 0)
-                .ToList().ForEach(s => {s.wIsMainInCharge = _r.wIsMainInCharge; s.RecordState = 'U';});
+                .ToList().ForEach(s => { s.wIsMainInCharge = _r.wIsMainInCharge; s.RecordState = 'U'; });
 
             AgentFollowDtlListFinal.Where(_dtl => _dtl.wAgentFollowRid == _r.wAgentFollowRid && _dtl.wUsrRid == _r.wUsrRid && _dtl.RowID <= 0)
-            .ToList().ForEach(s => {s.wIsMainInCharge = _r.wIsMainInCharge; s.RecordState = 'I';});
+            .ToList().ForEach(s => { s.wIsMainInCharge = _r.wIsMainInCharge; s.RecordState = 'I'; });
 
 
             AgentFollowDtlListFinal.Where(_dtl => _dtl.wAgentFollowRid == _r.wAgentFollowRid && _dtl.wUsrRid != _r.wUsrRid && _dtl.wIsMainInCharge == 'Y' && _dtl.RowID <= 0)
@@ -665,7 +677,7 @@ namespace RollsMary.Agent.ViewModel {
             AgentFollowDtlList.Where(_dtl => _dtl.wAgentFollowRid == _r.wAgentFollowRid && _dtl.wUsrRid != _r.wUsrRid && _dtl.wIsMainInCharge == 'Y' && _dtl.RowID <= 0)
                 .ToList().ForEach(s => { s.wIsMainInCharge = 'N'; s.RecordState = 'I'; });
 
-           
+
         }
 
 
@@ -896,7 +908,7 @@ namespace RollsMary.Agent.ViewModel {
 
             var _list = (GetAgentFollowDtlResult)obj;
 
-            if (DeptRid == 22) {
+            if (wDepartmentCode == "DEVELOP") {
                 //市場拓展部 
                 AgentFollowDtlListFinal.Where(_dtl => _dtl.wIsComm == 'Y').ToList().ForEach(s => {
                     s.wIsComm = 'N';
@@ -907,7 +919,7 @@ namespace RollsMary.Agent.ViewModel {
                     s.RecordState = 'U';
                 });
                 _list.wIsComm = _list.wIsComm == 'Y' ? 'N' : 'Y';
-                    _list.RecordState = 'U';
+                _list.RecordState = 'U';
                 AgentFollowDtlListFinal.Where(_dtl => _dtl.wUsrRid == _list.wUsrRid).ToList().ForEach(s => { s.wIsComm = _list.wIsComm; });
             } else {
                 AgentFollowDtlListFinal.Where(_dtl => _dtl.wIsComm == 'Y' && _dtl.wAgentFollowRid == _list.wAgentFollowRid).ToList().ForEach(s => {

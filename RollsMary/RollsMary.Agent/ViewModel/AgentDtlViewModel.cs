@@ -1300,16 +1300,16 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-    
+
         private List<SMSTelModel> __UsrSMSTel_ByUser_Display;
-    
+
         public List<SMSTelModel> UsrSMSTel_ByUser_Display {
             get { return __UsrSMSTel_ByUser_Display; }
             set {
                 Set(() => UsrSMSTel_ByUser_Display, ref __UsrSMSTel_ByUser_Display, value);
             }
         }
-        
+
         private DataList<GetUsrSMSTel_ByUserResult> __OrgUsrSMSTel_ByUser;
 
         public DataList<GetUsrSMSTel_ByUserResult> OrgUsrSMSTel_ByUser {
@@ -3136,7 +3136,7 @@ namespace RollsMary.Agent.ViewModel {
 
                 UsrSMSTel_ByUser = new DataList<GetUsrSMSTel_ByUserResult>();
                 UsrSMSTel_ByUser_Display = new List<SMSTelModel>();
-              
+
 
                 UcTelVM.TelData = new ObservableCollection<dynamic>(UsrSMSTel_ByUser_Display);
 
@@ -3291,11 +3291,11 @@ namespace RollsMary.Agent.ViewModel {
                 OrgUsrSMSTel_ByUser = new DataList<GetUsrSMSTel_ByUserResult>(_rp.wLst.Where(w => w.wSMSGrp.StartsWith("SMS_")).ToList());
 
                 UsrSMSTel_ByUser_Display = new List<SMSTelModel>();
-             
+
                 foreach (var item in UsrSMSTel_ByUser) {
                     var _DisplayData = UsrSMSTel_ByUser_Display.Where(q => q.wTel == item.wTel);
                     if (!_DisplayData.Any()) {
-                        Console.WriteLine (item.wTel.ToString());
+                        Console.WriteLine(item.wTel.ToString());
                         UsrSMSTel_ByUser_Display.Add(new SMSTelModel() { wTel = item.wTel, wDialCode = item.wDialCode, wCountryCode = item.wCountryCode });
                     }
 
@@ -4549,19 +4549,19 @@ namespace RollsMary.Agent.ViewModel {
 
                             foreach (SMSTelModel model in __TelData) {
                                 if (model.SMS_GRP_ACCOUNT == 'A') {
-                                    oldTelNoModel.wTelSMS_Account += (oldTelNoModel.wTelSMS_Account.Length > 0 ? "," : "")+ "+" + model.wDialCode + model.wTel;
+                                    oldTelNoModel.wTelSMS_Account += (oldTelNoModel.wTelSMS_Account.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
                                 }
                                 if (model.SMS_GRP_IOU == 'A') {
                                     oldTelNoModel.wTelSMS_IOU += (oldTelNoModel.wTelSMS_IOU.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
                                 }
                                 if (model.SMS_GRP_ROLLING == 'A') {
-                                    oldTelNoModel.wTelSMS_ROLLING+= (oldTelNoModel.wTelSMS_ROLLING.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                                    oldTelNoModel.wTelSMS_ROLLING += (oldTelNoModel.wTelSMS_ROLLING.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
                                 }
                                 if (model.SMS_GRP_COMMISSION == 'A') {
                                     oldTelNoModel.wTelSMS_COMMISSION += (oldTelNoModel.wTelSMS_COMMISSION.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
                                 }
                                 if (model.SMS_GRP_STORE == 'A') {
-                                    oldTelNoModel.wTelSMS_STORE+= (oldTelNoModel.wTelSMS_STORE.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                                    oldTelNoModel.wTelSMS_STORE += (oldTelNoModel.wTelSMS_STORE.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
                                 }
                                 if (model.SMS_GRP_EXPENSE == 'A') {
                                     oldTelNoModel.wTelSMS_EXPENSE += (oldTelNoModel.wTelSMS_EXPENSE.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
@@ -4575,9 +4575,9 @@ namespace RollsMary.Agent.ViewModel {
                                 if (model.SMS_GRP_OTHER == 'A') {
                                     oldTelNoModel.wTelSMS_OTHER += (oldTelNoModel.wTelSMS_OTHER.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
                                 }
-                 
+
                             }
-                          
+
                             foreach (SMSTelModel model in UsrSMSTel_ByUser_Display) {
                                 if (model.SMS_GRP_ACCOUNT == 'A') {
                                     newTelNoModel.wTelSMS_Account += (newTelNoModel.wTelSMS_Account.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
@@ -4607,9 +4607,9 @@ namespace RollsMary.Agent.ViewModel {
                                     newTelNoModel.wTelSMS_OTHER += (newTelNoModel.wTelSMS_OTHER.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
                                 }
                             }
-                                                  
-                       
-                      
+
+
+
                             if (CompareIsTelChange(_oldAgent.wTel, _newAgent.wTel)) {
                                 _contentChangeStr += "<wtxtAgentTel> \r\n<wtxtFr> " + _oldAgent.wTel + " <wtxtChangeTo> " + _newAgent.wTel + Environment.NewLine;
                             }
@@ -4618,9 +4618,9 @@ namespace RollsMary.Agent.ViewModel {
                             }
 
 
-                         
+
                             if (CompareIsTelChange(oldTelNoModel.wTelSMS_Account, newTelNoModel.wTelSMS_Account)) {
-                                _contentChangeStr += "戶口號碼 \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_Account + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_Account + Environment.NewLine;
+                                _contentChangeStr += "<wtxtAgentTelSMS_Account> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_Account + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_Account + Environment.NewLine;
                             }
 
                             if (CompareIsTelChange(oldTelNoModel.wTelSMS_IOU, newTelNoModel.wTelSMS_IOU)) {
@@ -4631,24 +4631,24 @@ namespace RollsMary.Agent.ViewModel {
                             }
 
                             if (CompareIsTelChange(oldTelNoModel.wTelSMS_COMMISSION, newTelNoModel.wTelSMS_COMMISSION)) {
-                                _contentChangeStr += "佣金號碼 \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_COMMISSION + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_COMMISSION + Environment.NewLine;
+                                _contentChangeStr += "<wtxtAgentTelSMS_Commission> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_COMMISSION + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_COMMISSION + Environment.NewLine;
                             }
                             if (CompareIsTelChange(oldTelNoModel.wTelSMS_STORE, newTelNoModel.wTelSMS_STORE)) {
-                                _contentChangeStr += "存取號碼 \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_STORE + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_STORE + Environment.NewLine;
+                                _contentChangeStr += "<wtxtAgentTelSMS_Store> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_STORE + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_STORE + Environment.NewLine;
                             }
 
                             if (CompareIsTelChange(oldTelNoModel.wTelSMS_EXPENSE, newTelNoModel.wTelSMS_EXPENSE)) {
                                 _contentChangeStr += "<wtxtAgentTelSMS_Exp> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_EXPENSE + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_EXPENSE + Environment.NewLine;
-                            }                                                  
+                            }
 
                             if (CompareIsTelChange(oldTelNoModel.wTelSMS_TELEBET, newTelNoModel.wTelSMS_TELEBET)) {
-                                _contentChangeStr += "電投號碼 \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_TELEBET + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_TELEBET + Environment.NewLine;
+                                _contentChangeStr += "<wtxtAgentTelSMS_Telebet> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_TELEBET + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_TELEBET + Environment.NewLine;
                             }
                             if (CompareIsTelChange(oldTelNoModel.wTelSMS_PROMO, newTelNoModel.wTelSMS_PROMO)) {
-                                _contentChangeStr += "推廣號碼 \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_PROMO + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_PROMO + Environment.NewLine;
+                                _contentChangeStr += "<wtxtAgentTelSMS_Promo> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_PROMO + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_PROMO + Environment.NewLine;
                             }
                             if (CompareIsTelChange(oldTelNoModel.wTelSMS_OTHER, newTelNoModel.wTelSMS_OTHER)) {
-                                _contentChangeStr += "其他號碼 \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_OTHER + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_OTHER + Environment.NewLine;
+                                _contentChangeStr += "<wtxtAgentTelSMS_Other> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_OTHER + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_OTHER + Environment.NewLine;
                             }
 
 
