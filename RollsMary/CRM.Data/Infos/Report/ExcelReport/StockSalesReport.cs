@@ -46,14 +46,30 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     int _row = 1;
 
                     foreach (var group in lst.GroupBy(item => item.wLotNo).OrderBy(group => group.Key)) {
+                        // 把同一批次，不同批量的銷售加在一起
+                        foreach (var item in group.GroupBy(item => new { item.wStockSalesRefNo, item.wWarehouseName, item.wItemName })) {
+                            var list = item.ToList();
+                            var _result = item.First();
+                            // 合併數量、總成本、總值后，只需要顯示一條，其他的過濾掉
+                            foreach (var x in item.Where(x => x != _result))
+                                x.wStatus = "DL";
+
+                            // 數量
+                            _result.wSaledQuantity = item.Sum(x => x.wSaledQuantity);
+                            // 總成本
+                            _result.wTotalCost = item.Sum(x => x.wTotalCost);
+                            // 總值
+                            _result.wTotalAmt = item.Sum(x => x.wTotalAmt);
+                        }
+
                         // 合并批次號碼单元格
-                        ws.Cells.GetSubrangeAbsolute(_row, 1, _row + group.Count() - 1, 1).Merged = true;
+                        ws.Cells.GetSubrangeAbsolute(_row, 1, _row + group.Where(item => item.wStatus != "DL").Count() - 1, 1).Merged = true;
                         // 批次號碼
                         ws.Cells[_row, 1].Value = group.Key;
                         ws.Cells[_row, 1].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
                         ws.Cells[_row, 1].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
 
-                        foreach (var item in group.OrderBy(item => item.wStockSalesRefNo)) {
+                        foreach (var item in group.Where(item => item.wStatus != "DL").OrderBy(item => item.wStockSalesRefNo)) {
                             // 銷售單號
                             ws.Cells[_row, 0].Value = item.wStockSalesRefNo;
                             // 出貨倉庫
