@@ -2514,6 +2514,11 @@ namespace CRM.Inventory.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wOtherReason)));
                 return false;
             }
+            //提貨數量不能為0 
+            if (SelectedSalesType == "PICKUP" && StockSalesDtlLst?.Count(obj => obj.wConfirmQty <= 0) > 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgErrMinLargerThanMax, string.Concat(Lang.wItemQuantity), 0));
+                return false;
+            }
 
             if (SelectedSalesStatus == "COMPLETE" && StockSalesResult.wSalesStatus == "OPEN") {
                 ObservableCollection<GetStockSalesDtlLstResult> temDtl = new ObservableCollection<GetStockSalesDtlLstResult>();
