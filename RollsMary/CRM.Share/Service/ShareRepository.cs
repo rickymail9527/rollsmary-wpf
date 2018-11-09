@@ -937,6 +937,12 @@ namespace CRM.Share.Service {
                 return client.GetHotelRequestNoForShare(pRt);
             }
         }
+
+        public GetPurchaseLotNoForShareRp GetPurchaseLotNoForShare(GetPurchaseLotNoForShareRt pRt) {
+            using (var client = CreateClient()) {
+                return client.GetPurchaseLotNoForShare(pRt);
+            }
+        }
         #endregion
 
         #region get static AirportList

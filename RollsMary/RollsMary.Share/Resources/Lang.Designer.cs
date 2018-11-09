@@ -11932,6 +11932,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 是否確定刪除交易？.
+        /// </summary>
+        public static string Msg_txtAskDeleteCashTransferDtl {
+            get {
+                return ResourceManager.GetString("Msg_txtAskDeleteCashTransferDtl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 業績歸屬/新業績歸屬只可選其中之一.
         /// </summary>
         public static string msg_ValidateNewIsComm {
@@ -44351,6 +44360,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 落單服務櫃台.
+        /// </summary>
+        public static string txtPurchaseServiceCounter {
+            get {
+                return ResourceManager.GetString("txtPurchaseServiceCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 效益.
         /// </summary>
         public static string txtPurpose {
@@ -53187,6 +53205,15 @@ namespace RollsMary.Share.Resources {
         public static string txtStoreSettleCard1 {
             get {
                 return ResourceManager.GetString("txtStoreSettleCard1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 現存倉庫.
+        /// </summary>
+        public static string txtStoreWarehouse {
+            get {
+                return ResourceManager.GetString("txtStoreWarehouse", resourceCulture);
             }
         }
         

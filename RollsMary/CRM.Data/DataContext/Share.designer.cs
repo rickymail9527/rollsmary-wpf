@@ -568,6 +568,13 @@ namespace CRM.Data.DataContext.ShareContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<GetAgentAuthTelByCodeInResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPurchaseLotNoForShare")]
+		public ISingleResult<GetPurchaseLotNoForShareResult> GetPurchaseLotNoForShare([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPurchaseRid)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPurchaseRid);
+			return ((ISingleResult<GetPurchaseLotNoForShareResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgentAuthListsResult
@@ -17599,6 +17606,68 @@ namespace CRM.Data.DataContext.ShareContext
 				if ((this._wSMSGrp != value))
 				{
 					this._wSMSGrp = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetPurchaseLotNoForShareResult
+	{
+		
+		private long _wPurchaseRid;
+		
+		private string _wLotNo;
+		
+		private string _wBatchNo;
+		
+		public GetPurchaseLotNoForShareResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPurchaseRid", DbType="BigInt NOT NULL")]
+		public long wPurchaseRid
+		{
+			get
+			{
+				return this._wPurchaseRid;
+			}
+			set
+			{
+				if ((this._wPurchaseRid != value))
+				{
+					this._wPurchaseRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLotNo", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wLotNo
+		{
+			get
+			{
+				return this._wLotNo;
+			}
+			set
+			{
+				if ((this._wLotNo != value))
+				{
+					this._wLotNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBatchNo", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wBatchNo
+		{
+			get
+			{
+				return this._wBatchNo;
+			}
+			set
+			{
+				if ((this._wBatchNo != value))
+				{
+					this._wBatchNo = value;
 				}
 			}
 		}

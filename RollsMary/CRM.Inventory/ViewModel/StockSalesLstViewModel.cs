@@ -44,7 +44,7 @@ namespace CRM.Inventory.ViewModel {
 
         #region private properties
         private IInventoryRepository __repository;
-        private string __warehouseKey = "";
+
         private string __refnoKey = "";
         private string __agentCodeKey = "";
         private DateTime? __fromDate;
@@ -238,7 +238,6 @@ namespace CRM.Inventory.ViewModel {
                 GetFilterResult(false);
 
                 var _filterLst = new Dictionary<string, string> {
-                    { "pWarehouseRid", __warehouseKey.IsNull("0") },
                     { "pRefNo", __refnoKey },
                     { "pAgentCodeIn", __agentCodeKey },
                     { "pDepartmentCode", __departmentKey },
@@ -247,9 +246,9 @@ namespace CRM.Inventory.ViewModel {
                     { "pPickupFromDt", __pickupFromDt?.ToString("yyyy-MM-dd HH:mm:ss") },
                     { "pPickupToDt", __pickupToDt?.ToString("yyyy-MM-dd HH:mm:ss") },
                     { "pSalesStatus", __salesStatusKey },
-                    { "pStatus", __statusKey },
                     { "pIsBorrowGoods", __borrowGoodsKey },
-                    { "pWarehouseRidXML", __warehouseRidXMLKeys?.Count > 0 ? string.Join(",", __warehouseRidXMLKeys.Select(item => item.SelectionItem)) : null }
+                    { "pStatus", __statusKey },
+                    { "pWarehouseRid", __warehouseRidXMLKeys?.Count > 0 ? string.Join(",", __warehouseRidXMLKeys.Select(item => item.SelectionItem)) : null }
                 };
 
                 var _rt = new GetStockSalesReportRt() {
@@ -374,7 +373,6 @@ namespace CRM.Inventory.ViewModel {
 
         private GetStockSalesLstRp LoadData(int pageNum, int pageSize) {
             GetStockSalesLstRt _rt = new GetStockSalesLstRt() {
-                pWarehouseRid = string.IsNullOrEmpty(__warehouseKey) ? 0 : Convert.ToInt64(__warehouseKey),
                 pRefNo = __refnoKey,
                 pAgentCodeIn = __agentCodeKey,
                 pDepartmentCode = string.IsNullOrEmpty(__departmentKey) ? "" : __departmentKey,
@@ -476,7 +474,6 @@ namespace CRM.Inventory.ViewModel {
         private void GetFilterResult(bool pIsInit) {
             __refnoKey = "";
             __agentCodeKey = "";
-            __warehouseKey = "";
             __fromDate = null;
             __toDate = null;
             __pickupFromDt = null;

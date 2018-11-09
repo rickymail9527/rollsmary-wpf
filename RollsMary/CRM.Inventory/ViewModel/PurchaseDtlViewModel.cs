@@ -2,7 +2,11 @@
 using CRM.Inventory.Provider;
 using CRM.Inventory.Service;
 using CRM.Inventory.View;
+using CRM.Share.Model;
+using CRM.Share.ShareService;
+using CRM.Share.View;
 using CRM.Share.View.Popup;
+using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
@@ -46,6 +50,11 @@ namespace CRM.Inventory.ViewModel {
             if (__ucAgentVM_GusetAccount != null) {
                 __ucAgentVM_GusetAccount.Reset();
                 __ucAgentVM_GusetAccount = null;
+            }
+
+            if (__ucTaskSheetLstVM != null) {
+                __ucTaskSheetLstVM.Cleanup();
+                __ucTaskSheetLstVM = null;
             }
 
             base.Cleanup();
@@ -114,6 +123,36 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private UcTaskSheetLstViewModel __ucTaskSheetLstVM;
+        public UcTaskSheetLstViewModel UcTaskSheetLstVM {
+            get { return __ucTaskSheetLstVM ?? (__ucTaskSheetLstVM = new UcTaskSheetLstViewModel()); }
+        }
+
+        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
+        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+            get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
+        }
+
+        private ObservableCollection<Option> __serviceCounterLst;
+        public ObservableCollection<Option> ServiceCounterLst {
+            get { return __serviceCounterLst; }
+            set { Set(() => ServiceCounterLst, ref __serviceCounterLst, value); }
+        }
+
+        private Option __selectedPurchaseCounter;
+        public Option SelectedPurchaseCounter {
+            get { return __selectedPurchaseCounter; }
+            set {
+                Set(() => SelectedPurchaseCounter, ref __selectedPurchaseCounter, value);
+                PurchaseResult.wPurchaseCounterRid = (value?.Key).TryParse<long>();
+            }
+        }
+
+        private string __purchaseCounterName;
+        public string PurchaseCounterName {
+            get { return __purchaseCounterName; }
+            set { Set(() => PurchaseCounterName, ref __purchaseCounterName, value); }
+        }
 
         #region New Item Command
         private ICommand __newDtlCmd;
@@ -498,6 +537,10 @@ namespace CRM.Inventory.ViewModel {
                 }
                 // 客户订货 如果「到期日」欄位為空，需要預設日期為 --> 當日+90日
                 PurchaseResult.wMaturityDate = string.IsNullOrEmpty(PurchaseResult.wAgentCodeIn) ? null : (PurchaseResult.wPurchaseStatus == "COMPLETE" && (PurchaseResult.wMaturityDate?.Date == null || PurchaseResult.wMaturityDate?.Date.ToString("yyyy-MM-dd") == "0001-01-01")) ? DateTime.Now.AddDays(90) : PurchaseResult.wMaturityDate;
+
+                // 工作日誌
+                TaskSheetLstRt.pRelatedRid = PurchaseResult.RowID;
+                TaskSheetLstRt.pRelatedType = "ePurchase";
             } else {
                 PurchaseResult.wStatus = 'A';
                 SelectedPurchaseStatus = PurchaseResult.wPurchaseStatus;
@@ -558,6 +601,10 @@ namespace CRM.Inventory.ViewModel {
                         Selectedhouse = WarehouseLst.Where(obj => obj.Key == SelectedWarehouse).FirstOrDefault();
                     }
                 }
+
+                this.SelectedPurchaseCounter = this.ServiceCounterLst?.FirstOrDefault(item => item.Key == LoginInfo.wServiceCounterRid.ToString());
+            } else {
+                this.SelectedPurchaseCounter = this.ServiceCounterLst?.FirstOrDefault(item => item.Key == PurchaseResult.wPurchaseCounterRid?.ToString());
             }
 
             if (PurchaseResult.wPurchaseStatus.ToString() == "COMPLETE") {
@@ -579,31 +626,41 @@ namespace CRM.Inventory.ViewModel {
 
         private async Task LoadDropDownData() {
             try {
+                ObservableCollection<Option> _statusLst = null;
                 ObservableCollection<Option> _vendorLst = null;
                 ObservableCollection<Option> _warehouselst = null;
                 ObservableCollection<Option> _purchaseTypeLst = null;
                 ObservableCollection<Option> _purchaseStatusLst = null;
-                ObservableCollection<Option> _statusLst = null;
+                ObservableCollection<Option> _serviceCounterLst = null;
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
+                        () => _statusLst = this.LoadStatus(),
                         () => _vendorLst = this.LoadVendor(),
                         () => _warehouselst = this.LoadWarehouse(),
                         () => _purchaseTypeLst = this.LoadPurchaseType(),
                         () => _purchaseStatusLst = this.LoadPurchaseStatus(),
-                        () => _statusLst = this.LoadStatus());
+                        () => _serviceCounterLst = this.LoadServiceCounter());
                 });
 
+                StatusLst = _statusLst;
                 VendorLst = _vendorLst;
                 WarehouseLst = _warehouselst;
                 InWarehouseLst = _warehouselst;
                 PurchaseTypeLst = _purchaseTypeLst;
                 PurchaseStatusLst = _purchaseStatusLst;
-                StatusLst = _statusLst;
+                ServiceCounterLst = _serviceCounterLst;
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typePURCHASEDTL_Core, ParamIn.bActionType.ToString(), e.Message));
             }
 
+        }
+
+        private DataList<Option> LoadServiceCounter() {
+            var _serviceCounterLst = new DataList<Option>();
+            _serviceCounterLst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
+
+            return _serviceCounterLst;
         }
 
         private async Task<bool> LoadDetailData(long pPurchaseId) {
@@ -719,8 +776,13 @@ namespace CRM.Inventory.ViewModel {
         public override void Run_Ext1Command() {
             switch (Ext1ActionType) {
                 case "COMPLETE":
+                    var _oldPurchaseStatus = SelectedPurchaseStatus;
                     SelectedPurchaseStatus = "COMPLETE";
-                    Set_CommandEnable(CommandLst.Ext1Command, false);
+                    if (Before_SaveCommand()) {
+                        Set_CommandEnable(CommandLst.Ext1Command, false);
+                    } else {
+                        SelectedPurchaseStatus = _oldPurchaseStatus;
+                    }
                     break;
             }
         }
@@ -948,6 +1010,19 @@ namespace CRM.Inventory.ViewModel {
                     return false;
                 }
             }
+
+            //落單服務櫃台
+            if (SelectedPurchaseCounter == null) {
+                if (!string.IsNullOrWhiteSpace(PurchaseCounterName)) {
+                    SelectedPurchaseCounter = ServiceCounterLst?.FirstOrDefault(item => item.Title == PurchaseCounterName);
+                    if (SelectedPurchaseCounter == null) {
+                        PurchaseCounterName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, Lang.txtPurchaseServiceCounter));
+                        return false;
+                    }
+                }
+            }
+
             if (string.IsNullOrEmpty(InputLotNo)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wLotNo)));
                 return false;
@@ -1174,7 +1249,7 @@ namespace CRM.Inventory.ViewModel {
                         return false;
                     }
                 } else {
-                    if (_rp != null && _rp.wLst.Count() > 0) {
+                    if (_rp.wLst?.Length > 0) {
                         PurchaseResult.RowID = _rp.wLst.FirstOrDefault().RowID;
                         CurrentRid = PurchaseResult.RowID;
                         LastCurrCode = PurchaseResult.wCurrCode;
@@ -1182,16 +1257,35 @@ namespace CRM.Inventory.ViewModel {
                         OrgPurchaseStatus = PurchaseResult.wPurchaseStatus;
                         OrgCurrCode = PurchaseResult.wCurrCode;
                         OrgFxRate = PurchaseResult.wCurrRate;
-                    }
-                    //设置初始数据 check click Esc button 要改成詢問是否跳出
-                    SetOriginalData();
-                    ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
 
-                    if (IsCustomerOrder && __original_Status == "OPEN" && PurchaseResult.wPurchaseStatus == "COMPLETE"
-                        && __original_Status != PurchaseResult.wPurchaseStatus) {
-                        this.SendSMS(PurchaseResult.RowID);
+                        // 工作日誌
+                        TaskSheetLstRt.pRelatedRid = PurchaseResult.RowID;
+                        TaskSheetLstRt.pRelatedType = "ePurchase";
+
+                        //设置初始数据 check click Esc button 要改成詢問是否跳出
+                        SetOriginalData();
+                        ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+
+                        // 工作日誌
+                        if (__original_Status == "OPEN" && PurchaseResult.wPurchaseStatus == "COMPLETE") {
+                            var _param = new TaskSheetModel() {
+                                bRowID = PurchaseResult.RowID,
+                                bActionType = ActionType.INSERT,
+                                bPageActionType = "ePurchase",
+                                bAgentCodeIn = PurchaseResult.wAgentCodeIn.IsNull("0"),
+                                pRelatedType = "ePurchase",
+                                pRelateAgentCodeIn = PurchaseResult.wAgentCodeIn.IsNull("0")
+                            };
+                            CreatePopup(typeof(TaskSheetDtlView), string.Empty, _param, true, ActionType.INSERT);
+                        }
+
+                        // SMS
+                        if (IsCustomerOrder && __original_Status == "OPEN" && PurchaseResult.wPurchaseStatus == "COMPLETE"
+                            && __original_Status != PurchaseResult.wPurchaseStatus) {
+                            this.SendSMS(PurchaseResult.RowID);
+                        }
+                        __original_Status = PurchaseResult.wPurchaseStatus;
                     }
-                    __original_Status = PurchaseResult.wPurchaseStatus;
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Purchase Details", ParamIn.bActionType.ToString(), ex.Message));
@@ -1366,7 +1460,9 @@ namespace CRM.Inventory.ViewModel {
 
             GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 99999, bIp = LoginInfo.wCurrentIp });
             if (_rp != null && _rp.wLst.Count() > 0) {
-                foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) || (q.wDepartmentCode == LoginInfo.wDept && q.wCounterRid == LoginInfo.wServiceCounterRid)))) {
+                //foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) || (q.wDepartmentCode == LoginInfo.wDept && q.wCounterRid == LoginInfo.wServiceCounterRid)))) {
+                // R#53017，開放同部門下的 其他櫃台的倉庫，讓用戶可以為其他服務櫃台旳同事填入資料
+                foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) || (q.wDepartmentCode == LoginInfo.wDept)))) {
                     WarehouseLstResult.Add(result);
                     _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
                 }
@@ -1464,6 +1560,8 @@ namespace CRM.Inventory.ViewModel {
                     if (IsCustomerOrder == false && PurchaseResult.wPurchaseStatus == "OPEN") {
                         IsCustomerOrder = true;
                     }
+
+                    this.TaskSheetLstRt.pRelateAgentCodeIn = IsCustomerOrder ? UcAgentVM.wAgentCodeIn.IsNull(string.Empty) : string.Empty;
                     break;
                 default:
                     break;

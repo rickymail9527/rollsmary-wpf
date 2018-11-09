@@ -48,7 +48,6 @@ namespace CRM.Inventory.ViewModel {
 
         private string __lotNoKey = "";
         private string __vendorKey = "";
-        private string __warehouseKey = "";
         private string __categoryKey = "";
         private string __agentCodeKey = "";
         private string __guestCodeKey = "";
@@ -61,6 +60,7 @@ namespace CRM.Inventory.ViewModel {
         private string __pIsExpired = "";
         private string __statusKey = "";
         private string __departmentKey = "";
+        private string __saleStatusKey = "";
         private List<MultipleSelection<long>> __warehouseRidXMLKeys;
 
         #endregion private properties
@@ -140,9 +140,10 @@ namespace CRM.Inventory.ViewModel {
                 ObservableCollection<Option> _purchaseStatusLst = null;
                 ObservableCollection<Option> _purchaseTypeLst = null;
                 ObservableCollection<Option> _warehouseAllLst = null;
-                ObservableCollection<Option> _expiredLst = new ObservableCollection<Option>();
+                ObservableCollection<Option> _expiredLst = null;
+                ObservableCollection<Option> _saleStatusLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
                         () => _statusLst = this.LoadStatus(),
                         () => _vendorLst = this.LoadVendor(),
@@ -151,7 +152,8 @@ namespace CRM.Inventory.ViewModel {
                         () => _categoryLst = this.LoadCategory(),
                         () => _purchaseStatusLst = this.LoadPurchaseStatus(),
                         () => _purchaseTypeLst = this.LoadPurchaseType(),
-                        () => _expiredLst.Add(new Option { Title = Lang.global_txtYes, Key = "" }));
+                        () => _saleStatusLst = this.LoadSaleStatus(),
+                        () => _expiredLst = new ObservableCollection<Option> { new Option { Title = Lang.global_txtYes, Key = "" } });
                 });
 
                 StatusLst = _statusLst;
@@ -162,6 +164,7 @@ namespace CRM.Inventory.ViewModel {
                 PurchaseTypeLst = _purchaseTypeLst;
                 WarehouseAllLst = _warehouseAllLst;
                 ExpiredLst = _expiredLst;
+                SaleStatusLst = _saleStatusLst;
 
                 this.SearchPanelVM = this.GetSearchPanelVM();
 
@@ -207,8 +210,8 @@ namespace CRM.Inventory.ViewModel {
                     { "pPurchaseStatus", __purchaseStatusKey},
                     { "pDepartmentCode", __departmentKey},
                     { "pWarehouseRid", __warehouseRidXMLKeys?.Count > 0 ? string.Join(",", __warehouseRidXMLKeys.Select(item => item.SelectionItem)) : null},
-                    { "pStatus", __statusKey }
-
+                    { "pStatus", __statusKey },
+                    { "pSaleStatus", __saleStatusKey}
                 };
 
                 var _rt = new GetPurchaseReportRt() {
@@ -252,7 +255,6 @@ namespace CRM.Inventory.ViewModel {
         private void GetFilterResult(bool pIsInit) {
             __lotNoKey = "";
             __vendorKey = "";
-            __warehouseKey = "";
             __categoryKey = "";
             __agentCodeKey = "";
             __guestCodeKey = "";
@@ -266,12 +268,12 @@ namespace CRM.Inventory.ViewModel {
             //__spvm.UcList5VM.SelectedValue = "A";
             __statusKey = "A";
             __departmentKey = "";
+            __saleStatusKey = "";
             __warehouseRidXMLKeys = new List<MultipleSelection<long>>();
 
             if (!pIsInit) {
                 __lotNoKey = SearchPanelVM.wText1;
                 __vendorKey = SearchPanelVM.UcList1VM.Key;
-                // __warehouseKey = __spvm.UcList2VM.Key;
                 __categoryKey = SearchPanelVM.UcList3VM.Key;
                 __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(SearchPanelVM.UcAgentCodeVM.wAgentCodeIn) ? "" : SearchPanelVM.UcAgentCodeVM.wAgentCodeIn);
                 __guestCodeKey = Convert.ToString(string.IsNullOrEmpty(SearchPanelVM.UcAgentCodeVM2.wAgentCodeIn) ? "" : SearchPanelVM.UcAgentCodeVM2.wAgentCodeIn);
@@ -283,6 +285,7 @@ namespace CRM.Inventory.ViewModel {
                 __pType = SearchPanelVM.UcList10VM.Key;
                 __statusKey = SearchPanelVM.UcList5VM?.Key ?? __statusKey;
                 __departmentKey = SearchPanelVM.UcList6VM.Key;
+                __saleStatusKey = SearchPanelVM.UcList2VM.Key;
                 SearchPanelVM.UcList7VM.ItemList.Where(obj => obj.IsSelected == true && obj.Key != "").ToList().ForEach(obj => { __warehouseRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
                 __pIsExpired = SearchPanelVM.UcList9VM.ItemList.Any(obj => obj.IsSelected == true) ? "Y" : "N";
             }
@@ -433,6 +436,12 @@ namespace CRM.Inventory.ViewModel {
             get { return __expiredLst; }
             set { Set(() => ExpiredLst, ref __expiredLst, value); }
         }
+
+        private ObservableCollection<Option> __saleStatusLst;
+        public ObservableCollection<Option> SaleStatusLst {
+            get { return __saleStatusLst; }
+            set { Set(() => SaleStatusLst, ref __saleStatusLst, value); }
+        }
         #endregion
 
         #region Function
@@ -460,7 +469,6 @@ namespace CRM.Inventory.ViewModel {
             GetPurchaseLstRt _rt = new GetPurchaseLstRt() {
                 pLotNo = string.IsNullOrEmpty(__lotNoKey) ? "" : __lotNoKey,
                 pVendorRid = string.IsNullOrEmpty(__vendorKey) ? 0 : Convert.ToInt64(__vendorKey),
-                pWarehouseRid = string.IsNullOrEmpty(__warehouseKey) ? 0 : Convert.ToInt64(__warehouseKey),
                 pCategoryRid = string.IsNullOrEmpty(__categoryKey) ? 0 : Convert.ToInt64(__categoryKey),
                 pAgentCodeIn = __agentCodeKey,
                 pGuestCodeIn = __guestCodeKey,
@@ -475,6 +483,7 @@ namespace CRM.Inventory.ViewModel {
                 pWarehouseRidXML = __warehouseRidXMLKeys == null ? null : __warehouseRidXMLKeys.ToArray(),
                 pLang = LoginInfo.wUsrSysLang,
                 pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
+                pSaleStatus = __saleStatusKey.IsNull(string.Empty),
                 pPageNum = pageNum,
                 pPageSize = pageSize,
                 bIp = LoginInfo.wCurrentIp
@@ -496,6 +505,11 @@ namespace CRM.Inventory.ViewModel {
                         item.wPurchaseStatusName = PurchaseStatusLst.Where(v => v.Key == item.wPurchaseStatus).FirstOrDefault()?.Title ?? "";
                         item.wMaturityDate = string.IsNullOrEmpty(item.wAgentCodeIn) ? null : ((item.wMaturityDate?.Date == null || item.wMaturityDate?.Date.ToString("yyyy-MM-dd") == "0001-01-01") && item.wPurchaseStatus == "COMPLETE") ? DateTime.Now.AddDays(90) : item.wMaturityDate;
                         item.wStockStatus = item.wMaturityDate?.Date == null ? null : DateTime.Now.Date.CompareTo(item.wMaturityDate?.Date) < 0 ? Lang.global_txtNotExpired : Lang.global_txtExpired;
+
+                        // 落單服務櫃台
+                        var _serviceCounter = SysInfo.mServiceCounter?.FirstOrDefault(x => x.RowID == item.wPurchaseCounter.TryParse<long>());
+                        if (_serviceCounter != null)
+                            item.wPurchaseCounter = $"{_serviceCounter.wCode} - {_serviceCounter.wName}";
                     }
 
                     return _rp.wLst;
@@ -615,6 +629,18 @@ namespace CRM.Inventory.ViewModel {
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
+            return _lst;
+        }
+
+        private ObservableCollection<Option> LoadSaleStatus() {
+            var _lst = new ObservableCollection<Option> {
+                new Option { Title = Lang.txtAll, Key = string.Empty },
+                new Option { Key = "OPEN" },
+                new Option { Key = "COMPLETE" }
+            };
+
+            _lst.Where(item => !string.IsNullOrWhiteSpace(item.Key)).Foreach(item => item.Title = SysInfo.mCRMDBLookup.FirstOrDefault(x => x.wType == "INVENTORY_SALES" && x.wStatus == 'A' && x.wCode == item.Key)?.wTitle);
+
             return _lst;
         }
         #endregion
@@ -756,10 +782,22 @@ namespace CRM.Inventory.ViewModel {
 
             _spvm.SearchPanelModel.Add(
                  new SearchPanelModel {
+                     pControl = SearchControl.UcList2,
+                     pUcList_ItemListName = Lang.wSalesStatus,
+                     pVisibility = true,
+                     pSeq = 13,
+                     pParentPanel = ParentPanel.NormalPanel,
+                     pUcList_ItemList = SaleStatusLst.ToList(),
+                     pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                     pUcList_ShowType = UcListShowType.ComboBox
+                 });
+
+            _spvm.SearchPanelModel.Add(
+                 new SearchPanelModel {
                      pControl = SearchControl.UcList5,
                      pUcList_ItemListName = Lang.wStatus,
                      pVisibility = true,
-                     pSeq = 13,
+                     pSeq = 14,
                      pParentPanel = ParentPanel.NormalPanel,
                      pUcList_ItemList = StatusLst?.ToList() ?? new List<Option>(),
                      pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,

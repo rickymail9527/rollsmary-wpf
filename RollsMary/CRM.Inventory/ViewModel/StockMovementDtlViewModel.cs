@@ -1059,6 +1059,11 @@ namespace CRM.Inventory.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.wStockMovementMsg);
                 return false;
             }
+            //提貨數量必須大於0
+            if (StockMovementDtlLstData?.Count(obj => obj.wItemQty <= 0) > 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgErrMinLargerThanMax, string.Concat(Lang.wItemQuantity), 0));
+                return false;
+            }
 
             if (StockMovementResultData.wMovementStatus == "OPEN" && SelectedMovementStatus == "STOCK_OUT") {
                 ObservableCollection<GetStockMovementDtlLstResult> temDtl = new ObservableCollection<GetStockMovementDtlLstResult>();
@@ -1446,7 +1451,9 @@ namespace CRM.Inventory.ViewModel {
 
             GetWarehouseLstRp _rp = warehouseLst;
             if (_rp != null && _rp.wLst?.Length > 0) {
-                foreach (GetWarehouseLstResult result in _rp.wLst.Where(item => item.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse) || (item.wStatus == 'A' && item.wDepartmentCode == LoginInfo.wDept && item.wCounterRid == LoginInfo.wServiceCounterRid))) {
+                // R#53017，開放同部門下的 其他櫃台的倉庫，讓用戶可以為其他服務櫃台旳同事填入資料
+                // foreach (GetWarehouseLstResult result in _rp.wLst.Where(item => item.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse) || (item.wStatus == 'A' && item.wDepartmentCode == LoginInfo.wDept && item.wCounterRid == LoginInfo.wServiceCounterRid))) {
+                foreach (GetWarehouseLstResult result in _rp.wLst.Where(item => item.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse) || (item.wStatus == 'A' && item.wDepartmentCode == LoginInfo.wDept))) {
                     WarehouseLstResultData.Add(result);
                     _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
                 }
