@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Globalization;
 using System.Windows.Data;
+using System.Linq;
 
 namespace RollsMary.Share.Helper.Converters {
 
@@ -10,7 +11,7 @@ namespace RollsMary.Share.Helper.Converters {
 
             if (value != null) {
                 string _guidCode = value.ToString().Substring(value.ToString().Length - 3);
-                return !String.Equals(_guidCode, "STC");
+                return !new string[] { "STC", "CTC" }.Contains(_guidCode);
             } else {
                 return false;
             }
