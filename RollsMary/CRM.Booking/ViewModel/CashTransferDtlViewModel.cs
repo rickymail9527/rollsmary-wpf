@@ -954,7 +954,7 @@ namespace CRM.Booking.ViewModel {
                 };
                 GetCashTransferRp _u = await Task.Factory.StartNew(() => __repository.GetCashTransfer(_rt));
 
-                if (_u.msg == "OK") {
+                if (_u.msg == "OK" && _u.wLst?.Length > 0) {
                     CashTransferResultData = _u.wLst.FirstOrDefault();
 
                     SetUpdateDateVM();
@@ -990,7 +990,8 @@ namespace CRM.Booking.ViewModel {
                         GetCashTransferCageDtlRp _getcageRp = await Task.Factory.StartNew(() => __repository.GetCashTransferCageDtl(_getcageRt));
                         if (_getcageRp.msg == "OK" && _getcageRp.wLst.Count() > 0) {
                             foreach (var item in _getcageRp.wLst) {
-                                AgentChipsByCage_Full_Data.Where(c => c.wCageCodeIn == item.wCageCodeIn).FirstOrDefault().wWithdrawAmt = item.wAmount;
+                                if (AgentChipsByCage_Full_Data?.FirstOrDefault(c => c.wCageCodeIn == item.wCageCodeIn) != null)
+                                    AgentChipsByCage_Full_Data.FirstOrDefault(c => c.wCageCodeIn == item.wCageCodeIn).wWithdrawAmt = item.wAmount;
                             }
                             AgentChipsByCage_Data = new ObservableCollection<GetAgentChipsByCage_CRMResult>(AgentChipsByCage_Full_Data.Where(q => q.wBAmount != 0 || q.wWithdrawAmt != 0).ToList());
                         }
@@ -1411,7 +1412,8 @@ namespace CRM.Booking.ViewModel {
             if (pCounterKey > 0) {
                 if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
                     mServiceCounterModel _result = SysInfo.mServiceCounter.Where(obj => obj.RowID == pCounterKey).FirstOrDefault();
-                    SelectedServiceCounter = new Option() { Title = _result.wCode + " - " + _result.wName, Key = _result.RowID.ToString() };
+                    if (_result != null)
+                        SelectedServiceCounter = new Option() { Title = _result.wCode + " - " + _result.wName, Key = _result.RowID.ToString() };
                 }
             }
         }
