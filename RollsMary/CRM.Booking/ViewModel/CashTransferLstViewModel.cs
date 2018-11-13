@@ -365,6 +365,7 @@ namespace CRM.Booking.ViewModel {
                 GetTransferAllTranRp _rp = await _repository.GetTransferAllTranAsync(new GetByGUIDRt() { pGuid = _result.wTransferGUID, bIp = LoginInfo.wCurrentIp });
 
                 if (_rp.wLst?.Length > 0) {
+                    _rp.wLst.ToList().ForEach(obj => obj.wRollBackRemark = _result?.wRefNo);
                     _rtnResult = CreatePopup(typeof(PopupTransferAllTranView), "Pop_TransferAllTran", new ModelBase() { bData = new DataList<GetTransferAllTranResult>(_rp.wLst), bGuid = _result.wTransferGUID, bType = "CRMTRANSFER", bFunctionCd = FunctionCd }, true);
 
                     if (_rtnResult) {
