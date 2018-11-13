@@ -272,7 +272,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     // __ServiceChoiceCB.SelectedItem = __ServiceChoiceCB.ItemList[0];
                 }
 
-                
+
                 return __AgentIdentityListVM;
 
             }
@@ -391,17 +391,17 @@ namespace RollsMary.Place.ViewModel.PopUp {
             get { return _AuthIdentityKey; }
             set {
                 Set(() => AuthIdentityKey, ref _AuthIdentityKey, value);
-               
+
                 switch (_AuthIdentityKey) {
                     case "AGENT":
                         LoadMAgent(curGetRollTranInForPlaceByCageV2.wAgentCodeIn);
-                       
+
                         OnMDTypeChange();
                         break;
                     case "MDBOSS":
-                        LoadAuth();                    
+                        LoadAuth();
                         OnMDTypeChange();
-                        break;                
+                        break;
                     default:
                         OnMDTypeChange();
                         break;
@@ -418,7 +418,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
-        private bool _serviceTouchInvisible=false;
+        private bool _serviceTouchInvisible = false;
 
         public bool serviceTouchInvisible {
             get { return _serviceTouchInvisible; }
@@ -428,7 +428,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
 
-        
+
         private bool _IsEnableFollowContactRemark = false;
 
         public bool IsEnableFollowContactRemark {
@@ -436,7 +436,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
             set {
                 Set(() => IsEnableFollowContactRemark, ref _IsEnableFollowContactRemark, value);
             }
-        } 
+        }
 
         private bool _CommunicationVisible = true;
 
@@ -988,7 +988,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
         private void OnMDTypeChange() {
 
-            if  (_AuthIdentityKey == "CLIENT"){
+            if (_AuthIdentityKey == "CLIENT") {
 
                 serviceTouchVisible = false;
                 serviceTouchInvisible = true;
@@ -1015,7 +1015,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     IsNickNameEnabled = false;
                 }
                 isMeetUpAgentTypeEnalbed = true;
-                 SwitchedCommStr = string.Empty;
+                SwitchedCommStr = string.Empty;
             } else {
                 IsShowStay = false;
                 IsShowFollow = true;
@@ -1386,7 +1386,9 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 } else if (IsNickNameEnabled == true && !Check_AgentNickname(AgentDtlResult.wNickName)) {
                     ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
                 } else {
-                    if (SaveMDContactValidation()) {
+                    if (string.IsNullOrEmpty(MeetUpAgentTypeKey)) {
+                        ShowMessage(DialogType.Warning, Lang.statusPlsSelect + Lang.txtMeetUpAgentType);
+                    } else if (SaveMDContactValidation()) {
                         SaveMDContact(
                             (
                                 (DateTime.Now >= curGetRollTranInForPlaceByCageV2.wInDateTime.Value && (DateTime.Now.Subtract(curGetRollTranInForPlaceByCageV2.wInDateTime.Value).TotalMinutes > _ValidMTime) &&
