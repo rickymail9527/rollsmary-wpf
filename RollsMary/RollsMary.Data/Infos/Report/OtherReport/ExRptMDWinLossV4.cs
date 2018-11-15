@@ -27,6 +27,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
         private decimal? _pCompAmount = 0;
         private decimal? _pThisMthCompAmount = 0;
 
+        private readonly int __agentPhotoMaxWidth = 450;
+        private readonly int __agentPhotoMaxHeight = 470;
+
         public ExRptMDWinLossV4(NameValueCollection valCollect, String ReturnType) {
 
 
@@ -435,8 +438,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 System.Drawing.Bitmap bitmap = new System.Drawing.Bitmap(new MemoryStream(Utils.ResampleJPG2(outStream.ToArray(), pMaxHeight, pMaxWidth)));
 
 
-                int height = 470;
-                int width = 450;
+                int height = __agentPhotoMaxHeight;
+                int width = __agentPhotoMaxWidth;
                 Bitmap bmpCrop = bitmap.Clone(new Rectangle(0, 0, (bitmap.Width > width ? width : bitmap.Width), (bitmap.Height > height ? height : bitmap.Height)), bitmap.PixelFormat);
 
                 pRtnHeight = (bitmap.Height > height ? height : bitmap.Height);
@@ -4014,8 +4017,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
-            //投訴 • 意見 • 接觸 • 行程 • 禮遇 • 積分					
-            #region 投訴 • 意見 • 接觸 • 行程 • 禮遇 • 積分					
+            //投訴 • 意見 • 接觸 • 行程 • 禮遇 • 積分                   
+            #region 投訴 • 意見 • 接觸 • 行程 • 禮遇 • 積分                 
             CurrRow++;
 
             //投訴
@@ -4436,7 +4439,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         ws.Rows[subRow].Cells["J"].Value = item.wRemark.Trim();
                         ws.Rows[subRow].Cells["J"].Style.WrapText = true;
                         ws.Rows[subRow].Cells["AB"].Value = item.wFollowedUsr;
-     
+
                         ws.Rows[subRow].AutoFit();
 
                         // 行高
@@ -4473,7 +4476,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                             ws.Rows[subRow].Cells["J"].Value = item.wRemark.Trim();
                             ws.Rows[subRow].Cells["J"].Style.WrapText = true;
                             ws.Rows[subRow].Cells["AB"].Value = item.wFollowedUsr;
-                          
+
                             //item.wFollowedUsr
                             ws.Rows[subRow].AutoFit();
 
@@ -4846,8 +4849,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
-            //接觸 • 禮遇					
-            #region 接觸 • 禮遇					
+            //接觸 • 禮遇                   
+            #region 接觸 • 禮遇                 
             CurrRow++;
 
             //MD接觸
@@ -5011,8 +5014,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "H", CurrRow, Color.White, Color.White, (_pCompAmount ?? 0) < 0 ? Color.Red : _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 7, 9);
             #endregion
 
-            //禮遇紀錄（最近十次）				
-            #region			
+            //禮遇紀錄（最近十次）              
+            #region         
             CurrRow += 3;
 
             int count = LsGetRptMDV4Gift.Count();
@@ -5995,8 +5998,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
-            //投訴				
-            #region			
+            //投訴              
+            #region         
             CurrRow++;
 
             int count = LsGetRptMDV4UnFinishedComplaint.Count();
@@ -6123,7 +6126,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     else
                         _ws.Cells["C" + (CurrRow + 1)].Row.Height = _ws.Cells["C" + (CurrRow + 1)].Row.Height + 550;
 
-                    //投訴跟進				
+                    //投訴跟進              
                     #region         
                     CurrRow++;
 
@@ -6444,6 +6447,8 @@ false, "", true, 6, 10);
             double _imageBossResizeWidth = 0;
             double _imageBossResizeHeight = 0;
 
+            int _agentPhotoSectionWidth = 480;
+
 
 
             if (wPhoto != null) {
@@ -6451,8 +6456,10 @@ false, "", true, 6, 10);
                 _image.StreamSource = wPhoto;
                 _image.EndInit();
 
-
-                _imageSizeRate = 450 / _image.Width;
+                if (_image.Width > _image.Height)
+                    _imageSizeRate = __agentPhotoMaxWidth / _image.Width;
+                else
+                    _imageSizeRate = __agentPhotoMaxHeight / _image.Height;
 
 
                 _imageResizeWidth = _image.Width * _imageSizeRate;
@@ -6469,8 +6476,10 @@ false, "", true, 6, 10);
                 _imageBoss.StreamSource = wBossPhoto;
                 _imageBoss.EndInit();
 
-
-                _imageBossSizeRate = 450 / _imageBoss.Width;
+                if (_imageBoss.Width > _imageBoss.Height)
+                    _imageBossSizeRate = __agentPhotoMaxWidth / _imageBoss.Width;
+                else
+                    _imageBossSizeRate = __agentPhotoMaxHeight / _imageBoss.Height;
 
                 _imageBossResizeWidth = _imageBoss.Width * _imageBossSizeRate;
                 _imageBossResizeHeight = _imageBoss.Height * _imageBossSizeRate;
@@ -6482,12 +6491,7 @@ false, "", true, 6, 10);
             if (wPhoto != null) {
                 MemoryStream _imageMem = CropImage(_image, _imageResizeHeight, _imageResizeWidth, ref _ImageHeight, ref _ImageWidth);
 
-
-
-
-                _ws.Pictures.Add(_imageMem, PositioningMode.FreeFloating,
-                    new AnchorCell(_ws.Columns["M"], _ws.Rows[4], 100000, 0), (int)_ImageWidth, (int)_ImageHeight,
-                    ExcelPictureFormat.Jpeg);
+                _ws.Pictures.Add(_imageMem, ExcelPictureFormat.Jpeg, new AnchorCell(_ws.Columns["M"], _ws.Rows[4], (_agentPhotoSectionWidth - _ImageWidth) / 2, 0, LengthUnit.Pixel), _ImageWidth, _ImageHeight, LengthUnit.Pixel);
             }
 
 
@@ -6541,9 +6545,8 @@ false, "", true, 6, 10);
 
                     MemoryStream _imageBossMem = CropImage(_imageBoss, _imageBossResizeHeight, _imageBossResizeWidth, ref _ImageBossHeight, ref _ImageBossWidth);
 
-                    _ws.Pictures.Add(_imageBossMem, PositioningMode.FreeFloating,
-                        new AnchorCell(_ws.Columns["M"], _ws.Rows[CurrRow], 100000, 0), (int)_ImageBossWidth, (int)_ImageBossHeight,
-                        ExcelPictureFormat.Jpeg);
+                    _ws.Pictures.Add(_imageBossMem, ExcelPictureFormat.Jpeg, new AnchorCell(_ws.Columns["M"], _ws.Rows[CurrRow], (_agentPhotoSectionWidth - _ImageBossWidth) / 2, 0, LengthUnit.Pixel), _ImageBossWidth, _ImageBossHeight, LengthUnit.Pixel);
+
 
                 }
 
