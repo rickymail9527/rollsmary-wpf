@@ -306,22 +306,31 @@ namespace CRM.Booking.ViewModel {
 
                 // SMS ==> Early Check -in, Early Check-out, Late Check-in and Extend
                 // wAction == "ECI" || wAction == "ECO" || wAction == "LC" || wAction == "EX")
-                string _action = "ECI";
-                if (result.wAction == "ECI" || result.wAction == "ECO" || result.wAction == "LC" || result.wAction == "EX") {
-                    _action = result.wAction;
-                }
-                if (result.wGetKeyMethod == "1") {       // Service Department Code
-                    _smsPreviewModel.pExtNo = "SMS_CRM_HOTELCHANGE_COUNTERCOLLECTKEY_" + _action;
-                } else if (result.wGetKeyMethod == "2") {  // Hotel Front Desk Code
-                    _smsPreviewModel.pExtNo = "SMS_CRM_HOTELCHANGE_HOTELCOLLECTKEY_" + _action;
+
+                string _action = string.Empty;
+                _action = result.wAction;
+
+                if (_action != "C" && _action != "RF") {
+                    if (result.wGetKeyMethod == "1") {       // Service Department Code
+                        _smsPreviewModel.pExtNo = "SMS_CRM_HOTELCHANGE_COUNTERCOLLECTKEY_" + _action;
+                    } else if (result.wGetKeyMethod == "2") {  // Hotel Front Desk Code
+                        _smsPreviewModel.pExtNo = "SMS_CRM_HOTELCHANGE_HOTELCOLLECTKEY_" + _action;
+                    }
+
+                    CreatePopup(typeof(Share.View.Popup.PopupCRMSMSPreviewView), "", new ModelBase() {
+                        bData = _smsPreviewModel,
+                        bPageActionType = SMSTemplateType.SMS_CRM_HOTELCHANGE,
+                        bRowID = result.RowID,
+                        bRefNo = "SMS_CRM_HOTELCHANGE"
+                    }, true);
+                } else {
+                    CreatePopup(typeof(Share.View.Popup.PopupCRMSMSPreviewView), "", new ModelBase() {
+                        bPageActionType = result.wGetKeyMethod == "1" ? SMSTemplateType.SMS_CRM_ROOMBOOKING_COUNTERCOLLECTKEY : SMSTemplateType.SMS_CRM_ROOMBOOKING_HOTELCOLLECTKEY,
+                        bRowID = result.wRoomBookingRid,
+                        bRefNo = "SMS_CRM_ROOMBOOKING"
+                    }, true);
                 }
 
-                CreatePopup(typeof(Share.View.Popup.PopupCRMSMSPreviewView), "", new ModelBase() {
-                    bData = _smsPreviewModel,
-                    bPageActionType = SMSTemplateType.SMS_CRM_HOTELCHANGE,
-                    bRowID = result.RowID,
-                    bRefNo = "SMS_CRM_HOTELCHANGE"
-                }, true);
                 //-----------------------------------------------------------------
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - Room Change Check In Date Booking", ex.Message));

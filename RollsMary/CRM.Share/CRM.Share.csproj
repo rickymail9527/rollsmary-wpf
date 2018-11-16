@@ -447,9 +447,9 @@
     <None Include="Service References\ShareService\ShareService9.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Templates\TravelAgencyInvoiceTemplate.xlsx">
+    <EmbeddedResource Include="Templates\TravelAgencyInvoiceTemplate.xlsx">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">

@@ -1081,6 +1081,22 @@ namespace CRM.Data.Infos.Share {
 
             return list;
         }
+
+        public List<GetPurchaseLotNoForShareResult> GetPurchaseLotNoForShare(GetPurchaseLotNoForShareRt pRt, ref string pMsg) {
+            List<GetPurchaseLotNoForShareResult> list = null;
+            try {
+                using (var dc = new ShareDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetPurchaseLotNoForShare(pRt.pPurchaseRid).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ShareInfo.GetPurchaseLotNoForShare", e);
+            }
+
+            return list;
+        }
         #endregion
 
         #region get static AirportList

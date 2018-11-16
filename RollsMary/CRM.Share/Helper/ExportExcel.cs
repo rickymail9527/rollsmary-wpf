@@ -6,19 +6,20 @@ using System.Diagnostics;
 using System.IO;
 
 namespace CRM.Share.Helper {
-
-    public class ExportExcel {
-
-        public ExportExcel() {
+    public static class ExportExcel {
+        static ExportExcel() {
+            //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");3.7
+            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT"); //4.2
         }
 
-        public void ExportToExcel(string TemplatePath, Dictionary<string, string> pDataItems, bool pIsGrid, Int16 pFromColumn, Int16 pRowNumber, DataTable PDataTable, string pFileName) {
-            try {
-                //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");3.7
-                SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT"); //4.2
+        // 初始化，什么也不做
+        public static void Initial() { }
 
-                ExcelFile ef = ExcelFile.Load(TemplatePath);
-                ExcelWorksheet ws = ef.Worksheets[0];
+        public static void ExportToExcel(string pTemplateXlsx, Dictionary<string, string> pDataItems, bool pIsGrid, Int16 pFromColumn, Int16 pRowNumber, DataTable PDataTable, string pFileName) {
+            try {
+                var _ms = typeof(ExportExcel).Assembly.GetManifestResourceStream($"CRM.Share.Templates.{pTemplateXlsx}");
+                var excel = ExcelFile.Load(_ms, LoadOptions.XlsxDefault);
+                ExcelWorksheet ws = excel.Worksheets[0];
                 int row, column;
 
                 // Find cells with placeholder text and set their values.
@@ -43,13 +44,13 @@ namespace CRM.Share.Helper {
                     }
                 }
 
-                string _exportedFilePath = System.IO.Path.Combine(PathUtils.CurrentPath(), @"ExportedExcel\");
+                string _exportedFilePath = System.IO.Path.Combine(Environment.CurrentDirectory, @"ExportedExcel\");
                 if (!Directory.Exists(_exportedFilePath))
                     Directory.CreateDirectory(_exportedFilePath);
 
                 // Calculate formulas in worksheet.
                 string _filename = pFileName + "_" + DateTime.Now.ToString("yyyy_MM_dd_HH_mm_ss") + ".xlsx";
-                ef.Save(_exportedFilePath + _filename);
+                excel.Save(_exportedFilePath + _filename);
                 Process.Start(_exportedFilePath + _filename);
             } catch (IOException ioex) {
                 //Handle exception and need to send proper message;

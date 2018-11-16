@@ -1605,7 +1605,9 @@ namespace CRM.Inventory.ViewModel {
 
                 var _outWarehouseLst = new ObservableCollection<Option>();
                 if (WarehouseLstResult?.Count() > 0) {
-                    _outWarehouseLst.AddRange(WarehouseLstResult.Where(item => item.wStatus == 'A' && item.wDepartmentCode == LoginInfo.wDept && item.wCounterRid == LoginInfo.wServiceCounterRid)
+                    // R#53017，開放同部門下的 其他櫃台的倉庫，讓用戶可以為其他服務櫃台旳同事填入資料
+                    // _outWarehouseLst.AddRange(WarehouseLstResult.Where(item => item.wStatus == 'A' && item.wDepartmentCode == LoginInfo.wDept && item.wCounterRid == LoginInfo.wServiceCounterRid)
+                    _outWarehouseLst.AddRange(WarehouseLstResult.Where(item => item.wStatus == 'A' && item.wDepartmentCode == LoginInfo.wDept)
                         .Select(item => new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? item.wCName : item.wEName), Key = item.RowID.ToString() }));
                 }
                 OutWarehouseLst = _outWarehouseLst;
@@ -2510,6 +2512,11 @@ namespace CRM.Inventory.ViewModel {
                 return false;
             } else if ((SelectedSalesStatus == "VOID" || SelectedSalesStatus == "REFUND") && SelectedCancelReasonCd == "05" && string.IsNullOrEmpty(StockSalesResult.wCancelOtherReason)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wOtherReason)));
+                return false;
+            }
+            //提貨數量不能為0 
+            if (SelectedSalesType == "PICKUP" && StockSalesDtlLst?.Count(obj => obj.wQty <= 0) > 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgErrMinLargerThanMax, string.Concat(Lang.wItemQuantity), 0));
                 return false;
             }
 

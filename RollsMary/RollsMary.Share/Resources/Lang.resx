@@ -29620,4 +29620,19 @@
   <data name="wLastNoticeDate" xml:space="preserve">
     <value>最後通報日期</value>
   </data>
+  <data name="Msg_txtAskDeleteCashTransferDtl" xml:space="preserve">
+    <value>是否確定刪除交易？</value>
+  </data>
+  <data name="txtPurchaseServiceCounter" xml:space="preserve">
+    <value>落單服務櫃台</value>
+  </data>
+  <data name="txtStoreWarehouse" xml:space="preserve">
+    <value>現存倉庫</value>
+  </data>
+  <data name="global_stateCountry_Label" xml:space="preserve">
+    <value>國籍 (省/縣/市) :</value>
+  </data>
+  <data name="wCustomer" xml:space="preserve">
+    <value>在場客人</value>
+  </data>
 </root>

@@ -46,7 +46,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             __TransferResultAll = (ObservableCollection<GetTransferAllTranResult>)ParamIn.bData;
 
             __RollBackType = ParamIn.bType;
-            __CanVoid = __TransferResultAll.Where(q => (q.wCanVoid == 'Y' || new string[] { "REMITTANCE", "TELEBET" }.Contains(__RollBackType))
+            __CanVoid = __TransferResultAll.Where(q => (q.wCanVoid == 'Y' || new string[] { "REMITTANCE", "TELEBET", "CRMTRANSFER" }.Contains(__RollBackType))
             && q.wMainCompNo == LoginInfo.wCompNo && q.wShiftDate == LoginInfo.wInputDate && q.wShift == LoginInfo.wInputShift.First()).Any();
 
             Set_CommandEnable(CommandLst.DelCommand, __CanVoid);
@@ -148,9 +148,10 @@ namespace RollsMary.Base.ViewModel.Popup {
         public override void Run_DelCommand() {
 
             switch (ParamIn.bFunctionCd) {
+                case "CASHTRANSFERDTL":
                 case "CASHTRANSFERLST":
                     (ParamIn.bData as ObservableCollection<GetTransferAllTranResult>).ToList().ForEach(obj => obj.wRollBackRemark = wRollBackRemark);
-                    Run_CloseCommand(true);                    
+                    Run_CloseCommand(true);
                     break;
                 default:
                     SetTransferCentreRollBackRp _rp = Set_TransferCentreRollBack(new SetTransferCentreRollBackRt() {

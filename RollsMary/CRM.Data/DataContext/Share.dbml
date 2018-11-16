@@ -1457,4 +1457,12 @@
       <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetPurchaseLotNoForShare" Method="GetPurchaseLotNoForShare">
+    <Parameter Name="pPurchaseRid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetPurchaseLotNoForShareResult">
+      <Column Name="wPurchaseRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wLotNo" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wBatchNo" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

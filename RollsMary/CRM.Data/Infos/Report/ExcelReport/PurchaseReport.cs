@@ -45,7 +45,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 if (lst?.Length > 0) {
                     int _row = 1;
 
-                    foreach (var group in lst.GroupBy(x => x.wLotNo)) {
+                    foreach (var group in lst.GroupBy(item => item.wLotNo).OrderBy(group => group.Key)) {
                         // 合并批次號碼单元格
                         ws.Cells.GetSubrangeAbsolute(_row, 1, _row + group.Count() - 1, 1).Merged = true;
                         // 批次號碼
@@ -53,7 +53,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                         ws.Cells[_row, 1].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
                         ws.Cells[_row, 1].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
 
-                        foreach (var item in group) {
+                        foreach (var item in group.OrderBy(item => item.wPurchaseDtlRid)) {
                             // 採購單Rowid(ePurchase.RowID)
                             ws.Cells[_row, 0].Value = item.wPurchaseDtlRid?.ToString();
                             // 客人訂貨

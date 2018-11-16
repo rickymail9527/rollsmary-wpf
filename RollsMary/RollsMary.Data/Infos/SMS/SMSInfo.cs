@@ -2709,6 +2709,14 @@ namespace RollsMary.Data.Infos.SMS {
                             else
                                 _globalModel.wEnquiryTel += "+63 2299 1988";
                         }
+
+                        if (pRt.pSMSType == SMSTemplateType.SMS_TABLEROLL && _agent.wLineGrp == "外OW") {
+                            List<GetSMSCompanyLineGrpResult> compLineGrpLst = _dc.GetSMSCompanyLineGrp(pRt.pCompNo, pRt.pCageCodeIn, _agent.wLineGrp).ToList();
+                            if (compLineGrpLst.Count() > 0) {
+                                _globalModel.wLineGrpCompCName = compLineGrpLst.FirstOrDefault().wLineGrpCompCName;
+                                _globalModel.wLineGrpCompEName = compLineGrpLst.FirstOrDefault().wLineGrpCompEName;
+                            }
+                        }
                         #endregion
                         if (pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP &&
                             pRt.pSMSType != SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF && pRt.pSMSType != SMSTemplateType.SMS_BECOMESHAREHOLDER &&
@@ -6376,8 +6384,8 @@ namespace RollsMary.Data.Infos.SMS {
                                 _bookerTelStr += ",";
                             _bookerTelStr += _telRecord.wTelNo;
                         }
-                        if (pRt.pSMSType != SMSTemplateType.SMS_CRM_PURCHASE_REMINDER)
-                            _bookerTelStr = !string.IsNullOrEmpty(_bookerTelStr) ? _bookerTelStr : _agent.wTelSMS;
+                        //if (pRt.pSMSType != SMSTemplateType.SMS_CRM_PURCHASE_REMINDER)
+                        //    _bookerTelStr = !string.IsNullOrEmpty(_bookerTelStr) ? _bookerTelStr : _agent.wTelSMS;
 
                         //--------------------------------------------------------------------
                         //2017-10-26: For CRM 亦要發送給在sms 設定上剔了要收「消費及積分」的人電話
@@ -6413,6 +6421,9 @@ namespace RollsMary.Data.Infos.SMS {
                                 _count++;
                             }
                         }
+                        if (pRt.pSMSType != SMSTemplateType.SMS_CRM_PURCHASE_REMINDER)
+                            _bookerTelStr = !string.IsNullOrEmpty(_bookerTelStr) ? _bookerTelStr : _bookerExtraTelStr;
+
                         //--------------------------------------------------------------------
 
 

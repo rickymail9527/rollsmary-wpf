@@ -3043,7 +3043,7 @@ namespace RollsMary.Data.Infos.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetRptRollingSumDailyResult> _rtnList = __info.GetRollingSumDaily(rt.pAgentLevel, rt.pAgentCodeIn, rt.pCages, rt.pShowLineGrp, rt.pShowSubLevel, rt.pCompanies,
                 rt.pDate, rt.pIncludeOthLineGrp, rt.pLineGrp, rt.pGroupByCardCode, rt.pShowTour, rt.pRtnCur, rt.pLocationGrp, rt.pChipType,
-                rt.pChipCode, rt.pCurrCode, rt.pPlayType, rt.pCustTypeString, rt.pIsCompAcc, rt.pAgentCodeIn_CompRelate, rt.pLang).ToList();
+                rt.pChipCode, rt.pCurrCode, rt.pPlayType, rt.pCustTypeString, rt.pIsCompAcc, rt.pAgentCodeIn_CompRelate, rt.pLang, rt.pIsIncludeSecLine).ToList();
 
                 if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
@@ -3885,7 +3885,7 @@ namespace RollsMary.Data.Infos.Tests {
                 string _rtnMsg = "";
                 ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetRptAgentLevelInfoResult> _rtnList = __info.GetRptAgentLevelInfo(rt.pFCreateDate, rt.pTCreateDate, rt.pLineGrp, rt.pAgentCodeIn, rt.pIncludeAll).ToList();
+                List<GetRptAgentLevelInfoResult> _rtnList = __info.GetRptAgentLevelInfo(rt.pFCreateDate, rt.pTCreateDate, rt.pLineGrp, rt.pAgentCodeIn, rt.pIncludeAll, (int)rt.pCompNo).ToList();
 
                 if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));

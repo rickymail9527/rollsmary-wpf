@@ -305,7 +305,7 @@
                                                     HorizontalAlignment="Left"
                                                     IsEnabled="false"
                                                     Style="{StaticResource NewStyle_TextBox}"
-                                                    Text="{Binding Path=DataSet_TipsTran.wCurDateTime, Mode=TwoWay}" />
+                                                    Text="{Binding Path=DataSet_TipsTran.wCurDateTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                                             </StackPanel>
 
                                             <StackPanel
@@ -337,7 +337,7 @@
                                                     BorderBrush="LightGray"
                                                     IsEnabled="false"
                                                     Style="{StaticResource NewStyle_TextBox}"
-                                                    Text="{Binding Path=DataSet_TipsTran.wUpdDt, Mode=TwoWay}" />
+                                                    Text="{Binding Path=DataSet_TipsTran.wUpdDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                                             </StackPanel>
 
                                             <StackPanel
@@ -418,7 +418,7 @@
                                         Height="25"
                                         HorizontalAlignment="Left"
                                         DisplayMemberPath="Title"
-                                        IsEnabled="{Binding EditMode}"
+                                     
                                         ItemsSource="{x:Static opt:CurrCodeLst.Options}"
                                         SelectedValue="{Binding DataSet_TipsTran.wCurrCode}"
                                         SelectedValuePath="Key"
@@ -435,7 +435,7 @@
                                         Margin="0,2,0,0"
                                         HorizontalAlignment="Left"
                                         BorderBrush="LightGray"
-                                        IsEnabled="{Binding EditMode}"
+                                    
                                         Style="{StaticResource NewStyle_TextBox}"
                                         Text="{Binding Path=DataSet_TipsTran.wAmount, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" />
                                 </StackPanel>
@@ -449,16 +449,14 @@
                                         Width="130"
                                         Margin="0,2,0,0"
                                         HorizontalAlignment="Left"
-                                        BorderBrush="LightGray"
-                                        IsEnabled="{Binding EditMode}"
+                                        BorderBrush="LightGray"                              
                                         Style="{StaticResource NewStyle_TextBox}"
                                         Text="{Binding Path=DataSet_TipsTran.wRefNo, Mode=TwoWay}" />
                                 </StackPanel>
 
                                 <StackPanel
                                     Grid.Row="1"
-                                    Grid.Column="3"
-                                    IsEnabled="{Binding EditMode}"
+                                    Grid.Column="3"                               
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.global_txtStatus}" />
                                     <ComboBox
@@ -476,7 +474,7 @@
                                     Grid.Row="1"
                                     Grid.Column="4"
                                     Grid.ColumnSpan="3"
-                                    IsEnabled="{Binding EditMode}"
+                                    
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.wCustCName}" />
                                     <!--<ComboBox SelectedValue="{Binding wRole}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:TipsTranOptLst.Options}" Width="150" HorizontalAlignment="Left" />-->
@@ -484,7 +482,7 @@
                                     <uc:UcUserV2View Margin="28,0,0,0" DataContext="{Binding UcStaffVMDepositor}" />
                                 </StackPanel>
 
-                                <StackPanel Orientation="Vertical" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="7"  IsEnabled="{Binding EditMode}">
+                                <StackPanel Orientation="Vertical" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="7" >
                                     <TextBlock Text="{x:Static lang:Lang.txtDepositRemark}" Style="{StaticResource TextStyle_Label_V2}" />
                                     <TextBox Text="{Binding Path=DataSet_TipsTran.wRemark, Mode=TwoWay}" AcceptsReturn="True" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
                                          BorderBrush="LightGray" Width="1050" Margin="0,2,0,0" HorizontalAlignment="Left" Height="70" TextWrapping="Wrap"/>
