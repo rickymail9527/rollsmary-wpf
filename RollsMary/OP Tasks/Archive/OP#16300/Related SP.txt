@@ -1,0 +1,7 @@
+[apiGet].[SUNCRM_GetAgentListForSMS]
+[apiGet].[SUNCRM_GetAgentListForSMS_Credit]
+[apiGet].[SUNCRM_GetAgentProfile]
+[spq].[GetAgentExtByAgentCodeIn]
+[spq].[GetAgentExtByAgentCodeIn_Rolling]
+[spq].[GetAgentSummary]
+[spa].[SetAgentExt]
