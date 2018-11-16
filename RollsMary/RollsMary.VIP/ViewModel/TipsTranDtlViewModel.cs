@@ -389,7 +389,7 @@ namespace RollsMary.VIP.ViewModel {
                 };
 
 
-                if (EditMode) {
+             //   if (EditMode) {
                     if ((DataSet_TipsTran.wStatus == 'C') && !deleteMode) {
                         _rt.pRefAmount = DataSet_TipsTran.wAmount;
                         _rt.pRefInvoiceNo = DataSet_TipsTran.wRefNo;
@@ -399,7 +399,7 @@ namespace RollsMary.VIP.ViewModel {
                         depositMode = true;
                     }
 
-                }
+            //    }
 
                 _rt.pStatus = deleteMode ? 'D' : DataSet_TipsTran.wStatus;
                 _rp = __repository.SetTipsTran(_rt, depositMode);
@@ -441,7 +441,7 @@ namespace RollsMary.VIP.ViewModel {
             }
 
 
-            if (EditMode) {
+        //    if (EditMode) {
                 //validaton
                 if (DataSet_TipsTran.wStatus == 'C') {
                     if (DataSet_TipsTran.wAmount == 0) {
@@ -464,7 +464,7 @@ namespace RollsMary.VIP.ViewModel {
                         return false;
                     }
                 }
-            }
+            //}
             return true;
         }
 
@@ -524,7 +524,6 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         private void OnConfirm() {
-
             if (ValidationChecking()) {
                 if (EditMode) {
                     Check_ActionCodeProcess("UPDATE", new ModelBase() {

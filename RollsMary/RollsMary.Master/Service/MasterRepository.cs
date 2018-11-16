@@ -1091,6 +1091,18 @@ namespace RollsMary.Master.Service {
             return _rtn;
         }
 
+        public async Task<GetSMSRecoveryRp> GetSMSRecovery(GetSMSRecoveryRt pRt) {
+            GetSMSRecoveryRp _rtn = new GetSMSRecoveryRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSMSRecoveryAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         #region crm 場館GPS
         public async Task<GetCompanyGPSLstRp> GetCompanyGPSLst(GetCompanyGPSLstRt pRt) {
             GetCompanyGPSLstRp _rtn = new GetCompanyGPSLstRp();

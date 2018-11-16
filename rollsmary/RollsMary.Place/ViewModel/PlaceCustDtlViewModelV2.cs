@@ -38,6 +38,8 @@ namespace RollsMary.Place.ViewModel {
         private string __GuidType = "CWL";
         private string __Guid = "";
 
+        private string smsStatusLog = "";
+
         #region private properties
 
         private Service.IPlaceRepository __repository;
@@ -1756,6 +1758,9 @@ namespace RollsMary.Place.ViewModel {
                         bool _isOpenSMS = false;
                         bool _isUpdateCapital = false;
 
+                        smsStatusLog += "V2 _CurRemarkCount : " + _CurRemarkCount + " _PreRemarkCount : " + _PreRemarkCount + " CapitalAmt : " + CapitalAmt + " PreCapitalAmt : " + PreCapitalAmt;
+                        smsStatusLog += " wLastStatus : " + CustWinLossData.wLastStatus + " wStatus : " + CustWinLossData.wStatus + " IsUpdateCapital : " + IsUpdateCapital();
+
                         if (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O')
                             _isUpdateSMSTrip = true;
 
@@ -1795,10 +1800,16 @@ namespace RollsMary.Place.ViewModel {
                             else if (CustWinLossData.wPotentialSMS == 'P')
                                 CustWinLossData.wPotentialSMS = 'Y';
                         }
+
+                        smsStatusLog += " _isOpenSMS : " + _isOpenSMS;
+                        smsStatusLog += " _isUpdateSMS : " + _isUpdateSMS;
+                        smsStatusLog += " _isAddCapital : " + _isAddCapital;
+                        smsStatusLog += " _isPreStatusAddCap : " + _isPreStatusAddCap;
+                        smsStatusLog += " _isUpdateCapital : " + _isUpdateCapital;
                     }
 
                     string[] __compExcludeCompNo = __compExclude.Split(',').Select(x => x).ToArray();
-                    if (PreCustWinLossData.wOpenSMSStatus == 'N')
+                    if (PreCustWinLossData.wOpenSMSStatus == 'N' && pSPActionType != 'D')
                         pSPActionType = 'I';
 
                     if ((!string.IsNullOrEmpty(CustWinLossData.wOperateType) || CustWinLossData.wIsOperateTran == 'Y' ||
@@ -2010,6 +2021,7 @@ namespace RollsMary.Place.ViewModel {
                     //_smsModel.pSMSWinLossModel = pCustWinLossData.CastWithPropertyNames<SMSWinLossModel>();
 
                     _smsModel.pCustWinLossDiffStr = pSmsDiff;
+                    _smsModel.pRemark = smsStatusLog;
                     smsModelList.Add(_smsModel);
 
                     //場面玩家行程SMS(R#43084,OP#15883)
@@ -2033,31 +2045,34 @@ namespace RollsMary.Place.ViewModel {
                         smsModelList.Add(_sms_GamblersModel);
                     }
 
+                    Share.Models.SMS.SetSMSModel _sms_GamblersV2Model = new Share.Models.SMS.SetSMSModel();
+                    _sms_GamblersV2Model.wAgentCodeIn = pCustWinLossData.wAgentCodeIn;
+                    _sms_GamblersV2Model.wCurrCode = pCustWinLossData.wCurrCode;
+                    _sms_GamblersV2Model.pRefNoBPlay = pCustWinLossData.wRefNoBPlay;
+                    _sms_GamblersV2Model.SMSType = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2;
+                    _sms_GamblersV2Model.MainCompNo = LoginInfo.wCompMainNo;
+                    _sms_GamblersV2Model.ActionType = pAction;
+                    _sms_GamblersV2Model.RowID = pCustWinLossRowID;
+                    _sms_GamblersV2Model.pUpdBy = base.UpdateUserRid ?? 0;
+                    _sms_GamblersV2Model.pRolling = CapitalAmt * 10000;
+                    _sms_GamblersV2Model.pPrevStatus = PrevStatus;
+                    _sms_GamblersV2Model.pIsAddCapital = pIsAddCapital;
+                    _sms_GamblersV2Model.pIsPreStatusAddCap = _isPreStatusAddCap;
+                    _sms_GamblersV2Model.pCustWinLossDiffStr = pSmsDiff;
+                    _sms_GamblersV2Model.pTripTableName = "eCustWinLossTran";
+                    _sms_GamblersV2Model.pCustWinLossDiffStr = pSMSDiff_Trip;
+
                     GetSMSCustWinLossTripRp _rp = await __repository.GetSMSCustWinLossTripAsync(new GetSMSCustWinLossTripRt {
                         pTableName = "eCustWinLossTran",
                         pTableRid = pCustWinLossRowID
                     });
 
-                    if ((_rp.msg == "" || _rp.msg == "OK") && _rp.wLst.Count() > 0 && pIsSendTrip) {
-
-                        Share.Models.SMS.SetSMSModel _sms_GamblersV2Model = new Share.Models.SMS.SetSMSModel();
-                        _sms_GamblersV2Model.wAgentCodeIn = pCustWinLossData.wAgentCodeIn;
-                        _sms_GamblersV2Model.wCurrCode = pCustWinLossData.wCurrCode;
-                        _sms_GamblersV2Model.pRefNoBPlay = pCustWinLossData.wRefNoBPlay;
-                        _sms_GamblersV2Model.SMSType = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2;
-                        _sms_GamblersV2Model.MainCompNo = LoginInfo.wCompMainNo;
-                        _sms_GamblersV2Model.ActionType = pAction;
-                        _sms_GamblersV2Model.RowID = pCustWinLossRowID;
-                        _sms_GamblersV2Model.pUpdBy = base.UpdateUserRid ?? 0;
-                        _sms_GamblersV2Model.pRolling = CapitalAmt * 10000;
-                        _sms_GamblersV2Model.pPrevStatus = PrevStatus;
-                        _sms_GamblersV2Model.pIsAddCapital = pIsAddCapital;
-                        _sms_GamblersV2Model.pIsPreStatusAddCap = _isPreStatusAddCap;
-                        _sms_GamblersV2Model.pCustWinLossDiffStr = pSmsDiff;
-                        _sms_GamblersV2Model.pTripTableName = "eCustWinLossTran";
-                        _sms_GamblersV2Model.pCustWinLossDiffStr = pSMSDiff_Trip;
-
-                        smsModelList.Add(_sms_GamblersV2Model);
+                    if (_rp.msg == "" || _rp.msg == "OK") {
+                        if (_rp.wLst.Count() > 0 && pIsSendTrip) {
+                            smsModelList.Add(_sms_GamblersV2Model);
+                        }
+                    } else {
+                        SetSMSRecoveryJsonRequest(_sms_GamblersV2Model);
                     }
 
                     BaseSetSMS(smsModelList);
@@ -2743,9 +2758,7 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private async
-        Task
-OnLoadPlaceShiftCut() {
+        private async Task OnLoadPlaceShiftCut() {
             IsBusy = true;
             try {
                 GetPlaceShiftRp _rp = await __repository.GetPlaceShift(LoginInfo.wCompNo, LoginInfo.wCageCodeIn, 99999, 1);

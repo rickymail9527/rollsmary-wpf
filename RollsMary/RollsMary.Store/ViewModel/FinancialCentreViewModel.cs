@@ -2477,7 +2477,7 @@ namespace RollsMary.Store.ViewModel {
                     if (_rp.msg == "OK") {
                         if (_rp.wResult != null && _rp.wResult.wIsQualified == "N" && _rp.wResult.wIsShowRemindMessage == "Y") {
                             if (MessageBox.Show(Lang.global_msgAskWithdrawMayResutInCreateUnqualified, Lang.global_txtAskConfirm, MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
-                                __isCheckAgentIsCreateQualified = true; 
+                                __isCheckAgentIsCreateQualified = true;
                             } else {
                                 return false;
                             }
@@ -3959,6 +3959,14 @@ namespace RollsMary.Store.ViewModel {
                     }
                 }
 
+                if (((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet") {
+                    //賦值rowid 用於發送sms時取數
+                    if (pTCM.pTME == null) {
+                        pTCM.pTME = new TransferModelExtend();
+                    }
+                    pTCM.pTME.wTelebetWalletRowID = wTelebetWalletRowID;
+                }
+
                 bool _RtnResult = Set_Transfer(ref pTCM, true);
 
                 if (_RtnResult) {
@@ -4108,9 +4116,9 @@ namespace RollsMary.Store.ViewModel {
                 //2018-09-04 OP#20576,會計開戶條件，提示有可能導致不達標之後繼續save需要check多一次
                 if (_RtnResult && __isCheckAgentIsCreateQualified) {
                     CheckAgentIsCreateQualified(UcAgentVM.wAgentCodeIn);
-                } 
-                
-                if(__isCheckAgentIsCreateQualified) {
+                }
+
+                if (__isCheckAgentIsCreateQualified) {
                     __isCheckAgentIsCreateQualified = false;
                 }
 

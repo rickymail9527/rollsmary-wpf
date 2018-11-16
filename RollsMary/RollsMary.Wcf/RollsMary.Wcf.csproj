@@ -406,10 +406,12 @@
     <Content Include="ExcelTemplate\ExKPICommSet_Template.xlsx" />
     <Content Include="ExcelTemplate\ExKPIRoleCommSet_Template.xlsx" />
     <Content Include="ExcelTemplate\KPITeamTargetSet_Template.xlsx" />
+    <Content Include="ExcelTemplate\RptMDAgentInfoEnquiryHistory.xlsx" />
     <Content Include="ExcelTemplate\RptCreditRollingRatio.xlsx" />
     <Content Include="ExcelTemplate\RptTeamAchieveData.xlsx" />
-        <Content Include="ExcelTemplate\RptAgentSpecialCreate.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentSpecialCreate.xlsx" />
     <Content Include="ExcelTemplate\RptMDAgentInfoEnquiryHistory.xlsx" />
+    <Content Include="ExcelTemplate\RptMDWinLossFormV4.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -503,6 +505,8 @@
     <Compile Include="ResponseModels\Agent\GetExpTran_DtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
     <Compile Include="ResponseModels\Agent\GetUsr_ByRowIDForAgentRp.cs" />
+    <Compile Include="ResponseModels\Agent\SetApiGoogleTranslateRp.cs" />
+    <Compile Include="ResponseModels\Base\SetApiGoogleTranslateRp.cs" />
     <Compile Include="ResponseModels\BPlay\GetBPlayTranCommRateHistoryLstRp.cs" />
     <Compile Include="ResponseModels\BPlay\GetBPlayTranCommRateHistoryRp.cs" />
     <Compile Include="ResponseModels\BPlay\SetBPlayTranCommRateHistoryRp.cs" />
@@ -673,7 +677,6 @@
     <Compile Include="ResponseModels\Base\GetAgentAuth_UserControlRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentCreditLabelRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentLock_ByAgentActionRp.cs" />
-    <Compile Include="ResponseModels\Base\GetAgentCreditRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentCustWLSettleInstantRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentIOURp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentRollingFlowRp.cs" />
@@ -818,6 +821,7 @@
     <Compile Include="ResponseModels\Marketing\SetEReturnMCommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\SUNVIP_SetVIPServiceRecordRp.cs" />
     <Compile Include="ResponseModels\Master\GetCompanyGPSLstRp.cs" />
+    <Compile Include="ResponseModels\Master\GetSMSRecoveryRp.cs" />
     <Compile Include="ResponseModels\Master\SetCurrencyRateBatchRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHisListRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHis_ByRowIDRp.cs" />
@@ -1341,7 +1345,6 @@
     <Compile Include="ResponseModels\Place\GetAgentAuthByCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetSMSCustWinLossTripRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentFollowMD_ByAgentCodeInRp.cs" />
-    <Compile Include="ResponseModels\Place\GetAgentRelation_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentTripDtlByTranRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentTypeRatioRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgent_ByKeyRp.cs" />

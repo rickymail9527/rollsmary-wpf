@@ -1,5 +1,4 @@
 ﻿using CRM.Inventory.InventoryService;
-using CRM.Inventory.Provider;
 using CRM.Inventory.Service;
 using CRM.Inventory.View;
 using GalaSoft.MvvmLight.Command;
@@ -94,16 +93,7 @@ namespace CRM.Inventory.ViewModel {
         private ObservableCollection<Option> __warehouseOptionLst;
         public ObservableCollection<Option> WarehouseOptionLst {
             get { return __warehouseOptionLst; }
-            set {
-                Set(() => WarehouseOptionLst, ref __warehouseOptionLst, value);
-                this.WarehouseProvider = new WarehouseSuggestionProvider(value);
-            }
-        }
-
-        private WarehouseSuggestionProvider __warehouseProvider;
-        public WarehouseSuggestionProvider WarehouseProvider {
-            get { return __warehouseProvider; }
-            set { Set(() => WarehouseProvider, ref __warehouseProvider, value); }
+            set { Set(() => WarehouseOptionLst, ref __warehouseOptionLst, value); }
         }
 
         private Option __selectedWarehouse;
@@ -430,7 +420,9 @@ namespace CRM.Inventory.ViewModel {
         }
 
         private void SetWarehouse() {
-            var _lst = WarehouseLst?.Where(item => (item.wStatus == 'A' || item.RowID == SelectedWarehouseRid.TryParse<long>()) && ((ParamIn.bActionType == ActionType.UPDATE && item.RowID == SelectedWarehouseRid.TryParse<long>()) || (item.wDepartmentCode == LoginInfo.wDept && item.wCounterRid == LoginInfo.wServiceCounterRid))).ToArray();
+            // R#53017，開放同部門下的 其他櫃台的倉庫，讓用戶可以為其他服務櫃台旳同事填入資料
+            // var _lst = WarehouseLst?.Where(item => (item.wStatus == 'A' || item.RowID == SelectedWarehouseRid.TryParse<long>()) && ((ParamIn.bActionType == ActionType.UPDATE && item.RowID == SelectedWarehouseRid.TryParse<long>()) || (item.wDepartmentCode == LoginInfo.wDept && item.wCounterRid == LoginInfo.wServiceCounterRid))).ToArray();
+            var _lst = WarehouseLst?.Where(item => (item.wStatus == 'A' || item.RowID == SelectedWarehouseRid.TryParse<long>()) && ((ParamIn.bActionType == ActionType.UPDATE && item.RowID == SelectedWarehouseRid.TryParse<long>()) || item.wDepartmentCode == LoginInfo.wDept)).ToArray();
 
             var _warehouseLst = new List<GetWarehouseLstResult>();
             var _warehouseOptionLst = new ObservableCollection<Option>();

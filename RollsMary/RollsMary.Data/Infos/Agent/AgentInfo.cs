@@ -4,6 +4,7 @@ using RollsMary.Data.DataContext.AgentContext;
 using RollsMary.Data.RequestModels.Agent;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.GoogleTranslate;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using StackExchange.Redis;
@@ -4769,6 +4770,59 @@ namespace RollsMary.Data.Infos.Agent {
                 AcsUtils.WriteEvtLog("CheckAgentIsCreateQualified", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public string SetApiGoogleTranslate(SetApiGoogleTranslateRt pRt, ref string pErrMsg) {
+            string pTargetStr = string.Empty;
+            try {
+                string _url = "";
+                string _apiKey = "";
+                List<string> _sourceStrList = new List<string>();
+
+                GetSysTable_ByItemCodeResult _sysResult = new GetSysTable_ByItemCodeResult();
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    GetSysTable_ByItemCodeResult _urlResult = _dc.GetSysTable_ByItemCode("GOOGLE_TRANSLATE_API_URL").FirstOrDefault();
+                    if (_sysResult != null) {
+                        _url = _urlResult.wValue ?? "";//https://translation.googleapis.com/language/translate/v2
+                    }
+
+                    GetSysTable_ByItemCodeResult _keyResult = _dc.GetSysTable_ByItemCode("GOOGLE_TRANSLATE_API_KEY").FirstOrDefault();
+                    if (_sysResult != null) {
+                        _apiKey = _keyResult.wValue ?? "";//AIzaSyCN4zJ7S49pvFc_eJuoXcGgDj9E9jIKm40
+                    }
+                }
+
+                if (_url == "") {
+                    pErrMsg = "Can Not Find The SetApiGoogleTranslate Url";
+                    return pTargetStr;
+                }
+
+                if (_apiKey == "") {
+                    pErrMsg = "Can Not Find The SetApiGoogleTranslate Key";
+                    return pTargetStr;
+                }
+
+                _sourceStrList.Add(pRt.pSourceStr);
+
+                GoogleTranslateMsg _response = GoogleTranslate.Translate(_url, _apiKey, _sourceStrList, pRt.pTargeLang);
+                if (_response != null) {
+                    if (_response.error == null) {
+                        if (_response.data != null && _response.data.translations != null && _response.data.translations.Count > 0) {
+                            pTargetStr = _response.data.translations.Select(s => s.translatedText).FirstOrDefault();
+                        } else {
+                            pErrMsg = "SetApiGoogleTranslate Error";
+                        }
+                    } else {
+                        pErrMsg = _response.error.message;
+                    }
+                } else {
+                    pErrMsg = "SetApiGoogleTranslate Error";
+                }
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("SetApiGoogleTranslate", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return pTargetStr;
         }
     }
 }

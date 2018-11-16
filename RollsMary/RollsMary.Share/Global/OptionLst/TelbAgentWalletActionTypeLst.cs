@@ -13,6 +13,8 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = "PLAY_EXIT_SETTLE", Title = Lang.TranType_PLAY_EXIT_SETTLE });
             _lst.Add(new Option() { Key = "FUND_OUT_SETTLE", Title = Lang.TranType_FUND_OUT_SETTLE });
             _lst.Add(new Option() { Key = "CASH_OUT", Title = Lang.TranType_CASH_OUT });
+            _lst.Add(new Option() { Key = "RESET_CASH_IN", Title = Lang.txtTelebetWalletReset });
+            _lst.Add(new Option() { Key = "RESET_WALLET", Title = Lang.txtTelebetWalletReset });
 
 
         }

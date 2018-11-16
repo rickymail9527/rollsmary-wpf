@@ -5,6 +5,7 @@ using RollsMary.Data.RequestModels.Base;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
+using RollsMary.Share.Helper.GoogleTranslate;
 using RollsMary.Share.Models;
 using StackExchange.Redis;
 using System;
@@ -2009,25 +2010,25 @@ namespace RollsMary.Data.Infos.Base
             }
         }
 
-        public List<GetAgentCreditResult> GetAgentCredit(GetAgentCreditRt pRt, ref string pMsg)
-        {
-            List<GetAgentCreditResult> _rtnList = null;
-            try
-            {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt))
-                {
-                    _rtnList = _dc.GetAgentCredit(pRt.pAgentCodeIn).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            }
-            catch (System.Exception _ex)
-            {
-                pMsg = _ex.Message;
-                //AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //public List<GetAgentCreditResult> GetAgentCredit(GetAgentCreditRt pRt, ref string pMsg)
+        //{
+        //    List<GetAgentCreditResult> _rtnList = null;
+        //    try
+        //    {
+        //        using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt))
+        //        {
+        //            _rtnList = _dc.GetAgentCredit(pRt.pAgentCodeIn).ToList();
+        //        }
+        //        pMsg = "OK";
+        //        return _rtnList;
+        //    }
+        //    catch (System.Exception _ex)
+        //    {
+        //        pMsg = _ex.Message;
+        //        //AcsUtils.WriteEvtLog("", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
         public List<GetAgentTypeCRMDashResult> GetAgentTypeCRMDash(GetAgentTypeCRMDashRt pRt, ref string pMsg)
         {
@@ -3724,6 +3725,59 @@ namespace RollsMary.Data.Infos.Base
                 AcsUtils.WriteEvtLog("SetTelebetTran_Base", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public string SetApiGoogleTranslate(SetApiGoogleTranslateRt pRt, ref string pErrMsg) {
+            string pTargetStr = string.Empty;
+            try {
+                string _url = "";
+                string _apiKey = "";
+                List<string> _sourceStrList = new List<string>();
+
+                GetSysTable_ByItemCode_BaseResult _sysResult = new GetSysTable_ByItemCode_BaseResult();
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    GetSysTable_ByItemCode_BaseResult _urlResult = _dc.GetSysTable_ByItemCode_Base("GOOGLE_TRANSLATE_API_URL").FirstOrDefault();
+                    if (_sysResult != null) {
+                        _url = _urlResult.wValue ?? "";//https://translation.googleapis.com/language/translate/v2
+                    }
+
+                    GetSysTable_ByItemCode_BaseResult _keyResult = _dc.GetSysTable_ByItemCode_Base("GOOGLE_TRANSLATE_API_KEY").FirstOrDefault();
+                    if (_sysResult != null) {
+                        _apiKey = _keyResult.wValue ?? "";//AIzaSyCN4zJ7S49pvFc_eJuoXcGgDj9E9jIKm40
+                    }
+                }
+
+                if (_url == "") {
+                    pErrMsg = "Can Not Find The SetApiGoogleTranslate Url";
+                    return pTargetStr;
+                }
+
+                if (_apiKey == "") {
+                    pErrMsg = "Can Not Find The SetApiGoogleTranslate Key";
+                    return pTargetStr;
+                }
+
+                _sourceStrList.Add(pRt.pSourceStr);
+
+                GoogleTranslateMsg _response = GoogleTranslate.Translate(_url, _apiKey, _sourceStrList, pRt.pTargeLang);
+                if (_response != null) {
+                    if (_response.error == null) {
+                        if(_response.data != null && _response.data.translations != null && _response.data.translations.Count > 0) {
+                            pTargetStr = _response.data.translations.Select(s => s.translatedText).FirstOrDefault();
+                        } else {
+                            pErrMsg = "SetApiGoogleTranslate Error";
+                        }
+                    } else {
+                        pErrMsg = _response.error.message;
+                    }
+                } else {
+                    pErrMsg = "SetApiGoogleTranslate Error";
+                }
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("SetApiGoogleTranslate", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return pTargetStr;
         }
     }
 

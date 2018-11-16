@@ -74,7 +74,7 @@ namespace CRM.Wcf.Inspectors {
 
             string _params = (returnValue != null) ? theEvent.Properties["queryParms"].ToString() : "";
             new Task(() => {
-                WriteRequestLog(__threadID, "REQUEST", _moduleName, operationName, _params, _params.Length, new TimeSpan(), objFromBeforeCall?.wTraceID, objFromBeforeCall?.wIp, objFromBeforeCall?.wClientRtDt ?? new DateTime(1, 1, 1));
+                WriteRequestLog(__threadID, "RESPONSE", _moduleName, operationName, _params, _params.Length, new TimeSpan(), objFromBeforeCall?.wTraceID, objFromBeforeCall?.wIp, objFromBeforeCall?.wClientRtDt ?? new DateTime(1, 1, 1));
             }).Start();
         }
 

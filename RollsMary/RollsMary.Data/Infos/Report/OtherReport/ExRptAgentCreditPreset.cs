@@ -70,7 +70,7 @@ namespace RollsMary.Data.Infos.Report {
                         _tempWS.Cells["F" + _rowNumStr].Value = returnStatusText(item.wStatus.ToString());
                         _tempWS.Cells["G" + _rowNumStr].Value = (item.wCreditCapitalAmt > 0) ? item.wCreditCapitalAmt / 10000 : 0;
                         _tempWS.Cells["G" + _rowNumStr].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
-                        _tempWS.Cells["h" + _rowNumStr].Value = item.wURemark;
+                        _tempWS.Cells["H" + _rowNumStr].Value = item.wURemark;
                         _tempWS.Cells["I" + _rowNumStr].Value = pShowUsrId ? item.wUsrId : item.wUpdByName;
                         _tempWS.Cells["J" + _rowNumStr].Value = item.wRemark;
 

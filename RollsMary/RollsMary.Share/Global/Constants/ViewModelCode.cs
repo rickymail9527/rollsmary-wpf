@@ -1192,5 +1192,7 @@
         public const string KPITEAMTARGETLST = "KPITEAMTARGETLST";
         public const string KPITEAMTARGETDTL = "KPITEAMTARGETDTL";
 
+        // SMS Recovery
+        public const string SMSRECOVERYLST = "SMSRECOVERYLST";
     }
 }

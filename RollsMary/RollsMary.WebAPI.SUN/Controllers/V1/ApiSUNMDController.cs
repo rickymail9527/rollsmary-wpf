@@ -69,6 +69,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public JsonResult<CheckAccessRightByUserRp> CheckAccessRightByUser([FromBody] CheckAccessRightByUserRt pRt) {
             CheckAccessRightByUserRp _rp = new CheckAccessRightByUserRp();
 
+            string _msg = "";
+            int? _errCode = 0;
             if (string.IsNullOrEmpty(pRt.pUserID)) {
                 _rp.wCode = 1000;
                 _rp.wSuccess = false;
@@ -78,15 +80,32 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rp.wResult = new AccessRightByUserRpDataModel();
                     _rp.wResult.wAccessList = new List<AccessRightByUserRtDataModel>();
                     _rp.wResult.wdenyList = new List<AccessRightByUserRtDataModel>();
+                    List<AccessRightByUserRtDataModel> _denyList = new List<AccessRightByUserRtDataModel>();
+                    List<AccessRightByUserRtDataModel> _accessList = new List<AccessRightByUserRtDataModel>();
 
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
+                        XElement pXMLAgentCodeIn = null;
+                        string _pXMLAgentCodeInStr = Transform.ToXML<AccessRightByUserRtDataModel>(pRt.pCheckAgentList).InnerXml;
+                        pXMLAgentCodeIn = XElement.Parse(_pXMLAgentCodeInStr);
+
+                        List<SUNMD_CheckAccessRightByUserResult> _lst = _dc.SUNMD_CheckAccessRightByUser(pRt.pUserID, pXMLAgentCodeIn, ref _errCode, ref _msg).ToList();
+                        foreach (var item in _lst) {
+                            if (item.wHasAccessRight == "Y") {
+                                _accessList.Add(new AccessRightByUserRtDataModel { wAgentCodeIn = item.wAgentCodeIn });
+                            } else {
+                                _denyList.Add(new AccessRightByUserRtDataModel { wAgentCodeIn = item.wAgentCodeIn });
+                            }
+                        }
+                    }
                     if (pRt.pCheckAgentList.Any()) {
                         // Temp set all agent is allow access.
-                        _rp.wResult.wAccessList = pRt.pCheckAgentList;
+                        _rp.wResult.wdenyList = _denyList;
+                        _rp.wResult.wAccessList = _accessList;
 
                     }
-                    _rp.wCode = 0;
+                    _rp.wCode = _errCode ?? 0;
                     _rp.wSuccess = true;
-                    _rp.wMessage = "";
+                    _rp.wMessage = _msg;
 
                 } catch (Exception _ex) {
                     _rp.wCode = 999;
@@ -2022,6 +2041,103 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     ValCollect["pUsrRid"] = pRt.wUsrID.ToString();
                     //byte[] pdfReportByte = File.ReadAllBytes(AppDomain.CurrentDomain.BaseDirectory + "\\MDV3.pdf");
                     byte[] pdfReportByte = new Data.Infos.Report.OtherReport.ExRptMDWinLossV3(ValCollect, "PDF").ExportExcelReport();
+                    _rp.wResult = Convert.ToBase64String(pdfReportByte, 0, pdfReportByte.Length);
+                }
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        [HttpPost]
+        public JsonResult<GetAgentMDWinLossV4Rp> GetRptMDWinLossInfoV4([FromBody] GetAgentMDWinLossV4Rt pRt) {
+            var _rp = new GetAgentMDWinLossV4Rp();
+
+            bool _isValid = true;
+            try {
+                if (pRt != null) {
+                    if (String.IsNullOrEmpty(pRt.wAgentCodeIn)) {
+
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: AgentCodeIn; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wIncludeSubAgentFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: ShowSubLevel; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wProfileFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: ProfileFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wRequestFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: RequestFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wPerformanceFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: PerformanceFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wCheckInFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: CheckInFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wCreditFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: CreditFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wAssetsFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: AssetsFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wExpensesFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: ExpensesFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wProvideServiceFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: ProvideServiceFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wPreferenceFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: PreferenceFlag; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    ValCollect["pAgentCodeIn"] = pRt.wAgentCodeIn;
+                    ValCollect["pShowSubLevel"] = pRt.wIncludeSubAgentFlag;
+                    ValCollect["pProfileFlag"] = pRt.wProfileFlag;
+                    ValCollect["pRequestFlag"] = pRt.wRequestFlag;
+                    ValCollect["pPerformanceFlag"] = pRt.wPerformanceFlag;
+                    ValCollect["pCheckInFlag"] = pRt.wCheckInFlag;
+                    ValCollect["pCreditFlag"] = pRt.wCreditFlag;
+                    ValCollect["pAssetsFlag"] = pRt.wAssetsFlag;
+                    ValCollect["pExpensesFlag"] = pRt.wExpensesFlag;
+                    ValCollect["pProvideServiceFlag"] = pRt.wProvideServiceFlag;
+                    ValCollect["pPreferenceFlag"] = pRt.wPreferenceFlag;
+                    ValCollect["pLineGrp"] = "";
+                    ValCollect["pLocation"] = "";
+                    ValCollect["pIncludeDecimal"] = "N";
+                    ValCollect["pUsrRid"] = pRt.wUsrID.ToString();
+                    //byte[] pdfReportByte = File.ReadAllBytes(AppDomain.CurrentDomain.BaseDirectory + "\\MDV3.pdf");
+                    byte[] pdfReportByte = new Data.Infos.Report.OtherReport.ExRptMDWinLossV4(ValCollect, "PDF").ExportExcelReport();
                     _rp.wResult = Convert.ToBase64String(pdfReportByte, 0, pdfReportByte.Length);
                 }
 

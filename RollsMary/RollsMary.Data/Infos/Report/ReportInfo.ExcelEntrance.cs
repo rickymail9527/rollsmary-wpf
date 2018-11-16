@@ -729,6 +729,10 @@ namespace RollsMary.Data.Infos {
                 case "RMDWINLOSSRPTV3":
                     _rpt = new ExRptMDWinLossV3(__valCollect, "EXCEL");
                     break;
+                // MD - 殺數報表V4 RMDWINLOSSRPTV4
+                case "RMDWINLOSSRPTV4":
+                    _rpt = new ExRptMDWinLossV4(__valCollect, "EXCEL");
+                    break;
                 // MD - 客戶數據表 
                 case "RAGENTDATARPT":
                     _rpt = new ExRptAgentData(__valCollect);
@@ -858,7 +862,7 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptSettleItemSet(__valCollect);
                     // _rtnArr = ExportAtRptSettleItemSet(pIsReturnStream);
                     break;
-                // 月結出總量表            --ok
+                // 月結出糧總表            --ok
                 case "RSALARYSETTLELSTRPT":
                     _rpt = new ExRptSalarySettlementLst(__valCollect);
                     // _rtnArr = ExportAtRptSalarySettlementLst(pIsReturnStream);
@@ -1423,14 +1427,11 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptAgentSpecialCreate(__valCollect);
                     break;
                 #endregion
-
                 #region 業績歸屬報表
                 case "MDCOMMFOLLOWRPT": //業績歸屬報表
                     _rpt = new ExRptMDCOMMRpt(__valCollect);
                     break;
                 #endregion
-
-
 
                 #region MD 批額轉碼倍數報表
                 case "KPIMDCREDITROLLINGRATIORPT": //MD 批額轉碼倍數報表

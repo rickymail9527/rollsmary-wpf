@@ -313,7 +313,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             this.FilterVM.FilterLst.Add(new DateRangeFilterItem("BirthdayRange", 4, false) {
                 DisplayMode = CalendarMode.Month,
                 Title = Lang.txtBirthday,
-                TitleWidth = 60,
+                //TitleWidth = 60,
                 RangeTitle = Lang.txtTo,
                 AllowNull = false,
                 StringFormat = "pStartDate=\"{0}\" pEndDate=\"{1}\""
@@ -604,7 +604,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
             var _rp = pAgentCodeInLst?.Length > 0 ? __repositoty.GetAgentFollow(_rt) : null;
 
-            return _rp?.wLst;
+            return _rp?.wLst?.Where(item => item.wUsrRid > 0).ToArray();
         }
 
         private void LoadVIPPersonBirthdayCallback(GetBirthdayLstRp _rp, GetAgentFollowForVIPResult[] pAgentFollowLst) {

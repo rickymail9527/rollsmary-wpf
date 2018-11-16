@@ -631,8 +631,7 @@ namespace CRM.Booking.ViewModel {
 
                 DataRow dr = dt.NewRow();
 
-                var excel = new ExportExcel();
-                excel.ExportToExcel(System.IO.Path.Combine(PathUtils.CurrentPath(), @"Templates\TravelAgencyInvoiceTemplate.xlsx"), dataItems, true, 2, 12, GetInvoiceTable(), result.wInvoiceNo);
+                ExportExcel.ExportToExcel("TravelAgencyInvoiceTemplate.xlsx", dataItems, true, 2, 12, GetInvoiceTable(), result.wInvoiceNo);
             }
         }
 

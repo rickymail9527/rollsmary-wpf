@@ -362,7 +362,7 @@ namespace RollsMary.Data.RequestModels.Report {
         public DateTime? pCurDateTo { get; set; }
         public string pCompLocation { get; set; }
         public string pBorrower { get; set; }
-        public string pChangedPromoDay  { get; set; }
+        public string pChangedPromoDay { get; set; }
         public long? pUsrRid { get; set; }
 
         public string pRole { get; set; }
@@ -390,5 +390,8 @@ namespace RollsMary.Data.RequestModels.Report {
         public string pDeptCode { get; set; }
 
         public string pGroup { get; set; }
+
+        public string pIsIncludeSecLine { get; set; }
+
     }
 }

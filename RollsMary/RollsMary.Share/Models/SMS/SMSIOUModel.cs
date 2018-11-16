@@ -327,6 +327,21 @@ namespace RollsMary.Share.Models.SMS {
             set { __wSMSAgentFollowStr = value; }
         }
 
+        public decimal? wRatio { get; set; }
+
+        private string __wRatioStr = "";
+
+        public string wRatioStr {
+            get {
+                if (wRatio == null) {
+                    return "";
+                } else {
+                    return "- " + Convert.ToInt32(wRatio.Value).ToString() + "%";
+                }
+            }
+            set { __wRatioStr = value; }
+        }
+
         #region V2
         public string wIsIOUV2 { get; set; }
         public decimal wOutstanding_CAP { get; set; }

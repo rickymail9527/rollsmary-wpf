@@ -187,17 +187,18 @@ namespace RollsMary.Data.Infos.Report {
                             }
 
                             _ws.Cells["G" + _StartRow].Value = item.wCageCName;
-                            _ws.Cells["H" + _StartRow].Value = FormatAmount(item.wCashRoll);
-                            _ws.Cells["I" + _StartRow].Value = FormatAmount(item.wCapitalRoll);
-                            _ws.Cells["J" + _StartRow].Value = FormatAmount(item.wMIRoll);
-                            _ws.Cells["K" + _StartRow].Value = FormatAmount(item.wMCashRoll);
-                            _ws.Cells["L" + _StartRow].Value = FormatAmount(item.wIOURoll);
-                            _ws.Cells["M" + _StartRow].Value = FormatAmount(item.wCIOURoll);
-                            _ws.Cells["N" + _StartRow].Value = FormatAmount(item.wRollSum);
-                            _ws.Cells["P" + _StartRow].Value = FormatAmount(item.wSettleCommission);
-                            _ws.Cells["Q" + _StartRow].Value = item.wSettleInstantAgentCode;
+                            _ws.Cells["H" + _StartRow].Value = FormatAmount(item.wWinLossSum);
+                            _ws.Cells["I" + _StartRow].Value = FormatAmount(item.wCashRoll);
+                            _ws.Cells["J" + _StartRow].Value = FormatAmount(item.wCapitalRoll);
+                            _ws.Cells["K" + _StartRow].Value = FormatAmount(item.wMIRoll);
+                            _ws.Cells["L" + _StartRow].Value = FormatAmount(item.wMCashRoll);
+                            _ws.Cells["M" + _StartRow].Value = FormatAmount(item.wIOURoll);
+                            _ws.Cells["N" + _StartRow].Value = FormatAmount(item.wCIOURoll);
+                            _ws.Cells["P" + _StartRow].Value = FormatAmount(item.wRollSum);
+                            _ws.Cells["Q" + _StartRow].Value = FormatAmount(item.wSettleCommission);
+                            _ws.Cells["R" + _StartRow].Value = item.wSettleInstantAgentCode;
 
-                            SetRowStyle(_ws, _StartRow, false, 16);
+                            SetRowStyle(_ws, _StartRow, false, 17);
 
                             _curSesstionID = item.wSessionID;
 
@@ -205,7 +206,7 @@ namespace RollsMary.Data.Infos.Report {
 
                         }
 
-                        SetRowStyle(_ws, _StartRow - 1, true, 16);
+                        SetRowStyle(_ws, _StartRow - 1, true, 17);
                     }
 
                     _ws = __excel.Worksheets[1];
@@ -223,15 +224,16 @@ namespace RollsMary.Data.Infos.Report {
 
                             _ws.Cells["A" + _StartRow].Value = item.wCageCName;
                             _ws.Cells["B" + _StartRow].Value = item.wCurrCode;
-                            _ws.Cells["C" + _StartRow].Value = FormatAmount(item.wCashRoll);
-                            _ws.Cells["D" + _StartRow].Value = FormatAmount(item.wCapitalRoll);
-                            _ws.Cells["E" + _StartRow].Value = FormatAmount(item.wMIRoll);
-                            _ws.Cells["F" + _StartRow].Value = FormatAmount(item.wMCashRoll);
-                            _ws.Cells["G" + _StartRow].Value = FormatAmount(item.wIOURoll);
-                            _ws.Cells["H" + _StartRow].Value = FormatAmount(item.wCIOURoll);
-                            _ws.Cells["I" + _StartRow].Value = FormatAmount(item.wRollSum);
+                            _ws.Cells["C" + _StartRow].Value = FormatAmount(item.wWinLossSum);
+                            _ws.Cells["D" + _StartRow].Value = FormatAmount(item.wCashRoll);
+                            _ws.Cells["E" + _StartRow].Value = FormatAmount(item.wCapitalRoll);
+                            _ws.Cells["F" + _StartRow].Value = FormatAmount(item.wMIRoll);
+                            _ws.Cells["G" + _StartRow].Value = FormatAmount(item.wMCashRoll);
+                            _ws.Cells["H" + _StartRow].Value = FormatAmount(item.wIOURoll);
+                            _ws.Cells["I" + _StartRow].Value = FormatAmount(item.wCIOURoll);
+                            _ws.Cells["J" + _StartRow].Value = FormatAmount(item.wRollSum);
 
-                            SetRowStyle(_ws, _StartRow, false, 8);
+                            SetRowStyle(_ws, _StartRow, false, 9);
 
                             _StartRow++;
 
@@ -240,20 +242,21 @@ namespace RollsMary.Data.Infos.Report {
 
                                 _ws.Cells["A" + _StartRow].Value = item.wCageCName + "BE";
                                 _ws.Cells["B" + _StartRow].Value = item.wCurrCode;
-                                _ws.Cells["C" + _StartRow].Value = FormatAmount(item.wCashRollBE);
-                                _ws.Cells["D" + _StartRow].Value = FormatAmount(item.wCapitalRollBE);
-                                _ws.Cells["E" + _StartRow].Value = FormatAmount(item.wMIRollBE);
-                                _ws.Cells["F" + _StartRow].Value = FormatAmount(item.wMCashRollBE);
-                                _ws.Cells["G" + _StartRow].Value = FormatAmount(item.wIOURollBE);
-                                _ws.Cells["H" + _StartRow].Value = FormatAmount(item.wCIOURollBE);
-                                _ws.Cells["I" + _StartRow].Value = FormatAmount(item.wRollSumBE);
+                                _ws.Cells["C" + _StartRow].Value = FormatAmount(item.wWinLossSumBE);
+                                _ws.Cells["D" + _StartRow].Value = FormatAmount(item.wCashRollBE);
+                                _ws.Cells["E" + _StartRow].Value = FormatAmount(item.wCapitalRollBE);
+                                _ws.Cells["F" + _StartRow].Value = FormatAmount(item.wMIRollBE);
+                                _ws.Cells["G" + _StartRow].Value = FormatAmount(item.wMCashRollBE);
+                                _ws.Cells["H" + _StartRow].Value = FormatAmount(item.wIOURollBE);
+                                _ws.Cells["I" + _StartRow].Value = FormatAmount(item.wCIOURollBE);
+                                _ws.Cells["J" + _StartRow].Value = FormatAmount(item.wRollSumBE);
 
                                 _StartRow++;
                             }
 
                         }
 
-                        SetRowStyle(_ws, _StartRow - 1, true, 8);
+                        SetRowStyle(_ws, _StartRow - 1, true, 9);
                     }
                 }
 

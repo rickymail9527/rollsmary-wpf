@@ -638,7 +638,7 @@ namespace RollsMary.Data.Infos {
         public List<GetRptRollingSumResult> GetRollingSum(int pAgentLevel, string pAgentCodeIn, string pShowLineGrp, string pShowSubLevel, string pCompNo, string pCageCodeIn, DateTime? pFromDate,
             DateTime? pToDate, string pYearMth, decimal? pRollingAmt, string pIncludeOthLineGrp, string pLineGrp, string pGroupByCardCode, string pGroupByMType, string pShowTour = "", string pRtnCur = "",
             string pLocationGrp = "mac01", string pChipType = "", string pChipCode = "", string pCurrCode = "", string pPlayType = "", string pCustType = "", string pIsCompAcc = "N", string pIsSCMTelB = "N",
-            string pAgentCodeIn_CompRelate = "", string pIsSpecialCashAcc = "N", string pIsSpecialMAcc = "N", string pIsSpecAppMAcc = "N", string pIsEasyBet = "N", string pLang = "zh-TW") {
+            string pAgentCodeIn_CompRelate = "", string pIsSpecialCashAcc = "N", string pIsSpecialMAcc = "N", string pIsSpecAppMAcc = "N", string pIsEasyBet = "N", string pLang = "zh-TW",string pIsIncludeSecLine = "N") {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
@@ -646,7 +646,7 @@ namespace RollsMary.Data.Infos {
                 List<GetRptRollingSumResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _return = _db.GetRptRollingSum(pAgentLevel, pAgentCodeIn, pShowLineGrp, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pFromDate, pToDate, pYearMth, pRollingAmt, pIncludeOthLineGrp, pLineGrp,
-                        pGroupByCardCode, pGroupByMType, pShowTour, pRtnCur, pLocationGrp, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, pAgentCodeIn_CompRelate, pIsSpecialCashAcc, pIsSpecialMAcc, pIsSpecAppMAcc, pIsEasyBet, pLang)
+                        pGroupByCardCode, pGroupByMType, pShowTour, pRtnCur, pLocationGrp, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, pAgentCodeIn_CompRelate, pIsSpecialCashAcc, pIsSpecialMAcc, pIsSpecAppMAcc, pIsEasyBet, pLang, pIsIncludeSecLine)
                         .Where(q => pLineGrp == "" || q.wLineGrp == pLineGrp || q.wViewGrp == pLineGrp).ToList();
                 }
                 return _return;
@@ -1225,6 +1225,18 @@ namespace RollsMary.Data.Infos {
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptMDLabel", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+        public List<GetRptMDV4LabelResult> GetRptMDV4Label(string pAgentCodeIn) {
+            List<GetRptMDV4LabelResult> _rtnList = new List<GetRptMDV4LabelResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV4Label(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4Label", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtnList;
@@ -2096,7 +2108,6 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-
         public List<GetRptSettleTranIOUSpecialCommResult> GetRptSettleTranIOUSpecialComm(string pYearMth, string pAgentCodeIn, string pTryRunMode) {
             try {
                 List<GetRptSettleTranIOUSpecialCommResult> _return = null;
@@ -2146,7 +2157,323 @@ namespace RollsMary.Data.Infos {
         }
 
 
+        #region 客戶報表 V4
+
+        public List<GetRptMDV4WinLossInfoResult> GetRptMDV4WinLossInfo(string pAgentCodeIn, string pShowSubLevel) {
+            List<GetRptMDV4WinLossInfoResult> _rtnList = new List<GetRptMDV4WinLossInfoResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV4WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4WinLossInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptMDV4EAgentMDCompInfoResult> GetRptMDV4EAgentMDCompInfo(string pAgentCodeIn) {
+            List<GetRptMDV4EAgentMDCompInfoResult> _rtnList = new List<GetRptMDV4EAgentMDCompInfoResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV4EAgentMDCompInfo(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4EAgentMDCompInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptMDV4GamingProductResult> GetRptMDV4GamingProduct(string pAgentCodeIn, string pShowSubLevel) {
+            List<GetRptMDV4GamingProductResult> _rtnList = new List<GetRptMDV4GamingProductResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV4GamingProduct(pAgentCodeIn, pShowSubLevel).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4GamingProduct", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptMDV4UnFinishedComplaintAdviceCntResult> GetRptMDV4UnFinishedComplaintAdviceCnt(string pAgentCodeIn) {
+            List<GetRptMDV4UnFinishedComplaintAdviceCntResult> _rtnList = new List<GetRptMDV4UnFinishedComplaintAdviceCntResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV4UnFinishedComplaintAdviceCnt(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4UnFinishedComplaintAdviceCnt", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptMDV4EAgentMDOtherInfoResult> GetRptMDV4EAgentMDOtherInfo(string pAgentCodeIn) {
+            List<GetRptMDV4EAgentMDOtherInfoResult> _rtnList = new List<GetRptMDV4EAgentMDOtherInfoResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV4EAgentMDOtherInfo(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4EAgentMDOtherInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptMDV4CheckInInfoResult> GetRptMDV4CheckInInfo(string pAgentCodeIn) {
+            List<GetRptMDV4CheckInInfoResult> _rtnList = new List<GetRptMDV4CheckInInfoResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV4CheckInInfo(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4CheckInInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+        public List<GetRptMDV4LastTranLstResult> GetRptMDV4LastTranLst(string pAgentCodeIn) {
+            List<GetRptMDV4LastTranLstResult> _rtnList = new List<GetRptMDV4LastTranLstResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV4LastTranLst(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4LastTranLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+        public List<GetRptMDV4BookingCatLabelResult> GetRptMDV4BookingCatLabel(string pAgentCodeIn, DateTime pStartDateTime, DateTime pEndDateTime) {
+            List<GetRptMDV4BookingCatLabelResult> _rtnList = new List<GetRptMDV4BookingCatLabelResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV4BookingCatLabel(pAgentCodeIn, pStartDateTime, pEndDateTime).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4BookingCatLabel", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+       
+
+        public List<GetMDAssetByCurrCodeV2Result> GetMDAssetByCurrCodeV2(string pAgentCodeIn, string pYear, string pMonth, string pShowSubLevel) {
+            try {
+                List<GetMDAssetByCurrCodeV2Result> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetMDAssetByCurrCodeV2(pAgentCodeIn, pYear, pMonth, pShowSubLevel).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetMDAssetByCurrCodeV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        // Page 7 意見需求
+        public List<GetRptMDV4UnFinishedAdviceLstResult> GetRptMDV4UnFinishedAdviceLst(string pAgentCodeIn) {
+            try {
+                List<GetRptMDV4UnFinishedAdviceLstResult> _return = null;
+                using (var _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDV4UnFinishedAdviceLst(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception e) {
+                throw new Exception(e.Message);
+            }
+        }
+
+        // 7. 消費分析
+        public List<SUNCRM_GetAgentExpensesResult> SUNCRM_GetAgentExpenses(string pAgentCodeIn) {
+            try {
+                List<SUNCRM_GetAgentExpensesResult> _return = null;
+                using (var _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.SUNCRM_GetAgentExpenses(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception e) {
+                throw new Exception(e.Message);
+            }
+        }
+
+        // 7. 消費排行TOP 10 + 最近半年消費排行TOP 10
+        public List<GetRptMDV4ExpCatRankResult> GetRptMDV4ExpCatRank(string pAgentCodeIn) {
+            try {
+                List<GetRptMDV4ExpCatRankResult> _return = null;
+                using (var _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDV4ExpCatRank(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception e) {
+                throw new Exception(e.Message);
+            }
+        }
+
+        // 7. 消費紀錄(近10次)
+        public List<GetRptMDV4ExpRecordLstResult> GetRptMDV4ExpRecordLst(string pAgentCodeIn) {
+            try {
+                List<GetRptMDV4ExpRecordLstResult> _return = null;
+                using (var _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDV4ExpRecordLst(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception e) {
+                throw new Exception(e.Message);
+            }
+        }
+
+        //8.接觸禮遇
+        public List<GetRptMDV4ContactLstResult> GetRptMDV4ContactLst(string pAgentCodeIn) {
+            try {
+                List<GetRptMDV4ContactLstResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDV4ContactLst(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+        //8.接觸禮遇
+        public List<GetRptMDV4GiftLstResult> GetRptMDV4GiftLst(string pAgentCodeIn) {
+            try {
+                List<GetRptMDV4GiftLstResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDV4GiftLst(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        //節目
+        public List<GetRptMDV4CorpEventLstResult> GetRptMDV4CorpEventLst(string pAgentCodeIn) {
+            try {
+                List<GetRptMDV4CorpEventLstResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDV4CorpEventLst(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        //海外團
+        public List<GetRptMDV4ForeignTourLstResult> GetRptMDV4ForeignTourLst(string pAgentCodeIn) {
+            try {
+                List<GetRptMDV4ForeignTourLstResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDV4ForeignTourLst(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        //信貸概況
+        public List<GetRptMDV4CreditSummaryResult> GetRptMDV4CreditSummary(string pAgentCodeIn) {
+            List<GetRptMDV4CreditSummaryResult> _rtnList = new List<GetRptMDV4CreditSummaryResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV4CreditSummary(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4CreditSummary", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        //批額年資 + 長期批額＋3個月臨時批額記錄
+        public List<GetRptMDV4CreditHistoryResult> GetRptMDV4CreditHistory(string pAgentCodeIn, string wYearMth) {
+            List<GetRptMDV4CreditHistoryResult> _rtnList = new List<GetRptMDV4CreditHistoryResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV4CreditHistory(pAgentCodeIn, wYearMth).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4CreditHistory", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
 
 
+        //首次批額記錄/文件
+        public List<GetRptMDV4CreditDocLstResult> GetRptMDV4CreditDocLst(string pAgentCodeIn) {
+            List<GetRptMDV4CreditDocLstResult> _rtnList = new List<GetRptMDV4CreditDocLstResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV4CreditDocLst(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4CreditDocLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        //投訴
+        public List<GetRptMDV4UnFinishedComplaintLstResult> GetRptMDV4UnFinishedComplaintLst(string pAgentCodeIn) {
+            try {
+                List<GetRptMDV4UnFinishedComplaintLstResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDV4UnFinishedComplaintLst(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        //投訴跟進
+        public List<GetRptMDV4UnFinishedComplaintFollowResult> GetRptMDV4UnFinishedComplaintFollow(string pAgentCodeIn) {
+            try {
+                List<GetRptMDV4UnFinishedComplaintFollowResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDV4UnFinishedComplaintFollow(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
+
+        //還款方案 概況
+        public List<GetRptMDV4CreditControlContactResult> GetRptMDV4CreditControlContact(string pAgentCodeIn) {
+            try {
+                List<GetRptMDV4CreditControlContactResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDV4CreditControlContact(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4CreditControlContact", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        //還款方案 Label
+        public List<GetRptMDV4CreditControlContactLabelResult> GetRptMDV4CreditControlContactLabel(string pAgentCodeIn) {
+            try {
+                List<GetRptMDV4CreditControlContactLabelResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDV4CreditControlContactLabel(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4CreditControlContactLabel", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

@@ -441,6 +441,12 @@ namespace RollsMary.Base.ViewModel {
                     //只回息
                     tableName = (printObject.wPenaltyRtnAmountHKD ?? 0) > 0 && printObject.wOriginalAmount == 0 ? "Marker_Return" : tableName;
 
+                    //2018-10-22 OP#21891 星際場館Marker單更改
+                    string[] __MarkerCagePrintList = { "1000000001", "2100000001", "2900000001" };//暫時只有星際、銀河1、銀河2需要
+                    if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_PRINT_MARKER_CAGE", "") == "Y" && tableName == "Marker" && __MarkerCagePrintList.Contains(printObject.wCageCodeIn)) {
+                        tableName = "Marker_Cage";
+                    }
+
                     //tableName = printObject.wAmount == 0 ? "Marker_Return" : tableName;
                     printObj = new PrintMessageBase() {
                         RowID = -1,

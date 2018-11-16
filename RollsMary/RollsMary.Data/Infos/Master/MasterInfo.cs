@@ -1929,6 +1929,49 @@ namespace RollsMary.Data.Infos.Master {
             }
         }
 
+        public List<GetSMSRecoveryResult> GetSMSRecovery(GetSMSRecoveryRt pRt, ref string pMsg) {
+            var _rtn = new List<GetSMSRecoveryResult>();
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<ReferRidModel>(pRt.pReferRidLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtn = _dc.GetSMSRecovery(pXML, pRt.pType, pRt.pFmDateTime, pRt.pToDateTime, pRt.pIsRecovered).ToList();
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSMSRecovery", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        //public string SetSMSRecovery(RequestModels.SMS.SetSMSRecoveryRt pRt, ref int? pErrCode, ref string pMsg) {
+        //    List<SetSMSRecoveryResult> _rtnLst = null;
+
+        //    try {
+        //        using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //            XElement pXML = null;
+        //            string _pXMLStr = Transform.ToXML<GetSMSRecoveryResult>(pRt.pData).InnerXml;
+        //            pXML = XElement.Parse(_pXMLStr);
+        //            _rtnLst = _dc.SetSMSRecovery(pXML, 99, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+        //        }
+        //        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+        //            pMsg = "OK";
+        //        }
+        //        return pMsg;
+        //    } catch (Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("SetSMSRecovery", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
+
         #region crm 場館GPS
         public List<GetCompanyGPSLstResult> GetCompanyGPSLst(GetCompanyGPSLstRt pRt, ref string pMsg) {
             var _rtn = new List<GetCompanyGPSLstResult>();

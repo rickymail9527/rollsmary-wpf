@@ -153,7 +153,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
             DataTemplate _dt = new DataTemplate();
             FrameworkElementFactory factory = new FrameworkElementFactory(typeof(CheckBox));
-            factory.SetBinding(CheckBox.IsCheckedProperty, new Binding("wIsSysTran") { Converter = new BoolYNConverter() { IsInverse = true } });
+            factory.SetBinding(CheckBox.IsCheckedProperty, new Binding("wIsSysTran") { Converter = new BoolYNConverter() {  } });
             factory.SetValue(CheckBox.IsEnabledProperty, false);
             _dt.VisualTree = factory;
             GridViewColumn _Col_wIsSysTran = new GridViewColumn { Header = Lang.global_txtIsSystemProcess, CellTemplate = _dt };

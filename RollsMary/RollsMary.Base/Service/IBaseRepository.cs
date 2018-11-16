@@ -154,7 +154,7 @@ namespace RollsMary.Base.Service {
 
         Task<GetAgentIOURp> GetAgentIOUAsync(GetAgentIOURt pRt);
 
-        Task<GetAgentCreditRp> GetAgentCreditAsync(GetAgentCreditRt pRt);
+        //Task<GetAgentCreditRp> GetAgentCreditAsync(GetAgentCreditRt pRt);
 
         Task<GetAgentTypeCRMDashRp> GetAgentTypeCRMDashAsync(GetAgentTypeCRMDashRt pRt);
 
@@ -315,5 +315,7 @@ namespace RollsMary.Base.Service {
         Task<GetAgentPointExp_V2Rp> GetAgentPointExp_V2Async(GetAgentPointExp_V2Rt rt);
         GetRollComboRp GetRollCombo(GetRollComboRt pRt);
         Task<GetUsrSMSTel_ByAgentCodeInRp> GetUsrSMSTel_ByAgentCodeInAsync(GetUsrSMSRt pRt);
+
+        Task<SetApiGoogleTranslateRp> SetApiGoogleTranslate(SetApiGoogleTranslateRt pRt);
     }
 }

@@ -309,6 +309,9 @@ namespace CRM.Share.ViewModel {
                     case "ehotelrequestdtl":
                         refItem = await this.LoadRelatedHotelRequest(log.wRelatedRid.Value);
                         break;
+                    case "epurchase":
+                        refItem = await this.LoadRelatedPurchase(log.wRelatedRid.Value);
+                        break;
                     default:
                         break;
                 }
@@ -407,6 +410,27 @@ namespace CRM.Share.ViewModel {
             return null;
         }
 
+        private async Task<TaskSheetRelatedModel> LoadRelatedPurchase(long pPurchaseRid) {
+            var _rt = new GetPurchaseLotNoForShareRt {
+                pPurchaseRid = pPurchaseRid,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            var _rp = await Task.Run(() => __repository.GetPurchaseLotNoForShare(_rt));
+            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
+                var item = _rp.wLst.FirstOrDefault();
+                return new TaskSheetRelatedModel {
+                    RefRowId = item.wPurchaseRid,
+                    RefNo = $"{item.wLotNo}-{item.wBatchNo}",
+                    RefType = "epurchase"
+                };
+            } else {
+                ShowMessage(DialogType.Error, _rp.msg);
+            }
+
+            return null;
+        }
+
         private void TryShowRelatedView(long refRowId, string refNo, string refType) {
             switch (refType?.ToLower()) {
                 //其他消費 RefNo like 'D%'
@@ -476,6 +500,10 @@ namespace CRM.Share.ViewModel {
                 //酒店查詢
                 case "ehotelrequestdtl":
                     this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.HotelBookingRequestAssignView", refRowId);
+                    break;
+                //採購
+                case "epurchase":
+                    this.TryShowRelatedView("CRM.Inventory.dll", "CRM.Inventory.View.PurchaseDtlView", refRowId);
                     break;
                 default:
                     break;
@@ -586,7 +614,7 @@ namespace CRM.Share.ViewModel {
                         TaskSheetResult.wTaskSheetStatus = "P";
                         TaskSheetResult.wRelatedRid = ParamIn.bRowID;
                         TaskSheetResult.wRelatedType = ((TaskSheetModel)ParamIn).pRelatedType;
-                        if (TaskSheetResult.wRelatedType == "eBooking") {
+                        if (new[] { "eBooking", "ePurchase" }.Contains(TaskSheetResult.wRelatedType)) {
                             UcAgentVM.wAgentCodeIn = ((TaskSheetModel)ParamIn).pRelateAgentCodeIn;
                         } else {
                             UcAgentVM.wAgentCodeIn = string.Empty;
@@ -603,6 +631,9 @@ namespace CRM.Share.ViewModel {
             } finally {
                 this.IsBusy = false;
                 __isFirstLoad = false;
+
+                // 刪除前一個Popup的ActionCode權限，否則會用到前一個，Save時不用輸入行動碼也可以保存
+                base.PopupAuthorized(null);
             }
         }
 

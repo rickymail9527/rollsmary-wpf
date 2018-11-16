@@ -100,6 +100,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtOrderAccount}" CellTemplate="{StaticResource Template_AgentCode}" />
                             <GridViewColumn Header="{x:Static lang:Lang.txtGuestAccount}" CellTemplate="{StaticResource Template_RelateAgentCodeIn_Display}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wInWarehouse}" DisplayMemberBinding="{Binding wInWarehouseName}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.txtPurchaseServiceCounter}" DisplayMemberBinding="{Binding wPurchaseCounter}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wCost}" DisplayMemberBinding="{Binding wCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             <GridViewColumn Header="{x:Static lang:Lang.txtType}" DisplayMemberBinding="{Binding wPurchaseTypeName}" />
@@ -111,6 +112,20 @@
                                             Width="300"
                                             Text="{Binding wRemarks}"
                                             TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Width="200" Header="{x:Static lang:Lang.wStoreLocation}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding wStoreLocation}" TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Width="200" Header="{x:Static lang:Lang.txtStoreWarehouse}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding wStoreWarehouse}" TextWrapping="Wrap" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

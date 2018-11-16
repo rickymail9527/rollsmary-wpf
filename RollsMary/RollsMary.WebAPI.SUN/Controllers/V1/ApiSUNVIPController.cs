@@ -590,7 +590,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     wCName = item.wCName,
                     wIsMainInCharge = item.wIsMainInCharge ?? 'N',
                     wName = item.wName,
-                    wTeamName = item.wTeamName
+                    wTeamName = item.wTeamName,
+                    wEmpNo = item.wUsrId,
+                    wADAccount = item.wADAccount
                 });
             }
 
@@ -739,7 +741,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _Model.Add(new GetVIPRollTranInTouchListModel_StaffList {
                     wUsrId = item.wUsrRID,
                     wUsrCName = item.wCName,
-                    wUsrEName = item.wName
+                    wUsrEName = item.wName,
+                    wUsrEmpNo = item.wUsrId
                 });
             }
 
@@ -1248,9 +1251,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         List<StaffLstDetailDataModel> StaffList_Model = new List<StaffLstDetailDataModel>();
                         foreach (GetVIPServiceStaffResult staffData in StaffLst) {
                             StaffLstDetailDataModel staff = new StaffLstDetailDataModel() {
-                                wUsrID = staffData.wUsrRID.GetValueOrDefault(),
+                                wUsrID = staffData.wUsrRID,
                                 wUsrCName = staffData.wCName,
-                                wUsrEName = staffData.wEName
+                                wUsrEName = staffData.wEName,
+                                wUsrEmpNo = staffData.wUsrId
                             };
                             StaffList_Model.Add(staff);
                         }
@@ -1275,6 +1279,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 wUpdateUsrCName = AuditLogdata.wUpdByCName,
                                 wUpdateUsrEName = AuditLogdata.wUpdByEName,
                                 wUpdateDatetime = AuditLogdata.wUpdDt.GetValueOrDefault(),
+                                wUpdateUsrEmpNo = AuditLogdata.wUsrId
                             };
                             AuditLog_Model.Add(auditLog);
                         }
@@ -1515,7 +1520,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             RowID = -1,
                             wTableRid = pRt.pRowID ?? 0,
                             wTableName = "eVIPRealTimeWork",
-                            wUsrRID = null
+                            wUsrRID = 0
                         });
                     }
                     _pXMLStr = Transform.ToXML(ServiceStaffResult).InnerXml;
@@ -1592,7 +1597,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         List<StaffLstDetailDataModel> StaffList_Model = new List<StaffLstDetailDataModel>();
                         foreach (GetVIPServiceStaffResult staffData in StaffLst) {
                             StaffLstDetailDataModel staff = new StaffLstDetailDataModel() {
-                                wUsrID = staffData.wUsrRID.GetValueOrDefault(),
+                                wUsrID = staffData.wUsrRID,
                                 wUsrCName = staffData.wCName,
                                 wUsrEName = staffData.wEName
                             };

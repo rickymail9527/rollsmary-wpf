@@ -239,7 +239,6 @@ namespace CRM.Inventory.ViewModel {
                 GetPurchaseLstRp _rp = _repository.GetPurchaseLst(new GetPurchaseLstRt() {
                     pFromDt = null,
                     pToDt = null,
-                    pWarehouseRid = 0,
                     pLotNo = "",
                     pVendorRid = 0,
                     pPurchaseStatus = "",

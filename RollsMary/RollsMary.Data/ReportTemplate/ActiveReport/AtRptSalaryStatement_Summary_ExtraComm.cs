@@ -141,15 +141,40 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             tbComm_TWD.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             tbComm_USD.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
 
-            tbExtraComm_HKD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            tbExtraComm_CNY.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            tbExtraComm_PHP.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            tbExtraComm_AUD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            tbExtraComm_KRW.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            tbExtraComm_TWD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            tbExtraComm_USD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //2018-10-25 OP#22639, 優化糧單特批佣金顯示
+            tbEXTRACOMM_ALL_TOTAL_HKD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_ALL_TOTAL" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_ALL_TOTAL_CNY.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_ALL_TOTAL" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_ALL_TOTAL_PHP.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_ALL_TOTAL" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_ALL_TOTAL_AUD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_ALL_TOTAL" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_ALL_TOTAL_KRW.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_ALL_TOTAL" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_ALL_TOTAL_TWD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_ALL_TOTAL" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_ALL_TOTAL_USD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_ALL_TOTAL" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
 
-            tbTotalExtraCommHKD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM").Sum(s => s.wAmountHKD ?? 0);
+            tbEXTRACOMM_CUR_HOLD_HKD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_CUR_HOLD" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_CUR_HOLD_CNY.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_CUR_HOLD" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_CUR_HOLD_PHP.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_CUR_HOLD" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_CUR_HOLD_AUD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_CUR_HOLD" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_CUR_HOLD_KRW.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_CUR_HOLD" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_CUR_HOLD_TWD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_CUR_HOLD" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_CUR_HOLD_USD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_CUR_HOLD" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+
+            tbEXTRACOMM_EXPIRE_HKD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_EXPIRE" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_EXPIRE_CNY.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_EXPIRE" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_EXPIRE_PHP.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_EXPIRE" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_EXPIRE_AUD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_EXPIRE" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_EXPIRE_KRW.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_EXPIRE" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_EXPIRE_TWD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_EXPIRE" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_EXPIRE_USD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_EXPIRE" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+
+            tbEXTRACOMM_COMM_HKD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_COMM" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_COMM_CNY.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_COMM" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_COMM_PHP.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_COMM" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_COMM_AUD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_COMM" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_COMM_KRW.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_COMM" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_COMM_TWD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_COMM" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_COMM_USD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_COMM" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+
+            tbTotalExtraCommHKD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_COMM").Sum(s => s.wAmountHKD ?? 0);
 
             if (__DataList.Where(w => w.wDataType == "DrinkToCash" && w.wAmount > 0).Any()) {
                 if (__LangCode == "en-GB") {

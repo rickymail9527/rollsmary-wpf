@@ -246,5 +246,6 @@ namespace RollsMary.Share.Models.SMS {
         public decimal wCapitalTips { get; set; }
         public decimal wCustCommission { get; set; }
 
+        public decimal? wRatio { get; set; }
     }
 }

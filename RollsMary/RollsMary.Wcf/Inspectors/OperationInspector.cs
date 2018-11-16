@@ -107,6 +107,7 @@ namespace RollsMary.Wcf.Inspectors {
             //--Write DB Log
             string _params = "";
 
+            //Jacky: 因為需要拎 wcflog 做test case, 所以拎走呢三個常變的數據
             try {
                 if (inputs != null && inputs.Length > 0) {
                     ((Share.Models.BaseRt)inputs[0]).bTraceID = null;

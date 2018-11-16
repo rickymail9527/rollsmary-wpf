@@ -7,6 +7,7 @@ using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -44,6 +45,7 @@ namespace RollsMary.Agent.ViewModel {
 
             LoadDeptLst();
             LoadData();
+            RaisePropertyChanged("IsVisableAutoOp");
             base.Preload();
         }
 
@@ -83,6 +85,52 @@ namespace RollsMary.Agent.ViewModel {
             get { return _IsIncludeSubLevel; }
             set { Set(() => IsIncludeSubLevel, ref _IsIncludeSubLevel, value); }
         }
+
+        private bool _IsVisableAutoOp;
+        public bool IsVisableAutoOp {
+            get {
+                if (ParamIn != null) {
+                    _IsVisableAutoOp = ((EditAgentRemarkHisMessage)ParamIn).pActionType == 'I' ? true : false;
+                }
+                return _IsVisableAutoOp;
+            }
+            set { Set(() => IsVisableAutoOp, ref _IsVisableAutoOp, value); }
+        }
+
+        private List<mLookupModel> _AutoOpLst;
+        public List<mLookupModel> AutoOpLst {
+            get {
+                if (_AutoOpLst == null) {
+                    _AutoOpLst = SysInfo.mLookup.Where(w => w.wType == "REMARK_AUTO_OP").OrderBy(o => o.wSeqNo).ToList();
+                }
+                return _AutoOpLst;
+            }
+        }
+
+        private mLookupModel _AutoOp;
+        public mLookupModel AutoOp {
+            get { return _AutoOp; }
+            set {
+                Set(() => AutoOp, ref _AutoOp, value);
+
+                //2018-10-19 OP#21811, 新增戶口備註內加入自動剔選功能
+                mLookupModel _OpRemark = SysInfo.mLookup.Where(w => w.wType == "REMARK_AUTO_OP2" && w.wCode == value.wCode).FirstOrDefault();
+                string[] _AutoDept = value.wDescr.Split(',');
+                string[] _AutoRemark = (_OpRemark == null ? "" : _OpRemark.wDescr).Split(',');
+                long _Importance = _OpRemark == null ? -1 : _OpRemark.wSeqNo;
+                DeptMutilLst.ForEach(f => f.wIsSelected = (value.wDescr.ToUpper() == "ALL" || _AutoDept.Contains(f.wKey)) ? true : false);
+                DeptSelectedLst.Clear();
+                DeptSelectedLst.AddRange(DeptMutilLst.Where(w => w.wIsSelected));
+                RemarkMutilLst.ForEach(f => f.wIsSelected = (_AutoRemark[0].ToUpper() == "ALL" || _AutoRemark.Contains(f.wKey)) ? true : false);
+                if (_Importance > 0) {
+                    if (ImportanceLst.Options.Where(w => w.Key == _Importance.ToString()).Count() > 0) {
+                        AgentRemarkResult.wImportance = (short)_Importance;
+                    }
+                }
+
+            }
+        }
+
 
         #region Commands
 

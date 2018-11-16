@@ -272,6 +272,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     // __ServiceChoiceCB.SelectedItem = __ServiceChoiceCB.ItemList[0];
                 }
 
+
                 return __AgentIdentityListVM;
 
             }
@@ -394,14 +395,15 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 switch (_AuthIdentityKey) {
                     case "AGENT":
                         LoadMAgent(curGetRollTranInForPlaceByCageV2.wAgentCodeIn);
-                        IsNickNameEnabled = true;
+
+                        OnMDTypeChange();
                         break;
                     case "MDBOSS":
                         LoadAuth();
-                        IsNickNameEnabled = true;
+                        OnMDTypeChange();
                         break;
                     default:
-                        IsNickNameEnabled = false;
+                        OnMDTypeChange();
                         break;
                 }
             }
@@ -415,6 +417,65 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 Set(() => IsNickNameEnabled, ref _IsNickNameEnabled, value);
             }
         }
+
+        private bool _serviceTouchInvisible = false;
+
+        public bool serviceTouchInvisible {
+            get { return _serviceTouchInvisible; }
+            set {
+                Set(() => serviceTouchInvisible, ref _serviceTouchInvisible, value);
+            }
+        }
+
+
+
+        private bool _IsEnableFollowContactRemark = false;
+
+        public bool IsEnableFollowContactRemark {
+            get { return _IsEnableFollowContactRemark; }
+            set {
+                Set(() => IsEnableFollowContactRemark, ref _IsEnableFollowContactRemark, value);
+            }
+        }
+
+        private bool _CommunicationVisible = true;
+
+        public bool CommunicationVisible {
+            get { return _CommunicationVisible; }
+            set {
+                Set(() => CommunicationVisible, ref _CommunicationVisible, value);
+            }
+        }
+
+        private bool _CommunicationInvisible = false;
+
+        public bool CommunicationInvisible {
+            get { return _CommunicationInvisible; }
+            set {
+                Set(() => CommunicationInvisible, ref _CommunicationInvisible, value);
+            }
+        }
+
+
+
+        private bool _serviceTouchVisible = true;
+
+        public bool serviceTouchVisible {
+            get { return _serviceTouchVisible; }
+            set {
+                Set(() => serviceTouchVisible, ref _serviceTouchVisible, value);
+            }
+        }
+
+        private bool _isMeetUpAgentTypeEnalbed = false;
+
+        public bool isMeetUpAgentTypeEnalbed {
+            get { return _isMeetUpAgentTypeEnalbed; }
+            set {
+                Set(() => isMeetUpAgentTypeEnalbed, ref _isMeetUpAgentTypeEnalbed, value);
+            }
+        }
+
 
         private string _OrgNickName = "";
 
@@ -927,16 +988,49 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
         private void OnMDTypeChange() {
 
-            if (SelectedMDType == "A") {
+            if (_AuthIdentityKey == "CLIENT") {
 
+                serviceTouchVisible = false;
+                serviceTouchInvisible = true;
+                CommunicationInvisible = true;
+                CommunicationVisible = false;
+                IsNickNameEnabled = false;
+                isMeetUpAgentTypeEnalbed = false;
+                IsShowFollow = true;
+                IsShowStay = false;
+                IsEnableFollowContactRemark = false;
+
+            } else if (SelectedMDType == "A") {
                 IsShowStay = true;
                 IsShowFollow = false;
+                IsEnableFollowContactRemark = false;
+                serviceTouchVisible = true;
+                serviceTouchInvisible = false;
+                CommunicationInvisible = false;
+                CommunicationVisible = true;
+                if (_AuthIdentityKey == "AGENT" || _AuthIdentityKey == "MDBOSS") {
+                    IsNickNameEnabled = true;
+
+                } else {
+                    IsNickNameEnabled = false;
+                }
+                isMeetUpAgentTypeEnalbed = true;
                 SwitchedCommStr = string.Empty;
-
             } else {
-
                 IsShowStay = false;
                 IsShowFollow = true;
+                IsEnableFollowContactRemark = true;
+                serviceTouchVisible = true;
+                serviceTouchInvisible = false;
+                CommunicationInvisible = false;
+                CommunicationVisible = true;
+                if (_AuthIdentityKey == "AGENT" || _AuthIdentityKey == "MDBOSS") {
+                    IsNickNameEnabled = true;
+
+                } else {
+                    IsNickNameEnabled = false;
+                }
+                isMeetUpAgentTypeEnalbed = true;
                 MeetUpReasonCBStr = string.Empty;
 
             }
@@ -1292,7 +1386,9 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 } else if (IsNickNameEnabled == true && !Check_AgentNickname(AgentDtlResult.wNickName)) {
                     ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
                 } else {
-                    if (SaveMDContactValidation()) {
+                    if (string.IsNullOrEmpty(MeetUpAgentTypeKey)) {
+                        ShowMessage(DialogType.Warning, Lang.statusPlsSelect + Lang.txtMeetUpAgentType);
+                    } else if (SaveMDContactValidation()) {
                         SaveMDContact(
                             (
                                 (DateTime.Now >= curGetRollTranInForPlaceByCageV2.wInDateTime.Value && (DateTime.Now.Subtract(curGetRollTranInForPlaceByCageV2.wInDateTime.Value).TotalMinutes > _ValidMTime) &&
@@ -1441,6 +1537,9 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
         private bool SaveMDContactValidation() {
+            if (_AuthIdentityKey == "CLIENT") {
+                return true;
+            }
             if (SelectedMDType == "A") {
                 if (/*string.IsNullOrEmpty(AuthIdentityKey) ||*/
                     (string.IsNullOrEmpty(AgentDtlResult.wNickName) && (IsNickNameEnabled)) ||
