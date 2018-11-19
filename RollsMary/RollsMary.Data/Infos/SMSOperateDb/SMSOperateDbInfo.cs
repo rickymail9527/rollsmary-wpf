@@ -541,7 +541,7 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
 
 
                         //Begin send manage sms for sunpeople opsman   R#39820 營運管理 層訊息發送到OPSMAN
-                        if (_OperateCustAdminStatus.wIsNeedSendAdmin) {
+                        if (_OperateCustAdminStatus.wIsNeedSendAdmin && _OpsManTel.wIsManagement == "Y") {
                             _OperateCustAdminStatus.wIsNewOpen = "N";
                             _OperateCustAdminStatus.wIsOpsMan = "Y";//2017-11-15 R#39820,營運管理層訊息發送到OpsMAN（營運幫SunPeople）
                             GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)RecipientType.MANAGEMENT, _lang, ref _l1List, ref _l2List, ref _l3List);
