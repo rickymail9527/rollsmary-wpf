@@ -288,6 +288,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                     Profile_All(_PrintDate, pYear, wPhoto, wBossPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstProfileAcctCompInfo, LstGamingProduct, LstCountInfo, LstProfileHistory);
                     __excel.Worksheets["Profile"].Name = Lang.global_txtAgentInfo;
+
                     /*  Profile_BasicInfo(_PrintDate, pYear, wPhoto, wBossPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow);
                     __excel.Worksheets["Profile"].Name = Lang.global_txtAgentInfo;
 
@@ -667,6 +668,65 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             return result;
         }
+        private bool checkDtlValueEmpty(bool noData, string pType, GetMDWinDTLResult pGetMDWinDTLResult) {
+            /*
+            string Rolling = pGetMDWinDTLResult.wRolling == 0 ? "0" : FormatDtlAmountDisplay("Rolling", pGetMDWinDTLResult.wRolling);
+            string WinLoss = pGetMDWinDTLResult.wWinLoss == 0 ? "0" : FormatDtlAmountDisplay("WinLoss", pGetMDWinDTLResult.wWinLoss);
+            string WinLossPercert = pGetMDWinDTLResult.wRolling != 0 && pGetMDWinDTLResult.wWinLoss != 0 ?
+                    FormatDtlAmountDisplay("WinLossPercert", (pGetMDWinDTLResult.wWinLoss / pGetMDWinDTLResult.wRolling) * -100) : "-";
+            string ReturnM = pGetMDWinDTLResult.wReturnM == 0 ? "0" : FormatDtlAmountDisplay("ReturnM", pGetMDWinDTLResult.wReturnM);
+            string ReturnW = pGetMDWinDTLResult.wReturnW == 0 ? "0" : FormatDtlAmountDisplay("ReturnW", pGetMDWinDTLResult.wReturnW);
+            string ExpireDue = pGetMDWinDTLResult.wExpireDue == 0 ? "0" : FormatDtlAmountDisplay("ExpireDue", pGetMDWinDTLResult.wExpireDue);
+            string PlaceCnt = pGetMDWinDTLResult.wPlaceCnt == 0 ? "0" : FormatDtlAmountDisplay("PlaceCnt", pGetMDWinDTLResult.wPlaceCnt); ;
+            string MaxCustCapital = pGetMDWinDTLResult.wMaxCustCapital == 0 ? "0" : FormatDtlAmountDisplay("MaxCustCapital", pGetMDWinDTLResult.wMaxCustCapital); ;
+
+            string cash = pGetMDWinDTLResult.wCash == 0 ? "0" : FormatDtlAmountDisplay("Cash", pGetMDWinDTLResult.wCash);
+            string marker = pGetMDWinDTLResult.wMarker == 0 ? "0" : FormatDtlAmountDisplay("Marker", pGetMDWinDTLResult.wMarker);
+            */
+            switch (pType) {
+                case "I":
+                    if (pGetMDWinDTLResult.wPlaceCnt != 0 || pGetMDWinDTLResult.wMaxCustCapital != 0 || pGetMDWinDTLResult.wExpireDue != 0 || pGetMDWinDTLResult.wReturnW != 0 || pGetMDWinDTLResult.wReturnM != 0) {
+                        noData = false;
+                    }
+                    return noData;
+                case "A":
+                    //
+                    if (pGetMDWinDTLResult.wCash != 0 || pGetMDWinDTLResult.wMarker != 0 || pGetMDWinDTLResult.wRolling != 0 || pGetMDWinDTLResult.wWinLoss != 0 || (pGetMDWinDTLResult.wRolling != 0 && pGetMDWinDTLResult.wWinLoss != 0)) {
+                        noData = false;
+                    }
+                    return noData;
+
+                case "B":
+                    //B Column
+                    if (pGetMDWinDTLResult.wCash != 0 || pGetMDWinDTLResult.wMarker != 0 || pGetMDWinDTLResult.wRolling != 0 || pGetMDWinDTLResult.wWinLoss != 0 || (pGetMDWinDTLResult.wRolling != 0 && pGetMDWinDTLResult.wWinLoss != 0)) {
+                        noData = false;
+                    }
+                    return noData;
+
+                case "Y":
+                    //Y Column
+                    //pWS.Cells["W" + pCurRow].Value = cash;
+                    //pWS.Cells["X" + pCurRow].Value = marker;
+                    if (pGetMDWinDTLResult.wRolling != 0 || pGetMDWinDTLResult.wWinLoss != 0 || (pGetMDWinDTLResult.wRolling != 0 && pGetMDWinDTLResult.wWinLoss != 0)) {
+                        noData = false;
+                    }
+                    return noData;
+
+                case "F":
+                    //F Column
+                    //pWS.Cells["W" + pCurRow].Value = cash;
+                    //pWS.Cells["X" + pCurRow].Value = marker;
+                    if (pGetMDWinDTLResult.wRolling != 0 || pGetMDWinDTLResult.wWinLoss != 0 || (pGetMDWinDTLResult.wRolling != 0 && pGetMDWinDTLResult.wWinLoss != 0)) {
+                        noData = false;
+                    }
+                    return noData;
+
+            }
+
+
+            return noData;
+        }
+
 
         private void SetDtlValueToCell(ExcelWorksheet pWS, int pCurRow, string pType, string pMthColVal,
                 GetMDWinDTLResult pGetMDWinDTLResult) {
@@ -3263,6 +3323,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             int yearCount = 0;
 
             List<GetRptMDWinLossMthDtl_ByYearResult> LstMDDtl = new List<GetRptMDWinLossMthDtl_ByYearResult>();
+         
+
 
             // Get All Year
             List<string> _YearLst = AllLstMDDtl.Select(s => s.wYearMth.Substring(0, 4)).Distinct().OrderByDescending(o => o).ToList();
@@ -3300,6 +3362,54 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             int reduceHeaderWidth = 50;
             yearCount = 0;
+
+            List<string> _removeYearLst = new List<string>();
+            bool noData = true;
+            GetMDWinDTLResult _MDWinDtlRst;
+            string YearMthText;
+
+            foreach (var _year in _YearLst) {
+                noData = true;
+                LstMDDtl = AllLstMDDtl.Where(m => m.wYearMth.Contains(_year)).Select(s => s.CastWithPropertyNames<GetRptMDWinLossMthDtl_ByYearResult>()).ToList();
+                for (int i = 0; i < 12; i++) {
+
+                    YearMthText = String.Format("{0}{1}", _year, GetMthText(i + 1));
+
+                    _MDWinDtlRst = GetDtlAmountValue(LstMDDtl, "I", YearMthText);
+                    noData = checkDtlValueEmpty(noData, "I", _MDWinDtlRst);
+
+                    _MDWinDtlRst = GetDtlAmountValue(LstMDDtl, "A", YearMthText);
+                    noData = checkDtlValueEmpty(noData, "A", _MDWinDtlRst);
+
+                    _MDWinDtlRst = GetDtlAmountValue(LstMDDtl, "B", YearMthText);
+                    noData = checkDtlValueEmpty(noData, "B", _MDWinDtlRst);
+
+                    _MDWinDtlRst = GetDtlAmountValue(LstMDDtl, "Y", YearMthText);
+                    noData = checkDtlValueEmpty(noData, "Y", _MDWinDtlRst);
+
+                    _MDWinDtlRst = GetDtlAmountValue(LstMDDtl, "F", YearMthText);
+                    noData = checkDtlValueEmpty(noData, "F", _MDWinDtlRst);
+
+                }
+                if (noData == true) {
+                    CurrRow++;
+
+                    _ws.Cells["B" + (CurrRow + 1)].Value = _year + " " + Lang.txtNoRelativeData;
+                    FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 560);
+                    FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 560, HorizontalAlignmentStyle.Center, false, "", true, 0, 9, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+                    _removeYearLst.Add(_year);
+
+                    CurrRow++;
+                }
+
+            }
+
+            foreach (var _year in _removeYearLst) {
+                _YearLst.Remove(_year);
+            }
+
+
+
             foreach (var _year in _YearLst) {
                 //資訊
                 #region
