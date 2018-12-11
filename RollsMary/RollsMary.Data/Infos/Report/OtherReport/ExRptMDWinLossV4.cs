@@ -5489,7 +5489,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
             CurrRow++;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "總批額(包臨時額)";
+            _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtCreditIncublePreset;
             //Lang.MDRtp_txtNotExpired;
             _ws.Cells["F" + (CurrRow + 1)].Value = Lang.MDRtp_txtNotExpired;
             _ws.Cells["I" + (CurrRow + 1)].Value = Lang.MDRpt_txtExpired;

@@ -25167,6 +25167,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 總批額(包臨時額).
+        /// </summary>
+        public static string txtCreditIncublePreset {
+            get {
+                return ResourceManager.GetString("txtCreditIncublePreset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 批額資料.
         /// </summary>
         public static string txtCreditInfo {
@@ -68450,7 +68459,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to MD殺數報表V4.
+        ///   Looks up a localized string similar to 客戶報表.
         /// </summary>
         public static string typeRMDWINLOSSRPTV4_REPORT {
             get {

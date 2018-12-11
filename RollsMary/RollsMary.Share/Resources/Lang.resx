@@ -26976,6 +26976,9 @@
   <data name="txtSelfEmployed" xml:space="preserve">
     <value>自僱</value>
   </data>
+  <data name="txtCreditIncublePreset" xml:space="preserve">
+    <value>總批額(包臨時額)</value>
+  </data>
   <data name="txtFullTime" xml:space="preserve">
     <value>全職受僱</value>
   </data>
@@ -29447,7 +29450,7 @@
     <value>本月保留佣金差額</value>
   </data>
   <data name="typeRMDWINLOSSRPTV4_REPORT" xml:space="preserve">
-    <value>MD殺數報表V4</value>
+    <value>客戶報表</value>
   </data>
   <data name="txtVIPMeetUp" xml:space="preserve">
     <value>VIP接觸</value>
