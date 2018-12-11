@@ -11275,6 +11275,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 已簽已過期.
+        /// </summary>
+        public static string MDRpt_txtExpired {
+            get {
+                return ResourceManager.GetString("MDRpt_txtExpired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已簽未過期.
+        /// </summary>
+        public static string MDRtp_txtNotExpired {
+            get {
+                return ResourceManager.GetString("MDRtp_txtNotExpired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 消費.
         /// </summary>
         public static string mExpense {

@@ -2532,6 +2532,9 @@
   <data name="global_txtExpired" xml:space="preserve">
     <value>已過期</value>
   </data>
+  <data name="MDRpt_txtExpired" xml:space="preserve">
+    <value>已簽已過期</value>
+  </data>
   <data name="global_txtExpParentCode" xml:space="preserve">
     <value>消費類型</value>
   </data>
@@ -2777,6 +2780,9 @@
   </data>
   <data name="global_txtNotExpired" xml:space="preserve">
     <value>未過期</value>
+  </data>
+   <data name="MDRtp_txtNotExpired" xml:space="preserve">
+    <value>已簽未過期</value>
   </data>
   <data name="global_txtNotFound" xml:space="preserve">
     <value>找不到</value>
