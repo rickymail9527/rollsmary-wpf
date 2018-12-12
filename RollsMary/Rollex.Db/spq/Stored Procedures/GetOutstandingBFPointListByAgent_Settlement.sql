@@ -1,0 +1,60 @@
+﻿
+CREATE PROCEDURE [spq].[GetOutstandingBFPointListByAgent_Settlement] (
+	/*
+		版面: 積分累數記錄
+		exec [spq].[GetOutstandingBFPointListByAgent_Settlement] '1000010180', '201603'
+	*/
+	@pAgentCodeIn VARCHAR(14),
+	@pYearMth VARCHAR(6)
+	)
+AS
+BEGIN TRY
+	SET NOCOUNT ON;
+	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+
+	SELECT ebt.wCompNo,
+		mc.wCName,
+		ebt.wCageCodeIn,
+		cg.wCName As wCageCName,
+		ebt.wPointType,
+		CASE WHEN (mc.wDrinkGrp = 0) THEN N'共用' ELSE N'不共用' END AS wDrinkGrpStr,
+		ebt.wCurrCode,
+		SUM(ebt.wInAmt - ebt.wTotSetAmt) AS wOutstandingBFPointAmt
+	FROM dbo.eBFTran ebt
+	INNER JOIN dbo.mCompany mc
+		ON mc.wCompNo = ebt.wCompNo
+	INNER JOIN dbo.mCage cg
+		ON cg.wCageCodeIn = ebt.wCageCodeIn
+	INNER JOIN dbo.mSettlePeriod msp
+		ON msp.wPeriodCodeIn = ebt.wPeriodCodeIn_Process
+	WHERE ebt.wActionType = ''
+		AND ebt.wItemGrp = 'DRINK'
+		AND ebt.wStatus = 'O'
+		AND ebt.wAgentCodeIn = @pAgentCodeIn
+		AND msp.wYear + msp.wMonth <= @pYearMth
+		AND ebt.wExpirePeriod >= @pYearMth
+	GROUP BY ebt.wCompNo,
+		mc.wCName,
+		ebt.wCageCodeIn,
+		cg.wCName,
+		ebt.wPointType,
+		CASE WHEN (mc.wDrinkGrp = 0) THEN N'共用' ELSE N'不共用' END,
+		ebt.wCurrCode
+	ORDER BY ebt.wCurrCode,
+		ebt.wCompNo,
+		ebt.wCageCodeIn,
+		ebt.wPointType
+
+END TRY
+BEGIN CATCH
+	ROLLBACK;
+		/* 
+	SELECT
+		ERROR_NUMBER() AS ErrorNumber,
+		ERROR_SEVERITY() AS ErrorSeverity,
+		ERROR_STATE() AS ErrorState,
+		ERROR_PROCEDURE() AS ErrorProcedure,
+		ERROR_LINE() AS ErrorLine,
+		ERROR_MESSAGE() AS ErrorMessage
+	--*/
+END CATCH

@@ -1,0 +1,25 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.Popup.PopupMessageView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        mc:Ignorable="d ignore"  Width="230" Loaded="BaseCore_Loaded">
+
+    <Grid>
+        <Border BorderThickness="2" >
+            <StackPanel Orientation="Vertical" >
+                <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                    <Image Source="/RollsMary.Share;Component/Resources/images/iconHighImportance.png" Visibility="{Binding VisIconWarning,Converter={StaticResource BoolToVisibilityConverter}}" Height="45"/>
+                    <TextBlock Text="{Binding wMessage}" Style="{StaticResource DataTextBlock}" Foreground="{Binding MessageColor}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="5,5,5,5" HorizontalAlignment="Right">
+                    <Button Content="{x:Static lang:Lang.global_btnEnter}" Command="{Binding SubmitCommand}" />
+                    <Button Content="{x:Static lang:Lang.global_btnCancel}" Command="{Binding CancelCommand}" Margin="5,0,0,0" Visibility="{Binding Vis_Cancel, Converter={StaticResource YesNoToVisibilityConverter}}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</local:BaseCore>

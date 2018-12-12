@@ -1,0 +1,280 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [apiSet].[SUNMD_SetProcessMDContactNotes] (
+    /*
+		SUN MD 2.4 Set MDContactNotes
+
+		EXEC [apiSet].[SUNMD_SetProcessMDContactNotes] N'<DataSet>
+  <Record RowID="222" wTranNo="10000000010041" wContactRemark="AABq" wOnSiteRemark="Test_1" wOnSiteContactBy="70000000010000" wMDFollowBy="0" wMDUpdBy="1000000124"
+  wPublicIP = "2.2.2.3" wOnSitePublicIP="2.2.2.2"
+   />
+</DataSet>', N'<DataSet>
+  <Record RowID="222" wMDContactNotesRid="0" wCategory="MD_SERCOUNTER" wOption="PRESENT_GIFT" wValue="N" />
+</DataSet>', 0, ''
+	*/
+    @pXML AS  XML,
+	@pDtlXML AS XML,
+    @pErrCode INT		   = 0 OUTPUT,
+    @pErrMsg  NVARCHAR(200) = '' OUTPUT
+)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+    SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+    DECLARE
+	   @sDocHandle	  INT,
+	   @sDtlDocHandle			INT,
+	   @sBeginTranCount INT   = 0,
+	   @sRecCount	  INT	  = 0,
+	   @sRuningIndex INT	  = 1,
+	   @sRowID	  BIGINT	  = 0,
+	   @sMDContactRid BIGINT = 0,
+	   @sActionType	CHAR(1),
+	   @sNow		  DATETIME2 = dbo.fnUTC8Now();
+
+    DECLARE @sRtn TABLE (RowID BIGINT);
+
+    --SELECT RowID FROM @sRtn AS sr; RETURN;
+
+	SET @sBeginTranCount = @@trancount;
+    SELECT @pErrCode = 0, @pErrMsg = '';
+
+    EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+	    
+	--  eMDContactNotes
+	SELECT
+	    wRowNum = ROW_NUMBER() OVER(ORDER BY RowID), 
+	    *
+	INTO
+	    #sDataSet
+	FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)
+	WITH (
+			RowID bigint, wAgentType varchar (15) ,wTranNo VARCHAR(14),wContactRemark nvarchar (3800) ,
+			wOnSiteRemark NVARCHAR(3800),wFieldIdentity VARCHAR(15),wOnSiteContactBy bigint, 
+			wMDFollowBy bigint, wMDUpdBy bigint, wMDUpdDt DATETIME2, wPublicIP VARCHAR(50), wOnSitePublicIP VARCHAR(50), wAuthIdentity VARCHAR(15)
+	)
+
+	SELECT @sActionType = CASE WHEN ISNULL(emn.RowID, 0) = 0 THEN 'I' ELSE 'U' END
+	FROM #sDataSet ds
+	LEFT JOIN dbo.eMDContactNotes emn
+		ON ds.wTranNo = emn.wRollTranNo
+	--
+	EXEC sp_xml_preparedocument @sDtlDocHandle OUTPUT, @pDtlXML
+	    
+	--  eMDContactNotesDtl
+	SELECT
+	    wRowNum = ROW_NUMBER() OVER(ORDER BY RowID), 
+	    *
+	INTO
+	    #sDtlDataSet
+	FROM OPENXML (@sDtlDocHandle, 'DataSet/Record', 1)
+	WITH (
+		RowID bigint, wMDContactNotesRid bigint, wCategory varchar (30) , 
+		wOption varchar (30) , wValue varchar (30) , RecordState VARCHAR(1)
+	)
+
+	--SELECT * FROM #sDtlDataSet
+
+	BEGIN TRY
+
+		IF @sBeginTranCount = 0 BEGIN
+	        BEGIN TRAN
+	    END
+
+		IF (
+			 SELECT COUNT(0) 
+			 FROM #sDataSet AS ds
+			 INNER JOIN dbo.eRollTran ert ON ds.wTranNo = ert.wTranNo
+			 WHERE DATEADD(HOUR,2,ert.wOutDateTime) < GETDATE()) >0 BEGIN
+
+			 set @pErrCode = 9999
+			 set @pErrMsg = N'離塲已超過2小時,不能編輯'
+			 RAISERROR (@pErrMsg, 11, 1)
+
+		END
+
+		IF (SELECT COUNT(0) 
+			 FROM   #sDataSet AS ds LEFT JOIN
+				    dbo.eRollTran AS eRT ON eRT.wTranNo = ds.wTranNo   LEFT JOIN
+				    dbo.mCompanyPublicIP AS mCPIP ON  eRT.wCompNo = mCPIP.wCompNo 		 
+			 WHERE mCPIP.wStatus = 'A') = 0
+	    BEGIN
+		   
+			 set @pErrCode = 9999
+			 set @pErrMsg = N'TranNo記錄有問題,不能編輯'
+			 RAISERROR (@pErrMsg, 11, 1)
+		  
+	    END
+
+		IF @sActionType = 'I' BEGIN 
+			SELECT @sMDContactRid = emn.RowID  
+				FROM #sDataSet ds
+				LEFT JOIN dbo.eMDContactNotes emn ON ds.wTranNo = emn.wRollTranNo
+			
+			IF ISNULL(@sMDContactRid,0) > 0 BEGIN
+				set @pErrCode = 9999
+				set @pErrMsg = N'記錄已存在'
+				RAISERROR (@pErrMsg, 11, 1)
+			END
+		END
+
+		--SELECT * FROM #sDataSet
+
+		
+
+		SET @pXML = (	SELECT TOP 1
+						et.RowID,
+						ds.wTranNo AS wRollTranNo,
+						'' AS wAgentType,
+						'' AS wFieldIdentity,
+						ds.wContactRemark AS wContactRemark,
+						ds.wOnSiteRemark AS wOnSiteRemark,
+						mou.RowID AS wOnSiteContactBy,
+						mfu.RowID  AS wFollowBy,
+						muu.RowID AS wUpdBy ,
+						wUpdDt = @sNow,
+						ISNULL(ds.wAuthIdentity, '') AS wAuthIdentity,
+						(CASE WHEN mCPIP.wSitePublicIP = ds.wPublicIP THEN 'Y' else 'N' END) AS wIsValid,
+						RecordState = CASE WHEN ISNULL(et.RowID, -1) = -1 THEN 'I' ELSE 'U' END
+					FROM #sDataSet AS ds
+					LEFT JOIN eMDContactNotes AS et ON ds.wTranNo = et.wRollTranNo
+					LEFT JOIN mUsr AS mou ON mou.RowID = ds.wOnSiteContactBy
+					LEFT JOIN mUsr AS mfu ON mfu.RowID = ds.wMDFollowBy
+					LEFT JOIN mUsr as muu ON muu.RowID = ds.wMDUpdBy
+					LEFT JOIN eRollTran AS eRT ON eRT.wTranNo = ds.wTranNo --Fix Bug 2018-04-16 12:02 OP#17027  API : ApiSUNMD/v1/SetProcessMDContactNotes  result 是success 但是沒有生成記錄
+					--LEFT JOIN eRollTran AS eRT ON eRT.wTranNo = et.wRollTranNo  --因為eMDContactNotes AS et新增時沒有數據, 再Join mCompanyPublicIP后 WHERE mCPIP.wStatus = 'A' @pXML就沒有數據
+					LEFT JOIN mCompanyPublicIP AS mCPIP ON eRT.wCompNo = mCPIP.wCompNo WHERE mCPIP.wStatus = 'A'
+					FOR XML RAW('Record'), ROOT('DataSet')
+				 );
+
+
+		--INSERT INTO @sRtn
+		INSERT INTO @sRtn
+			        ( RowID )
+		EXEC spa.SetMDContactNotes 
+				@pXML = @pXML, -- xml			 
+			    @pMainCompNo = NULL, -- int
+			    @pTestMode = '0', -- varchar(64)
+			    @pNonceToken = '',
+				@pReturnResultSet = 'Y',
+				@pErrCode = @pErrCode OUTPUT, -- int
+			    @pErrMsg = @pErrMsg OUTPUT -- nvarchar(200)
+		
+		SELECT @sRowID = RowID FROM @sRtn
+
+		--SELECT * FROM @sRtn AS sr;
+
+		IF (@sActionType = 'I') BEGIN
+			SET @pDtlXML=(SELECT dds.RowID,
+								 @sRowID AS wMDContactNotesRid,
+								 dds.wCategory, 
+								 dds.wOption,
+								 ISNULL(dds.wValue,'N') AS wValue, 
+								 RecordState = 'I'
+								 FROM #sDtlDataSet dds
+								 ORDER BY RowID DESC
+							FOR XML RAW('Record'),
+								ROOT('DataSet'));
+		END
+		ELSE IF (@sActionType = 'U') BEGIN
+			SET @pDtlXML=(SELECT dds.RowID,
+								 @sRowID AS wMDContactNotesRid,
+								 dds.wCategory, 
+								 dds.wOption,
+								 ISNULL(dds.wValue,'N') AS wValue, 
+								 RecordState = CASE WHEN ISNULL(mcnd.RowID, -1) = -1 THEN 'I' ELSE 'U' END
+								 FROM #sDtlDataSet dds
+								 LEFT JOIN dbo.eMDContactNotesDtl mcnd ON mcnd.wCategory = dds.wCategory AND mcnd.wMDContactNotesRid = @sRowID
+								 ORDER BY RowID DESC
+							FOR XML RAW('Record'),
+								ROOT('DataSet'));
+		END
+
+		EXEC spa.SetMDContactNotesDtl @pXML = @pDtlXML, -- xml
+			@pMainCompNo = NULL, -- int
+			@pTestMode = '0', -- varchar(64)
+			@pNonceToken = '',
+			@pReturnResultSet = 'N',
+			@pErrCode = @pErrCode OUTPUT, -- int
+			@pErrMsg = @pErrMsg OUTPUT -- nvarchar(200)
+
+
+--BEGIN
+	declare 
+	@sAgentCodeIn VARCHAR(14),
+	@sUpdBy BIGINT,
+	@sUpdDt DATETIME2(7),
+	@sCompNo INT,
+	@sRollTranNo VARCHAR(14);
+
+    SELECT @sRowID = RowID FROM @sRtn
+
+	SELECT @sUpdBy = wMDUpdBy,@sUpdDt = wMDUpdDt ,@sRollTranNo = wTranNo FROM #sDataSet
+
+	SELECT @sAgentCodeIn = ert.wAgentCodeIn,@sCompNo = ert.wCompNo 
+	FROM dbo.eRollTran ert
+	WHERE ert.wTranNo = @sRollTranNo
+
+	SELECT @sMDContactRid = @sRowID 
+
+	DECLARE @sTripXMLStr NVARCHAR(MAX)
+
+	SELECT @sTripXMLStr = (SELECT @sAgentCodeIn AS wAgentCodeIn,'eMDContactNotes' AS wTableName, @sMDContactRid AS wTableRid,'MARY' AS wFromType,  
+								rt.wInDateTime AS wStartDateTime, rt.wOutDateTime AS wEndDateTime,
+							@sActionType AS RecordState,
+							@sUpdBy AS wUpdBy, @sUpdDt AS wUpdDt, 'apiSet.SUNMD_SetProcessMDContactNotes' AS wCreateSrc,@sCompNo AS wCompNo,'A' AS wStatus 
+	FROM #sDataSet ds
+	INNER JOIN dbo.eRollTran rt ON rt.wTranNo = ds.wTranNo
+	FOR XML RAW('Record'),ROOT('DataSet'))
+	EXEC [spa].[SetProcessTripActionFlow] @sTripXMLStr,0,0,'','N','','','',@pErrCode OUTPUT,@pErrMsg OUTPUT
+			
+	IF ISNULL(@pErrMsg,'') <> ''
+	BEGIN
+		RAISERROR(@pErrMsg, 11, 1);
+	END
+
+--end
+
+	    IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
+	        COMMIT
+	    END
+    
+	END TRY
+	BEGIN CATCH
+		DECLARE 
+	        @sErrorNum INT, 
+	        @sCatchErrorMessage NVARCHAR(4000), 
+	        @xstate INT,
+	        @sProcedureName VARCHAR(100),
+	        @sRtnCodeLog INT,
+	        @sErrMessageLog NVARCHAR(4000)
+	        
+		SELECT 
+	        @sErrorNum = ERROR_NUMBER(), 
+	        @sCatchErrorMessage = ERROR_MESSAGE(), 
+	        @xstate = XACT_STATE(), 
+	        @sProcedureName = OBJECT_NAME(@@PROCID)
+			
+	    IF ISNULL(@pErrCode, 0) = 0 BEGIN
+	        SET @pErrCode = 999;
+	    END
+	    SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+
+	    IF @sBeginTranCount = 0 AND (@xstate = 1 OR @xstate = -1) BEGIN
+			-- transaction created within this sp
+	        ROLLBACK;
+		END
+	        
+	END CATCH
+
+	SELECT RowID FROM @sRtn AS sr;  
+
+    EXEC sp_xml_removedocument @sDocHandle;
+
+END;
+
+GO
