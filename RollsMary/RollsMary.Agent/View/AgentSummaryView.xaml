@@ -5252,8 +5252,8 @@
                 <AdornerDecorator Visibility="{Binding IsShowRemittance, Converter={StaticResource BoolToVisibilityConverter}}">
                     <StackPanel
                         Margin="0,0,0,10"
-                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl7}"
-                        b:AdornerBehaviour.ShowAdorner="{Binding IsMemberCardBusy}">
+                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl_Remittance}"
+                        b:AdornerBehaviour.ShowAdorner="{Binding IsRemittanceBusy}">
                         <Border Style="{StaticResource BorderStyle_Header_Summary}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="MouseLeftButtonDown">
