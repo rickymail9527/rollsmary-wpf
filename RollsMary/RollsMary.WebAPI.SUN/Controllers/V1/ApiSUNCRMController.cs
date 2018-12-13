@@ -9,16 +9,20 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
 using RollsMary.WebAPI.SUN.Models;
+using RollsMary.WebAPI.SUN.Models.ApiSUNCRM;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Configuration;
 using System.Data.Linq;
+using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Web.Http;
+using System.Web.Http.Results;
 using System.Xml.Linq;
+using System.Xml.Serialization;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiSUNCRMController : ApiController {
@@ -3133,7 +3137,52 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return false;
         }
 
+        #region CRM送禮特批 
+        [HttpPost]
+        public JsonResult<setGiftRp> setGift([FromBody]setGiftRt pRt) {
+            var _rp = new setGiftRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
 
+            try {
+                var _errMsg = string.Empty;
+                var _errCode = default(int?);
+                var _xml = Serializer(typeof(setGiftRt), pRt);
+
+                using (var _dc = new SUNCRMDataContext(__cs_api)) {
+                    var _result = _dc.SUNCRM_SetGift(XElement.Parse(_xml), ref _errCode, ref _errMsg).FirstOrDefault();
+
+                    _rp.wCode = _errCode.GetValueOrDefault();
+                    _rp.wSuccess = !(_errCode > 0);
+                    _rp.wMessage = _errMsg;
+                    _rp.GiftResult = !_rp.wSuccess ? null : new GiftModel { RowID = _result?.RowID ?? 0 };
+                }
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        private string Serializer(Type type, object target) {
+            var _ms = new MemoryStream();
+            var _xml = new XmlSerializer(type);
+            //序列化对象  
+            _xml.Serialize(_ms, target);
+            _ms.Position = 0;
+            var _sr = new StreamReader(_ms);
+            var _str = _sr.ReadToEnd();
+
+            _sr.Dispose();
+            _ms.Dispose();
+
+            return _str;
+        }
+        #endregion
 
     }
 }

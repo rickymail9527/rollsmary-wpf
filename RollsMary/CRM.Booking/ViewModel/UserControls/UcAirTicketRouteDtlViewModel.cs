@@ -38,6 +38,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             get { return __isCheckWaiting; }
             set { Set(() => IsCheckWaiting, ref __isCheckWaiting, value); }
         }
+
         private bool __isVisibileAddFlightBtn;
         public bool IsVisibileAddFlightBtn {
             get { return __isVisibileAddFlightBtn; }
@@ -196,17 +197,20 @@ namespace CRM.Booking.ViewModel.UserControls {
         }
         #region LOAD DROPDOWN
         private async void LoadDropDownData() {
+            ObservableCollection<Option> _airportLst = null;
             ObservableCollection<Option> _flightType = null;
             ObservableCollection<Option> _airLines = null;
             ObservableCollection<Option> _airClass = null;
 
             await Task.Factory.StartNew(() => {
                 Parallel.Invoke(
+                    () => _airportLst = CRM.Share.Global.OptionLst.AirportLst.GetAirportLst(false),
                     () => _flightType = Helper.Utils.GetLookupList(CRMConstant.FlightType),
                     () => _airLines = Helper.Utils.GetLookupList("AIRLINES"),
                     () => _airClass = Helper.Utils.GetLookupList("AIR_CLASS"));
             });
 
+            AirportLst = _airportLst;
             FlightTypeList = _flightType;
             AirlineLst = _airLines;
             TravelClassLst = _airClass;

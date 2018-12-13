@@ -4,17 +4,19 @@ using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext;
+using RollsMary.WebAPI.SUN.IMService;
 using RollsMary.WebAPI.SUN.Models;
 using RollsMary.WebAPI.SUN.Models.ApiSUNVIP;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Web.Http;
 using System.Web.Http.Results;
 using System.Xml.Linq;
-
+using System.Xml.Serialization;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiSUNVIPController : ApiController {
@@ -1896,6 +1898,194 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        #region 酒店房間管理
+        // 5.1 酒店房間管理（取得目前相關的事件）
+        [HttpGet]
+        [HttpPost]
+        public JsonResult<getDeptRoomRequestEventListRp> getDeptRoomRequestEventList() {
+            var _rp = new getDeptRoomRequestEventListRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                SUNCRM_GetDeptRoomEventLstResult[] _lst = null;
+
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                    _lst = _dc.SUNCRM_GetDeptRoomEventLst().ToArray();
+                }
+
+                _rp.wEventLst = _lst?.Select(item => new DeptRoomEventModel {
+                    wEventRid = item.RowID,
+                    wName = item.wName,
+                    wCode = item.wCode,
+                    wStartDate = item.wStartDate,
+                    wEndDate = item.wEndDate,
+                    wBookingStartDate = item.wBookingStartDate,
+                    wBookingEndDate = item.wBookingEndDate
+                }).ToArray();
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        // 5.2 酒店房間管理（助理所負責的訂房記錄）
+        [HttpPost]
+        public JsonResult<getDeptRoomRequestRecordListRp> getDeptRoomRequestRecordList([FromBody]getDeptRoomRequestRecordListRt pRt) {
+            var _rp = new getDeptRoomRequestRecordListRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                var _msg = string.Empty;
+                SUNCRM_GetDeptRoomRequestLstResult[] _lst = null;
+
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                    _lst = _dc.SUNCRM_GetDeptRoomRequestLst(pRt.pEventRid, pRt.pFollowStaffRid, pRt.pDeptReqRoomRid, ref _msg).ToArray();
+                }
+
+                if (_msg != "OK") {
+                    throw new Exception(_msg);
+                } else {
+                    var _reqSerializer = new XmlSerializer(typeof(DeptRoomReqModel));
+                    var _repSerializer = new XmlSerializer(typeof(DeptRoomRepModel));
+                    var _msgSerializer = new XmlSerializer(typeof(DeptRoomMsgModel));
+
+                    var _reqLst = _lst?.Where(item => item.wType == "eDeptReqRoom").Select(item => {
+                        return (DeptRoomReqModel)_reqSerializer.Deserialize(new StringReader(item.wData));
+                    }).ToList();
+
+                    var _repLst = _lst?.Where(item => item.wType == "eDeptRespRoom").Select(item => {
+                        return (DeptRoomRepModel)_repSerializer.Deserialize(new StringReader(item.wData));
+                    }).ToList();
+
+                    var _msgLst = _lst?.Where(item => item.wType == "eChat").Select(item => {
+                        return (DeptRoomMsgModel)_msgSerializer.Deserialize(new StringReader(item.wData));
+                    }).ToList();
+
+                    _reqLst?.ForEach(item => {
+                        item.wDeptRoomRepLst = _repLst?.Where(x => x.wRequestNo == item.wRequestNo).ToArray();
+                        item.wDeptRoomMsgLst = _msgLst?.Where(x => x.wRequestNo == item.wRequestNo).ToArray();
+                    });
+
+                    _rp.wLst = _reqLst?.ToArray();
+                }
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        // 5.3 酒店房間管理（"CS確認"/"CS更正"時, VIP and MD 助理才可以更新狀態）
+        [HttpPost]
+        public JsonResult<setDeptRoomResponeStatusRp> setDeptRoomResponeStatus([FromBody]setDeptRoomResponeStatusRt pRt) {
+            var _rp = new setDeptRoomResponeStatusRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                var _errMsg = string.Empty;
+                var _errCode = default(int?);
+
+                var _xml = $"<Record wDeptRespRoomRid=\"{pRt.pDeptRespRoomRid}\" wDeptStatus=\"{pRt.pDeptStatus}\" wRemark=\"{pRt.pRemark?.Replace("<", "&lt;").Replace(">", "&gt;")}\" wUpdBy=\"{pRt.pUpdBy}\" />";
+
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                    var _result = _dc.SUNCRM_SetDeptRoomResponse(XElement.Parse(_xml), ref _errCode, ref _errMsg).FirstOrDefault();
+
+                    _rp.wCode = _errCode.GetValueOrDefault();
+                    _rp.wSuccess = !(_errCode > 0);
+                    _rp.wMessage = _errMsg;
+                    _rp.wRoomRespone = !_rp.wSuccess ? null : new DeptRoomResponeModel { RowID = _result?.wDeptRespRoomRid ?? 0 };
+
+                    if (_rp.wSuccess && _result != null && !String.IsNullOrWhiteSpace(pRt.pRemark)) {
+                        var _requestNo = _result.wRequestNo;
+                        var _deptCd_CRM = _result.wCRM_Dept;
+                        var _userId = _result.wUsrId;
+                        var _userCName = _result.wUsrName;
+                        var _message = pRt.pRemark;
+
+                        // 發IM
+                        SendMessage(_requestNo, _deptCd_CRM, _userId, _userCName, _message);
+                    }
+                }
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        private async void SendMessage(string requestNo, string deptCd, string userId, string userCName, string message) {
+            var xmpp = XMPPChatService.GetSingleton();
+            var nickname = deptCd + "_" + userId + "_" + userCName;
+            var isSuccess = await xmpp.Login(userId, XMPPHelper.LoginKey);
+            if (!isSuccess) {
+                await XMPPHelper.CreateUser(userId, XMPPHelper.LoginKey);
+                isSuccess = await xmpp.Login(userId, XMPPHelper.LoginKey);
+            }
+            if (isSuccess) {
+                await xmpp.EnterRoom(nickname, XMPPHelper.RoomId_Prefix + requestNo);
+                await xmpp.SendGroupChatMessage(message);
+                xmpp.Logout();
+            }
+
+
+        }
+
+        // 5.4 酒店房間管理（狀態）
+        [HttpGet]
+        [HttpPost]
+        public JsonResult<getDeptRoomOptionSetRp> getDeptRoomOptionSet() {
+            var _rp = new getDeptRoomOptionSetRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                SUNCRM_GetDeptRoomOptionLstResult[] _lst = null;
+
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                    _lst = _dc.SUNCRM_GetDeptRoomOptionLst().ToArray();
+                }
+
+                var _fiterLst = new Func<SUNCRM_GetDeptRoomOptionLstResult[], string, DeptRoomOptionModel[]>((lst, type) => {
+                    return lst.Where(item => item.wType == type).Select(item => new DeptRoomOptionModel {
+                        wCode = item.wCode,
+                        wTitle = item.wTitle,
+                        wSeqNo = item.wSeqNo
+                    }).ToArray();
+                });
+
+                if (_lst?.Length > 0) {
+                    _rp.wDeptStatusLst = _fiterLst(_lst, "DeptStatus");
+                    _rp.wResponeStatusLst = _fiterLst(_lst, "ResponeStatus");
+                    _rp.wRequestStatusLst = _fiterLst(_lst, "RequestStatus");
+                    _rp.wAgentLevelLst = _fiterLst(_lst, "AgentLevel");
+                }
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+        #endregion
 
 
         public char? ConvertTipsTranStatusToChar(string pStatus) {

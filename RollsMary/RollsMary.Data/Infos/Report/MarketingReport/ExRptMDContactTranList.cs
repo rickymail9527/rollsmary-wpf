@@ -21,6 +21,7 @@ namespace RollsMary.Data.Infos.Report {
 
 
 
+
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
             //if (__valCollect["pTeamRID"] is string) long.TryParse(__valCollect["pTeamRID"].ToString(), out pTeamRID);
 
@@ -46,6 +47,7 @@ namespace RollsMary.Data.Infos.Report {
                     int _rowNum = _startRowNum;
                     string _rowNumStr = _rowNum.ToString();
                     //fill content
+
                     foreach (GetRptMDContactTranListResult item in _Data) {
 
                         _ws.Cells["A" + _rowNumStr].Value = item.wRefNo;
@@ -55,15 +57,17 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["E" + _rowNumStr].Value = item.wIsStarlevel == 'Y' ? Lang.global_txtYes : Lang.txtFalse;
                         _ws.Cells["F" + _rowNumStr].Value = item.wContactTypeName;
                         _ws.Cells["G" + _rowNumStr].Value = item.wCategoryTypeName;
-                        _ws.Cells["H" + _rowNumStr].Value = item.wDateFrom.Value.ToString(ConstantString.STR_DATEMINUTE);
-                        _ws.Cells["I" + _rowNumStr].Value = item.wDateTo.Value.ToString(ConstantString.STR_DATEMINUTE);
-                        _ws.Cells["J" + _rowNumStr].Value = item.wLocation;
-                        _ws.Cells["K" + _rowNumStr].Value = Share.Global.OptionLst.CRMContactTranStatusOpt.Options.Where(x => x.Key == item.wContactStatus).Select(x => x.Title).FirstOrDefault();
-                        _ws.Cells["L" + _rowNumStr].Value = item.wUpdDt.Value.ToString(ConstantString.STR_DATEMINUTE);
-                        _ws.Cells["M" + _rowNumStr].Value = item.wUpdByCname;
+                        _ws.Cells["H" + _rowNumStr].Value = item.wSubCategoryTypeName;
+                        _ws.Cells["I" + _rowNumStr].Value = item.wDateFrom.Value.ToString(ConstantString.STR_DATEMINUTE);
+                        _ws.Cells["J" + _rowNumStr].Value = item.wDateTo.Value.ToString(ConstantString.STR_DATEMINUTE);
+                        _ws.Cells["K" + _rowNumStr].Value = item.wLocation;
+                        _ws.Cells["L" + _rowNumStr].Value = item.wContactStatus;
+                        _ws.Cells["M" + _rowNumStr].Value = item.wUpdDt.Value.ToString(ConstantString.STR_DATEMINUTE);
+                        _ws.Cells["N" + _rowNumStr].Value = item.wUpdByCname;
                         //_ws.Cells["N" + _rowNumStr].Value = item.wSource;
-                        _ws.Cells["N" + _rowNumStr].Value = item.wFollowTeamName;
-                        _ws.Cells["O" + _rowNumStr].Value = item.wFollowUsrName;
+                        _ws.Cells["O" + _rowNumStr].Value = item.wFollowTeamName;
+                        _ws.Cells["P" + _rowNumStr].Value = item.wFollowUsrName;
+                        _ws.Cells["Q" + _rowNumStr].Value = item.wRemark;
 
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();

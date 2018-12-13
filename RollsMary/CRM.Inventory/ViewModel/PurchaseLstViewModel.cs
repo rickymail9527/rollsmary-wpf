@@ -359,7 +359,8 @@ namespace CRM.Inventory.ViewModel {
                     bPageActionType = SMSTemplateType.SMS_CRM_PURCHASE_REMINDER,
                     bRowID = result.RowID,
                     bRefNo = "SMS_CRM_PURCHASE_REMINDER",
-                    bMsg = result.wNotifier
+                    bMsg = result.wNotifier,
+                    bAgentCodeIn = result.wAgentCodeIn
                 }, true);
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - PURCHASE_REMINDER", e.Message));

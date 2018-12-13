@@ -31,6 +31,8 @@
             ItemsSource="{Binding BookingRelatedExpTranData, Mode=OneWay, IsAsync=True}"
             ScrollViewer.HorizontalScrollBarVisibility="Auto"
             ScrollViewer.VerticalScrollBarVisibility="Visible"
+            VirtualizingPanel.IsVirtualizing="True"
+            VirtualizingPanel.ScrollUnit="Pixel"
             SelectionMode="Single"
             Tag="BookingRelatedExpTranData">
             <b:ListViewEx.View>

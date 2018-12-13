@@ -209,7 +209,7 @@
         <Style.Triggers />
     </Style>
 
-    <!--New Style-->
+    <!--  New Style  -->
     <Style x:Key="NewStyle_Combobox" TargetType="ComboBox">
         <Setter Property="Height" Value="28" />
         <Setter Property="Template">

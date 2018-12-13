@@ -369,5 +369,9 @@ namespace RollsMary.Agent.Service {
         SetBaseRp CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt);
 
         Task<SetApiGoogleTranslateRp> SetApiGoogleTranslate(SetApiGoogleTranslateRt pRt);
+
+        Task<GetRemittanceTranListRp> GetRemittanceTranList(GetRemittanceTranListRt pRt);
+
+        Task<GetRemittanceLabelRp> GetRemittanceLabelAsync(GetByAgentCodeIn pRt);
     }
 }

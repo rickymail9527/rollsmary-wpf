@@ -12,9 +12,9 @@
     <Style TargetType="{x:Type ListView}">
         <Setter Property="BorderBrush" Value="{StaticResource Faded_Gray_FF8F8F8F}" />
         <Setter Property="Foreground" Value="{StaticResource Faded_Black_FF3A3F4B}" />
-        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
         <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True" />
         <Setter Property="VirtualizingPanel.ScrollUnit" Value="Pixel" />
+        <Setter Property="skin:ListViewSkin.GridViewHeaderRowActualWidth" Value="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth, Mode=OneTime}" />
         <Setter Property="skin:GridViewHeader.Background" Value="{StaticResource GridViewColumnHeader_Background}" />
         <Setter Property="skin:GridViewHeader.Foreground" Value="{StaticResource GridViewColumnHeader_Foreground}" />
         <Setter Property="Template">
@@ -27,7 +27,7 @@
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="{x:Type ScrollViewer}">
-                                            <Grid Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                                            <Grid Background="{TemplateBinding Background}">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*" />
                                                     <ColumnDefinition Width="Auto" />
@@ -44,6 +44,8 @@
                                                         VerticalScrollBarVisibility="Hidden"
                                                         Background="{Binding Path=(skin:GridViewHeader.Background), RelativeSource={RelativeSource AncestorType=ListView}}">
                                                         <GridViewHeaderRowPresenter
+                                                            skin:GridViewHeader.ListenHeaderRowSizeChanged="True"
+                                                            skin:GridViewHeader.HeaderRowActualWidth="{Binding Path=(skin:ListViewSkin.GridViewHeaderRowActualWidth), RelativeSource={RelativeSource AncestorType=ListView}, Mode=TwoWay}"
                                                             AllowsColumnReorder="{Binding TemplatedParent.View.AllowsColumnReorder, RelativeSource={RelativeSource TemplatedParent}}"
                                                             ColumnHeaderContainerStyle="{Binding TemplatedParent.View.ColumnHeaderContainerStyle, RelativeSource={RelativeSource TemplatedParent}}"
                                                             ColumnHeaderContextMenu="{Binding TemplatedParent.View.ColumnHeaderContextMenu, RelativeSource={RelativeSource TemplatedParent}}"
@@ -155,7 +157,6 @@
         <Setter Property="Margin" Value="0" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-        <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="skin:ListViewItem.IsReadOnly" Value="False" />
         <Setter Property="skin:ListViewItem.RowDetailStyle" Value="{x:Null}" />
         <Setter Property="skin:ListViewItem.IsRowDetailVisible" Value="False" />
@@ -164,7 +165,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListViewItem}">
-                    <Grid>
+                    <Grid MaxWidth="{Binding Path=(skin:ListViewSkin.GridViewHeaderRowActualWidth), RelativeSource={RelativeSource AncestorType=ListView}}">
                         <DockPanel>
                             <!--  分割線  -->
                             <Rectangle Height="1" DockPanel.Dock="Bottom" Fill="{StaticResource Faded_Gray_FF8F8F8F}" />

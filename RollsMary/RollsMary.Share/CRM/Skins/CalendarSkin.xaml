@@ -398,7 +398,7 @@
         <Setter Property="Foreground" Value="#FF333333" />
         <Setter Property="Padding" Value="2" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
-        <Setter Property="Border.CornerRadius" Value="3" />
+        <Setter Property="crm_util:BorderProxy.CornerRadius" Value="3" />
         <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
         <Setter Property="skin:CalendarSkin.AutoSetCursorPosition" Value="True" />
         <Setter Property="skin:CalendarSkin.StringFormat" Value="yyyy-MM-dd" />
@@ -423,7 +423,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{TemplateBinding Border.CornerRadius}">
+                        CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -558,7 +558,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{TemplateBinding Border.CornerRadius}">
+                                CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
@@ -679,7 +679,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{TemplateBinding Border.CornerRadius}">
+                                CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />

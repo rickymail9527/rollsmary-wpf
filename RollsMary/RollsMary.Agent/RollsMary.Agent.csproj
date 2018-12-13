@@ -1309,6 +1309,12 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetQuestByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetRemittanceLabelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetRemittanceTranListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetRollChkSum_ByCurrCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

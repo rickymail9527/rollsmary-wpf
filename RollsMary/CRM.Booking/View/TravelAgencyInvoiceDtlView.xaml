@@ -118,19 +118,10 @@
                                     Height="26"
                                     CharacterCasing="Upper"
                                     DisplayMember="Title"
-                                    ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                                    MaxLength="50"
-                                    Provider="{Binding HotelSupplier}"
                                     Text="{Binding HotelText, Mode=TwoWay}"
-                                    Watermark="">
-                                    <editors:AutoCompleteTextBox.SelectedItem>
-                                        <Binding
-                                            Mode="TwoWay"
-                                            Path="SelectedHotel"
-                                            UpdateSourceTrigger="PropertyChanged"
-                                            ValidatesOnDataErrors="True" />
-                                    </editors:AutoCompleteTextBox.SelectedItem>
-                                </editors:AutoCompleteTextBox>
+                                    ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                    Provider="{Binding HotelLst, Mode=OneWay, Converter={OptionSuggestionProvider}}"
+                                    SelectedItem="{Binding SelectedHotel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCheckOutDate}" />
                                 <TextBox
                                     Width="220"
@@ -178,7 +169,7 @@
                                     VerticalScrollBarVisibility="Visible" />
                             </StackPanel>
                         </StackPanel>
-                        <StackPanel Margin="10,0,10,0">
+                        <StackPanel Margin="10,0,10,0" Visibility="{Binding UcUpdatedbyVM.IsShow, Converter={StaticResource VisiblityConverter}}">
                             <TextBlock
                                 Margin="0,5,0,0"
                                 DockPanel.Dock="Top"

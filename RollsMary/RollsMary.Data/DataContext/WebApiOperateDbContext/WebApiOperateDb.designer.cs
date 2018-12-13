@@ -299,6 +299,15 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pOpRefNo);
 			return ((ISingleResult<OPDB_GetValue_GetOpTeleBetMonitoringSMSResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.OPDB_SetOpTeleBetMonitoringTableInfo")]
+		public int OPDB_SetOpTeleBetMonitoringTableInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pOpRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pTableName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pSeatID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pOpRefNo, pTableName, pSeatID, pTestMode, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
+			pErrMsg = ((string)(result.GetParameterValue(5)));
+			return ((int)(result.ReturnValue));
+		}
 	}
 	
 	public partial class OPDB_GetOperateTranStatus_ByRefNoResult
@@ -4102,7 +4111,7 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -5352,6 +5361,8 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 		
 		private string _wTableName;
 		
+		private System.Nullable<int> _wSeatID;
+		
 		public OPDB_GetValue_GetOpTeleBetMonitoringSMSResult()
 		{
 		}
@@ -5688,6 +5699,22 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 				if ((this._wTableName != value))
 				{
 					this._wTableName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeatID", DbType="Int")]
+		public System.Nullable<int> wSeatID
+		{
+			get
+			{
+				return this._wSeatID;
+			}
+			set
+			{
+				if ((this._wSeatID != value))
+				{
+					this._wSeatID = value;
 				}
 			}
 		}

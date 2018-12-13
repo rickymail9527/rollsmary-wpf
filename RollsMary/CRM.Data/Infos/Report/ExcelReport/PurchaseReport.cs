@@ -84,36 +84,40 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                             ws.Cells[_row, 14].Value = item.wPurchaseStatus;
                             // 收貨日期
                             ws.Cells[_row, 15].Value = item.wReceiptDate?.ToString("yyyy-MM-dd");
+                            // 落單服務櫃台
+                            ws.Cells[_row, 16].Value = item.wPurchaseCounter;
                             // 入貨倉庫
-                            ws.Cells[_row, 16].Value = item.wWarehouseName;
+                            ws.Cells[_row, 17].Value = item.wWarehouseName;
+                            // 現存倉庫
+                            ws.Cells[_row, 18].Value = item.wStoreWarehouse;
                             // 存放位置
-                            ws.Cells[_row, 17].Value = item.wStoreLocation;
+                            ws.Cells[_row, 19].Value = item.wStoreLocation;
                             // 到期日
-                            ws.Cells[_row, 18].Value = item.wMaturityDate?.ToString("yyyy-MM-dd");
+                            ws.Cells[_row, 20].Value = item.wMaturityDate?.ToString("yyyy-MM-dd");
                             // 存貨狀態
-                            ws.Cells[_row, 19].Value = item.wStockStatus;
+                            ws.Cells[_row, 21].Value = item.wStockStatus;
                             // 通知狀態
-                            ws.Cells[_row, 20].Value = item.wNoticeRecord;
+                            ws.Cells[_row, 22].Value = item.wNoticeRecord;
                             // 備註
-                            ws.Cells[_row, 21].Value = item.wPurchaseRemark;
+                            ws.Cells[_row, 23].Value = item.wPurchaseRemark;
                             // 處理備註
-                            ws.Cells[_row, 22].Value = item.wPurchaseDtlRemark;
+                            ws.Cells[_row, 24].Value = item.wPurchaseDtlRemark;
                             // 貨品狀態
-                            ws.Cells[_row, 23].Value = item.wItemStatus;
+                            ws.Cells[_row, 25].Value = item.wItemStatus;
                             // 未到貨
-                            ws.Cells[_row, 24].Value = item.wBalanceQuantity;
+                            ws.Cells[_row, 26].Value = item.wBalanceQuantity;
                             // 在庫
-                            ws.Cells[_row, 25].Value = item.wStockQuantity;
+                            ws.Cells[_row, 27].Value = item.wStockQuantity;
                             // 已調整
-                            ws.Cells[_row, 26].Value = item.wAjustQuantity;
+                            ws.Cells[_row, 28].Value = item.wAjustQuantity;
                             // 已銷售
-                            ws.Cells[_row, 27].Value = item.wSaledQuantity;
+                            ws.Cells[_row, 29].Value = item.wSaledQuantity;
                             // 建立日期
-                            ws.Cells[_row, 28].Value = item.wCrtDt?.ToString("yyyy-MM-dd HH:mm:ss");
+                            ws.Cells[_row, 30].Value = item.wCrtDt?.ToString("yyyy-MM-dd HH:mm:ss");
                             // 修改日期
-                            ws.Cells[_row, 29].Value = item.wUpdDt?.ToString("yyyy-MM-dd HH:mm:ss");
+                            ws.Cells[_row, 31].Value = item.wUpdDt?.ToString("yyyy-MM-dd HH:mm:ss");
                             // 狀態
-                            ws.Cells[_row, 30].Value = item.wStatus;
+                            ws.Cells[_row, 32].Value = item.wStatus;
 
                             _row++;
                         }

@@ -89,21 +89,21 @@ namespace RollsMary.Data.Infos.SMS.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void GetDataWithStoredProcedureTest() {
-        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetDataWithStoredProcedure").ToList();
+        [Test()]
+        public void GetDataWithStoredProcedureTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetDataWithStoredProcedure").ToList();
 
-        //    foreach (TestCaseModel _t in _tcl) {
-        //        string _rtnMsg = "";
-        //        Stopwatch _sw = Stopwatch.StartNew();
-        //        DataTable _rtnList = __info.GetDataWithStoredProcedure(JsonConvert.DeserializeObject<GetDataWithStoredProcedureRt>(_t.wInputJson), ref _rtnMsg);
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                DataTable _rtnList = __info.GetDataWithStoredProcedure(JsonConvert.DeserializeObject<GetDataWithStoredProcedureRt>(_t.wInputJson), ref _rtnMsg);
 
-        //        if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-        //            Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
-        //    }
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
 
-        //    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-        //}
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
 
         [Test()]
         public void CheckGetTelFromCRMTest() {
@@ -243,5 +243,38 @@ namespace RollsMary.Data.Infos.SMS.Tests {
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
+        //[Test()]
+        //public void GetDataWithStoredProcedureTest() {
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetDataWithStoredProcedure").ToList();
+
+        //    foreach (TestCaseModel _t in _tcl) {
+        //        string _rtnMsg = "";
+        //        Stopwatch _sw = Stopwatch.StartNew();
+        //        List<DataTable> _rtnList = __info.GetDataWithStoredProcedure(JsonConvert.DeserializeObject<GetDataWithStoredProcedureRt>(_t.wInputJson), ref _rtnMsg);
+
+        //        if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+        //            Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+        //    }
+
+        //    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        //}
+
+        [Test()]
+        public void GetOpValue_SMSOperateCustStatus_ByKeyListTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOpValue_SMSOperateCustStatus_ByKeyList").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetOpValue_SMSOperateCustStatus_ByKeyListResult> _rtnList = __info.GetOpValue_SMSOperateCustStatus_ByKeyList(JsonConvert.DeserializeObject<RequestModels.Operate.GetOp_ByTableCodeKeyListRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
     }
 }

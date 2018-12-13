@@ -340,9 +340,9 @@ namespace RollsMary.WebAPI.SCM.DataContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="telb.SCM_OpTeleBetMonitoringSMS")]
-		public int SCM_OpTeleBetMonitoringSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pSessionID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTableNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTelebetRequestRid)
+		public int SCM_OpTeleBetMonitoringSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pSessionID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTableNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTelebetRequestRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pSeatID)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pActionType, pSessionID, pTableNo, pTelebetRequestRid);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pActionType, pSessionID, pTableNo, pTelebetRequestRid, pSeatID);
 			return ((int)(result.ReturnValue));
 		}
 	}

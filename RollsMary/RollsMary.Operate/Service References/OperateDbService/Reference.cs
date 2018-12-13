@@ -5992,6 +5992,9 @@ namespace RollsMary.Operate.OperateDbService {
         private string wSPIOURefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wSeatIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wSectionNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7522,6 +7525,19 @@ namespace RollsMary.Operate.OperateDbService {
                 if ((object.ReferenceEquals(this.wSPIOURefNoField, value) != true)) {
                     this.wSPIOURefNoField = value;
                     this.RaisePropertyChanged("wSPIOURefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wSeatID {
+            get {
+                return this.wSeatIDField;
+            }
+            set {
+                if ((this.wSeatIDField.Equals(value) != true)) {
+                    this.wSeatIDField = value;
+                    this.RaisePropertyChanged("wSeatID");
                 }
             }
         }

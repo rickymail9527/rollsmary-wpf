@@ -7,6 +7,9 @@ using RollsMary.UnitTest.Models;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using GetDocumentByCategoryTypeResult = RollsMary.Data.DataContext.OperateDbContext.GetDocumentByCategoryTypeResult;
+using GetDocumentByCategoryTypeRt = RollsMary.Data.RequestModels.OperateDb.GetDocumentByCategoryTypeRt;
+using GetRollTranDtlByOperateTranDtlRIDRt = RollsMary.Data.RequestModels.OperateDb.GetRollTranDtlByOperateTranDtlRIDRt;
 
 namespace RollsMary.Data.Infos.OperateDb.Tests {
     [TestFixture()]
@@ -1099,22 +1102,87 @@ namespace RollsMary.Data.Infos.OperateDb.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void SetOperateTableHisTest() {
-        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetOperateTableHis").ToList();
+        [Test()]
+        public void GetCustomerMappingLstTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustomerMappingLst").ToList();
 
-        //    foreach (TestCaseModel _t in _tcl) {
-        //        string _rtnMsg = "";
-        //        int? _rtn = 0;
-        //        Stopwatch _sw = Stopwatch.StartNew();
-        //        __info.SetOperateTableHis(JsonConvert.DeserializeObject<SetOperateTableHisRt>(_t.wInputJson), ref _rtn, ref _rtnMsg);
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetCustomerMappingLstResult> _rtnList = __info.GetCustomerMappingLst(JsonConvert.DeserializeObject<GetCustomerMappingLstRt>(_t.wInputJson), ref _rtnMsg);
 
-        //        if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-        //            Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
-        //    }
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
 
-        //    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-        //}
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
 
+        [Test()]
+        public void GetIdentifyFaceListTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetIdentifyFaceList").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<OpPersonIdentityModel> _rtnList = __info.GetIdentifyFaceList(JsonConvert.DeserializeObject<GetIdentifyFaceListRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetOperateCustPhotoByDocumentTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOperateCustPhotoByDocument").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetOperateCustPhotoByDocumentResult> _rtnList = __info.GetOperateCustPhotoByDocument(JsonConvert.DeserializeObject<GetOperateCustPhotoByDocumentRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+        [Test()]
+        public void GetCustomerMappingByCustRIDTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustomerMappingByCustRID").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetCustomerMappingByCustRIDResult> _rtnList = __info.GetCustomerMappingByCustRID(JsonConvert.DeserializeObject<GetCustomerMappingByCustRIDRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void OP_GetValue_CurrRateTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "OP_GetValue_CurrRate").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<WS_OP.OP_GetValue_CurrRateResult> _rtnList = __info.OP_GetValue_CurrRate(JsonConvert.DeserializeObject<WS_OP.OP_GetValue_ByTableCodeKeyListRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
     }
 }

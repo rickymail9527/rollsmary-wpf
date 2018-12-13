@@ -142,31 +142,6 @@
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentAuthList_ByAgentCodeInForPassenger" Method="GetAgentAuthList_ByAgentCodeInForPassenger">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(20)" />
-    <Parameter Name="pwType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pwStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pwLangCd" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetAgentAuthList_ByAgentCodeInForPassengerResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="ChName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wTel" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.CRM_GetAgentAuthList_ByAgentCode" Method="CRM_GetAgentAuthList_ByAgentCode">
-    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
-    <Parameter Name="pwLangCd" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="CRM_GetAgentAuthList_ByAgentCodeResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="ChName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wTel" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetMUsr_ById" Method="GetMUsr_ById">
     <Parameter Name="pRowId" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pwLangCd" Type="System.String" DbType="VarChar(10)" />
@@ -384,31 +359,6 @@
       <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptAdvice" Method="GetRptAdvice">
-    <Parameter Name="pDeptCd" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pFromDt" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pToDt" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pAdviceStatus" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetRptAdviceResult">
-      <Column Name="wRefNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wAdviceStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="wAim" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAdviceType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAdviceSubType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wIsHighPriority" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wContent" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
-      <Column Name="wDepartment" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wUsrName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wLastFollowDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wRelatedUsrName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wRelateUsrNo" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wReceivedDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetComplaintLst" Method="GetComplaintLst">
     <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(30)" />
     <Parameter Name="pDateFrom" Type="System.DateTime" DbType="DateTime2" />
@@ -443,35 +393,6 @@
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wCreatedByCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetRptComplaint" Method="GetRptComplaint">
-    <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pFromDt" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pToDt" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pComplaintStatus" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetRptComplaintResult">
-      <Column Name="wTranDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wRefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wReceivedDept" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wReceivedUsr" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wComplaintType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wComplaintFrom" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wComplaintDept" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wComplaintUsr" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wComplaintContent" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
-      <Column Name="wComplaintStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wUserName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wUserNo" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdBy" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wReceivedLocation" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wComplainCompNo" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetPointsTrading" Method="GetPointsTrading">
@@ -711,67 +632,6 @@
       <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wOutstandAmt" Type="System.Decimal" DbType="Decimal(19,4)" CanBeNull="true" />
       <Column Name="wFollowStaffName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetRptPointsTrading" Method="GetRptPointsTrading">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pTradingStatus" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pTradingType" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pFromDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pToDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetRptPointsTradingResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wRequestDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wTargetExpiryDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="wTargetAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wTargetDiscountRatio" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wAmtDone" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wPointsType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wPointsTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wTradingType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wTradingTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wTradingStatus" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wTradingStatusName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wOutstandAmt" Type="System.Decimal" DbType="Decimal(19,4)" CanBeNull="true" />
-      <Column Name="wFollowStaffName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetRptPointsTradingHistory" Method="GetRptPointsTradingHistory">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pTradingStatus" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pTradingType" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pFromDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pToDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetRptPointsTradingHistoryResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wPointsTradingRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wTradingTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wDiscountRatio" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wPoint" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wTradingDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
-      <Column Name="wMoneyAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wProfit" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wPaymentStatusName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
-      <Column Name="wPaymentTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wStatusName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>

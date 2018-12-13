@@ -226,6 +226,7 @@
     <Compile Include="Model\OpsCurrencyPeriodParamModel.cs" />
     <Compile Include="Model\OpsTotalWinLossRollingDateParamModel.cs" />
     <Compile Include="Model\MDAgentFollowUpdModel.cs" />
+    <Compile Include="Process\API_SUNPBX_Process.cs" />
     <Compile Include="Process\API_Lucky_Draw_Process.cs" />
     <Compile Include="Process\API_SMS_V2Article_Process.cs" />
     <Compile Include="Process\API_OPSMAN_SMS_SunPeople_Process.cs" />

@@ -13,10 +13,8 @@ using System.Xml.Linq;
 namespace CRM.Data.Infos.Other {
     public class OtherInfo {
         private string _RollsmaryconnectionString = CRM.Data.Properties.Settings.Default.RollsMaryConnectionString;
-        private string _RollsmaryRptConnectionString = CRM.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
 
         private string _CRMconnectionString = CRM.Data.Properties.Settings.Default.CRMConnectionString;
-        private string _CRMRptconnectionString = CRM.Data.Properties.Settings.Default.CRMRptConnectionString;
         private int _TransactionScopeTimeOut = 60;
 
         #region Casino      
@@ -332,23 +330,6 @@ namespace CRM.Data.Infos.Other {
                 throw new Exception(_ex.Message);
             }
         }
-
-        public byte[] GetRptAdvice(GetRptAdviceRt pRt, out string pMsg) {
-            try {
-                using (var dc = new OtherDataContext(_CRMconnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    var rltLst = dc.GetRptAdvice(pRt.pDeptCd, pRt.pFromDate, pRt.pToDate, pRt.pAdviceStatus, pRt.pLangCd).ToArray();
-                    string msg = null;
-                    var buffer = new AdviceReport().Export(rltLst, ref msg);
-                    pMsg = msg ?? "OK";
-                    return buffer;
-                }
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("GetRptAdvice", e);
-                return null;
-            }
-        }
         #endregion
 
         #region 積分買賣管理
@@ -545,27 +526,6 @@ namespace CRM.Data.Infos.Other {
                 throw new Exception(_ex.Message);
             }
         }
-
-        public byte[] GetRptPointsTrading(GetRptPointsTradingRt pRt, out string pMsg) {
-            try {
-                using (var dc = new OtherDataContext(_CRMconnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    //積分買賣記錄
-                    var _rtnLst = dc.GetRptPointsTrading(pRt.pAgentCodeIn, pRt.pTradingStatus, pRt.pTradingType, pRt.pFromDateTime, pRt.pToDateTime, pRt.pLangCd, pRt.pStatus, pRt.pPageSize, pRt.pPageNum).ToList().ToArray();
-                    //成交記錄
-                    var _rtnItemLst = dc.GetRptPointsTradingHistory(pRt.pAgentCodeIn, pRt.pTradingStatus, pRt.pTradingType, pRt.pFromDateTime, pRt.pToDateTime, pRt.pLangCd, pRt.pStatus, pRt.pPageSize, pRt.pPageNum).ToList().ToArray();
-                    string msg = null;
-                    var buffer = new ExcelReport.PointsTrandingReport().Export(_rtnLst, _rtnItemLst, ref msg);
-                    pMsg = msg ?? "OK";
-                    return buffer;
-                }
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("GetRptPointsTrading", e);
-                return null;
-            }
-        }
-
         #endregion
 
         #region Process List
@@ -615,23 +575,6 @@ namespace CRM.Data.Infos.Other {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetCompByUserRid", _ex);
                 throw new Exception(_ex.Message);
-            }
-        }
-
-        public byte[] GetRptComplaint(GetRptComplaintRt pRt, out string pMsg) {
-            try {
-                using (var dc = new OtherDataContext(_CRMconnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    var rltLst = dc.GetRptComplaint(pRt.pRefNo, pRt.pAgentCodeIn, pRt.pFromDate, pRt.pToDate, pRt.pComplaintStatus, pRt.pStatus, pRt.pLangCd).ToArray();
-                    string msg = null;
-                    var buffer = new ComplaintReport().Export(rltLst, ref msg);
-                    pMsg = msg ?? "OK";
-                    return buffer;
-                }
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("GetRptComplaint", e);
-                return null;
             }
         }
         #endregion

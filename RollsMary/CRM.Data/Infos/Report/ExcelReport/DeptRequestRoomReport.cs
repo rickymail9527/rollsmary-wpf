@@ -121,6 +121,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     _ws.Cells[_row, 20].Value = req.wUpdUser;
                     // 最後修改日期
                     _ws.Cells[_row, 21].Value = req.wUpdDt.ToString("yyyy-MM-dd HH:mm:ss");
+                    // 訂房對話
+                    _ws.Cells[_row, 22].Value = req.wChatMessage;
 
                     _row++;
 

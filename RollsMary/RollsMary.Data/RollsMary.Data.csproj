@@ -401,6 +401,7 @@
     <Compile Include="Extend\Agent\GetAgentFollowDtlResult.cs" />
     <Compile Include="Extend\IVR\GetIVRActionVerifyRequestByRowIDResult.cs" />
     <Compile Include="Extend\Marker\GetIVRActionVerifyRequestDtlByRidResult.cs" />
+    <Compile Include="Extend\Marketing\GetAgentFollowByIsCommResult.cs" />
     <Compile Include="Extend\Marketing\GetKPIRoleCommSetResult.cs" />
     <Compile Include="Extend\Marketing\GetKPIReturnMCommSetResult.cs" />
     <Compile Include="Extend\Marketing\GetKPICommSetResult.cs" />
@@ -1711,6 +1712,8 @@
     <Compile Include="RequestModels\Accounting\SetVoucherReviewStatusRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Agent\GenAgentSpecialCreateSMSRt.cs" />
+    <Compile Include="RequestModels\Agent\AgentTestModel.cs" />
+    <Compile Include="RequestModels\Agent\GetRemittanceTranListRt.cs" />
     <Compile Include="RequestModels\Agent\SetApiGoogleTranslateRt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessAgentStatusChangeSMSRt.cs" />
     <Compile Include="RequestModels\Base\SetApiGoogleTranslateRt.cs" />
@@ -1730,15 +1733,19 @@
     <Compile Include="RequestModels\Marker\CheckAgentIsCanCancelCreditRt.cs" />
     <Compile Include="RequestModels\Marker\GetIVRActionVerifyRequestDtlByRidRt.cs" />
     <Compile Include="RequestModels\Marker\SetIVRActionVerifyRequestDtlRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetAgentFollowByIsCommRt.cs" />
     <Compile Include="RequestModels\Marketing\GetGiftLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPITeamTargetLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpTran_DtlRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetMDAgentFollowMovementDtl_ImportV2Rt.cs" />
+    <Compile Include="RequestModels\Marketing\GetTeamMemberList_ByDeptCodeRt.cs" />
     <Compile Include="RequestModels\Marketing\GetVIPAgentFollowMovementDtl_ImportRt.cs" />
     <Compile Include="RequestModels\Marketing\SetKPITeamTargetRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPIRoleCommSetRt.cs" />
     <Compile Include="RequestModels\Marketing\SetKPICommSetRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPIReturnMCommSetRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetAgentFollowInfoByDateRt.cs" />
     <Compile Include="RequestModels\Master\GetCompanyGPSLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPICommSetRt.cs" />
     <Compile Include="RequestModels\Master\GetSMSRecoveryRt.cs" />
@@ -1934,6 +1941,7 @@
     <Compile Include="RequestModels\VIP\ActionVIPPersonRt.cs" />
     <Compile Include="RequestModels\VIP\GetBirthdayDailyLstRt.cs" />
     <Compile Include="RequestModels\VIP\GetBirthdayDailySummaryRt.cs" />
+    <Compile Include="RequestModels\VIP\GetBirthdayGiftImageRt.cs" />
     <Compile Include="RequestModels\VIP\GetBirthdayGiftLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetSpecifyDinnerRt.cs" />
     <Compile Include="RequestModels\Marketing\SetSpecifyDinnerRt.cs" />
@@ -2453,6 +2461,7 @@
     <Compile Include="RequestModels\VIP\GetBirthdayReportRt.cs" />
     <Compile Include="RequestModels\VIP\GetRollTranInTouchLst_HistoryRt.cs" />
     <Compile Include="RequestModels\VIP\GetBirthdayLstRt.cs" />
+    <Compile Include="RequestModels\VIP\GetRptBirthdayApprovalRt.cs" />
     <Compile Include="RequestModels\VIP\GetRptBirthdayRt.cs" />
     <Compile Include="RequestModels\VIP\GetBirthdayMonthSummaryRt.cs" />
     <Compile Include="RequestModels\VIP\GetDocumentForVIPRt.cs" />
@@ -3010,6 +3019,7 @@
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetValue_GetRefNoRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetValue_GetRollingLatest3MonthsRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetValue_SetPlaceQuitRollTranRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\OPDB_SetOpTeleBetMonitoringTableInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\BNU_SetExpRt.cs" />
     <Compile Include="RequestModels\WebApi\CRMDB_GetAgentHSCheckInRt.cs" />
     <Compile Include="RequestModels\WebApi\CRMDB_GetAgentHSExpenseRt.cs" />
@@ -3977,6 +3987,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_GetValue_UpdateRollTranDtlOperateResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_SetOpTeleBetMonitoringTableInfoResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\Operate.wsdl" />

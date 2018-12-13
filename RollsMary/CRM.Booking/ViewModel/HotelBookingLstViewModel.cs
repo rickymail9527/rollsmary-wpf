@@ -28,82 +28,87 @@ namespace CRM.Booking.ViewModel {
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
-            if (UcPagerVM != null) {
-                UcPagerVM.PropertyChanged -= UcPagerVM_PropertyChanged;
-                UcPagerVM.Cleanup();
+            if (__ucPagerVM != null) {
+                __ucPagerVM.PropertyChanged -= UcPagerVM_PropertyChanged;
+                __ucPagerVM.Cleanup();
             }
 
             SearchPanelVM.Cleanup();
+
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<HotelBookingLstViewModel>(TypeKey);
             /**************************************************************/
         }
-        #endregion CLEANUP
+        #endregion
 
         #region PRIVATE VARIABLES
+        private IBookingRepository __repository;
+
+        // 刷新操作是否已執行
+        private bool __isResetSearchDone = false;
+
+        private string __refNoKey = string.Empty;
+        private string __regionKey = string.Empty;
+        private string __debitAgentCodeInKey = string.Empty;
         private DateTime? __fromEndDateKey;
         private DateTime? __fromStartDateKey;
         private DateTime? __toEndDateKey;
         private DateTime? __toStartDateKey;
-        private IBookingRepository __repository;
         private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
-        private string __debitAgentCodeInKey = string.Empty;
-        private string __refNoKey = string.Empty;
-        private string __regionKey = string.Empty;
-        #endregion PRIVATE VARIABLES
+        #endregion
 
         #region PROPERTY
         private SearchPanelViewModel __searchPanelVM;
         public SearchPanelViewModel SearchPanelVM {
             get {
                 if (__searchPanelVM == null) {
-                    // Assign ItemList later in Preload()
                     __searchPanelVM = new SearchPanelViewModel(this.FunctionCd) {
                         SearchPanelModel = new List<SearchPanelModel>()
                     };
                     __searchPanelVM.ShowShortSearchPanel();
 
                 }
+
                 return __searchPanelVM;
             }
-            set { Set(() => SearchPanelVM, ref __searchPanelVM, value); }
+            private set { Set(() => SearchPanelVM, ref __searchPanelVM, value); }
         }
 
         private UcPagerViewModel __ucPagerVM;
         public UcPagerViewModel UcPagerVM {
             get {
                 if (__ucPagerVM == null) {
-                    __ucPagerVM = new UcPagerViewModel() { PageSize = 100, PageNum = 1 };
+                    __ucPagerVM = new UcPagerViewModel() { PageNum = 1, PageSize = 100 };
                     __ucPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
                 }
+
                 return __ucPagerVM;
             }
         }
 
-        //Search Panel Binding
-        private DataList<Option> __regionLst;
-        public DataList<Option> RegionLst {
-            get { return __regionLst; }
-            set { Set(() => RegionLst, ref __regionLst, value); }
+        private ObservableCollection<GetBookingHotelLstResult> __bookingHotelLst;
+        public ObservableCollection<GetBookingHotelLstResult> BookingHotelLst {
+            get { return __bookingHotelLst; }
+            set { Set(() => BookingHotelLst, ref __bookingHotelLst, value); }
         }
 
-        private DataList<Option> __serviceCounterLst;
-        public DataList<Option> ServiceCounterLst {
+        private ObservableCollection<Option> __serviceCounterLst;
+        public ObservableCollection<Option> ServiceCounterLst {
             get { return __serviceCounterLst; }
             set { Set(() => ServiceCounterLst, ref __serviceCounterLst, value); }
         }
 
-        private ObservableCollection<GetBookingHotelLstResult> __hotelbookingDetailsResult;
-        public ObservableCollection<GetBookingHotelLstResult> HotelBookingDetailsResult {
-            get { return __hotelbookingDetailsResult; }
-            set { Set(() => HotelBookingDetailsResult, ref __hotelbookingDetailsResult, value); }
+        private ObservableCollection<Option> __regionLst;
+        public ObservableCollection<Option> RegionLst {
+            get { return __regionLst; }
+            set { Set(() => RegionLst, ref __regionLst, value); }
         }
 
-        private ObservableCollection<Option> __statusLst;
-        public ObservableCollection<Option> StatusLst {
-            get { return __statusLst; }
-            set { Set(() => StatusLst, ref __statusLst, value); }
+        private ObservableCollection<Option> __bookingStatusLst;
+        public ObservableCollection<Option> BookingStatusLst {
+            get { return __bookingStatusLst; }
+            set { Set(() => BookingStatusLst, ref __bookingStatusLst, value); }
         }
 
         #region Custom Query
@@ -124,24 +129,24 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => VisibleCustomColumn, ref __visibleCustomQueryColumn, value); }
         }
 
-        private string __sortedCustomQueryColumn = "";
+        private string __sortedCustomQueryColumn = string.Empty;
         public string SortedCustomQueryColumn {
             get { return __sortedCustomQueryColumn; }
             set { Set(() => SortedCustomQueryColumn, ref __sortedCustomQueryColumn, value); }
         }
 
-        private string __sortedCustomQueryColumnName = "";
+        private string __sortedCustomQueryColumnName = string.Empty;
         public string SortedCustomQueryColumnName {
             get { return __sortedCustomQueryColumnName; }
             set { Set(() => SortedCustomQueryColumnName, ref __sortedCustomQueryColumnName, value); }
         }
-        #endregion Custom Query
-        #endregion PROPERTY
+        #endregion
+        #endregion
 
         #region ICOMMAND
-        private ICommand __editHotelBookingRecord;
-        public ICommand EditHotelBookingRecord {
-            get { return __editHotelBookingRecord ?? (__editHotelBookingRecord = new RelayCommand<object>((param) => EditHotelBooking(param))); }
+        private ICommand __editBookingHotelCommand;
+        public ICommand EditBookingHotelCommand {
+            get { return __editBookingHotelCommand ?? (__editBookingHotelCommand = new RelayCommand<GetBookingHotelLstResult>(EditBookingHotel)); }
         }
         #endregion
 
@@ -149,11 +154,10 @@ namespace CRM.Booking.ViewModel {
         public HotelBookingLstViewModel(IBookingRepository pRepository) {
             __repository = pRepository;
         }
-        #endregion CONSTRUCTOR
+        #endregion
 
         #region OVERRIDE FUNCTIONS
         public override void Set_ViewModel() {
-            //Set ViewModel Setting
             FunctionCd = ViewModelCode.HOTELBOOKINGLST;
             ModuleTitle = "HOTELBOOKINGLST";
             TitleName = Lang.typeHOTELBOOKINGLST_Core;
@@ -162,6 +166,10 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Preload() {
+            Set_CommandEnable(CommandLst.DelCommand, false);
+
+            this.SearchStr = null;
+
             this.OnLoaded();
         }
 
@@ -178,48 +186,37 @@ namespace CRM.Booking.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public override void Run_ResetCommand() {
-            SearchPanelVM?.Reset();
+        public override void Run_AddCommand() {
+            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.HOTELBOOKINGDTL };
+            CreatePopup(typeof(HotelBookingDtlView), string.Empty, _param, true, ActionType.INSERT);
 
-            #region Custom Query
-            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingHotelLstResult));
-
-            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
-            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
-            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
-
-            GetFilterResult(SearchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
-            #endregion Custom Query
-
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public override bool Before_SearchCommand() {
-            SearchStr = SearchPanelVM.GetSearchStr();
+        public override void Run_ResetCommand() {
+            this.__isResetSearchDone = false;
 
-            return base.Before_SearchCommand();
+            SearchPanelVM.Reset();
+
+            this.ResetCustomQuery();
+
+            // 如果ResetCustomQuery已經搜索過一次，就不再進行搜索
+            if (!this.__isResetSearchDone)
+                Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_SearchCommand() {
-            SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
-            SearchStr_Org = SearchPanelVM.GetSearchStr();
+            SearchStr = SearchPanelVM.GetSearchStr();
+
             UcPagerVM.PageNum = 1;
-            //LoadData(); This command is run inside __UcPagerVM Property Changed.
-            base.Run_SearchCommand();
-        }
-
-        public override void Run_AddCommand() {
-            ModelBase _param = new ModelBase() { bRowID = -1, bData = null, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.HOTELBOOKINGDTL };
-            CreatePopup(typeof(HotelBookingDtlView), "", _param, true, ActionType.INSERT);
-
-            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public async override void Run_ListViewExportAllCommand(object pListView) {
             try {
                 this.IsBusy = true;
 
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
+                var _rp = await Task.Run(() => this.LoadData(1, int.MaxValue));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
                     ExportToExcel.ExportFromListView<GetBookingHotelLstResult>(pListView as ListView, list);
@@ -229,26 +226,46 @@ namespace CRM.Booking.ViewModel {
                 this.IsBusy = false;
             }
         }
-        #endregion OVERRIDE FUNCTIONS
+        #endregion
+
+        #region PROPERTY CHANGED EVENTS
+        private async void UcPagerVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                case "SortParam":
+                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+                    if (SearchStr != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
+                    break;
+            }
+        }
+        #endregion
 
         #region Load Data
         private async Task LoadSearchPanelData() {
             try {
-                ObservableCollection<Option> _regionLst = null;
-                ObservableCollection<Option> _serviceCounterLst = null;
-                ObservableCollection<Option> _statusLst = null;
 
-                await Task.Factory.StartNew(() => {
+                ObservableCollection<Option> _serviceCounterLst = null;
+                ObservableCollection<Option> _regionLst = null;
+                ObservableCollection<Option> _bookingStatusLst = null;
+
+                await Task.Run(() => {
                     Parallel.Invoke(
-                        () => Thread.Sleep(1000), // 偽等待，不要刪除，否則界面看起來不是很流暢
-                        () => _regionLst = Helper.Utils.GetLookupList("REGION", true, true),
+                        () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _serviceCounterLst = this.LoadServiceCounter(),
-                        () => _statusLst = Helper.Utils.GetLookupList("HOTEL_BOOKING_STATUS"));
+                        () => _regionLst = Helper.Utils.GetLookupList("REGION", true, true),
+                        () => _bookingStatusLst = Helper.Utils.GetLookupList("HOTEL_BOOKING_STATUS"));
                 });
 
-                RegionLst = new DataList<Option>(_regionLst);
-                ServiceCounterLst = new DataList<Option>(_serviceCounterLst);
-                StatusLst = _statusLst;
+                ServiceCounterLst = _serviceCounterLst;
+                RegionLst = _regionLst;
+                BookingStatusLst = _bookingStatusLst;
 
                 this.SearchPanelVM = this.GetSearchPanelVM();
             } catch (Exception e) {
@@ -258,24 +275,22 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> LoadServiceCounter() {
             var _serviceCounterLst = new ObservableCollection<Option>();
-
-            if (SysInfo.mServiceCounter?.Count > 0)
-                _serviceCounterLst.AddRange(SysInfo.mServiceCounter.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+            _serviceCounterLst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
             return _serviceCounterLst;
         }
 
         private async Task LoadData() {
             try {
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
+                var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
-                    HotelBookingDetailsResult = new ObservableCollection<GetBookingHotelLstResult>(list);
-                    UcPagerVM.RecordCount = HotelBookingDetailsResult.FirstOrDefault()?.wRecordCount ?? 0;
+                    BookingHotelLst = new ObservableCollection<GetBookingHotelLstResult>(list);
+                    UcPagerVM.RecordCount = BookingHotelLst[0]?.wRecordCount ?? 0;
 
                     SearchPanelVM.ShowShortSearchPanel();
                 } else {
-                    HotelBookingDetailsResult?.Clear();
+                    BookingHotelLst?.Clear();
                     UcPagerVM.RecordCount = 0;
                 }
             } catch (Exception e) {
@@ -310,6 +325,7 @@ namespace CRM.Booking.ViewModel {
 
         private GetBookingHotelLstResult[] LoadDataCallback(GetBookingHotelLstRp _rp) {
             GetBookingHotelLstResult[] list = null;
+
             if (_rp?.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
                     list = _rp.wLst;
@@ -317,42 +333,22 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
             } else {
-                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp?.msg);
+                if (_rp != null)
+                    ShowMessage(DialogType.Error, _rp.msg);
             }
 
             return list;
         }
         #endregion
 
-        #region PROPERTY CHANGED EVENTS
-        private async void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "PageNum":
-                case "PageSize":
-                case "SortParam":
-                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
-                        Run_Base_Command(CommandLst.SearchCommand);
-                    } else {
-                        this.IsBusy = true;
-                        await this.LoadData();
-                        this.IsBusy = false;
-                    }
-                    break;
-            }
-        }
-        #endregion EVENTS
-
         #region PRIVATE FUNCTIONS
-        private async void EditHotelBooking(object pRecord) {
-            var result = pRecord as GetBookingHotelLstResult;
-            var hotelRequestResult = new GetHotelBookingRequestResult {
-                wBookingRowID = result.wBookingRid,
-                wNumberOfRoom = result.wQuantity,
-                wStatus = result.wBookingStatus,
-                RowID = result.wHotelRequestRid.GetValueOrDefault(-1)
+        private async void EditBookingHotel(GetBookingHotelLstResult result) {
+            ModelBase _param = new ModelBase() {
+                bRowID = result.wBookingRid,
+                bActionType = ActionType.UPDATE,
+                bFunctionCd = ViewModelCode.HOTELBOOKINGDTL
             };
-            ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bData = hotelRequestResult, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELBOOKINGDTL };
-            CreatePopup(typeof(HotelBookingDtlView), "", _param, true, ActionType.UPDATE);
+            CreatePopup(typeof(HotelBookingDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
             this.IsBusy = true;
             await this.LoadData();
@@ -374,7 +370,7 @@ namespace CRM.Booking.ViewModel {
                 __regionKey = SearchPanelVM.UcList1VM.Key;
                 __debitAgentCodeInKey = SearchPanelVM.UcAgentCodeVM.wAgentCodeIn;
 
-                SearchPanelVM.UcList2VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __debitCounterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
+                SearchPanelVM.UcList2VM.ItemList.Where(item => item.IsSelected).Foreach(item => __debitCounterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(item.Key) }));
 
                 if (SearchPanelVM.UcDateTimePeriodVM.wFmDate != null)
                     __fromStartDateKey = SearchPanelVM.UcDateTimePeriodVM.wFmDate.Value.Date;
@@ -472,7 +468,7 @@ namespace CRM.Booking.ViewModel {
                    pVisibility = true,
                    pSeq = 7,
                    pParentPanel = ParentPanel.NormalPanel,
-                   pUcList_ItemList = StatusLst.ToList(),
+                   pUcList_ItemList = BookingStatusLst.ToList(),
                    pUcList_SelectionMode = SelectionMode.Single,
                    pUcList_ShowType = UcListShowType.ComboBox
                });
@@ -509,14 +505,24 @@ namespace CRM.Booking.ViewModel {
             SearchPanelVM.PropertyChanged -= SPVM_PropertyChanged;
             SearchPanelVM.PropertyChanged += SPVM_PropertyChanged;
 
-            if (SearchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() != null)
+            if (SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) != null)
                 AddPropertyChangedForColumnCheckBox();
 
             SortedCustomQueryColumn = CustomQueryData.SortedColumn;
             SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
             SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-            GetFilterResult(SearchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
+        }
+
+        private void ResetCustomQuery() {
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingHotelLstResult));
+
+            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+            GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
         }
 
         /// <summary>
@@ -524,12 +530,12 @@ namespace CRM.Booking.ViewModel {
         /// </summary>
         private void AddPropertyChangedForColumnCheckBox() {
             try {
-                foreach (Option _item in SearchPanelVM.UcList4VM.ItemList.ToList()) {
-                    _item.PropertyChanged -= OnUcList4VMItemPropertyChanged;
-                    _item.PropertyChanged += OnUcList4VMItemPropertyChanged;
+                foreach (var item in SearchPanelVM.UcList4VM.ItemList) {
+                    item.PropertyChanged -= OnUcList4VMItemPropertyChanged;
+                    item.PropertyChanged += OnUcList4VMItemPropertyChanged;
                 }
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
         }
 
@@ -549,8 +555,11 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
+
+                Run_Base_Command(CommandLst.SearchCommand);
+
+                this.__isResetSearchDone = true;
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
@@ -586,7 +595,7 @@ namespace CRM.Booking.ViewModel {
             _item.SelectedItem.PropertyChanged += OnSPVMSelectedItemPropertyChanged;
         }
 
-        #endregion Custom Query
-        #endregion PRIVATE FUNCTIONS
+        #endregion
+        #endregion
     }
 }

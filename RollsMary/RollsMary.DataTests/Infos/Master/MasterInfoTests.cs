@@ -2,6 +2,7 @@
 using NUnit.Framework;
 using RollsMary.Data.DataContext.MasterContext;
 using RollsMary.Data.RequestModels.Master;
+using RollsMary.Share.Models;
 using RollsMary.UnitTest.Models;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -991,12 +992,10 @@ namespace RollsMary.Data.Infos.Master.Tests {
 
 
         [Test()]
-        public void GetTeamLst_ByUsrTest()
-        {
+        public void GetTeamLst_ByUsrTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTeamLst_ByUsr").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
 
                 Stopwatch _sw = Stopwatch.StartNew();
@@ -1011,12 +1010,10 @@ namespace RollsMary.Data.Infos.Master.Tests {
 
 
         [Test()]
-        public void GetTeamMemberLst_ByUsrTest()
-        {
+        public void GetTeamMemberLst_ByUsrTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTeamMemberLst_ByUsr").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
 
                 Stopwatch _sw = Stopwatch.StartNew();
@@ -1030,12 +1027,10 @@ namespace RollsMary.Data.Infos.Master.Tests {
         }
 
         [Test()]
-        public void GetAgentCategoryLst_ByAgentCodeInTest()
-        {
+        public void GetAgentCategoryLst_ByAgentCodeInTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentCategoryLst_ByAgentCodeIn").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
 
                 Stopwatch _sw = Stopwatch.StartNew();
@@ -1049,12 +1044,10 @@ namespace RollsMary.Data.Infos.Master.Tests {
         }
 
         [Test()]
-        public void GetCompanyPublicIPLst()
-        {
+        public void GetCompanyPublicIPLst() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCompanyPublicIPLst").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
 
                 Stopwatch _sw = Stopwatch.StartNew();
@@ -1102,7 +1095,82 @@ namespace RollsMary.Data.Infos.Master.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
+        [Test()]
+        public void GetCompVIPMembershipClubTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCompVIPMembershipClub").ToList();
 
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
 
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetCompVIPMembershipClubResult> _rtnList = __info.GetCompVIPMembershipClub(JsonConvert.DeserializeObject<GetCompVIPMembershipClubRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+        [Test()]
+        public void GetCompanyGPSLstTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCompanyGPSLst").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? pErrCode = 0;
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetCompanyGPSLstResult> _rtnList = __info.GetCompanyGPSLst(JsonConvert.DeserializeObject<GetCompanyGPSLstRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetSMSRecoveryTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetSMSRecovery").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? pErrCode = 0;
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetSMSRecoveryResult> _rtnList = __info.GetSMSRecovery(JsonConvert.DeserializeObject<GetSMSRecoveryRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetBTM_Api_CardTransferTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBTM_Api_CardTransfer").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                CardTransferResponseModel _rtnList = __info.GetBTM_Api_CardTransfer(JsonConvert.DeserializeObject<GetBTM_Api_CardTransferRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetBTM_Api_CreateCardTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBTM_Api_CreateCard").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                CreateCardResponseModel _rtnList = __info.GetBTM_Api_CreateCard(JsonConvert.DeserializeObject<GetBTM_Api_CreateCardRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
     }
 }

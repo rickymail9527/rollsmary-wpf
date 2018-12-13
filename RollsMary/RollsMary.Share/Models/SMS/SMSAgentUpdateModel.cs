@@ -30,6 +30,7 @@ namespace RollsMary.Share.Models.SMS {
         public string wNationality { get; set; }
         public string wProvince { get; set; }
         public string wCity { get; set; }
+        public string wCounty { get; set; }
         public string wNickName { get; set; }
         public string wAgentPhoto { get; set; }
         public string wMDBossPhoto { get; set; }

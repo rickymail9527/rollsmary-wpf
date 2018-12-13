@@ -1,5 +1,4 @@
 ﻿using CRM.Booking.BookingService;
-using CRM.Booking.Provider;
 using CRM.Booking.Service;
 using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
@@ -53,11 +52,6 @@ namespace CRM.Booking.ViewModel {
 
         private void __ucUpdatedbyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcUpdatedbyViewModel" + "_" + e.PropertyName);
-        }
-
-        private FerryRouteSuggestionProvider __ferryRouteSuggestionProvider;
-        public FerryRouteSuggestionProvider FerryRouteSuggestionProvider {
-            get { return __ferryRouteSuggestionProvider ?? (__ferryRouteSuggestionProvider = new FerryRouteSuggestionProvider()); }
         }
 
         private DateTime? __wStartDate;
@@ -208,8 +202,6 @@ namespace CRM.Booking.ViewModel {
         }
 
         public async override void Preload() {
-            await Task.Factory.StartNew(() => this.FerryRouteSuggestionProvider.LoadData());
-
             if (ParamIn != null && ParamIn.bFunctionCd == ViewModelCode.HELICOPTERTICKETPRICEDTL) {
                 FunctionCd = ViewModelCode.HELICOPTERTICKETPRICEDTL;
                 ModuleTitle = "HELICOPTERTICKETPRICEDTL";
@@ -570,8 +562,9 @@ namespace CRM.Booking.ViewModel {
 
                 RouteTicketTypeLst = Helper.Utils.GetLookupList("FERRY_TICKET_TYPE");
                 if (RouteTicketTypeLst != null && RouteTicketTypeLst.Count > 0) {
-                    RouteTicketTypeLst = new ObservableCollection<Option>(RouteTicketTypeLst.Where(obj => obj.Key != "CO"));
+                    RouteTicketTypeLst = new ObservableCollection<Option>(RouteTicketTypeLst.Where(obj => obj.Key != "CO" && obj.Key != "CT"));
                 }
+
                 StatusTicLst = Helper.Utils.GetLookupList("FERRY_TICKET_STATUS");
 
                 LoadRouteLst();
@@ -585,7 +578,7 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadRouteLst() {
             ObservableCollection<Option> routeList = new ObservableCollection<Option>();
-            var _u = __repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, bLangCd = LoginInfo.wUsrSysLang, pStatus = "A", bIp = LoginInfo.wCurrentIp });
+            var _u = __repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
             routeList.Add(new Option { Title = string.Empty, Key = " " });
             if (_u.msg.Equals("OK") && _u.wLst?.Length > 0) {
                 var _routeLst = new List<GetRoute_BookingResult>();
@@ -597,11 +590,11 @@ namespace CRM.Booking.ViewModel {
                 foreach (var result in _routeLst)
                     if (VehicleType.Equals("FERRY")) {
                         if (result.wIsTwoWay == 'Y')
-                            routeList.Add(new Option { Title = result.wRouteFrom + "<->" + result.wRouteTo, Key = result.RowID.ToString() });
+                            routeList.Add(new Option { Title = result.wRouteFrom + "<->" + result.wRouteTo, Key = result.RowID.ToString(), IsEnabled = result.wStatus == 'A' });
                         else
-                            routeList.Add(new Option { Title = result.wRouteFrom + "->" + result.wRouteTo, Key = result.RowID.ToString() });
+                            routeList.Add(new Option { Title = result.wRouteFrom + "->" + result.wRouteTo, Key = result.RowID.ToString(), IsEnabled = result.wStatus == 'A' });
                     } else {
-                        routeList.Add(new Option { Title = result.wRouteFrom + " -> " + result.wRouteTo, Key = result.RowID.ToString() });
+                        routeList.Add(new Option { Title = result.wRouteFrom + " -> " + result.wRouteTo, Key = result.RowID.ToString(), IsEnabled = result.wStatus == 'A' });
                     }
 
             }

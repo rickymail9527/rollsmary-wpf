@@ -418,17 +418,45 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         }
 
-        private void LoadAgentLabel(string pAgentCodeIn) {
+        private async void LoadAgentLabel(string pAgentCodeIn) {
             try {
-                GetAgentLabelRp _u = __repository.GetAgentLabel(new GetByAgentCodeIn_Base() { pAgentCodeIn = pAgentCodeIn, pType = "AGENTSUMMARY", pLang = LoginInfo.wUsrSysLang });
+                //GetAgentLabelRp _u = __repository.GetAgentLabel(new GetByAgentCodeIn_Base() { pAgentCodeIn = pAgentCodeIn, pType = "AGENTSUMMARY", pLang = LoginInfo.wUsrSysLang });
+                //GetAgentLabelMDRp _umd = __repository.GetAgentLabelMDAsync(new GetAgentLabelMDRt() { pAgentCodeIn = wAgentCodeIn, pFunctionCd = "AGENT_SUMMARY", pLang = "zh-TW" });
+
+                var _Task_agentlabel = __repository.GetAgentLabelAsync(new GetByAgentCodeIn_Base() { pAgentCodeIn = pAgentCodeIn, pType = "AGENTSUMMARY", pLang = LoginInfo.wUsrSysLang });
+                var _Task_agentlabelMD = __repository.GetAgentLabelMDAsync(new GetAgentLabelMDRt() { pAgentCodeIn = pAgentCodeIn, pFunctionCd = "AGENT_SUMMARY", pLang = LoginInfo.wUsrSysLang });
+
+                await Task.WhenAll(_Task_agentlabel, _Task_agentlabelMD);
+
+                GetAgentLabelRp _u = await _Task_agentlabel;
+                GetAgentLabelMDRp _umd = await _Task_agentlabelMD;
+
                 AgentLabelList = null;
 
-                if (_u.wRecordCount > 0) {
-                    AgentLabelList = _u.wLst.ToList();
+                List<GetAgentLabelResult> _aglst = _u.wLst.ToList();
+
+                if (_umd.wRecordCount > 0 && _umd.wLst.Where(q => q.wLabel == "HIGHLY_VALUED").Count() > 0) {
+                    var hv = _umd.wLst.Where(q => q.wLabel == "HIGHLY_VALUED").FirstOrDefault();
+
+                    _aglst.Add(new GetAgentLabelResult() {
+                        wAgentCodeIn = wAgentCodeIn,
+                        wLabel = hv.wLabel,
+                        wColorA = hv.wColorA,
+                        wColorB = hv.wColorB,
+                        wSeq = 10000,
+                        wTitle = hv.wTitle,
+                        wTextColor = hv.wTextColor
+
+                    });
+                }
+
+                if (_aglst.Count() > 0) {
+                    AgentLabelList = _aglst;
                     Console.WriteLine("LoadedAgentLabel");
                 } else {
                     AgentLabelList = null;
                 }
+
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, _ex.Message);
             }

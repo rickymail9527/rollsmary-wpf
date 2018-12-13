@@ -359,6 +359,9 @@ namespace RollsMary.Share.Models.SMS {
         public decimal wTTLOutstanding_F_NSettle { get; set; }
         public decimal wTTLOutstanding_Y_loan { get; set; }
         public decimal wTTLOutstanding_Y_NSettle { get; set; }
+
+        public string wCreditLabelStr { get; set; }
+        public string wAgentRelateStr { get; set; }
         #endregion V2
     }
 }

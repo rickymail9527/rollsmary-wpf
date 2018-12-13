@@ -247,5 +247,12 @@ namespace RollsMary.WebAPI.OPDB.WebServices {
             return _rtnList;
         }
 
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public void OPDB_SetOpTeleBetMonitoringTableInfo(OPDB_SetOpTeleBetMonitoringTableInfoRt pRt, ref string pMsg) {
+            WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
+            _webApiInfo.OPDB_SetOpTeleBetMonitoringTableInfo(pRt, ref pMsg);
+        }
+
     }
 }

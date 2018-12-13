@@ -11,8 +11,9 @@ using System.Windows.Input;
 namespace CRM.Booking.View.DeptRequestRoom {
     [TemplatePart(Name = "PART_ContentHost", Type = typeof(TextBox))]
     [TemplatePart(Name = "PART_SearchButton", Type = typeof(Button))]
-    public class AgentTextBox : Control, ICommandSource {
-        private static IBookingRepository __repositoty;
+    [TemplatePart(Name = "PATH_Hyperlink", Type = typeof(Hyperlink))]
+    public class AgentTextBox : Control {
+        private static IBookingRepository __repositoty = new BookingRepository();
 
         private Button __searchButton = null;
         private TextBox __contentHost = null;
@@ -66,32 +67,14 @@ namespace CRM.Booking.View.DeptRequestRoom {
             set { this.SetValue(IsHyperlinkProperty, value); }
         }
 
-        public static readonly DependencyProperty CommandProperty = DependencyProperty.Register("Command", typeof(ICommand), typeof(AgentTextBox));
-        public ICommand Command {
-            get { return (ICommand)this.GetValue(CommandProperty); }
-            set { this.SetValue(CommandProperty, value); }
-        }
-
-        public static readonly DependencyProperty CommandParameterProperty = DependencyProperty.Register("CommandParameter", typeof(object), typeof(AgentTextBox));
-        public object CommandParameter {
-            get { return this.GetValue(CommandParameterProperty); }
-            set { this.SetValue(CommandParameterProperty, value); }
-        }
-
-        public IInputElement CommandTarget {
-            get { throw new NotImplementedException(); }
-        }
-
+        public static readonly RoutedEvent ClickEvent = EventManager.RegisterRoutedEvent("Click", RoutingStrategy.Direct, typeof(RoutedEventHandler), typeof(AgentTextBox));
         public event RoutedEventHandler Click {
             add { this.AddHandler(ClickEvent, value); }
             remove { this.RemoveHandler(ClickEvent, value); }
         }
-        public static readonly RoutedEvent ClickEvent = EventManager.RegisterRoutedEvent("Click", RoutingStrategy.Direct, typeof(RoutedEventHandler), typeof(AgentTextBox));
 
         static AgentTextBox() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(AgentTextBox), new FrameworkPropertyMetadata(typeof(AgentTextBox)));
-
-            __repositoty = new BookingRepository();
         }
 
         public override void OnApplyTemplate() {
@@ -117,7 +100,8 @@ namespace CRM.Booking.View.DeptRequestRoom {
                     if (_oldAgentCode != this.AgentCode) {
                         _oldAgentCode = this.AgentCode;
                         this.GetAgentIdentity(this.AgentCode, () => {
-                            this.__contentHost.SelectionStart = this.__contentHost.Text.Length;
+                            if (this.__contentHost != null)
+                                this.__contentHost.SelectionStart = this.__contentHost.Text.Length;
                         });
                     }
                 };
@@ -125,7 +109,8 @@ namespace CRM.Booking.View.DeptRequestRoom {
                     if (_oldAgentCode != this.AgentCode && e.Key == Key.Enter) {
                         _oldAgentCode = this.AgentCode;
                         this.GetAgentIdentity(this.AgentCode, () => {
-                            this.__contentHost.SelectionStart = this.__contentHost.Text.Length;
+                            if (this.__contentHost != null)
+                                this.__contentHost.SelectionStart = this.__contentHost.Text.Length;
                         });
                     }
                 };

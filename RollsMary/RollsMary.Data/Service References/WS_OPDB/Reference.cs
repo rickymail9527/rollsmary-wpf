@@ -271,6 +271,15 @@ namespace RollsMary.Data.WS_OPDB {
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPDB_GetValue_GetOpTeleBetMonitoringSMS", ReplyAction="*")]
         System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResponse> OPDB_GetValue_GetOpTeleBetMonitoringSMSAsync(RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPDB_SetOpTeleBetMonitoringTableInfo", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(BaseRt))]
+        RollsMary.Data.WS_OPDB.OPDB_SetOpTeleBetMonitoringTableInfoResponse OPDB_SetOpTeleBetMonitoringTableInfo(RollsMary.Data.WS_OPDB.OPDB_SetOpTeleBetMonitoringTableInfoRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPDB_SetOpTeleBetMonitoringTableInfo", ReplyAction="*")]
+        System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPDB_SetOpTeleBetMonitoringTableInfoResponse> OPDB_SetOpTeleBetMonitoringTableInfoAsync(RollsMary.Data.WS_OPDB.OPDB_SetOpTeleBetMonitoringTableInfoRequest request);
     }
     
     /// <remarks/>
@@ -311,6 +320,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_SetOpTeleBetMonitoringTableInfoRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetValue_GetOpTeleBetMonitoringSMSRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_GetOperateTableHisListRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_SetOperateTableHisRt))]
@@ -624,6 +634,8 @@ namespace RollsMary.Data.WS_OPDB {
         
         private string wTableNameField;
         
+        private System.Nullable<int> wSeatIDField;
+        
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=0)]
         public string wGameSite {
@@ -873,6 +885,18 @@ namespace RollsMary.Data.WS_OPDB {
             set {
                 this.wTableNameField = value;
                 this.RaisePropertyChanged("wTableName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=21)]
+        public System.Nullable<int> wSeatID {
+            get {
+                return this.wSeatIDField;
+            }
+            set {
+                this.wSeatIDField = value;
+                this.RaisePropertyChanged("wSeatID");
             }
         }
         
@@ -5066,6 +5090,57 @@ namespace RollsMary.Data.WS_OPDB {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OPDB_SetOpTeleBetMonitoringTableInfoRt : BaseRt {
+        
+        private string pOpRefNoField;
+        
+        private string pTableNameField;
+        
+        private int pSeatIDField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string pOpRefNo {
+            get {
+                return this.pOpRefNoField;
+            }
+            set {
+                this.pOpRefNoField = value;
+                this.RaisePropertyChanged("pOpRefNo");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string pTableName {
+            get {
+                return this.pTableNameField;
+            }
+            set {
+                this.pTableNameField = value;
+                this.RaisePropertyChanged("pTableName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public int pSeatID {
+            get {
+                return this.pSeatIDField;
+            }
+            set {
+                this.pSeatIDField = value;
+                this.RaisePropertyChanged("pSeatID");
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public partial class OPDB_GetValue_GetOpTeleBetMonitoringSMSRt : BaseRt {
         
         private string pOpRefNoField;
@@ -6926,6 +7001,42 @@ namespace RollsMary.Data.WS_OPDB {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OPDB_SetOpTeleBetMonitoringTableInfo", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OPDB_SetOpTeleBetMonitoringTableInfoRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OPDB.OPDB_SetOpTeleBetMonitoringTableInfoRt pRt;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OPDB_SetOpTeleBetMonitoringTableInfoRequest() {
+        }
+        
+        public OPDB_SetOpTeleBetMonitoringTableInfoRequest(RollsMary.Data.WS_OPDB.OPDB_SetOpTeleBetMonitoringTableInfoRt pRt, string pMsg) {
+            this.pRt = pRt;
+            this.pMsg = pMsg;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OPDB_SetOpTeleBetMonitoringTableInfoResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OPDB_SetOpTeleBetMonitoringTableInfoResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string pMsg;
+        
+        public OPDB_SetOpTeleBetMonitoringTableInfoResponse() {
+        }
+        
+        public OPDB_SetOpTeleBetMonitoringTableInfoResponse(string pMsg) {
+            this.pMsg = pMsg;
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface OperateDbSoapChannel : RollsMary.Data.WS_OPDB.OperateDbSoap, System.ServiceModel.IClientChannel {
     }
@@ -7501,6 +7612,23 @@ namespace RollsMary.Data.WS_OPDB {
         
         public System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResponse> OPDB_GetValue_GetOpTeleBetMonitoringSMSAsync(RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRequest request) {
             return base.Channel.OPDB_GetValue_GetOpTeleBetMonitoringSMSAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        RollsMary.Data.WS_OPDB.OPDB_SetOpTeleBetMonitoringTableInfoResponse RollsMary.Data.WS_OPDB.OperateDbSoap.OPDB_SetOpTeleBetMonitoringTableInfo(RollsMary.Data.WS_OPDB.OPDB_SetOpTeleBetMonitoringTableInfoRequest request) {
+            return base.Channel.OPDB_SetOpTeleBetMonitoringTableInfo(request);
+        }
+        
+        public void OPDB_SetOpTeleBetMonitoringTableInfo(RollsMary.Data.WS_OPDB.OPDB_SetOpTeleBetMonitoringTableInfoRt pRt, ref string pMsg) {
+            RollsMary.Data.WS_OPDB.OPDB_SetOpTeleBetMonitoringTableInfoRequest inValue = new RollsMary.Data.WS_OPDB.OPDB_SetOpTeleBetMonitoringTableInfoRequest();
+            inValue.pRt = pRt;
+            inValue.pMsg = pMsg;
+            RollsMary.Data.WS_OPDB.OPDB_SetOpTeleBetMonitoringTableInfoResponse retVal = ((RollsMary.Data.WS_OPDB.OperateDbSoap)(this)).OPDB_SetOpTeleBetMonitoringTableInfo(inValue);
+            pMsg = retVal.pMsg;
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPDB_SetOpTeleBetMonitoringTableInfoResponse> OPDB_SetOpTeleBetMonitoringTableInfoAsync(RollsMary.Data.WS_OPDB.OPDB_SetOpTeleBetMonitoringTableInfoRequest request) {
+            return base.Channel.OPDB_SetOpTeleBetMonitoringTableInfoAsync(request);
         }
     }
 }

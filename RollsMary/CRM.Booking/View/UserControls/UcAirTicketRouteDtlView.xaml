@@ -15,7 +15,6 @@
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:providers="clr-namespace:CRM.Booking.Provider"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     d:DesignHeight="300"
     d:DesignWidth="800"
@@ -23,13 +22,13 @@
     <local:BaseCore.Resources>
         <ResourceDictionary>
             <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
+            <BindingProxy x:Key="AirlineProvider" Value="{Binding AirlineLst, Mode=OneWay, Converter={OptionSuggestionProvider}}"/>
+            <BindingProxy x:Key="AirportProvider" Value="{Binding AirportLst, Mode=OneWay, Converter={OptionSuggestionProvider}}" />
 
             <convert:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
             <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
             <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
             <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
-            <providers:AirlineSuggestionProvider x:Key="AirlineSuggestionProviderKey" />
-            <providers:AirportSuggestionProvider x:Key="AirportSuggestionProviderKey" />
 
             <DataTemplate x:Key="AutoTemplate">
                 <TextBlock Text="{Binding Path=Title}" />
@@ -118,7 +117,7 @@
                                     IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
-                                    Provider="{StaticResource AirportSuggestionProviderKey}"
+                                    Provider="{Binding Source={StaticResource AirportProvider}, Path=Value}"
                                     Text="{Binding DepartureAirportName, Mode=TwoWay}"
                                     Watermark="{x:Static lang:Lang.wDepartureAirport}">
                                     <editors:AutoCompleteTextBox.SelectedItem>
@@ -163,7 +162,7 @@
                                     IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
-                                    Provider="{StaticResource AirportSuggestionProviderKey}"
+                                    Provider="{Binding Source={StaticResource AirportProvider}, Path=Value}"
                                     Text="{Binding ArrivalAirportName, Mode=TwoWay}"
                                     Watermark="{x:Static lang:Lang.wArrivalAirport}">
                                     <editors:AutoCompleteTextBox.SelectedItem>
@@ -251,7 +250,7 @@
                                     IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
-                                    Provider="{StaticResource AirlineSuggestionProviderKey}"
+                                    Provider="{Binding Source={StaticResource AirlineProvider}, Path=Value}"
                                     Text="{Binding AirlineName, Mode=TwoWay}">
                                     <editors:AutoCompleteTextBox.SelectedItem>
                                         <Binding

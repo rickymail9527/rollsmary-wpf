@@ -20964,6 +20964,9 @@
   <data name="txtDisplayInactiveAccount" xml:space="preserve">
     <value>顯示不活躍戶口</value>
   </data>
+  <data name="txtIncludeInactiveAccount" xml:space="preserve">
+    <value>連不活躍戶口</value>
+  </data>
   <data name="txtDeductFreezeM" xml:space="preserve">
     <value>扣除凍結數</value>
   </data>
@@ -25079,7 +25082,7 @@
     <value>殺</value>
   </data>
   <data name="txtLastSunChatTitle" xml:space="preserve">
-    <value>最後對話內容</value>
+    <value>最後三則對話內容</value>
   </data>
   <data name="txtHotelNameTitle" xml:space="preserve">
     <value>酒店名稱</value>
@@ -27099,6 +27102,9 @@
   <data name="txtIsApprove" xml:space="preserve">
     <value>已批核</value>
   </data>
+  <data name="txtNotApproved" xml:space="preserve">
+    <value>不獲批</value>
+  </data>
   <data name="txtMD_TripSMS" xml:space="preserve">
     <value>行程訊息</value>
   </data>
@@ -28186,7 +28192,7 @@
     <value>是否送禮</value>
   </data>
   <data name="txtBudgetRatio" xml:space="preserve">
-    <value>預算比例</value>
+    <value>預算比率</value>
   </data>
   <data name="txtVIPPerson_Save_Success" xml:space="preserve">
     <value>VIP客戶資料保存成功</value>
@@ -28199,7 +28205,7 @@
     <value>是否送禮</value>
   </data>
   <data name="txtApprovedStatus" xml:space="preserve">
-    <value>批核狀態</value>
+    <value>主管批核</value>
   </data>
   <data name="txtBirthdayGiftStatus" xml:space="preserve">
     <value>送禮狀態</value>
@@ -29291,7 +29297,7 @@
     <value>APPS狀態</value>
   </data>
   <data name="global_msgCiscoAppSIPAgent" xml:space="preserve">
-    <value>收到網絡來電戶口</value>
+    <value>網絡來電戶口</value>
   </data>
   <data name="SMS_STORE_CRM_CASHTRANSFER" xml:space="preserve">
     <value>存卡轉帳</value>
@@ -29441,7 +29447,7 @@
     <value>本月保留佣金差額</value>
   </data>
   <data name="typeRMDWINLOSSRPTV4_REPORT" xml:space="preserve">
-    <value>MD殺數報表V4</value>
+    <value>客戶報表</value>
   </data>
   <data name="txtVIPMeetUp" xml:space="preserve">
     <value>VIP接觸</value>
@@ -29634,5 +29640,93 @@
   </data>
   <data name="wCustomer" xml:space="preserve">
     <value>在場客人</value>
+  </data>
+  <data name="msgDiaOrSmsNumEmpty" xml:space="preserve">
+    <value>電話或短信號碼沒有填寫，繼續儲存嗎？</value>
+  </data>
+  <data name="txtTax2" xml:space="preserve">
+    <value>稅(%)</value>
+  </data>
+  <data name="typeAGENTRELATED_OTHERDATA_Core" xml:space="preserve">
+    <value>查數易快捷按鍵</value>
+  </data>  
+  <data name="txtReceive" xml:space="preserve">  
+    <value>收到</value>
+  </data>
+  <data name="wHightlyAgent" xml:space="preserve">
+    <value>重視戶口</value>
+  </data>
+  <data name="txtDeptRoomReqStatusTitle" xml:space="preserve">
+    <value>需求狀態</value>
+  </data>
+  <data name="txtDeptRoomDeptStatusTitle" xml:space="preserve">
+    <value>部門狀態</value>
+  </data>
+  <data name="txtHotelRefNo" xml:space="preserve">
+    <value>酒店單編號</value>
+  </data>
+  <data name="txtDeptRequestRoomTitle" xml:space="preserve">
+    <value>客戶訂房需求</value>
+  </data>
+  <data name="txtDeptResponseRoomTitle" xml:space="preserve">
+    <value>派房安排</value>
+  </data>
+  <data name="txtCheckInHotelTitle" xml:space="preserve">
+    <value>入住酒店</value>
+  </data>
+  <data name="txtRoomAmtSummaryTitle" xml:space="preserve">
+    <value>房型數量</value>
+  </data>
+  <data name="txtUpdateDeptRespRoomTitle" xml:space="preserve">
+    <value>需求更新</value>
+  </data>
+  <data name="txtCancelDeptRespRoomTitle" xml:space="preserve">
+    <value>需求取消</value>
+  </data>
+  <data name="txtUpdateDeptRespRoomContent" xml:space="preserve">
+    <value>更新內容</value>
+  </data>
+  <data name="txtCancelDeptRespRoomReason" xml:space="preserve">
+    <value>取消原因</value>
+  </data>
+  <data name="txtUpdateRequirement" xml:space="preserve">
+    <value>更新需求</value>
+  </data>
+  <data name="txtCancelRequirement" xml:space="preserve">
+    <value>取消需求</value>
+  </data>
+  <data name="SMS_ROLLTRAN_EXPIRED_HOLD" xml:space="preserve">
+    <value>未接觸場面訊息</value>
+  </data>
+  <data name="typeMDPERIODFOLLOW_Core" xml:space="preserve">
+    <value>MD週期跟進管理</value>
+  </data>
+  <data name="txtNewFollow" xml:space="preserve">
+    <value>最新跟進</value>
+  </data>
+  <data name="txtIsComm" xml:space="preserve">
+    <value>業績跟進</value>
+  </data>
+  <data name="txtBirthdayGiftRemark" xml:space="preserve">
+    <value>過往送出紀錄</value>
+  </data>
+  <data name="txtBirthdaySunChatTitle" xml:space="preserve">
+    <value>對話</value>
+  </data>
+  <data name="txtRemittanceSummary" xml:space="preserve">
+    <value>匯款概況</value>
+  </data>
+
+  <data name="txtOtherBusinessCoop" xml:space="preserve">
+    <value>洽談其他業務合作</value>
+  </data>
+  <data name="txtSpecialGift" xml:space="preserve">
+    <value>申請特批禮遇</value>
+  </data>
+  <data name="txtAdjAccountLabel" xml:space="preserve">
+    <value>申請調整戶口系統標準</value>
+  </data>
+  <data name="typeREMITTANCE_Core" xml:space="preserve">
+    <value>匯款概況</value>
   </data>
 </root>

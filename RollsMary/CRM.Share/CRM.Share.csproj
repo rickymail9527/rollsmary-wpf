@@ -129,7 +129,6 @@
     <Compile Include="Model\UcStrCounterAndAccountModel.cs" />
     <Compile Include="Model\UnqualifiedRelatedBookingModel.cs" />
     <Compile Include="Model\VoucherDetails.cs" />
-    <Compile Include="Helper\PathUtils.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Global\Common.cs" />
     <Compile Include="Provider\StaffSuggestionProvider.cs" />
@@ -224,6 +223,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <EmbeddedResource Include="Templates\TravelAgencyInvoiceTemplate.xlsx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
     <None Include="Service References\ShareService\CRM.Share.ShareService.CRM_GetUsrSMSGroupBySMSTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -317,6 +319,9 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetPersonTravelDoc_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetPurchaseLotNoForShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetRestaurantSettingByName_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -342,6 +347,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSHistory_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSLangByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSSendToSunPeopleForInventoryRp.datasource">
@@ -447,9 +455,6 @@
     <None Include="Service References\ShareService\ShareService9.xsd">
       <SubType>Designer</SubType>
     </None>
-    <EmbeddedResource Include="Templates\TravelAgencyInvoiceTemplate.xlsx">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">

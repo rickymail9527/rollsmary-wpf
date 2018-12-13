@@ -210,10 +210,13 @@ namespace RollsMary.Agent.ViewModel {
             var isAgentExtMod = CheckDataModified(__orgAgentExt, AgentExtResult);
             var isAgentTelSMSMod = UcTelInputVM.InputDataList.GetChange().Count() > 0 || UsrSMSTel_ByUser.GetChange().Count() > 0;
 
-            __isModified = isAgentModified || isAgentExtMod || isAgentTelSMSMod;
-            if ((AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'T') && (__orgStatus == AgentDtlResult.wStatus) || ((__orgStatus == 'I' && AgentDtlResult.wStatus == 'T' && __isModified) || (__orgStatus == 'T' && AgentDtlResult.wStatus == 'I' && __isModified))) {
-                ShowMessage(DialogType.Error, Lang.msgCannotSaveInactiveAndTerminate);
-                return false;
+
+            __isModified = isAgentModified || isAgentExtMod;
+            if (__isModified && isAgentTelSMSMod == false) {
+                if ((AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'T') && (__orgStatus == AgentDtlResult.wStatus) || ((__orgStatus == 'I' && AgentDtlResult.wStatus == 'T' && __isModified) || (__orgStatus == 'T' && AgentDtlResult.wStatus == 'I' && __isModified))) {
+                    ShowMessage(DialogType.Error, Lang.msgCannotSaveInactiveAndTerminate);
+                    return false;
+                }
             }
 
             if (string.IsNullOrEmpty(AgentDtlResult.wAccountType)) {
@@ -250,14 +253,27 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             if (AgentDtlResult.wType == "AGENT") {
-                //2018-09-19 OP#21863,編輯戶口內聯絡資料設定,戶口狀態要為有效一定需要輸入電話和SMS電話
+                ////2018-09-19 OP#21863,編輯戶口內聯絡資料設定,戶口狀態要為有效一定需要輸入電話和SMS電話
+                //if (AgentDtlResult.wStatus == 'A' && (UcTelVM.TelData.Count() == 0 || UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count == 0)) {
+                //    ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgErrMustAddTelWhenStatusFromIsActive);
+
+                //    return false;
+
+                //}
+
+                //2018-11-20 OP#23707,沒有電話號碼自動变不活躍，填入電話變為活躍
                 if (AgentDtlResult.wStatus == 'A' && (UcTelVM.TelData.Count() == 0 || UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count == 0)) {
-                    ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgErrMustAddTelWhenStatusFromIsActive);
-
-                    return false;
-
+                    if (MessageBox.Show(Lang.msgDiaOrSmsNumEmpty, "", MessageBoxButton.YesNo) == MessageBoxResult.No) {
+                        return false;
+                    } else {
+                        AgentDtlResult.wStatus = 'I';
+                    }
                 }
+                //else if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'I' && (UcTelVM.TelData.Count() > 0 && UcTelInputVM.InputDataList != null && UcTelInputVM.InputDataList.Count > 0)) {
+                //    AgentDtlResult.wStatus = 'A';
+                //}
             }
+
 
             // 鉅星新戶口格式
             if (
@@ -2810,7 +2826,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnAddTelCommand() {
-            UcTelInputVM.AddData(new GetUsrSMSTel_ByAgentCodeInResult() { wDialCode = "86", wCountryCode = "CHN", wType = AgentDtlResult.wType, wAgentCodeIn = AgentDtlResult.wAgentCodeIn, wSMSGrp = "TEL_GRP_TEL" });
+            UcTelInputVM.AddData(new GetUsrSMSTel_ByAgentCodeInResult() { wDialCode = "86", wCountryCode = "CHN", wType = AgentDtlResult.wType, wAgentCodeIn = AgentDtlResult.wAgentCodeIn, wSMSGrp = "TEL_GRP_TEL", wSunBinding = 'N' });
         }
 
         private void OnAddSMSTelCommand() {
@@ -3275,7 +3291,7 @@ namespace RollsMary.Agent.ViewModel {
             if (_rp.msg == "OK") {
                 UcTelInputVM.InputDataList = new DataList<GetUsrSMSTel_ByAgentCodeInResult>(_rp.wLst.Where(w => w.wSMSGrp.StartsWith("TEL_")).OrderBy(o => o.wSeq).ToList());
                 foreach (GetUsrSMSTel_ByAgentCodeInResult result in _rp.wLst.Where(w => w.wSMSGrp.StartsWith("TEL_")).OrderBy(o => o.wSeq).ToList())
-                    __SMSInputDataList.Add(new GetUsrSMSTel_ByAgentCodeInResult { wDialCode = result.wDialCode, wSeq = result.wSeq, wSMSGrp = result.wSMSGrp, wTel = result.wTel, wType = result.wType, wUserLineGrp = result.wUserLineGrp });
+                    __SMSInputDataList.Add(new GetUsrSMSTel_ByAgentCodeInResult { wDialCode = result.wDialCode, wSeq = result.wSeq, wSMSGrp = result.wSMSGrp, wTel = result.wTel, wType = result.wType, wUserLineGrp = result.wUserLineGrp, wSunBinding = result.wSunBinding });
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
             }
@@ -5035,6 +5051,7 @@ namespace RollsMary.Agent.ViewModel {
                     wNationality = _countryList.Where(q => q.wCountryCode == _orgAgent.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == _orgAgent.wNationality).FirstOrDefault().wCName : "",
                     wProvince = AgentExtResult_ORG.wProvinceDesc,
                     wCity = AgentExtResult_ORG.wCityDesc,
+                    wCounty = AgentExtResult_ORG.wCountyDesc,
                     wNickName = _orgAgent.wNickName ?? "",
                     wMDBossPhoto = "",
                     wEmail = _orgAgent.wEmail,
@@ -5052,6 +5069,7 @@ namespace RollsMary.Agent.ViewModel {
                     wNationality = _countryList.Where(q => q.wCountryCode == _newAgent.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == _newAgent.wNationality).FirstOrDefault().wCName : "",
                     wProvince = _newAgent.wProvinceDesc ?? "",
                     wCity = _newAgent.wCityDesc ?? "",
+                    wCounty = _newAgent.wCountyDesc ?? "",
                     wNickName = _newAgent.wNickName ?? "",
                     wMDBossPhoto = "",
                     wEmail = _newAgent.wEmail,
@@ -5555,7 +5573,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private bool CheckDataModified(object org, object cur) {
-            foreach (var p in org.GetType().GetProperties().Where(x => x.Name != "wStatus")) {
+            foreach (var p in org.GetType().GetProperties().Where(x => x.Name != "wStatus" && x.Name != "wTelSMS")) {
                 if (!object.Equals(p.GetValue(org), p.GetValue(cur))) {
                     return true;
                 }

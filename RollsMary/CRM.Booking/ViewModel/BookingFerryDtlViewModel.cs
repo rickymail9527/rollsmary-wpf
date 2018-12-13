@@ -2,7 +2,6 @@
 using CRM.Booking.BookingService;
 using CRM.Booking.Helper;
 using CRM.Booking.Model;
-using CRM.Booking.Provider;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
@@ -229,24 +228,6 @@ namespace CRM.Booking.ViewModel {
                 Set(() => BookingFerryResult, ref __bookingFerryResult, value);
                 __bookingFerryResult.PropertyChanged += BookingFerryResultData_PropertyChanged;
             }
-        }
-
-        private ShipSupplierSuggestionProvider __shipSupplierSuggestionProvider;
-        public ShipSupplierSuggestionProvider ShipSupplierSuggestionProvider {
-            get { return __shipSupplierSuggestionProvider; }
-            private set { Set(() => ShipSupplierSuggestionProvider, ref __shipSupplierSuggestionProvider, value); }
-        }
-
-        private FerryTicketCollPointSuggestionProvider __tcpSuggestionProvider;
-        public FerryTicketCollPointSuggestionProvider TCPSuggestionProvider {
-            get { return __tcpSuggestionProvider; }
-            private set { Set(() => TCPSuggestionProvider, ref __tcpSuggestionProvider, value); }
-        }
-
-        private FerryRouteSuggestionProvider __ferryRouteSuggestionProvider;
-        public FerryRouteSuggestionProvider FerryRouteSuggestionProvider {
-            get { return __ferryRouteSuggestionProvider; }
-            private set { Set(() => FerryRouteSuggestionProvider, ref __ferryRouteSuggestionProvider, value); }
         }
 
         private GetDocumentByRefTable_ShareRt __getDocumentByRefTableRt;
@@ -585,7 +566,9 @@ namespace CRM.Booking.ViewModel {
                 } else {
                     IsVisPaymentMethod_GC = Visibility.Collapsed;
                     IsVisPaymentMethod_DC = Visibility.Collapsed;
-                    BookingResult.wGiftReasonCd = "";
+
+                    if (!this.IsInitState)
+                        BookingResult.wGiftReasonCd = string.Empty;
                 }
             }
         }
@@ -1332,13 +1315,10 @@ namespace CRM.Booking.ViewModel {
                 GiftReasonLst = _giftReasonLst;
 
                 TravelAgencyLst = _travelAgencyLst;
-                this.ShipSupplierSuggestionProvider = new ShipSupplierSuggestionProvider(_travelAgencyLst);
 
                 RouteLst = _routeLst;
-                this.FerryRouteSuggestionProvider = new FerryRouteSuggestionProvider(_routeLst);
 
                 TicketCollectionPointLst = _ticketCollectionPointLst;
-                TCPSuggestionProvider = new FerryTicketCollPointSuggestionProvider(_ticketCollectionPointLst);
                 FerryURLTypeLst = _ferryURLTypeLst;
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingFerry, ParamIn.bActionType.ToString(), e.Message));

@@ -530,7 +530,7 @@ namespace RollsMary.Share.IM.Service {
         }
 
         IMChatRepository repository = new IMChatRepository();
-        public ofMessageArchive GetLastMessageInChatRoom(string roomid) {
+        public List<ofMessageArchive> GetLastMessageInChatRoom(string roomid) {
             return repository.GetLastMessageInChatRoom(new IMChatService.GetLastMessageInChatRoomRt() { pRoomId = roomid });
         }
 

@@ -36,7 +36,7 @@ namespace CRM.DataTests.StepDefinitions {
         private GetBookingResult __bookingResultData;
         private GetAdditionalExpenseResult __getAdditionalExpensesResultData;
         private GetAgentByAgentCode_UserControlResult __agentData;
-        private GetRoomBookingDetailsResult __getRoomBookingResult;
+        private GetBookingRoomByBookingRidResult __getRoomBookingResult;
         private Data.DataContext.ShareContext.GetAgentAuthList_ByAgentCodeInResult __accountOwner;
         GetPassengerByBookingRidResult[] __relatedPassengerBookingTicketNo;
         private GetUnqualifiedResult __unqualifiedResultData; //= new GetUnqualifiedResult();
@@ -901,13 +901,13 @@ namespace CRM.DataTests.StepDefinitions {
         //}
 
         private void LoadRoomBookingData(long pRoomBookingRid) {
-            var _rt = new GetRoomBookingDetailsRt() {
+            var _rt = new GetBookingRoomByBookingRidRt() {
                 pLangCd = LoginInfo.wUsrSysLang,
-                pRoomBookingRID = pRoomBookingRid,
+                pBookingRoomRid = pRoomBookingRid,
                 bIp = LoginInfo.wCurrentIp
             };
             string _msg = "";
-            var _list = __info.GetRoomBookingDetails(_rt, ref _msg);
+            var _list = __info.GetBookingRoomByBookingRid(_rt, ref _msg);
             Assert.IsTrue(AcsUtils.IsOutputMessageOK(_msg), "GetRoomBookingDetails error: " + _msg);
 
             if (_list != null && _list.Count > 0) {

@@ -12,20 +12,36 @@ namespace CRM.Data {
             return DateTime.TryParse(s, out dt);
         }
 
-        public static DateTime TryParse(this string s, DateTime defaultDateTime) {
-            DateTime dt;
-            if (DateTime.TryParse(s, out dt))
-                defaultDateTime = dt;
+        public static DateTime TryParse(this string s, DateTime defaultValue) {
+            DateTime value;
+            if (DateTime.TryParse(s, out value))
+                defaultValue = value;
 
-            return defaultDateTime;
+            return defaultValue;
         }
 
-        public static DateTime? TryParse(this string s, DateTime? defaultDateTime) {
-            DateTime dt;
-            if (DateTime.TryParse(s, out dt))
-                defaultDateTime = dt;
+        public static DateTime? TryParse(this string s, DateTime? defaultValue) {
+            DateTime value;
+            if (DateTime.TryParse(s, out value))
+                defaultValue = value;
 
-            return defaultDateTime;
+            return defaultValue;
+        }
+
+        public static long? TryParse(this string s, long? defaultValue) {
+            long value;
+            if (long.TryParse(s, out value))
+                defaultValue = value;
+
+            return defaultValue;
+        }
+
+        public static int? TryParse(this string s, int? defaultValue) {
+            int value;
+            if (int.TryParse(s, out value))
+                defaultValue = value;
+
+            return defaultValue;
         }
 
         public static string ToDateTimeString(this DateTime dateTime) {

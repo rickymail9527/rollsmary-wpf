@@ -18,8 +18,8 @@ namespace RollsMary.Share.CRM.Converter {
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) {
-            var _reg1 = $"^[0-2][0-9][0-5][0-9][0-5]?[0-9]?$";
-            var _reg2 = $"^[0-2]?[0-9][:][0-5]?[0-9][:]?[0-5]?[0-9]?$";
+            var _reg1 = $"^([0-1][0-9]|2[0-3])[0-5][0-9][0-5]?[0-9]?$";
+            var _reg2 = $"^([0-1]?[0-9]|2[0-3])[:][0-5]?[0-9][:]?[0-5]?[0-9]?$";
 
             var _ts = new TimeSpan(0, 0, 0);
             var _text = value?.ToString() ?? string.Empty;

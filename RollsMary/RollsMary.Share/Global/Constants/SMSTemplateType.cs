@@ -325,5 +325,7 @@
         public const string SMS_SETTLE_TRAN_INSTANT_TO = "SMS_SETTLE_TRAN_INSTANT_TO";
 
         public const string SMS_SETTLE_TRAN_INSTANT_CANCEL_TO = "SMS_SETTLE_TRAN_INSTANT_CANCEL_TO";
+
+        public const string SMS_ROLLTRAN_EXPIRED_HOLD = "SMS_ROLLTRAN_EXPIRED_HOLD";
     }
 }

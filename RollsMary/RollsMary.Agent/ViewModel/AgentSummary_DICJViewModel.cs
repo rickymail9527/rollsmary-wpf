@@ -4540,11 +4540,13 @@ namespace RollsMary.Agent.ViewModel {
 
         private bool __IsShowAgentRelatedDoc = false;
         private bool __IsShowAgentRelatedDocDtl = false;
+        private bool __IsShowAgentRelate_OtherData = false;
         public bool IsShowAgentRelatedDoc { get { return __IsShowAgentRelatedDoc; } set { Set(() => IsShowAgentRelatedDoc, ref __IsShowAgentRelatedDoc, value); } }
         public bool IsShowAgentRelatedDocDtl { get { return __IsShowAgentRelatedDocDtl; } set { Set(() => IsShowAgentRelatedDocDtl, ref __IsShowAgentRelatedDocDtl, value); } }
 
         public bool IsShowAgentDoc { get { return __IsShowAgentDoc; } set { Set(() => IsShowAgentDoc, ref __IsShowAgentDoc, value); } }
         public bool IsShowAgentDocDtl { get { return __IsShowAgentDocDtl; } set { Set(() => IsShowAgentDocDtl, ref __IsShowAgentDocDtl, value); } }
+        public bool IsShowAgentRelate_OtherData { get { return __IsShowAgentRelate_OtherData; } set { Set(() => IsShowAgentRelate_OtherData, ref __IsShowAgentRelate_OtherData, value); } }
 
         private bool __IsAgentDocChangePhoto = false;
 
@@ -4691,7 +4693,7 @@ namespace RollsMary.Agent.ViewModel {
             IsShowRollingAmt = Check_RoleFunction("VIEW", "ROLLINGAMT");
             IsShowAgentDoc = Check_RoleFunction("VIEW", "AGENTDOC");
             IsShowCreditStatus_V2 = Check_RoleFunction("VIEW", "CREDITSTATUS_V2");
-
+            IsShowAgentRelate_OtherData = Check_RoleFunction("VIEW", "AGENTRELATED_OTHERDATA");
             if (SysInfo.mSysTable.Where(x => x.wItemCode == "IS_ENABLE_CRM_AGENT_CONTRACT" && x.wValue == "Y").Any()) {
                 IsShowAgentRelatedDoc = Check_RoleFunction("VIEW", "AGENTRELATEDDOC");
             }

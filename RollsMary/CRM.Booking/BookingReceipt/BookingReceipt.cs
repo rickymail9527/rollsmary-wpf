@@ -1,5 +1,4 @@
-﻿using CRM.Share.Helper;
-using GemBox.Spreadsheet;
+﻿using GemBox.Spreadsheet;
 using RollsMary.Share.Helper;
 using System;
 using System.Collections.Generic;
@@ -10,11 +9,8 @@ using System.Threading.Tasks;
 namespace CRM.Booking.BookingReceipt {
 
     public sealed class BookingReceipt {
-        private readonly string currDirectory = PathUtils.CurrentPath();
-
         public BookingReceipt() {
-            //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");3.7
-            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT"); //4.2
+            CRM.Share.Helper.ExportExcel.Initial();
         }
 
         public async Task<GetBookingReceiptRp> GetExcelReceipt(GetBookingReceiptRt pRt) {

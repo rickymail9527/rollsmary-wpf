@@ -9663,6 +9663,9 @@ namespace RollsMary.Place.PlaceService {
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCountryCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wCustomerRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -9676,6 +9679,9 @@ namespace RollsMary.Place.PlaceService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wSeqField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wSunBindingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTelField;
@@ -9718,6 +9724,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
                     this.wAgentCodeInField = value;
                     this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCountryCode {
+            get {
+                return this.wCountryCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCountryCodeField, value) != true)) {
+                    this.wCountryCodeField = value;
+                    this.RaisePropertyChanged("wCountryCode");
                 }
             }
         }
@@ -9783,6 +9802,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wSeqField.Equals(value) != true)) {
                     this.wSeqField = value;
                     this.RaisePropertyChanged("wSeq");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wSunBinding {
+            get {
+                return this.wSunBindingField;
+            }
+            set {
+                if ((this.wSunBindingField.Equals(value) != true)) {
+                    this.wSunBindingField = value;
+                    this.RaisePropertyChanged("wSunBinding");
                 }
             }
         }

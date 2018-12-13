@@ -210,9 +210,6 @@
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetAgentPreferenceRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetBookingRoomByBookingRidRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetContactTranLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -276,7 +273,7 @@
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetPromotionSMSAgentLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetRoomBookingDetailsRp.datasource">
+    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetRoomBookingRefNoForMarketingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetRptGiftRp.datasource">

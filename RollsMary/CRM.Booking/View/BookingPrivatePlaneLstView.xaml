@@ -11,11 +11,10 @@
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
-        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+
+        <convert:CRMLookupConverter x:Key="CRMLookupConverter" />
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
         <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
-        <convert:CRMDateConverter x:Key="DateConverterKey" />
-        <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
     </local:BaseCore.Resources>
 
     <AdornerDecorator>
@@ -24,20 +23,16 @@
             <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" />
             <uc:UcPagerView DockPanel.Dock="Bottom" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM}" />
             <b:ListViewEx
-                x:Name="lvBookingPrivatePlane"
                 b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
                 b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
                 b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
-                b:GridViewSort.PagerObj="{Binding ElementName=lvBookingHeli}"
                 ContextMenu="{StaticResource Template_ContextMenu_All}"
-                ItemsSource="{Binding BookingPrivatePlaneLst}"
+                ItemsSource="{Binding BookingPrivatePlaneLst, Mode=OneWay}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                ScrollViewer.VerticalScrollBarVisibility="Visible"
-                SelectionMode="Single"
-                Tag="BookingPrivatePlaneData">
+                ScrollViewer.VerticalScrollBarVisibility="Visible">
                 <b:ListViewEx.View>
                     <GridView>
-                        <GridViewColumn Header="">
+                        <GridViewColumn Header="{x:Static lang:Lang.wAction}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
@@ -73,7 +68,7 @@
                         <!--  要求同事  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wReqUserRidByCName}" Header="{x:Static lang:Lang.txtQueryReqUserRidByCName}" />
                         <!--  付款方式  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE'}" Header="{x:Static lang:Lang.txtQueryPaymentMethod}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverter}, ConverterParameter='PAYMENT_TYPE'}" Header="{x:Static lang:Lang.txtQueryPaymentMethod}" />
                         <!--  代訂人名稱  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wAsstBooker}" Header="{x:Static lang:Lang.txtQueryAsstBooker}" />
                         <!--  出發機場  -->
@@ -97,9 +92,9 @@
                         <!--  跟進同事  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wStaffFollwedRidByCName}" Header="{x:Static lang:Lang.txtQueryStaffFollwedRidByCName}" />
                         <!--  狀態  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PRIVATE_PLANE_BOOKING_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='PRIVATE_PLANE_BOOKING_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
                         <!--  經手人  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wUpdByCName" DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtQueryUpdByCName}" b:GridViewSort.PropertyName="wUpdByCName" />
                         <!--  經手日期  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                         <!--  消費按金  -->

@@ -31,7 +31,8 @@
                                 DisplayMember="Title"
                                 SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
                                 Provider="{Binding ItemsProvider, Mode=OneWay}"
-                                DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
+                                DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"
+                                IsDropDownOpen="{Binding RelativeSource={RelativeSource AncestorType=ListBox}, Path=DataContext.IsDropDownOpen, Mode=OneWayToSource}" />
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
@@ -46,7 +47,8 @@
                                 DisplayMemberPath="Title"
                                 SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
                                 ItemsSource="{Binding ItemsSource, Mode=OneWay}"
-                                DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
+                                DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"
+                                IsDropDownOpen="{Binding RelativeSource={RelativeSource AncestorType=ListBox}, Path=DataContext.IsDropDownOpen, Mode=OneWayToSource}"/>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
@@ -60,6 +62,7 @@
                                 Style="{StaticResource DatePickerStyle}"
                                 SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
                                 DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"
+                                IsDropDownOpen="{Binding RelativeSource={RelativeSource AncestorType=ListBox}, Path=DataContext.IsDropDownOpen, Mode=OneWayToSource}"
                                 skin:CalendarSkin.IsChineseCalendar="{Binding IsChineseCalendar, Mode=OneWay}"
                                 skin:CalendarSkin.IsChineseFormat="{Binding IsChineseFormat, Mode=OneWay}"
                                 skin:CalendarSkin.DisplayMode="{Binding DisplayMode, Mode=OneWay}"
@@ -91,6 +94,7 @@
                                         Style="{StaticResource DatePickerStyle}"
                                         SelectedDate="{Binding StartDate, Mode=TwoWay}"
                                         DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"
+                                        IsDropDownOpen="{Binding RelativeSource={RelativeSource AncestorType=ListBox}, Path=DataContext.IsDropDownOpen, Mode=OneWayToSource}"
                                         skin:CalendarSkin.IsChineseCalendar="{Binding IsChineseCalendar, Mode=OneWay}"
                                         skin:CalendarSkin.IsChineseFormat="{Binding IsChineseFormat, Mode=OneWay}"
                                         skin:CalendarSkin.DisplayMode="{Binding DisplayMode, Mode=OneWay}"
@@ -103,6 +107,7 @@
                                         Style="{StaticResource DatePickerStyle}"
                                         SelectedDate="{Binding EndDate, Mode=TwoWay}"
                                         DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"
+                                        IsDropDownOpen="{Binding RelativeSource={RelativeSource AncestorType=ListBox}, Path=DataContext.IsDropDownOpen, Mode=OneWayToSource}"
                                         skin:CalendarSkin.IsChineseCalendar="{Binding IsChineseCalendar, Mode=OneWay}"
                                         skin:CalendarSkin.IsChineseFormat="{Binding IsChineseFormat, Mode=OneWay}"
                                         skin:CalendarSkin.DisplayMode="{Binding DisplayMode, Mode=OneWay}"
@@ -164,7 +169,7 @@
                                         <MultiDataTrigger>
                                             <MultiDataTrigger.Conditions>
                                                 <Condition Binding="{Binding IsManual}" Value="False" />
-                                                <Condition Binding="{Binding Converter={type:GetType}}" Value="{x:Type filter:DateRangeFilterItem}"/>
+                                                <Condition Binding="{Binding Converter={type:GetType}}" Value="{x:Type filter:DateRangeFilterItem}" />
                                             </MultiDataTrigger.Conditions>
                                             <Setter Property="Visibility" Value="Collapsed" />
                                         </MultiDataTrigger>
@@ -193,6 +198,7 @@
         <Setter Property="BorderThickness" Value="0,0,0,2" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource FilterItemStyle}" />
+        <Setter Property="ItemsSource" Value="{Binding FilterLst, Mode=OneWay}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListBox}">

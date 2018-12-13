@@ -632,10 +632,13 @@ namespace CRM.Marketing.ViewModel {
 
                         //房間
                         case "0209":
-                            GetBookingRoomByBookingRidRt _rt = new GetBookingRoomByBookingRidRt() { pBookingRid = GiftResultData.wRefTableRid, bIp = LoginInfo.wCurrentIp };
-                            GetBookingRoomByBookingRidRp _rp = __repository.GetBookingRoomByBookingRid(_rt);
+                            // // 只需要傳eBookingRoom.RowID就可以打開房間訂單
+                            // eGift.wRefTableRid關聯到eBooking.RowID，此處需要去獲取一下eBookingRoom.RowID
+                            // 房間需要注意：續房（wAction=EX），eGift.wRefTableRid = eHotelChange.wBookingRid，其他，eGift.wRefTableRid = eBookingRoom.wBookingRid
+                            var _rt = new GetRoomBookingRefNoForMarketingRt() { pBookingRid = GiftResultData.wRefTableRid, bIp = LoginInfo.wCurrentIp };
+                            var _rp = __repository.GetRoomBookingRefNoForMarketing(_rt);
                             if (_rp != null && _rp.wLst != null) {
-                                _param.bRowID = _rp.wLst.RowID;
+                                _param.bRowID = _rp.wLst.wBookingRoomRid;
                                 CreatePopup("CRM.Booking.dll", "CRM.Booking.View.RoomBookingDtlView", "", _param, true, ActionType.UPDATE, true, false);
                             }
                             break;

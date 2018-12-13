@@ -49,7 +49,7 @@ namespace CRM.Marketing.Service {
         Task<GetGiftLstRp> GetGiftLstAsync(GetGiftLstRt pRt);
         GetGiftRp GetGift(GetGiftRt pRt);
         Task<GetGiftRp> GetGiftAsync(GetGiftRt pRt);
-        GetBookingRoomByBookingRidRp GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt GetBookingRoomByBookingRidRt);
+        GetRoomBookingRefNoForMarketingRp GetRoomBookingRefNoForMarketing(GetRoomBookingRefNoForMarketingRt pRt);
         SetGiftRp SetGift(SetGiftRt pRt);
         Task<SetGiftRp> SetGiftAsync(SetGiftRt pRt);
         GetRptGiftRp GetRptGift(GetRptGiftRt pRt);

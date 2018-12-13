@@ -4,8 +4,6 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
@@ -14,9 +12,6 @@
     xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins;assembly=RollsMary.Share"
     xmlns:crm_util="clr-namespace:RollsMary.Share.CRM.Helper;assembly=RollsMary.Share"
-    d:DesignHeight="1080"
-    d:DesignWidth="1920"
-    mc:Ignorable="d"
     FontSize="14"
     Background="White"
     SnapsToDevicePixels="True"
@@ -36,6 +31,8 @@
             </ResourceDictionary.MergedDictionaries>
 
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+            <converter:InverseBoolConverter x:Key="InverseBooleanConverter" />
             <converter:CalculationConverter x:Key="MinusCalculationConverter" OperatorType="Minus" />
 
             <Style x:Key="DeptListBoxStyle" TargetType="{x:Type ListBox}">
@@ -63,11 +60,11 @@
                             <Setter Property="Foreground" Value="White" />
                             <Setter Property="Margin" Value="2,0" />
                             <Setter Property="Background" Value="{StaticResource Faded_Gray_FF848484}" />
-                            <Setter Property="Border.CornerRadius" Value="3" />
+                            <Setter Property="BorderProxy.CornerRadius" Value="3" />
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="{TemplateBinding Border.CornerRadius}">
+                                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="{TemplateBinding BorderProxy.CornerRadius}">
                                             <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Title, Mode=OneWay}" />
                                         </Border>
                                     </ControlTemplate>
@@ -148,39 +145,51 @@
                     </DockPanel>
                     <Rectangle Height="2" Margin="0,15,27,15" Fill="{StaticResource Faded_Blue_FF347BCC}" />
                 </StackPanel>
-                <ScrollViewer Name="BodyViewer" HorizontalScrollBarVisibility="Disabled" Padding="0,64,10,0">
-                    <DockPanel>
-                        <Grid DockPanel.Dock="Top" Margin="0,0,0,16">
-                            <Grid.Style>
-                                <Style TargetType="{x:Type Grid}">
-                                    <Setter Property="Visibility" Value="Collapsed" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsCalendarVisible}" Value="True">
-                                            <Setter Property="Visibility" Value="Visible" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Grid.Style>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="7*" />
-                                <ColumnDefinition Width="16" />
-                                <ColumnDefinition Width="10*" />
-                            </Grid.ColumnDefinitions>
-                            <!--  Calendar  -->
-                            <StackPanel Grid.Column="2">
-                                <local:CalendarView x:Name="Calendar" DataContext="{Binding CalendarVM, Mode=OneWay}" IsCalendarVisible="{Binding ElementName=RoomRequestSummary, Path=IsSummaryListVisible, Mode=TwoWay}" />
-                            </StackPanel>
-                            <!--  RoomRequestSummary  -->
-                            <!--  DataContext Binding不能设置IsAsync=True，否则触发不到VM的Loaded事件  -->
-                            <StackPanel Grid.Column="0">
-                                <local:RoomRequestSummaryView x:Name="RoomRequestSummary" DataContext="{Binding RoomRequestSummaryVM, Mode=OneWay}" Height="{Binding ElementName=Calendar, Path=ActualHeight}" />
-                            </StackPanel>
-                        </Grid>
+                <ScrollViewer
+                    Name="BodyViewer"
+                    Padding="0,64,10,16"
+                    HorizontalScrollBarVisibility="Disabled"
+                    ScrollViewerProxy.CanScroll="True">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="7*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="10*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition>
+                                <RowDefinition.Style>
+                                    <Style TargetType="{x:Type RowDefinition}">
+                                        <Setter Property="Height" Value="16" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsCalendarVisible}" Value="False">
+                                                <Setter Property="Height" Value="0" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </RowDefinition.Style>
+                            </RowDefinition>
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <!--  Calendar  -->
+                        <StackPanel Grid.Row="0" Grid.Column="2" Visibility="{Binding IsCalendarVisible, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <local:CalendarView x:Name="Calendar" DataContext="{Binding CalendarVM, Mode=OneWay}" IsCalendarVisible="{Binding ElementName=RoomRequestSummary, Path=IsSummaryListVisible, Mode=TwoWay}" />
+                        </StackPanel>
+                        <!--  RoomRequestSummary  -->
+                        <!--  DataContext Binding不能设置IsAsync=True，否则触发不到VM的Loaded事件  -->
+                        <StackPanel Grid.Row="0" Grid.Column="0" Visibility="{Binding IsCalendarVisible, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <local:RoomRequestSummaryView
+                                x:Name="RoomRequestSummary"
+                                DataContext="{Binding RoomRequestSummaryVM, Mode=OneWay}"
+                                Height="{Binding ElementName=Calendar, Path=ActualHeight}"
+                                PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}" />
+                        </StackPanel>
                         <!--  RoomRequest  -->
-                        <DockPanel Height="{Binding ElementName=BodyViewer, Path=ActualHeight, Converter={StaticResource MinusCalculationConverter}, ConverterParameter=64}">
-                            <local:RoomRequestView x:Name="RoomRequest" DataContext="{Binding RoomRequestVM, Mode=OneWay}" />
+                        <DockPanel Grid.Row="2" Grid.ColumnSpan="3" Height="{Binding ElementName=BodyViewer, Path=ActualHeight, Converter={StaticResource MinusCalculationConverter}, ConverterParameter=64}">
+                            <local:RoomRequestView x:Name="RoomRequest" DataContext="{Binding RoomRequestVM, Mode=OneWay}" PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}" />
                         </DockPanel>
-                    </DockPanel>
+                    </Grid>
                 </ScrollViewer>
                 <ScrollBar
                     Grid.Row="1"

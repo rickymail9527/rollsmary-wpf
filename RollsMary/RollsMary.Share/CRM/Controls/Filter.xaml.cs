@@ -12,7 +12,7 @@ using System.Windows.Input;
 using WpfControls.Editors;
 
 namespace RollsMary.Share.CRM.Controls {
-    public sealed class Filter {
+    public sealed class Filter : DependencyObject {
         public event Action<FilterItem> FilterRemoved;
 
         private ICommand __removeFilterCommand;
@@ -30,6 +30,14 @@ namespace RollsMary.Share.CRM.Controls {
         public FilterItem this[string name] => this.FilterLst.FirstOrDefault(item => item.Name == name);
 
         public string FilterString => string.Join("  ", this.FilterLst.Select(item => item.ToTitleString()).Where(item => !string.IsNullOrWhiteSpace(item)));
+
+        public static readonly DependencyProperty IsDropDownOpenProperty = DependencyProperty.Register("IsDropDownOpen", typeof(bool), typeof(Filter), new FrameworkPropertyMetadata((sender, e) => {
+
+        }));
+        public bool IsDropDownOpen {
+            get { return (bool)this.GetValue(IsDropDownOpenProperty); }
+            set { this.SetValue(IsDropDownOpenProperty, value); }
+        }
     }
 
     public abstract class FilterItem : DependencyObject, INotifyPropertyChanged {

@@ -110,6 +110,8 @@ namespace CRM.Inventory.Service {
 
         void CheckIsStockEnough(long pRowID, string pType, ref bool? pResult);
 
+        GetStockMovementReportRp GetStockMovementReport(GetStockMovementReportRt pRt);
+
         #region User Maser
         GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt pRt);
         #endregion

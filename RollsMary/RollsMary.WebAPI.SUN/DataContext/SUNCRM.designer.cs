@@ -347,6 +347,15 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDateOption);
 			return ((ISingleResult<SUNCRM_GetAgentComplexSMSResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUNCRM_SetGift")]
+		public ISingleResult<SUNCRM_SetGiftResult> SUNCRM_SetGift([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
+			pErrMsg = ((string)(result.GetParameterValue(2)));
+			return ((ISingleResult<SUNCRM_SetGiftResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetUserEnquiryLogResult
@@ -7576,6 +7585,32 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 				if ((this._wComment != value))
 				{
 					this._wComment = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_SetGiftResult
+	{
+		
+		private long _RowID;
+		
+		public SUNCRM_SetGiftResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

@@ -313,5 +313,235 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
             return list;
         }
+
+        public GetRptStockMovementResult[] GetRptStockMovement(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptStockMovementResult[] list = null;
+            try {
+                using (var dc = this.ReportDataContext) {
+                    list = dc.GetRptStockMovement(XElement.Parse(pXMLFilter), pLangCd).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptStockMovement", e);
+            }
+
+            return list;
+        }
+
+        public GetRptTaskSheetResult[] GetRptTaskSheet(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptTaskSheetResult[] _lst = null;
+            try {
+                var _xmlFilter = XElement.Parse(pXMLFilter);
+
+                var pAgentCodeIn = _xmlFilter.Attribute("pAgentCodeIn").Value;
+                var pDeptCd = _xmlFilter.Attribute("pDeptCd").Value;
+                var pCounterRid = _xmlFilter.Attribute("pCounterRid").Value;
+                var pFromDate = _xmlFilter.Attribute("pFromDate").Value;
+                var pToDate = _xmlFilter.Attribute("pToDate").Value;
+                var pTaskSheetStatus = _xmlFilter.Attribute("pTaskSheetStatus").Value;
+
+                using (var dc = this.ReportDataContext) {
+                    _lst = dc.GetRptTaskSheet(
+                        pAgentCodeIn,
+                        pDeptCd,
+                        pCounterRid,
+                        pFromDate.TryParse(default(DateTime?)),
+                        pToDate.TryParse(default(DateTime?)),
+                        pTaskSheetStatus,
+                        pLangCd
+                    ).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptTaskSheet", e);
+            }
+
+            return _lst;
+        }
+
+        public GetRptGiftResult[] GetRptGift(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptGiftResult[] _lst = null;
+
+            try {
+                var _xmlFilter = XElement.Parse(pXMLFilter);
+
+                var pAgentCodeIn = _xmlFilter.Attribute("pAgentCodeIn").Value;
+                var pDateFrom = _xmlFilter.Attribute("pDateFrom").Value;
+                var pDateTo = _xmlFilter.Attribute("pDateTo").Value;
+                var pReqCounterRid = _xmlFilter.Attribute("pReqCounterRid").Value;
+                var pType = _xmlFilter.Attribute("pType").Value;
+                var pDeptCd = _xmlFilter.Attribute("pDeptCd").Value;
+                var pReasonCd = _xmlFilter.Attribute("pReasonCd").Value;
+                var pIsReceived = _xmlFilter.Attribute("pIsReceived").Value;
+                var pStatus = _xmlFilter.Attribute("pStatus").Value;
+
+                using (var dc = this.ReportDataContext) {
+                    _lst = dc.GetRptGift(
+                        pAgentCodeIn,
+                        pDateFrom.TryParse(default(DateTime?)),
+                        pDateTo.TryParse(default(DateTime?)),
+                        pReqCounterRid.TryParse(default(long?)),
+                        pType,
+                        pDeptCd,
+                        pReasonCd,
+                        pIsReceived?.FirstOrDefault(),
+                        pStatus?.FirstOrDefault(),
+                        pLangCd
+                    ).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptGift", e);
+            }
+
+            return _lst;
+        }
+
+        public GetRptComplaintResult[] GetRptComplaint(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptComplaintResult[] _lst = null;
+
+            try {
+                var _xmlFilter = XElement.Parse(pXMLFilter);
+
+                var pRefNo = _xmlFilter.Attribute("pRefNo").Value;
+                var pAgentCodeIn = _xmlFilter.Attribute("pAgentCodeIn").Value;
+                var pFromDate = _xmlFilter.Attribute("pFromDate").Value;
+                var pToDate = _xmlFilter.Attribute("pToDate").Value;
+                var pComplaintStatus = _xmlFilter.Attribute("pComplaintStatus").Value;
+                var pStatus = _xmlFilter.Attribute("pStatus").Value;
+
+                using (var dc = this.ReportDataContext) {
+                    _lst = dc.GetRptComplaint(
+                        pRefNo,
+                        pAgentCodeIn,
+                        pFromDate.TryParse(default(DateTime?)),
+                        pToDate.TryParse(default(DateTime?)),
+                        pComplaintStatus,
+                        pStatus?.FirstOrDefault(),
+                        pLangCd
+                    ).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptComplaint", e);
+            }
+
+            return _lst;
+        }
+
+        public GetRptAdviceResult[] GetRptAdvice(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptAdviceResult[] _lst = null;
+
+            try {
+                var _xmlFilter = XElement.Parse(pXMLFilter);
+
+                var pDeptCd = _xmlFilter.Attribute("pDeptCd").Value;
+                var pFromDate = _xmlFilter.Attribute("pFromDate").Value;
+                var pToDate = _xmlFilter.Attribute("pToDate").Value;
+                var pAdviceStatus = _xmlFilter.Attribute("pAdviceStatus").Value;
+
+                using (var dc = this.ReportDataContext) {
+                    _lst = dc.GetRptAdvice(
+                        pDeptCd,
+                        pFromDate.TryParse(default(DateTime?)),
+                        pToDate.TryParse(default(DateTime?)),
+                        pAdviceStatus,
+                        pLangCd
+                    ).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptAdvice", e);
+            }
+
+            return _lst;
+        }
+
+        /// <summary>
+        /// 積分買賣記錄
+        /// </summary>
+        /// <param name="pXMLFilter"></param>
+        /// <param name="pLangCd"></param>
+        /// <param name="pMsg"></param>
+        /// <returns></returns>
+        public GetRptPointsTradingResult[] GetRptPointsTrading(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptPointsTradingResult[] _lst = null;
+
+            try {
+                var _xmlFilter = XElement.Parse(pXMLFilter);
+
+                var pAgentCodeIn = _xmlFilter.Attribute("pAgentCodeIn").Value;
+                var pTradingStatus = _xmlFilter.Attribute("pTradingStatus").Value;
+                var pTradingType = _xmlFilter.Attribute("pTradingType").Value;
+                var pFromDateTime = _xmlFilter.Attribute("pFromDateTime").Value;
+                var pToDateTime = _xmlFilter.Attribute("pToDateTime").Value;
+                var pStatus = _xmlFilter.Attribute("pStatus").Value;
+                var pPageSize = _xmlFilter.Attribute("pPageSize").Value;
+                var pPageNum = _xmlFilter.Attribute("pPageNum").Value;
+
+                using (var dc = this.ReportDataContext) {
+                    _lst = dc.GetRptPointsTrading(
+                        pAgentCodeIn,
+                        pTradingStatus,
+                        pTradingType,
+                        pFromDateTime.TryParse(default(DateTime?)),
+                        pToDateTime.TryParse(default(DateTime?)),
+                        pLangCd,
+                        pStatus?.FirstOrDefault(),
+                        pPageSize.TryParse(default(int?)),
+                        pPageNum.TryParse(default(int?))
+                    ).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptPointsTrading", e);
+                return null;
+            }
+
+            return _lst;
+        }
+
+        /// <summary>
+        /// 成交記錄
+        /// </summary>
+        /// <param name="pXMLFilter"></param>
+        /// <param name="pLangCd"></param>
+        /// <param name="pMsg"></param>
+        /// <returns></returns>
+        public GetRptPointsTradingHistoryResult[] GetRptPointsTradingHistory(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptPointsTradingHistoryResult[] _lst = null;
+
+            try {
+                var _xmlFilter = XElement.Parse(pXMLFilter);
+
+                var pAgentCodeIn = _xmlFilter.Attribute("pAgentCodeIn").Value;
+                var pTradingStatus = _xmlFilter.Attribute("pTradingStatus").Value;
+                var pTradingType = _xmlFilter.Attribute("pTradingType").Value;
+                var pFromDateTime = _xmlFilter.Attribute("pFromDateTime").Value;
+                var pToDateTime = _xmlFilter.Attribute("pToDateTime").Value;
+                var pStatus = _xmlFilter.Attribute("pStatus").Value;
+                var pPageSize = _xmlFilter.Attribute("pPageSize").Value;
+                var pPageNum = _xmlFilter.Attribute("pPageNum").Value;
+
+                using (var dc = this.ReportDataContext) {
+                    _lst = dc.GetRptPointsTradingHistory(
+                        pAgentCodeIn,
+                        pTradingStatus,
+                        pTradingType,
+                        pFromDateTime.TryParse(default(DateTime?)),
+                        pToDateTime.TryParse(default(DateTime?)),
+                        pLangCd,
+                        pStatus?.FirstOrDefault(),
+                        pPageSize.TryParse(default(int?)),
+                        pPageNum.TryParse(default(int?))
+                    ).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptPointsTradingHistory", e);
+            }
+
+            return _lst;
+        }
     }
 }

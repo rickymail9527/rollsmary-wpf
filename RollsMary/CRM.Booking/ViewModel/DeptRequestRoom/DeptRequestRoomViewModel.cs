@@ -6,8 +6,6 @@ using Newtonsoft.Json;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.IM.Helper;
-using RollsMary.Share.IM.Service;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
@@ -21,6 +19,7 @@ namespace CRM.Booking.ViewModels {
         public bool ShowBusyCtrl {
             get { return __showBusyCtrl; }
             set {
+                // 如果整個頁面Load數據，只顯示一個頁面Loading，否則顯示各自模塊的Loading
                 __showBusyCtrl = value;
                 this.CalendarVM.ShowBusyCtrl = !value;
                 this.RoomRequestSummaryVM.ShowBusyCtrl = !value;
@@ -61,10 +60,10 @@ namespace CRM.Booking.ViewModels {
                         switch (e.PropertyName) {
                             // SelectedRegion、SelectedHotelType通過SelectedHotel更新Calendar數據
                             case nameof(__roomRequestSummaryVM.SelectedRegion):
-                                this.CalendarVM.SetHotelRegion(__roomRequestSummaryVM.SelectedRegion);
+                                this.CalendarVM.SelectedRegigon = __roomRequestSummaryVM.SelectedRegion;
                                 break;
                             case nameof(__roomRequestSummaryVM.SelectedHotelType):
-                                this.CalendarVM.SetHotelType(__roomRequestSummaryVM.SelectedHotelType);
+                                this.CalendarVM.SelectedHotelType = __roomRequestSummaryVM.SelectedHotelType;
                                 break;
                             case nameof(__roomRequestSummaryVM.SelectedHotel):
                                 this.CalendarVM.SetRequestHotelRoom(__roomRequestSummaryVM.SelectedHotel, null);
@@ -96,11 +95,11 @@ namespace CRM.Booking.ViewModels {
                         switch (e.PropertyName) {
                             // 事件是實時同步的，不需要立刻Load數據，等SelectedDate Changed再Load
                             case nameof(__roomRequestVM.SelectedEventRid):
-                                this.CalendarVM.SetEvent(__roomRequestVM.SelectedEventRid);
-                                this.RoomRequestSummaryVM.SetEvent(__roomRequestVM.SelectedEventRid);
+                                this.CalendarVM.SelectedEventRid = __roomRequestVM.SelectedEventRid;
+                                this.RoomRequestSummaryVM.SelectedEventRid = __roomRequestVM.SelectedEventRid;
                                 break;
                             case nameof(__roomRequestVM.SelectedDate):
-                                this.CalendarVM.SetYearMonth(__roomRequestVM.SelectedDate);
+                                this.CalendarVM.SelectedYearMonth = __roomRequestVM.SelectedDate;
                                 this.RoomRequestSummaryVM.SetRequestDate(__roomRequestVM.SelectedDate);
                                 break;
                             case nameof(__roomRequestVM.IsBusy):
@@ -129,18 +128,17 @@ namespace CRM.Booking.ViewModels {
             get { return __selectedDept; }
             set {
                 if (this.SetValue(ref __selectedDept, value) && value != null) {
+                    var pDeptCd = value.Key;
                     // 如果登錄部門是房務部，用房務部權限，其他部門統一用市場部權限
-                    this.FunctionCd = $"DEPTREQUESTROOM_{value.Key}";
+                    this.FunctionCd = $"DEPTREQUESTROOM_{pDeptCd}";
                     // 是否顯房額/日曆
                     this.IsCalendarVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == FunctionCd && item.wActionType == "SHOWCALENDAR");
                     // 刷新匯出報表權限
                     this.Set_CommandEnable(CommandLst.ExportCommand, false, false);
 
-                    bool _shouldLoadData = this.IsCalendarVisible;
-
-                    this.CalendarVM.SetRequestDepartment(value.Key, _shouldLoadData);
-                    this.RoomRequestSummaryVM.SetRequestDepartment(value.Key, _shouldLoadData);
-                    this.RoomRequestVM.SetDepartment(value.Key);
+                    this.CalendarVM.SetRequestDepartment(pDeptCd, this.IsCalendarVisible);
+                    this.RoomRequestSummaryVM.SetRequestDepartment(pDeptCd, this.IsCalendarVisible);
+                    this.RoomRequestVM.SetDepartment(this.FunctionCd, pDeptCd);
                 }
             }
         }
@@ -179,17 +177,10 @@ namespace CRM.Booking.ViewModels {
         #region Events
         public void OnLoaded(object sender, RoutedEventArgs e) {
             this.RegisterMessenger();
-
-            // 登录IM
-            XMPPChatService.GetSingleton().Login(LoginInfo.wUserId, XMPPHelper.LoginKey);
         }
 
         public void OnUnloaded(object sender, RoutedEventArgs e) {
             this.UnRegisterMessenger();
-
-            // 註銷IM
-            XMPPChatService.GetSingleton().Logout();
-
             this.Cleanup();
         }
 
@@ -219,7 +210,7 @@ namespace CRM.Booking.ViewModels {
         private void RegisterSaveMessenger() {
             Messenger.Default.Register<string>(typeof(DeptRequestRoomViewModel), typeof(RoomRequestViewModel), this.OnRecievedDeptRoomMessage);
             Messenger.Default.Register<string>(typeof(DeptRequestRoomViewModel), typeof(RoomResponseViewModel), this.OnRecievedDeptRoomMessage);
-            Messenger.Default.Register<long>(typeof(DeptRequestRoomViewModel), typeof(RoomResponseViewModel), this.OnRecievedDeptRoomMessage);
+            Messenger.Default.Register<long>(typeof(DeptRequestRoomViewModel), typeof(RoomResponseViewModel), this.OnRecievedRoomResponseMessage);
             Messenger.Default.Register<string>(typeof(DeptRequestRoomViewModel), typeof(DeptReqRoomLogViewModel), this.OnRecievedDeptRoomLogMessage);
         }
 
@@ -234,7 +225,7 @@ namespace CRM.Booking.ViewModels {
             }
         }
 
-        private void OnRecievedDeptRoomMessage(long roomReqRid) {
+        private void OnRecievedRoomResponseMessage(long roomReqRid) {
             this.RoomRequestVM.LoadData(roomReqRid, false);
         }
 

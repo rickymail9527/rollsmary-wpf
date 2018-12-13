@@ -1,7 +1,7 @@
 ﻿using System.Runtime.Serialization;
 
 namespace CRM.Data.DataContext.BookingDataContext {
-    public partial class GetRoomBookingDetailsResult {
+    public partial class GetBookingRoomByBookingRidResult {
         [DataMember]
         public string wHints { get; set; }
 

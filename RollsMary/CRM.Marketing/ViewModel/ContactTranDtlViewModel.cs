@@ -1268,6 +1268,14 @@ namespace CRM.Marketing.ViewModel {
 
                     //UcDateVMFrom.IsShowTime = UcDateVMTo.IsShowTime = ContactTranResultData.wIsFullDay == 'N';
                     break;
+                case "wDateFrom":
+                    if ((ContactTranResultData.wDateFrom == DateTime.MinValue ? default(DateTime?) : ContactTranResultData.wDateFrom) == null)
+                        ContactTranResultData.wDateFrom = DateTime.Now;
+                    break;
+                case "wDateTo":
+                    if ((ContactTranResultData.wDateTo == DateTime.MinValue ? default(DateTime?) : ContactTranResultData.wDateTo) == null)
+                        ContactTranResultData.wDateTo = DateTime.Now;
+                    break;
                 default:
                     break;
             }

@@ -40,6 +40,9 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     __pageVM = new PageNavigatorViewModel { PageSize = 15 };
                     __pageVM.PropertyChanged += (sender, e) => {
                         switch (e.PropertyName) {
+                            case nameof(__pageVM.PageSize):
+                                this.FilterButton_Click(null, null);
+                                break;
                             case nameof(__pageVM.PageNum):
                                 this.LoadData();
                                 break;

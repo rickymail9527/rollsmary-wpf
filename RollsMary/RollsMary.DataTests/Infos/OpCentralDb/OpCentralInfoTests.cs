@@ -142,9 +142,6 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void WriteOperateTranLogTest() {
-        //    Assert.Fail();
-        //}
+
     }
 }

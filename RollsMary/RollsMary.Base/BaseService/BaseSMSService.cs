@@ -291,6 +291,15 @@ namespace RollsMary.Base.ViewModel {
 
                 _locationLst.Add(_location);
             }
+            if (_org.wCounty != _new.wCounty) {
+                _fromValue = _org.wCounty;
+                _toValue = _new.wCounty; // AgentExtByAgentCodeIn.wCountyDesc;
+
+                _location = "<wtxtAgentCounty> ： " + _fromValue + " -> " + _toValue + Environment.NewLine;
+                _isSendSMS = true;
+
+                _locationLst.Add(_location);
+            }
 
             if (_locationLst.Count > 0) {
                 _contentChangeStr += "<wtxtLocation>： " + Environment.NewLine;

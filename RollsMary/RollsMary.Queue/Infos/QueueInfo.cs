@@ -263,6 +263,19 @@ namespace RollsMary.Queue.Infos {
             return _rtnLst;
         }
 
+        public List<GetSMSRollTranHoldExpiredResult> GetSMSRollTranHoldExpired(long pRowID) {
+            List<GetSMSRollTranHoldExpiredResult> _rtnLst = new List<DataContext.GetSMSRollTranHoldExpiredResult>();
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _rtnLst = _dc.GetSMSRollTranHoldExpired(pRowID).ToList();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex); ;
+                throw new Exception(_ex.Message);
+            }
+            return _rtnLst;
+        }
+
         public void GetChipIntTmpBatchNo(string pYear, string pMonth, ref string pMsg) {
             int? retCode = 0;
             try {
@@ -1757,7 +1770,31 @@ namespace RollsMary.Queue.Infos {
                                     _SMSTelDtl.Add(new eSMSTelDtl { wLang = _agent.wWrittenLang, wTelNo = pRt.pExtNo });
 
                                 }
+                                break;
+                            case SMSTemplateType.SMS_ROLLTRAN_EXPIRED_HOLD:
+                                List<GetSMSAgentAuth_BOSSResult> _SMSAgentAuthBoss = new List<GetSMSAgentAuth_BOSSResult>();
+                                List<SMSAgentAuthModel> _agentAuthLst = new List<SMSAgentAuthModel>();
+                                SMSRollTranExpiredHoldModel _SMSRollTranExpiredHoldModel = (Share.Models.SMS.SMSRollTranExpiredHoldModel)pRt.pData;// _dc.GetSMSRollTranHoldExpired(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSRollTranExpiredHoldModel>()).FirstOrDefault();
+                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _SMSRollTranExpiredHoldModel.wAgentCodeIn, "", "N").ToList();
+                                _SMSAgentAuthBoss = _dc.GetSMSAgentAuth_BOSS(pRt.pRowID, "MDBOSS", "ROLLTRAN").ToList();
+                                //_SMSRollTranExpiredHoldModel
+                                pRt.pAgentCodeIn = _SMSRollTranExpiredHoldModel.wAgentCodeIn;
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                _agentFollowLst = _SMSAgentFollow.Select(s => s.CastWithPropertyNames<SMSAgentFollowModel>()).ToList();
+                                _SMSRollTranExpiredHoldModel.wSMSAgentFollowList = _agentFollowLst;
+                                _agentAuthLst = _SMSAgentAuthBoss.Select(s => s.CastWithPropertyNames<SMSAgentAuthModel>()).ToList();
+                                _SMSRollTranExpiredHoldModel.wSMSAgentAuthLst = _agentAuthLst;
+                                pRt.pCageCName = _SMSRollTranExpiredHoldModel.wLineGrpCompCName;
+                                pRt.pCageEName = _SMSRollTranExpiredHoldModel.wLineGrpCompEName;
 
+                                _smsEbolaKey = "HOLD";
+                                _smsDataObj = _SMSRollTranExpiredHoldModel;
+                                _smsEbolaTemplateType = TemplateType.SMS_ROLLTRAN_EXPIRED_HOLD;
+                                _smsType = SMSTemplateType.SMS_ROLLTRAN_EXPIRED_HOLD;
+                                _smsTemplateType = SMSTemplateType.SMS_ROLLTRAN_EXPIRED_HOLD;
+                                _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
 
@@ -1858,6 +1895,14 @@ namespace RollsMary.Queue.Infos {
                                     RecipientType = _smsRecipientType//(RecipientType)Enum.Parse(typeof(RecipientType), pRt.bRecipientType.ToString())
                                 };
                                 //if(_smsDataObj.GetType())
+                                var _wServiceCounterName = string.Empty;
+                                var _wAgentCode = string.Empty;
+                                if (pRt.pSMSType == SMSTemplateType.SMS_CRM_PURCHASE_REMINDER) {
+                                    _wServiceCounterName = (_smsDataObj as GetSMSPurchase_ReminderResult).wServiceCounterName;
+                                    _wAgentCode = (_smsDataObj as GetSMSPurchase_ReminderResult).wAgentCode;
+                                    (_smsDataObj as GetSMSPurchase_ReminderResult).wServiceCounterName = (_smsDataObj as GetSMSPurchase_ReminderResult).wStoreWarehouse_TW;
+                                    (_smsDataObj as GetSMSPurchase_ReminderResult).wAgentCode = _agent.wAgentCode;
+                                }
                                 _ReturnSMSEbola.Data.Add(_smsEbolaKey, _smsDataObj);
                                 _ReturnSMSEbola.Data.Add(_globalKey, _globalModel);
                                 _ReturnSMSEbola.Data.Add(_upLevelKey, _trm);
@@ -1868,6 +1913,11 @@ namespace RollsMary.Queue.Infos {
                                 _rtnStrList = new List<string>();
                                 _rtnStrList.Add(_ReturnSMSEbola.DebugStageList.Last().Content);
                                 _zhTW_Msg = _rtnStrList[0];
+
+                                if (pRt.pSMSType == SMSTemplateType.SMS_CRM_PURCHASE_REMINDER) {
+                                    (_smsDataObj as GetSMSPurchase_ReminderResult).wServiceCounterName = _wServiceCounterName;
+                                    (_smsDataObj as GetSMSPurchase_ReminderResult).wAgentCode = _wAgentCode;
+                                }
                             }
                             _UsrSMSTelList = new List<GetUsrSMSTelResult>();
                             _UsrSMSTelList = _dc.GetUsrSMSTel(_agent.wAgentCodeIn, 0, __SMSUserType.Agent, "", _smsType).ToList();
@@ -2854,16 +2904,19 @@ namespace RollsMary.Queue.Infos {
                 }
 
                 // 澳洲積分
-                _tmpList = pRemainLst.Where(s => s.wLocationGrp == "aust01").ToList();
+                _tmpList = pRemainLst.Where(s => s.wLocationGrp == "" && s.wCurrCode == "AUD").ToList();
 
                 if (_tmpList.Count > 0) {
-                    _rtn += (_rtn == string.Empty ? "" : "\r\n") + "\r\n<wtxtAusPointBal>:";
+                    _TotalSum = _tmpList.Sum(s => s.wAmount);
+                    //_rtn += (_rtn == string.Empty ? "" : "\r\n") + "\r\n<wtxtAusPointBal>:";
+                    _rtn += (_rtn == string.Empty ? "" : "\r\n") + "\r\n<wtxtAUD>: " + _TotalSum.ToString(ConstantString.STR_AMT_FORMAT) + "<wtxtPoint>";
 
                     foreach (GetDailyExpSMSPointBalResult _BalData in _tmpList) {
                         _ExpirePeriod = Func.GetDayFormatByPeriod(_BalData.wExpirePeriod);
                         _ExpirePeriod = _ExpirePeriod == "" ? " (<wtxtUnlimited>)" : "<wtxtTo>" + _ExpirePeriod;
 
-                        _rtn += "\r\n<wtxt" + _BalData.wCurrCode + "><wtxtPointExpireDate>: " + _BalData.wAmount.ToString(ConstantString.STR_AMT_FORMAT) + "<wtxtPoint>" + _ExpirePeriod;
+                        //_rtn += "\r\n<wtxt" + _BalData.wCurrCode + "><wtxtPointExpireDate>: " + _BalData.wAmount.ToString(ConstantString.STR_AMT_FORMAT) + "<wtxtPoint>" + _ExpirePeriod;
+                        _rtn += "\r\n<wtxtPointExpireDate>: " + _BalData.wAmount.ToString(ConstantString.STR_AMT_FORMAT) + "<wtxtPoint>" + _ExpirePeriod;
                     }
 
                     _rtn += "\r\n<wtxtNote>";
@@ -3595,29 +3648,38 @@ namespace RollsMary.Queue.Infos {
             }
         }
 
-        public void SetProcessOpTeleBetMonitoringSMS(string pOpStatus, string pOpRefNo, string pTelbCustomerID, string pTableName) {
+        public void SetProcessOpTeleBetMonitoringSMS(string pOpStatus, string pOpRefNo, string pTelbCustomerID, string pTableName, int pSeatID) {
             try {
                 int? _rtnCode = 0;
                 string _msg = string.Empty;
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
-                    Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRt _valueRt = new Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRt() {
-                        pOpRefNo = pOpRefNo
-                    };
-
                     Data.WS_OPDB.OperateDbSoapClient _ops = new Data.WS_OPDB.OperateDbSoapClient();
-                    List<Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResult> _valueList = _ops.OPDB_GetValue_GetOpTeleBetMonitoringSMS(_valueRt, ref _msg).ToList();
+                    Data.WS_OPDB.OPDB_SetOpTeleBetMonitoringTableInfoRt _SetValueRt = new Data.WS_OPDB.OPDB_SetOpTeleBetMonitoringTableInfoRt() {
+                        pOpRefNo = pOpRefNo,
+                        pTableName = pTableName,
+                        pSeatID = pSeatID
+                    };
+                    _ops.OPDB_SetOpTeleBetMonitoringTableInfo(_SetValueRt, ref _msg);
                     if (_msg == "OK") {
-                        if (_valueList != null && _valueList.Count > 0) {
-                            foreach (Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResult _tempResult in _valueList) {
-                                _tempResult.wOpStatus = pOpStatus;
-                                _tempResult.wTelbCustomerID = pTelbCustomerID;
-                                _tempResult.wTableName = pTableName;
-                            }
+                        Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRt _GetvalueRt = new Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRt() {
+                            pOpRefNo = pOpRefNo
+                        };
 
-                            XElement pXML = null;
-                            string _pXMLStr = Transform.ToXML<Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResult>(_valueList).InnerXml;
-                            pXML = XElement.Parse(_pXMLStr);
-                            _dc.SetProcessOpTeleBetMonitoringSMS(pXML, ref _rtnCode, ref _msg);
+                        List<Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResult> _valueList = _ops.OPDB_GetValue_GetOpTeleBetMonitoringSMS(_GetvalueRt, ref _msg).ToList();
+                        if (_msg == "OK") {
+                            if (_valueList != null && _valueList.Count > 0) {
+                                foreach (Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResult _tempResult in _valueList) {
+                                    _tempResult.wOpStatus = pOpStatus;
+                                    _tempResult.wTelbCustomerID = pTelbCustomerID;
+                                    _tempResult.wTableName = pTableName;
+                                    _tempResult.wSeatID = pSeatID;
+                                }
+
+                                XElement pXML = null;
+                                string _pXMLStr = Transform.ToXML<Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResult>(_valueList).InnerXml;
+                                pXML = XElement.Parse(_pXMLStr);
+                                _dc.SetProcessOpTeleBetMonitoringSMS(pXML, ref _rtnCode, ref _msg);
+                            }
                         }
                     }
                 }
@@ -3641,11 +3703,11 @@ namespace RollsMary.Queue.Infos {
             }
             return _rtn;
         }
-        public GetSMSPurchase_ReminderResult GetSMSPurchase_Reminder(long pRowID, int pSendType, string pGuid) {
+        public GetSMSPurchase_ReminderResult GetSMSPurchase_Reminder(long pRowID, string pGuid, string pLangCd) {
             GetSMSPurchase_ReminderResult _rtn = null;
             try {
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
-                    _rtn = _dc.GetSMSPurchase_Reminder(pRowID, pSendType, pGuid).FirstOrDefault();
+                    _rtn = _dc.GetSMSPurchase_Reminder(pRowID, pGuid, pLangCd).FirstOrDefault();
                 }
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);

@@ -48,7 +48,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<KPITeamTargetSettingViewModel>();
                 SimpleIoc.Default.Register<KPITeamTargetSettingDtlViewModel>();
                 SimpleIoc.Default.Register<GiftLstViewModel>();
-
+                SimpleIoc.Default.Register<MDPeriodFollowViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
@@ -82,6 +82,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<KPITeamTargetSettingViewModel>();
                 SimpleIoc.Default.Register<KPITeamTargetSettingDtlViewModel>();
                 SimpleIoc.Default.Register<GiftLstViewModel>();
+                SimpleIoc.Default.Register<MDPeriodFollowViewModel>();
             }
 
         }
@@ -301,6 +302,12 @@ namespace RollsMary.Marketing.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+        public static MDPeriodFollowViewModel MDPeriodFollowView(string pKey) {
+            string _key = Func.Get_RealKey<MDPeriodFollowViewModel>(pKey);
+            MDPeriodFollowViewModel _vm = ServiceLocator.Current.GetInstance<MDPeriodFollowViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
 
         /// <summary>
@@ -337,6 +344,7 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<KPITeamTargetSettingViewModel>();
             SimpleIoc.Default.Unregister<KPITeamTargetSettingDtlViewModel>();
             SimpleIoc.Default.Unregister<GiftLstViewModel>();
+            SimpleIoc.Default.Unregister<MDPeriodFollowViewModel>();
         }
     }
 }

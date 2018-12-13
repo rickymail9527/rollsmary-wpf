@@ -640,6 +640,21 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetSMSLangByAgentCodeInRp GetSMSLangByAgentCodeIn(GetSMSLangByAgentCodeInRt pRt) {
+            GetSMSLangByAgentCodeInRp _rp = new GetSMSLangByAgentCodeInRp();
+            string _msg = String.Empty;
+            try {
+                ShareInfo _info = new ShareInfo();
+                _rp.wLst = _info.GetSMSLangByAgentCodeIn(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
         #endregion
 
         #region SMS Template By Prefix

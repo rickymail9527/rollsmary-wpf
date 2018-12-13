@@ -4,6 +4,7 @@
             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
             xmlns:local="clr-namespace:RollsMary.Base.View"
+            xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share">
     <Grid>
         <Grid.Resources>
@@ -41,7 +42,7 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="{x:Static lang:Lang.wTel}" Width="500">
+                        <GridViewColumn Header="{x:Static lang:Lang.txtTel}" Width="500">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
@@ -51,6 +52,13 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtIsBindingMobileSunApps}" Width="150">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding wSunBinding, Converter={StaticResource CheckBoxValConverter}}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>-->
                     </GridView>
                 </ListView.View>
             </ListView>

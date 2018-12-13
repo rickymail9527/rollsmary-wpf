@@ -29,13 +29,13 @@ namespace RollsMary.Share.CRM.Provider {
 
             switch (this.OptionType) {
                 case OptionType.Key:
-                    _predicate = op => op.Key.IndexOf(filter, this.ComparisonType) >= 0;
+                    _predicate = op => (op.Key ?? string.Empty).IndexOf(filter, this.ComparisonType) >= 0;
                     break;
                 case OptionType.Title:
-                    _predicate = op => op.Title.IndexOf(filter, this.ComparisonType) >= 0;
+                    _predicate = op => (op.Title ?? string.Empty).IndexOf(filter, this.ComparisonType) >= 0;
                     break;
                 case OptionType.KeyOrTitle:
-                    _predicate = op => op.Key.IndexOf(filter, this.ComparisonType) >= 0 || op.Title.IndexOf(filter, this.ComparisonType) >= 0;
+                    _predicate = op => (op.Key ?? string.Empty).IndexOf(filter, this.ComparisonType) >= 0 || (op.Title ?? string.Empty).IndexOf(filter, this.ComparisonType) >= 0;
                     break;
                 default:
                     _predicate = op => false;

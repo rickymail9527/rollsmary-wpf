@@ -47,10 +47,10 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         public BirthdayReportViewModel() {
             __repository = new VIPRepository();
 
-            ReportTypeLst = OptionLst.LoadBirthdayReportType();
-            BirthdayMonth = DateTime.Today;
-            ReportType = ReportTypeLst[0].Key;
-            FollowDept = string.Join(",", LoginInfo.RoleFunctionList.Where(item => item.wFunctionCd == this.FunctionCd && item.wStatus == 'A' && (item.wActionType == "MDFOLLOW" || item.wActionType == "VIPFOLLOW")).Select(item => item.wActionType.Replace("FOLLOW", "")));
+            this.BirthdayMonth = DateTime.Today;
+            this.ReportTypeLst = OptionLst.LoadBirthdayReportType();
+            this.ReportType = ReportTypeLst[0].Key;
+            this.FollowDept = string.Join(",", LoginInfo.RoleFunctionList.Where(item => item.wFunctionCd == this.FunctionCd && item.wStatus == 'A' && (item.wActionType == "MDFOLLOW" || item.wActionType == "VIPFOLLOW")).Select(item => item.wActionType.Replace("FOLLOW", "")));
         }
         #endregion
 

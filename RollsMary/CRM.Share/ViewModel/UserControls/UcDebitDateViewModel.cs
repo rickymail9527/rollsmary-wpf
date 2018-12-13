@@ -46,13 +46,13 @@ namespace CRM.Share.ViewModel.UserControls {
 
         private DateTime? _wExpenseDateTime;
         public DateTime? wExpenseDateTime {
-            get { return _wExpenseDateTime; }
+            get { return (_wExpenseDateTime == DateTime.MinValue ? default(DateTime?) : _wExpenseDateTime) ?? (_wExpenseDateTime = DateTime.Now); }
             set { Set(() => wExpenseDateTime, ref _wExpenseDateTime, value); }
         }
 
         private DateTime? _wDebitDate;
         public DateTime? wDebitDate {
-            get { return _wDebitDate; }
+            get { return (_wDebitDate == DateTime.MinValue ? default(DateTime?) : _wDebitDate) ?? (_wDebitDate = DateTime.Today); }
             set { Set(() => wDebitDate, ref _wDebitDate, value); }
         }
 

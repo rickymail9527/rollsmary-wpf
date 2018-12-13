@@ -40060,6 +40060,9 @@ namespace RollsMary.Base.BaseService {
         private int wSeqField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wSunBindingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -40178,6 +40181,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wSeqField.Equals(value) != true)) {
                     this.wSeqField = value;
                     this.RaisePropertyChanged("wSeq");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wSunBinding {
+            get {
+                return this.wSunBindingField;
+            }
+            set {
+                if ((this.wSunBindingField.Equals(value) != true)) {
+                    this.wSunBindingField = value;
+                    this.RaisePropertyChanged("wSunBinding");
                 }
             }
         }

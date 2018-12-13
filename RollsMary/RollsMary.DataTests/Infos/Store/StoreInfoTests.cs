@@ -635,39 +635,14 @@ namespace RollsMary.Data.Infos.Store.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void SetTelebetTranTest() {
-        //    Assert.Fail();
-        //}
-
-        //[Test()]
-        //public void CallPreFundInCompleteTest() {
-        //    Assert.Fail();
-        //}
-
-        //[Test()]
-        //public void CallPreFundInUpdateTest() {
-        //    Assert.Fail();
-        //}
-
-        //[Test()]
-        //public void SetBatchMonthlyInterestTest() {
-        //    Assert.Fail();
-        //}
-
-        //[Test()]
-        //public void SetChipTranMappingTest() {
-        //    Assert.Fail();
-        //}
-
         [Test()]
-        public void GetAgentIsCreateQualifiedTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentIsCreateQualified").ToList();
+        public void GetTelebetAgentWalletTranByRowIDTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTelebetAgentWalletTranByRowID").ToList();
 
             foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                GetAgentIsCreateQualifiedResult _rtnList = __info.GetAgentIsCreateQualified(JsonConvert.DeserializeObject<GetAgentIsCreateQualifiedRt>(_t.wInputJson), ref _rtnMsg);
+                List<GetTelebetAgentWalletTranByRowIDResult> _rtnList = __info.GetTelebetAgentWalletTranByRowID(JsonConvert.DeserializeObject<GetTelebetAgentWalletTranByRowIDRt>(_t.wInputJson), ref _rtnMsg);
 
                 if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
@@ -675,5 +650,21 @@ namespace RollsMary.Data.Infos.Store.Tests {
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+        [Test()]
+        public void GetIVRActionVerifyRequestDtlByRid_StoreTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetIVRActionVerifyRequestDtlByRid_Store").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetIVRActionVerifyRequestDtlByRid_StoreResult> _rtnList = __info.GetIVRActionVerifyRequestDtlByRid_Store(JsonConvert.DeserializeObject<GetIVRActionVerifyRequestDtlByRid_StoreRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
     }
 }

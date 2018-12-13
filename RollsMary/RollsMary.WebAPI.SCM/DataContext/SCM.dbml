@@ -749,6 +749,7 @@
     <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pTableNo" Type="System.String" DbType="VarChar(20)" />
     <Parameter Name="pTelebetRequestRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pSeatID" Type="System.Int32" DbType="Int" />
     <Return Type="System.Int32" />
   </Function>
 </Database>

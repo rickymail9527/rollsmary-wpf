@@ -578,4 +578,45 @@
       <Column Name="wName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNCRM_GetDeptRoomRequestLst" Method="SUNCRM_GetDeptRoomRequestLst">
+    <Parameter Name="pEventRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pFollowStaff" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRequestRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNCRM_GetDeptRoomRequestLstResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wData" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetDeptRoomEventLst" Method="SUNCRM_GetDeptRoomEventLst">
+    <ElementType Name="SUNCRM_GetDeptRoomEventLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wStartDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wEndDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wBookingStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wBookingEndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetDeptRoomOptionLst" Method="SUNCRM_GetDeptRoomOptionLst">
+    <ElementType Name="SUNCRM_GetDeptRoomOptionLstResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wCode" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNCRM_SetDeptRoomResponse" Method="SUNCRM_SetDeptRoomResponse">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNCRM_SetDeptRoomResponseResult">
+      <Column Name="wDeptRespRoomRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wRequestNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wCRM_Dept" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wUsrId" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wUsrName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

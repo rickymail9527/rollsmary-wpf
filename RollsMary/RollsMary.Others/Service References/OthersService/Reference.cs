@@ -553,6 +553,9 @@ namespace RollsMary.Others.OthersService {
         private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -622,6 +625,19 @@ namespace RollsMary.Others.OthersService {
                 if ((object.ReferenceEquals(this.pLineGrpField, value) != true)) {
                     this.pLineGrpField = value;
                     this.RaisePropertyChanged("pLineGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLocation {
+            get {
+                return this.pLocationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLocationField, value) != true)) {
+                    this.pLocationField = value;
+                    this.RaisePropertyChanged("pLocation");
                 }
             }
         }
@@ -3493,6 +3509,9 @@ namespace RollsMary.Others.OthersService {
         private string wLocationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMoneyChangerField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPeriodCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3849,6 +3868,19 @@ namespace RollsMary.Others.OthersService {
                 if ((object.ReferenceEquals(this.wLocationField, value) != true)) {
                     this.wLocationField = value;
                     this.RaisePropertyChanged("wLocation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMoneyChanger {
+            get {
+                return this.wMoneyChangerField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMoneyChangerField, value) != true)) {
+                    this.wMoneyChangerField = value;
+                    this.RaisePropertyChanged("wMoneyChanger");
                 }
             }
         }
@@ -16018,6 +16050,9 @@ namespace RollsMary.Others.OthersService {
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCountryCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wCustomerRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -16031,6 +16066,9 @@ namespace RollsMary.Others.OthersService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wSeqField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wSunBindingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTelField;
@@ -16073,6 +16111,19 @@ namespace RollsMary.Others.OthersService {
                 if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
                     this.wAgentCodeInField = value;
                     this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCountryCode {
+            get {
+                return this.wCountryCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCountryCodeField, value) != true)) {
+                    this.wCountryCodeField = value;
+                    this.RaisePropertyChanged("wCountryCode");
                 }
             }
         }
@@ -16138,6 +16189,19 @@ namespace RollsMary.Others.OthersService {
                 if ((this.wSeqField.Equals(value) != true)) {
                     this.wSeqField = value;
                     this.RaisePropertyChanged("wSeq");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wSunBinding {
+            get {
+                return this.wSunBindingField;
+            }
+            set {
+                if ((this.wSunBindingField.Equals(value) != true)) {
+                    this.wSunBindingField = value;
+                    this.RaisePropertyChanged("wSunBinding");
                 }
             }
         }

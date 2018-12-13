@@ -325,22 +325,10 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => lvData, ref __lvData, value); }
         }
 
-        private ObservableCollection<GetHotel_BookingResult> __hotelNameLst;
-        public ObservableCollection<GetHotel_BookingResult> HotelNameLst {
-            get { return __hotelNameLst; }
-            set { Set(() => HotelNameLst, ref __hotelNameLst, value); }
-        }
-
         private GetHotelBookingRequestResult __hotelRequestResultData;
         public GetHotelBookingRequestResult HotelRequestResultData {
             get { return __hotelRequestResultData; }
             set { Set(() => HotelRequestResultData, ref __hotelRequestResultData, value); }
-        }
-
-        private GetRoomBookingDetailsResult __roomBookingDetailsResult;
-        public GetRoomBookingDetailsResult RoomBookingDetailsResult {
-            get { return __roomBookingDetailsResult; }
-            set { Set(() => RoomBookingDetailsResult, ref __roomBookingDetailsResult, value); }
         }
 
         private bool __isEnableAcceptAgentHotel = true;
@@ -1071,7 +1059,7 @@ namespace CRM.Booking.ViewModel {
             (ParamIn.bData as GetHotelBookingRequestResult).wBookingRowID = _result.wBookingRid;
             ModelBase _param = new ModelBase() { bRowID = _result.wBookingRid, bData = ParamIn.bData, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELREQUESTASSIGN };
             CreatePopup(typeof(HotelBookingDtlView), "", _param, true, ActionType.UPDATE);
-            var hotelBookingData = _param.bData as GetRoomBookingDetailsResult;
+            var hotelBookingData = _param.bData as GetBookingRoomByBookingRidResult;
             string _bookingNo = string.Empty;
             if (hotelBookingData != null) {
                 _bookingNo = string.Format("{0}-{1}", hotelBookingData.wRefNo, hotelBookingData.wBookingSeqNo.ToString("D3"));
@@ -1092,33 +1080,14 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private async void LoadRoomBookingData(long pRoomBookingRID) {
-            try {
-                this.IsBusy = true;
-
-                var _rt = new GetRoomBookingDetailsRt() {
-                    pLangCd = LoginInfo.wUsrSysLang,
-                    pRoomBookingRID = pRoomBookingRID,
-                    bIp = LoginInfo.wCurrentIp
-                };
-                GetRoomBookingDetailsRp _u = await Task.Factory.StartNew(() => __repository.GetRoomBookingDetails(_rt));
-
-                if (_u.msg == "OK") {
-                    if (_u.wLst?.Length > 0) {
-                        RoomBookingDetailsResult = _u.wLst?.FirstOrDefault();
-                        if ((RoomBookingDetailsResult != null)) {
-                            ModelBase _param = new ModelBase() { bRowID = pRoomBookingRID, bData = RoomBookingDetailsResult, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELREQUESTASSIGN };
-                            CreatePopup(typeof(RoomBookingDtlView), "", _param, true, ActionType.UPDATE);
-                        }
-                    }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
-                }
-            } catch (Exception e) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
-            } finally {
-                this.IsBusy = false;
-            }
+        private void LoadRoomBookingData(long pBookingRoomRid) {
+            // 只需要傳eBookingRoom.RowID就可以打開房間訂單，不需要去Load一次房間訂單來Set bData
+            var _param = new ModelBase() {
+                bRowID = pBookingRoomRid,
+                bActionType = ActionType.UPDATE,
+                bFunctionCd = ViewModelCode.HOTELREQUESTASSIGN
+            };
+            CreatePopup(typeof(RoomBookingDtlView), string.Empty, _param, true, ActionType.UPDATE);
         }
 
         private async void SaveHotelRequestDtlPage() {

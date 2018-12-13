@@ -5,6 +5,7 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels {
         /* 傳參數ParamIn
             sessionID : 111111
             tableNo : "2301"
+            seatID : 12
         */
 
         [JsonProperty(PropertyName = "sessionID")]
@@ -12,5 +13,8 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels {
 
         [JsonProperty(PropertyName = "tableNo")]
         public string pTableNo { get; set; }
+
+        [JsonProperty(PropertyName = "seatID")]
+        public int pSeatID { get; set; }
     }
 }

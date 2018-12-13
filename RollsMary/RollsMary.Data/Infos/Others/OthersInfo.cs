@@ -173,7 +173,7 @@ namespace RollsMary.Data.Infos.Others {
             try {
                 using (OthersDataContext _dc = new OthersDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRemittanceTranList(pRt.pCompNo, pRt.bCageCodeIn, pRt.pAgentCodeIn, pRt.pFromDate, pRt.pToDate, pRt.pTranType, pRt.pRefNo, pRt.pExchangeStatus,
+                    _rtnList = _dc.GetRemittanceTranList(pRt.pLocation, pRt.pCompNo, pRt.bCageCodeIn, pRt.pAgentCodeIn, pRt.pFromDate, pRt.pToDate, pRt.pTranType, pRt.pRefNo, pRt.pExchangeStatus,
                         pRt.pLineGrp, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
                     pMsg = "OK";
                 }

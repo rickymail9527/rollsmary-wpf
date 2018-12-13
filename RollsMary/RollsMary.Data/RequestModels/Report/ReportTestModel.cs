@@ -4,7 +4,7 @@ using System.Xml.Linq;
 namespace RollsMary.Data.RequestModels.Report {
     public class ReportTestModel {
 
-        public int? pCompNo { get; set; }
+        public int pCompNo { get; set; }
         public string pYearMonth { get; set; }
         public string pAgentCodeIn { get; set; }
         public string pLineGrp { get; set; }
@@ -51,7 +51,7 @@ namespace RollsMary.Data.RequestModels.Report {
         public string pDayIssueInterest { get; set; }
         public string pSubAgentChecked { get; set; }
         public char? pIsShowComp_F { get; set; }
-        public int? pCustomerRid { get; set; }
+        public int pCustomerRid { get; set; }
         public string pHaveInterestAcctOnly { get; set; }
         public DateTime? pDate { get; set; }
         public string pCompanies { get; set; }
@@ -392,6 +392,17 @@ namespace RollsMary.Data.RequestModels.Report {
         public string pGroup { get; set; }
 
         public string pIsIncludeSecLine { get; set; }
+        public string pBatchNo { get; set; }
+        public string pIncludeNonSettle { get; set; }
+        public string pIsSysTran { get; set; }
+        public int pAppointmentFm { get; set; }
+        public int pAppointmentTo { get; set; }
+        public DateTime? pAppointmentDateFm { get; set; }
+        public DateTime? pAppointmentDateTo { get; set; }
+        public string pAppointmentStatus { get; set; }
+        public string pStoreNoInt { get; set; }
+        public string pArrearage { get; set; }
+        public string pOnlyInterest { get; set; }
 
     }
 }

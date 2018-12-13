@@ -1310,7 +1310,8 @@ namespace CRM.Inventory.ViewModel {
                         bRowID = pPurchaseRid,
                         bRefNo = "SMS_CRM_PURCHASE_REMINDER",
                         bGuid = __nonceGuid,
-                        bMsg = PurchaseResult?.wNotifier
+                        bMsg = PurchaseResult?.wNotifier,
+                        bAgentCodeIn = PurchaseResult.wAgentCodeIn
                     }, true);
                 } catch (Exception ex) {
                     ShowMessage(DialogType.Error, string.Format("{0} - {1}", Lang.global_msgErrSMS, ex.Message));

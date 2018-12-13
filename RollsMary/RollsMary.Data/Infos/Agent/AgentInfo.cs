@@ -1,5 +1,6 @@
 ﻿using AcsFabric.Data.Helper;
 using Microsoft.International.Converters.TraditionalChineseToSimplifiedConverter;
+using Newtonsoft.Json;
 using RollsMary.Data.DataContext.AgentContext;
 using RollsMary.Data.RequestModels.Agent;
 using RollsMary.Share;
@@ -197,10 +198,49 @@ namespace RollsMary.Data.Infos.Agent {
 
         public List<GetAgentRemarkHisForAgentSummayResult> GetAgentRemarkHistoryList(string pAgentCodeIn, long? pUserRid, int? pCompNo, string pForFunc, string pLocation, ref string pMsg) {
             List<GetAgentRemarkHisForAgentSummayResult> _rtnList = new List<GetAgentRemarkHisForAgentSummayResult>();
+            string _redisKey = string.Format("GETREMARKLST_{0}_{1}_{2}_{3}_{4}", pAgentCodeIn, pUserRid, pCompNo, pForFunc, pLocation);
+
+            if (!string.IsNullOrEmpty(RedisConnectionString)) {
+                //Redis - check cache
+                try {
+                    using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+                        IDatabase _redisDB = _redis.GetDatabase(1);
+                        if (_redisDB.KeyExists(_redisKey)) {
+                            _rtnList = JsonConvert.DeserializeObject<List<GetAgentRemarkHisForAgentSummayResult>>(_redisDB.StringGet(_redisKey));
+                            return _rtnList;
+                        }
+
+                        _redis.Dispose();
+                    }
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("REDIS", _ex);
+                }
+            }
+
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetAgentRemarkHisForAgentSummay(pUserRid, pAgentCodeIn, pCompNo, pForFunc, pLocation).ToList();
                     pMsg = "OK";
+
+                    if (!string.IsNullOrEmpty(RedisConnectionString)) {
+                        try {
+                            using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+                                IDatabase _redisDB = _redis.GetDatabase(1);
+
+                                DateTime? _minExpiryTime = _rtnList.Select(q => q.wExpireDatetime).Min();
+                                TimeSpan _redisExpiryTime = new TimeSpan(1, 0, 0, 0);
+
+                                if (_minExpiryTime != null) {
+                                    _redisExpiryTime = (_minExpiryTime - Utils.Now).Value;
+                                }
+                                _redisDB.StringSet(_redisKey, JsonConvert.SerializeObject(_rtnList), _redisExpiryTime);
+
+                                _redis.Dispose();
+                            }
+                        } catch (Exception _ex) {
+                            AcsUtils.WriteEvtLog("REDIS", _ex);
+                        }
+                    }
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
@@ -445,21 +485,26 @@ namespace RollsMary.Data.Infos.Agent {
                     pMsg = "OK";
 
                     //Redis - check cache
-                    try {
-                        using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
-                            var _endpoints = _redis.GetEndPoints();
-                            var _redisServer = _redis.GetServer(_endpoints.First());
-                            IDatabase _redisDB = _redis.GetDatabase(1);
+                    if (!string.IsNullOrEmpty(RedisConnectionString)) {
+                        try {
+                            using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+                                var _endpoints = _redis.GetEndPoints();
+                                var _redisServer = _redis.GetServer(_endpoints.First());
+                                IDatabase _redisDB = _redis.GetDatabase(1);
 
-                            foreach (string _agentCodeIn in pRt.pAgentRemarkData.Select(q => q.wAgentCodeIn).Distinct()) {
-                                foreach (RedisKey _key in _redisServer.Keys(1, string.Format("GETREMARKLST_{0}_*", _agentCodeIn))) {
-                                    _redisDB.KeyDelete(_key);
+                                foreach (string _agentCodeIn in pRt.pAgentRemarkData.Select(q => q.wAgentCodeIn).Distinct()) {
+                                    foreach (RedisKey _key in _redisServer.Keys(1, string.Format("GETREMARKLST_{0}_*", _agentCodeIn))) {
+                                        _redisDB.KeyDelete(_key);
+                                    }
                                 }
+
+                                _redis.Dispose();
                             }
+                        } catch (Exception _ex) {
+                            AcsUtils.WriteEvtLog("REDIS", _ex);
                         }
-                    } catch (Exception _ex) {
-                        AcsUtils.WriteEvtLog("REDIS", _ex);
                     }
+
                 }
                 return _rtnRowId ?? -1;
             } catch (Exception _ex) {
@@ -467,6 +512,7 @@ namespace RollsMary.Data.Infos.Agent {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
+
         }
 
         #endregion AgentRemark
@@ -2697,7 +2743,7 @@ namespace RollsMary.Data.Infos.Agent {
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetAgentExtByAgentCodeInResult>(pRt.pData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    _dc.SetAgentExt(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                    _dc.SetAgentExt(pXML, pRt.bActionType, pRt.bMainCompNo, 'Y', pRt.bNonceToken, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -4823,6 +4869,39 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
             return pTargetStr;
+        }
+
+        public List<GetRemittanceTranListResult> GetRemittanceTranList(GetRemittanceTranListRt pRt, ref string pMsg) {
+            List<GetRemittanceTranListResult> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRemittanceTranList(pRt.pLocation, pRt.pCompNo, pRt.bCageCodeIn, pRt.pAgentCodeIn, pRt.pFromDate, pRt.pToDate, pRt.pTranType, pRt.pRefNo, pRt.pExchangeStatus,
+                        pRt.pLineGrp, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRemittanceTranList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRemittanceLabelResult> GetRemittanceLabel(RequestModels.GetByAgentCodeIn pRt, ref string pMsg) {
+            List<GetRemittanceLabelResult> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRemittanceLabel(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRemittanceLabel", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
     }
 }

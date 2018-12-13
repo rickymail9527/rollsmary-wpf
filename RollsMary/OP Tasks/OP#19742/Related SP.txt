@@ -1,0 +1,26 @@
+﻿1.[dbo].[eMDContactNotesHist]
+2.[dbo].[eMDContactNotesDtlHist]
+3.[spa].[SetMDContactNotesHist]
+
+4.[spa].[SetMDContactNotesDtlHist]
+
+5.[spa].[SetProcessMDContactNotes]
+
+6.[arch].[vwMDContactNotesHist]
+
+7.[arch].[vwMDContactNotesDtlHist]
+
+8.[spq].[GetRptMDContactNotes]
+
+9.[apiSet].[SUNMD_SetProcessMDContactNotes]
+
+10.[apiSet].[SUNMD_SetProcessMDContactNotesV2]
+
+11.[spa].[GetRowID_MutV2]
+
+12.[util].[Sync_eMDContactNotes_To_eMDContactNotesHist]
+并且Run 這個SP Sync數據
+exec [util].[Sync_eMDContactNotes_To_eMDContactNotesHist]
+
+
+

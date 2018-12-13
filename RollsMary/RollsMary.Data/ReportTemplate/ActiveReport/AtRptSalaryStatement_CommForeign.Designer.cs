@@ -91,12 +91,12 @@
             this.line18 = new DataDynamics.ActiveReports.Line();
             this.line19 = new DataDynamics.ActiveReports.Line();
             this.line20 = new DataDynamics.ActiveReports.Line();
-            this.line21 = new DataDynamics.ActiveReports.Line();
             this.line26 = new DataDynamics.ActiveReports.Line();
             this.line27 = new DataDynamics.ActiveReports.Line();
             this.line60 = new DataDynamics.ActiveReports.Line();
             this.line64 = new DataDynamics.ActiveReports.Line();
             this.line12 = new DataDynamics.ActiveReports.Line();
+            this.line21 = new DataDynamics.ActiveReports.Line();
             this.groupFooter2 = new DataDynamics.ActiveReports.GroupFooter();
             this.wTotAgentS_RollOrg = new DataDynamics.ActiveReports.TextBox();
             this.wTotAgentMI_RollOrg = new DataDynamics.ActiveReports.TextBox();
@@ -339,7 +339,7 @@
             this.line61,
             this.line63,
             this.line22});
-            this.detail.Height = 0.2319445F;
+            this.detail.Height = 0.215F;
             this.detail.Name = "detail";
             this.detail.Format += new System.EventHandler(this.detail_Format);
             // 
@@ -762,7 +762,7 @@
             this.line12,
             this.line21});
             this.groupHeader2.DataField = "wCurrCode";
-            this.groupHeader2.Height = 0.6111115F;
+            this.groupHeader2.Height = 0.6006948F;
             this.groupHeader2.Name = "groupHeader2";
             this.groupHeader2.Format += new System.EventHandler(this.groupHeader2_Format);
             // 
@@ -1181,20 +1181,6 @@
             this.line20.Y1 = 0.4F;
             this.line20.Y2 = 0.6000001F;
             // 
-            // line21
-            // 
-            this.line21.Height = 0.4000001F;
-            this.line21.Left = 13.51F;
-            this.line21.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
-            this.line21.LineWeight = 1F;
-            this.line21.Name = "line21";
-            this.line21.Top = 0.2F;
-            this.line21.Width = 0.00399971F;
-            this.line21.X1 = 13.514F;
-            this.line21.X2 = 13.51F;
-            this.line21.Y1 = 0.2F;
-            this.line21.Y2 = 0.6000001F;
-            // 
             // line26
             // 
             this.line26.Height = 0.4000001F;
@@ -1263,6 +1249,20 @@
             this.line12.X2 = 0F;
             this.line12.Y1 = 0F;
             this.line12.Y2 = 0.6000001F;
+            // 
+            // line21
+            // 
+            this.line21.Height = 0.4000001F;
+            this.line21.Left = 13.51F;
+            this.line21.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
+            this.line21.LineWeight = 1F;
+            this.line21.Name = "line21";
+            this.line21.Top = 0.2F;
+            this.line21.Width = 0.00399971F;
+            this.line21.X1 = 13.514F;
+            this.line21.X2 = 13.51F;
+            this.line21.Y1 = 0.2F;
+            this.line21.Y2 = 0.6000001F;
             // 
             // groupFooter2
             // 

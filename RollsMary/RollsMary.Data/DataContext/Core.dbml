@@ -1084,6 +1084,7 @@
     <ElementType Name="GetAppSIPTelInfoBySIPNumberResult">
       <Column Name="wTel" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="wDialCode" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="wAppCode" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

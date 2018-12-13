@@ -23,6 +23,7 @@ namespace RollsMary.Wcf.Services {
             return "OK";
         }
 
+
         public GetAgent_MDMonthlyReportRp GetAgent_MDMonthlyReport(GetAgent_MDMonthlyReportRt pRt) {
             GetAgent_MDMonthlyReportRp _rp = new GetAgent_MDMonthlyReportRp();
             string _msg = String.Empty;
@@ -1542,7 +1543,40 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+        public GetAgentFollowByIsCommRp GetAgentFollowByIsComm(GetAgentFollowByIsCommRt pRt) {
+            GetAgentFollowByIsCommRp _rp = new GetAgentFollowByIsCommRp();
+            string _msg = String.Empty;
 
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetAgentFollowByIsComm(pRt, ref _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+
+        }
+        public GetTeamMemberList_ByDeptCodeRp GetTeamMemberList_ByDeptCode(GetTeamMemberList_ByDeptCodeRt pRt) {
+            GetTeamMemberList_ByDeptCodeRp _rp = new GetTeamMemberList_ByDeptCodeRp();
+            string _msg = String.Empty;
+
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetTeamMemberList_ByDeptCode(pRt, ref _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+
+        }
         public GetKPIReturnMCommSetRp GetKPIReturnMCommSet(GetKPIReturnMCommSetRt pRt) {
             GetKPIReturnMCommSetRp _rp = new GetKPIReturnMCommSetRp();
 
@@ -1615,6 +1649,7 @@ namespace RollsMary.Wcf.Services {
         }
 
 
+
         public GetKPITeamTargetLstRp GetKPITeamTargetLst(GetKPITeamTargetLstRt pRt) {
             GetKPITeamTargetLstRp _rp = new GetKPITeamTargetLstRp();
 
@@ -1650,6 +1685,8 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+
 
         public SetKPITeamTargetRp SetKPITeamTarget(SetKPITeamTargetRt pRt) {
             SetKPITeamTargetRp _rp = new SetKPITeamTargetRp();
@@ -1701,5 +1738,52 @@ namespace RollsMary.Wcf.Services {
         }
 
 
+        public SetAgentFollowInfoByDateRp SetAgentFollowInfoByDate(SetAgentFollowInfoByDateRt pRt) {
+            SetAgentFollowInfoByDateRp _rtn = new SetAgentFollowInfoByDateRp();
+
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rtn.wResult = _info.SetAgentFollowInfoByDate(pRt, ref _ErrCode, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rtn.wResult = null;
+            }
+            return _rtn;
+        }
+
+        public GetMDAgentFollowMovementDtl_ImportV2Rp GetMDAgentFollowMovementDtl_ImportV2(GetMDAgentFollowMovementDtl_ImportV2Rt pRt) {
+            GetMDAgentFollowMovementDtl_ImportV2Rp _rp = new GetMDAgentFollowMovementDtl_ImportV2Rp();
+            string _msg = string.Empty;
+            int? _msgCode = 0;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetMDAgentFollowMovementDtl_ImportV2(pRt, ref _msgCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public SetBaseRp SetProcessMDAgentFollowMovementDtlV2(SetProcessMDAgentFollowMovementDtlRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            string _msg = string.Empty;
+            int? _errCode = null;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.ReturnRowID = _info.SetProcessMDAgentFollowMovementDtlV2(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _errCode;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
     }
 }

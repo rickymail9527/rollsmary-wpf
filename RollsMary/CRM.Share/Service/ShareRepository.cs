@@ -588,6 +588,17 @@ namespace CRM.Share.Service {
             }
             return _rtn;
         }
+        public GetSMSLangByAgentCodeInRp GetSMSLangByAgentCodeIn(GetSMSLangByAgentCodeInRt pRt) {
+            GetSMSLangByAgentCodeInRp _rtn = new GetSMSLangByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSLangByAgentCodeIn(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         #endregion
 
         #region SMS Template By Prefix

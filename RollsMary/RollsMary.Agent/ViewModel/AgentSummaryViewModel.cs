@@ -136,6 +136,8 @@ namespace RollsMary.Agent.ViewModel {
         private ObservableCollection<GetAgentRemarkHisForAgentSummayResult> __agentRemarkHisForAgentSummayDataList = new ObservableCollection<GetAgentRemarkHisForAgentSummayResult>();
         private ObservableCollection<GetCustWinLossTranListResult> __custWinLossTranDataList = new ObservableCollection<GetCustWinLossTranListResult>();
         private ObservableCollection<GetAgentCardInfoResult> __agentCardInfoDataList = new ObservableCollection<GetAgentCardInfoResult>();
+        private ObservableCollection<GetRemittanceTranListResult> __remittanceTranList = new ObservableCollection<GetRemittanceTranListResult>();
+        private ObservableCollection<GetRemittanceLabelResult> __remittanceLabelList = new ObservableCollection<GetRemittanceLabelResult>();
         private ObservableCollection<GetAgentSummary_AllIOUTraceResult> __agentSummary_ALLIOUTraceDataList = new ObservableCollection<GetAgentSummary_AllIOUTraceResult>();
         private ObservableCollection<GetCustomerChipTranInfoResult> __customerChipTranInfo = new ObservableCollection<GetCustomerChipTranInfoResult>();
         private ObservableCollection<GetAgentSummaryCredit_UpLvlResult> __agentSummaryCredit_Summary = new ObservableCollection<GetAgentSummaryCredit_UpLvlResult>();
@@ -1322,6 +1324,13 @@ namespace RollsMary.Agent.ViewModel {
             set { Set(() => IsMemberCardBusy, ref __IsMemberCardBusy, value); }
         }
 
+        private bool __IsRemittanceBusy;
+
+        public bool IsRemittanceBusy {
+            get { return __IsRemittanceBusy; }
+            set { Set(() => IsRemittanceBusy, ref __IsRemittanceBusy, value); }
+        }
+
         private bool __IsCustChipInfoBusy;
 
         public bool IsCustChipInfoBusy {
@@ -1705,6 +1714,20 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        public ObservableCollection<GetRemittanceTranListResult> RemittanceTranList {
+            get { return __remittanceTranList; }
+            private set {
+                Set(() => RemittanceTranList, ref __remittanceTranList, value);
+            }
+        }
+
+        public ObservableCollection<GetRemittanceLabelResult> RemittanceLabelList {
+            get { return __remittanceLabelList; }
+            private set {
+                Set(() => RemittanceLabelList, ref __remittanceLabelList, value);
+            }
+        }
+
         private UcPagerViewModel _AgentCard_UcPagerVM;
 
         public UcPagerViewModel AgentCard_UcPagerVM {
@@ -1714,6 +1737,18 @@ namespace RollsMary.Agent.ViewModel {
                     _AgentCard_UcPagerVM.PropertyChanged += _AgentCard_UcPagerVM_PropertyChanged;
                 }
                 return _AgentCard_UcPagerVM;
+            }
+        }
+
+        private UcPagerViewModel _Remittance_UcPagerVM;
+
+        public UcPagerViewModel Remittance_UcPagerVM {
+            get {
+                if (_Remittance_UcPagerVM == null) {
+                    _Remittance_UcPagerVM = new UcPagerViewModel();
+                    _Remittance_UcPagerVM.PropertyChanged += _Remittance_UcPagerVM_PropertyChanged;
+                }
+                return _Remittance_UcPagerVM;
             }
         }
 
@@ -2324,7 +2359,7 @@ namespace RollsMary.Agent.ViewModel {
                         Load_AgentTypeRatioV2(_rtn.wAgentCodeIn);
 
 
-                        AgentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>(_agentAuthRp.wLst.Where(q => q.wAuthIdentity != "ASSISTANT" && q.wAuthIdentity != "MARKETNG" && q.wAuthIdentity != "DIRECTOR").OrderByDescending(q => q.wAuthIdentity == "AUTH").ThenBy(q => q.wAuthIdentity));
+                        AgentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>(_agentAuthRp.wLst.Where(q => q.wAuthIdentity != "ASSISTANT" && q.wAuthIdentity != "MARKETNG" && q.wAuthIdentity != "DIRECTOR" && q.wAuthIdentity != "MDBOSS").OrderByDescending(q => q.wAuthIdentity == "AUTH").ThenBy(q => q.wAuthIdentity));
 
                         //turn AuCode To Lang
                         foreach (var auth in AgentAuthByCodeInDataList) {
@@ -2455,7 +2490,7 @@ namespace RollsMary.Agent.ViewModel {
 
                         if (AgentSummaryData.wType != "AGENT") {
                             //IsShowPointsStatus = IsShowCreditStatus = IsShowCreditControl = IsShowLastestWinLoss = IsShowMemberCard = false;
-                            IsShowCreditStatus = IsShowCreditStatus_V2 = IsShowCreditControl = IsShowLastestWinLoss = IsShowMemberCard = false;
+                            IsShowCreditStatus = IsShowCreditStatus_V2 = IsShowCreditControl = IsShowLastestWinLoss = IsShowMemberCard = IsShowRemittance = false;
                             VisAgentAuth = Visibility.Collapsed;
                         }
 
@@ -2798,6 +2833,43 @@ namespace RollsMary.Agent.ViewModel {
                 _AgentCard_UcPagerVM.RecordCount = AgentCardInfoDataList.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
             } finally {
                 IsMemberCardBusy = false;
+            }
+        }
+
+        private async void Load_Remittance() {
+            try {
+                IsRemittanceBusy = true;
+                GetRemittanceTranListRp _RemittanceTranListRp = await __repository.GetRemittanceTranList(new GetRemittanceTranListRt() {
+                    pLocation = "",
+                    pCompNo = 0,
+                    bCageCodeIn = "",
+                    pAgentCodeIn = AgentSummaryData.wAgentCodeIn, 
+                    pFromDate = DateTime.Today.AddDays(-90),
+                    pToDate = DateTime.Today,
+                    pTranType = "",
+                    pRefNo = "",
+                    pExchangeStatus = "",
+                    pLineGrp = "",
+                    bSort = "",
+                    bPageNum = Remittance_UcPagerVM.PageNum,
+                    bPageSize = Remittance_UcPagerVM.PageSize,
+                });
+
+                RemittanceTranList = new ObservableCollection<GetRemittanceTranListResult>(_RemittanceTranListRp.wLst);
+                _Remittance_UcPagerVM.RecordCount = RemittanceTranList.Select(s => s.wCnt).FirstOrDefault() ?? 0;
+            } finally {
+                IsRemittanceBusy = false;
+            }
+        }
+
+        private async void Load_RemittanceLabel() {
+            try {
+                GetRemittanceLabelRp _GetRemittanceLabelRp = await __repository.GetRemittanceLabelAsync(new GetByAgentCodeIn() {   
+                    pAgentCodeIn = AgentSummaryData.wAgentCodeIn
+                });
+
+                RemittanceLabelList = new ObservableCollection<GetRemittanceLabelResult>(_GetRemittanceLabelRp.wLst);
+            } finally {
             }
         }
 
@@ -4416,6 +4488,7 @@ namespace RollsMary.Agent.ViewModel {
                 case "POINTSSTATUS":
                 case "SCMCUSTSTATUS":
                 case "CREDITSTATUS_V2":
+                case "REMITTANCE":
                     __Authorized = Authorized;
 
                     Show_Detail(pFunctionCd);
@@ -4543,6 +4616,7 @@ namespace RollsMary.Agent.ViewModel {
             IsShowAgentDocDtl = false;
             IsShowCreditStatus_V2Dtl = false;
             IsShowAgentRelatedDocDtl = false;
+            IsShowRemittanceDtl = false;
         }
 
         private void OnSwitchPageCommand() {
@@ -4643,6 +4717,12 @@ namespace RollsMary.Agent.ViewModel {
         public bool IsShowMemberCard { get { return __IsShowMemberCard; } set { Set(() => IsShowMemberCard, ref __IsShowMemberCard, value); } }
         public bool IsShowMemberCardDtl { get { return __IsShowMemberCardDtl; } set { Set(() => IsShowMemberCardDtl, ref __IsShowMemberCardDtl, value); } }
 
+        private bool __IsShowRemittance = false;
+        private bool __IsShowRemittanceDtl = false;
+
+        public bool IsShowRemittance { get { return __IsShowRemittance; } set { Set(() => IsShowRemittance, ref __IsShowRemittance, value); } }
+        public bool IsShowRemittanceDtl { get { return __IsShowRemittanceDtl; } set { Set(() => IsShowRemittanceDtl, ref __IsShowRemittanceDtl, value); } }
+
         private bool __IsShowRollingAmt = false;
         private bool __IsShowRollingAmtDtl = false;
 
@@ -4654,11 +4734,14 @@ namespace RollsMary.Agent.ViewModel {
 
         private bool __IsShowAgentRelatedDoc = false;
         private bool __IsShowAgentRelatedDocDtl = false;
+        private bool __IsShowAgentRelate_OtherData = false;
         public bool IsShowAgentRelatedDoc { get { return __IsShowAgentRelatedDoc; } set { Set(() => IsShowAgentRelatedDoc, ref __IsShowAgentRelatedDoc, value); } }
         public bool IsShowAgentRelatedDocDtl { get { return __IsShowAgentRelatedDocDtl; } set { Set(() => IsShowAgentRelatedDocDtl, ref __IsShowAgentRelatedDocDtl, value); } }
 
         public bool IsShowAgentDoc { get { return __IsShowAgentDoc; } set { Set(() => IsShowAgentDoc, ref __IsShowAgentDoc, value); } }
         public bool IsShowAgentDocDtl { get { return __IsShowAgentDocDtl; } set { Set(() => IsShowAgentDocDtl, ref __IsShowAgentDocDtl, value); } }
+        public bool IsShowAgentRelate_OtherData { get { return __IsShowAgentRelate_OtherData; } set { Set(() => IsShowAgentRelate_OtherData, ref __IsShowAgentRelate_OtherData, value); } }
+
 
         private bool __IsAgentDocChangePhoto = false;
 
@@ -4809,7 +4892,8 @@ namespace RollsMary.Agent.ViewModel {
             IsShowRollingAmt = Check_RoleFunction("VIEW", "ROLLINGAMT");
             IsShowAgentDoc = Check_RoleFunction("VIEW", "AGENTDOC");
             IsShowCreditStatus_V2 = Check_RoleFunction("VIEW", "CREDITSTATUS_V2");
-
+            IsShowAgentRelate_OtherData = Check_RoleFunction("VIEW", "AGENTRELATED_OTHERDATA");
+            IsShowRemittance = Check_RoleFunction("VIEW", "REMITTANCE");
             if (SysInfo.mSysTable.Where(x => x.wItemCode == "IS_ENABLE_CRM_AGENT_CONTRACT" && x.wValue == "Y").Any()) {
                 IsShowAgentRelatedDoc = Check_RoleFunction("VIEW", "AGENTRELATEDDOC");
             }
@@ -4824,12 +4908,12 @@ namespace RollsMary.Agent.ViewModel {
         private void Show_Detail(string DetailTitle) {
             switch (DetailTitle) {
                 //case "AGENTREMARK":
-                //	if (!IsShowAgentRemarkDtl) {
-                //		Log_UserEnquiry(DetailTitle);
-                //		Load_AgentRemark();
-                //	}
-                //	IsShowAgentRemarkDtl = !IsShowAgentRemarkDtl;
-                //	break;
+                //  if (!IsShowAgentRemarkDtl) {
+                //      Log_UserEnquiry(DetailTitle);
+                //      Load_AgentRemark();
+                //  }
+                //  IsShowAgentRemarkDtl = !IsShowAgentRemarkDtl;
+                //  break;
                 case "CUSTOMER":
                     if (!IsShowCustomerDtl) {
                         Load_CustLst();
@@ -4919,6 +5003,13 @@ namespace RollsMary.Agent.ViewModel {
                         Load_AgentSummary_CreditInfo_V3();
                     }
                     IsShowCreditStatus_V2Dtl = !IsShowCreditStatus_V2Dtl;
+                    break;
+                case "REMITTANCE":
+                    if (!IsShowRemittanceDtl) {
+                        Load_RemittanceLabel();
+                        _Remittance_UcPagerVM.PageNum = 1;
+                    }
+                    IsShowRemittanceDtl = !IsShowRemittanceDtl;
                     break;
 
 
@@ -7828,6 +7919,10 @@ namespace RollsMary.Agent.ViewModel {
                           true, ActionType.NONE, true, true, true, ScrollBarVisibility.Auto);
                     break;
 
+                case "PopRemittance":
+                    CreatePopup("RollsMary.Others.dll", "RollsMary.Others.View.RemittanceTranDtlView", ViewModelCode.REMITTANCETRANDTL, new ModelBase { bRowID = ((GetRemittanceTranListResult)_pRecord).RowID }, true, ActionType.NONE);
+                    break;
+
             }
             #endregion Call Popup
 
@@ -9212,6 +9307,7 @@ namespace RollsMary.Agent.ViewModel {
                     __detailTitleLst.Add(ShowTypeLst.MemberCard);
                     __detailTitleLst.Add(ShowTypeLst.RollingAmt);
                     __detailTitleLst.Add(ShowTypeLst.AgentDoc);
+                    __detailTitleLst.Add(ShowTypeLst.Remittance);
                     break;
             }
 
@@ -9372,6 +9468,17 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        //匯款概況
+        private void _Remittance_UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                case "SortParam":
+                    Load_Remittance();
+                    break;
+            }
+        }
+
         private void ReloadAgentSummaryHtml() {
             //Base.BaseService.GetHtmlRp _rightRp = await GetHtml(new Base.BaseService.GetHtmlRt() { pType = "CRM_BAR_RIGHT_URL", pQueryStr = "?agentCodeIn=" + AgentCodeIn });
             //if (_rightRp != null)
@@ -9497,6 +9604,11 @@ namespace RollsMary.Agent.ViewModel {
         /// 信貸額概況 V2
         /// </summary>
         public static string CreditStatus_V2 = "CREDITSTATUS_V2";
+
+        /// <summary>
+        /// 匯款概況
+        /// </summary>
+        public static string Remittance = "REMITTANCE";
     }
 
     public class AgentSummaryDetailLstModel : ModelBase {

@@ -230,7 +230,7 @@
                     IsEnabled="{Binding IsEnableMode}"
                     Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCost}" />
-                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding GiftResultData.wCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding GiftResultData.wCost, Converter={DigitalValidator}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                 </StackPanel>
                 <!--  貨幣 & 金額  -->
                 <StackPanel
@@ -250,7 +250,7 @@
                     <TextBox
                         PreviewTextInput="NumberValidationTextBox"
                         Style="{StaticResource TextBoxStyle}"
-                        Text="{Binding GiftResultData.wAmount, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                        Text="{Binding GiftResultData.wAmount, Converter={DigitalValidator}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                 </StackPanel>
                 <StackPanel Margin="0,5" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}">

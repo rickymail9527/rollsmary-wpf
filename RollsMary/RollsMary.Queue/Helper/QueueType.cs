@@ -131,5 +131,10 @@
         /// SMS_V2ARTICLE
         /// </summary>
         public const string SMS_V2ARTICLE = "SMS_V2ARTICLE";
+
+        /// <summary>
+        /// SUNPBX
+        /// </summary>
+        public const string SUNPBX = "SUNPBX";
     }
 }

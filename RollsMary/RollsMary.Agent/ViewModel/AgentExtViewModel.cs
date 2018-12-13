@@ -175,6 +175,9 @@ namespace RollsMary.Agent.ViewModel {
         private string __prevCityDesc;
         public string prevCityDesc { get { return __prevCityDesc; } set { Set(() => prevCityDesc, ref __prevCityDesc, value); } }
 
+        private string __prevCountyDesc;
+        public string prevCountyDesc { get { return __prevCountyDesc; } set { Set(() => prevCountyDesc, ref __prevCountyDesc, value); } }
+
         private string __prevPhotoGUID;
         public string prevPhotoGUID { get { return __prevPhotoGUID; } set { Set(() => prevPhotoGUID, ref __prevPhotoGUID, value); } }
 
@@ -365,6 +368,7 @@ namespace RollsMary.Agent.ViewModel {
                     prevProvinceDesc = AgentExtByAgentCodeIn.wProvinceDesc ?? "";
                     prevCityCode = AgentExtByAgentCodeIn.wCityCode ?? "";
                     prevCityDesc = AgentExtByAgentCodeIn.wCityDesc ?? "";
+                    prevCountyDesc = AgentExtByAgentCodeIn.wCountyDesc ?? "";
 
                     prevMDBossNationality = AgentExtByAgentCodeIn.wMDBossNationality ?? "";
                     prevMDBossProvinceCode = AgentExtByAgentCodeIn.wMDBossProvinceCode ?? "";
@@ -582,6 +586,7 @@ namespace RollsMary.Agent.ViewModel {
                     wNationality = _countryList.Where(q => q.wCountryCode == prevNationality).Any() ? _countryList.Where(q => q.wCountryCode == prevNationality).FirstOrDefault().wCName : "",
                     wProvince = prevProvinceDesc,
                     wCity = prevCityDesc,
+                    wCounty = prevCountyDesc,
                     wNickName = _oldNickName ?? "",
                     wMDBossPhoto = prevPhotoGUID,
                     wEmail = prevEmail,
@@ -599,6 +604,7 @@ namespace RollsMary.Agent.ViewModel {
                     wNationality = _countryList.Where(q => q.wCountryCode == AgentDtlResult.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == AgentDtlResult.wNationality).FirstOrDefault().wCName : "",
                     wProvince = UcNationVM.EnteredProvince.wCName ?? "",
                     wCity = UcNationVM.EnteredCity.wCName ?? "",
+                    wCounty = UcNationVM.EnteredCounty.wCName ?? "",
                     wNickName = AgentSummaryData.wNickName ?? "",
                     wMDBossPhoto = _NewPhoto ? DateTime.UtcNow.Ticks.ToString() : prevPhotoGUID, //UcPhotoVM.wPhotoGuid,
                     wEmail = AgentDtlResult.wEmail,

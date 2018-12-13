@@ -1110,7 +1110,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
-                    _dc.SCM_OpTeleBetMonitoringSMS("TRANSTABLE", pRt.pSessionID, pRt.pTableNo, 0);
+                    _dc.SCM_OpTeleBetMonitoringSMS("TRANSTABLE", pRt.pSessionID, pRt.pTableNo, 0, pRt.pSeatID);
 
                     if (_errCode == null || _errCode == 0) {
                         _rp.code = "0001";

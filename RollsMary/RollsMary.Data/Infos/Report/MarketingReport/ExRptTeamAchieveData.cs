@@ -161,7 +161,7 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
                         _ws.Cells["DF" + _rowNumStr].Value = _i.wIsBossSpecial;
                         _ws.Cells["DG" + _rowNumStr].Value = _i.wFollowedByTeamName;
                         _ws.Cells["DH" + _rowNumStr].Value = _i.wFollowedByUsrCName;
-
+                        _ws.Cells["DI" + _rowNumStr].Value = _i.wFollowedDateTime == null ? "" : _i.wFollowedDateTime.Value.ToString(ConstantString.STR_DATETIME);
 
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();

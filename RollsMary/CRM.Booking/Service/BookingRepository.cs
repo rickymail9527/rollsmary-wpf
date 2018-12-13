@@ -124,8 +124,12 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.ActionBookingLeading(pRt, pType));
         }
 
-        public GetBookingLeadingRp GetBookingLeading(GetBookingLeadingRt pRt) {
-            return this.Invoke(_client => _client.GetBookingLeading(pRt));
+        public GetBookingLeadingByBookingRidRp GetBookingLeadingByBookingRid(GetBookingLeadingByBookingRidRt pRt) {
+            return this.Invoke(_client => _client.GetBookingLeadingByBookingRid(pRt));
+        }
+
+        public GetBookingLeadingByTravelPkgRidRp GetBookingLeadingByTravelPkgRid(GetBookingLeadingByTravelPkgRidRt pRt) {
+            return this.Invoke(_client => _client.GetBookingLeadingByTravelPkgRid(pRt));
         }
 
         public GetBookingLeadingLstRp GetBookingLeadingLst(GetBookingLeadingLstRt pRt) {
@@ -138,12 +142,12 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.ActionBookingTour(pRt, pType));
         }
 
-        public GetBookingTourGuideRp GetBookingTourGuide(GetBookingTourGuideRt pRt) {
-            return this.Invoke(_client => _client.GetBookingTourGuide(pRt));
+        public GetBookingTourGuideByBookingRidRp GetBookingTourGuideByBookingRid(GetBookingTourGuideByBookingRidRt pRt) {
+            return this.Invoke(_client => _client.GetBookingTourGuideByBookingRid(pRt));
         }
 
-        public GetBookingTourDetailsByPackageIdRp GetBookingTourByTravelPkgRid(GetBookingTourDetailsByPackageIdRt pRt) {
-            return this.Invoke(_client => _client.GetBookingTourByTravelPkgRid(pRt));
+        public GetBookingTourGuideByTravelPkgRidRp GetBookingTourGuideByTravelPkgRid(GetBookingTourGuideByTravelPkgRidRt pRt) {
+            return this.Invoke(_client => _client.GetBookingTourGuideByTravelPkgRid(pRt));
         }
 
         public GetBookingTourGuideLstRp GetBookingTourGuideLst(GetBookingTourGuideLstRt pRt) {
@@ -182,12 +186,16 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.ActionCheckInService(pRt, pType));
         }
 
-        public GetCheckInServiceRp GetCheckinService(GetCheckInServiceRt pRt) {
-            return this.Invoke(_client => _client.GetCheckInService(pRt));
+        public GetBookingCheckInServiceByBookingRidRp GetBookingCheckInServiceByBookingRid(GetBookingCheckInServiceByBookingRidRt pRt) {
+            return this.Invoke(_client => _client.GetBookingCheckInServiceByBookingRid(pRt));
         }
 
-        public GetCheckInServiceLstRp GetCheckInServiceLst(GetCheckInServiceLstRt pRt) {
-            return this.Invoke(_client => _client.GetCheckInServiceLst(pRt));
+        public GetBookingCheckInServiceByTravelPkgRidRp GetBookingCheckInServiceByTravelPkgRid(GetBookingCheckInServiceByTravelPkgRidRt pRt) {
+            return this.Invoke(_client => _client.GetBookingCheckInServiceByTravelPkgRid(pRt));
+        }
+
+        public GetBookingCheckInServiceLstRp GetBookingCheckInServiceLst(GetBookingCheckInServiceLstRt pRt) {
+            return this.Invoke(_client => _client.GetBookingCheckInServiceLst(pRt));
         }
 
         public GetCheckInPassengerLstRp GetCheckInPassengerLst(GetCheckInPassengerLstRt pRt) {
@@ -204,8 +212,12 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.ActionBookingPickUp(pRt, pType));
         }
 
-        public GetBookingPickUpRp GetBookingPickUp(GetBookingPickUpRt pRt) {
-            return this.Invoke(_client => _client.GetBookingPickUp(pRt));
+        public GetBookingPickUpByBookingRidRp GetBookingPickUpByBookingRid(GetBookingPickUpByBookingRidRt pRt) {
+            return this.Invoke(_client => _client.GetBookingPickUpByBookingRid(pRt));
+        }
+
+        public GetBookingPickUpByTravelPkgRidRp GetBookingPickUpByTravelPkgRid(GetBookingPickUpByTravelPkgRidRt pRt) {
+            return this.Invoke(_client => _client.GetBookingPickUpByTravelPkgRid(pRt));
         }
 
         public GetBookingPickUpLstRp GetBookingPickUpLst(GetBookingPickUpLstRt pRt) {
@@ -222,8 +234,8 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetBookingHeliByBookingRid(pRt));
         }
 
-        public GetHeliDetailsByPackageIdRp GetHeliDetailsByTravelPkgRid(GetBookingHeliByTravelPkgRidRt pRt) {
-            return this.Invoke(_client => _client.GetHeliDetailsByTravelPkgRid(pRt));
+        public GetBookingHeliByTravelPkgRidRp GetBookingHeliByTravelPkgRid(GetBookingHeliByTravelPkgRidRt pRt) {
+            return this.Invoke(_client => _client.GetBookingHeliByTravelPkgRid(pRt));
         }
 
         public GetBookingHeliLstRp GetBookingHeliLst(GetBookingHeliLstRt pRt) {
@@ -290,8 +302,12 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.ActionBookingPrivatePlane(pRt, pBookingRid, pType));
         }
 
-        public GetBookingPrivatePlaneRp GetBookingPrivatePlane(GetBookingPrivatePlaneRt pRt) {
-            return this.Invoke(_client => _client.GetBookingPrivatePlane(pRt));
+        public GetBookingPrivatePlaneByBookingRidRp GetBookingPrivatePlaneByBookingRid(GetBookingPrivatePlaneByBookingRidRt pRt) {
+            return this.Invoke(_client => _client.GetBookingPrivatePlaneByBookingRid(pRt));
+        }
+
+        public GetBookingPrivatePlaneByTravelPkgRidRp GetBookingPrivatePlaneByTravelPkgRid(GetBookingPrivatePlaneByTravelPkgRidRt pRt) {
+            return this.Invoke(_client => _client.GetBookingPrivatePlaneByTravelPkgRid(pRt));
         }
 
         public GetBookingPrivatePlaneLstRp GetBookingPrivatePlaneLst(GetBookingPrivatePlaneLstRt pRt) {
@@ -301,10 +317,6 @@ namespace CRM.Booking.Service {
         public GetPrivatePlaneRouteDtlLstRp GetPrivatePlaneRouteDtlLst(GetPrivatePlaneRouteDtlLstRt pRt) {
             return this.Invoke(_client => _client.GetPrivatePlaneRouteDtlLst(pRt));
         }
-
-        public GetHotelRp GetHotel(GetHotelRt pRt) {
-            return this.Invoke(_client => _client.GetHotel(pRt));
-        }
         #endregion
 
 
@@ -313,8 +325,12 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.ActionBookingVisa(pRt, pBookingRid, pType));
         }
 
-        public GetBookingVisaRp GetBookingVisa(GetBookingVisaRt pRt) {
-            return this.Invoke(_client => _client.GetBookingVisa(pRt));
+        public GetBookingVisaByBookingRidRp GetBookingVisaByBookingRid(GetBookingVisaByBookingRidRt pRt) {
+            return this.Invoke(_client => _client.GetBookingVisaByBookingRid(pRt));
+        }
+
+        public GetBookingVisaByTravelPkgRidRp GetBookingVisaByTravelPkgRid(GetBookingVisaByTravelPkgRidRt pRt) {
+            return this.Invoke(_client => _client.GetBookingVisaByTravelPkgRid(pRt));
         }
 
         public GetBookingVisaLstRp GetBookingVisaLst(GetBookingVisaLstRt pRt) {
@@ -441,8 +457,8 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetBookingHotelByBookingRid(pRt));
         }
 
-        public GetRoomBookingLstByHotelRidRp GetRoomBookingLstByHotelRid(GetRoomBookingLstByHotelRidRt pRt) {
-            return this.Invoke(_client => _client.GetRoomBookingLstByHotelRid(pRt));
+        public GetBookingRoomByBookingHotelRidRp GetBookingRoomByBookingHotelRid(GetBookingRoomByBookingHotelRidRt pRt) {
+            return this.Invoke(_client => _client.GetBookingRoomByBookingHotelRid(pRt));
         }
 
         public GetHotelBookingsByRequestRidRp GetHotelBookingsByRequestRid(GetHotelBookingsByRequestRidRt pRt) {
@@ -459,12 +475,12 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.ActionRoomBookingDetails(pRt, pType));
         }
 
-        public GetRoomBookingDetailsRp GetRoomBookingDetails(GetRoomBookingDetailsRt pRt) {
-            return this.Invoke(_client => _client.GetRoomBookingDetails(pRt));
+        public GetBookingRoomByBookingRidRp GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt pRt) {
+            return this.Invoke(_client => _client.GetBookingRoomByBookingRid(pRt));
         }
 
-        public GetRoomBookingLstRp GetRoomBookingLst(GetRoomBookingLstRt pRt) {
-            return this.Invoke(_client => _client.GetRoomBookingLst(pRt));
+        public GetBookingRoomLstRp GetBookingRoomLst(GetBookingRoomLstRt pRt) {
+            return this.Invoke(_client => _client.GetBookingRoomLst(pRt));
         }
 
         public GetRoomExpensesByRoomBookingIdRp GetRoomExpensesByRoomBookingId(GetRoomExpensesByRoomBookingIdRt pRt) {
@@ -675,6 +691,10 @@ namespace CRM.Booking.Service {
 
         public GetAgentPortraitForDeptRoomRp GetAgentPortraitForDeptRoom(GetAgentPortraitForDeptRoomRt pRt) {
             return this.Invoke(_client => _client.GetAgentPortraitForDeptRoom(pRt));
+        }
+
+        public SetSMSDeptResponseRoomRp SetSMSDeptResponseRoom(SetSMSDeptResponseRoomRt pRt) {
+            return this.Invoke(_client => _client.SetSMSDeptResponseRoom(pRt));
         }
         #endregion
 

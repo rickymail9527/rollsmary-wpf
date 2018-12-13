@@ -501,6 +501,22 @@ namespace CRM.Data.Infos.Share {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetSMSLangByAgentCodeInResult> GetSMSLangByAgentCodeIn(GetSMSLangByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetSMSLangByAgentCodeInResult> _rtnList = null;
+            try {
+                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSMSLangByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSMSLangByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
         #endregion
 
         #region SMS Template by Prefix

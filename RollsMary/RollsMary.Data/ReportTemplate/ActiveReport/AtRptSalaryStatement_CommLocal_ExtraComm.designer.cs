@@ -352,7 +352,7 @@
             this.line61,
             this.line63,
             this.line68});
-            this.detail.Height = 0.2250834F;
+            this.detail.Height = 0.215F;
             this.detail.Name = "detail";
             this.detail.Format += new System.EventHandler(this.detail_Format);
             // 
@@ -804,7 +804,7 @@
             this.line64,
             this.line70});
             this.groupHeader2.DataField = "wCurrCode";
-            this.groupHeader2.Height = 0.6220001F;
+            this.groupHeader2.Height = 0.6011668F;
             this.groupHeader2.Name = "groupHeader2";
             this.groupHeader2.Format += new System.EventHandler(this.groupHeader2_Format);
             // 

@@ -405,7 +405,7 @@ namespace RollsMary.Data.Infos {
 
         //GetRptMarkerResult
         public List<GetRptMarkerResult> GetMarkerReport(string pAgentCodeIn, string pIOUType, string pTranType, string pShowSubLevel, string pCompNo, string pCageCodeIn, string pRefNo, DateTime? pDate,
-                                     string pShift, string pLineGrp, string pShowLevel, string pShowOverDueOnly, string pShowLineGrp, string pIncludeOthLineGrp, int? pOverDueDays, string pType, string pIOUSource, string pLang = "zh-TW") {
+                                     string pShift, string pLineGrp, string pShowLevel, string pShowOverDueOnly, string pShowLineGrp, string pIncludeOthLineGrp, int? pOverDueDays, string pType, string pIOUSource, string pLang = "zh-TW", string pIncludeInactiveAccount="N") {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
@@ -413,7 +413,7 @@ namespace RollsMary.Data.Infos {
                 List<GetRptMarkerResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _return = _db.GetRptMarker(pAgentCodeIn, pIOUType, pTranType, pShowSubLevel, pShowOverDueOnly, _XMLCompNo, _XMLCageCodeIn,
-                        pRefNo, pDate, pShift, pShowLevel, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, pLineGrp, pType, pIOUSource, pLang).ToList();
+                        pRefNo, pDate, pShift, pShowLevel, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, pLineGrp, pType, pIOUSource, pLang, pIncludeInactiveAccount).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -638,7 +638,7 @@ namespace RollsMary.Data.Infos {
         public List<GetRptRollingSumResult> GetRollingSum(int pAgentLevel, string pAgentCodeIn, string pShowLineGrp, string pShowSubLevel, string pCompNo, string pCageCodeIn, DateTime? pFromDate,
             DateTime? pToDate, string pYearMth, decimal? pRollingAmt, string pIncludeOthLineGrp, string pLineGrp, string pGroupByCardCode, string pGroupByMType, string pShowTour = "", string pRtnCur = "",
             string pLocationGrp = "mac01", string pChipType = "", string pChipCode = "", string pCurrCode = "", string pPlayType = "", string pCustType = "", string pIsCompAcc = "N", string pIsSCMTelB = "N",
-            string pAgentCodeIn_CompRelate = "", string pIsSpecialCashAcc = "N", string pIsSpecialMAcc = "N", string pIsSpecAppMAcc = "N", string pIsEasyBet = "N", string pLang = "zh-TW",string pIsIncludeSecLine = "N") {
+            string pAgentCodeIn_CompRelate = "", string pIsSpecialCashAcc = "N", string pIsSpecialMAcc = "N", string pIsSpecAppMAcc = "N", string pIsEasyBet = "N", string pLang = "zh-TW", string pIsIncludeSecLine = "N") {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
@@ -2260,7 +2260,7 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
-       
+
 
         public List<GetMDAssetByCurrCodeV2Result> GetMDAssetByCurrCodeV2(string pAgentCodeIn, string pYear, string pMonth, string pShowSubLevel) {
             try {

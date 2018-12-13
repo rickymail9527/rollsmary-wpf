@@ -2145,7 +2145,7 @@
                     </StackPanel>
                 </DockPanel>
 
-                <StackPanel Margin="10,0,0,10" Orientation="Horizontal">
+                <StackPanel Margin="10,0,0,10" Orientation="Horizontal" Visibility="{Binding IsShowAgentRelate_OtherData, Converter={StaticResource BoolToVisibilityConverter}}">
                     <b:ListBoxEx
                         HorizontalAlignment="Left"
                         DisplayMemberPath="Title"

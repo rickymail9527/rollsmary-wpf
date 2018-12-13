@@ -28516,4 +28516,7 @@
   <data name="zh-TW" xml:space="preserve">
     <value>Traditional Chinese</value>
   </data>
+  <data name="typeMDPERIODFOLLOW_Core" xml:space="preserve">
+    <value>MD period follow management</value>
+  </data>
 </root>

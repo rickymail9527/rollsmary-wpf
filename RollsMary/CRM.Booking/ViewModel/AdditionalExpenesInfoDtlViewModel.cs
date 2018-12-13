@@ -656,7 +656,7 @@ namespace CRM.Booking.ViewModel {
 
         private async Task LoadBookingRelatedData(long pBookingRid) {
             GetVoucherByBookingRidRp _voucherRp = null;
-            GetRoomBookingDetailsRp _roomBookingRp = null;
+            GetBookingRoomByBookingRidRp _roomBookingRp = null;
             GetPassengerByBookingRidRp _passengerRp = null;
 
             await Task.Factory.StartNew(() => {
@@ -805,16 +805,16 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private GetRoomBookingDetailsRp LoadRoomBookingData(long pRoomBookingRid) {
-            var _rt = new GetRoomBookingDetailsRt() {
-                pRoomBookingRID = pRoomBookingRid,
+        private GetBookingRoomByBookingRidRp LoadRoomBookingData(long pRoomBookingRid) {
+            var _rt = new GetBookingRoomByBookingRidRt() {
+                pBookingRoomRid = pRoomBookingRid,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return pRoomBookingRid <= 0 ? null : __repository.GetRoomBookingDetails(_rt);
+            return pRoomBookingRid <= 0 ? null : __repository.GetBookingRoomByBookingRid(_rt);
         }
 
-        private void LoadRoomBookingDataCallback(GetRoomBookingDetailsRp _rp) {
+        private void LoadRoomBookingDataCallback(GetBookingRoomByBookingRidRp _rp) {
             if (_rp?.wLst?.Length > 0) {
                 var _roomBookingResult = _rp.wLst.First();
                 UcAdditionalExpensesDtlVM.IsShowRoomBookingRelatedSection = true;
@@ -1243,7 +1243,7 @@ namespace CRM.Booking.ViewModel {
 
                     // 房間Open可能修改了房間資料，此處需要更新一次（例如：入住日期、退房日期）
                     if (pParentBookingType == "ROOM") {
-                        var _rp = await Task.Factory.StartNew(() => this.LoadRoomBookingData(pRelatedBookingRid));
+                        var _rp = await Task.Run(() => this.LoadRoomBookingData(pRelatedBookingRid));
                         this.LoadRoomBookingDataCallback(_rp);
                     }
                 }
@@ -2106,16 +2106,16 @@ namespace CRM.Booking.ViewModel {
             }
             //餐廳
             if (UcAdditionalExpensesDtlVM.RestaurantOption == null) {
-                Provider.RestaurantOptionProvider _restauranOptionLst = UcAdditionalExpensesDtlVM.RestaurantOptionProvider;
-                if (!string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.RestaurantName) && _restauranOptionLst.RestaurantTypeLst != null) {
-                    if (!_restauranOptionLst.RestaurantTypeLst.Where(w => w.Title == UcAdditionalExpensesDtlVM.RestaurantName).Any()) {
+                var _restauranOptionLst = UcAdditionalExpensesDtlVM.RestaurantSettingsLst;
+                if (!string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.RestaurantName) && _restauranOptionLst != null) {
+                    if (!_restauranOptionLst.Where(w => w.Title == UcAdditionalExpensesDtlVM.RestaurantName).Any()) {
                         UcAdditionalExpensesDtlVM.RestaurantName = string.Empty;
                         ShowMessage(DialogType.Warning, Lang.msgRestaurantNameError);
                         return false;
                     } else {
-                        UcAdditionalExpensesDtlVM.RestaurantOption = _restauranOptionLst.RestaurantTypeLst.Where(dl => dl.Title == UcAdditionalExpensesDtlVM.RestaurantName).FirstOrDefault();
+                        UcAdditionalExpensesDtlVM.RestaurantOption = _restauranOptionLst.Where(dl => dl.Title == UcAdditionalExpensesDtlVM.RestaurantName).FirstOrDefault();
                     }
-                } else if (!string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.RestaurantName) && (_restauranOptionLst.RestaurantTypeLst == null)) {
+                } else if (!string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.RestaurantName) && (_restauranOptionLst == null)) {
                     UcAdditionalExpensesDtlVM.RestaurantName = string.Empty;
                     ShowMessage(DialogType.Warning, Lang.msgRestaurantNameError);
                     return false;
@@ -2123,16 +2123,16 @@ namespace CRM.Booking.ViewModel {
             }
             //spa
             if (UcAdditionalExpensesDtlVM.SpaOption == null) {
-                Provider.SpaOptionProvider _spaTypeList = UcAdditionalExpensesDtlVM.SpaOptionProvider;
-                if (!string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.SpaName) && _spaTypeList.SpaTypeList != null) {
-                    if (!_spaTypeList.SpaTypeList.Where(w => w.Title == UcAdditionalExpensesDtlVM.SpaName).Any()) {
+                var _spaTypeList = UcAdditionalExpensesDtlVM.SpaLst;
+                if (!string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.SpaName) && _spaTypeList != null) {
+                    if (!_spaTypeList.Where(w => w.Title == UcAdditionalExpensesDtlVM.SpaName).Any()) {
                         UcAdditionalExpensesDtlVM.SpaName = string.Empty;
                         ShowMessage(DialogType.Warning, Lang.msgSpaError);
                         return false;
                     } else {
-                        UcAdditionalExpensesDtlVM.SpaOption = _spaTypeList.SpaTypeList.Where(dl => dl.Title == UcAdditionalExpensesDtlVM.SpaName).FirstOrDefault();
+                        UcAdditionalExpensesDtlVM.SpaOption = _spaTypeList.Where(dl => dl.Title == UcAdditionalExpensesDtlVM.SpaName).FirstOrDefault();
                     }
-                } else if (!string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.SpaName) && (_spaTypeList.SpaTypeList == null)) {
+                } else if (!string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.SpaName) && (_spaTypeList == null)) {
                     UcAdditionalExpensesDtlVM.SpaName = string.Empty;
                     ShowMessage(DialogType.Warning, Lang.msgSpaError);
                     return false;

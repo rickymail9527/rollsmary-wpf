@@ -3,29 +3,29 @@
 namespace RollsMary.Data.DataContext.MarketingContext {
     public partial class GetMDAgentFollowMovementDtlResult {
 
-        private string _wActionCode = "";
+        //private string _wActionCode = "";
 
-        [DataMember]
-        public string wActionCode {
-            get { return _wActionCode; }
-            set { _wActionCode = value; }
-        }
+        //[DataMember]
+        //public string wActionCode {
+        //    get { return _wActionCode; }
+        //    set { _wActionCode = value; }
+        //}
 
-        private string _wActionDesc = "";
+        //private string _wActionDesc = "";
 
-        [DataMember]
-        public string wActionDesc {
-            get { return _wActionDesc; }
-            set { _wActionDesc = value; }
-        }
+        //[DataMember]
+        //public string wActionDesc {
+        //    get { return _wActionDesc; }
+        //    set { _wActionDesc = value; }
+        //}
 
-        private string _wActionRemark = "";
+        //private string _wActionRemark = "";
 
-        [DataMember]
-        public string wActionRemark {
-            get { return _wActionRemark; }
-            set { _wActionRemark = value; }
-        }
+        //[DataMember]
+        //public string wActionRemark {
+        //    get { return _wActionRemark; }
+        //    set { _wActionRemark = value; }
+        //}
 
         private string _wImportTeamName = "";
 
@@ -43,5 +43,12 @@ namespace RollsMary.Data.DataContext.MarketingContext {
             set { _wImportUsrId = value; }
         }
 
+        //private string _wType = "";
+
+        //[DataMember]
+        //public string wType {
+        //    get { return _wType; }
+        //    set { _wType = value; }
+        //}
     }
 }

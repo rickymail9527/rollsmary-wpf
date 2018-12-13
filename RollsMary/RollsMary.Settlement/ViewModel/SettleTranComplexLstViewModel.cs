@@ -1298,7 +1298,7 @@ namespace RollsMary.Settlement.ViewModel {
                         }
                         //------------------------------------------------------------------------
                         // Commission <=0 and not 外線
-                        if (_data.wRealCommissionCutoffHKD <= 0 && (_data.wRealCommissionCutoffHKD ?? 0) <= 0 && LoginInfo.wLineGrp == "") {
+                        if ((_data.wRealCommissionCutoffHKD ?? 0) <= 0 && (_data.wRewardsHKD ?? 0) <= 0 && LoginInfo.wLineGrp == "") {
                             _data.wPrintVisibility = Visibility.Collapsed;
                             _data.wCancelVisibility = Visibility.Collapsed;
                         }

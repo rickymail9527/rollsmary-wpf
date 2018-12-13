@@ -11,13 +11,13 @@ namespace IM.Data.Infos {
         //private string imConnectionString = Data.Properties.Settings.Default.CRM_IMConnectionString;
 
 
-        public ofMessageArchive GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt, ref string pMsg) {
-            ofMessageArchive _rtn;
+        public List<ofMessageArchive> GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt, ref string pMsg) {
+            List<ofMessageArchive> _rtn;
 
             try {
                 using (IM_ServerDataContext _dc = new IM_ServerDataContext()) {
                     //_dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.ofMessageArchives.Where(x => x.toJID == pRt.pRoomId).OrderByDescending(x => x.sentDate).FirstOrDefault();
+                    _rtn = _dc.ofMessageArchives.Where(x => x.toJID == pRt.pRoomId).OrderByDescending(x => x.sentDate).Take(3).ToList();
                 }
                 pMsg = "OK";
                 return _rtn;

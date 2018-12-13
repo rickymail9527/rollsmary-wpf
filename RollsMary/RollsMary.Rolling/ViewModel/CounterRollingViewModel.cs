@@ -3266,7 +3266,7 @@ namespace RollsMary.Rolling.ViewModel {
             } else {
                 richTextData += Lang.wRolling_10K + ": " + Func.GetValueByBase(RollTranDtl.wRolling).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
             }
-            richTextData += Lang.wDailyBal + ": " + Func.GetValueByBase(RollTranDtl.wCageDailyBal).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
+            //richTextData += Lang.wDailyBal + ": " + Func.GetValueByBase(RollTranDtl.wCageDailyBal).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
             richTextData += Lang.wGame10K + ": " + Func.GetValueByBase(RollTranDtl.wRollTranRolling).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
             FlowDocument myFlowDoc = new FlowDocument();
 
@@ -3618,6 +3618,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wNationality = SysInfo.CountryDtlModel.Where(m => m.wCountryCode == UcAgentVM.AgentData.wNationality).Select(s => s.wCName).FirstOrDefault() ?? "",
                     wProvince = AgentExtResult.wProvinceDesc,
                     wCity = AgentExtResult.wCityDesc,
+                    wCounty = AgentExtResult.wCountyDesc,
                     wNickName = "",
                     wMDBossPhoto = "",
                     wEmail = "",
@@ -3635,6 +3636,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wNationality = SysInfo.CountryDtlModel.Where(m => m.wCountryCode == UcAgentVM.AgentData.wNationality).Select(s => s.wCName).FirstOrDefault() ?? "",
                     wProvince = UcNationVM.wProvinceName,
                     wCity = UcNationVM.wCityName,
+                    wCounty = UcNationVM.wCountyName,
                     wNickName = "",
                     wMDBossPhoto = "",
                     wEmail = "",

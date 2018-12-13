@@ -12,7 +12,7 @@ namespace CRM.Data.RequestModels.Booking {
         public SetBookingResult pBookingResult { get; set; }
 
         [DataMember]
-        public GetCheckInServiceResult pBookingCheckInServiceResult { get; set; }
+        public GetBookingCheckInServiceResult pBookingCheckInServiceResult { get; set; }
 
         [DataMember]
         public SetTicketCollectionResult pTicketCollectionResult { get; set; }

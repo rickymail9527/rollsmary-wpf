@@ -8,7 +8,6 @@
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:providers="clr-namespace:CRM.Booking.Provider"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share">
     <DockPanel>
@@ -104,7 +103,7 @@
                         </Setter.Value>
                     </Setter>
                 </Style>
-                <providers:PersonTraveIssueAtSuggestionProvider x:Key="PersonTraveIssueAtSuggestionProvider" />
+                
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -165,7 +164,7 @@
                                 <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
                                     <TextBlock Width="200" Style="{StaticResource LabelStyle}">
                                         <Run Text="{x:Static lang:Lang.wIssueAt}" />
-                                        <Run Foreground="Red" Text="*" />
+                                        <Run Foreground="Red" Text=" " />
                                     </TextBlock>
                                     <!--<ComboBox
                                         Width="250"
@@ -182,7 +181,7 @@
                                         DisplayMember="Title"
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
-                                        Provider="{StaticResource ResourceKey=PersonTraveIssueAtSuggestionProvider}"
+                                        Provider="{Binding PersonTraveIssueAt, Mode=OneWay, Converter={OptionSuggestionProvider}}"
                                         Text="{Binding IssueAtName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>

@@ -38,6 +38,8 @@ namespace RollsMary.Share.Models.SMS {
         [DataMember]
         public string wTableName { get; set; }
         [DataMember]
+        public int? wSeatID { get; set; }
+        [DataMember]
         public string wRefNo { get; set; }
         [DataMember]
         public string wCustCName { get; set; }

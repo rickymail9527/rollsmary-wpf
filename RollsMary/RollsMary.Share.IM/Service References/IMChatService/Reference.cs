@@ -708,6 +708,13 @@ namespace RollsMary.Share.IM.IMChatService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.CollectionDataContractAttribute(Name="ArrayOfOfMessageArchive", Namespace="http://tempuri.org/", ItemName="ofMessageArchive")]
+    [System.SerializableAttribute()]
+    public class ArrayOfOfMessageArchive : System.Collections.Generic.List<RollsMary.Share.IM.IMChatService.ofMessageArchive> {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ofMessageArchive", Namespace="http://tempuri.org/")]
     [System.SerializableAttribute()]
     public partial class ofMessageArchive : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -878,13 +885,6 @@ namespace RollsMary.Share.IM.IMChatService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.CollectionDataContractAttribute(Name="ArrayOfOfMessageArchive", Namespace="http://tempuri.org/", ItemName="ofMessageArchive")]
-    [System.SerializableAttribute()]
-    public class ArrayOfOfMessageArchive : System.Collections.Generic.List<RollsMary.Share.IM.IMChatService.ofMessageArchive> {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.CollectionDataContractAttribute(Name="ArrayOfString", Namespace="http://tempuri.org/", ItemName="string")]
     [System.SerializableAttribute()]
     public class ArrayOfString : System.Collections.Generic.List<string> {
@@ -1007,7 +1007,7 @@ namespace RollsMary.Share.IM.IMChatService {
     public partial class GetLastMessageInChatRoomResponseBody {
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=0)]
-        public RollsMary.Share.IM.IMChatService.ofMessageArchive GetLastMessageInChatRoomResult;
+        public RollsMary.Share.IM.IMChatService.ArrayOfOfMessageArchive GetLastMessageInChatRoomResult;
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=1)]
         public string pMsg;
@@ -1015,7 +1015,7 @@ namespace RollsMary.Share.IM.IMChatService {
         public GetLastMessageInChatRoomResponseBody() {
         }
         
-        public GetLastMessageInChatRoomResponseBody(RollsMary.Share.IM.IMChatService.ofMessageArchive GetLastMessageInChatRoomResult, string pMsg) {
+        public GetLastMessageInChatRoomResponseBody(RollsMary.Share.IM.IMChatService.ArrayOfOfMessageArchive GetLastMessageInChatRoomResult, string pMsg) {
             this.GetLastMessageInChatRoomResult = GetLastMessageInChatRoomResult;
             this.pMsg = pMsg;
         }
@@ -1617,7 +1617,7 @@ namespace RollsMary.Share.IM.IMChatService {
             return base.Channel.GetLastMessageInChatRoom(request);
         }
         
-        public RollsMary.Share.IM.IMChatService.ofMessageArchive GetLastMessageInChatRoom(RollsMary.Share.IM.IMChatService.GetLastMessageInChatRoomRt pRt, ref string pMsg) {
+        public RollsMary.Share.IM.IMChatService.ArrayOfOfMessageArchive GetLastMessageInChatRoom(RollsMary.Share.IM.IMChatService.GetLastMessageInChatRoomRt pRt, ref string pMsg) {
             RollsMary.Share.IM.IMChatService.GetLastMessageInChatRoomRequest inValue = new RollsMary.Share.IM.IMChatService.GetLastMessageInChatRoomRequest();
             inValue.Body = new RollsMary.Share.IM.IMChatService.GetLastMessageInChatRoomRequestBody();
             inValue.Body.pRt = pRt;

@@ -122,14 +122,21 @@
     </Compile>
     <Compile Include="CRM\Converter\ChineseCalendarFormatExtension.cs" />
     <Compile Include="CRM\Converter\ComparisonExtension.cs" />
+    <Compile Include="CRM\Converter\InExtension.cs" />
     <Compile Include="CRM\Converter\DateTimeFormatExtension.cs" />
+    <Compile Include="CRM\Converter\DigitalValidatorExtension.cs" />
     <Compile Include="CRM\Converter\GetTypeExtension.cs" />
+    <Compile Include="CRM\Converter\NotInExtension.cs" />
     <Compile Include="CRM\Converter\OptionSuggestionProviderExtension.cs" />
     <Compile Include="CRM\Converter\TimeSpanFormatExtension.cs" />
+    <Compile Include="CRM\Converter\ValueSelectorExtension.cs" />
     <Compile Include="CRM\Converter\ValueToVisibilityExtension.cs" />
-    <Compile Include="CRM\Helper\BorderClip.cs" />
+    <Compile Include="CRM\Helper\BorderProxy.cs" />
     <Compile Include="CRM\Helper\CallActionMethod.cs" />
+    <Compile Include="CRM\Helper\ImageUtil.cs" />
+    <Compile Include="CRM\Helper\PopupProxy.cs" />
     <Compile Include="CRM\Helper\RoutedEventHandledAction.cs" />
+    <Compile Include="CRM\Helper\ScrollViewerProxy.cs" />
     <Compile Include="CRM\Helper\TextBoxProxy.cs" />
     <Compile Include="CRM\Helper\Toggle.cs" />
     <Compile Include="CRM\Helper\Visual.cs" />
@@ -162,8 +169,11 @@
     <Compile Include="Global\OptionLst\InTouchIdentityOptList.cs" />
     <Compile Include="Global\OptionLst\IVRSourceCurrCodeOptLst.cs" />
     <Compile Include="Global\OptionLst\KPIDevelopmentRateLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDAgentFollowAssignTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDPeriodFollowOptLst.cs" />
     <Compile Include="Global\OptionLst\PaymentMethodOptLst.cs" />
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
+    <Compile Include="Global\OptionLst\RemittanceMoneyChangerLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
     <Compile Include="Global\OptionLst\TipsTranOptLst.cs" />
     <Compile Include="Global\OptionLst\ActiveStatusForMLookUpLst.cs" />
@@ -813,6 +823,7 @@
     <Compile Include="Helper\WebApiRpMsg.cs" />
     <Compile Include="Helper\XmlUtil.cs" />
     <Compile Include="Models\AgentAccountTypeOption.cs" />
+    <Compile Include="Models\AgentFollowImportV2Model.cs" />
     <Compile Include="Models\AgentFollowImportModel.cs" />
     <Compile Include="Models\AgentIdentifyUpdateModel.cs" />
     <Compile Include="Models\BPlayModel.cs" />
@@ -975,6 +986,7 @@
     <Compile Include="Models\SMS\SMSTelebetWalletAgentAssignPointModel.cs" />
     <Compile Include="Models\SMS\SMSTelebetWalletCustFundOutModel.cs" />
     <Compile Include="Models\SMS\SMSTransferCentreModel.cs" />
+    <Compile Include="Models\SMS\SMSRollTranExpiredHoldModel.cs" />
     <Compile Include="Models\SMS\SMSWinLossTripModel.cs" />
     <Compile Include="Models\SqlParamModel.cs" />
     <Compile Include="Models\LocationCodeToTitleModel.cs" />

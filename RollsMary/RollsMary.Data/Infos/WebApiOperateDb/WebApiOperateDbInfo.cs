@@ -632,11 +632,11 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
             List<OpFaceModel> _result = GetDetectFace(_rt, ref _code, ref pMsg);
             if (_result != null && _result.Count() > 0) {
                 SetOperateTranFace(pRt.RefNo, _result, ref pMsg);
-                if (string.IsNullOrEmpty(pMsg)|| pMsg=="OK") {
+                if (string.IsNullOrEmpty(pMsg) || pMsg == "OK") {
                     return true;
                 }
             } else {
-                pMsg = "圖片識別不出"+ pMsg;
+                pMsg = "圖片識別不出" + pMsg;
             }
 
             return false;
@@ -909,13 +909,12 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
                 using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = XElement.Parse(pRt.pXMLStr);
-                    _rtn = _dc.OPAPI_SetOperateTableHis(pXML,pRt.bMainCompNo,0,pRt.bNonceToken,'N',ref pErrCode,ref pMsg).FirstOrDefault();
+                    _rtn = _dc.OPAPI_SetOperateTableHis(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).FirstOrDefault();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
                 }
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -931,8 +930,7 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
                 }
                 pMsg = "OK";
                 return _return;
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -951,6 +949,23 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("OPDB_GetValue_GetOpTeleBetMonitoringSMS", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void OPDB_SetOpTeleBetMonitoringTableInfo(OPDB_SetOpTeleBetMonitoringTableInfoRt pRt, ref string pMsg) {
+            int? pErrCode = 0;
+            try {
+                using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.OPDB_SetOpTeleBetMonitoringTableInfo(pRt.pOpRefNo, pRt.pTableName, pRt.pSeatID, 0, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OPDB_SetOpTeleBetMonitoringTableInfo", _ex);
                 throw new Exception(_ex.Message);
             }
         }

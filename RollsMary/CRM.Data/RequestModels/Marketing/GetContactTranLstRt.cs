@@ -18,6 +18,8 @@ namespace CRM.Data.RequestModels.Marketing {
         public string pUpdBy { get; set; } = "";
         [DataMember]
         public string pAgentCodeIn { get; set; } = "";
+        [DataMember]
+        public long pUsrRid { get; set; } = 0;
 
     }
 }

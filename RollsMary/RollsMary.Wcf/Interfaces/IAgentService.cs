@@ -1179,5 +1179,15 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetApiGoogleTranslate")]
         SetApiGoogleTranslateRp SetApiGoogleTranslate(SetApiGoogleTranslateRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRemittanceTranList")]
+        GetRemittanceTranListRp GetRemittanceTranList(GetRemittanceTranListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRemittanceLabel")]
+        GetRemittanceLabelRp GetRemittanceLabel(Data.RequestModels.GetByAgentCodeIn pRt);
     }
 }

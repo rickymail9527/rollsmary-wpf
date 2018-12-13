@@ -186,36 +186,14 @@ namespace CRM.Booking.ViewModel {
         #endregion
 
         #region Event Funtion
-        public async void ShowRelatedBooking() {
-            __debitCounterRidXMLKeys = new List<MultipleSelection<long>>();
-            __bookingStatusXMLKeys = new List<MultipleSelection<string>>();
-            var _rt = new GetRoomBookingLstRt() {
-                pDebitCounterRidXML = __debitCounterRidXMLKeys.ToArray(),
-                pRoomBookingRID = HotelDailyCheckInResultData.wRoomBookingRid,
-                pCounterRid = LoginInfo.wServiceCounterRid,
-                pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                bLangCd = LoginInfo.wUsrSysLang,
-                bPageNum = 1,
-                bPageSize = 20,
-                bIp = LoginInfo.wCurrentIp
+        public void ShowRelatedBooking() {
+            // 只需要傳eBookingRoom.RowID就可以打開房間訂單，不需要去Load一次房間訂單來Set bData
+            ModelBase _param = new ModelBase() {
+                bRowID = HotelDailyCheckInResultData.wRoomBookingRid,
+                bActionType = ActionType.UPDATE,
+                bFunctionCd = ViewModelCode.ROOMBOOKINGDETAILS
             };
-
-            try {
-                var _rp = await Task.Factory.StartNew(() => __repository.GetRoomBookingLst(_rt));
-                if (_rp?.msg == "OK") {
-                    if (_rp.wLst?.Length > 0) {
-                        var result = _rp.wLst.FirstOrDefault();
-                        ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.ROOMBOOKINGDETAILS };
-                        CreatePopup(typeof(RoomBookingDtlView), "", _param, true, ActionType.UPDATE);
-                    } else {
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                    }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            }
+            CreatePopup(typeof(RoomBookingDtlView), string.Empty, _param, true, ActionType.UPDATE);
         }
         #endregion
 

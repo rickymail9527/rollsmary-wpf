@@ -10,58 +10,51 @@
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:providers="clr-namespace:CRM.Booking.Provider"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
     Width="1200"
     MaxWidth="1200">
     <local:BaseCore.Resources>
-        <ResourceDictionary>
-            <uc:UcBusyCtrl x:Key="BusyCtrl" />
-            <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
-            <providers:RegionSuggestionProvider x:Key="RegionSuggestionProvider" />
-            <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-            <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-            <DataTemplate x:Key="AutoTemplate">
-                <Grid>
-                    <TextBlock Text="{Binding Path=Title}" />
-                </Grid>
-            </DataTemplate>
-            <Style x:Key="LabelStyle" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="16" />
-                <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
-                <Setter Property="Padding" Value="5" />
-                <Setter Property="TextAlignment" Value="Right" />
-                <Setter Property="TextWrapping" Value="Wrap" />
-                <Setter Property="VerticalAlignment" Value="Center" />
-                <Setter Property="Width" Value="160" />
-            </Style>
-        </ResourceDictionary>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+
+        <OptionSuggestionProvider x:Key="OptionSuggestionProvider" />
+        <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
+        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+
+        <DataTemplate x:Key="AutoTemplate">
+            <TextBlock Text="{Binding Path=Title}" />
+        </DataTemplate>
+
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+            <Setter Property="Padding" Value="5" />
+            <Setter Property="TextAlignment" Value="Right" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Width" Value="160" />
+        </Style>
     </local:BaseCore.Resources>
 
     <AdornerDecorator>
-        <Border
-            Padding="10"
-            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+        <Border Padding="10" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
             <DockPanel>
-                <TextBlock Padding="0,0,20,0" DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.wHotelRequest}" />
+                <TextBlock
+                    Padding="0,0,20,0"
+                    DockPanel.Dock="Top"
+                    Style="{StaticResource TextStyle_ModuleHeader}"
+                    Text="{x:Static lang:Lang.wHotelRequest}" />
                 <DockPanel>
                     <StackPanel Margin="0,10,0,0" DockPanel.Dock="Top">
                         <DockPanel>
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wStatus}" />
-                                <TextBlock
-                                    Margin="5,0,0,0"
-                                    Style="{StaticResource TextStyle_Data}"
-                                    Text="{Binding Status, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HOTEL_BOOKING_STATUS'}" />
+                                <TextBlock Margin="5,0,0,0" Style="{StaticResource TextStyle_Data}" Text="{Binding Status, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HOTEL_BOOKING_STATUS'}" />
                             </StackPanel>
                             <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wRequestRefNo}" />
-                                <TextBlock
-                                    Margin="10,0,0,0"
-                                    Style="{StaticResource TextStyle_Data}"
-                                    Text="{Binding RequestNumber}" />
+                                <TextBlock Margin="10,0,0,0" Style="{StaticResource TextStyle_Data}" Text="{Binding RequestNumber}" />
                                 <TextBlock
                                     Margin="10,0,0,0"
                                     Foreground="Red"
@@ -75,10 +68,7 @@
                             <DockPanel Margin="0,0,10,10" DockPanel.Dock="Top">
                                 <StackPanel>
                                     <StackPanel>
-                                        <TextBlock
-                                            FontWeight="Bold"
-                                            Style="{StaticResource TextStyle_Data}"
-                                            Text="{x:Static lang:Lang.wCreateDate}" />
+                                        <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wCreateDate}" />
                                         <Border
                                             Width="auto"
                                             Margin="0,5,0,0"
@@ -88,20 +78,14 @@
                                     <StackPanel>
                                         <UniformGrid Columns="2" Rows="1">
                                             <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" />
-                                            <StackPanel
-                                                DockPanel.Dock="Right"
-                                                Orientation="Vertical"
-                                                Visibility="{Binding IsCancelVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <StackPanel DockPanel.Dock="Right" Orientation="Vertical" Visibility="{Binding IsCancelVisible, Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <StackPanel IsEnabled="False" Orientation="Horizontal">
                                                     <TextBlock
                                                         Width="64"
                                                         Style="{StaticResource LabelStyle}"
                                                         Text="{x:Static lang:Lang.CancelDate}"
                                                         Visibility="Visible" />
-                                                    <DatePicker
-                                                        Width="220"
-                                                        SelectedDate="{Binding wCancelDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
-                                                        Style="{StaticResource DatePickerStyle}" />
+                                                    <DatePicker Width="220" SelectedDate="{Binding wCancelDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Style="{StaticResource DatePickerStyle}" />
                                                 </StackPanel>
                                                 <StackPanel IsEnabled="False" Orientation="Horizontal">
                                                     <TextBlock
@@ -121,16 +105,10 @@
                                                     IsEnabled="False"
                                                     Orientation="Horizontal"
                                                     Visibility="{Binding IsOtherReasonVisible, Converter={StaticResource BoolToVisibilityConverter}}">
-                                                    <TextBlock
-                                                        Width="64"
-                                                        Style="{StaticResource LabelStyle}"
-                                                        Text="{x:Static lang:Lang.wOtherReason}">
+                                                    <TextBlock Width="64" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOtherReason}">
                                                         <Run Foreground="Red" Text="*" />
                                                     </TextBlock>
-                                                    <TextBox
-                                                        Width="220"
-                                                        Style="{StaticResource TextBoxStyle}"
-                                                        Text="{Binding wOtherReason}" />
+                                                    <TextBox Width="220" Style="{StaticResource TextBoxStyle}" Text="{Binding wOtherReason}" />
                                                 </StackPanel>
                                             </StackPanel>
                                         </UniformGrid>
@@ -144,10 +122,7 @@
                     <DockPanel DockPanel.Dock="Top">
                         <StackPanel Margin="0,10,0,0">
                             <StackPanel>
-                                <TextBlock
-                                    FontWeight="Bold"
-                                    Style="{StaticResource TextStyle_Data}"
-                                    Text="{x:Static lang:Lang.wRequestDetails}" />
+                                <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wRequestDetails}" />
                                 <Border
                                     Width="auto"
                                     Margin="0,5,0,0"
@@ -168,19 +143,10 @@
                                         CharacterCasing="Upper"
                                         DisplayMember="Title"
                                         IsEnabled="{Binding IsEnableRequestDetails}"
-                                        ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                                        MaxLength="50"
-                                        Provider="{StaticResource ResourceKey=RegionSuggestionProvider}"
                                         Text="{Binding RegionName, Mode=TwoWay}"
-                                        Watermark="">
-                                        <editors:AutoCompleteTextBox.SelectedItem>
-                                            <Binding
-                                                Mode="TwoWay"
-                                                Path="SelectedRegion"
-                                                UpdateSourceTrigger="PropertyChanged"
-                                                ValidatesOnDataErrors="True" />
-                                        </editors:AutoCompleteTextBox.SelectedItem>
-                                    </editors:AutoCompleteTextBox>
+                                        ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                        Provider="{Binding RegionLst, Mode=OneWay, Converter={StaticResource OptionSuggestionProvider}}"
+                                        SelectedItem="{Binding SelectedRegion, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSelectRoom}" />
                                     <CheckBox
                                         Margin="5,0,200,0"
@@ -291,20 +257,11 @@
                                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                     MaxLength="50"
                                                     ParamIn="{Binding Region}"
-                                                    Provider="{Binding HotelSuggestionProvider, Mode=OneWay, IsAsync=True}"
-                                                    Text="{Binding HotelText, Mode=TwoWay}">
-                                                    <editors:AutoCompleteTextBox.SelectedItem>
-                                                        <Binding
-                                                            Mode="TwoWay"
-                                                            Path="HotelName"
-                                                            UpdateSourceTrigger="PropertyChanged"
-                                                            ValidatesOnDataErrors="True" />
-                                                    </editors:AutoCompleteTextBox.SelectedItem>
+                                                    Text="{Binding HotelText, Mode=TwoWay}"
+                                                    Provider="{Binding HotelLst, Mode=OneWay, Converter={OptionSuggestionProvider IgnoreParamIn=False}}"
+                                                    SelectedItem="{Binding HotelName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}">
                                                     <editors:AutoCompleteTextBox.LoadingContent>
-                                                        <TextBlock
-                                                            Margin="5"
-                                                            FontSize="14"
-                                                            Text="Loading..." />
+                                                        <TextBlock Margin="5" FontSize="14" Text="Loading..." />
                                                     </editors:AutoCompleteTextBox.LoadingContent>
                                                 </editors:AutoCompleteTextBox>
                                                 <Button
@@ -441,10 +398,7 @@
                                                                 <GridViewColumn Width="80" Header="{x:Static lang:Lang.wPriority}">
                                                                     <GridViewColumn.CellTemplate>
                                                                         <DataTemplate>
-                                                                            <TextBox
-                                                                                Width="80"
-                                                                                Style="{StaticResource TextBoxStyle}"
-                                                                                Text="{Binding wPriority, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                                                            <TextBox Width="80" Style="{StaticResource TextBoxStyle}" Text="{Binding wPriority, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                                                         </DataTemplate>
                                                                     </GridViewColumn.CellTemplate>
                                                                 </GridViewColumn>
@@ -460,20 +414,11 @@
                         </StackPanel>
                     </DockPanel>
 
-                    <DockPanel
-                        Margin="0,10,0,0"
-                        DockPanel.Dock="Top"
-                        IsEnabled="{Binding IsEnableBookingDetails}">
+                    <DockPanel Margin="0,10,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsEnableBookingDetails}">
                         <DockPanel DockPanel.Dock="Top">
-                            <StackPanel
-                                Margin="0,0,10,0"
-                                DockPanel.Dock="Right"
-                                Orientation="Horizontal">
+                            <StackPanel Margin="0,0,10,0" DockPanel.Dock="Right" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRoomAssigned}" />
-                                <TextBlock
-                                    Style="{StaticResource TextStyle_Data}"
-                                    Text="{Binding RoomAssigned}"
-                                    TextAlignment="Left" />
+                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding RoomAssigned}" TextAlignment="Left" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock

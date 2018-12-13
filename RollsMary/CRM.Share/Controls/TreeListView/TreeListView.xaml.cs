@@ -21,7 +21,7 @@
 
         public TreeListView() {
             this.View?.Clear();
-            this.Unloaded += (sender, e) => this.View?.Clear();
+            this.Unloaded += (sender, e) => this.View = null; // 此處不能用Clear（依賴屬性、引用類型）
         }
 
         protected override DependencyObject GetContainerForItemOverride() {

@@ -1,6 +1,5 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Helper;
-using CRM.Booking.Provider;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Model;
@@ -219,34 +218,16 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => DiningAreaLst, ref __diningAreaLst, value); }
         }
 
-        private RestaurantSuggestionProvider __restaurantSuggestionProvider;
-        public RestaurantSuggestionProvider RestaurantSuggestionProvider {
-            get { return __restaurantSuggestionProvider; }
-            private set { Set(() => RestaurantSuggestionProvider, ref __restaurantSuggestionProvider, value); }
-        }
-
         private ObservableCollection<Option> __restaurantLst;
         public ObservableCollection<Option> RestaurantLst {
             get { return __restaurantLst; }
-            set {
-                Set(() => RestaurantLst, ref __restaurantLst, value);
-                this.RestaurantSuggestionProvider = new RestaurantSuggestionProvider(value?.Where(item => item.IsEnabled));
-            }
-        }
-
-        private RestaurantSupplierSuggestionProvider __supplierSuggestionProvider;
-        public RestaurantSupplierSuggestionProvider SupplierSuggestionProvider {
-            get { return __supplierSuggestionProvider; }
-            private set { Set(() => SupplierSuggestionProvider, ref __supplierSuggestionProvider, value); }
+            set { Set(() => RestaurantLst, ref __restaurantLst, value); }
         }
 
         private ObservableCollection<Option> __travelAgencyLst;
         public ObservableCollection<Option> TravelAgencyLst {
             get { return __travelAgencyLst; }
-            set {
-                Set(() => TravelAgencyLst, ref __travelAgencyLst, value);
-                this.SupplierSuggestionProvider = new RestaurantSupplierSuggestionProvider(value?.Where(item => item.IsEnabled));
-            }
+            set { Set(() => TravelAgencyLst, ref __travelAgencyLst, value); }
         }
 
         private ObservableCollection<Option> __currencyLst;

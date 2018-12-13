@@ -4,17 +4,12 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-    xmlns:sdk="clr-namespace:RollsMary.Share.CRM.Controls;assembly=RollsMary.Share"
-    d:DesignHeight="700"
-    d:DesignWidth="1280"
-    mc:Ignorable="d">
+    xmlns:sdk="clr-namespace:RollsMary.Share.CRM.Controls;assembly=RollsMary.Share">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -367,10 +362,20 @@
                 <TextBlock
                     FontWeight="Bold"
                     FontSize="16"
-                    Foreground="{StaticResource Faded_Black_FF3A3F4B}"
-                    VerticalAlignment="Center">
-                    <Run Text="{Binding SelectedHotel.Title, Mode=OneWay}" />
-                    <Run Text="{Binding SelectedRoom.Title, Mode=OneWay, StringFormat={}({0})}" />
+                    VerticalAlignment="Center"
+                    Foreground="{StaticResource Faded_Black_FF3A3F4B}">
+                    <Run>
+                        <Run.Style>
+                            <Style TargetType="{x:Type Run}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Source={StaticResource ExpandProxy}, Path=Value}" Value="False">
+                                        <Setter Property="Text" Value="{Binding ElementName=Calendar, Path=SelectedDate, StringFormat={}{0:yyyy-MM}}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Run.Style>
+                    </Run>
+                    <Run Text="{Binding SelectedHotel.Title, Mode=OneWay}" /><Run Text="{Binding SelectedRoom.Title, Mode=OneWay}" />
                 </TextBlock>
             </StackPanel>
         </Grid>

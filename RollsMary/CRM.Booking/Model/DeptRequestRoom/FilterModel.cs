@@ -1,10 +1,8 @@
-﻿using CRM.Booking.Provider;
-using Microstar.Navigator.MvvmSharp;
+﻿using Microstar.Navigator.MvvmSharp;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
-using WpfControls.Editors;
 
 namespace CRM.Booking.Model {
     public class FilterModel : MvvmObserver {
@@ -93,18 +91,17 @@ namespace CRM.Booking.Model {
         private ObservableCollection<Option> __itemLst;
         public ObservableCollection<Option> ItemLst {
             get { return __itemLst; }
-            set {
-                this.SetValue(ref __itemLst, value);
-                this.ItemsProvider = new DeptRequestRoomOptionProvider(value);
-            }
+            set { this.SetValue(ref __itemLst, value); }
         }
         #endregion
 
-        #region AutoCompleteTextBox
-        private ISuggestionProvider __itemsProvider;
-        public ISuggestionProvider ItemsProvider {
-            get { return __itemsProvider; }
-            private set { this.SetValue(ref __itemsProvider, value); }
+        #region AutoCompletedTextBox
+        public event Action<FilterModel> LostKeyboardFocus;
+
+        private bool __isKeyVisible = true;
+        public bool IsKeyVisible {
+            get { return __isKeyVisible; }
+            set { this.SetValue(ref __isKeyVisible, value); }
         }
         #endregion
 
@@ -152,6 +149,8 @@ namespace CRM.Booking.Model {
                     this.SelectedItem = selectedItem;
                 }
             }
+
+            this.LostKeyboardFocus?.Invoke(this);
         }
 
         public void Clearup() {

@@ -347,6 +347,8 @@ namespace RollsMary.Data.Infos.SMS {
                         List<GetSMSAgentAuth_BOSSResult> _SMSAgentAuthBoss = new List<GetSMSAgentAuth_BOSSResult>();
                         List<GetAgentIdentityLstResult> _AgentIdentityLst = new List<GetAgentIdentityLstResult>();
                         List<GetSMSAgentIdentityLstResult> _SMSAgentIdentityLst = new List<GetSMSAgentIdentityLstResult>();
+                        List<GetSMSAgentRelation_DisplayResult> _agentRelationLst = new List<GetSMSAgentRelation_DisplayResult>();
+                        List<GetSMSAgentCreditLabelResult> _agentCreditLabelLst = new List<GetSMSAgentCreditLabelResult>();
                         string _custWrittenLang = "zh-TW";
                         string _telStr = "";
                         string _commStr = "";
@@ -1386,6 +1388,16 @@ namespace RollsMary.Data.Infos.SMS {
                                     } else
                                         return _rtnSMSList;
                                 }
+                                _agentRelationLst = _dc.GetSMSAgentRelation_Display(_SMSIOUResult.wAgentCodeIn, 'N').ToList();
+                                foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
+                                    _SMSIOUResult.wAgentRelateStr += (string.IsNullOrEmpty(_SMSIOUResult.wAgentRelateStr) ? "" : ", ") + agentRelation.wAgentCode_Display;
+                                }
+
+                                _agentCreditLabelLst = _dc.GetSMSAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
+                                foreach (GetSMSAgentCreditLabelResult agentCreditLabel in _agentCreditLabelLst) {
+                                    _SMSIOUResult.wCreditLabelStr += "<" + agentCreditLabel.wTitle + "> ";
+                                }
+
                                 _SMSIOUResult.wIOULst = _dc.GetSMSCentreIOUAmount(pRt.pGuid, _SMSIOUResult.wAgentCodeIn, "", "HOLD_STORE").Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSCentreIOUAmountModel>()).ToList();
                                 _AgentLevelLstList = _dc.GetAgentLevelLst_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
                                 _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(_SMSIOUResult.wCompNo, _SMSIOUResult.wIOUType, _SMSIOUResult.wType, _SMSIOUResult.wAgentCodeIn, _SMSIOUResult.wCurrCode.ToString(), _SMSIOUResult.wBPlayRefNo, _SMSIOUResult.wRemark, "").ToList();
@@ -1458,6 +1470,15 @@ namespace RollsMary.Data.Infos.SMS {
                                 if (pRt.wIsVoid == "Y") {
                                     _SMSIOUResult.wIsVoid = "Y";
 
+                                }
+                                _agentRelationLst = _dc.GetSMSAgentRelation_Display(_SMSIOUResult.wAgentCodeIn, 'N').ToList();
+                                foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
+                                    _SMSIOUResult.wAgentRelateStr += (string.IsNullOrEmpty(_SMSIOUResult.wAgentRelateStr) ? "" : ", ") + agentRelation.wAgentCode_Display;
+                                }
+
+                                _agentCreditLabelLst = _dc.GetSMSAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
+                                foreach (GetSMSAgentCreditLabelResult agentCreditLabel in _agentCreditLabelLst) {
+                                    _SMSIOUResult.wCreditLabelStr += "<" + agentCreditLabel.wTitle + "> ";
                                 }
 
                                 _SMSIOUResult.wIOULst = _dc.GetSMSCentreIOUAmount(pRt.pGuid, _SMSIOUResult.wAgentCodeIn, "", "HOLD_STORE").Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSCentreIOUAmountModel>()).ToList();
@@ -6328,11 +6349,11 @@ namespace RollsMary.Data.Infos.SMS {
                                     _agent = _dc.GetAgent_ByKey(_smsPurchaseDataSet.wAgentCodeIn).FirstOrDefault();
                                     _lang = !string.IsNullOrEmpty(pRt.bLang) ? pRt.bLang : LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
 
-                                    _smsEbolaTemplateType = TemplateType.SMS_CRM_PURCHASE_REMINDER;
                                     if (!string.IsNullOrWhiteSpace(_smsPurchaseDataSet.wTelephone))
                                         _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = _smsPurchaseDataSet.wTelephone });
                                     _smsEbolaKey = "SMS";
-                                    _smsTemplateType = pRt.pSMSType;
+                                    _smsEbolaTemplateType = TemplateType.SMS_CRM_PURCHASE_REMINDER;
+                                    _smsTemplateType = SMSTemplateType.SMS_CRM_PURCHASE_REMINDER;
                                     _smsRecipientType = RecipientType.AGENT;
                                     _smsDataObj = _smsPurchaseDataSet;
                                 }
@@ -6963,7 +6984,7 @@ namespace RollsMary.Data.Infos.SMS {
             GetSMSPurchase_ReminderResult _result = null;
             try {
                 using (CRMSMSDataContext _dc = new CRMSMSDataContext(crmDbConnectionString)) {
-                    _result = _dc.GetSMSPurchase_Reminder(pRt.pPurchaseRid, 0, pRt.pGuid).FirstOrDefault();
+                    _result = _dc.GetSMSPurchase_Reminder(pRt.pPurchaseRid, pRt.pGuid, pRt.pLangCd).FirstOrDefault();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetSMSPurchase_Reminder", _ex);

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace RollsMary.Share.IM.Service {
     public interface IIMChatRepository {
-        ofMessageArchive GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt);
+        List<ofMessageArchive> GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt);
 
         List<ofMessageArchive> GetMessageHistoryInChatRoom(GetMessageHistoryInChatRoomRt pRt);
 

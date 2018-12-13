@@ -1274,9 +1274,9 @@
                 <StackPanel Orientation="Horizontal" Visibility="{Binding VisFoodDrinkV2}">
                     <Grid Margin="5,5,5,0">
                         <Grid.RowDefinitions>
-                            <RowDefinition Height ="31.5"/>
-                            <RowDefinition Height ="32.5"/>
-                            <RowDefinition Height ="33"/>
+                            <RowDefinition Height="31.5" />
+                            <RowDefinition Height="32.5" />
+                            <RowDefinition Height="33" />
                             <RowDefinition />
                             <RowDefinition />
                             <RowDefinition />
@@ -1523,20 +1523,20 @@
 
                     <Grid Margin="5,5,5,0">
                         <Grid.RowDefinitions>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
                             <RowDefinition Height="0" />
                             <RowDefinition Height="0" />
                         </Grid.RowDefinitions>
@@ -2413,10 +2413,7 @@
                             Grid.Column="0"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -2424,10 +2421,7 @@
                             Grid.Column="1"
                             Style="{StaticResource Border_Top_Right}">
                             <DockPanel LastChildFill="False">
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -2435,10 +2429,7 @@
                             Grid.Column="2"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_HKD.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_HKD.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -2446,10 +2437,7 @@
                             Grid.Column="3"
                             Style="{StaticResource Border_Top_Right}">
                             <DockPanel LastChildFill="False">
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_CNY.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_CNY.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
 
@@ -3551,10 +3539,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_PHP.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_PHP.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -3564,10 +3549,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -3577,10 +3559,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -3589,10 +3568,7 @@
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_TWD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_TWD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
 
@@ -4542,10 +4518,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wAust_AUD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wAust_AUD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -4555,10 +4528,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wAust_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wAust_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -4568,10 +4538,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wAust_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wAust_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
 
@@ -5209,10 +5176,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wKorea_KRW.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wKorea_KRW.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -5222,10 +5186,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wKorea_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wKorea_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
 
@@ -5825,10 +5786,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -5838,10 +5796,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
 
@@ -6700,10 +6655,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wCambo_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wCambo_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -6713,10 +6665,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wCambo_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wCambo_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -6726,10 +6675,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wCambo_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wCambo_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
 

@@ -216,6 +216,66 @@ namespace CRM.Data.Infos.Report {
             return result.Item2;
         }
 
+        public byte[] GetStockMovementReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel("STOCKMOVEMENT", @params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetTaskSheetReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel("TASKSHEET", @params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetGiftReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel("GIFT", @params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetComplaintReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel("COMPLAINT", @params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetAdvicetReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel("ADVICE", @params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetPointsTradingReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel("POINTSTRADING", @params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
         /// <summary>
         /// try to export to excel
         /// </summary>
@@ -278,6 +338,24 @@ namespace CRM.Data.Infos.Report {
                     break;
                 case "STOCKSALES":
                     report = new StockSalesReport(@params);
+                    break;
+                case "STOCKMOVEMENT":
+                    report = new StockMovementReport(@params);
+                    break;
+                case "TASKSHEET":
+                    report = new TaskSheetReport(@params);
+                    break;
+                case "GIFT":
+                    report = new GiftReport(@params);
+                    break;
+                case "COMPLAINT":
+                    report = new ComplaintReport(@params);
+                    break;
+                case "ADVICE":
+                    report = new AdviceReport(@params);
+                    break;
+                case "POINTSTRADING":
+                    report = new PointsTrandingReport(@params);
                     break;
                 default:
                     break;

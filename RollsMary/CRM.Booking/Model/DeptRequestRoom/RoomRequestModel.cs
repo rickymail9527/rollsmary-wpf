@@ -1,10 +1,11 @@
-﻿using CRM.Booking.Provider;
-using Microstar.Navigator.MvvmSharp;
+﻿using Microstar.Navigator.MvvmSharp;
 using Newtonsoft.Json;
 using RollsMary.Share.Global;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Reflection;
@@ -16,7 +17,7 @@ namespace CRM.Booking.Model {
             this.RequestDeptCd = reqDept;
             this.EventRid = eventRid;
 
-            this.DeptFollowedCd = LoginInfo.wDept == "ROOM" ? "ROOM" : "DEVELOP";
+            this.DeptFollowedCd = new[] { "DEVELOP", "ROOM", "HOUSEKEEPER" }.Contains(LoginInfo.wDept) ? LoginInfo.wDept : "DEVELOP";
             this.StaffFollowedRid = LoginInfo.wUserRid;
         }
 
@@ -157,6 +158,14 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __agentIdentity, value); }
         }
 
+        // 戶口星級
+        private string __agentLevel;
+        [JsonIgnore]
+        public string AgentLevel {
+            get { return __agentLevel; }
+            set { this.SetValue(ref __agentLevel, value); }
+        }
+
         // 戶口肖像（縮略）
         private ImageSource __agentPortrait;
         [JsonIgnore]
@@ -178,10 +187,10 @@ namespace CRM.Booking.Model {
         }
 
         // 酒店
-        private DeptRequestRoomOptionProvider __hotelProvider;
+        private ObservableCollection<Option> __hotelLst;
         [JsonIgnore]
-        public DeptRequestRoomOptionProvider HotelProvider {
-            get { return __hotelProvider ?? (__hotelProvider = new DeptRequestRoomOptionProvider(Helper.OptionLst.HotelLst.Get(null, false))); }
+        public ObservableCollection<Option> HotelLst {
+            get { return __hotelLst ?? (__hotelLst = Helper.OptionLst.HotelLst.Get(null, false)); }
         }
 
         // 酒店
@@ -213,8 +222,8 @@ namespace CRM.Booking.Model {
                 if (__hotelRid != value) {
                     this.SetValue(ref __hotelRid, value);
 
-                    this.SelectedHotel = this.HotelProvider.ItemsSource?.FirstOrDefault(item => item.KeyID == value);
-                    this.HotelRoomProvider = new DeptRequestRoomOptionProvider(Helper.OptionLst.HotelRoomLst.Get(value ?? 0));
+                    this.SelectedHotel = this.HotelLst?.FirstOrDefault(item => item.KeyID == value);
+                    this.HotelRoomLst = Helper.OptionLst.HotelRoomLst.Get(value ?? 0);
                     this.SelectedHotelRoom = null;
                     this.__oldSelectedHotelRoom = null;
 
@@ -233,11 +242,11 @@ namespace CRM.Booking.Model {
         }
 
         // 酒店房間
-        private DeptRequestRoomOptionProvider __hotelRoomProvider;
+        private ObservableCollection<Option> __hotelRoomLst;
         [JsonIgnore]
-        public DeptRequestRoomOptionProvider HotelRoomProvider {
-            get { return __hotelRoomProvider; }
-            private set { this.SetValue(ref __hotelRoomProvider, value); }
+        public ObservableCollection<Option> HotelRoomLst {
+            get { return __hotelRoomLst; }
+            set { this.SetValue(ref __hotelRoomLst, value); }
         }
 
         // 酒店房間
@@ -265,7 +274,7 @@ namespace CRM.Booking.Model {
             set {
                 if (__roomTypeRid != value) {
                     this.SetValue(ref __roomTypeRid, value);
-                    this.SelectedHotelRoom = this.HotelRoomProvider?.ItemsSource?.FirstOrDefault(item => item.KeyID == value);
+                    this.SelectedHotelRoom = this.HotelRoomLst?.FirstOrDefault(item => item.KeyID == value);
 
                     // 反射方式給Room Response設置Room Type RowId
                     this.SetRoomResponse("RoomTypeRid", value);
@@ -318,7 +327,7 @@ namespace CRM.Booking.Model {
 
         // 入住天數
         [JsonIgnore]
-        public int DateOffset => this.CheckInDate == null || this.CheckOutDate == null ? 0 : (int)this.CheckOutDate?.Subtract(this.CheckInDate.GetValueOrDefault()).TotalDays;
+        public int DateOffset => this.CheckInDate == null || this.CheckOutDate == null ? 0 : (int)this.CheckOutDate.Value.Subtract(this.CheckInDate.Value).TotalDays;
 
         // 入住日期
         private DateTime? __checkInDate = DateTime.Now.Date;
@@ -330,13 +339,21 @@ namespace CRM.Booking.Model {
                     this.SetValue(ref __checkInDate, value?.Date);
                     this.NotifyPropertyChanged(nameof(DateOffset));
 
-                    this.SetRoomResponse("CheckInDate", value);
+                    this.SetRoomResponse(nameof(CheckInDate), value);
+
+                    if (!value.HasValue) { // 如果入住日期為空，退房日期也為空
+                        this.CheckOutDate = null;
+                    } else if (!this.CheckOutDate.HasValue) { // 如果入住日期有值，退房日期為空，退房日期 = 入住日期 + 1
+                        this.CheckOutDate = value.Value.AddDays(1);
+                    } else if (value.Value.Date >= this.CheckOutDate.Value) { // 如果入住日期有值，退房日期有值，且入住日期 >= 退房日期，退房日期 = 入住日期 + 1
+                        this.CheckOutDate = value.Value.AddDays(1);
+                    }
                 }
             }
         }
 
         // 退房日期
-        private DateTime? __checkOutDate;
+        private DateTime? __checkOutDate = DateTime.Now.Date.AddDays(1);
         [Required(ErrorMessage = nameof(Lang.txtCheckOutDateTitle))]
         public DateTime? CheckOutDate {
             get { return __checkOutDate?.Date; }
@@ -345,7 +362,15 @@ namespace CRM.Booking.Model {
                     this.SetValue(ref __checkOutDate, value?.Date);
                     this.NotifyPropertyChanged(nameof(DateOffset));
 
-                    this.SetRoomResponse("CheckOutDate", value);
+                    this.SetRoomResponse(nameof(CheckOutDate), value);
+
+                    if (!value.HasValue) { // 如果退房日期沒有值，
+
+                    } else if (!this.CheckInDate.HasValue) { // 如果退房日期有值，入住日期為空， 入住日期 = 退房日期 - 1
+                        this.CheckInDate = value.Value.AddDays(-1);
+                    } else if (value.Value.Date <= this.CheckInDate.Value) { // 如果退房日期有值， 入住日期有值，且退房日期 <= 入住日期， 入住日期 = 退房日期 - 1
+                        this.CheckInDate = value.Value.AddDays(-1);
+                    }
                 }
             }
         }
@@ -365,7 +390,9 @@ namespace CRM.Booking.Model {
                 if (__deptFollowedCd != value) {
                     this.SetValue(ref __deptFollowedCd, value);
 
-                    this.StaffFollowedProvider = new DeptRequestRoomOptionProvider(CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(value, "ACTIVE", LoginInfo.wUsrSysLang)?.Select(item => new Option { Key = item.RowID.ToString(), KeyID = item.RowID, Title = item.wCName }).OrderBy(item => item.Title));
+                    var _staffLst = new ObservableCollection<Option>();
+                    _staffLst.AddRange(CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(value, "ACTIVE", LoginInfo.wUsrSysLang)?.Where(item => !string.IsNullOrWhiteSpace(item.Ename)).Select(item => new Option { Key = item.RowID.ToString(), KeyID = item.RowID, Title = item.Ename }).OrderBy(item => item.Title));
+                    this.StaffFollowedLst = _staffLst;
                     this.StaffFollowed = null;
                     this.__oldStaffFollowed = null;
                 }
@@ -373,11 +400,11 @@ namespace CRM.Booking.Model {
         }
 
         // 跟進人
-        private DeptRequestRoomOptionProvider __staffFollowedProvider;
+        private ObservableCollection<Option> __staffFollowedLst;
         [JsonIgnore]
-        public DeptRequestRoomOptionProvider StaffFollowedProvider {
-            get { return __staffFollowedProvider; }
-            private set { this.SetValue(ref __staffFollowedProvider, value); }
+        public ObservableCollection<Option> StaffFollowedLst {
+            get { return __staffFollowedLst; }
+            set { this.SetValue(ref __staffFollowedLst, value); }
         }
 
         // 跟進人
@@ -406,7 +433,7 @@ namespace CRM.Booking.Model {
                 if (__staffFollowedRid != value) {
                     this.SetValue(ref __staffFollowedRid, value);
                     if (value > 0) {
-                        this.StaffFollowed = this.StaffFollowedProvider?.ItemsSource?.FirstOrDefault(item => item.KeyID == value);
+                        this.StaffFollowed = this.StaffFollowedLst?.FirstOrDefault(item => item.KeyID == value);
                         if (this.StaffFollowed == null)
                             __staffFollowedRid = null;
                     }
@@ -542,21 +569,21 @@ namespace CRM.Booking.Model {
         #region AutoCompleteTextBox Events（當輸入的數據在集合中找不到時，自動怕得上一次輸入的數據）
         public void SelectedHotelChanged(string text) {
             if (this.SelectedHotel == null) {
-                var hotel = string.IsNullOrWhiteSpace(text) ? null : this.HotelProvider?.ItemsSource?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
+                var hotel = string.IsNullOrWhiteSpace(text) ? null : this.HotelLst?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
                 this.SelectedHotel = hotel ?? this.__oldSelectedHotel;
             }
         }
 
         public void SelectedHotelRoomChanged(string text) {
             if (this.SelectedHotelRoom == null) {
-                var hotelRoom = string.IsNullOrWhiteSpace(text) ? null : this.HotelRoomProvider?.ItemsSource?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
+                var hotelRoom = string.IsNullOrWhiteSpace(text) ? null : this.HotelRoomLst?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
                 this.SelectedHotelRoom = hotelRoom ?? this.__oldSelectedHotelRoom;
             }
         }
 
         public void SelectedStaffFollowedChanged(string text) {
             if (this.StaffFollowed == null) {
-                var staffFollowed = string.IsNullOrWhiteSpace(text) ? null : this.StaffFollowedProvider?.ItemsSource?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
+                var staffFollowed = string.IsNullOrWhiteSpace(text) ? null : this.StaffFollowedLst?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
                 this.StaffFollowed = staffFollowed ?? this.__oldStaffFollowed;
             }
         }

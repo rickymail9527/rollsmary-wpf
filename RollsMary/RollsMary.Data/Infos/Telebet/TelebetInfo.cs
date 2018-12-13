@@ -635,26 +635,31 @@ namespace RollsMary.Data.Infos.Telebet {
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
 
-                    try {
-                        //Redis, update value
-                        using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
-                            IDatabase _redisDB = _redis.GetDatabase();
+                    if (!string.IsNullOrEmpty(RedisConnectionString)) {
+                        try {
+                            //Redis, update value
+                            using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+                                IDatabase _redisDB = _redis.GetDatabase();
 
-                            string _redisKey = string.Empty;
-                            //TeleBetCustomerLogin _redisValue = new TeleBetCustomerLogin();
-                            foreach (var _row in pRt.pCustomerData) {
-                                if (_row.wIsSetPassword.Equals("Y") && _row.wIsTelbet.Equals('Y') && _row.wStatus.Equals('A')) {
-                                    _redisKey = string.Format("TB_LOGIN_{0}", _row.wTelbCustomerID);
-                                    _redisDB.StringSet(_redisKey, _row.wTelbPw);
-                                    _redisKey = string.Format("TB_LOGIN_{0}", _row.wTelbCustomerNumID);
-                                    _redisDB.StringSet(_redisKey, _row.wTelbPw);
-                                    _redisKey = string.Format("TB_SHADOW_LOGIN_{0}", _row.wTelbShadowLoginID);
-                                    _redisDB.StringSet(_redisKey, _row.wTelbShadowLoginPw);
+                                string _redisKey = string.Empty;
+                                //TeleBetCustomerLogin _redisValue = new TeleBetCustomerLogin();
+                                foreach (var _row in pRt.pCustomerData) {
+                                    if (_row.wIsSetPassword.Equals("Y") && _row.wIsTelbet.Equals('Y') && _row.wStatus.Equals('A')) {
+                                        _redisKey = string.Format("TB_LOGIN_{0}", _row.wTelbCustomerID);
+                                        _redisDB.StringSet(_redisKey, _row.wTelbPw);
+                                        _redisKey = string.Format("TB_LOGIN_{0}", _row.wTelbCustomerNumID);
+                                        _redisDB.StringSet(_redisKey, _row.wTelbPw);
+                                        _redisKey = string.Format("TB_SHADOW_LOGIN_{0}", _row.wTelbShadowLoginID);
+                                        _redisDB.StringSet(_redisKey, _row.wTelbShadowLoginPw);
+                                    }
                                 }
+
+                                _redis.Dispose();
                             }
+
+                        } catch (Exception _ex) {
+                            AcsUtils.WriteEvtLog("REDIS", _ex);
                         }
-                    } catch (Exception _ex) {
-                        AcsUtils.WriteEvtLog("REDIS", _ex);
                     }
                 }
                 return _rtnRowId ?? -1;

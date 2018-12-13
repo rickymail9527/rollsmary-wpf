@@ -206,7 +206,7 @@ namespace CRM.Master.ViewModel {
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel ", ParamIn.bActionType.ToString(), _rp.msg));
                 } else {
-                    CRM.Share.Global.OptionLst.HotelLst.ClearHotelLst();//酒店設定有更改就要清空HotelLst,以便從新Load數據
+                    CRM.Share.Global.OptionLst.HotelLst.Clear();//酒店設定有更改就要清空HotelLst,以便從新Load數據
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Hotel Delete", ex.Message));

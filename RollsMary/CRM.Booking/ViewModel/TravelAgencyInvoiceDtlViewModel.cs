@@ -170,16 +170,7 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<Option> __hotelLst;
         public ObservableCollection<Option> HotelLst {
             get { return __hotelLst; }
-            set {
-                Set(() => HotelLst, ref __hotelLst, value);
-                this.HotelSupplier = new Provider.HotelTravelAgencySuggestionProvider(value?.Select(hotelsupplier => new Option { Key = hotelsupplier.Key, Title = hotelsupplier.Title }).ToList());
-            }
-        }
-
-        private Provider.HotelTravelAgencySuggestionProvider __hotelSupplier;
-        public Provider.HotelTravelAgencySuggestionProvider HotelSupplier {
-            get { return __hotelSupplier; }
-            set { Set(() => HotelSupplier, ref __hotelSupplier, value); }
+            set { Set(() => HotelLst, ref __hotelLst, value); }
         }
 
         private ObservableCollection<Option> _statusLst;
@@ -244,7 +235,7 @@ namespace CRM.Booking.ViewModel {
 
             IsActive = true;
             TravelAgencyInvoiceResult = (GetTravelAgencyInvoiceResult)ParamIn.bData;
-            NumberOfRoom = TravelAgencyInvoiceResult.wNumberOfRoom == -1 ? null : TravelAgencyInvoiceResult.wNumberOfRoom.ToString();
+            NumberOfRoom = TravelAgencyInvoiceResult?.wNumberOfRoom.ToString();
 
             await this.LoadDropDown(TravelAgencyInvoiceResult?.wAgentCode);
 
@@ -258,7 +249,7 @@ namespace CRM.Booking.ViewModel {
             UcUpdatedbyVM.wUpdDt = TravelAgencyInvoiceResult.wUpdDt;
             UcUpdatedbyVM.wCreateDate = TravelAgencyInvoiceResult.wCrtDt;
             UcUpdatedbyVM.wCreatedByCName = TravelAgencyInvoiceResult.wCrtByName;
-            UcUpdatedbyVM.IsShow = true;
+            UcUpdatedbyVM.IsShow = ParamIn.bActionType == ActionType.UPDATE;
             AgentCodeIn = TravelAgencyInvoiceResult.wAgentCode;
             TravelAgencyRid = TravelAgencyInvoiceResult.wTravelAgencyRid;
             BedType = TravelAgencyInvoiceResult.wBedType;
@@ -271,7 +262,6 @@ namespace CRM.Booking.ViewModel {
                     StartDate = TravelAgencyInvoiceResult.wStartDate;
                 if (TravelAgencyInvoiceResult?.wEndDate != null)
                     EndDate = TravelAgencyInvoiceResult.wEndDate;
-                UcUpdatedbyVM.IsShow = false;
             } else {
                 StartDate = TravelAgencyInvoiceResult.wStartDate;
                 if (StartDate.Equals(DateTime.MinValue))
@@ -364,7 +354,15 @@ namespace CRM.Booking.ViewModel {
                     Set_ViewModel();
                     TravelAgencyInvoiceResult.RowID = _rp.wTravelAgencyRid;
                     this.LoadTravelAgencyInvoiceCallback(await Task.Factory.StartNew(() => LoadTravelAgencyInvoice(_rp.wTravelAgencyRid)));
+
+                    UcUpdatedbyVM.wUpdByCName = TravelAgencyInvoiceResult.wUpdByName;
+                    UcUpdatedbyVM.wUpdDt = TravelAgencyInvoiceResult.wUpdDt;
+                    UcUpdatedbyVM.wCreateDate = TravelAgencyInvoiceResult.wCrtDt;
+                    UcUpdatedbyVM.wCreatedByCName = TravelAgencyInvoiceResult.wCrtByName;
+                    UcUpdatedbyVM.IsShow = ParamIn.bActionType == ActionType.UPDATE;
+
                     KeepOldValues();
+
                     ShowMessage(DialogType.Information, string.Format("{0}- {1}", Lang.typeTRAVELAGENCYINVOICEDTL_Core, Lang.Msg_SaveSuccess));
                 }
             } catch (Exception ex) {

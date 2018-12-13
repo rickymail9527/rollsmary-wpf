@@ -13,6 +13,8 @@ using System.Linq;
 using System.Threading;
 using System.Windows.Controls;
 using System.Windows.Threading;
+using System.Threading.Tasks;
+using System.Collections.Generic;
 
 namespace RollsMary.Base.ViewModel {
 
@@ -531,11 +533,35 @@ namespace RollsMary.Base.ViewModel {
             });
         }
 
-        public void CreatePopup_AgentRemark(string wAgentCodeIn, GetAgentRemarkHisForAgentSummayResult[] AgentRemarkList) {
-            GetAgentLabelRp _u = _repository.GetAgentLabel(new GetByAgentCodeIn_Base() { pAgentCodeIn = wAgentCodeIn, pType = "AGENTSUMMARY", pLang = "zh-TW" });
+        public async void CreatePopup_AgentRemark(string wAgentCodeIn, GetAgentRemarkHisForAgentSummayResult[] AgentRemarkList) {
 
-            if (_u.wRecordCount > 0 || AgentRemarkList.Length > 0) {
-                CreatePopup(typeof(PopupRemarkView), string.Empty, new ModelBase() { bData = new AgentRemarkPopupMessage() { AgentRemarkHisLst = AgentRemarkList.ToList(), AgentLabelList = _u.wLst.ToList() }, bAgentCodeIn = wAgentCodeIn });
+            var _Task_agentlabel = _repository.GetAgentLabelAsync(new GetByAgentCodeIn_Base() { pAgentCodeIn = wAgentCodeIn, pType = "AGENTSUMMARY", pLang = "zh-TW" });
+            var _Task_agentlabelMD = _repository.GetAgentLabelMDAsync(new GetAgentLabelMDRt() { pAgentCodeIn = wAgentCodeIn, pFunctionCd = "AGENT_SUMMARY", pLang = "zh-TW" });
+
+            await Task.WhenAll(_Task_agentlabel, _Task_agentlabelMD);
+
+            GetAgentLabelRp _u = await _Task_agentlabel;
+            GetAgentLabelMDRp _umd = await _Task_agentlabelMD;
+
+            List<GetAgentLabelResult> _aglst = _u.wLst.ToList();
+
+            if (_umd.wRecordCount > 0 && _umd.wLst.Where(q => q.wLabel == "HIGHLY_VALUED").Count() > 0) {
+                var hv = _umd.wLst.Where(q => q.wLabel == "HIGHLY_VALUED").FirstOrDefault();
+
+                _aglst.Add(new GetAgentLabelResult() {
+                    wAgentCodeIn = wAgentCodeIn,
+                    wLabel = hv.wLabel,
+                    wColorA = hv.wColorA,
+                    wColorB = hv.wColorB,
+                    wSeq = 10000,
+                    wTitle = hv.wTitle,
+                    wTextColor = hv.wTextColor
+
+                });
+            }
+
+            if (_aglst.Count() > 0 || AgentRemarkList.Length > 0) {
+                CreatePopup(typeof(PopupRemarkView), string.Empty, new ModelBase() { bData = new AgentRemarkPopupMessage() { AgentRemarkHisLst = AgentRemarkList.ToList(), AgentLabelList = _aglst }, bAgentCodeIn = wAgentCodeIn });
             }
         }
 

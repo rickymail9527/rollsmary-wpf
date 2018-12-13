@@ -2,6 +2,7 @@
 using Newtonsoft.Json;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share.CRM.Provider;
 using RollsMary.Share.CRM.Utils;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -9,7 +10,6 @@ using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.VIP.Helper;
-using RollsMary.VIP.Provider;
 using RollsMary.VIP.Service;
 using RollsMary.VIP.VIPService;
 using System;
@@ -764,7 +764,7 @@ namespace RollsMary.VIP.ViewModel {
                             result.wAgentCode_Display = _group.Key.wAgentCode_Display;
                             result.wAgentName = _group.Key.wAgentName;
                             result.wVIPPersonRefRid = 0;
-                            result.PersonProvider = new OptionProvider(_group.Select(item => new Option { KeyID = item.wVIPPersonRid, Title = item.wPersonName }).ToList());
+                            result.PersonProvider = new OptionSuggestionProvider(_group.Select(item => new Option { KeyID = item.wVIPPersonRid, Title = item.wPersonName }).ToList());
                         } else {
                             _hasError = true;
 

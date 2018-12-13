@@ -575,6 +575,13 @@ namespace CRM.Data.DataContext.ShareContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPurchaseRid);
 			return ((ISingleResult<GetPurchaseLotNoForShareResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSLangByAgentCodeIn")]
+		public ISingleResult<GetSMSLangByAgentCodeInResult> GetSMSLangByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetSMSLangByAgentCodeInResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgentAuthListsResult
@@ -17668,6 +17675,32 @@ namespace CRM.Data.DataContext.ShareContext
 				if ((this._wBatchNo != value))
 				{
 					this._wBatchNo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSLangByAgentCodeInResult
+	{
+		
+		private string _wLangCd;
+		
+		public GetSMSLangByAgentCodeInResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLangCd", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string wLangCd
+		{
+			get
+			{
+				return this._wLangCd;
+			}
+			set
+			{
+				if ((this._wLangCd != value))
+				{
+					this._wLangCd = value;
 				}
 			}
 		}

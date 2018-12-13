@@ -23,11 +23,16 @@ namespace RollsMary.Core.Service {
         }
 
         private CoreServiceClient CreateClientWithEndPoint(string pEndPoint) {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            //WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
+            //_certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
+            //_certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            //CoreServiceClient _client = new CoreServiceClient(_certBaseBinding, new EndpointAddress(pEndPoint + "CoreService.svc"));
+            //Acs.Gz.ServiceModel.Proxy<CoreService.ICoreService>.Configure(_client);
+            //return _client;
+
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             CoreServiceClient _client = new CoreServiceClient(_certBaseBinding, new EndpointAddress(pEndPoint + "CoreService.svc"));
-            Acs.Gz.ServiceModel.Proxy<CoreService.ICoreService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<ICoreService>(_client);
             return _client;
         }
 

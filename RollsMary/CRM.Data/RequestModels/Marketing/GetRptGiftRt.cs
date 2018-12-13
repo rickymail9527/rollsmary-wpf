@@ -1,8 +1,9 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Marketing {
     [DataContract]
-    public class GetRptGiftRt : BaseListRt {
+    public class GetRptGiftRt : BaseRt {
         [DataMember]
         public string pAgentCodeIn { get; set; } = string.Empty;
 
@@ -28,5 +29,8 @@ namespace CRM.Data.RequestModels.Marketing {
 
         [DataMember]
         public char pStatus { get; set; } = ' ';
+
+        [DataMember]
+        public string pLangCd { get; set; }
     }
 }

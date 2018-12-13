@@ -792,28 +792,87 @@ namespace RollsMary.Data.Infos.Rolling.Tests {
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
             }
 
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test");
         }
 
-        //[Test()]
-        //public void SetProcessCustExternalRollTest() {
-        //    Assert.Fail();
-        //}
+        [Test()]
+        public void GetAgentExtByAgentCodeInTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentExtByAgentCodeIn").ToList();
 
-        //[Test()]
-        //public void OPDB_GetValue_eRollTranRecordInsertXMLTest() {
-        //    Assert.Fail();
-        //}
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetAgentExtByAgentCodeIn_RollingResult> _rtnList = __info.GetAgentExtByAgentCodeIn(JsonConvert.DeserializeObject<GetAgentExtByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
 
-        //[Test()]
-        //public void SetCounterRollingCheckOutTest() {
-        //    Assert.Fail();
-        //}
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
 
-        //[Test()]
-        //public void SetAgentFollowForMDClientTest() {
-        //    Assert.Fail();
-        //}
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test");
+        }
+        [Test()]
+        public void GetSMSIntroduceFollowStaffTemplateTypeTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetSMSIntroduceFollowStaffTemplateType").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetSMSIntroduceFollowStaffTemplateTypeResult> _rtnList = __info.GetSMSIntroduceFollowStaffTemplateType(JsonConvert.DeserializeObject<GetSMSIntroduceFollowStaffTemplateTypeRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test");
+        }
+
+        [Test()]
+        public void GetBPlayTranDtlTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBPlayTranDtl").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetBPlayTranDtlResult> _rtnList = __info.GetBPlayTranDtl(JsonConvert.DeserializeObject<GetBPlayTranDtlRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test");
+        }
+        [Test()]
+        public void GetCounterBalV3_RollingAmtTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCounterBalV3_RollingAmt").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetCounterBalV3_RollingAmtResult> _rtnList = __info.GetCounterBalV3_RollingAmt(JsonConvert.DeserializeObject<GetCounterBalV3_RollingAmtRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test");
+        }
+
+        [Test()]
+        public void OPDB_GetValue_eRollTranRecordInsertXMLTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "OPDB_GetValue_eRollTranRecordInsertXML").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                string pQueryStr = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult> _rtnList = __info.OPDB_GetValue_eRollTranRecordInsertXML(JsonConvert.DeserializeObject<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLRt>(_t.wInputJson), ref pQueryStr, ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test");
+        }
 
         [Test()]
         public void GetAgentIsCreateQualifiedTest() {
@@ -821,6 +880,7 @@ namespace RollsMary.Data.Infos.Rolling.Tests {
 
             foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
+                string pQueryStr = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 GetAgentIsCreateQualifiedResult _rtnList = __info.GetAgentIsCreateQualified(JsonConvert.DeserializeObject<GetAgentIsCreateQualifiedRt>(_t.wInputJson), ref _rtnMsg);
 
@@ -828,7 +888,8 @@ namespace RollsMary.Data.Infos.Rolling.Tests {
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
             }
 
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test");
         }
+
     }
 }

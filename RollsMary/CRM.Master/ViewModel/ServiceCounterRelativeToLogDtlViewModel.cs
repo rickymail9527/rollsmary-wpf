@@ -58,7 +58,26 @@ namespace CRM.Master.ViewModel {
         public GetCounterLogLstResult ServiceCounterLogData {
             get { return __ServiceCounterLogData; }
             set {
+                __ServiceCounterLogData.PropertyChanged -= ServiceCounterLogData_PropertyChanged;
+
+                if (value != null) {
+                    value.PropertyChanged -= ServiceCounterLogData_PropertyChanged;
+                    value.PropertyChanged += ServiceCounterLogData_PropertyChanged;
+                }
+
                 Set(() => ServiceCounterLogData, ref __ServiceCounterLogData, value);
+            }
+        }
+
+        private void ServiceCounterLogData_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "wEventDateTime":
+                    if ((ServiceCounterLogData.wEventDateTime == DateTime.MinValue ? default(DateTime?) : ServiceCounterLogData.wEventDateTime) == null)
+                        ServiceCounterLogData.wEventDateTime = this.ServiceDate.TryParse<DateTime>(DateTime.Today);
+                    break;
+
+                default:
+                    break;
             }
         }
 
@@ -403,8 +422,12 @@ namespace CRM.Master.ViewModel {
         #region Command
         #region Save Command
         public override bool Before_SaveCommand() {
-            if (string.IsNullOrEmpty(ServiceCounterLogData.wTitle) || ServiceCounterLogData.wTitle.Trim() == "") {
+            if (string.IsNullOrWhiteSpace(ServiceCounterLogData.wTitle)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wCounterDiary, " " + Lang.wTitle)));
+                return false;
+            }
+            if (string.IsNullOrWhiteSpace(ServiceCounterLogData.wLookUpTitle)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wCounterDiary, " " + Lang.global_txtType)));
                 return false;
             }
             //if (string.IsNullOrEmpty(ServiceCounterLogData.wRelatePersonRid.ToString()) || ServiceCounterLogData.wRelatePersonRid.ToString().Trim() == "") {

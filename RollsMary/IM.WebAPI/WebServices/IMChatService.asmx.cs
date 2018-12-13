@@ -19,13 +19,13 @@ namespace IM.WebAPI.WebServices {
 
         [WebMethod]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-        public ofMessageArchive GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt, ref string pMsg) {
+        public List<ofMessageArchive> GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt, ref string pMsg) {
             if (TOKEN != pRt.pToken) {
                 pMsg = "Invalid Token";
                 throw new System.Exception(pMsg);
             }
             IMInfo _imInfo = new IMInfo();
-            ofMessageArchive _rtn = _imInfo.GetLastMessageInChatRoom(pRt, ref pMsg);
+            List<ofMessageArchive> _rtn = _imInfo.GetLastMessageInChatRoom(pRt, ref pMsg);
             return _rtn;
         }
 

@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 namespace RollsMary.Marketing.Service {
     public class MarketingRepository : IMarketingRepository {
 
+
         private MarketingServiceClient CreateClient() {
             CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             MarketingServiceClient _client = new MarketingServiceClient(_certBaseBinding, ConnectionSet.MarketingEndpointAddress);
@@ -150,6 +151,50 @@ namespace RollsMary.Marketing.Service {
             }
             return _rtn;
         }
+
+        public async Task<SetAgentFollowInfoByDateRp> SetAgentFollowInfoByDate(SetAgentFollowInfoByDateRt pRt) {
+            SetAgentFollowInfoByDateRp _rtn = new SetAgentFollowInfoByDateRp();
+            try {
+                using (var _client = CreateClient()) {
+                    _rtn = await _client.SetAgentFollowInfoByDateAsync(pRt);
+                }
+
+            } catch (Exception ex) {
+                throw ex;
+            }
+            return _rtn;
+        }
+
+
+        public async Task<GetAgentFollowByIsCommRp> GetAgentFollowByIsComm(GetAgentFollowByIsCommRt pRt) {
+            GetAgentFollowByIsCommRp _rtn = new GetAgentFollowByIsCommRp();
+            try {
+                using (var _client = CreateClient()) {
+                    _rtn = await _client.GetAgentFollowByIsCommAsync(pRt);
+                }
+
+            } catch (Exception ex) {
+                throw ex;
+            }
+            return _rtn;
+        }
+
+
+        public async Task<GetTeamMemberList_ByDeptCodeRp> GetTeamMemberList_ByDeptCode(GetTeamMemberList_ByDeptCodeRt pRt) {
+            GetTeamMemberList_ByDeptCodeRp _rtn = new GetTeamMemberList_ByDeptCodeRp();
+            try {
+                using (var _client = CreateClient()) {
+                    _rtn = _client.GetTeamMemberList_ByDeptCode(pRt);
+                }
+
+            } catch (Exception ex) {
+                throw ex;
+            }
+            return _rtn;
+        }
+
+
+
 
 
         public async Task<GetTripListRp> GetTripList(GetTripListRt pRt) {
@@ -956,6 +1001,7 @@ namespace RollsMary.Marketing.Service {
             return _rtn;
         }
 
+
         public async Task<GetAgent_ByKeyRp> GetAgent_ByKey(long? RowID, string agentCode = null) {
             GetAgent_ByKeyRp _rtn = new GetAgent_ByKeyRp();
             using (var _client = CreateClient()) {
@@ -1237,6 +1283,7 @@ namespace RollsMary.Marketing.Service {
             return _rp;
         }
 
+
         public SetSpecifyDinnerRp SetSpecifyDinner(SetSpecifyDinnerRt pRt) {
             SetSpecifyDinnerRp _rtn = new SetSpecifyDinnerRp();
             using (var _client = CreateClient()) {
@@ -1260,6 +1307,8 @@ namespace RollsMary.Marketing.Service {
             }
             return _rp;
         }
+
+
 
 
         public async Task<GetKPICommSetRp> GetKPICommSetAsync(GetKPICommSetRt pRt) {
@@ -1362,5 +1411,30 @@ namespace RollsMary.Marketing.Service {
         }
 
 
+        public async Task<GetMDAgentFollowMovementDtl_ImportV2Rp> GetMDAgentFollowMovementDtl_ImportV2Async(GetMDAgentFollowMovementDtl_ImportV2Rt pRt) {
+            GetMDAgentFollowMovementDtl_ImportV2Rp _rtn = new GetMDAgentFollowMovementDtl_ImportV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMDAgentFollowMovementDtl_ImportV2Async(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetBaseRp> SetProcessMDAgentFollowMovementDtlV2(SetProcessMDAgentFollowMovementDtlRt pRt) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetProcessMDAgentFollowMovementDtlV2Async(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

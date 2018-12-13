@@ -1096,6 +1096,22 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetStockMovementReportRp GetStockMovementReport(GetStockMovementReportRt pRt) {
+            var _rp = new GetStockMovementReportRp();
+            var _msg = string.Empty;
+
+            try {
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetStockMovementReport(pRt.pXMLFilter, pRt.pLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
         #endregion
 
         #region User Maser

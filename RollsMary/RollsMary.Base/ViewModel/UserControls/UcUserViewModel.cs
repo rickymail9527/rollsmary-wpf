@@ -425,7 +425,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 wDeptCd = UsrData == null ? string.Empty : UsrData.wDept;
             }
         }
-
+        public void Reset() {
+            ResetOnEmpty();
+        }
         public ShortSearchPanelItemModel ToShortItem() {
             return new ShortSearchPanelItemModel() { ItemTitle = "", ItemValue = wDisplayTitle };
         }

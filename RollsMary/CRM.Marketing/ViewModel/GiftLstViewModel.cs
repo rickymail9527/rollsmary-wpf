@@ -123,15 +123,15 @@ namespace CRM.Marketing.ViewModel {
                     pReasonCd = __spvm.UcList4VM.Key,
                     pIsReceived = Convert.ToChar(__spvm.UcList5VM.Key),
                     pStatus = string.IsNullOrEmpty(__spvm.UcList6VM.Key) ? ' ' : Convert.ToChar(__spvm.UcList6VM.Key),
-                    bLangCd = LoginInfo.wUsrSysLang,
+                    pLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
 
                 };
 
                 var _rp = await Task.Factory.StartNew(() => this.__repository.GetRptGift(_rt));
 
-                if (_rp.msg == "OK" && _rp.pData?.Length > 0) {
-                    Open_Files(_rp.pData, FunctionCd, ExportFileType.EXCEL, 0);
+                if (_rp.msg == "OK" && _rp.wData?.Length > 0) {
+                    Open_Files(_rp.wData, FunctionCd, ExportFileType.EXCEL, 0);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }

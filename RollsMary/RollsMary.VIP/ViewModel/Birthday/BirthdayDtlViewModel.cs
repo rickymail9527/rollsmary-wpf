@@ -27,10 +27,10 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         /// <summary>
         /// 客戶生日資料
         /// </summary>
-        /// <param name="pRowID"></param>
-        /// <param name="pVIPPersonRid"></param>
-        /// <param name="pYear"></param>
-        /// <param name="pIsLeapMonth"></param>
+        /// <param name="pRowID">eBirthday.RowID</param>
+        /// <param name="pVIPPersonRid">mVIPPerson.RowID</param>
+        /// <param name="pYear">生日年份</param>
+        /// <param name="pIsLeapMonth">是否閏月生日</param>
         public BirthdayDtlViewModel(long pRowID, long pVIPPersonRid, int pYear, char pIsLeapMonth) : this() {
             this.RowID = pRowID;
             this.VIPPersonRid = pVIPPersonRid;
@@ -38,15 +38,19 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             this.IsLeapMonth = pIsLeapMonth;
         }
 
+        // eBirthday.RowID
         [JsonIgnore]
         public long RowID { get; }
 
+        // mVIPPerson.RowID
         [JsonIgnore]
         public long VIPPersonRid { get; }
 
+        // 生日年份
         [JsonIgnore]
         public int Year { get; }
 
+        // 是否閏月生日
         [JsonIgnore]
         public char IsLeapMonth { get; }
 
@@ -501,14 +505,14 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         public GetDocumentForVIPResult[] SetBirthdayGiftImageResult(long pUpdBy) {
-            return this.BirthdayGiftLst.Where(item => !string.IsNullOrWhiteSpace(item.ImageName)).Select(item => new GetDocumentForVIPResult {
+            return this.BirthdayGiftLst.Where(item => !string.IsNullOrWhiteSpace(item.ImageName) && item.ImageData?.Length > 0).Select(item => new GetDocumentForVIPResult {
                 RowID = item.DocumentRid,
                 wRefRID = item.RowID,
                 wRefTable = "eBirthdayGift",
                 wType = "photo",
                 wDocName = item.ImageName,
                 wDocExt = Path.GetExtension(item.ImageName),
-                wFileData = item.ImageData,
+                wFileData = item.DocumentRid > 0 ? null : item.ImageData, // 沒有修改過圖片，不需要重新上傳一次
                 wDesc = string.Empty,
                 wCategory = string.Empty,
                 wSysRemark = string.Empty,
@@ -517,6 +521,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 wUpdBy = pUpdBy,
                 wUpdDt = DateTime.Now,
                 wStatus = 'A',
+                wRecordState = item.DocumentRid > 0 ? "U" : "I"
             }).ToArray();
         }
         #endregion

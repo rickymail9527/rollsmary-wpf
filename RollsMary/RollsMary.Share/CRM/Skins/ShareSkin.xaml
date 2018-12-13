@@ -1,6 +1,8 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
-                    xmlns:editors="http://wpfcontrols.com/">
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:editors="http://wpfcontrols.com/"
+    xmlns:crm_util="clr-namespace:RollsMary.Share.CRM.Helper">
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/Brush.xaml" />
     </ResourceDictionary.MergedDictionaries>
@@ -119,12 +121,12 @@
         <Setter Property="Width" Value="40" />
         <Setter Property="Height" Value="40" />
         <Setter Property="Margin" Value="2" />
-        <Setter Property="Border.CornerRadius" Value="4" />
+        <Setter Property="crm_util:BorderProxy.CornerRadius" Value="4" />
         <Setter Property="ToolTipService.ShowDuration" Value="60000" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Label}">
-                    <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding Border.CornerRadius}">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}">
                         <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
                             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Content="{TemplateBinding Content}" />
                             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Content="{TemplateBinding Tag}" />
@@ -204,7 +206,7 @@
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Margin" Value="2,0" />
         <Setter Property="RenderTransformOrigin" Value=".5, .5" />
-        <Setter Property="Border.CornerRadius" Value="3" />
+        <Setter Property="crm_util:BorderProxy.CornerRadius" Value="3" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
@@ -213,7 +215,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{TemplateBinding Border.CornerRadius}">
+                        CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}">
                         <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                     </Border>
                 </ControlTemplate>
@@ -243,6 +245,9 @@
             </Setter.Value>
         </Setter>
         <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.5" />
+            </Trigger>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="#FFDC2E43" />
             </Trigger>
@@ -263,11 +268,11 @@
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
-        <Setter Property="Border.CornerRadius" Value="23" />
+        <Setter Property="crm_util:BorderProxy.CornerRadius" Value="23" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
-                    <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding Border.CornerRadius}">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                     </Border>
                 </ControlTemplate>
@@ -296,6 +301,15 @@
         <Setter Property="RenderTransformOrigin" Value=".5,.5" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="crm_util:BorderProxy.CornerRadius" Value="0" />
+        <Setter Property="crm_util:Toggle.TrueBackground" Value="Transparent" />
+        <Setter Property="crm_util:Toggle.FalseBackground" Value="Transparent" />
+        <Setter Property="crm_util:Toggle.TrueBorderBrush" Value="{x:Null}" />
+        <Setter Property="crm_util:Toggle.FalseBorderBrush" Value="{x:Null}" />
+        <Setter Property="crm_util:Toggle.TrueForeground" Value="Black" />
+        <Setter Property="crm_util:Toggle.FalseForeground" Value="Black" />
+        <Setter Property="crm_util:Toggle.TrueContent" Value="{x:Null}" />
+        <Setter Property="crm_util:Toggle.FalseContent" Value="{x:Null}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ToggleButton}">
@@ -303,12 +317,27 @@
                         Padding="{TemplateBinding Padding}"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}">
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsChecked" Value="False">
+                <Setter Property="Background" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.FalseBackground), Mode=OneWay}" />
+                <Setter Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.FalseBorderBrush), Mode=OneWay}" />
+                <Setter Property="Foreground" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.FalseForeground), Mode=OneWay}" />
+                <Setter Property="Content" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.FalseContent), Mode=OneWay}" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Background" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.TrueBackground), Mode=OneWay}" />
+                <Setter Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.TrueBorderBrush), Mode=OneWay}" />
+                <Setter Property="Foreground" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.TrueForeground), Mode=OneWay}" />
+                <Setter Property="Content" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.TrueContent), Mode=OneWay}" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="DropDownToggleButtonStyle" BasedOn="{StaticResource StandardToggleButtonStyle}" TargetType="{x:Type ToggleButton}">
@@ -573,14 +602,14 @@
         <Setter Property="Foreground" Value="{StaticResource Faded_Black_FF3A3F4B}" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Padding" Value="0" />
+        <Setter Property="Padding" Value="1" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
-        <Setter Property="Border.CornerRadius" Value="3" />
+        <Setter Property="crm_util:BorderProxy.CornerRadius" Value="3" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type TextBox}">
                     <Border
-                        CornerRadius="{TemplateBinding Border.CornerRadius}"
+                        CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
@@ -592,13 +621,7 @@
                             Focusable="False"
                             Background="{TemplateBinding Background}"
                             HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}">
-                            <ScrollViewer.Template>
-                                <ControlTemplate TargetType="{x:Type ScrollViewer}">
-                                    <ScrollContentPresenter VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                                </ControlTemplate>
-                            </ScrollViewer.Template>
-                        </ScrollViewer>
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -705,7 +728,7 @@
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
-        <Setter Property="Border.CornerRadius" Value="3" />
+        <Setter Property="crm_util:BorderProxy.CornerRadius" Value="3" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ComboBox}">
@@ -714,7 +737,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{TemplateBinding Border.CornerRadius}">
+                        CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}">
                         <ContentPresenter
                             Content="{TemplateBinding SelectionBoxItem}"
                             ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
@@ -733,6 +756,9 @@
             <Trigger Property="IsEnabled" Value="False">
                 <Setter Property="Background" Value="{x:Null}" />
                 <Setter Property="BorderBrush" Value="{x:Null}" />
+            </Trigger>
+            <Trigger Property="IsReadOnly" Value="True">
+                <Setter Property="IsHitTestVisible" Value="False"/>
             </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -755,7 +781,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{TemplateBinding Border.CornerRadius}"
+                                CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}"
                                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
                                 UseLayoutRounding="{TemplateBinding UseLayoutRounding}">
                                 <Grid>
@@ -826,7 +852,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{TemplateBinding Border.CornerRadius}"
+                                CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}"
                                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
                                 UseLayoutRounding="{TemplateBinding UseLayoutRounding}">
                                 <Grid>
@@ -927,7 +953,7 @@
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="BorderBrush" Value="{StaticResource Faded_LightGray_FFE0E0E0}" />
         <Setter Property="Foreground" Value="{StaticResource Faded_Black_FF3A3F4B}" />
-        <Setter Property="Border.CornerRadius" Value="3" />
+        <Setter Property="crm_util:BorderProxy.CornerRadius" Value="3" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
@@ -938,7 +964,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{TemplateBinding Border.CornerRadius}">
+                        CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -991,6 +1017,13 @@
                     <ControlTemplate.Triggers>
                         <Trigger SourceName="PART_Editor" Property="IsKeyboardFocused" Value="True">
                             <Setter Property="BorderBrush" Value="#FF569DE5" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="arrowBtn" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="IsReadOnly" Value="True">
+                            <Setter TargetName="arrowBtn" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_Root" Property="IsEnabled" Value="False" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

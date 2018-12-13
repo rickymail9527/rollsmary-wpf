@@ -371,6 +371,9 @@
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockMovementLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockMovementReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockMovementRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

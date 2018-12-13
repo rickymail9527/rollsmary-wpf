@@ -1703,6 +1703,7 @@ namespace RollsMary.Core.ViewModel {
             bool _isSIPNumber = false; //OP#21393,加入網絡撥號功能及APPS狀態
             string _countryCode_AppSIP = string.Empty;
             string _telNo_AppSIP = string.Empty;
+            string _appCode = string.Empty;
 
             if (string.IsNullOrEmpty(_countryCode)) {
                 string[] _telArr = pMessage.TelNo.Replace("+", "").Split('-');
@@ -1722,6 +1723,7 @@ namespace RollsMary.Core.ViewModel {
                                 GetAppSIPTelInfoBySIPNumberResult _result = _appSIPRp.wLst.FirstOrDefault();
                                 _countryCode_AppSIP = _result.wDialCode;
                                 _telNo_AppSIP = _result.wTel;
+                                _appCode = _result.wAppCode;
                                 _isSIPNumber = true;
                             }
                         } else {
@@ -1767,7 +1769,7 @@ namespace RollsMary.Core.ViewModel {
                     CiscoBarVM.TelExtAgentList = _rp.wLst.ToList();
                     CiscoBarVM.TelExtDisplayStr = "(" + _rp.wLst.Count().ToString() + ")";
                     if (_isSIPNumber) {
-                        CiscoBarVM.TelListStr = Lang.global_msgCiscoAppSIPAgent + "(" + (!string.IsNullOrEmpty(_countryCode_AppSIP) ? ("+" + _countryCode_AppSIP + "-") : "") + _telNo_AppSIP + ")\r\n" + _agentListStr;
+                        CiscoBarVM.TelListStr = Lang.txtReceive + _appCode + Lang.global_msgCiscoAppSIPAgent + "(" + (!string.IsNullOrEmpty(_countryCode_AppSIP) ? ("+" + _countryCode_AppSIP + "-") : "") + _telNo_AppSIP + ")\r\n" + _agentListStr;
                     } else {
                         CiscoBarVM.TelListStr = Lang.global_msgCiscoAgent + "(" + (pMessage.TelNo.Contains("-") ? "+" : "") + pMessage.TelNo + ")\r\n" + _agentListStr;
                     }

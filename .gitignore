@@ -1,4 +1,4 @@
-﻿#InstallShield
+#InstallShield
 Express/
 #ignore NugetPackages
 NugetPackage*/
@@ -40,6 +40,7 @@ Thumbs.db
 *.sln
 obj/
 packages/
+requestLogs/
 [Rr]elease*/
 _ReSharper*/
 [Tt]est[Rr]esult*

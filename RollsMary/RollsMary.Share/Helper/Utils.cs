@@ -2,6 +2,7 @@
 using ImageProcessor.Imaging;
 using ImageProcessor.Imaging.Formats;
 using Newtonsoft.Json;
+using NLog;
 using QRCoder;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -30,7 +31,6 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Xml.Serialization;
-using NLog;
 
 namespace RollsMary.Share {
     public static class Utils {
@@ -522,7 +522,7 @@ namespace RollsMary.Share {
                     ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
                     request.ProtocolVersion = HttpVersion.Version10;
                 }
-                
+
                 using (var requestStream = request.GetRequestStream()) {
                     requestStream.Write(bytes, 0, bytes.Length);
                 }

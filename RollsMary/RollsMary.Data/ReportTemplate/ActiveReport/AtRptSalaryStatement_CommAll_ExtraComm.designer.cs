@@ -405,7 +405,7 @@
             this.line87,
             this.wAgentAll_ExtraCommBF,
             this.line91});
-            this.detail.Height = 0.29F;
+            this.detail.Height = 0.25F;
             this.detail.Name = "detail";
             this.detail.Format += new System.EventHandler(this.detail_Format);
             // 
@@ -927,7 +927,7 @@
             this.line4,
             this.line90});
             this.groupHeader2.DataField = "wDataSource";
-            this.groupHeader2.Height = 0.6349999F;
+            this.groupHeader2.Height = 0.6037498F;
             this.groupHeader2.Name = "groupHeader2";
             this.groupHeader2.Format += new System.EventHandler(this.groupHeader2_Format);
             // 

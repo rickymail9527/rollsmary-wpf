@@ -1,7 +1,10 @@
-﻿using NUnit.Framework;
+﻿using Newtonsoft.Json;
+using NUnit.Framework;
+using RollsMary.Data.RequestModels.SMSOperateDb;
 using RollsMary.UnitTest.Models;
 using System.Collections.Generic;
-
+using System.Diagnostics;
+using System.Linq;
 
 namespace RollsMary.Data.Infos.SMSOperateDb.Tests {
     [TestFixture()]
@@ -73,14 +76,25 @@ namespace RollsMary.Data.Infos.SMSOperateDb.Tests {
             //Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void UpdateOpValue_SMSOperateCustStatusTest() {
-        //    Assert.Fail();
-        //}
+
 
         [Test()]
         public void GetOpValue_SMSOperateCustStatus_ByKeyListTest() {
-            Assert.Fail();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOpValue_SMSOperateCustStatus_ByKeyList").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                //ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<WS_OP.OP_GetValue_SMSOperateCustStatusResult> _rtnList = __info.GetOpValue_SMSOperateCustStatus_ByKeyList(JsonConvert.DeserializeObject<GetOp_ByTableCodeKeyListRt>(_t.wInputJson), ref _rtnMsg); ;
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+
+            Assert.Fail("Fail");
         }
     }
 }

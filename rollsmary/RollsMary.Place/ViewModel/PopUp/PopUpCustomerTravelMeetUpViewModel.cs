@@ -1386,7 +1386,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 } else if (IsNickNameEnabled == true && !Check_AgentNickname(AgentDtlResult.wNickName)) {
                     ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
                 } else {
-                    if (string.IsNullOrEmpty(MeetUpAgentTypeKey)) {
+                    if (string.IsNullOrEmpty(MeetUpAgentTypeKey) && _AuthIdentityKey != "CLIENT") {
                         ShowMessage(DialogType.Warning, Lang.statusPlsSelect + Lang.txtMeetUpAgentType);
                     } else if (SaveMDContactValidation()) {
                         SaveMDContact(

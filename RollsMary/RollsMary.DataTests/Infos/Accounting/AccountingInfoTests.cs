@@ -3,36 +3,41 @@ using NUnit.Framework;
 using RollsMary.Data.DataContext;
 using RollsMary.Data.DataContext.AccountingContext;
 using RollsMary.Data.RequestModels.Accounting;
+using RollsMary.UnitTest;
 using RollsMary.UnitTest.Models;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 
-namespace RollsMary.Data.Infos.Accounting.Tests
-{
+namespace RollsMary.Data.Infos.Accounting.Tests {
     [TestFixture()]
-    public class AccountingInfoTests
-    {
+    public class AccountingInfoTests {
         private List<TestCaseModel> __testCaseList = null;
         private AccountingInfo __info = null;
+        private List<TestResultDtlModel> __testresultlist = null;
+        DateTime __dtTestStartTime;
+        string __sGUIDForTestBatchNo = null;
 
         [TestFixtureSetUp]
-        public void Setup()
-        {
-            try
-            {
+        public void Setup() {
+            try {
                 UnitTest.Data.Repository.InitRepository("ROLLSMARY");
 
-                if (__testCaseList == null)
-                {
+                if (__testCaseList == null) {
                     __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "Accounting");
                 }
 
                 if (__info == null)
                     __info = new AccountingInfo();
-            }
-            catch (System.Exception)
-            {
+
+                if (__testresultlist == null)
+                    __testresultlist = new List<TestResultDtlModel>();
+                if (__sGUIDForTestBatchNo == null)
+                    __sGUIDForTestBatchNo = Guid.NewGuid().ToString();
+                __dtTestStartTime = DateTime.Now;
+
+            } catch (System.Exception) {
 
                 throw;
             }
@@ -40,12 +45,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetGlDeptListTest()
-        {
+        public void GetGlDeptListTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetGlDeptList").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetGlDeptListResult> _rtnList = __info.GetGlDeptList(JsonConvert.DeserializeObject<GetGlDeptListRt>(_t.wInputJson), ref _rtnMsg);
@@ -58,12 +61,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetGlDept_ByRowIDTest()
-        {
+        public void GetGlDept_ByRowIDTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetGlDept_ByRowID").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 GetGlDept_ByRowIDResult _rtnList = __info.GetGlDept_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
@@ -81,12 +82,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         //}
 
         [Test()]
-        public void GetCOAOptionsTest()
-        {
+        public void GetCOAOptionsTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCOAOptions").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetCOAOptionsResult> _rtnList = __info.GetCOAOptions(JsonConvert.DeserializeObject<GetCOAOptionsRt>(_t.wInputJson), ref _rtnMsg);
@@ -99,12 +98,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetVouDtlEventCodeTest()
-        {
+        public void GetVouDtlEventCodeTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetVouDtlEventCode").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetVouDtlEventCodeResult> _rtnList = __info.GetVouDtlEventCode(JsonConvert.DeserializeObject<GetVouDtlEventCodeRt>(_t.wInputJson), ref _rtnMsg);
@@ -117,12 +114,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetGlCoaLstTest()
-        {
+        public void GetGlCoaLstTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetGlCoaLst").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetGlCoaLstResult> _rtnList = __info.GetGlCoaLst(JsonConvert.DeserializeObject<GetGlCoaLstRt>(_t.wInputJson), ref _rtnMsg);
@@ -140,12 +135,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         //}
 
         [Test()]
-        public void GetVouDtlListTest()
-        {
+        public void GetVouDtlListTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetVouDtlList").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetVouDtlListResult> _rtnList = __info.GetVouDtlList(JsonConvert.DeserializeObject<GetVouDtlListRt>(_t.wInputJson), ref _rtnMsg);
@@ -158,12 +151,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetVouDtlTest()
-        {
+        public void GetVouDtlTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetVouDtl").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetVouDtlResult> _rtnList = __info.GetVouDtl(JsonConvert.DeserializeObject<GetVouDtlRt>(_t.wInputJson), ref _rtnMsg);
@@ -176,12 +167,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetVouListTest()
-        {
+        public void GetVouListTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetVouList").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetVouListResult> _rtnList = __info.GetVouList(JsonConvert.DeserializeObject<GetVouListRt>(_t.wInputJson), ref _rtnMsg);
@@ -194,12 +183,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetVouPrefixListTest()
-        {
+        public void GetVouPrefixListTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetVouPrefixList").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetVouPrefixListResult> _rtnList = __info.GetVouPrefixList(ref _rtnMsg);
@@ -212,12 +199,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetUniqueIDTest()
-        {
+        public void GetUniqueIDTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetUniqueID").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetUniqueIDResult> _rtnList = __info.GetUniqueID(JsonConvert.DeserializeObject<GetUniqueIDRt>(_t.wInputJson), ref _rtnMsg);
@@ -230,12 +215,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetGlVou_ByRowIDTest()
-        {
+        public void GetGlVou_ByRowIDTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetGlVou_ByRowID").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 GetGlVou_ByRowIDResult _rtnList = __info.GetGlVou_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
@@ -248,12 +231,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetGlVouDtl_ByVouIDTest()
-        {
+        public void GetGlVouDtl_ByVouIDTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetGlVouDtl_ByVouID").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetGlVouDtl_ByVouIDResult> _rtnList = __info.GetGlVouDtl_ByVouID(JsonConvert.DeserializeObject<GetGlVouDtl_ByVouIDRt>(_t.wInputJson), ref _rtnMsg);
@@ -288,12 +269,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         //}
 
         [Test()]
-        public void GetLatestCurrentTest()
-        {
+        public void GetLatestCurrentTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetLatestCurrent").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -308,12 +287,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetRoleProgDtlListTest()
-        {
+        public void GetRoleProgDtlListTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRoleProgDtlList").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -328,12 +305,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetGlVouImageListTest()
-        {
+        public void GetGlVouImageListTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetGlVouImageList").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -353,12 +328,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         //}
 
         [Test()]
-        public void GetSysPeriodListTest()
-        {
+        public void GetSysPeriodListTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetSysPeriodList").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -373,12 +346,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetFxMasterLstTest()
-        {
+        public void GetFxMasterLstTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == " GetFxMasterLst").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -393,12 +364,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetNormalFxMasterTest()
-        {
+        public void GetNormalFxMasterTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetNormalFxMaster").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -413,12 +382,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetFxRateListTest()
-        {
+        public void GetFxRateListTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == " GetFxRateList").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -433,12 +400,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetFxRate_ByRowIDTest()
-        {
+        public void GetFxRate_ByRowIDTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetFxRate_ByRowID").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -458,12 +423,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         //}
 
         [Test()]
-        public void GetCompExpShareListTest()
-        {
+        public void GetCompExpShareListTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCompExpShareList").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -478,12 +441,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetCompExpShare_ByRowIDTest()
-        {
+        public void GetCompExpShare_ByRowIDTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCompExpShare_ByRowID").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -498,12 +459,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetCompExpGrpTest()
-        {
+        public void GetCompExpGrpTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCompExpGrp").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -523,12 +482,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         //}
 
         [Test()]
-        public void GetReportAccountingOptLst_REPORTTest()
-        {
+        public void GetReportAccountingOptLst_REPORTTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetReportAccountingOptLst_REPORT").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -544,12 +501,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
 
 
         [Test()]
-        public void GetAccountingMiscItemTest()
-        {
+        public void GetAccountingMiscItemTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountingMiscItem").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -564,12 +519,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetAccountingMiscLstTest()
-        {
+        public void GetAccountingMiscLstTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountingMiscLst").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -584,12 +537,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetAccountingMiscLstByGrpTest()
-        {
+        public void GetAccountingMiscLstByGrpTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountingMiscLstByGrp").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -605,12 +556,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
 
 
         [Test()]
-        public void GetAccountingMiscTest()
-        {
+        public void GetAccountingMiscTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountingMisc").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -632,12 +581,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
 
 
         [Test()]
-        public void GetAccountingIncomeItemTest()
-        {
+        public void GetAccountingIncomeItemTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountingIncomeItem").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -652,12 +599,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetAccountingIncomeLstTest()
-        {
+        public void GetAccountingIncomeLstTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountingIncomeLst").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -672,12 +617,10 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         }
 
         [Test()]
-        public void GetAccountingIncomeTest()
-        {
+        public void GetAccountingIncomeTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountingIncomeLst").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -698,12 +641,12 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         //}
 
         [Test()]
-        public void GetAccountingConditionLst()
-        {
+        public void GetAccountingConditionLst() {
+
+
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountingConditionLst").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
 
@@ -715,6 +658,9 @@ namespace RollsMary.Data.Infos.Accounting.Tests
             }
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+
+
+
         }
 
         //[Test()]
@@ -724,34 +670,46 @@ namespace RollsMary.Data.Infos.Accounting.Tests
         //}
 
         [Test()]
-        public void GetAccountingAgentShareLst()
-        {
+        public void GetAccountingAgentShareTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountingAgentShare").ToList();
-
-            foreach (TestCaseModel _t in _tcl)
-            {
+            int iTestCaseSeqNo = 0;
+            foreach (TestCaseModel _t in _tcl) {
+                iTestCaseSeqNo++;
                 string _rtnMsg = "";
                 int? _rtnErrorCode = 0;
+                string sMessage = "";
+                DateTime dtStart = DateTime.Now;
 
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetAccountingAgentShareResult> _rtnList = __info.GetAccountingAgentShare(JsonConvert.DeserializeObject<RequestModels.Accounting.GetAccountingAgentShareRt>(_t.wInputJson), ref _rtnMsg);
 
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                //if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                //    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
+                    // Create a test result object to list  
+                    sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
+                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                         TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+
+                    Assert.Fail(sMessage);
+                }
+
+                sMessage = "Test case is passed";
+                __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                           TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
+
             }
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
         [Test()]
-        public void GetAccountingConditionTest()
-        {
+        public void GetAccountingConditionTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountingCondition").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
-                int? _rtnErrorCode = 0;
 
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetAccountingConditionResult> _rtnList = __info.GetAccountingCondition(JsonConvert.DeserializeObject<RequestModels.Accounting.GetAccountingConditionRt>(_t.wInputJson), ref _rtnMsg);
@@ -762,6 +720,44 @@ namespace RollsMary.Data.Infos.Accounting.Tests
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+        [Test()]
+        public void GetAccountingIncomeLstByGrpTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountingIncomeLstByGrp").ToList();
 
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _rtnErrorCode = 0;
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetAccountingIncomeLstByGrpResult> _rtnList = __info.GetAccountingIncomeLstByGrp(JsonConvert.DeserializeObject<RequestModels.Accounting.GetAccountingIncomeLstByGrpRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [NUnit.Framework.TearDown]
+        public void AfterEachTest() {
+            // Some tests may not have test case. Insert to  __testresultlist if no test case
+
+            if (TestContext.CurrentContext.Result.Message == "Passed: 0Test(s)")
+                __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, DateTime.Now, DateTime.Now, 0, TestContext.CurrentContext.Test.ClassName,
+                       TestContext.CurrentContext.Test.MethodName, 1, "", "", "Fail",
+                       "No test case"));
+
+        }
+
+
+        /// <summary>
+        /// This function will run after all selected test in this class is finished.
+        /// </summary>
+        [NUnit.Framework.OneTimeTearDown]
+        public void AfterAllTest() {
+            //Save result to DB.
+            Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, System.Configuration.ConfigurationManager.ConnectionStrings["RollsMary.Data.Properties.Settings.RollsMaryRptConnectionString"].ConnectionString);
+
+        }
     }
 }

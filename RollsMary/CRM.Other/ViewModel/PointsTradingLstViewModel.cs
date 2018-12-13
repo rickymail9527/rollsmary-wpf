@@ -7,7 +7,6 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -150,19 +149,20 @@ namespace CRM.Other.ViewModel {
                     pTradingType = __searchPanelVM.UcList2VM?.Key,
                     pFromDateTime = (__searchPanelVM.UcDateTimePeriod2VM != null) ? __searchPanelVM.UcDateTimePeriod2VM.wFmDate : null,
                     pToDateTime = (__searchPanelVM.UcDateTimePeriod2VM != null) ? __searchPanelVM.UcDateTimePeriod2VM.wToDate : null,
-                    pLangCd = LoginInfo.wUsrSysLang,
+                    bLangCd = LoginInfo.wUsrSysLang,
                     pStatus = 'A',
-                    pPageSize = __ucPagerVM.PageSize,
-                    pPageNum = __ucPagerVM.PageNum,
+                    bPageSize = __ucPagerVM.PageSize,
+                    bPageNum = __ucPagerVM.PageNum,
                     bIp = LoginInfo.wCurrentIp
 
                 };
                 var _rp = await Task.Factory.StartNew(() => __repository.GetRptPointsTrading(_rt));
                 if (_rp.msg == "OK") {
-                    if (_rp.pData == null || _rp.pData.Length == 0) {
-                        throw new CustomException(Lang.global_msgNoRecord);
+                    if (_rp.wData?.Length > 0) {
+                        Open_Files(_rp.wData, FunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
-                    Open_Files(_rp.pData, FunctionCd, ExportFileType.EXCEL, 0);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }

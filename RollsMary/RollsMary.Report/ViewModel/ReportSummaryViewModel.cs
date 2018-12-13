@@ -1203,6 +1203,10 @@ namespace RollsMary.Report.ViewModel {
                                         break;
                                     case ParamType.UC_AGENT_R:
                                         if (UcAgentCdVM == null) UcAgentCdVM = new UcAgentViewModel() { wAgentCodeText = Utils.GetLangByKey(_item.wLabelName), VisCompRelate = System.Windows.Visibility.Visible };
+
+                                        if (pFunctionCd == "RMARKERRPT") {
+                                            UcAgentCdVM.IncludeTerminate = "Y";                                       
+                                        }
                                         IsShowUC_AGENT = true;
                                         break;
                                     case ParamType.UC_AGENT_I:

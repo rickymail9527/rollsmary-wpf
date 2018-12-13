@@ -3143,5 +3143,29 @@ namespace RollsMary.Agent.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetRemittanceTranListRp> GetRemittanceTranList(GetRemittanceTranListRt pRt) {
+            GetRemittanceTranListRp _rtn = new GetRemittanceTranListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRemittanceTranListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRemittanceLabelRp> GetRemittanceLabelAsync(GetByAgentCodeIn pRt) {
+            GetRemittanceLabelRp _rtn = new GetRemittanceLabelRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRemittanceLabelAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

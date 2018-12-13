@@ -37,8 +37,8 @@ namespace RollsMary.Share.IM.Service {
         //    client.ClientCredentials.UserName.Password = WCF_PASSWORD;
         //}
 
-        public ofMessageArchive GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt) {
-            ofMessageArchive _rtn = new ofMessageArchive();
+        public List<ofMessageArchive> GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt) {
+            List<ofMessageArchive> _rtn = new List<ofMessageArchive>();
             string pMsg = "";
             pRt.pToken = TOKEN;
             using (var _client = CreateClient()) {

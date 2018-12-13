@@ -425,8 +425,13 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
             set {
                 Set(() => wLocationGrp, ref __wLocationGrp, value);
-                //wCompNo = SysInfo.UcCompany.Where(q => q.wLocationGrp == wLocationGrp).FirstOrDefault().wCompNo;
-                wCageCodeIn = SysInfo.UcCompany.Where(q => q.wLocationGrp == wLocationGrp).FirstOrDefault().wCageCodeIn;
+
+                if (SysInfo.mSysTable.Where(q => q.wItemCode.StartsWith("DEFAULT_TRANSFER_" + value.ToUpper())).Count() > 0) {
+                    wCageCodeIn = SysInfo.mSysTable.Where(q => q.wItemCode.StartsWith("DEFAULT_TRANSFER_" + value.ToUpper())).FirstOrDefault().wValue;
+                } else {
+                    wCageCodeIn = SysInfo.UcCompany.Where(q => q.wLocationGrp == wLocationGrp).FirstOrDefault().wCageCodeIn;
+                }
+                
             }
         }
 

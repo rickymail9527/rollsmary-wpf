@@ -329,7 +329,7 @@ namespace CRM.Master.ViewModel {
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                 SetHotelRp _rp = __repository.SetHotel(rt, ParamIn.bActionType);
                 if (_rp.msg == "OK") {
-                    CRM.Share.Global.OptionLst.HotelLst.ClearHotelLst();//酒店設定有更改就要清空HotelLst,以便從新Load數據
+                    CRM.Share.Global.OptionLst.HotelLst.Clear();//酒店設定有更改就要清空HotelLst,以便從新Load數據
                     Run_CloseCommand();
                 } else {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel ", ParamIn.bActionType.ToString(), _rp.msg));

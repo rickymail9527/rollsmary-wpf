@@ -62,26 +62,29 @@ namespace RollsMary.Share.CRM.Skins {
             var _lv = sender as ItemsControl;
 
             if (_lv != null) {
-                _lv.Loaded += (ss, ee) => {
-                    var _sv = _lv.Template?.FindName("PART_ItemHost", _lv) as ScrollViewer;
-                    // ItemsControl沒有ScrollViewer
-                    if (_sv == null) {
-                        if ((bool)e.NewValue) {
-                            _lv.PreviewMouseWheel += OnLVPreviewMouseWheel;
-                        } else {
-                            _lv.PreviewMouseWheel -= OnLVPreviewMouseWheel;
-                        }
-                    } else {
-                        if ((bool)e.NewValue) {
-                            _sv.PreviewMouseWheel += OnSVPreviewMouseWheel;
-                        } else {
-                            _sv.PreviewMouseWheel -= OnSVPreviewMouseWheel;
-                        }
-                    }
-                };
-
+                if (_lv.IsLoaded) {
+                    SetLVPreviewMouseWheelEvent(_lv, (bool)e.NewValue);
+                } else {
+                    _lv.Loaded += (ss, ee) => SetLVPreviewMouseWheelEvent(_lv, (bool)e.NewValue);
+                }
             }
         }));
+
+        private static void SetLVPreviewMouseWheelEvent(ItemsControl _lv, bool newValue) {
+            var _sv = _lv.Template?.FindName("PART_ItemHost", _lv) as ScrollViewer;
+            // ItemsControl沒有ScrollViewer
+            if (_sv == null) {
+                _lv.PreviewMouseWheel -= OnLVPreviewMouseWheel;
+                if (newValue) {
+                    _lv.PreviewMouseWheel += OnLVPreviewMouseWheel;
+                }
+            } else {
+                _sv.PreviewMouseWheel -= OnSVPreviewMouseWheel;
+                if (newValue) {
+                    _sv.PreviewMouseWheel += OnSVPreviewMouseWheel;
+                }
+            }
+        }
 
         private static void OnLVPreviewMouseWheel(object sender, MouseWheelEventArgs e) {
             var parentScrollViewer = GetParent<ScrollViewer>(sender as DependencyObject);
@@ -188,6 +191,13 @@ namespace RollsMary.Share.CRM.Skins {
                 GetScrollViewer(_obj)?.ScrollToHorizontalOffset((double)e.NewValue);
         }));
         #endregion
+
+        #region ListView表頭實際寬度
+        // 列頭總寬度
+        public static double GetGridViewHeaderRowActualWidth(DependencyObject obj) => (double)obj.GetValue(GridViewHeaderRowActualWidthProperty);
+        public static void SetGridViewHeaderRowActualWidth(DependencyObject obj, double value) => obj.SetValue(GridViewHeaderRowActualWidthProperty, value);
+        public static readonly DependencyProperty GridViewHeaderRowActualWidthProperty = DependencyProperty.RegisterAttached("GridViewHeaderRowActualWidth", typeof(double), typeof(ListViewSkin));
+        #endregion
     }
 
     public static class ListViewItem {
@@ -218,6 +228,34 @@ namespace RollsMary.Share.CRM.Skins {
                     }
                 } else {
                     fe.Margin = margin;
+                }
+            }
+        }
+        #endregion
+
+        #region ListViewItem Content VerticalAlignment(system default center)
+        public static VerticalAlignment GetContentVerticalAlignment(DependencyObject obj) => (VerticalAlignment)obj.GetValue(ContentVerticalAlignmentProperty);
+        public static void SetContentVerticalAlignment(DependencyObject obj, VerticalAlignment value) => obj.SetValue(ContentVerticalAlignmentProperty, value);
+        public static readonly DependencyProperty ContentVerticalAlignmentProperty = DependencyProperty.RegisterAttached("ContentVerticalAlignment", typeof(VerticalAlignment), typeof(ListViewItem), new FrameworkPropertyMetadata(VerticalAlignment.Center, (sender, e) => {
+            var fe = sender as FrameworkElement;
+            if (fe != null) {
+                if (fe.IsLoaded)
+                    SetVerticalAlignment(fe, (VerticalAlignment)e.NewValue);
+                else
+                    fe.Loaded += (sender0, e0) => SetVerticalAlignment(fe, (VerticalAlignment)e.NewValue);
+            }
+        }));
+
+        private static void SetVerticalAlignment(FrameworkElement fe, VerticalAlignment alignment) {
+            if (fe != null) {
+                if (fe is GridViewRowPresenter) {
+                    foreach (var item in LogicalTreeHelper.GetChildren(fe)) {
+                        var cell = item as FrameworkElement;
+                        if (cell != null)
+                            cell.VerticalAlignment = alignment;
+                    }
+                } else {
+                    fe.VerticalAlignment = alignment;
                 }
             }
         }
@@ -257,5 +295,32 @@ namespace RollsMary.Share.CRM.Skins {
         public static Brush GetForeground(DependencyObject obj) => (Brush)obj.GetValue(ForegroundProperty);
         public static void SetForeground(DependencyObject obj, Brush value) => obj.SetValue(ForegroundProperty, value);
         public static readonly DependencyProperty ForegroundProperty = DependencyProperty.Register("Foreground", typeof(Brush), typeof(GridViewHeader));
+
+        // 監聽列頭總寬度
+        public static bool GetListenHeaderRowSizeChanged(DependencyObject obj) => (bool)obj.GetValue(ListenHeaderRowSizeChangedProperty);
+        public static void SetListenHeaderRowSizeChanged(DependencyObject obj, bool value) => obj.SetValue(ListenHeaderRowSizeChangedProperty, value);
+        public static readonly DependencyProperty ListenHeaderRowSizeChangedProperty = DependencyProperty.RegisterAttached("ListenHeaderRowSizeChanged", typeof(bool), typeof(GridViewHeader), new FrameworkPropertyMetadata((sender, e) => {
+            var header = sender as GridViewHeaderRowPresenter;
+            if (header != null) {
+                header.SizeChanged -= GridViewHeaderRowPresenter_SizeChaged;
+                if ((bool)e.NewValue)
+                    header.SizeChanged += GridViewHeaderRowPresenter_SizeChaged;
+            }
+        }));
+
+        // 列頭總寬度
+        public static double GetHeaderRowActualWidth(DependencyObject obj) => (double)obj.GetValue(HeaderRowActualWidthProperty);
+        public static void SetHeaderRowActualWidth(DependencyObject obj, double value) => obj.SetValue(HeaderRowActualWidthProperty, value);
+        public static readonly DependencyProperty HeaderRowActualWidthProperty = DependencyProperty.RegisterAttached("HeaderRowActualWidth", typeof(double), typeof(GridViewHeader));
+
+        private static void GridViewHeaderRowPresenter_SizeChaged(object sender, SizeChangedEventArgs e) {
+            var header = sender as GridViewHeaderRowPresenter;
+            if (header != null) {
+                if (header.IsLoaded)
+                    SetHeaderRowActualWidth(header, header.ActualWidth);
+                else
+                    header.Loaded += (s1, e1) => SetHeaderRowActualWidth(header, header.ActualWidth);
+            }
+        }
     }
 }

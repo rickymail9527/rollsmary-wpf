@@ -37,6 +37,8 @@ namespace RollsMary.Data.Infos.Report {
             string pLocationName = "";
             int? pOverDueDays = null;
             bool pShowUsrId = true;
+            string pIncludeInactiveAccount = "";
+
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pCompanies"] is string) pCompanies = __valCollect["pCompanies"].ToString();
@@ -65,6 +67,9 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pRollSource"] is string) pRollSource = __valCollect["pRollSource"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
+
+
 
             //1.Get Distinct of Agent Name
             //2.Group(Not sql group by ) Data accorindg to Agent Name
@@ -176,7 +181,7 @@ namespace RollsMary.Data.Infos.Report {
                 }
 
                 List<GetRptMarkerResult> _allLst = _info.GetMarkerReport(pAgentCodeIn, "N", pSearchType, pShowSubLevel, pCompanies, pCages, pRefNo, pSettleDate, pShift, pLineGrp, pShowLevel,
-                                                                           pShowOverDueOnly, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, pType, pRollSource, pLangCode);
+                                                                           pShowOverDueOnly, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, pType, pRollSource, pLangCode, pIncludeInactiveAccount);
                 Dictionary<string, List<GetRptMarkerResult>> _dict = new Dictionary<string, List<GetRptMarkerResult>>();
                 if (_allLst.Count() > 0) {
                     foreach (GetRptMarkerResult _rec in _allLst) {

@@ -11,10 +11,8 @@ using System.Xml.Linq;
 namespace CRM.Data.Infos.Inventory {
     public class InventoryInfo {
         private string _RollsmaryconnectionString = CRM.Data.Properties.Settings.Default.RollsMaryConnectionString;
-        private string _RollsmaryRptConnectionString = CRM.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
-
         private string _CRMconnectionString = CRM.Data.Properties.Settings.Default.CRMConnectionString;
-        private string _CRMRptconnectionString = CRM.Data.Properties.Settings.Default.CRMRptConnectionString;
+
         private int _TransactionScopeTimeOut = 60;
 
         public List<GetItemLstResult> GetItemLst(GetItemLstRt pRt, ref string pMsg) {

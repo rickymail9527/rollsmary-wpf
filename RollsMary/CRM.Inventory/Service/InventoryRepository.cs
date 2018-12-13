@@ -836,6 +836,16 @@ namespace CRM.Inventory.Service {
             }
         }
 
+        public GetStockMovementReportRp GetStockMovementReport(GetStockMovementReportRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return _client.GetStockMovementReport(pRt);
+                } catch (Exception e) {
+                    throw e;
+                }
+            }
+        }
+
         #region User Master
         public GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt GetUsers_ByDeptRt) {
             GetUsers_ByDeptRp _rtn = new GetUsers_ByDeptRp();

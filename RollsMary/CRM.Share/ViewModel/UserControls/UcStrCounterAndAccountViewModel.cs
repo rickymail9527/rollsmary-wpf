@@ -281,7 +281,7 @@ namespace CRM.Share.ViewModel.UserControls {
 
         private DateTime? __wDepositDebitDate = DateTime.Now.Date;
         public DateTime? wDepositDebitDate {
-            get { return __wDepositDebitDate; }
+            get { return (__wDepositDebitDate == DateTime.MinValue ? default(DateTime?) : __wDepositDebitDate) ?? (__wDepositDebitDate = DateTime.Today); }
             set { Set(() => wDepositDebitDate, ref __wDepositDebitDate, value); }
         }
 

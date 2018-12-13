@@ -1,13 +1,12 @@
-﻿using CRM.Data.Helpers;
-using CRM.Data.Infos.Marketing;
+﻿using CRM.Data.Infos.Marketing;
+using CRM.Data.Infos.Report;
 using CRM.Data.RequestModels.Marketing;
 using CRM.Wcf.Interfaces;
 using CRM.Wcf.ResponseModels.Marketing;
-using Newtonsoft.Json;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.ServiceModel;
 
@@ -679,33 +678,14 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetRoomBookingDetailsRp GetRoomBookingDetails(GetRoomBookingDetailsRt pRt) {
-            GetRoomBookingDetailsRp _rp = new GetRoomBookingDetailsRp();
+        public GetRoomBookingRefNoForMarketingRp GetRoomBookingRefNoForMarketing(GetRoomBookingRefNoForMarketingRt pRt) {
+            GetRoomBookingRefNoForMarketingRp _rp = new GetRoomBookingRefNoForMarketingRp();
 
             string _msg = String.Empty;
 
             try {
                 MarketingInfo _info = new MarketingInfo();
-                _rp.wLst = _info.GetRoomBookingDetails(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        public GetBookingRoomByBookingRidRp GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt pRt) {
-            GetBookingRoomByBookingRidRp _rp = new GetBookingRoomByBookingRidRp();
-
-            string _msg = String.Empty;
-
-            try {
-                MarketingInfo _info = new MarketingInfo();
-                _rp.wLst = _info.GetBookingRoomByBookingRid(pRt, ref _msg);
+                _rp.wLst = _info.GetRoomBookingRefNoForMarketing(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
             } catch (Exception _ex) {
@@ -735,25 +715,33 @@ namespace CRM.Wcf.Services {
         }
 
         public GetRptGiftRp GetRptGift(GetRptGiftRt pRt) {
-            var response = new GetRptGiftRp();
+            var _rp = new GetRptGiftRp();
+            var _msg = string.Empty;
+
             try {
-                string msg;
-                var info = new MarketingInfo();
-                response.pData = info.GetRptGift(pRt, out msg);
-                response.msg = msg;
-            } catch (RequestException _re) {
-                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
-                if (string.IsNullOrWhiteSpace(_re.errorLog))
-                    _exParam += ",@ip=" + _re.errorLog;
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "Marketingervice_GetRptTaskSheet", _re, _exParam);
-                response.msg = _re.Message;
-            } catch (Exception _ex) {
-                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "MarketingService_GetRptTaskSheet", _ex, _exParam);
-                response.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
-                response.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+                var _filterLst = new Dictionary<string, string> {
+                    { "pAgentCodeIn", pRt.pAgentCodeIn },
+                    { "pDateFrom", pRt.pDateFrom?.ToString("yyyy-MM-dd HH:mm:ss")},
+                    { "pDateTo", pRt.pDateTo?.ToString("yyyy-MM-dd HH:mm:ss")},
+                    { "pReqCounterRid", $"{pRt.pReqCounterRid}"},
+                    { "pType", pRt.pType },
+                    { "pDeptCd", pRt.pDeptCd },
+                    { "pReasonCd", pRt.pReasonCd },
+                    { "pIsReceived", $"{pRt.pIsReceived}" },
+                    { "pStatus", $"{pRt.pStatus}" }
+                };
+
+                var pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Select(x => $"{x.Key}=\"{x.Value}\""))}/>";
+
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetGiftReport(pXMLFilter, pRt.pLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
             }
-            return response;
+
+            return _rp;
         }
         #endregion
 

@@ -45,7 +45,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 if (lst?.Length > 0) {
                     int _row = 1;
 
-                    foreach (var group in lst.GroupBy(x => new { x.wAdjustDt, x.wWarehouseName, x.wApproval, x.wAdjustmentRemark, x.wAdjustmentStatus, x.wCrtDt, x.wUpdDt }).OrderByDescending(x => x.Key.wCrtDt)) {
+                    foreach (var group in lst.GroupBy(x => new { x.wAdjustDt, x.wWarehouseName, x.wApproval, x.wAdjustmentRemark, x.wAdjustmentStatus, x.wCrtDt, x.wUpdDt, x.wStatus }).OrderByDescending(x => x.Key.wCrtDt)) {
                         // 調整時間
                         ws.Cells[_row, 0].Value = group.Key.wAdjustDt?.ToString("yyyy-MM-dd HH:mm:ss");
                         ws.Cells[_row, 0].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
@@ -86,6 +86,11 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                         ws.Cells[_row, 16].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
                         ws.Cells[_row, 16].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                         ws.Cells.GetSubrangeAbsolute(_row, 16, _row + group.Count() - 1, 16).Merged = true;
+                        // 狀態
+                        ws.Cells[_row, 17].Value = group.Key.wStatus;
+                        ws.Cells[_row, 17].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
+                        ws.Cells[_row, 17].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        ws.Cells.GetSubrangeAbsolute(_row, 17, _row + group.Count() - 1, 17).Merged = true;
 
                         foreach (var item in group) {
                             // 訂貨戶口

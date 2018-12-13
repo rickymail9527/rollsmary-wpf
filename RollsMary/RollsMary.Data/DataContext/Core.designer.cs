@@ -3008,7 +3008,7 @@ namespace RollsMary.Data.DataContext.CoreContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -13416,6 +13416,8 @@ namespace RollsMary.Data.DataContext.CoreContext
 		
 		private string _wDialCode;
 		
+		private string _wAppCode;
+		
 		public GetAppSIPTelInfoBySIPNumberResult()
 		{
 		}
@@ -13448,6 +13450,22 @@ namespace RollsMary.Data.DataContext.CoreContext
 				if ((this._wDialCode != value))
 				{
 					this._wDialCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAppCode", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string wAppCode
+		{
+			get
+			{
+				return this._wAppCode;
+			}
+			set
+			{
+				if ((this._wAppCode != value))
+				{
+					this._wAppCode = value;
 				}
 			}
 		}

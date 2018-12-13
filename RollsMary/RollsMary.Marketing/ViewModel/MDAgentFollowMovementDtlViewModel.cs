@@ -4,6 +4,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
@@ -13,8 +14,8 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Data;
-using System.Data.OleDb;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Forms;
 using System.Windows.Input;
@@ -224,9 +225,9 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => VisFunctionKey, ref _VisFunctionKey, value); }
         }
 
+        //private List<GetMDAgentFollowMovementDtl_ImportResult> _MDAgentFollowMovementDtlAllList_Import = new List<GetMDAgentFollowMovementDtl_ImportResult>();
+        private List<GetMDAgentFollowMovementDtl_ImportV2Result> _MDAgentFollowMovementDtlAllList_Import = new List<GetMDAgentFollowMovementDtl_ImportV2Result>();
 
-
-        private List<GetMDAgentFollowMovementDtl_ImportResult> _MDAgentFollowMovementDtlAllList_Import = new List<GetMDAgentFollowMovementDtl_ImportResult>();
 
         private ObservableCollection<GetMDAgentFollowMovementDtlResult> _MDAgentFollowMovementDtlAllList;
         public ObservableCollection<GetMDAgentFollowMovementDtlResult> MDAgentFollowMovementDtlAllList {
@@ -452,10 +453,10 @@ namespace RollsMary.Marketing.ViewModel {
                 return false;
             }
 
-            if (MDAgentFollowMovementDtlAllList.Where(r => r.wIsCommOrg == r.wIsCommNew).Count() > 0) {
-                ShowMessage(DialogType.Information, Lang.global_msgInfoSameIsComm);
-                return false;
-            }
+            //if (MDAgentFollowMovementDtlAllList.Where(r => r.wIsCommOrg == r.wIsCommNew).Count() > 0) {
+            //    ShowMessage(DialogType.Information, Lang.global_msgInfoSameIsComm);
+            //    return false;
+            //}
 
             if (MDAgentFollowMovementDtlAllList != null && MDAgentFollowMovementDtlAllList.Where(r => r.wTeamRid > 0 && (r.wUsrRid == null || r.wUsrRid <= 0 || r.wIsMainInCharge == null || r.wIsMainInCharge == '\0')).Count() > 0) {
                 ShowMessage(DialogType.Error, Lang.msgInfoInputMissing);
@@ -865,7 +866,7 @@ namespace RollsMary.Marketing.ViewModel {
 
                 SetProcessMDAgentFollowMovementDtlRt _rt = new SetProcessMDAgentFollowMovementDtlRt() { pLst = _lst.ToArray(), pMainLst = _mainlst.ToArray(), bMainCompNo = LoginInfo.wCompNo, pAgentFollowMovementRid = AgentFollowMovementRid };
                 IsBusy = true;
-                SetBaseRp _rp = await _repository.SetProcessMDAgentFollowMovementDtl(_rt);
+                SetBaseRp _rp = await _repository.SetProcessMDAgentFollowMovementDtlV2(_rt);
 
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
@@ -1159,78 +1160,98 @@ namespace RollsMary.Marketing.ViewModel {
             ImportData();
         }
 
-        private void ImportData() {
+        //private void ImportData() {
 
 
 
+        //    OpenFileDialog openFileDialog1 = new OpenFileDialog();
+        //    openFileDialog1.Filter = "Excel Files|*.xls;*.xlsx;";
+        //    DialogResult result = openFileDialog1.ShowDialog(); // Show the dialog.
+        //    if (result == DialogResult.OK) {
+        //        string file = openFileDialog1.FileName;
+        //        try {
+        //            string strConn = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + file + "; Extended Properties=\"Excel 12.0;HDR=YES;IMEX=0\"";
+        //            OleDbConnection conn = new OleDbConnection(strConn);
+        //            conn.Open();
+        //            string sheet1 = conn.GetSchema("Tables").Rows[0]["TABLE_NAME"].ToString();
+        //            OleDbCommand oconn = new OleDbCommand("select * from [" + sheet1 + "]", conn);
+
+        //            OleDbDataReader myReader = oconn.ExecuteReader(CommandBehavior.CloseConnection);
+
+        //            List<AgentFollowImportModel> ImportLst = new List<AgentFollowImportModel>();
+        //            int _ExcelRow = 1;
+        //            while (myReader.Read()) {
+
+
+        //                //if (myReader["業績歸屬戶口號碼"].ToString() == string.Empty ||
+        //                //    myReader["業績歸屬中文名稱"].ToString() == string.Empty ||
+        //                //    myReader["原跟進組別"].ToString() == string.Empty ||
+        //                //    myReader["原跟進同事員工號碼"].ToString() == string.Empty ||
+        //                //    myReader["原跟進同事"].ToString() == string.Empty ||
+        //                //    myReader["跟進組別"].ToString() == string.Empty ||
+        //                //    myReader["跟進同事員工號碼"].ToString() == string.Empty ||
+        //                //    myReader["跟進同事"].ToString() == string.Empty
+
+        //                //    ) {
+        //                //    ShowMessage(DialogType.Information,
+        //                //        Lang.global_msgErrCorrectRow + (_ExcelRow + 1) + ", " + Lang.global_msgErrUploadAgain, 6, true);
+        //                //    conn.Close();
+        //                //    return;
+        //                //}
+
+        //                AgentFollowImportModel data = new AgentFollowImportModel();
+        //                data.wAgentCodeIn = (string)myReader["業績歸屬戶口編號"].ToString();
+        //                data.wAgentCode = (string)myReader["業績歸屬戶口號碼"].ToString();
+        //                data.wAgentName = (string)myReader["業績歸屬中文名稱"].ToString();
+        //                data.wTeamName_Org = (string)myReader["原跟進組別"].ToString();
+        //                data.wUsrId_Org = (string)myReader["原跟進同事員工號碼"].ToString();
+        //                data.wUsrCName_Org = (string)myReader["原跟進同事"].ToString();
+        //                data.wTeamName_New = (string)myReader["跟進組別"].ToString();
+        //                data.wUsrId_New = (string)myReader["跟進同事員工號碼"].ToString();
+        //                data.wUsrCName_New = (string)myReader["跟進同事"].ToString();
+        //                data.wIsMainInCharge_New = 'Y';
+        //                data.wIsCommOrg = Convert.ToChar((string)myReader["業績歸屬"]);
+        //                data.wIsCommNew = Convert.ToChar((string)myReader["新業績歸屬"]);
+
+        //                ImportLst.Add(data);
+        //                _ExcelRow++;
+        //            }
+
+        //            conn.Close();
+
+        //            GetMDAgentFollowMovementDtl_ImportAsync(ImportLst);
+
+        //        } catch (Exception ex) {
+        //            ShowMessage(DialogType.Error, ex.Message);
+        //        }
+        //    }
+        //}
+
+        private async void ImportData() {
             OpenFileDialog openFileDialog1 = new OpenFileDialog();
             openFileDialog1.Filter = "Excel Files|*.xls;*.xlsx;";
             DialogResult result = openFileDialog1.ShowDialog(); // Show the dialog.
+
             if (result == DialogResult.OK) {
                 string file = openFileDialog1.FileName;
+                IsBusy = true;
                 try {
-                    string strConn = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + file + "; Extended Properties=\"Excel 12.0;HDR=YES;IMEX=0\"";
-                    OleDbConnection conn = new OleDbConnection(strConn);
-                    conn.Open();
-                    string sheet1 = conn.GetSchema("Tables").Rows[0]["TABLE_NAME"].ToString();
-                    OleDbCommand oconn = new OleDbCommand("select * from [" + sheet1 + "]", conn);
+                    List<AgentFollowImportV2Model> _import = await Task.Run(() => Utils.ImportFromExcelWithModelDesc<AgentFollowImportV2Model>(file));
 
-                    OleDbDataReader myReader = oconn.ExecuteReader(CommandBehavior.CloseConnection);
-
-                    List<AgentFollowImportModel> ImportLst = new List<AgentFollowImportModel>();
-                    int _ExcelRow = 1;
-                    while (myReader.Read()) {
-
-
-                        //if (myReader["業績歸屬戶口號碼"].ToString() == string.Empty ||
-                        //    myReader["業績歸屬中文名稱"].ToString() == string.Empty ||
-                        //    myReader["原跟進組別"].ToString() == string.Empty ||
-                        //    myReader["原跟進同事員工號碼"].ToString() == string.Empty ||
-                        //    myReader["原跟進同事"].ToString() == string.Empty ||
-                        //    myReader["跟進組別"].ToString() == string.Empty ||
-                        //    myReader["跟進同事員工號碼"].ToString() == string.Empty ||
-                        //    myReader["跟進同事"].ToString() == string.Empty
-
-                        //    ) {
-                        //    ShowMessage(DialogType.Information,
-                        //        Lang.global_msgErrCorrectRow + (_ExcelRow + 1) + ", " + Lang.global_msgErrUploadAgain, 6, true);
-                        //    conn.Close();
-                        //    return;
-                        //}
-
-                        AgentFollowImportModel data = new AgentFollowImportModel();
-                        data.wAgentCodeIn = (string)myReader["業績歸屬戶口編號"].ToString();
-                        data.wAgentCode = (string)myReader["業績歸屬戶口號碼"].ToString();
-                        data.wAgentName = (string)myReader["業績歸屬中文名稱"].ToString();
-                        data.wTeamName_Org = (string)myReader["原跟進組別"].ToString();
-                        data.wUsrId_Org = (string)myReader["原跟進同事員工號碼"].ToString();
-                        data.wUsrCName_Org = (string)myReader["原跟進同事"].ToString();
-                        data.wTeamName_New = (string)myReader["跟進組別"].ToString();
-                        data.wUsrId_New = (string)myReader["跟進同事員工號碼"].ToString();
-                        data.wUsrCName_New = (string)myReader["跟進同事"].ToString();
-                        data.wIsMainInCharge_New = 'Y';
-                        data.wIsCommOrg = Convert.ToChar((string)myReader["業績歸屬"]);
-                        data.wIsCommNew = Convert.ToChar((string)myReader["新業績歸屬"]);
-
-                        ImportLst.Add(data);
-                        _ExcelRow++;
-                    }
-
-                    conn.Close();
-
-                    GetMDAgentFollowMovementDtl_ImportAsync(ImportLst);
-
+                    GetMDAgentFollowMovementDtl_ImportAsync(_import);
                 } catch (Exception ex) {
                     ShowMessage(DialogType.Error, ex.Message);
+                } finally {
+                    IsBusy = false;
                 }
             }
         }
 
-        private async void GetMDAgentFollowMovementDtl_ImportAsync(List<AgentFollowImportModel> pList) {
+        private async void GetMDAgentFollowMovementDtl_ImportAsync(List<AgentFollowImportV2Model> pList) {
 
             try {
-                GetMDAgentFollowMovementDtl_ImportRt _rt = new GetMDAgentFollowMovementDtl_ImportRt() { pLst = pList.ToArray(), pUsrRid = LoginInfo.wUserRid ?? 0, pLineGrp = "" };
-                GetMDAgentFollowMovementDtl_ImportRp _rp = await _repository.GetMDAgentFollowMovementDtl_ImportAsync(_rt);
+                GetMDAgentFollowMovementDtl_ImportV2Rt _rt = new GetMDAgentFollowMovementDtl_ImportV2Rt() { pLst = pList.ToArray(), pUsrRid = LoginInfo.wUserRid ?? 0, pLineGrp = "" };
+                GetMDAgentFollowMovementDtl_ImportV2Rp _rp = await _repository.GetMDAgentFollowMovementDtl_ImportV2Async(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
                         _MDAgentFollowMovementDtlAllList_Import = _rp.wLst.ToList();
@@ -1278,6 +1299,7 @@ namespace RollsMary.Marketing.ViewModel {
                     , TeamMemberLst = __AllTeamMemberList.Where(s => s.wTeamRID == item.wTeamRid).ToList()
                     , wIsCommOrg = item.wIsCommOrg
                     , wIsCommNew = item.wIsCommNew
+                    , wType = item.wType
 
                 });
                 MDAgentFollowMovementDtPageList.Add(new GetMDAgentFollowMovementDtlResult() {
@@ -1307,6 +1329,7 @@ namespace RollsMary.Marketing.ViewModel {
                      , TeamMemberLst = __AllTeamMemberList.Where(s => s.wTeamRID == item.wTeamRid).ToList()
                      , wIsCommOrg = item.wIsCommOrg
                      , wIsCommNew = item.wIsCommNew
+                     , wType = item.wType
                 });
 
 
@@ -1325,15 +1348,16 @@ namespace RollsMary.Marketing.ViewModel {
             //1.同一戶口,同一跟進級別, 不能有相同的跟員工
             List<GetMDAgentFollowMovementDtlResult> _Lst = (from o in MDAgentFollowMovementDtlAllList
                                                             where ((o.wTeamRid != null || o.wTeamRid > 0) && (o.wUsrRid == null || o.wUsrRid > 0) && !string.IsNullOrEmpty(o.wAgentCodeIn))
-                                                            group o by new { o.wAgentCodeIn, o.wTeamRid, o.wUsrRid } into g
+                                                            group o by new { o.wAgentCodeIn, o.wTeamRid, o.wUsrRid, o.wType } into g
                                                             select new GetMDAgentFollowMovementDtlResult {
                                                                 wAgentCodeIn = g.Key.wAgentCodeIn,
                                                                 wTeamRid = g.Key.wTeamRid,
-                                                                wUsrRid = g.Key.wUsrRid
+                                                                wUsrRid = g.Key.wUsrRid,
+                                                                wType = g.Key.wType
                                                             }).ToList();
 
             foreach (GetMDAgentFollowMovementDtlResult item in _Lst) {
-                if (MDAgentFollowMovementDtlAllList.Where(r => r.wAgentCodeIn == item.wAgentCodeIn && r.wTeamRid == item.wTeamRid && r.wUsrRid == item.wUsrRid).Count() > 1) {
+                if (MDAgentFollowMovementDtlAllList.Where(r => r.wAgentCodeIn == item.wAgentCodeIn && r.wTeamRid == item.wTeamRid && r.wUsrRid == item.wUsrRid && r.wType == item.wType).Count() > 1) {
                     ShowMessage(DialogType.Information, Lang.global_msgInfoSameStaffWithAgentAndTeam);
                     return false;
                 }
@@ -1355,10 +1379,10 @@ namespace RollsMary.Marketing.ViewModel {
                     return false;
                 }
 
-                if (MDAgentFollowMovementDtlAllList.Where(r => r.wIsCommOrg == r.wIsCommNew).Count() > 1) {
-                    ShowMessage(DialogType.Information, Lang.global_msgInfoSameIsComm);
-                    return false;
-                }
+                //if (MDAgentFollowMovementDtlAllList.Where(r => r.wIsCommOrg == r.wIsCommNew).Count() > 1) {
+                //    ShowMessage(DialogType.Information, Lang.global_msgInfoSameIsComm);
+                //    return false;
+                //}
             }
             return b;
 

@@ -74,7 +74,7 @@
                     <TextBox
                         IsEnabled="{Binding IsEnableDepositAmt}"
                         Style="{StaticResource TextBoxStyle}"
-                        Text="{Binding wDepositAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                        Text="{Binding wDepositAmt, Converter={DigitalValidator}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                 </StackPanel>
             </StackPanel>
             <StackPanel Orientation="Horizontal">

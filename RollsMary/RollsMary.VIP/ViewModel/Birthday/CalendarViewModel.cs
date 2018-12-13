@@ -23,23 +23,24 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         private IVIPRepository __repository;
 
         private string __calendarType;
-        private ReadOnlyCollection<Option> __giftTypeLst;
+        // 生日禮物類別（禮物類別與代表顏色）
+        private ReadOnlyCollection<Option> GiftTypeLst { get; set; }
 
-        // 當前年
+        // 日曆顯示的年
         private int __year;
         public int Year {
             get { return __year; }
             set { this.SetValue(ref __year, value); }
         }
 
-        // 當前月
+        // 日曆顯示的月
         private int __month;
         public int Month {
             get { return __month; }
             set { this.SetValue(ref __month, value); }
         }
 
-        // 當前日期
+        // 日曆揀中的日期
         private DateTime __selectedDate;
         public DateTime SelectedDate {
             get { return __selectedDate; }
@@ -53,7 +54,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __totalCount, value); }
         }
 
-        // 需送出生日禮物數量
+        // 需送出生日禮物數量（已批核）
         private int __approvedCount;
         public int ApprovedCount {
             get { return __approvedCount; }
@@ -116,7 +117,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         public CalendarViewModel() {
             this.__repository = new VIPRepository();
-            this.__giftTypeLst = OptionLst.LoadGiftType(false);
+            this.GiftTypeLst = OptionLst.LoadGiftType(false);
             this.RegionLst = OptionLst.LoadBirthdayRegion(true);
             this.SelectedRegion = this.RegionLst.First();
         }
@@ -142,12 +143,12 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             this.Month = _firstDayOfMonth.Date.Month;
 
             // 禮物類別與代表顏色(Popup Label Title)
-            var _giftTitle_001 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "001")?.Title;
-            var _giftColor_001 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "001")?.Color;
-            var _giftTitle_002 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "002")?.Title;
-            var _giftColor_002 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "002")?.Color;
-            var _giftTitle_003 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "003")?.Title;
-            var _giftColor_003 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "003")?.Color;
+            var _giftTitle_001 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "001")?.Title;
+            var _giftColor_001 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "001")?.Color;
+            var _giftTitle_002 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "002")?.Title;
+            var _giftColor_002 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "002")?.Color;
+            var _giftTitle_003 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "003")?.Title;
+            var _giftColor_003 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "003")?.Color;
 
             foreach (var item in this.CalendarDateLst) {
                 item.Schedule = new CalendarModel {
@@ -224,12 +225,12 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             if (_rp?.msg == "OK") {
                 var _lst = _rp.wLst ?? new GetBirthdayDailySummaryResult[0];
 
-                var _giftTitle_001 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "001")?.Title;
-                var _giftColor_001 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "001")?.Color;
-                var _giftTitle_002 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "002")?.Title;
-                var _giftColor_002 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "002")?.Color;
-                var _giftTitle_003 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "003")?.Title;
-                var _giftColor_003 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "003")?.Color;
+                var _giftTitle_001 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "001")?.Title;
+                var _giftColor_001 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "001")?.Color;
+                var _giftTitle_002 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "002")?.Title;
+                var _giftColor_002 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "002")?.Color;
+                var _giftTitle_003 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "003")?.Title;
+                var _giftColor_003 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "003")?.Color;
 
                 foreach (var item in this.CalendarDateLst) {
                     item.Schedule = new CalendarModel {

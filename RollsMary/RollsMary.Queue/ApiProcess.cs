@@ -82,6 +82,8 @@ namespace RollsMary.Queue {
                 CallApi_V2Article(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.Telebet) {
                 CallApi_Telebet(pData, ref _isFind);
+            } else if (pData.wQueueType == QueueType.SUNPBX) {
+                CallApi_SUNPBX(pData, ref _isFind);
             }
 
             //如果沒找到，再從所有的function 找.
@@ -974,12 +976,14 @@ namespace RollsMary.Queue {
                     break;
                 case "OP_TELEBET_MONITORING_SMS":
                     try {
+
                         pData.wSpParam = pData.wSpParam.Replace(" ", "");
                         spParamLst = pData.wSpParam.Split(',');
                         string _pOpStatus = string.Empty;
                         string _pOpRefNo = string.Empty;
                         string _pTelbCustomerID = string.Empty;
                         string _pTableName = string.Empty;
+                        string _pSeatIDStr = string.Empty;
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pOpStatus")) {
                                 _pOpStatus = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
@@ -989,9 +993,11 @@ namespace RollsMary.Queue {
                                 _pTelbCustomerID = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             } else if (spParam.StartsWith("@pTableName")) {
                                 _pTableName = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            } else if (spParam.StartsWith("@pSeatID")) {
+                                _pSeatIDStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
-                        ProcessOpTeleBetMonitoringSMS(_pOpStatus, _pOpRefNo, _pTelbCustomerID, _pTableName);
+                        ProcessOpTeleBetMonitoringSMS(_pOpStatus, _pOpRefNo, _pTelbCustomerID, _pTableName, Convert.ToInt32(_pSeatIDStr));
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                     } catch (Exception _ex) {
@@ -1027,20 +1033,35 @@ namespace RollsMary.Queue {
                     try {
                         pData.wSpParam = pData.wSpParam.Replace(" ", "");
                         spParamLst = pData.wSpParam.Split(',');
-                        int pSendType = 0;
+
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pRowID")) {
                                 pRowID = long.Parse(spParam.Substring(spParam.Replace("'", "").IndexOf("=") + 1));
-                            } else if (spParam.StartsWith("@pSendType")) {
-                                pSendType = int.Parse(spParam.Substring(spParam.IndexOf("=") + 1));
                             } else if (spParam.StartsWith("@pGuid")) {
                                 pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            } else if (spParam.StartsWith("@pLangCd")) {
+                                pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
-                        ProcessPurchaseReminderSMSCRM(pRowID, pSendType, pGuid);
+                        ProcessPurchaseReminderSMSCRM(pRowID, pGuid, pLangCd);
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
                     } catch (Exception _ex) {
                         __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
+                case "HOLDSMS":
+                    pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                    spParamLst = pData.wSpParam.Split(',');
+                    string pHoldExpired = "N";
+                    foreach (string spParam in spParamLst) {
+                        if (spParam.StartsWith("@pTableRowID")) {
+                            pRowID = long.Parse(spParam.Substring(spParam.Replace("'", "").IndexOf("=") + 1));
+                        } else if (spParam.StartsWith("@pIsExpired")) {
+                            pHoldExpired = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                        }
+                    }
+                    if (pHoldExpired == "Y") {
+                        ProcessExpiredHoldSMS(pRowID);
                     }
                     break;
             }
@@ -1224,6 +1245,14 @@ namespace RollsMary.Queue {
                 ProcessSyncOpSettle(pData);
             }
         }
+
+        private void CallApi_SUNPBX(GetApiLogQueueResult pData, ref bool pIsFind) {
+            if (pData.wApiName.StartsWith("SUNPBX")) {
+                pIsFind = true;
+                ProcessSUNPBX(pData);
+            }
+        }
+
         private void CallApi_Other(GetApiLogQueueResult pData, ref bool pIsFind) {
             //var excludeApi = new string[] { ENUM_API_NAME.sms_internal.ToString(), ENUM_API_NAME.sms.ToString() };
             //var excludeSrc = new string[] { "CRM", "DBJOB", "SunCity" };

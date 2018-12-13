@@ -2832,9 +2832,7 @@ namespace CRM.Inventory.ViewModel {
                     _rc.wUpdBy = (long)base.UpdateUserRid;
                     _dtl.Add(_rc);
                 }
-                if (_dtl != null && _dtl.Count > 0) {
-                    _rt.pDtlLst = _dtl.ToArray();
-                }
+                _rt.pDtlLst = _dtl.ToArray();
 
                 // Item List
                 ObservableCollection<GetStockSalesItemLstResult> _item = new ObservableCollection<GetStockSalesItemLstResult>();
@@ -2855,16 +2853,14 @@ namespace CRM.Inventory.ViewModel {
                     }
                 }
 
-                if (_item != null && _item.Count > 0) {
-                    _rt.pItemLst = _item.ToArray();
-                }
+                _rt.pItemLst = _item.ToArray();
 
                 //判斷如果是特殊操作：客户新增dtl数据后，没有按save 直接按完成，这样的操作要先存儲 dtl數據，否則付款方式为 公司送客 就会没有在送礼/特批那里产生一条数据 
-                if (__isClickComplete && SelectedPaymentMethod == "GC" && _rt?.pDtlLst.Count() > 0) {
+                if (__isClickComplete && SelectedPaymentMethod == "GC" && _rt.pDtlLst.Count() > 0) {
 
                     _rt.pDtlLst.Remove(item => item.RowID < 9999 && item.RecordState == "D");
 
-                    if (_rt.pDtlLst?.Count() > 0 && (_rt.pDtlLst.Any(result => result.wStockSalesRid == 0) || (StockSalesResult.wTotalCost != __originalStockSalesResultData.wTotalCost))) {
+                    if (_rt.pDtlLst.Count() > 0 && (_rt.pDtlLst.Any(result => result.wStockSalesRid == 0) || (StockSalesResult.wTotalCost != __originalStockSalesResultData.wTotalCost))) {
                         try {
 
                             var _count = _rt.pDtlLst.Count();

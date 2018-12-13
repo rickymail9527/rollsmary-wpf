@@ -439,11 +439,11 @@ namespace CRM.Marketing.Service {
             return _rtn;
         }
 
-        public GetBookingRoomByBookingRidRp GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt GetBookingRoomByBookingRidRt) {
-            GetBookingRoomByBookingRidRp _rtn = new GetBookingRoomByBookingRidRp();
+        public GetRoomBookingRefNoForMarketingRp GetRoomBookingRefNoForMarketing(GetRoomBookingRefNoForMarketingRt pRt) {
+            GetRoomBookingRefNoForMarketingRp _rtn = new GetRoomBookingRefNoForMarketingRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt);
+                    _rtn = _client.GetRoomBookingRefNoForMarketing(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

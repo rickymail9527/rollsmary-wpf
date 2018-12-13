@@ -176,6 +176,8 @@ namespace CRM.Share.Service {
 
         GetSMSAdditionalExpensesBookingRp GetSMSAdditionalExpensesBooking(GetSMSAdditionalExpensesBookingRt pRt);
 
+        GetSMSLangByAgentCodeInRp GetSMSLangByAgentCodeIn(GetSMSLangByAgentCodeInRt pRt);
+
         #endregion
 
         #region SMS Template By Prefix

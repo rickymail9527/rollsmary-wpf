@@ -159,7 +159,7 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wTeamName_org}" Header="{x:Static lang:Lang.global_txtFollowGroup_Original}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUsrCName_org}" Header="{x:Static lang:Lang.txtStaffFollowLst_Original}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wIsMainInCharge_org, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDAgentFollowMainInChargeOptLst.Options}}" Header="{x:Static lang:Lang.txtMainOrSecondaryStaff_Original}" />
-                        <GridViewColumn Header="{x:Static lang:Lang.txtIsComm}">
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtIsComm}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <CheckBox
@@ -168,13 +168,13 @@
                                         IsChecked="{Binding wIsCommOrg, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
+                        </GridViewColumn>-->
 
                         <GridViewColumn
                             Width="50"
                             DisplayMemberBinding="{Binding wAction, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDAgentFollowEditTypeOptLst.Options}}"
                             Header="" />
-                        <GridViewColumn Header="{x:Static lang:Lang.global_txtFollowGroup_New}">
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.global_txtFollowGroup_New}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <ComboBox
@@ -184,11 +184,13 @@
                                         ItemsSource="{Binding DataContext.TeamLst, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
                                         SelectedValue="{Binding wTeamRid}"
                                         SelectedValuePath="RowID">
-                                        <!--<i:Interaction.Triggers>
+                        -->
+                        <!--<i:Interaction.Triggers>
                                             <i:EventTrigger EventName="SelectionChanged">
                                                 <i:InvokeCommandAction Command="{Binding DataContext.TeamSelectionChangedCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" CommandParameter="{Binding SelectedItem, ElementName=cbTeam}" />
                                             </i:EventTrigger>
                                         </i:Interaction.Triggers>-->
+                        <!--
                                     </ComboBox>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
@@ -216,9 +218,14 @@
                                         SelectedValuePath="Key" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
+                        </GridViewColumn>-->
 
-                        <GridViewColumn Header="{x:Static lang:Lang.txtNewIsComm}">
+                        <GridViewColumn DisplayMemberBinding="{Binding wTeamName}" Header="{x:Static lang:Lang.global_txtFollowGroup_New}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wUsrCName}" Header="{x:Static lang:Lang.txtStaffFollowLst_New}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wIsMainInCharge, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDAgentFollowMainInChargeOptLst.Options}}" Header="{x:Static lang:Lang.txtMainOrSecondaryStaff_New}" />
+
+                        <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDAgentFollowAssignTypeOptLst.Options}}" Header="{x:Static lang:Lang.wType}" />
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtNewIsComm}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <CheckBox
@@ -227,7 +234,7 @@
                                         IsChecked="{Binding wIsCommNew, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
+                        </GridViewColumn>-->
 
                         <GridViewColumn Header="{x:Static lang:Lang.wRemark}">
                             <GridViewColumn.CellTemplate>

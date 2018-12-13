@@ -1,17 +1,17 @@
-﻿using System;
-using System.Linq;
-using System.ServiceModel;
-using RollsMary.Data.RequestModels.Accounting;
-using RollsMary.Wcf.ResponseModels.Accounting;
-using RollsMary.Data.Infos.Accounting;
-using RollsMary.Wcf.Interfaces;
-using RollsMary.Wcf.Helpers;
-using RollsMary.Data.RequestModels;
+﻿using Newtonsoft.Json;
 using RollsMary.Data;
+using RollsMary.Data.Infos.Accounting;
+using RollsMary.Data.RequestModels;
+using RollsMary.Data.RequestModels.Accounting;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
+using RollsMary.Wcf.Helpers;
+using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels;
-using Newtonsoft.Json;
+using RollsMary.Wcf.ResponseModels.Accounting;
+using System;
+using System.Linq;
+using System.ServiceModel;
 
 namespace RollsMary.Wcf.Services {
     // NOTE: You can use the "Rename" command on the "Refactor" menu to change the class name "AccountingService" in code, svc and config file together.
@@ -22,7 +22,7 @@ namespace RollsMary.Wcf.Services {
 
         public GetGlDeptListRp GetGlDeptList(GetGlDeptListRt pRt) {
             GetGlDeptListRp _rp = new GetGlDeptListRp();
-            string _msg = string.Empty;
+            string _msg = "";//string.Empty;
             try {
                 AccountingInfo _info = new AccountingInfo();
                 _rp.wLst = _info.GetGlDeptList(pRt, ref _msg);
@@ -691,7 +691,7 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
-        
+
         public SetAccountingConditionRp SetAccountingCondition(SetAccountingConditionRt pRt) {
             SetAccountingConditionRp _rp = new SetAccountingConditionRp();
             string _msg = String.Empty;
@@ -724,6 +724,6 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
-        
+
     }
 }

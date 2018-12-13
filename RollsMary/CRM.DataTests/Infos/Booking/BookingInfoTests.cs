@@ -1296,11 +1296,11 @@ namespace CRM.Data.Infos.Booking.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                var _rtGetBookingLeading = new GetBookingLeadingRt();
+                var _rtGetBookingLeading = new GetBookingLeadingByBookingRidRt();
                 _rtGetBookingLeading.pBookingRid = iBookingRID ?? 0;
 
                 // To get RowID of newly insert BookingLeading for updating and deleting 
-                List<GetBookingLeadingResult> _rtnListBookingLeading = __info.GetBookingLeading(_rtGetBookingLeading, ref _rtnMsg);
+                List<GetBookingLeadingByBookingRidResult> _rtnListBookingLeading = __info.GetBookingLeadingByBookingRid(_rtGetBookingLeading, ref _rtnMsg);
                 if (_rtnListBookingLeading.Count == 0) {
                     sMessage = "Booking Leading cannot be found";
 
@@ -1330,7 +1330,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                _rtnListBookingLeading = __info.GetBookingLeading(_rtGetBookingLeading, ref _rtnMsg);
+                _rtnListBookingLeading = __info.GetBookingLeadingByBookingRid(_rtGetBookingLeading, ref _rtnMsg);
                 if (_rtnListBookingLeading[0].wStatus != 'T') {
                     sMessage = "Delete Failed. Status cannnot be changed to T. Message = " + _rtnMsg;
 
@@ -1360,9 +1360,9 @@ namespace CRM.Data.Infos.Booking.Tests {
         }
 
         [Test]
-        public void GetBookingLeadingTest() {
+        public void GetBookingLeadingByBookingRidTest() {
 
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingLeading").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingLeadingByBookingRid").ToList();
             if (_tcl.Count == 0)
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
@@ -1372,13 +1372,13 @@ namespace CRM.Data.Infos.Booking.Tests {
                 DateTime dtStart = DateTime.Now;
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetBookingLeadingResult> _rtnList = __info.GetBookingLeading(JsonConvert.DeserializeObject<GetBookingLeadingRt>(_t.wInputJson), ref _rtnMsg);
+                List<GetBookingLeadingByBookingRidResult> _rtnList = __info.GetBookingLeadingByBookingRid(JsonConvert.DeserializeObject<GetBookingLeadingByBookingRidRt>(_t.wInputJson), ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
 
                 if (_rtnList.Count == 0) {
-                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingLeading] by testing input..";
+                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingLeadingByBookingRid] by testing input..";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
@@ -1387,7 +1387,64 @@ namespace CRM.Data.Infos.Booking.Tests {
 
                 //Check if key field is NULL. 
                 if (_rtnList[0].wBookingStatus == null || _rtnList[0].wBookingRid == 0 || _rtnList[0].RowID == 0 || _rtnList[0].wOrderNo == null || _rtnList[0].wRegion == null) {
-                    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetBookingLeading] is null.";
+                    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetBookingLeadingByBookingRid] is null.";
+
+                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                       TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+                    Assert.Fail(sMessage);
+                }
+
+
+                sMessage = "Test case is passed";
+                __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                           TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
+
+
+            }
+
+            /*
+             * Commented by Robbie
+             * As there are extended field in GetBookingLeadingResult and not query from stored procedure [spq].[GetBookingLeading], the following function always find not matched.
+           
+           List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetBookingLeadingResult)),
+                           RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetBookingLeading", "CRM"), new List<string>());
+
+           if (_mismatchColList.Count() > 0)
+               Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+               */
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test]
+        public void GetBookingLeadingByTravelPkgRidTest() {
+
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingLeadingByTravelPkgRid").ToList();
+            if (_tcl.Count == 0)
+                Assert.Fail("There is no corresponding record");
+            int iTestCaseSeqNo = 0;
+            foreach (TestCaseModel _t in _tcl) {
+                iTestCaseSeqNo++;
+                string sMessage = "";
+                DateTime dtStart = DateTime.Now;
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetBookingLeadingByTravelPkgRidResult> _rtnList = __info.GetBookingLeadingByTravelPkgRid(JsonConvert.DeserializeObject<GetBookingLeadingByTravelPkgRidRt>(_t.wInputJson), ref _rtnMsg);
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+
+                if (_rtnList.Count == 0) {
+                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingLeadingByTravelPkgRid] by testing input..";
+
+                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                       TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+                    Assert.Fail(sMessage);
+                }
+
+                //Check if key field is NULL. 
+                if (_rtnList[0].wBookingStatus == null || _rtnList[0].wBookingRid == 0 || _rtnList[0].RowID == 0 || _rtnList[0].wOrderNo == null || _rtnList[0].wRegion == null) {
+                    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetBookingLeadingByTravelPkgRid] is null.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
@@ -1508,12 +1565,10 @@ namespace CRM.Data.Infos.Booking.Tests {
 
 
                 // To get RowID from eBookingFerry
-                var _rtGetBookingTour = new GetBookingTourGuideRt();
+                var _rtGetBookingTour = new GetBookingTourGuideByBookingRidRt();
                 _rtGetBookingTour.pBookingRid = iBookingRID ?? 0;
 
-
-
-                List<GetBookingTourGuideResult> _rtnListBookingTour = __info.GetBookingTourGuide(_rtGetBookingTour, ref _rtnMsg);
+                var _rtnListBookingTour = __info.GetBookingTourGuideByBookingRid(_rtGetBookingTour, ref _rtnMsg);
                 if (_rtnListBookingTour.Count == 0) {
 
                     sMessage = "Newly inserted Booking TourGuide entry cannot be found";
@@ -1558,9 +1613,9 @@ namespace CRM.Data.Infos.Booking.Tests {
         }
 
         [Test]
-        public void GetBookingTourGuideTest() {
+        public void GetBookingTourGuideByBookingRidTest() {
 
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingTourGuide").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingTourGuideByBookingRid").ToList();
             if (_tcl.Count == 0)
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
@@ -1570,7 +1625,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 DateTime dtStart = DateTime.Now;
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetBookingTourGuideResult> _rtnList = __info.GetBookingTourGuide(JsonConvert.DeserializeObject<GetBookingTourGuideRt>(_t.wInputJson), ref _rtnMsg);
+                var _rtnList = __info.GetBookingTourGuideByBookingRid(JsonConvert.DeserializeObject<GetBookingTourGuideByBookingRidRt>(_t.wInputJson), ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
@@ -1582,7 +1637,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 }
 
                 if (_rtnList.Count == 0) {
-                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingTourGuide] by testing input.";
+                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingTourGuideByBookingRid] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
@@ -1591,7 +1646,7 @@ namespace CRM.Data.Infos.Booking.Tests {
 
                 //Check if key field is NULL.
                 if (_rtnList[0].wBookingRid == 0 || _rtnList[0].wBookingStatus == null || _rtnList[0].wPaymentMethod == null || _rtnList[0].wOrderNo == null || _rtnList[0].wBookingStatus == null) {
-                    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetBookingTourGuide] is null.";
+                    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetBookingTourGuideByBookingRid] is null.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
@@ -1607,10 +1662,10 @@ namespace CRM.Data.Infos.Booking.Tests {
 
             /*
                * Commented by Robbie
-               * As there are extended field in GetBookingTourGuideResult and not query from stored procedure [spq].[GetBookingTourGuide], the following function always find not matched.
+               * As there are extended field in GetBookingTourGuideResult and not query from stored procedure [spq].[GetBookingTourGuideByBookingRid], the following function always find not matched.
 
            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetBookingTourGuideResult)),
-                           RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetBookingTourGuide", "CRM"), new List<string>());
+                           RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetBookingTourGuideByBookingRid", "CRM"), new List<string>());
 
            if (_mismatchColList.Count() > 0)
                Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
@@ -1621,9 +1676,9 @@ namespace CRM.Data.Infos.Booking.Tests {
         }
 
         [Test]
-        public void GetBookingTourByTravelPkgRidTest() {
+        public void GetBookingTourGuideByTravelPkgRidTest() {
 
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingTourByTravelPkgRid").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingTourGuideByTravelPkgRid").ToList();
             if (_tcl.Count == 0)
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
@@ -1633,7 +1688,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 DateTime dtStart = DateTime.Now;
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetBookingTourDetailsByPackageIdResult> _rtnList = __info.GetBookingTourByTravelPkgRid(JsonConvert.DeserializeObject<GetBookingTourDetailsByPackageIdRt>(_t.wInputJson), ref _rtnMsg);
+                var _rtnList = __info.GetBookingTourGuideByTravelPkgRid(JsonConvert.DeserializeObject<GetBookingTourGuideByTravelPkgRidRt>(_t.wInputJson), ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
@@ -1645,7 +1700,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 }
 
                 if (_rtnList.Count == 0) {
-                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingTourByTravelPkgRid] by testing input.";
+                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingTourGuideByTravelPkgRid] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
@@ -2157,10 +2212,10 @@ namespace CRM.Data.Infos.Booking.Tests {
                 _rt.pBookingCheckInServiceResult.wBookingRid = iBookingRowID ?? 0;
 
 
-                var _rtGetBookingCheckInServiceByBookingRid = new GetCheckInServiceRt();
+                var _rtGetBookingCheckInServiceByBookingRid = new GetBookingCheckInServiceByBookingRidRt();
                 _rtGetBookingCheckInServiceByBookingRid.pBookingRid = iBookingRowID ?? 0;
 
-                List<GetCheckInServiceResult> _rtnListBookingCheckInServiceByBookingRid = __info.GetCheckInService(_rtGetBookingCheckInServiceByBookingRid, ref _rtnMsg);
+                List<GetBookingCheckInServiceByBookingRidResult> _rtnListBookingCheckInServiceByBookingRid = __info.GetBookingCheckInServiceByBookingRid(_rtGetBookingCheckInServiceByBookingRid, ref _rtnMsg);
                 if (_rtnListBookingCheckInServiceByBookingRid.Count == 0) {
                     sMessage = "Newly inserted Booking CheckInService  cannot be found";
 
@@ -2208,9 +2263,9 @@ namespace CRM.Data.Infos.Booking.Tests {
         }
 
         [Test]
-        public void GetCheckInServiceTest() {
+        public void GetBookingCheckInServiceByBookingRidTest() {
 
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCheckInService").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingCheckInServiceByBookingRid").ToList();
             if (_tcl.Count == 0)
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
@@ -2220,7 +2275,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 DateTime dtStart = DateTime.Now;
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetCheckInServiceResult> _rtnList = __info.GetCheckInService(JsonConvert.DeserializeObject<GetCheckInServiceRt>(_t.wInputJson), ref _rtnMsg);
+                List<GetBookingCheckInServiceByBookingRidResult> _rtnList = __info.GetBookingCheckInServiceByBookingRid(JsonConvert.DeserializeObject<GetBookingCheckInServiceByBookingRidRt>(_t.wInputJson), ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
@@ -2232,7 +2287,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 }
 
                 if (_rtnList.Count == 0) {
-                    sMessage = "There is no result output from Stored Procedure [spq].[GetCheckInService] by testing input.";
+                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingCheckInServiceByBookingRid] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
@@ -2241,7 +2296,7 @@ namespace CRM.Data.Infos.Booking.Tests {
 
                 //Check if key field is NULL.
                 if (_rtnList[0].wFlightNo == null || _rtnList[0].wBookingRid == 0 || _rtnList[0].RowID == 0 || _rtnList[0].wPaymentMethod == null) {
-                    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetCheckInService] is null.";
+                    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetBookingCheckInServiceByBookingRid] is null.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
@@ -2257,10 +2312,10 @@ namespace CRM.Data.Infos.Booking.Tests {
 
             /*
              * Commented by Robbie
-             * As there are extended field in GetCheckInServiceResult and not query from stored procedure [spq].[GetCheckInService], the following function always find not matched.
+             * As there are extended field in GetBookingCheckInServiceByBookingRidResult and not query from stored procedure [spq].[GetBookingCheckInServiceByBookingRid], the following function always find not matched.
 
-            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetCheckInServiceResult)),
-                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetCheckInService", "CRM"), new List<string>());
+            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetBookingCheckInServiceByBookingRidResult)),
+                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetBookingCheckInServiceByBookingRid", "CRM"), new List<string>());
 
             if (_mismatchColList.Count() > 0)
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
@@ -2270,9 +2325,9 @@ namespace CRM.Data.Infos.Booking.Tests {
         }
 
         [Test]
-        public void GetCheckInServiceLstTest() {
+        public void GetBookingCheckInServiceByTravelPkgRidTest() {
 
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCheckInServiceLst").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingCheckInServiceByTravelPkgRid").ToList();
             if (_tcl.Count == 0)
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
@@ -2282,7 +2337,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 DateTime dtStart = DateTime.Now;
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetCheckInServiceLstResult> _rtnList = __info.GetCheckInServiceLst(JsonConvert.DeserializeObject<GetCheckInServiceLstRt>(_t.wInputJson), ref _rtnMsg);
+                List<GetBookingCheckInServiceByTravelPkgRidResult> _rtnList = __info.GetBookingCheckInServiceByTravelPkgRid(JsonConvert.DeserializeObject<GetBookingCheckInServiceByTravelPkgRidRt>(_t.wInputJson), ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
@@ -2294,7 +2349,69 @@ namespace CRM.Data.Infos.Booking.Tests {
                 }
 
                 if (_rtnList.Count == 0) {
-                    sMessage = "There is no result output from Stored Procedure [spq].[GetCheckInServiceLst] by testing input.";
+                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingCheckInServiceByTravelPkgRid] by testing input.";
+
+                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                       TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+                    Assert.Fail(sMessage);
+                }
+
+                //Check if key field is NULL.
+                if (_rtnList[0].wFlightNo == null || _rtnList[0].wBookingRid == 0 || _rtnList[0].RowID == 0 || _rtnList[0].wPaymentMethod == null) {
+                    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetBookingCheckInServiceByTravelPkgRid] is null.";
+
+                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                       TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+                    Assert.Fail(sMessage);
+                }
+
+                sMessage = "Test case is passed";
+                __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                           TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
+
+            }
+
+
+            /*
+             * Commented by Robbie
+             * As there are extended field in GetBookingCheckInServiceByTravelPkgRidResult and not query from stored procedure [spq].[GetBookingCheckInServiceByTravelPkgRid], the following function always find not matched.
+
+            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetBookingCheckInServiceByTravelPkgRidResult)),
+                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetBookingCheckInServiceByTravelPkgRid", "CRM"), new List<string>());
+
+            if (_mismatchColList.Count() > 0)
+                Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+            */
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test]
+        public void GetBookingCheckInServiceLstTest() {
+
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingCheckInServiceLst").ToList();
+            if (_tcl.Count == 0)
+                Assert.Fail("There is no corresponding record");
+            int iTestCaseSeqNo = 0;
+            foreach (TestCaseModel _t in _tcl) {
+                iTestCaseSeqNo++;
+                string sMessage = "";
+                DateTime dtStart = DateTime.Now;
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetBookingCheckInServiceLstResult> _rtnList = __info.GetBookingCheckInServiceLst(JsonConvert.DeserializeObject<GetBookingCheckInServiceLstRt>(_t.wInputJson), ref _rtnMsg);
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
+                    // Create a test result object to list  
+                    sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
+                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                         TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+
+                    Assert.Fail(sMessage);
+                }
+
+                if (_rtnList.Count == 0) {
+                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingCheckInServiceLst] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
@@ -2304,7 +2421,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 //Check if key field is NULL.
                 //if (_rtnList[0].wBookingStatus == null || _rtnList[0].wBedType == null || _rtnList[0].RowID == 0 || _rtnList[0].wPaymentMethod == null)
                 //{
-                //    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetCheckInServiceLst] is null.";
+                //    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetBookingCheckInServiceLst] is null.";
 
                 //    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                 //       TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
@@ -2317,8 +2434,8 @@ namespace CRM.Data.Infos.Booking.Tests {
 
             }
 
-            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetCheckInServiceLstResult)),
-            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetCheckInServiceLst", "CRM"), new List<string>());
+            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetBookingCheckInServiceLstResult)),
+            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetBookingCheckInServiceLst", "CRM"), new List<string>());
 
             //if (_mismatchColList.Count() > 0)
             //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
@@ -2482,11 +2599,11 @@ namespace CRM.Data.Infos.Booking.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                var _rtGetBookingPickUp = new GetBookingPickUpRt();
+                var _rtGetBookingPickUp = new GetBookingPickUpByBookingRidRt();
                 _rtGetBookingPickUp.pBookingRid = iBookingRID ?? 0;
 
                 // To get RowID of newly insert BookingLeading for updating and deleting 
-                List<GetBookingPickUpResult> _rtnListBookingPickup = __info.GetBookingPickUp(_rtGetBookingPickUp, ref _rtnMsg);
+                List<GetBookingPickUpByBookingRidResult> _rtnListBookingPickup = __info.GetBookingPickUpByBookingRid(_rtGetBookingPickUp, ref _rtnMsg);
                 if (_rtnListBookingPickup.Count == 0) {
                     sMessage = "Booking PickUp cannot be found";
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2514,7 +2631,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 }
 
                 // Check status after deleting 
-                _rtnListBookingPickup = __info.GetBookingPickUp(_rtGetBookingPickUp, ref _rtnMsg);
+                _rtnListBookingPickup = __info.GetBookingPickUpByBookingRid(_rtGetBookingPickUp, ref _rtnMsg);
                 if (_rtnListBookingPickup[0].wStatus != 'T') {
                     sMessage = "Delete Failed. Status cannot be changed to T. Message = " + _rtnMsg;
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2538,9 +2655,9 @@ namespace CRM.Data.Infos.Booking.Tests {
         }
 
         [Test]
-        public void GetBookingPickUpTest() {
+        public void GetBookingPickUpByBookingRidTest() {
 
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingPickUp").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingPickUpByBookingRid").ToList();
             if (_tcl.Count == 0)
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
@@ -2550,7 +2667,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 DateTime dtStart = DateTime.Now;
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetBookingPickUpResult> _rtnList = __info.GetBookingPickUp(JsonConvert.DeserializeObject<GetBookingPickUpRt>(_t.wInputJson), ref _rtnMsg);
+                List<GetBookingPickUpByBookingRidResult> _rtnList = __info.GetBookingPickUpByBookingRid(JsonConvert.DeserializeObject<GetBookingPickUpByBookingRidRt>(_t.wInputJson), ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
@@ -2563,7 +2680,7 @@ namespace CRM.Data.Infos.Booking.Tests {
 
 
                 if (_rtnList.Count == 0) {
-                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingPickUp] by testing input.";
+                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingPickUpByBookingRid] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
@@ -2573,7 +2690,70 @@ namespace CRM.Data.Infos.Booking.Tests {
 
                 //Check if key field is NULL. 
                 if (_rtnList[0].wBookingStatus == null || _rtnList[0].wBookingRid == 0 || _rtnList[0].RowID == 0 || _rtnList[0].wOrderNo == null || _rtnList[0].wFlightNo == null) {
-                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingPickUp] by testing input.";
+                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingPickUpByBookingRid] by testing input.";
+
+                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                       TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+                    Assert.Fail(sMessage);
+                }
+                sMessage = "Test case is passed";
+                __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                           TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
+
+
+
+            }
+
+            /*
+             * Commented by Robbie
+             * As there are extended field in GetBookingPickUpResult and not query from stored procedure [spq].[GetBookingPickUp], the following function always find not matched.
+           
+           List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetBookingPickUpResult)),
+                           RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetBookingPickUp", "CRM"), new List<string>());
+
+           if (_mismatchColList.Count() > 0)
+               Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+               */
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test]
+        public void GetBookingPickUpByTravelPkgRidTest() {
+
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingPickUpByTravelPkgRid").ToList();
+            if (_tcl.Count == 0)
+                Assert.Fail("There is no corresponding record");
+            int iTestCaseSeqNo = 0;
+            foreach (TestCaseModel _t in _tcl) {
+                iTestCaseSeqNo++;
+                string sMessage = "";
+                DateTime dtStart = DateTime.Now;
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetBookingPickUpByTravelPkgRidResult> _rtnList = __info.GetBookingPickUpByTravelPkgRid(JsonConvert.DeserializeObject<GetBookingPickUpByTravelPkgRidRt>(_t.wInputJson), ref _rtnMsg);
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
+                    // Create a test result object to list  
+                    sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
+                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                         TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+
+                    Assert.Fail(sMessage);
+                }
+
+
+                if (_rtnList.Count == 0) {
+                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingPickUpByTravelPkgRid] by testing input.";
+
+                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                       TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+                    Assert.Fail(sMessage);
+                }
+
+
+                //Check if key field is NULL. 
+                if (_rtnList[0].wBookingStatus == null || _rtnList[0].wBookingRid == 0 || _rtnList[0].RowID == 0 || _rtnList[0].wOrderNo == null || _rtnList[0].wFlightNo == null) {
+                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingPickUpByTravelPkgRid] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
@@ -2785,7 +2965,7 @@ namespace CRM.Data.Infos.Booking.Tests {
 
 
                 //Check if key field is NULL. 
-                if (rtnList[0].wBookingStatus == null || rtnList[0].wOrderNo == null || rtnList[0].wBookingRid == 0 || rtnList[0].wOrderNo == null || rtnList[0].wTicketNo == null || rtnList[0].wBookingStatus == null) {
+                if (rtnList[0].wBookingStatus == null || rtnList[0].wOrderNo == null || rtnList[0].wBookingRid == 0 || rtnList[0].wOrderNo == null || rtnList[0].wBookingStatus == null) {
                     sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetBookingHeliByBookingRid] is null.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2828,7 +3008,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 DateTime dtStart = DateTime.Now;
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetHeliDetailsByPackageIdResult> _rtnList = __info.GetBookingHeliByTravelPkgRid(JsonConvert.DeserializeObject<GetBookingHeliByTravelPkgRidRt>(_t.wInputJson), ref _rtnMsg);
+                List<GetBookingHeliByTravelPkgRidResult> _rtnList = __info.GetBookingHeliByTravelPkgRid(JsonConvert.DeserializeObject<GetBookingHeliByTravelPkgRidRt>(_t.wInputJson), ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
@@ -3747,12 +3927,11 @@ namespace CRM.Data.Infos.Booking.Tests {
 
                 }
 
-                var _rtGetBookingPrivatePlane = new GetBookingPrivatePlaneRt();
+                var _rtGetBookingPrivatePlane = new GetBookingPrivatePlaneByBookingRidRt();
                 _rtGetBookingPrivatePlane.pBookingRid = iBookingRID ?? 0;
-                _rtGetBookingPrivatePlane.pBookingPrivatePlaneRid = iBookingPrivatePlaneRID ?? 0;
 
                 // To get RowID of newly insert BookingPrivatePlane for updating and deleting 
-                List<GetBookingPrivatePlaneResult> _rtnListBookingPrivatePlane = __info.GetBookingPrivatePlane(_rtGetBookingPrivatePlane, ref _rtnMsg);
+                List<GetBookingPrivatePlaneByBookingRidResult> _rtnListBookingPrivatePlane = __info.GetBookingPrivatePlaneByBookingRid(_rtGetBookingPrivatePlane, ref _rtnMsg);
                 if (_rtnListBookingPrivatePlane.Count == 0) {
                     sMessage = "Booking Private Plane cannot be found";
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -3783,7 +3962,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                _rtnListBookingPrivatePlane = __info.GetBookingPrivatePlane(_rtGetBookingPrivatePlane, ref _rtnMsg);
+                _rtnListBookingPrivatePlane = __info.GetBookingPrivatePlaneByBookingRid(_rtGetBookingPrivatePlane, ref _rtnMsg);
                 if (_rtnListBookingPrivatePlane[0].wStatus != 'T') {
                     sMessage = "Delete Failed. Status cannnot be changed to T. Message = " + _rtnMsg;
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -3800,9 +3979,9 @@ namespace CRM.Data.Infos.Booking.Tests {
         }
 
         [Test]
-        public void GetBookingPrivatePlaneTest() {
+        public void GetBookingPrivatePlaneByBookingRidTest() {
 
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingPrivatePlane").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingPrivatePlaneByBookingRid").ToList();
             if (_tcl.Count == 0)
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
@@ -3812,7 +3991,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 DateTime dtStart = DateTime.Now;
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetBookingPrivatePlaneResult> _rtnList = __info.GetBookingPrivatePlane(JsonConvert.DeserializeObject<GetBookingPrivatePlaneRt>(_t.wInputJson), ref _rtnMsg);
+                List<GetBookingPrivatePlaneByBookingRidResult> _rtnList = __info.GetBookingPrivatePlaneByBookingRid(JsonConvert.DeserializeObject<GetBookingPrivatePlaneByBookingRidRt>(_t.wInputJson), ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
@@ -3824,7 +4003,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 }
 
                 if (_rtnList.Count == 0) {
-                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingPrivatePlane] by testing input.";
+                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingPrivatePlaneByBookingRid] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
@@ -3834,7 +4013,7 @@ namespace CRM.Data.Infos.Booking.Tests {
 
                 //Check if key field is NULL. 
                 if (_rtnList[0].RowID == 0 || _rtnList[0].wBookingRid == 0 || _rtnList[0].wBookingRid == 0 || _rtnList[0].wBookingType == null) {
-                    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetBookingPrivatePlane] is null.";
+                    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetBookingPrivatePlaneByBookingRid] is null.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
@@ -3848,7 +4027,64 @@ namespace CRM.Data.Infos.Booking.Tests {
             }
 
             // List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetBookingPrivatePlaneResult)),
-            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetBookingPrivatePlane", "CRM"), new List<string>());
+            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetBookingPrivatePlaneByBookingRid", "CRM"), new List<string>());
+
+            //if (_mismatchColList.Count() > 0)
+            //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test]
+        public void GetBookingPrivatePlaneByTravelPkgRidTest() {
+
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingPrivatePlaneByTravelPkgRid").ToList();
+            if (_tcl.Count == 0)
+                Assert.Fail("There is no corresponding record");
+            int iTestCaseSeqNo = 0;
+            foreach (TestCaseModel _t in _tcl) {
+                iTestCaseSeqNo++;
+                string sMessage = "";
+                DateTime dtStart = DateTime.Now;
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetBookingPrivatePlaneByTravelPkgRidResult> _rtnList = __info.GetBookingPrivatePlaneByTravelPkgRid(JsonConvert.DeserializeObject<GetBookingPrivatePlaneByTravelPkgRidRt>(_t.wInputJson), ref _rtnMsg);
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
+                    // Create a test result object to list  
+                    sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
+                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                         TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+
+                    Assert.Fail(sMessage);
+                }
+
+                if (_rtnList.Count == 0) {
+                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingPrivatePlaneByTravelPkgRid] by testing input.";
+
+                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                       TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+                    Assert.Fail(sMessage);
+                }
+
+
+                //Check if key field is NULL. 
+                if (_rtnList[0].RowID == 0 || _rtnList[0].wBookingRid == 0 || _rtnList[0].wBookingRid == 0 || _rtnList[0].wBookingType == null) {
+                    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetBookingPrivatePlaneByTravelPkgRid] is null.";
+
+                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                       TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+                    Assert.Fail(sMessage);
+                }
+
+                sMessage = "Test case is passed";
+                __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                           TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
+
+            }
+
+            // List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetBookingPrivatePlaneResult)),
+            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetBookingPrivatePlaneByTravelPkgRid", "CRM"), new List<string>());
 
             //if (_mismatchColList.Count() > 0)
             //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
@@ -3975,46 +4211,6 @@ namespace CRM.Data.Infos.Booking.Tests {
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
-
-        //新加的test，需往CRM.util.mUnitTest添加記錄供測試
-        [Test]
-        public void GetHotelTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetHotel").ToList();
-            if (_tcl.Count == 0)
-                Assert.Fail("There is no corresponding record");
-            int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl) {
-                iTestCaseSeqNo++;
-                string sMessage = "";
-                DateTime dtStart = DateTime.Now;
-                string _rtnMsg = "";
-                Stopwatch _sw = Stopwatch.StartNew();
-                List<GetHotel_BookingResult> _rtnList = __info.GetHotel(JsonConvert.DeserializeObject<GetHotelRt>(_t.wInputJson), ref _rtnMsg);
-
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
-                    // Create a test result object to list  
-                    sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
-                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                         TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
-
-                    Assert.Fail(sMessage);
-                }
-
-                if (_rtnList.Count == 0) {
-                    sMessage = "There is no result output from Stored Procedure [spq].[GetHotel] by testing input.";
-
-                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                       TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
-                    Assert.Fail(sMessage);
-                }
-
-                sMessage = "Test case is passed";
-                __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                           TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
-            }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-        }
         #endregion
 
         #region 簽證
@@ -4033,12 +4229,12 @@ namespace CRM.Data.Infos.Booking.Tests {
                 var _rt = new ActionBookingVisaRt();
                 _rt = JsonConvert.DeserializeObject<ActionBookingVisaRt>(_t.wInputJson);
 
-                long iBookingID = 0;
+                //long iBookingID = 0;
                 long? iBookingRID = 0;
                 long? iVisaInfoRID = 0;
                 int? iErrorCode = 0;
 
-                List<ActionBookingVisaResult> _rtnList = __info.ActionBookingVisa(_rt, ActionType.INSERT, iBookingID, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iVisaInfoRID);
+                List<ActionBookingVisaResult> _rtnList = __info.ActionBookingVisa(_rt, ActionType.INSERT, iBookingRID.Value, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iVisaInfoRID);
                 if (iErrorCode != 0) {
                     sMessage = "Insert Failed. Message = " + _rtnMsg;
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -4050,12 +4246,12 @@ namespace CRM.Data.Infos.Booking.Tests {
                 _rt.pVisaCollectionResult.RowID = iVisaInfoRID ?? 0;
 
                 // To get RowID from eBookingFerry
-                var _rtGetBookingVisa = new GetBookingVisaRt();
+                var _rtGetBookingVisa = new GetBookingVisaByBookingRidRt();
                 _rtGetBookingVisa.pBookingRid = iBookingRID ?? 0;
 
 
 
-                List<GetBookingVisaResult> _rtnListBookingVisa = __info.GetBookingVisa(_rtGetBookingVisa, ref _rtnMsg);
+                var _rtnListBookingVisa = __info.GetBookingVisaByBookingRid(_rtGetBookingVisa, ref _rtnMsg);
                 if (_rtnListBookingVisa.Count == 0) {
 
                     sMessage = "Newly inserted Booking Visa entry cannot be found";
@@ -4080,14 +4276,14 @@ namespace CRM.Data.Infos.Booking.Tests {
                 }
                 _rt.pVisaCollectionResult.RowID = _rtnListBookingVisa[0].RowId;
                 _rt.pBookingVisaResult.wRemark = "After Unit test update";
-                _rtnList = __info.ActionBookingVisa(_rt, ActionType.UPDATE, iBookingID, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iVisaInfoRID);
+                _rtnList = __info.ActionBookingVisa(_rt, ActionType.UPDATE, iBookingRID.Value, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iVisaInfoRID);
                 if (iErrorCode != 0) {
                     sMessage = "Update Failed. Message = " + _rtnMsg;
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                       TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
                     Assert.Fail(sMessage);
                 }
-                _rtnList = __info.ActionBookingVisa(_rt, ActionType.DELETE, iBookingID, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iVisaInfoRID);
+                _rtnList = __info.ActionBookingVisa(_rt, ActionType.DELETE, iBookingRID.Value, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iVisaInfoRID);
                 if (iErrorCode != 0) {
                     sMessage = "Delete Failed. Message = " + _rtnMsg;
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -4112,9 +4308,9 @@ namespace CRM.Data.Infos.Booking.Tests {
         }
 
         [Test]
-        public void GetBookingVisaTest() {
+        public void GetBookingVisaByBookingRidTest() {
 
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingVisa").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingVisaByBookingRid").ToList();
             if (_tcl.Count == 0)
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
@@ -4124,7 +4320,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 DateTime dtStart = DateTime.Now;
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetBookingVisaResult> _rtnList = __info.GetBookingVisa(JsonConvert.DeserializeObject<GetBookingVisaRt>(_t.wInputJson), ref _rtnMsg);
+                var _rtnList = __info.GetBookingVisaByBookingRid(JsonConvert.DeserializeObject<GetBookingVisaByBookingRidRt>(_t.wInputJson), ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
@@ -4136,7 +4332,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 }
 
                 if (_rtnList.Count == 0) {
-                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingVisa] by testing input.";
+                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingVisaByBookingRid] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
@@ -4145,7 +4341,7 @@ namespace CRM.Data.Infos.Booking.Tests {
 
                 //Check if key field is NULL. 
                 if (_rtnList[0].wBookingRid == 0 || _rtnList[0].RowId == 0 || _rtnList[0].wBookingStatus == null || _rtnList[0].wPaymentMethod == null || _rtnList[0].wOrderNo == null || _rtnList[0].wBookingStatus == null) {
-                    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetBookingVisa] is null.";
+                    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetBookingVisaByBookingRid] is null.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
@@ -4158,10 +4354,69 @@ namespace CRM.Data.Infos.Booking.Tests {
             }
             /*
              *   Commented by Robbie
-             * As there are extended field in GetBookingVisaResult and not query from stored procedure [spq].[GetBookingVisa], the following function always find not matched.
+             * As there are extended field in GetBookingVisaResult and not query from stored procedure [spq].[GetBookingVisaByBookingRid], the following function always find not matched.
 
             List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetBookingVisaResult)),
-                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetBookingVisa", "CRM"), new List<string>());
+                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetBookingVisaByBookingRid", "CRM"), new List<string>());
+
+            if (_mismatchColList.Count() > 0)
+                Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+            */
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test]
+        public void GetBookingVisaByTravelPkgRidTest() {
+
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingVisaByTravelPkgRid").ToList();
+            if (_tcl.Count == 0)
+                Assert.Fail("There is no corresponding record");
+            int iTestCaseSeqNo = 0;
+            foreach (TestCaseModel _t in _tcl) {
+                iTestCaseSeqNo++;
+                string sMessage = "";
+                DateTime dtStart = DateTime.Now;
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                var _rtnList = __info.GetBookingVisaByTravelPkgRid(JsonConvert.DeserializeObject<GetBookingVisaByTravelPkgRidRt>(_t.wInputJson), ref _rtnMsg);
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
+                    // Create a test result object to list  
+                    sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
+                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                         TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+
+                    Assert.Fail(sMessage);
+                }
+
+                if (_rtnList.Count == 0) {
+                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingVisaByTravelPkgRid] by testing input.";
+
+                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                       TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+                    Assert.Fail(sMessage);
+                }
+
+                //Check if key field is NULL. 
+                if (_rtnList[0].wBookingRid == 0 || _rtnList[0].RowId == 0 || _rtnList[0].wBookingStatus == null || _rtnList[0].wPaymentMethod == null || _rtnList[0].wOrderNo == null || _rtnList[0].wBookingStatus == null) {
+                    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetBookingVisaByTravelPkgRid] is null.";
+
+                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                       TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+                    Assert.Fail(sMessage);
+                }
+
+                sMessage = "Test case is passed";
+                __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                           TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
+            }
+            /*
+             *   Commented by Robbie
+             * As there are extended field in GetBookingVisaResult and not query from stored procedure [spq].[GetBookingVisaByTravelPkgRid], the following function always find not matched.
+
+            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetBookingVisaResult)),
+                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetBookingVisaByTravelPkgRid", "CRM"), new List<string>());
 
             if (_mismatchColList.Count() > 0)
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
@@ -5703,7 +5958,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 long? iBookingHotelID = 0;
                 int? iErrorCode = 0;
 
-                List<ActionBookingHotelResult> _rtnList = __info.ActionBookingHotel(_rt, ActionType.INSERT, ref iErrorCode, ref _rtnMsg, ref iBookingHotelID);
+                List<ActionBookingHotelResult> _rtnList = __info.ActionBookingHotel(_rt, ActionType.INSERT, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iBookingHotelID);
                 if (iErrorCode != 0) {
 
                     sMessage = "Insert Failed. Message = " + _rtnMsg;
@@ -5731,7 +5986,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 _rt.pBookingHotelResult.wBookingRid = iBookingRID ?? 0;
                 _rt.pBookingHotelResult.RowID = iBookingHotelID ?? 0;
 
-                _rtnList = __info.ActionBookingHotel(_rt, ActionType.UPDATE, ref iErrorCode, ref _rtnMsg, ref iBookingHotelID);
+                _rtnList = __info.ActionBookingHotel(_rt, ActionType.UPDATE, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iBookingHotelID);
                 if (iErrorCode != 0) {
 
                     sMessage = "Update Failed. Message = " + _rtnMsg;
@@ -5741,7 +5996,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                _rtnList = __info.ActionBookingHotel(_rt, ActionType.DELETE, ref iErrorCode, ref _rtnMsg, ref iBookingHotelID);
+                _rtnList = __info.ActionBookingHotel(_rt, ActionType.DELETE, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iBookingHotelID);
                 if (iErrorCode != 0) {
                     sMessage = "Delete Failed. Message = " + _rtnMsg;
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -5819,7 +6074,8 @@ namespace CRM.Data.Infos.Booking.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        public void GetRoomBookingLstByHotelRidTest() {
+        [Test]
+        public void GetBookingRoomByBookingHotelRidTest() {
 
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRoomBookingLstByHotelRid").ToList();
             if (_tcl.Count == 0)
@@ -5831,7 +6087,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 DateTime dtStart = DateTime.Now;
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetRoomBookingLstByHotelRidResult> _rtnList = __info.GetRoomBookingLstByHotelRid(JsonConvert.DeserializeObject<GetRoomBookingLstByHotelRidRt>(_t.wInputJson), ref _rtnMsg);
+                List<GetBookingRoomByBookingHotelRidResult> _rtnList = __info.GetBookingRoomByBookingHotelRid(JsonConvert.DeserializeObject<GetBookingRoomByBookingHotelRidRt>(_t.wInputJson), ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
@@ -5844,7 +6100,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 }
 
                 if (_rtnList.Count == 0) {
-                    sMessage = "There is no result output from Stored Procedure [spq].[GetRoomBookingLstByHotelRid] by testing input.";
+                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingRoomByBookingHotelRid] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail",
@@ -5857,8 +6113,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                            TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
             }
 
-            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetRoomBookingLstByHotelRidResult)),
-            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetRoomBookingLstByHotelRid", "CRM"), new List<string>());
+            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetBookingRoomByBookingHotelRidResult)),
+            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetBookingRoomByBookingHotelRid", "CRM"), new List<string>());
 
             //if (_mismatchColList.Count() > 0)
             //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
@@ -6065,7 +6321,7 @@ namespace CRM.Data.Infos.Booking.Tests {
         }
 
         [Test]
-        public void GetRoomBookingDetailsTest() {
+        public void GetBookingRoomByBookingRidTest() {
 
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRoomBookingDetails").ToList();
             if (_tcl.Count == 0)
@@ -6077,7 +6333,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 string sMessage = "";
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetRoomBookingDetailsResult> _rtnList = __info.GetRoomBookingDetails(JsonConvert.DeserializeObject<GetRoomBookingDetailsRt>(_t.wInputJson), ref _rtnMsg);
+                List<GetBookingRoomByBookingRidResult> _rtnList = __info.GetBookingRoomByBookingRid(JsonConvert.DeserializeObject<GetBookingRoomByBookingRidRt>(_t.wInputJson), ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
@@ -6090,7 +6346,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 }
 
                 if (_rtnList.Count == 0) {
-                    sMessage = "There is no result output from Stored Procedure [spq].[GetRoomBookingDetails] by testing input.";
+                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingRoomByBookingRid] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail",
@@ -6101,7 +6357,7 @@ namespace CRM.Data.Infos.Booking.Tests {
 
                 //Check if key field is NULL. 
                 if (_rtnList[0].RowID == 0 || _rtnList[0].wBookingRid == 0 || _rtnList[0].wBookingStatus == null || _rtnList[0].wHotelRoomRid == 0 || _rtnList[0].wStartDate == null) {
-                    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetRoomBookingDetails] is null.";
+                    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetBookingRoomByBookingRid] is null.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail",
@@ -6114,8 +6370,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                            TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
             }
 
-            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetRoomBookingDetailsResult)),
-            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetRoomBookingDetails", "CRM"), new List<string> { "wHints", "wHotelRoomCodeAndName" });
+            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetBookingRoomByBookingRidResult)),
+            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetBookingRoomByBookingRid", "CRM"), new List<string> { "wHints", "wHotelRoomCodeAndName" });
 
             //if (_mismatchColList.Count() > 0)
             //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
@@ -6124,7 +6380,7 @@ namespace CRM.Data.Infos.Booking.Tests {
         }
 
         [Test]
-        public void GetRoomBookingLstTest() {
+        public void GetBookingRoomLstTest() {
 
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRoomBookingLst").ToList();
             if (_tcl.Count == 0)
@@ -6136,7 +6392,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 string sMessage = "";
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetRoomBookingLstResult> _rtnList = __info.GetRoomBookingLst(JsonConvert.DeserializeObject<GetRoomBookingLstRt>(_t.wInputJson), ref _rtnMsg);
+                List<GetBookingRoomLstResult> _rtnList = __info.GetBookingRoomLst(JsonConvert.DeserializeObject<GetBookingRoomLstRt>(_t.wInputJson), ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
@@ -6149,7 +6405,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 }
 
                 if (_rtnList.Count == 0) {
-                    sMessage = "There is no result output from Stored Procedure [spq].[GetRoomBookingLst] by testing input.";
+                    sMessage = "There is no result output from Stored Procedure [spq].[GetBookingRoomLst] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail",
@@ -6162,8 +6418,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                            TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
             }
 
-            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetRoomBookingLstResult)),
-            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetRoomBookingLst", "CRM"), new List<string> { "wHints", "wHotelRoomCodeAndName" });
+            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetBookingRoomLstResult)),
+            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetBookingRoomLst", "CRM"), new List<string> { "wHints", "wHotelRoomCodeAndName" });
 
             //if (_mismatchColList.Count() > 0)
             //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));

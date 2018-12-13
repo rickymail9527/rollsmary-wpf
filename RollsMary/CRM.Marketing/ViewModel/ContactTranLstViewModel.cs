@@ -7,6 +7,8 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -90,6 +92,7 @@ namespace CRM.Marketing.ViewModel {
             SearchStr_Org = __spvm.GetSearchStr();
             __contactCategoryKey = __spvm.UcList1VM.Key;
             __statusKey = __spvm.UcList2VM.Key;
+            __deptCd = __spvm.UcList3VM.Key;
             __updByNameKey = __spvm.wText1;
             __agentCodeInKey = __spvm.UcAgentCodeVM.wAgentCodeIn;
             __UcPagerVM.PageNum = 1;
@@ -101,6 +104,18 @@ namespace CRM.Marketing.ViewModel {
             ModelBase _param = new ModelBase() { bData = ContactTranLstData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.CRM_CONTACTTRANDTL };
             CreatePopup(typeof(ContactTranDtlView), "", _param, true, ActionType.UPDATE);
             Run_Base_Command(CommandLst.SearchCommand);
+        }
+        public override void Run_ListViewExportAllCommand(object pListView) {
+            try {
+                this.IsBusy = true;
+                this.LoadData(1, int.MaxValue);
+                if (ContactTranLstData?.Count() > 0)
+                    ExportToExcel.ExportFromListView<GetContactTranLstResult>(pListView as System.Windows.Controls.ListView, ContactTranLstData);
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, e.Message);
+            } finally {
+                this.IsBusy = false;
+            }
         }
         #endregion
 
@@ -128,7 +143,7 @@ namespace CRM.Marketing.ViewModel {
             GetContactTranLstResult _rec = pRecord as GetContactTranLstResult;
             ModelBase _param = new ModelBase() { bData = _rec, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.CORPEVENTLST, bRowID = (pRecord as GetContactTranLstResult).RowID };
             CreatePopup(typeof(ContactTranDtlView), "", _param, true, _param.bActionType);
-            LoadData();
+            LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize);
         }
 
         #endregion
@@ -177,7 +192,7 @@ namespace CRM.Marketing.ViewModel {
         private string __deptCd = "";
         private string __updByNameKey = "";
         private string __agentCodeInKey = string.Empty;
-        private async void LoadData() {
+        private async void LoadData(int pageNum, int pageSize) {
             IsBusy = true;
             try {
 
@@ -188,10 +203,11 @@ namespace CRM.Marketing.ViewModel {
                     pToDateTime = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wToDate : null,
                     pContactStatus = __statusKey,
                     pUpdBy = __updByNameKey,
+                    pUsrRid = SearchPanelVM.UcStaffVM.wRowId,
                     pAgentCodeIn = __agentCodeInKey,
                     bLangCd = LoginInfo.wUsrSysLang,
-                    bPageSize = __UcPagerVM.PageSize,
-                    bPageNum = __UcPagerVM.PageNum,
+                    bPageSize = pageSize,
+                    bPageNum = pageNum,
                     bIp = LoginInfo.wCurrentIp
 
                 };
@@ -266,10 +282,13 @@ namespace CRM.Marketing.ViewModel {
             }
 
         }
+
         private void LoadDepartment() {
             IsBusy = true;
             try {
-                DepartmentLst = new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept);
+                var _departmentLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = string.Empty } };
+                _departmentLst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDeptWithCRMCode?.Select(item => new Option { Key = item.Key, Title = item.Title }));
+                DepartmentLst = _departmentLst;
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
@@ -372,6 +391,22 @@ namespace CRM.Marketing.ViewModel {
                         pVisibility = true,
                         pAgentCode_Text = Lang.global_txtAgent
                     });
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.UcList3,
+                        pSeq = 7,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ItemList = DepartmentLst.ToList(),
+                        pUcList_ItemListName = Lang.txtQueryDeptFollwedCd,
+                        pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                        pUcList_ShowType = UcListShowType.ComboBox
+                    });
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                        pControl = SearchControl.UsrId,
+                        pSeq = 8,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel
+                    });
 
                     __spvm.UcAgentCodeVM.IsPopup = false;
                     __spvm.UcAgentCodeVM.IsShowAgentRemark = false;
@@ -392,7 +427,7 @@ namespace CRM.Marketing.ViewModel {
                     if (SearchStr_Org != __spvm.GetSearchStr()) {
                         Run_Base_Command(CommandLst.SearchCommand);
                     } else {
-                        LoadData();
+                        LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize);
                     }
 
                     break;

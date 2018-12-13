@@ -2,7 +2,6 @@
 using CRM.Booking.BookingService;
 using CRM.Booking.Helper;
 using CRM.Booking.Model;
-using CRM.Booking.Provider;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
@@ -212,14 +211,14 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => BookingFerryLst, ref __bookingFerryLst, value); }
         }
 
-        private GetHeliDetailsByPackageIdResult[] __bookingHeliLst;
-        public GetHeliDetailsByPackageIdResult[] BookingHeliLst {
+        private GetBookingHeliByTravelPkgRidResult[] __bookingHeliLst;
+        public GetBookingHeliByTravelPkgRidResult[] BookingHeliLst {
             get { return __bookingHeliLst; }
             set { Set(() => BookingHeliLst, ref __bookingHeliLst, value); }
         }
 
-        private GetCheckInServiceResult[] __bookingCheckInServiceLst;
-        public GetCheckInServiceResult[] BookingCheckInServiceLst {
+        private GetBookingCheckInServiceByTravelPkgRidResult[] __bookingCheckInServiceLst;
+        public GetBookingCheckInServiceByTravelPkgRidResult[] BookingCheckInServiceLst {
             get { return __bookingCheckInServiceLst; }
             set { Set(() => BookingCheckInServiceLst, ref __bookingCheckInServiceLst, value); }
         }
@@ -230,8 +229,8 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => BookingAirTicketLst, ref __bookingAirTicketLst, value); }
         }
 
-        private GetRoomBookingLstResult[] __bookingRoomLst;
-        public GetRoomBookingLstResult[] BookingRoomLst {
+        private GetBookingRoomLstResult[] __bookingRoomLst;
+        public GetBookingRoomLstResult[] BookingRoomLst {
             get { return __bookingRoomLst; }
             set { Set(() => BookingRoomLst, ref __bookingRoomLst, value); }
         }
@@ -242,22 +241,22 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => BookingShowLst, ref __bookingShowLst, value); }
         }
 
-        private GetBookingLeadingResult[] __bookingLeadingLst;
-        public GetBookingLeadingResult[] BookingLeadingLst {
+        private GetBookingLeadingByTravelPkgRidResult[] __bookingLeadingLst;
+        public GetBookingLeadingByTravelPkgRidResult[] BookingLeadingLst {
             get { return __bookingLeadingLst; }
             set { Set(() => BookingLeadingLst, ref __bookingLeadingLst, value); }
         }
 
-        private GetBookingTourDetailsByPackageIdResult[] __bookingTourGuideLst;
-        public GetBookingTourDetailsByPackageIdResult[] BookingTourGuideLst {
-            get { return __bookingTourGuideLst; }
-            set { Set(() => BookingTourGuideLst, ref __bookingTourGuideLst, value); }
+        private GetBookingTourGuideByTravelPkgRidResult[] __bookingTourLst;
+        public GetBookingTourGuideByTravelPkgRidResult[] BookingTourLst {
+            get { return __bookingTourLst; }
+            set { Set(() => BookingTourLst, ref __bookingTourLst, value); }
         }
 
-        private GetBookingPickUpResult[] __bookingPickupServiceLst;
-        public GetBookingPickUpResult[] BookingPickupServiceLst {
-            get { return __bookingPickupServiceLst; }
-            set { Set(() => BookingPickupServiceLst, ref __bookingPickupServiceLst, value); }
+        private GetBookingPickUpByTravelPkgRidResult[] __bookingPickupLst;
+        public GetBookingPickUpByTravelPkgRidResult[] BookingPickupLst {
+            get { return __bookingPickupLst; }
+            set { Set(() => BookingPickupLst, ref __bookingPickupLst, value); }
         }
 
         private GetBookingRestaurantByTravelPkgRidResult[] __bookingRestaurantLst;
@@ -266,14 +265,14 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => BookingRestaurantLst, ref __bookingRestaurantLst, value); }
         }
 
-        private GetBookingVisaResult[] __bookingVisaLst;
-        public GetBookingVisaResult[] BookingVisaLst {
+        private GetBookingVisaByTravelPkgRidResult[] __bookingVisaLst;
+        public GetBookingVisaByTravelPkgRidResult[] BookingVisaLst {
             get { return __bookingVisaLst; }
             set { Set(() => BookingVisaLst, ref __bookingVisaLst, value); }
         }
 
-        private GetBookingPrivatePlaneResult[] __bookingPrivatePlaneLst;
-        public GetBookingPrivatePlaneResult[] BookingPrivatePlaneLst {
+        private GetBookingPrivatePlaneByTravelPkgRidResult[] __bookingPrivatePlaneLst;
+        public GetBookingPrivatePlaneByTravelPkgRidResult[] BookingPrivatePlaneLst {
             get { return __bookingPrivatePlaneLst; }
             set { Set(() => BookingPrivatePlaneLst, ref __bookingPrivatePlaneLst, value); }
         }
@@ -384,16 +383,7 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<Option> __cityLst;
         public ObservableCollection<Option> CityLst {
             get { return __cityLst; }
-            set {
-                Set(() => CityLst, ref __cityLst, value);
-                this.CitySuggestionProvider = new CitySuggestionProvider(value);
-            }
-        }
-
-        private CitySuggestionProvider __citySuggestionProvider;
-        public CitySuggestionProvider CitySuggestionProvider {
-            get { return __citySuggestionProvider; }
-            set { Set(() => CitySuggestionProvider, ref __citySuggestionProvider, value); }
+            set { Set(() => CityLst, ref __cityLst, value); }
         }
 
         private Option __departureCity;
@@ -429,16 +419,7 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<Option> __travelPackageTypeLst;
         public ObservableCollection<Option> TravelPackageTypeLst {
             get { return __travelPackageTypeLst; }
-            set {
-                Set(() => TravelPackageTypeLst, ref __travelPackageTypeLst, value);
-                this.TravelPackageTypeProvider = new TravelPackageTypeSuggestionProvider(value?.Where(item => item.IsEnabled));
-            }
-        }
-
-        private TravelPackageTypeSuggestionProvider __travelPackageTypeProvider;
-        public TravelPackageTypeSuggestionProvider TravelPackageTypeProvider {
-            get { return __travelPackageTypeProvider; }
-            private set { Set(() => TravelPackageTypeProvider, ref __travelPackageTypeProvider, value); }
+            set { Set(() => TravelPackageTypeLst, ref __travelPackageTypeLst, value); }
         }
 
         private Option __selectedTravelPackageType;
@@ -453,16 +434,7 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<Option> __travelAgencyLst;
         public ObservableCollection<Option> TravelAgencyLst {
             get { return __travelAgencyLst; }
-            set {
-                Set(() => TravelAgencyLst, ref __travelAgencyLst, value);
-                this.SupplierSuggestionProvider = new TravelPackageSupplierSuggestionProvider(value?.Where(item => item.IsEnabled));
-            }
-        }
-
-        private TravelPackageSupplierSuggestionProvider __supplierSuggestionProvider;
-        public TravelPackageSupplierSuggestionProvider SupplierSuggestionProvider {
-            get { return __supplierSuggestionProvider; }
-            private set { Set(() => SupplierSuggestionProvider, ref __supplierSuggestionProvider, value); }
+            set { Set(() => TravelAgencyLst, ref __travelAgencyLst, value); }
         }
 
         private Option __selectedSupplier;
@@ -842,7 +814,7 @@ namespace CRM.Booking.ViewModel {
                     break;
 
                 case "HELICOPTERTICKETBOOKINGLST":
-                    OnDeleteBookingHeli(pParam.bData as GetHeliDetailsByPackageIdResult);
+                    OnDeleteBookingHeli(pParam.bData as GetBookingHeliByTravelPkgRidResult);
                     break;
 
                 case "BOOKINGAIRTICKETLST":
@@ -854,15 +826,15 @@ namespace CRM.Booking.ViewModel {
                     break;
 
                 case "LEADINGSERVICELST":
-                    OnDeleteBookingLeading(pParam.bData as GetBookingLeadingResult);
+                    OnDeleteBookingLeading(pParam.bData as GetBookingLeadingByTravelPkgRidResult);
                     break;
 
                 case "TOURGUIDELST":
-                    OnDeleteBookingTourGuide(pParam.bData as GetBookingTourDetailsByPackageIdResult);
+                    OnDeleteBookingTourGuide(pParam.bData as GetBookingTourGuideByTravelPkgRidResult);
                     break;
 
                 case "PICKUPSERVICELST":
-                    OnDeleteBookingPickupService(pParam.bData as GetBookingPickUpResult);
+                    OnDeleteBookingPickupService(pParam.bData as GetBookingPickUpByTravelPkgRidResult);
                     break;
 
                 case "BOOKINGRESTAURANTLIST":
@@ -870,15 +842,15 @@ namespace CRM.Booking.ViewModel {
                     break;
 
                 case "VISAAPPLICATIONBOOKINGLST":
-                    OnDeleteBookingVisa(pParam.bData as GetBookingVisaResult);
+                    OnDeleteBookingVisa(pParam.bData as GetBookingVisaByTravelPkgRidResult);
                     break;
 
                 case "PRIVATEPLANETICKETBOOKINGLST":
-                    OnDeleteBookingPrivatePlane(pParam.bData as GetBookingPrivatePlaneResult);
+                    OnDeleteBookingPrivatePlane(pParam.bData as GetBookingPrivatePlaneByTravelPkgRidResult);
                     break;
 
                 case "BOOKINGCHECKINLST":
-                    OnDeleteBookingCheckInService(pParam.bData as GetCheckInServiceResult);
+                    OnDeleteBookingCheckInService(pParam.bData as GetBookingCheckInServiceByTravelPkgRidResult);
                     break;
 
                 case "VOUCHERLST":
@@ -937,12 +909,12 @@ namespace CRM.Booking.ViewModel {
                 NoOfPolice = item.wNoofPolice,
                 Region = item.wRegion
             });
-            var tours = this.BookingTourGuideLst?.Select(item => new BookingTourGuideInfo {
+            var tours = this.BookingTourLst?.Select(item => new BookingTourGuideInfo {
                 ServiceType = Lang.wIsTourGuide,
                 Region = item.wRegion,
                 DateTime = item.wStartDt
             });
-            var pickup = this.BookingPickupServiceLst?.Select(item => new BookingPickupInfo {
+            var pickup = this.BookingPickupLst?.Select(item => new BookingPickupInfo {
                 ServiceType = Lang.wPickupService,
                 DateTime = item.wApplyDt
             });
@@ -954,7 +926,7 @@ namespace CRM.Booking.ViewModel {
             var privatePlane = this.BookingPrivatePlaneLst?.Select(item => new BookingPrivatePlaneInfo {
                 ServiceType = Lang.typePRIVATEPLANETICKET_Core,
                 BookerName = this.UcStrCounterAndAccountVM.wOwnerName,
-                Route = $"{item.DepartureAirport} <> {item.ArrivalAirport}",
+                Route = $"{item.wDepartAirport} <> {item.wArrivalAirport}",
                 DepartureDateTime = item.wTakeOffDt,
                 ReturnDateTime = item.wReturnDepartureDateTime
             });
@@ -1045,7 +1017,7 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _travelPackageTypeLst = null;
                 ObservableCollection<Option> _travelAgencyLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
                          () => _paymentMethodLst = Utils.GetLookupList(CRMConstant.PaymentType),
                          () => _cityLst = Utils.GetLookupList(CRMConstant.City),
@@ -1094,7 +1066,7 @@ namespace CRM.Booking.ViewModel {
                     GetBookingRp _bookingRp = null;
                     GetBookingTravelPackageByBookingRidRp _travelPkgRp = null;
 
-                    await Task.Factory.StartNew(() => {
+                    await Task.Run(() => {
                         Parallel.Invoke(
                             () => _bookingRp = LoadBookingData(pBookingRid),
                             () => _travelPkgRp = LoadTravelPackageData(pBookingRid));
@@ -1182,20 +1154,20 @@ namespace CRM.Booking.ViewModel {
             GetVoucherByBookingRidRp _voucherRp = null;
             GetPassengerByBookingRidRp _passengerRp = null;
             GetBookingFerryByTravelPkgRidRp _ferryRp = null;
-            GetHeliDetailsByPackageIdRp _heliRp = null;
+            GetBookingHeliByTravelPkgRidRp _heliRp = null;
             GetBookingAirTicketByTravelPkgRidRp _airTicketRp = null;
             GetAdditionalExpenseByTravelPkgRidRp _addExpRp = null;
             GetBookingShowByTravelPkgRidRp _showTicketRp = null;
-            GetRoomBookingLstRp _roomRp = null;
-            GetBookingLeadingRp _leadingRp = null;
-            GetBookingTourDetailsByPackageIdRp _tourRp = null;
-            GetBookingPickUpRp _pickUpRp = null;
+            GetBookingRoomLstRp _roomRp = null;
+            GetBookingLeadingByTravelPkgRidRp _leadingRp = null;
+            GetBookingTourGuideByTravelPkgRidRp _tourRp = null;
+            GetBookingPickUpByTravelPkgRidRp _pickUpRp = null;
             GetBookingRestaurantByTravelPkgRidRp _restaurantRp = null;
-            GetBookingVisaRp _visaRp = null;
-            GetBookingPrivatePlaneRp _privatePlaneRp = null;
-            GetCheckInServiceRp _checkInRp = null;
+            GetBookingVisaByTravelPkgRidRp _visaRp = null;
+            GetBookingPrivatePlaneByTravelPkgRidRp _privatePlaneRp = null;
+            GetBookingCheckInServiceByTravelPkgRidRp _checkInRp = null;
 
-            await Task.Factory.StartNew(() => {
+            await Task.Run(() => {
                 Parallel.Invoke(
                     () => _voucherRp = LoadVoucherData(pBookingRid),
                     () => _passengerRp = LoadPassengerData(pBookingRid),
@@ -1204,7 +1176,7 @@ namespace CRM.Booking.ViewModel {
                     () => _airTicketRp = LoadAirTicketData(pTravelPkgRid),
                     () => _addExpRp = LoadAdditionalExpenseData(pTravelPkgRid),
                     () => _showTicketRp = LoadShowTicketData(pTravelPkgRid),
-                    () => _roomRp = LoadRoomBookingData(pTravelPkgRid),
+                    () => _roomRp = LoadBookingRoomData(pTravelPkgRid),
                     () => _leadingRp = LoadLeadingData(pTravelPkgRid),
                     () => _tourRp = LoadTourData(pTravelPkgRid),
                     () => _pickUpRp = LoadPickUpData(pTravelPkgRid),
@@ -1317,18 +1289,18 @@ namespace CRM.Booking.ViewModel {
                 BookingFerryLst = null;
         }
 
-        private GetHeliDetailsByPackageIdRp LoadHeliData(long pTravelPkgRid) {
+        private GetBookingHeliByTravelPkgRidRp LoadHeliData(long pTravelPkgRid) {
             var _rt = new GetBookingHeliByTravelPkgRidRt() {
                 pTravelPkgRid = pTravelPkgRid,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return pTravelPkgRid <= 0 ? null : __repository.GetHeliDetailsByTravelPkgRid(_rt);
+            return pTravelPkgRid <= 0 ? null : __repository.GetBookingHeliByTravelPkgRid(_rt);
         }
 
-        private void LoadHeliDataCallback(GetHeliDetailsByPackageIdRp _rp) {
-            BookingHeliLst = new GetHeliDetailsByPackageIdResult[0];
+        private void LoadHeliDataCallback(GetBookingHeliByTravelPkgRidRp _rp) {
+            BookingHeliLst = new GetBookingHeliByTravelPkgRidResult[0];
             if (_rp?.msg == "OK")
                 BookingHeliLst = _rp.wLst;
             else
@@ -1371,74 +1343,75 @@ namespace CRM.Booking.ViewModel {
                 BookingShowLst = null;
         }
 
-        private GetRoomBookingLstRp LoadRoomBookingData(long pTravelPkgRid) {
-            var _rt = new GetRoomBookingLstRt {
+        private GetBookingRoomLstRp LoadBookingRoomData(long pTravelPkgRid) {
+            var _rt = new GetBookingRoomLstRt {
                 pTravelPkgRid = pTravelPkgRid,
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
-
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return pTravelPkgRid <= 0 ? null : __repository.GetRoomBookingLst(_rt);
+            return pTravelPkgRid <= 0 ? null : __repository.GetBookingRoomLst(_rt);
         }
 
-        private void LoadRoomBookingDataCallback(GetRoomBookingLstRp _rp) {
+        private void LoadRoomBookingDataCallback(GetBookingRoomLstRp _rp) {
             if (_rp?.msg == "OK")
                 BookingRoomLst = _rp.wLst;
             else
                 BookingRoomLst = null;
         }
 
-        private GetBookingLeadingRp LoadLeadingData(long pTravelPkgRid) {
-            var _rt = new GetBookingLeadingRt() {
-                pTravelPackageRid = pTravelPkgRid,
-                pLangCd = LoginInfo.wUsrSysLang,
+        private GetBookingLeadingByTravelPkgRidRp LoadLeadingData(long pTravelPkgRid) {
+            var _rt = new GetBookingLeadingByTravelPkgRidRt() {
+                pTravelPkgRid = pTravelPkgRid,
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return pTravelPkgRid <= 0 ? null : __repository.GetBookingLeading(_rt);
+            return pTravelPkgRid <= 0 ? null : __repository.GetBookingLeadingByTravelPkgRid(_rt);
         }
 
-        private void LoadLeadingDataCallback(GetBookingLeadingRp _rp) {
+        private void LoadLeadingDataCallback(GetBookingLeadingByTravelPkgRidRp _rp) {
             if (_rp?.msg == "OK")
                 BookingLeadingLst = _rp.wLst;
             else
                 BookingLeadingLst = null;
         }
 
-        private GetBookingTourDetailsByPackageIdRp LoadTourData(long pTravelPkgRid) {
-            var _rt = new GetBookingTourDetailsByPackageIdRt() {
+        private GetBookingTourGuideByTravelPkgRidRp LoadTourData(long pTravelPkgRid) {
+            var _rt = new GetBookingTourGuideByTravelPkgRidRt() {
                 pTravelPkgRid = pTravelPkgRid,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return pTravelPkgRid <= 0 ? null : __repository.GetBookingTourByTravelPkgRid(_rt);
+            return pTravelPkgRid <= 0 ? null : __repository.GetBookingTourGuideByTravelPkgRid(_rt);
         }
 
-        private void LoadTourDataCallback(GetBookingTourDetailsByPackageIdRp _rp) {
+        private void LoadTourDataCallback(GetBookingTourGuideByTravelPkgRidRp _rp) {
             if (_rp?.msg == "OK")
-                BookingTourGuideLst = _rp.wLst;
+                BookingTourLst = _rp.wLst;
             else
-                BookingTourGuideLst = null;
+                BookingTourLst = null;
         }
 
-        private GetBookingPickUpRp LoadPickUpData(long pTravelPkgRid) {
-            var _rt = new GetBookingPickUpRt() {
+        private GetBookingPickUpByTravelPkgRidRp LoadPickUpData(long pTravelPkgRid) {
+            var _rt = new GetBookingPickUpByTravelPkgRidRt() {
                 pTravelPkgRid = pTravelPkgRid,
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return pTravelPkgRid <= 0 ? null : __repository.GetBookingPickUp(_rt);
+            return pTravelPkgRid <= 0 ? null : __repository.GetBookingPickUpByTravelPkgRid(_rt);
         }
 
-        private void LoadPickUpDataCallback(GetBookingPickUpRp _rp) {
+        private void LoadPickUpDataCallback(GetBookingPickUpByTravelPkgRidRp _rp) {
             if (_rp?.msg == "OK") {
-                BookingPickupServiceLst = _rp.wLst;
-                BookingPickupServiceLst.Foreach(result => {
+                BookingPickupLst = _rp.wLst;
+                BookingPickupLst.Foreach(result => {
                     switch (result.wServiceType?.ToUpper()) {
                         case "PU":
                             result.wServiceTypeTitle = Lang.txtPickUpTitle;
@@ -1455,7 +1428,7 @@ namespace CRM.Booking.ViewModel {
                     }
                 });
             } else {
-                BookingPickupServiceLst = null;
+                BookingPickupLst = null;
             }
         }
 
@@ -1478,53 +1451,53 @@ namespace CRM.Booking.ViewModel {
                 BookingRestaurantLst = null;
         }
 
-        private GetBookingVisaRp LoadVisaData(long pTravelPkgRid) {
-            var _rt = new GetBookingVisaRt() {
-                pBookingStatus = "",
-                pTravelPackageRid = pTravelPkgRid,
-                pLangCd = LoginInfo.wUsrSysLang,
+        private GetBookingVisaByTravelPkgRidRp LoadVisaData(long pTravelPkgRid) {
+            var _rt = new GetBookingVisaByTravelPkgRidRt() {
+                pTravelPkgRid = pTravelPkgRid,
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return pTravelPkgRid <= 0 ? null : __repository.GetBookingVisa(_rt);
+            return pTravelPkgRid <= 0 ? null : __repository.GetBookingVisaByTravelPkgRid(_rt);
         }
 
-        private void LoadVisaDataCallback(GetBookingVisaRp _rp) {
+        private void LoadVisaDataCallback(GetBookingVisaByTravelPkgRidRp _rp) {
             if (_rp?.msg == "OK")
                 BookingVisaLst = _rp.wLst;
             else
                 BookingVisaLst = null;
         }
 
-        private GetBookingPrivatePlaneRp LoadPrivatePlaneData(long pTravelPkgRid) {
-            var _rt = new GetBookingPrivatePlaneRt() {
-                pTravelPackageRid = pTravelPkgRid,
+        private GetBookingPrivatePlaneByTravelPkgRidRp LoadPrivatePlaneData(long pTravelPkgRid) {
+            var _rt = new GetBookingPrivatePlaneByTravelPkgRidRt() {
+                pTravelPkgRid = pTravelPkgRid,
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return pTravelPkgRid <= 0 ? null : __repository.GetBookingPrivatePlane(_rt);
+            return pTravelPkgRid <= 0 ? null : __repository.GetBookingPrivatePlaneByTravelPkgRid(_rt);
         }
 
-        private void LoadPrivatePlaneDataCallback(GetBookingPrivatePlaneRp _rp) {
+        private void LoadPrivatePlaneDataCallback(GetBookingPrivatePlaneByTravelPkgRidRp _rp) {
             if (_rp?.msg == "OK")
                 BookingPrivatePlaneLst = _rp.wLst;
             else
                 BookingPrivatePlaneLst = null;
         }
 
-        private GetCheckInServiceRp LoadCheckInServiceData(long pTravelPkgRid) {
-            var _rt = new GetCheckInServiceRt() {
-                pBookingRid = 0,
+        private GetBookingCheckInServiceByTravelPkgRidRp LoadCheckInServiceData(long pTravelPkgRid) {
+            var _rt = new GetBookingCheckInServiceByTravelPkgRidRt() {
                 pTravelPkgRid = pTravelPkgRid,
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return pTravelPkgRid <= 0 ? null : __repository.GetCheckinService(_rt);
+            return pTravelPkgRid <= 0 ? null : __repository.GetBookingCheckInServiceByTravelPkgRid(_rt);
         }
 
-        private void LoadCheckInServiceDataCallback(GetCheckInServiceRp _rp) {
+        private void LoadCheckInServiceDataCallback(GetBookingCheckInServiceByTravelPkgRidRp _rp) {
             if (_rp?.msg == "OK")
                 BookingCheckInServiceLst = _rp.wLst;
             else
@@ -1656,7 +1629,7 @@ namespace CRM.Booking.ViewModel {
                     _rt.pBookingTravelPkgResult.wStartDate = _rt.pBookingTravelPkgResult.wStartDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
                     _rt.pBookingTravelPkgResult.wEndDate = _rt.pBookingTravelPkgResult.wEndDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
 
-                    var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingTravelPackage(_rt, ParamIn.bActionType));
+                    var _rp = await Task.Run(() => __repository.ActionBookingTravelPackage(_rt, ParamIn.bActionType));
                     if (_rp.msg != "OK") {
                         ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Travel Package Booking Details", ParamIn.bActionType.ToString(), _rp.msg));
                     } else {
@@ -1943,7 +1916,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
                 _rt.pBookingTravelPkgResult = SetBookingTravelPkgResult(result, _wUpdBy);
 
-                var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingTravelPackage(_rt, ActionType.DELETE));
+                var _rp = await Task.Run(() => __repository.ActionBookingTravelPackage(_rt, ActionType.DELETE));
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Travel Package Booking Delete", _rp.msg));
                 } else {
@@ -2159,7 +2132,7 @@ namespace CRM.Booking.ViewModel {
                 _param.bData = _actionRt;
                 CreatePopup(typeof(AdditionalExpensesInfoDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
 
-                var _rp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadAdditionalExpenseData(BookingTravelPkgResult.RowID));
                 this.LoadAdditionalExpenseDataCallback(_rp);
             }
         }
@@ -2174,7 +2147,7 @@ namespace CRM.Booking.ViewModel {
                 };
                 CreatePopup(typeof(AdditionalExpensesInfoDtlView), string.Empty, _param, true, ActionType.UPDATE, true, false);
 
-                var _rp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadAdditionalExpenseData(BookingTravelPkgResult.RowID));
                 this.LoadAdditionalExpenseDataCallback(_rp);
             }
         }
@@ -2201,11 +2174,11 @@ namespace CRM.Booking.ViewModel {
                         _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
                         _rt.pAdditionalExpenseResult = SetAdditionalExpenseResult(result, _wUpdBy);
 
-                        var _actionRp = await Task.Factory.StartNew(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
+                        var _actionRp = await Task.Run(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
                         if (_actionRp.msg != "OK") {
                             ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking", ActionType.DELETE.ToString(), _actionRp.msg));
                         } else {
-                            var _rp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingTravelPkgResult.RowID));
+                            var _rp = await Task.Run(() => LoadAdditionalExpenseData(BookingTravelPkgResult.RowID));
                             this.LoadAdditionalExpenseDataCallback(_rp);
                         }
                     } catch (Exception e) {
@@ -2264,7 +2237,7 @@ namespace CRM.Booking.ViewModel {
                 _param.bData = _actionRt;
                 CreatePopup(typeof(BookingFerryDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
 
-                var _rp = await Task.Factory.StartNew(() => LoadFerryData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadFerryData(BookingTravelPkgResult.RowID));
                 this.LoadFerryDataCallback(_rp);
             }
         }
@@ -2278,7 +2251,7 @@ namespace CRM.Booking.ViewModel {
                 };
                 CreatePopup(typeof(BookingFerryDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
-                var _rp = await Task.Factory.StartNew(() => LoadFerryData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadFerryData(BookingTravelPkgResult.RowID));
                 this.LoadFerryDataCallback(_rp);
             }
         }
@@ -2305,11 +2278,11 @@ namespace CRM.Booking.ViewModel {
                         _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
                         _rt.pBookingFerryResult = SetBookingFerryResult(result, _wUpdBy);
 
-                        var _actionRp = await Task.Factory.StartNew(() => __repository.ActionBookingFerry(_rt, ActionType.DELETE));
+                        var _actionRp = await Task.Run(() => __repository.ActionBookingFerry(_rt, ActionType.DELETE));
                         if (_actionRp.msg != "OK") {
                             ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking Ferry Delete", _actionRp.msg));
                         } else {
-                            var _rp = await Task.Factory.StartNew(() => LoadFerryData(BookingTravelPkgResult.RowID));
+                            var _rp = await Task.Run(() => LoadFerryData(BookingTravelPkgResult.RowID));
                             this.LoadFerryDataCallback(_rp);
                         }
                     } catch (Exception e) {
@@ -2355,7 +2328,7 @@ namespace CRM.Booking.ViewModel {
                 _param.bData = _actionRt;
                 CreatePopup(typeof(BookingAirTicketDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
 
-                var _rp = await Task.Factory.StartNew(() => LoadAirTicketData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadAirTicketData(BookingTravelPkgResult.RowID));
                 this.LoadAirTicketDataCallback(_rp);
             }
         }
@@ -2369,7 +2342,7 @@ namespace CRM.Booking.ViewModel {
                 };
                 CreatePopup(typeof(BookingAirTicketDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
-                var _rp = await Task.Factory.StartNew(() => LoadAirTicketData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadAirTicketData(BookingTravelPkgResult.RowID));
                 this.LoadAirTicketDataCallback(_rp);
             }
         }
@@ -2396,11 +2369,11 @@ namespace CRM.Booking.ViewModel {
                         _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
                         _rt.pBookingAirTicketResult = SetBookingAirTicketResult(result, _wUpdBy);
 
-                        var _actionRp = await Task.Factory.StartNew(() => __repository.ActionBookingAirTicket(_rt, ActionType.DELETE));
+                        var _actionRp = await Task.Run(() => __repository.ActionBookingAirTicket(_rt, ActionType.DELETE));
                         if (_actionRp.msg != "OK") {
                             ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Air Ticket Delete", ActionType.DELETE.ToString(), _actionRp.msg));
                         } else {
-                            var _rp = await Task.Factory.StartNew(() => LoadAirTicketData(BookingTravelPkgResult.RowID));
+                            var _rp = await Task.Run(() => LoadAirTicketData(BookingTravelPkgResult.RowID));
                             this.LoadAirTicketDataCallback(_rp);
                         }
                     } catch (Exception e) {
@@ -2446,33 +2419,32 @@ namespace CRM.Booking.ViewModel {
                 _param.bData = _actionRt;
                 CreatePopup(typeof(BookingCheckInDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
 
-                var _rp = await Task.Factory.StartNew(() => LoadCheckInServiceData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadCheckInServiceData(BookingTravelPkgResult.RowID));
                 this.LoadCheckInServiceDataCallback(_rp);
             }
         }
 
-        public async void EditBookingCheckInService(GetCheckInServiceResult result) {
+        public async void EditBookingCheckInService(GetBookingCheckInServiceByTravelPkgRidResult result) {
             if (result?.wBookingRid > 0) {
                 var _param = new ModelBase() {
                     bRowID = result.wBookingRid,
                     bActionType = ActionType.UPDATE,
                     bFunctionCd = FunctionCd
                 };
-                _param.bPageActionType = "CheckInServiceTravelPackage";
                 CreatePopup(typeof(BookingCheckInDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
-                var _rp = await Task.Factory.StartNew(() => LoadCheckInServiceData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadCheckInServiceData(BookingTravelPkgResult.RowID));
                 this.LoadCheckInServiceDataCallback(_rp);
             }
         }
 
-        public void DeleteBookingCheckInService(GetCheckInServiceResult result) {
+        public void DeleteBookingCheckInService(GetBookingCheckInServiceByTravelPkgRidResult result) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result }, "BOOKINGCHECKINLST");
             }
         }
 
-        private async void OnDeleteBookingCheckInService(GetCheckInServiceResult result) {
+        private async void OnDeleteBookingCheckInService(GetBookingCheckInServiceByTravelPkgRidResult result) {
             if (result != null) {
                 long _wUpdBy = this.GetUpdByUsrRid();
                 if (_wUpdBy > 0) {
@@ -2489,15 +2461,15 @@ namespace CRM.Booking.ViewModel {
                         _rt.pBookingCheckInServiceResult = SetBookingCheckInServiceResult(result, _wUpdBy);
                         _rt.pVoucherLst = null;
 
-                        var _actionRp = __repository.ActionCheckInService(_rt, ActionType.DELETE);
+                        var _actionRp = await Task.Run(() => __repository.ActionCheckInService(_rt, ActionType.DELETE));
                         if (_actionRp.msg != "OK") {
-                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Check-In Service  Delete", ActionType.DELETE.ToString(), _actionRp.msg));
+                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking CheckIn Service Delete", ActionType.DELETE.ToString(), _actionRp.msg));
                         } else {
-                            var _rp = await Task.Factory.StartNew(() => LoadCheckInServiceData(BookingTravelPkgResult.RowID));
+                            var _rp = await Task.Run(() => LoadCheckInServiceData(BookingTravelPkgResult.RowID));
                             this.LoadCheckInServiceDataCallback(_rp);
                         }
                     } catch (Exception e) {
-                        ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Check-In Service  Delete", e.Message));
+                        ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking CheckIn Service Delete", e.Message));
                     } finally {
                         this.IsBusy = false;
                     }
@@ -2505,24 +2477,25 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private SetBookingResult SetBookingResult(GetCheckInServiceResult result, long pUpdBy) {
+        private SetBookingResult SetBookingResult(GetBookingCheckInServiceByTravelPkgRidResult result, long pUpdBy) {
             return result == null ? null : new SetBookingResult() {
                 RowID = result.wBookingRid,
-                wUpdBy = pUpdBy,
                 wCancelBy = pUpdBy,
+                wUpdBy = pUpdBy,
                 wBookingStatus = "DL"
             };
 
         }
 
-        private GetCheckInServiceResult SetBookingCheckInServiceResult(GetCheckInServiceResult result, long pUpdBy) {
-            return result == null ? null : new GetCheckInServiceResult {
+        private GetBookingCheckInServiceResult SetBookingCheckInServiceResult(GetBookingCheckInServiceByTravelPkgRidResult result, long pUpdBy) {
+            return result == null ? null : new GetBookingCheckInServiceResult {
                 RowID = result.RowID,
                 wBookingRid = result.wBookingRid,
-                wBookingStatus = "DL",
+                wBookingStatus = "DL", // 只有P【處理中】狀態才可以刪除記錄，狀態為T
+                wOldBookingStatus = result.wBookingStatus, // 此值不能为空
                 wStatus = 'T',
                 wUpdBy = pUpdBy,
-                wUpdDt = RollsMary.Share.Utils.Now,
+                wUpdDt = RollsMary.Share.Utils.Now
             };
         }
         #endregion
@@ -2539,12 +2512,12 @@ namespace CRM.Booking.ViewModel {
                 _param.bData = _actionRt;
                 CreatePopup(typeof(BookingHeliDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
 
-                var _rp = await Task.Factory.StartNew(() => LoadHeliData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadHeliData(BookingTravelPkgResult.RowID));
                 this.LoadHeliDataCallback(_rp);
             }
         }
 
-        public async void EditBookingHeli(GetHeliDetailsByPackageIdResult result) {
+        public async void EditBookingHeli(GetBookingHeliByTravelPkgRidResult result) {
             if (result?.wBookingRid > 0) {
                 var _param = new ModelBase() {
                     bRowID = result.wBookingRid,
@@ -2553,18 +2526,18 @@ namespace CRM.Booking.ViewModel {
                 };
                 CreatePopup(typeof(BookingHeliDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
-                var _rp = await Task.Factory.StartNew(() => LoadHeliData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadHeliData(BookingTravelPkgResult.RowID));
                 this.LoadHeliDataCallback(_rp);
             }
         }
 
-        public void DeleteBookingHeli(GetHeliDetailsByPackageIdResult result) {
+        public void DeleteBookingHeli(GetBookingHeliByTravelPkgRidResult result) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result }, "HELICOPTERTICKETBOOKINGLST");
             }
         }
 
-        private async void OnDeleteBookingHeli(GetHeliDetailsByPackageIdResult result) {
+        private async void OnDeleteBookingHeli(GetBookingHeliByTravelPkgRidResult result) {
             if (result != null) {
                 long _wUpdBy = this.GetUpdByUsrRid();
                 if (_wUpdBy > 0) {
@@ -2573,18 +2546,19 @@ namespace CRM.Booking.ViewModel {
 
                         var _rt = new ActionBookingHeliRt {
                             bActionType = 'D',
-                            bMainCompNo = LoginInfo.wCompMainNo,
                             bNonceToken = __nonceGuid,
+                            bMainCompNo = LoginInfo.wCompMainNo,
                             bIp = LoginInfo.wCurrentIp
                         };
                         _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
                         _rt.pBookingHeliResult = SetBookingHeliResult(result, _wUpdBy);
+                        _rt.pVoucherLst = null; // 傳空值，刪除所有使用的消費券
 
-                        var _actionRp = __repository.ActionBookingHeli(_rt, 0, ActionType.DELETE);
+                        var _actionRp = await Task.Run(() => __repository.ActionBookingHeli(_rt, result.wBookingRid, ActionType.DELETE));
                         if (_actionRp.msg != "OK") {
                             ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Heli Delete", ActionType.DELETE.ToString(), _actionRp.msg));
                         } else {
-                            var _rp = await Task.Factory.StartNew(() => LoadHeliData(BookingTravelPkgResult.RowID));
+                            var _rp = await Task.Run(() => LoadHeliData(BookingTravelPkgResult.RowID));
                             this.LoadHeliDataCallback(_rp);
                         }
                     } catch (Exception e) {
@@ -2596,7 +2570,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private SetBookingResult SetBookingResult(GetHeliDetailsByPackageIdResult result, long pUpdBy) {
+        private SetBookingResult SetBookingResult(GetBookingHeliByTravelPkgRidResult result, long pUpdBy) {
             return result == null ? null : new SetBookingResult {
                 RowID = result.wBookingRid,
                 wCancelBy = pUpdBy,
@@ -2605,14 +2579,15 @@ namespace CRM.Booking.ViewModel {
             };
         }
 
-        private GetBookingHeliByBookingRidResult SetBookingHeliResult(GetHeliDetailsByPackageIdResult result, long pUpdBy) {
-            return result == null ? null : new GetBookingHeliByBookingRidResult {
+        private GetBookingHeliResult SetBookingHeliResult(GetBookingHeliByTravelPkgRidResult result, long pUpdBy) {
+            return result == null ? null : new GetBookingHeliResult {
                 RowID = result.RowID,
                 wBookingRid = result.wBookingRid,
-                wBookingStatus = "DL",
+                wBookingStatus = "DL", // 只有P【處理中】狀態才可以刪除記錄，狀態為T
+                wOldBookingStatus = result.wBookingStatus, // 此值不能为空
                 wStatus = 'T',
                 wUpdBy = pUpdBy,
-                wUpdDt = RollsMary.Share.Utils.Now,
+                wUpdDt = RollsMary.Share.Utils.Now
             };
         }
         #endregion
@@ -2620,42 +2595,45 @@ namespace CRM.Booking.ViewModel {
         #region 警察開路
         public async void AddBookingLeading() {
             if (IsTravelPkgBookingCreated()) {
-                var _actionRt = new ActionBookingTravelPkgRt {
+                var _rt = new ActionBookingTravelPkgRt {
                     pBookingResult = SetBookingResult("P", 0),
                     pBookingTravelPkgResult = new GetBookingTravelPackageResult { RowID = BookingTravelPkgResult.RowID }
                 };
-                var _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
-                _param.bPageActionType = "LeadingServiceTravelPackage";
-                _param.bData = _actionRt;
+                var _param = new ModelBase() {
+                    bActionType = ActionType.INSERT,
+                    bFunctionCd = FunctionCd,
+                    bPageActionType = "LeadingServiceTravelPackage",
+                    bData = _rt,
+                };
+
                 CreatePopup(typeof(LeadingServiceDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
 
-                var _rp = await Task.Factory.StartNew(() => LoadLeadingData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadLeadingData(BookingTravelPkgResult.RowID));
                 this.LoadLeadingDataCallback(_rp);
             }
         }
 
-        public async void EditBookingLeading(GetBookingLeadingResult result) {
+        public async void EditBookingLeading(GetBookingLeadingByTravelPkgRidResult result) {
             if (result?.wBookingRid > 0) {
                 var _param = new ModelBase() {
                     bRowID = result.wBookingRid,
-                    bData = null,
                     bActionType = ActionType.UPDATE,
                     bFunctionCd = FunctionCd
                 };
                 CreatePopup(typeof(LeadingServiceDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
-                var _rp = await Task.Factory.StartNew(() => LoadLeadingData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadLeadingData(BookingTravelPkgResult.RowID));
                 this.LoadLeadingDataCallback(_rp);
             }
         }
 
-        public void DeleteBookingLeading(GetBookingLeadingResult result) {
+        public void DeleteBookingLeading(GetBookingLeadingByTravelPkgRidResult result) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result }, "LEADINGSERVICELST");
             }
         }
 
-        private async void OnDeleteBookingLeading(GetBookingLeadingResult result) {
+        private async void OnDeleteBookingLeading(GetBookingLeadingByTravelPkgRidResult result) {
             if (result != null) {
                 long _wUpdBy = this.GetUpdByUsrRid();
                 if (_wUpdBy > 0) {
@@ -2673,13 +2651,13 @@ namespace CRM.Booking.ViewModel {
 
                         var _actionRp = __repository.ActionBookingLeading(_rt, ActionType.DELETE);
                         if (_actionRp.msg != "OK") {
-                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Leading Details Delete", ActionType.DELETE.ToString(), _actionRp.msg));
+                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Leading Delete", ActionType.DELETE.ToString(), _actionRp.msg));
                         } else {
-                            var _rp = await Task.Factory.StartNew(() => LoadLeadingData(BookingTravelPkgResult.RowID));
+                            var _rp = await Task.Run(() => LoadLeadingData(BookingTravelPkgResult.RowID));
                             this.LoadLeadingDataCallback(_rp);
                         }
                     } catch (Exception e) {
-                        ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking Leading Details Delete", e.Message));
+                        ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking Leading Delete", e.Message));
                     } finally {
                         this.IsBusy = false;
                     }
@@ -2687,7 +2665,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private SetBookingResult SetBookingResult(GetBookingLeadingResult result, long pUpdBy) {
+        private SetBookingResult SetBookingResult(GetBookingLeadingByTravelPkgRidResult result, long pUpdBy) {
             return result == null ? null : new SetBookingResult {
                 RowID = result.wBookingRid,
                 wCancelBy = pUpdBy,
@@ -2696,11 +2674,12 @@ namespace CRM.Booking.ViewModel {
             };
         }
 
-        private GetBookingLeadingResult SetBookingLeadingResult(GetBookingLeadingResult result, long pUpdBy) {
+        private GetBookingLeadingResult SetBookingLeadingResult(GetBookingLeadingByTravelPkgRidResult result, long pUpdBy) {
             return result == null ? null : new GetBookingLeadingResult {
                 RowID = result.RowID,
                 wBookingRid = result.wBookingRid,
-                wBookingStatus = "DL",
+                wBookingStatus = "DL", // 只有P【處理中】狀態才可以刪除記錄，狀態為T
+                wOldBookingStatus = result.wBookingStatus, // 此值不能为空
                 wStatus = 'T',
                 wUpdBy = pUpdBy,
                 wUpdDt = RollsMary.Share.Utils.Now
@@ -2709,7 +2688,7 @@ namespace CRM.Booking.ViewModel {
         #endregion
 
         #region 機場服務
-        public async void AddBookingPickupService() {
+        public async void AddBookingPickUp() {
             if (IsTravelPkgBookingCreated()) {
                 var _actionRt = new ActionBookingTravelPkgRt {
                     pBookingResult = SetBookingResult("P", 0),
@@ -2720,12 +2699,12 @@ namespace CRM.Booking.ViewModel {
                 _param.bData = _actionRt;
                 CreatePopup(typeof(PickupServiceDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
 
-                var _rp = await Task.Factory.StartNew(() => LoadPickUpData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadPickUpData(BookingTravelPkgResult.RowID));
                 this.LoadPickUpDataCallback(_rp);
             }
         }
 
-        public async void EditBookingPickupService(GetBookingPickUpResult result) {
+        public async void EditBookingPickUp(GetBookingPickUpByTravelPkgRidResult result) {
             if (result?.wBookingRid > 0) {
                 var _param = new ModelBase() {
                     bRowID = result.wBookingRid,
@@ -2734,18 +2713,18 @@ namespace CRM.Booking.ViewModel {
                 };
                 CreatePopup(typeof(PickupServiceDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
-                var _rp = await Task.Factory.StartNew(() => LoadPickUpData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadPickUpData(BookingTravelPkgResult.RowID));
                 this.LoadPickUpDataCallback(_rp);
             }
         }
 
-        public void DeleteBookingPickupService(GetBookingPickUpResult result) {
+        public void DeleteBookingPickUp(GetBookingPickUpByTravelPkgRidResult result) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmCancelBooking, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result }, "PICKUPSERVICELST");
             }
         }
 
-        private async void OnDeleteBookingPickupService(GetBookingPickUpResult result) {
+        private async void OnDeleteBookingPickupService(GetBookingPickUpByTravelPkgRidResult result) {
             if (result != null) {
                 long _wUpdBy = this.GetUpdByUsrRid();
                 if (_wUpdBy > 0) {
@@ -2754,22 +2733,23 @@ namespace CRM.Booking.ViewModel {
 
                         var _rt = new ActionBookingPickUpRt() {
                             bActionType = 'D',
-                            bMainCompNo = LoginInfo.wCompMainNo,
                             bNonceToken = __nonceGuid,
+                            bMainCompNo = LoginInfo.wCompMainNo,
                             bIp = LoginInfo.wCurrentIp
                         };
                         _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
                         _rt.pBookingPickUpResult = SetBookingPickupResult(result, _wUpdBy);
+                        _rt.pVoucherLst = null; // 傳空值，刪除所有使用的消費券
 
                         var _actionRp = __repository.ActionBookingPickUp(_rt, ActionType.DELETE);
                         if (_actionRp.msg != "OK") {
-                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "PickUp Booking", ActionType.DELETE.ToString(), _actionRp.msg));
+                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking PickUp Delete", ActionType.DELETE.ToString(), _actionRp.msg));
                         } else {
-                            var _rp = await Task.Factory.StartNew(() => LoadPickUpData(BookingTravelPkgResult.RowID));
+                            var _rp = await Task.Run(() => LoadPickUpData(BookingTravelPkgResult.RowID));
                             this.LoadPickUpDataCallback(_rp);
                         }
                     } catch (Exception e) {
-                        ShowMessage(DialogType.Error, string.Format("{0} - {1}", "PickUp Booking", e.Message));
+                        ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking PickUp Delete", e.Message));
                     } finally {
                         this.IsBusy = false;
                     }
@@ -2777,7 +2757,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private SetBookingResult SetBookingResult(GetBookingPickUpResult result, long pUpdBy) {
+        private SetBookingResult SetBookingResult(GetBookingPickUpByTravelPkgRidResult result, long pUpdBy) {
             return result == null ? null : new SetBookingResult {
                 RowID = result.wBookingRid,
                 wCancelBy = pUpdBy,
@@ -2786,11 +2766,12 @@ namespace CRM.Booking.ViewModel {
             };
         }
 
-        private GetBookingPickUpResult SetBookingPickupResult(GetBookingPickUpResult result, long pUpdBy) {
+        private GetBookingPickUpResult SetBookingPickupResult(GetBookingPickUpByTravelPkgRidResult result, long pUpdBy) {
             return result == null ? null : new GetBookingPickUpResult {
                 RowID = result.RowID,
                 wBookingRid = result.wBookingRid,
-                wBookingStatus = "DL",
+                wBookingStatus = "DL", // 只有P【處理中】狀態才可以刪除記錄，狀態為T
+                wOldBookingStatus = result.wBookingStatus, // 此值不能为空
                 wStatus = 'T',
                 wUpdBy = pUpdBy,
                 wUpdDt = RollsMary.Share.Utils.Now
@@ -2810,12 +2791,12 @@ namespace CRM.Booking.ViewModel {
                 _param.bData = _actionRt;
                 CreatePopup(typeof(BookingPrivatePlaneDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
 
-                var _rp = await Task.Factory.StartNew(() => LoadPrivatePlaneData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadPrivatePlaneData(BookingTravelPkgResult.RowID));
                 this.LoadPrivatePlaneDataCallback(_rp);
             }
         }
 
-        public async void EditBookingPrivatePlane(GetBookingPrivatePlaneResult result) {
+        public async void EditBookingPrivatePlane(GetBookingPrivatePlaneByTravelPkgRidResult result) {
             if (result?.wBookingRid > 0) {
                 var _param = new ModelBase() {
                     bRowID = result.wBookingRid,
@@ -2824,18 +2805,18 @@ namespace CRM.Booking.ViewModel {
                 };
                 CreatePopup(typeof(BookingPrivatePlaneDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
-                var _rp = await Task.Factory.StartNew(() => LoadPrivatePlaneData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadPrivatePlaneData(BookingTravelPkgResult.RowID));
                 this.LoadPrivatePlaneDataCallback(_rp);
             }
         }
 
-        public void DeleteBookingPrivatePlane(GetBookingPrivatePlaneResult result) {
+        public void DeleteBookingPrivatePlane(GetBookingPrivatePlaneByTravelPkgRidResult result) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result }, "PRIVATEPLANETICKETBOOKINGLST");
             }
         }
 
-        private async void OnDeleteBookingPrivatePlane(GetBookingPrivatePlaneResult result) {
+        private async void OnDeleteBookingPrivatePlane(GetBookingPrivatePlaneByTravelPkgRidResult result) {
             if (result != null) {
                 long _wUpdBy = this.GetUpdByUsrRid();
                 if (_wUpdBy > 0) {
@@ -2844,22 +2825,23 @@ namespace CRM.Booking.ViewModel {
 
                         var _rt = new ActionBookingPrivatePlaneRt {
                             bActionType = 'D',
-                            bMainCompNo = LoginInfo.wCompMainNo,
                             bNonceToken = __nonceGuid,
+                            bMainCompNo = LoginInfo.wCompMainNo,
                             bIp = LoginInfo.wCurrentIp
                         };
                         _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
                         _rt.pBookingPrivatePlaneResult = SetBookingPrivatePlaneResult(result, _wUpdBy);
+                        _rt.pVoucherLst = null; // 傳空值，刪除所有使用的消費券
 
                         var _actionRp = __repository.ActionBookingPrivatePlane(_rt, result.wBookingRid, ActionType.DELETE);
                         if (_actionRp.msg != "OK") {
-                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Ferry Ticket Allotment Delete", ActionType.DELETE.ToString(), _actionRp.msg));
+                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Private Plane Delete", ActionType.DELETE.ToString(), _actionRp.msg));
                         } else {
-                            var _rp = await Task.Factory.StartNew(() => LoadPrivatePlaneData(BookingTravelPkgResult.RowID));
+                            var _rp = await Task.Run(() => LoadPrivatePlaneData(BookingTravelPkgResult.RowID));
                             this.LoadPrivatePlaneDataCallback(_rp);
                         }
                     } catch (Exception e) {
-                        ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Ferry Ticket Allotment Delete", e.Message));
+                        ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking Private Plane Delete", e.Message));
                     } finally {
                         this.IsBusy = false;
                     }
@@ -2867,20 +2849,21 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private SetBookingResult SetBookingResult(GetBookingPrivatePlaneResult result, long pUpdBy) {
+        private SetBookingResult SetBookingResult(GetBookingPrivatePlaneByTravelPkgRidResult result, long pUpdBy) {
             return result == null ? null : new SetBookingResult {
                 RowID = result.wBookingRid,
-                wUpdBy = pUpdBy,
                 wCancelBy = pUpdBy,
+                wUpdBy = pUpdBy,
                 wBookingStatus = "DL"
             };
         }
 
-        private GetBookingPrivatePlaneResult SetBookingPrivatePlaneResult(GetBookingPrivatePlaneResult result, long pUpdBy) {
+        private GetBookingPrivatePlaneResult SetBookingPrivatePlaneResult(GetBookingPrivatePlaneByTravelPkgRidResult result, long pUpdBy) {
             return result == null ? null : new GetBookingPrivatePlaneResult {
                 RowID = result.RowID,
                 wBookingRid = result.wBookingRid,
-                wBookingStatus = "DL",
+                wBookingStatus = "DL", // 只有P【處理中】狀態才可以刪除記錄，狀態為T
+                wOldBookingStatus = result.wBookingStatus, // 此值不能为空
                 wStatus = 'T',
                 wUpdBy = pUpdBy,
                 wUpdDt = RollsMary.Share.Utils.Now
@@ -2900,7 +2883,7 @@ namespace CRM.Booking.ViewModel {
                 _param.bData = _actionRt;
                 CreatePopup(typeof(BookingRestaurantDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
 
-                var _rp = await Task.Factory.StartNew(() => LoadRestaurantData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadRestaurantData(BookingTravelPkgResult.RowID));
                 this.LoadRestaurantDataCallback(_rp);
             }
         }
@@ -2914,7 +2897,7 @@ namespace CRM.Booking.ViewModel {
                 };
                 CreatePopup(typeof(BookingRestaurantDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
-                var _rp = await Task.Factory.StartNew(() => LoadRestaurantData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadRestaurantData(BookingTravelPkgResult.RowID));
                 this.LoadRestaurantDataCallback(_rp);
             }
         }
@@ -2941,11 +2924,11 @@ namespace CRM.Booking.ViewModel {
                         _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
                         _rt.pBookingRestaurantResult = SetBookingRestaurantResult(result, _wUpdBy);
 
-                        var _actionRp = await Task.Factory.StartNew(() => __repository.ActionBookingRestaurant(_rt, result.wBookingRid, ActionType.DELETE));
+                        var _actionRp = await Task.Run(() => __repository.ActionBookingRestaurant(_rt, result.wBookingRid, ActionType.DELETE));
                         if (_actionRp.msg != "OK") {
                             ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Restaurant  Delete", ActionType.DELETE.ToString(), _actionRp.msg));
                         } else {
-                            var _rp = await Task.Factory.StartNew(() => LoadRestaurantData(BookingTravelPkgResult.RowID));
+                            var _rp = await Task.Run(() => LoadRestaurantData(BookingTravelPkgResult.RowID));
                             this.LoadRestaurantDataCallback(_rp);
                         }
                     } catch (Exception e) {
@@ -2991,7 +2974,7 @@ namespace CRM.Booking.ViewModel {
                 _param.bData = _actionRt;
                 CreatePopup(typeof(BookingShowTicketDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
 
-                var _rp = await Task.Factory.StartNew(() => LoadShowTicketData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadShowTicketData(BookingTravelPkgResult.RowID));
                 this.LoadShowTicketDataCallback(_rp);
             }
         }
@@ -3005,7 +2988,7 @@ namespace CRM.Booking.ViewModel {
                 };
                 CreatePopup(typeof(BookingShowTicketDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
-                var _rp = await Task.Factory.StartNew(() => LoadShowTicketData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadShowTicketData(BookingTravelPkgResult.RowID));
                 this.LoadShowTicketDataCallback(_rp);
             }
         }
@@ -3032,11 +3015,11 @@ namespace CRM.Booking.ViewModel {
                         _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
                         _rt.pBookingShowResult = SetBookingShowResult(result, _wUpdBy);
 
-                        var _actionRp = await Task.Factory.StartNew(() => __repository.ActionBookingShowTicket(_rt, ActionType.DELETE));
+                        var _actionRp = await Task.Run(() => __repository.ActionBookingShowTicket(_rt, ActionType.DELETE));
                         if (_actionRp.msg != "OK") {
                             ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking ShowTicket Delete", ActionType.DELETE.ToString(), _actionRp.msg));
                         } else {
-                            var _rp = await Task.Factory.StartNew(() => LoadShowTicketData(BookingTravelPkgResult.RowID));
+                            var _rp = await Task.Run(() => LoadShowTicketData(BookingTravelPkgResult.RowID));
                             this.LoadShowTicketDataCallback(_rp);
                         }
                     } catch (Exception e) {
@@ -3071,7 +3054,7 @@ namespace CRM.Booking.ViewModel {
         #endregion
 
         #region 導遊
-        public async void AddBookingTourGuide() {
+        public async void AddBookingTour() {
             if (IsTravelPkgBookingCreated()) {
                 var _actionRt = new ActionBookingTravelPkgRt {
                     pBookingResult = SetBookingResult("P", 0),
@@ -3082,12 +3065,12 @@ namespace CRM.Booking.ViewModel {
                 _param.bData = _actionRt;
                 CreatePopup(typeof(TourGuideDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
 
-                var _rp = await Task.Factory.StartNew(() => LoadTourData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadTourData(BookingTravelPkgResult.RowID));
                 this.LoadTourDataCallback(_rp);
             }
         }
 
-        public async void EditBookingTourGuide(GetBookingTourDetailsByPackageIdResult result) {
+        public async void EditBookingTour(GetBookingTourGuideByTravelPkgRidResult result) {
             if (result?.wBookingRid > 0) {
                 var _param = new ModelBase() {
                     bRowID = result.wBookingRid,
@@ -3096,18 +3079,18 @@ namespace CRM.Booking.ViewModel {
                 };
                 CreatePopup(typeof(TourGuideDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
-                var _rp = await Task.Factory.StartNew(() => LoadTourData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadTourData(BookingTravelPkgResult.RowID));
                 this.LoadTourDataCallback(_rp);
             }
         }
 
-        public void DeleteBookingTourGuide(GetBookingTourDetailsByPackageIdResult result) {
+        public void DeleteBookingTour(GetBookingTourGuideByTravelPkgRidResult result) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result }, "TOURGUIDELST");
             }
         }
 
-        private async void OnDeleteBookingTourGuide(GetBookingTourDetailsByPackageIdResult result) {
+        private async void OnDeleteBookingTourGuide(GetBookingTourGuideByTravelPkgRidResult result) {
             if (result != null) {
                 long _wUpdBy = this.GetUpdByUsrRid();
                 if (_wUpdBy > 0) {
@@ -3121,17 +3104,17 @@ namespace CRM.Booking.ViewModel {
                             bIp = LoginInfo.wCurrentIp
                         };
                         _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
-                        _rt.pBookingTourResult = SetBookingTourGuideResult(result, _wUpdBy);
+                        _rt.pBookingTourResult = SetBookingTourResult(result, _wUpdBy);
 
-                        var _actionRp = await Task.Factory.StartNew(() => __repository.ActionBookingTour(_rt, ActionType.DELETE));
+                        var _actionRp = await Task.Run(() => __repository.ActionBookingTour(_rt, ActionType.DELETE));
                         if (_actionRp.msg != "OK") {
-                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking TourGuide Delete", ActionType.DELETE.ToString(), _actionRp.msg));
+                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Tour Delete", ActionType.DELETE.ToString(), _actionRp.msg));
                         } else {
-                            var _rp = await Task.Factory.StartNew(() => LoadTourData(BookingTravelPkgResult.RowID));
+                            var _rp = await Task.Run(() => LoadTourData(BookingTravelPkgResult.RowID));
                             this.LoadTourDataCallback(_rp);
                         }
                     } catch (Exception e) {
-                        ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking TourGuide Delete", e.Message));
+                        ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking Tour Delete", e.Message));
                     } finally {
                         this.IsBusy = false;
                     }
@@ -3139,23 +3122,24 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private SetBookingResult SetBookingResult(GetBookingTourDetailsByPackageIdResult result, long pUpdBy) {
+        private SetBookingResult SetBookingResult(GetBookingTourGuideByTravelPkgRidResult result, long pUpdBy) {
             return result == null ? null : new SetBookingResult {
                 RowID = result.wBookingRid,
-                wUpdBy = pUpdBy,
                 wCancelBy = pUpdBy,
+                wUpdBy = pUpdBy,
                 wBookingStatus = "DL"
             };
         }
 
-        private GetBookingTourGuideResult SetBookingTourGuideResult(GetBookingTourDetailsByPackageIdResult result, long pUpdBy) {
+        private GetBookingTourGuideResult SetBookingTourResult(GetBookingTourGuideByTravelPkgRidResult result, long pUpdBy) {
             return result == null ? null : new GetBookingTourGuideResult {
                 RowID = result.RowID,
                 wBookingRid = result.wBookingRid,
-                wBookingStatus = "DL",
+                wBookingStatus = "DL", // 只有P【處理中】狀態才可以刪除記錄，狀態為T
+                wOldBookingStatus = result.wBookingStatus, // 此值不能为空
                 wStatus = 'T',
                 wUpdBy = pUpdBy,
-                wUpdDt = RollsMary.Share.Utils.Now,
+                wUpdDt = RollsMary.Share.Utils.Now
             };
         }
         #endregion
@@ -3172,12 +3156,12 @@ namespace CRM.Booking.ViewModel {
                 _param.bData = _actionRt;
                 CreatePopup(typeof(BookingVisaApplicationDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
 
-                var _rp = await Task.Factory.StartNew(() => LoadVisaData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadVisaData(BookingTravelPkgResult.RowID));
                 this.LoadVisaDataCallback(_rp);
             }
         }
 
-        public async void EditBookingVisa(GetBookingVisaResult result) {
+        public async void EditBookingVisa(GetBookingVisaByTravelPkgRidResult result) {
             if (result?.wBookingRid > 0) {
                 var _param = new ModelBase() {
                     bRowID = result.wBookingRid,
@@ -3186,18 +3170,18 @@ namespace CRM.Booking.ViewModel {
                 };
                 CreatePopup(typeof(BookingVisaApplicationDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
-                var _rp = await Task.Factory.StartNew(() => LoadVisaData(BookingTravelPkgResult.RowID));
+                var _rp = await Task.Run(() => LoadVisaData(BookingTravelPkgResult.RowID));
                 this.LoadVisaDataCallback(_rp);
             }
         }
 
-        public void DeleteBookingVisa(object pRecord) {
+        public void DeleteBookingVisa(GetBookingVisaByTravelPkgRidResult result) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "VISAAPPLICATIONBOOKINGLST");
+                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result }, "VISAAPPLICATIONBOOKINGLST");
             }
         }
 
-        private async void OnDeleteBookingVisa(GetBookingVisaResult result) {
+        private async void OnDeleteBookingVisa(GetBookingVisaByTravelPkgRidResult result) {
             if (result != null) {
                 long _wUpdBy = this.GetUpdByUsrRid();
                 if (_wUpdBy > 0) {
@@ -3213,15 +3197,15 @@ namespace CRM.Booking.ViewModel {
                         _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
                         _rt.pBookingVisaResult = SetBookingVisaResult(result, _wUpdBy);
 
-                        var _actionRp = await Task.Factory.StartNew(() => __repository.ActionBookingVisa(_rt, result.wBookingRid, ActionType.DELETE));
+                        var _actionRp = await Task.Run(() => __repository.ActionBookingVisa(_rt, result.wBookingRid, ActionType.DELETE));
                         if (_actionRp.msg != "OK") {
-                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Visa Application Delete", ActionType.DELETE.ToString(), _actionRp.msg));
+                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Visa Delete", ActionType.DELETE.ToString(), _actionRp.msg));
                         } else {
-                            var _rp = await Task.Factory.StartNew(() => LoadVisaData(BookingTravelPkgResult.RowID));
+                            var _rp = await Task.Run(() => LoadVisaData(BookingTravelPkgResult.RowID));
                             this.LoadVisaDataCallback(_rp);
                         }
                     } catch (Exception e) {
-                        ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Visa Application Delete", e.Message));
+                        ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking Visa Delete", e.Message));
                     } finally {
                         this.IsBusy = false;
                     }
@@ -3229,7 +3213,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private SetBookingResult SetBookingResult(GetBookingVisaResult result, long pUpdBy) {
+        private SetBookingResult SetBookingResult(GetBookingVisaByTravelPkgRidResult result, long pUpdBy) {
             return result == null ? null : new SetBookingResult {
                 RowID = result.wBookingRid,
                 wUpdBy = pUpdBy,
@@ -3238,20 +3222,21 @@ namespace CRM.Booking.ViewModel {
             };
         }
 
-        private GetBookingVisaResult SetBookingVisaResult(GetBookingVisaResult result, long pUpdBy) {
+        private GetBookingVisaResult SetBookingVisaResult(GetBookingVisaByTravelPkgRidResult result, long pUpdBy) {
             return result == null ? null : new GetBookingVisaResult {
                 RowId = result.RowId,
                 wBookingRid = result.wBookingRid,
-                wBookingStatus = "DL",
+                wBookingStatus = "DL", // 只有P【處理中】狀態才可以刪除記錄，狀態為T
+                wOldBookingStatus = result.wBookingStatus, // 此值不能为空
                 wStatus = 'T',
                 wUpdBy = pUpdBy,
-                wUpdDt = RollsMary.Share.Utils.Now,
+                wUpdDt = RollsMary.Share.Utils.Now
             };
         }
         #endregion
 
         #region 房間
-        public async void EditBookingRoom(GetRoomBookingLstResult result) {
+        public async void EditBookingRoom(GetBookingRoomLstResult result) {
             ModelBase _param = new ModelBase() {
                 bRowID = result.RowID, // 需要傳eBookingRoom.RowID，不能傳wBookingRid
                 bActionType = ActionType.UPDATE,
@@ -3259,7 +3244,7 @@ namespace CRM.Booking.ViewModel {
             };
             CreatePopup(typeof(RoomBookingDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
-            var _rp = await Task.Factory.StartNew(() => LoadRoomBookingData(BookingTravelPkgResult.RowID));
+            var _rp = await Task.Run(() => LoadBookingRoomData(BookingTravelPkgResult.RowID));
             this.LoadRoomBookingDataCallback(_rp);
         }
         #endregion

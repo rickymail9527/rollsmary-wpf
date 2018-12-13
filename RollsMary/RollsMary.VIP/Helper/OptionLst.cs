@@ -108,6 +108,7 @@ namespace RollsMary.VIP.Helper {
         public static ReadOnlyCollection<Option> LoadApprovedStatus(bool pEmptyOption) {
             var _lst = new List<Option>{
                 new Option { Key = "N", Title = Lang.txtNotApprove, wDescr = "#FFD0021B" },
+                new Option { Key = "NA", Title = Lang.txtNotApproved, wDescr = "#FFD0021B" },
                 new Option { Key = "Y", Title = Lang.txtIsApprove, wDescr = "#FF347BCC" }
             };
 

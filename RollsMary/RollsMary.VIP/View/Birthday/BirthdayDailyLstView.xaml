@@ -4,19 +4,12 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.VIP.View.Birthday"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins;assembly=RollsMary.Share"
-    xmlns:local="clr-namespace:RollsMary.VIP.View.Birthday"
-    mc:Ignorable="d"
-    d:DesignHeight="1080"
-    d:DesignWidth="1920"
     Background="sc#0.7,1,1,1"
-    SnapsToDevicePixels="True"
-    UseLayoutRounding="True"
     TextBlock.FontSize="14">
     <i:Interaction.Triggers>
         <i:EventTrigger EventName="Loaded">
@@ -38,28 +31,30 @@
         <i:Interaction.Behaviors>
             <ei:MouseDragElementBehavior ConstrainToParentBounds="True" />
         </i:Interaction.Behaviors>
-        <Rectangle Fill="{StaticResource Faded_FF347BCC_FF2CA4DE}" RadiusX="8" RadiusY="8">
+        <Rectangle RadiusX="8" RadiusY="8" Fill="{StaticResource Faded_FF347BCC_FF2CA4DE}">
             <Rectangle.Effect>
                 <DropShadowEffect BlurRadius="16" Opacity="0.5" ShadowDepth="0" />
             </Rectangle.Effect>
         </Rectangle>
-        <DockPanel BorderClip.RadiusX="8" BorderClip.RadiusY="8">
-            <Grid DockPanel.Dock="Top" Height="46">
-                <TextBlock Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Run Text="{Binding BirthdayStr, Mode=OneWay}" />
-                    <Run Text="{x:Static lang:Lang.txtBirthdayGiftInformationTitle}" />
-                </TextBlock>
-                <Button HorizontalAlignment="Right" Margin="16,0" Style="{StaticResource CloseButtonStyle}">
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:BirthdayDailyLstView}}" />
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </Button>
-            </Grid>
-            <AdornerDecorator>
+        <Grid BorderProxy.RadiusX="8" BorderProxy.RadiusY="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="48" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock Foreground="White" TextAlignment="Center" VerticalAlignment="Center">
+                <Run Text="{Binding BirthdayStr, Mode=OneWay}" />
+                <Run Text="{x:Static lang:Lang.txtBirthdayGiftInformationTitle}" />
+            </TextBlock>
+            <Button HorizontalAlignment="Right" Margin="16,0" Style="{StaticResource CloseButtonStyle}">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="Click">
+                        <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:BirthdayDailyLstView}}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </Button>
+            <AdornerDecorator Grid.Row="1">
                 <Border
-                    Padding="24,16"
+                    Padding="24"
                     Background="White"
                     b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                     b:AdornerBehaviour.ShowAdorner="{Binding IsBusy, Mode=OneWay}">
@@ -69,25 +64,25 @@
                         </i:EventTrigger>
                     </i:Interaction.Triggers>
                     <DockPanel>
-                        <TextBlock DockPanel.Dock="Top" Padding="0,0,0,8" Foreground="{StaticResource Faded_Blue_FF347BCC}">
-                            <Run Text="{Binding BirthdayStr, Mode=OneWay}" />
-                            <Run Text="{x:Static lang:Lang.txtBirthdayGiftInformationTitle}" />
-                        </TextBlock>
-                        <Rectangle DockPanel.Dock="Top" Height="2" Fill="{StaticResource Faded_Blue_FF347BCC}" />
                         <Button
                             DockPanel.Dock="Bottom"
-                            Width="200"
                             Height="45"
+                            Width="200"
+                            Style="{StaticResource ConfirmButtonStyle}"
                             Content="{x:Static lang:Lang.btnConfirm}"
-                            Background="{StaticResource Faded_FF2CA4DE_FF347BCC}"
-                            Style="{StaticResource ConfirmButtonStyle}">
+                            Background="{StaticResource Faded_FF2CA4DE_FF347BCC}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="Click">
                                     <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:BirthdayDailyLstView}}" />
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
                         </Button>
-                        <ListView Margin="0,8,0,16" BorderBrush="{x:Null}" ItemsSource="{Binding BirthdayDailyLst, Mode=OneWay, IsAsync=True}">
+                        <TextBlock DockPanel.Dock="Top" Padding="0,0,0,8" Foreground="{StaticResource Faded_Blue_FF347BCC}">
+                            <Run Text="{Binding BirthdayStr, Mode=OneWay}" />
+                            <Run Text="{x:Static lang:Lang.txtBirthdayGiftInformationTitle}" />
+                        </TextBlock>
+                        <Rectangle DockPanel.Dock="Top" Height="2" Fill="{StaticResource Faded_Blue_FF347BCC}" />
+                        <ListView BorderBrush="{x:Null}" Margin="0,16" ItemsSource="{Binding BirthdayDailyLst, Mode=OneWay, IsAsync=True}">
                             <ListView.Resources>
                                 <Style TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource NormalListViewItemStyle}">
                                     <Style.Triggers>
@@ -102,7 +97,7 @@
                             </ListView.Resources>
                             <ListView.View>
                                 <GridView>
-                                    <GridViewColumn Width="8">
+                                    <GridViewColumn Width="16">
                                         <GridViewColumnHeader IsHitTestVisible="False" skin:GridViewHeader.CanResizeColumn="False" />
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate />
@@ -118,26 +113,24 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn>
-                                        <GridViewColumnHeader IsHitTestVisible="False"/>
+                                    <GridViewColumn Width="36">
+                                        <GridViewColumnHeader IsHitTestVisible="False" />
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
-                                                <Border
+                                                <TextBlock
+                                                    Text="&#xF703;"
+                                                    Height="32"
+                                                    Width="32"
+                                                    BorderProxy.RadiusX="16"
+                                                    BorderProxy.RadiusY="16"
                                                     Background="White"
-                                                    HorizontalAlignment="Center"
-                                                    VerticalAlignment="Center"
-                                                    BorderBrush="{x:Null}"
-                                                    CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth}">
-                                                    <TextBlock
-                                                        FontSize="32"
-                                                        Text="&#xF703;"
-                                                        FontFamily="{IconFontFamily}"
-                                                        Foreground="{Binding FollowDeptColor}" />
-                                                </Border>
+                                                    FontSize="32"
+                                                    FontFamily="{IconFontFamily}"
+                                                    Foreground="{Binding FollowDeptColor}" />
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Width="180">
+                                    <GridViewColumn Width="160">
                                         <GridViewColumnHeader Padding="16,0,0,0" SortBehavior.SortProperty="AgentCode_Display" Content="{x:Static lang:Lang.txtVIPAgentCode}" />
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
@@ -145,7 +138,7 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Width="180">
+                                    <GridViewColumn Width="160">
                                         <GridViewColumnHeader Padding="16,0,0,0" SortBehavior.SortProperty="AgentName" Content="{x:Static lang:Lang.txtAgentNameTitle}" />
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
@@ -153,7 +146,7 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Width="150">
+                                    <GridViewColumn Width="160">
                                         <GridViewColumnHeader Padding="16,0,0,0" SortBehavior.SortProperty="PersonName" Content="{x:Static lang:Lang.txtVIPPersonName}" />
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
@@ -161,8 +154,8 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Width="80">
-                                        <GridViewColumnHeader Padding="16,0,8,0" SortBehavior.SortProperty="GiftStatusName">
+                                    <GridViewColumn Width="100">
+                                        <GridViewColumnHeader Padding="16,0,0,0" SortBehavior.SortProperty="GiftStatusName">
                                             <TextBlock Text="{x:Static lang:Lang.txtBirthdayGiftStatus}" TextWrapping="Wrap" />
                                         </GridViewColumnHeader>
                                         <GridViewColumn.CellTemplate>
@@ -172,16 +165,18 @@
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
                                     <GridViewColumn Width="100">
-                                        <GridViewColumnHeader SortBehavior.SortProperty="AgentIdentityName">
-                                            <TextBlock Text="{x:Static lang:Lang.txtAgentIdentityTitle}" Margin="16,0,0,0" />
+                                        <GridViewColumnHeader Padding="16,0,0,0" SortBehavior.SortProperty="AgentIdentityName">
+                                            <TextBlock Text="{x:Static lang:Lang.txtAgentIdentityTitle}" />
                                         </GridViewColumnHeader>
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock
-                                                    Padding="4"
-                                                    Margin="4"
+                                                    Height="32"
+                                                    Padding="6"
                                                     Foreground="White"
                                                     TextAlignment="Center"
+                                                    BorderProxy.RadiusX="4"
+                                                    BorderProxy.RadiusY="4"
                                                     Text="{Binding AgentIdentityName}"
                                                     Background="{Binding AgentIdentityColor}" />
                                             </DataTemplate>
@@ -209,6 +204,6 @@
                     </DockPanel>
                 </Border>
             </AdornerDecorator>
-        </DockPanel>
+        </Grid>
     </Grid>
 </UserControl>

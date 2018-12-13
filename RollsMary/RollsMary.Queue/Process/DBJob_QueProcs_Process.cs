@@ -84,6 +84,26 @@ namespace RollsMary.Queue {
             }
         }
 
+        public void ProcessExpiredHoldSMS(long pRowID) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = pRowID;
+            pRt.pSMSType = SMSTemplateType.SMS_ROLLTRAN_EXPIRED_HOLD;
+            pRt.bMainCompNo = 95;
+            try {
+                List<GetSMSRollTranHoldExpiredResult> _rtnList = __info.GetSMSRollTranHoldExpired(pRowID);
+                if (_rtnList.Count > 0) {
+                    SMSRollTranExpiredHoldModel _SMSRollTranExpiredHoldModel = _rtnList.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSRollTranExpiredHoldModel>()).FirstOrDefault();
+                    pRt.pData = _SMSRollTranExpiredHoldModel;
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
         public void ProcessAgentTranLogSMS(long pRowID) {
             SMSInfo _smsInfo = new SMSInfo();
 
@@ -1060,6 +1080,8 @@ namespace RollsMary.Queue {
             Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
             GetSMSMDAgentFollowMovementDtlResult _rtn = new GetSMSMDAgentFollowMovementDtlResult();
             SMSAgentFollowUpdModel _smsfollowUpd = new SMSAgentFollowUpdModel();
+            bool isSetTransferSMS = true;
+
 
             try {
                 _rtn = __info.GetSMSMDAgentFollowMovementDtl(pRowID);
@@ -1091,16 +1113,22 @@ namespace RollsMary.Queue {
                         };
 
                     } else if (model.wAction == 'U') {
+                        string TeamUserName = model.wTeamName + "-" + model.wUsrName;
+                        string TeamUserName_org = model.wTeamName_org + "-" + model.wUsrName_org;
+
                         if (!_ADAccounts.ContainsKey(model.wUsrRid ?? 0)) _ADAccounts.Add(model.wUsrRid ?? 0, model.wADAccount);
                         if (!_ADAccounts.ContainsKey(model.wUsrRid_org ?? 0)) _ADAccounts.Add(model.wUsrRid_org ?? 0, model.wADAccount_org);
 
+                        if (TeamUserName.Equals(TeamUserName_org)) {
+                            isSetTransferSMS = false;
+                        }
                         _smsfollowUpd = new SMSAgentFollowUpdModel() {
                             wAgentCodeIn = model.wAgentCodeIn,
                             wType = Lang.txtSMSAGENTFOLLOWUPD_CHG,
                             wContent = string.Empty,
                             wAgentFollow = string.Format("{0}" + Environment.NewLine + "{1}",
-                                "<wtxtNewMDFollow>:" + model.wTeamName + "-" + model.wUsrName,
-                                "<wtxtOrgMDFollow>:" + model.wTeamName_org + "-" + model.wUsrName_org),
+                                "<wtxtNewMDFollow>:" + TeamUserName,
+                                "<wtxtOrgMDFollow>:" + TeamUserName_org),
                             wADAccounts = _ADAccounts
                         };
 
@@ -1114,8 +1142,9 @@ namespace RollsMary.Queue {
                     pRt.pSMSAgentFollowUpdModel = _smsfollowUpd;
                     pRt.pSMSType = SMSTemplateType.SMS_AGENT_FOLLOW_UPD;
                     pRt.bMainCompNo = 95;
-
-                    __info.SetTransferSMS(pRt, ref pMsg);
+                    if (isSetTransferSMS) {
+                        __info.SetTransferSMS(pRt, ref pMsg);
+                    }
                 }
 
             } catch (Exception _ex) {
@@ -1430,9 +1459,9 @@ namespace RollsMary.Queue {
         }
 
         //2018-09-07 OP#21797,營運電投轉枱追蹤訊息
-        public void ProcessOpTeleBetMonitoringSMS(string pOpStatus, string pOpRefNo, string pTelbCustomerID, string pTableName) {
+        public void ProcessOpTeleBetMonitoringSMS(string pOpStatus, string pOpRefNo, string pTelbCustomerID, string pTableName, int pSeatID) {
             try {
-                __info.SetProcessOpTeleBetMonitoringSMS(pOpStatus, pOpRefNo, pTelbCustomerID, pTableName);
+                __info.SetProcessOpTeleBetMonitoringSMS(pOpStatus, pOpRefNo, pTelbCustomerID, pTableName, pSeatID);
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
                 throw new Exception(_ex.Message);
@@ -1470,7 +1499,7 @@ namespace RollsMary.Queue {
                 throw;
             }
         }
-        public void ProcessPurchaseReminderSMSCRM(long pRowID, int pSendType, string pGuid) {
+        public void ProcessPurchaseReminderSMSCRM(long pRowID, string pGuid, string pLangCd) {
             string pMsg = "";
             SetTransferSMSRt pRt = new SetTransferSMSRt();
             pRt.pRowID = pRowID;
@@ -1480,10 +1509,9 @@ namespace RollsMary.Queue {
             pRt.pCageCodeIn = "1000000001";
             pRt.pGuid = pGuid;
             string pExtNo = string.Empty;
-            string _lang = "zh-TW";
 
             try {
-                GetSMSPurchase_ReminderResult _smsDataSet = __info.GetSMSPurchase_Reminder(pRowID, pSendType, pGuid);
+                GetSMSPurchase_ReminderResult _smsDataSet = __info.GetSMSPurchase_Reminder(pRowID, pGuid, pLangCd);
                 if (_smsDataSet != null) {
                     // Get Lookup
                     GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsDataSet.wAgentCodeIn);
@@ -1502,7 +1530,7 @@ namespace RollsMary.Queue {
 
                     if (!string.IsNullOrEmpty(pExtNo)) {
                         pRt.pAgentCodeIn = _agent.wAgentCodeIn;
-                        pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(_lang);
+                        pRt.bLang = pLangCd;
                         pRt.pData = _smsDataSet;
                         pRt.pExtNo = pExtNo;
 

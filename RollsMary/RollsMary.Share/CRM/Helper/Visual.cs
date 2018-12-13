@@ -34,9 +34,9 @@ namespace RollsMary.Share.CRM.Helper {
             var _fe = sender as FrameworkElement;
             if (_fe != null) {
                 if (_fe.IsLoaded) {
-                    _fe.SetValue(AncestorProperty, FindAncestor(_fe, (string)e.NewValue));
+                    _fe.SetValue(AncestorProperty, FindVisualAncestor(_fe, (string)e.NewValue));
                 } else {
-                    _fe.Loaded += (sender0, e0) => (sender0 as DependencyObject).SetValue(AncestorProperty, FindAncestor(_fe, (string)e.NewValue));
+                    _fe.Loaded += (sender0, e0) => (sender0 as DependencyObject).SetValue(AncestorProperty, FindVisualAncestor(_fe, (string)e.NewValue));
                 }
             }
         }));
@@ -47,9 +47,9 @@ namespace RollsMary.Share.CRM.Helper {
             var _fe = sender as FrameworkElement;
             if (_fe != null && string.IsNullOrWhiteSpace(GetAncestorName(_fe))) {
                 if (_fe.IsLoaded) {
-                    _fe.SetValue(AncestorProperty, FindAncestor(_fe, e.NewValue as Type, GetAncestorLevel(_fe)));
+                    _fe.SetValue(AncestorProperty, FindVisualAncestor(_fe, e.NewValue as Type, GetAncestorLevel(_fe)));
                 } else {
-                    _fe.Loaded += (sender0, e0) => (sender0 as DependencyObject).SetValue(AncestorProperty, FindAncestor(_fe, e.NewValue as Type, GetAncestorLevel(_fe)));
+                    _fe.Loaded += (sender0, e0) => (sender0 as DependencyObject).SetValue(AncestorProperty, FindVisualAncestor(_fe, e.NewValue as Type, GetAncestorLevel(_fe)));
                 }
             }
         }));
@@ -58,7 +58,7 @@ namespace RollsMary.Share.CRM.Helper {
         public static void SetAncestorLevel(DependencyObject obj, int value) => obj.SetValue(AncestorLevelProperty, value);
         public static readonly DependencyProperty AncestorLevelProperty = DependencyProperty.RegisterAttached("AncestorLevel", typeof(int), typeof(Visual), new PropertyMetadata(1), new ValidateValueCallback(value => (int)value >= 1));
 
-        private static DependencyObject FindAncestor(FrameworkElement Target, string AncestorName) {
+        public static DependencyObject FindVisualAncestor(FrameworkElement Target, string AncestorName) {
             DependencyObject _Ancestor = null;
 
             if (Target != null && !string.IsNullOrWhiteSpace(AncestorName)) {
@@ -66,14 +66,14 @@ namespace RollsMary.Share.CRM.Helper {
                 if (_parent?.Name == AncestorName) {
                     _Ancestor = _parent;
                 } else {
-                    _Ancestor = FindAncestor(_parent, AncestorName);
+                    _Ancestor = FindVisualAncestor(_parent, AncestorName);
                 }
             }
 
             return _Ancestor;
         }
 
-        private static DependencyObject FindAncestor(DependencyObject Target, Type AncestorType, int AncestorLevel) {
+        public static DependencyObject FindVisualAncestor(FrameworkElement Target, Type AncestorType, int AncestorLevel) {
             DependencyObject _Ancestor = null;
 
             if (Target != null && AncestorType != null && AncestorLevel >= 1) {
@@ -82,10 +82,17 @@ namespace RollsMary.Share.CRM.Helper {
                     if (AncestorLevel == 1) {
                         _Ancestor = _parent;
                     } else {
-                        _Ancestor = FindAncestor(_parent, AncestorType, AncestorLevel - 1);
+                        _Ancestor = FindVisualAncestor(_parent, AncestorType, AncestorLevel - 1);
+                    }
+                } else if (_parent?.Parent?.GetType() == AncestorType) {
+                    _parent = _parent.Parent as FrameworkElement;
+                    if (AncestorLevel == 1) {
+                        _Ancestor = _parent;
+                    } else {
+                        _Ancestor = FindVisualAncestor(_parent, AncestorType, AncestorLevel - 1);
                     }
                 } else {
-                    _Ancestor = FindAncestor(_parent, AncestorType, AncestorLevel);
+                    _Ancestor = FindVisualAncestor(_parent, AncestorType, AncestorLevel);
                 }
             }
 

@@ -741,7 +741,7 @@ namespace RollsMary.Store.ViewModel {
                     } else {
                         if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
                             AmountLock = true;
-                            UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
+                            UcAmountVM.wAmount_Win = Math.Ceiling(UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1);
                             AmountLock = false;
                         } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
                             AmountLock = true;
@@ -1041,9 +1041,9 @@ namespace RollsMary.Store.ViewModel {
 
                     UcAmountVM_To.wLocationGrp = LoginInfo.wCompLocationGrp;
                     //UcAmountVM_To.wCompNo = LoginInfo.wCompNo;
-                    UcAmountVM_To.wCageCodeIn = LoginInfo.wCageCodeIn;
-                    UcAmountVM_To.VisCompNo = true;
-                    UcAmountVM_To.VisLocationGrp = false;
+                    //UcAmountVM_To.wCageCodeIn = LoginInfo.wCageCodeIn;
+                    UcAmountVM_To.VisCompNo = false;
+                    UcAmountVM_To.VisLocationGrp = true;
 
                 } else if (new string[] { "DEPOSIT", "WITHDRAWAL" }.Contains(FinancialServiceType) && FinancialTranType == "HOLD") {
                     UcAmountVM.IsShowAllCurrAva = true;

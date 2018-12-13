@@ -482,7 +482,7 @@
                                 <Border
                                     Grid.Row="7"
                                     Grid.Column="1"
-                                    Grid.ColumnSpan="2"
+                                    Grid.ColumnSpan="3"
                                     Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
                                         <ucOp:UcOpGameSiteView DataContext="{Binding UcGameSiteVM}" />
@@ -492,7 +492,7 @@
 
                                 <Border
                                     Grid.Row="7"
-                                    Grid.Column="3"
+                                    Grid.Column="4"
                                     Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_Label}">
                                         <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wTableCName}" />
@@ -500,18 +500,11 @@
                                 </Border>
                                 <Border
                                     Grid.Row="7"
-                                    Grid.Column="4"
+                                    Grid.Column="5"
                                     Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
                                         <TextBox Style="{StaticResource TextBoxStyle_Text}" Text="{Binding OperateTranDtl.wTableName}" />
                                     </Border>
-                                </Border>
-                                <Border
-                                    Grid.Row="7"
-                                    Grid.Column="5"
-                                    Grid.ColumnSpan="2"
-                                    Style="{StaticResource BorderStyle_LeftTop}">
-                                    <Border Style="{StaticResource BorderStyle_RightBottom}" />
                                 </Border>
 
                                 <!--  Row 8  -->
@@ -539,7 +532,7 @@
                                     Grid.Column="2"
                                     Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_Label}">
-                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtTax}" />
+                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtTax2}" />
                                     </Border>
                                 </Border>
                                 <Border
@@ -557,16 +550,20 @@
                                 <Border
                                     Grid.Row="8"
                                     Grid.Column="4"
-                                    Grid.ColumnSpan="2"
                                     Style="{StaticResource BorderStyle_LeftTop}">
-                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <TextBlock
-                                            HorizontalAlignment="Left"
-                                            VerticalAlignment="Center"
-                                            Text="%" />
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.global_txtSeat}" />
                                     </Border>
                                 </Border>
-
+                                <Border
+                                    Grid.Row="8"
+                                    Grid.Column="5"
+                                    Style="{StaticResource BorderStyle_LeftTop}">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBox Style="{StaticResource TextBoxStyle_Text}" Text="{Binding OperateTranDtl.wSeatID, Mode=TwoWay}" />
+                                    </Border>
+                                </Border>
+                                
                                 <!--  Row 9  -->
                                 <Border
                                     Grid.Row="9"

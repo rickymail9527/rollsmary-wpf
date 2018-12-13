@@ -22,11 +22,11 @@ namespace RollsMary.Share.CRM.Converter {
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) {
             var _dtstr = value?.ToString().Replace('年', '-').Replace('月', '-').Replace('日', ' ').Trim(' ', '-');
             if (!string.IsNullOrWhiteSpace(_dtstr)) {
-                if (Regex.IsMatch(_dtstr, "^[0-9]{4}[-\\.\\\\/][0-1][1-9][-\\.\\\\/][0-3][1-9]$")) {
+                if (Regex.IsMatch(_dtstr, "^[0-9]{4}[-\\.\\\\/](0[1-9]|1[0-2])[-\\.\\\\/]((0[1-9])|((1|2)[0-9])|30|31)$")) {
 
-                } else if (Regex.IsMatch(_dtstr, "^[0-9]{4}[0-1][1-9][0-3][1-9]$")) {
+                } else if (Regex.IsMatch(_dtstr, "^[0-9]{4}(0[1-9]|1[0-2])((0[1-9])|((1|2)[0-9])|30|31)$")) {
                     _dtstr = $"{_dtstr.Substring(0, 4)}-{_dtstr.Substring(4, 2)}-{_dtstr.Substring(6, 2)}";
-                } else if (Regex.IsMatch(_dtstr, "^[0-9]{4}[0-1][0-9]$")) {
+                } else if (Regex.IsMatch(_dtstr, "^[0-9]{4}(0[1-9]|1[0-2])$")) {
                     _dtstr = $"{_dtstr.Substring(0, 4)}-{_dtstr.Substring(4, 2)}-01";
                 } else if (Regex.IsMatch(_dtstr, "^[0-9]{4}$")) {
                     _dtstr = $"{_dtstr}-01-01";

@@ -1,12 +1,11 @@
-﻿using CRM.Data.Helpers;
-using CRM.Data.Infos.Master;
+﻿using CRM.Data.Infos.Master;
+using CRM.Data.Infos.Report;
 using CRM.Data.RequestModels.Master;
 using CRM.Wcf.Interfaces;
 using CRM.Wcf.ResponseModels.Master;
-using Newtonsoft.Json;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.ServiceModel;
 
@@ -1485,25 +1484,30 @@ namespace CRM.Wcf.Services {
         }
 
         public GetRptTaskSheetRp GetRptTaskSheet(GetRptTaskSheetRt pRt) {
-            var response = new GetRptTaskSheetRp();
+            var _rp = new GetRptTaskSheetRp();
+            var _msg = string.Empty;
+
             try {
-                string msg;
-                var info = new MasterInfo();
-                response.pData = info.GetRptTaskSheet(pRt, out msg);
-                response.msg = msg;
-            } catch (RequestException _re) {
-                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
-                if (string.IsNullOrWhiteSpace(_re.errorLog))
-                    _exParam += ",@ip=" + _re.errorLog;
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "MasterService_GetRptTaskSheet", _re, _exParam);
-                response.msg = _re.Message;
-            } catch (Exception _ex) {
-                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "MasterService_GetRptTaskSheet", _ex, _exParam);
-                response.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
-                response.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+                var _filterLst = new Dictionary<string, string> {
+                    { "pAgentCodeIn", pRt.pAgentCodeIn },
+                    { "pDeptCd", pRt.pDeptCd },
+                    { "pCounterRid", pRt.pCounterRid},
+                    { "pFromDate", pRt.pFromDate?.ToString("yyyy-MM-dd HH:mm:ss")},
+                    { "pToDate", pRt.pToDate?.ToString("yyyy-MM-dd HH:mm:ss")},
+                    { "pTaskSheetStatus", pRt.pTaskSheetStatus}
+                };
+
+                var pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Select(x => $"{x.Key}=\"{x.Value}\""))}/>";
+
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetTaskSheetReport(pXMLFilter, pRt.pLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
             }
-            return response;
+
+            return _rp;
         }
         #endregion
 

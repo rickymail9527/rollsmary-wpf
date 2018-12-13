@@ -26,6 +26,8 @@ using System.Windows.Input;
 namespace RollsMary.VIP.ViewModel {
     public sealed class PersonLstViewModel : MvvmObserver {
         private readonly IVIPRepository __repository;
+        // 備份，用來保存前對比哪個VIP客戶【是否送禮】修改過，沒有修改過的用戶不保存
+        private GetVIPPersonLstResult[] __oldVIPPersonLst;
 
         #region PROPERTY
         private SearchPanelViewModel __searchPanelVM;
@@ -180,7 +182,9 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
-            if (this.VIPPersonLst.Any(item => !(item.wYear > 1 && item.wMonth > 0 && item.wDay > 0))) {
+            var _lst = this.VIPPersonLst.Where(item => item.wIsPresentGift != this.__oldVIPPersonLst?.FirstOrDefault(x => x.RowID == item.RowID)?.wIsPresentGift).ToArray();
+
+            if (_lst.Any(item => !(item.wYear > 1 && item.wMonth > 0 && item.wDay > 0))) {
                 ShowMessage(DialogType.Error, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtBirthday));
                 return false;
             }
@@ -201,7 +205,7 @@ namespace RollsMary.VIP.ViewModel {
         public override async void Run_ListViewExportAllCommand(object pListView) {
             try {
                 this.IsBusy = true;
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
+                var _rp = await Task.Run(() => this.LoadData(1, int.MaxValue));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
                     ExportToExcel.ExportFromListView<GetVIPPersonLstResult>(pListView as ListView, list);
@@ -388,6 +392,7 @@ namespace RollsMary.VIP.ViewModel {
                 }
 
                 this.SetPresentGift();
+                this.__oldVIPPersonLst = this.VIPPersonLst.Select(item => new GetVIPPersonLstResult { RowID = item.RowID, wIsPresentGift = item.wIsPresentGift }).ToArray();
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
@@ -521,7 +526,8 @@ namespace RollsMary.VIP.ViewModel {
         private async void SavePersonBirthday() {
             this.IsBusy = true;
 
-            var _lst = this.VIPPersonLst.Select(item => new SetVIPPersonBirthdayResult {
+            var _lst = this.VIPPersonLst.Where(item => item.wIsPresentGift != this.__oldVIPPersonLst?.FirstOrDefault(x => x.RowID == item.RowID)?.wIsPresentGift).ToArray();
+            var _personLst = _lst.Select(item => new SetVIPPersonBirthdayResult {
                 RowID = item.RowID,
                 wIsPresentGift = item.wIsPresentGift,
                 wUpdBy = this.UpdateUserRid.GetValueOrDefault(),
@@ -529,7 +535,7 @@ namespace RollsMary.VIP.ViewModel {
             }).ToArray();
 
             var _rt = new SetVIPPersonBirthdayRt {
-                pVIPPersonLst = _lst,
+                pVIPPersonLst = _personLst,
                 bActionType = 'U',
                 bMainCompNo = LoginInfo.wCompMainNo,
                 bIp = LoginInfo.wCurrentIp
