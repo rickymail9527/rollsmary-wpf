@@ -344,6 +344,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
                         GetAgentMarkerDataModel Data = new GetAgentMarkerDataModel() {
+                            wRecordType = "D",
                             wAgentCodeIn = data.wAgentCodeIn,
                             wAgentCode_Display = data.wAgentCode_Display,
                             wAgentCName = data.wAgentCName,

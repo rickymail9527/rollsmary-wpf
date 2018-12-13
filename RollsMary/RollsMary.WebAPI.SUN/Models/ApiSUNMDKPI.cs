@@ -169,6 +169,12 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
     }
 
     public class GetAgentMarkerDataModel {
+        [JsonProperty(PropertyName = "wRecordType")]
+        public string wRecordType { get; set; }
+
+        [JsonProperty(PropertyName = "wCommAmt")]
+        public decimal wCommAmt { get; set; }
+
         [JsonProperty(PropertyName = "wAgentCodeIn")]
         public string wAgentCodeIn { get; set; }
 
