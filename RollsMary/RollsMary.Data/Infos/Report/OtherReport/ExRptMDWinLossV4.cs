@@ -5749,15 +5749,23 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "G", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
              false, "", true, 6, 12, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
 
-            foreach (var doc in LstCreditDoc) {
-                CurrRow++;
-                _ws.Cells["B" + (CurrRow + 1)].Value = Share.Global.OptionLst.DocumentTypeLst.Options.Where(m => m.Key == doc.wType).Select(s => s.Title).FirstOrDefault() ?? "";
-                _ws.Cells["E" + (CurrRow + 1)].Value = doc.wCnt;
-                _ws.Cells["G" + (CurrRow + 1)].Value = doc.wDesc;
-                FormatFreeStyle(_ws, "B", CurrRow, Color.White, Color.White, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 1, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400);
-                FormatFreeStyle(_ws, "E", CurrRow, Color.White, Color.White, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400);
-                FormatFreeStyle(_ws, "G", CurrRow, Color.White, Color.White, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 6, 12, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400);
+            if (LstCreditDoc.Count > 0) {
+                foreach (var doc in LstCreditDoc) {
+                    CurrRow++;
+                    _ws.Cells["B" + (CurrRow + 1)].Value = Share.Global.OptionLst.DocumentTypeLst.Options.Where(m => m.Key == doc.wType).Select(s => s.Title).FirstOrDefault() ?? "";
+                    _ws.Cells["E" + (CurrRow + 1)].Value = doc.wCnt;
+                    _ws.Cells["G" + (CurrRow + 1)].Value = doc.wDesc;
+                    FormatFreeStyle(_ws, "B", CurrRow, Color.White, Color.White, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 1, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400);
+                    FormatFreeStyle(_ws, "E", CurrRow, Color.White, Color.White, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400);
+                    FormatFreeStyle(_ws, "G", CurrRow, Color.White, Color.White, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 6, 12, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400);
 
+                }
+            } else {
+                CurrRow++;
+                FormatFreeStyle(_ws, "B", CurrRow, Color.White, Color.White, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 1, 12, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 500, MultipleBorders.Horizontal);
+                _ws.Rows[CurrRow].Cells["B"].Value = Lang.txtNoRelativeData;
+                _ws.Cells["B" + (CurrRow + 1)].Row.Height += 1000;
+          
             }
 
             //_ws.Cells["B" + (CurrRow + 1)].Value = (LstMDInfo[0].wBackDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
