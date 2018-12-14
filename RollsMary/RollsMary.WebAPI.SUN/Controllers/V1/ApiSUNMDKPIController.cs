@@ -345,6 +345,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                         GetAgentMarkerDataModel Data = new GetAgentMarkerDataModel() {
                             wRecordType = "D",
+                            wCommAmt = 0,
                             wAgentCodeIn = data.wAgentCodeIn,
                             wAgentCode_Display = data.wAgentCode_Display,
                             wAgentCName = data.wAgentCName,
@@ -365,6 +366,33 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         };
                         _rp_wLst.Add(Data);
                     }
+
+                    foreach (string _agentCodeIn in _dataLst.Select(s => s.wAgentCodeIn).Distinct()) {
+                        SUNKPI_GetMarkerListResult data = _dataLst.Where(s => s.wAgentCodeIn == _agentCodeIn).FirstOrDefault();
+                        GetAgentMarkerDataModel Data = new GetAgentMarkerDataModel() {
+                            wRecordType = "H",
+                            wCommAmt = 0,
+                            wAgentCodeIn = data.wAgentCodeIn,
+                            wAgentCode_Display = data.wAgentCode_Display,
+                            wAgentCName = data.wAgentCName,
+                            wAgentNickName = data.wAgentNickName,
+                            wRefNo = "",
+                            wAmount = (_dataLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wAmount)) ?? 0,
+                            wAmountHKD = (_dataLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wAmountHKD)) ?? 0,
+                            wCurrCode = "",
+                            wCurMthSetAmt = (_dataLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wCurMthSetAmt)) ?? 0,
+                            wCurMthSetAmtHKD = (_dataLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wCurMthSetAmtHKD)) ?? 0,
+                            wOutStandingAmt = (_dataLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wOutStandingAmt)) ?? 0,
+                            wOutStandingAmtHKD = (_dataLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wOutStandingAmtHKD)) ?? 0,
+                            wCheckOutDateTime = null,
+                            wLatestReturnDateTime = _dataLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Max(d => d.wLatestReturnDateTime) ?? null,
+                            wStatus = "",
+                            wIsCurMthIOU = "",
+                            wIsCurMthRTN = ""
+                        };
+                        _rp_wLst.Add(Data);
+                    }
+
                     _rp.wLst = _rp_wLst;
                 }
                 _rp.wCode = 0;
