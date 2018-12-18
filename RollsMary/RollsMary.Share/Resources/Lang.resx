@@ -29729,4 +29729,10 @@
   <data name="typeREMITTANCE_Core" xml:space="preserve">
     <value>匯款概況</value>
   </data>
+  <data name="txtMissAgentData" xml:space="preserve">
+    <value>欠客戶資料</value>
+  </data>
+  <data name="txtNonMissAgentData" xml:space="preserve">
+    <value>齊客戶資料</value>
+  </data>
 </root>

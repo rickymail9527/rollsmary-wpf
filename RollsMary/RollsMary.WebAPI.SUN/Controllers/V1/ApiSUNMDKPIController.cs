@@ -198,12 +198,18 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     SetProcessMDKPICommResult _headerData = _data.Where(a => a.wRecordType == 'H').FirstOrDefault();
                     List<SetProcessMDKPICommResult> _DetailData_RollType = _data.Where(a => a.wRecordType == 'D' && a.wApiDetailType == "RollType").OrderBy(o => o.wType).ToList();
                     List<SetProcessMDKPICommResult> _DetailData_Location = _data.Where(a => a.wRecordType == 'D' && a.wApiDetailType == "Location").OrderBy(o => o.wLocation).ToList();
+                    List<SetProcessMDKPICommResult> _DetailData_Marker = _data.Where(a => a.wRecordType == 'D' && a.wApiDetailType == "Marker").OrderBy(o => o.wLocation).ToList();
+                    List<SetProcessMDKPICommResult> _DetailData_DataMiss = _data.Where(a => a.wRecordType == 'D' && a.wApiDetailType == "DataMiss").OrderBy(o => o.wLocation).ToList();
+
 
                     List<CommByDataModel> _CommM = new List<CommByDataModel>();
                     List<CommByDataModel> _ActiveLst = new List<CommByDataModel>();
                     List<CommByDataModel> _CommByType = new List<CommByDataModel>();
                     List<CommByDataModel> _CommByLocation = new List<CommByDataModel>();
-
+                    List<AgentMissDataModel> _AgentMiss = new List<AgentMissDataModel>();
+                    List<GetAgentMarkerDataModel> _MarkerHdrLst = new List<GetAgentMarkerDataModel>();
+                    List<GetAgentMarkerDataModel> _MarkerDtlLst = new List<GetAgentMarkerDataModel>();
+                    List<DataMissAgentModel> _DataMissAgentLst = new List<DataMissAgentModel>();
 
                     foreach (SetProcessMDKPICommResult rollType in _DetailData_RollType) {
                         CommByDataModel RollTypeData = new CommByDataModel() {
@@ -268,6 +274,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         wCommAmt = _headerData.wCreditRatioTargetCount.GetValueOrDefault(),
                     });
 
+                    _AgentMiss.Add(new AgentMissDataModel() {
+                        wHeader = Lang.txtMissAgentData,
+                        wColor = _headerData.wMissAgentRateColor,
+                        wRate = _headerData.wMissAgentRate.GetValueOrDefault(),
+                        wRollAmt = _headerData.wMissAgentRollHKD.GetValueOrDefault()
+                    });
+
+                    _AgentMiss.Add(new AgentMissDataModel() {
+                        wHeader = Lang.txtNonMissAgentData,
+                        wColor = _headerData.wNonMissAgentRateColor,
+                        wRate = _headerData.wNonMissAgentRate.GetValueOrDefault(),
+                        wRollAmt = _headerData.wNonMissAgentRollHKD.GetValueOrDefault()
+                    });
+
                     GetAgentSummaryDetailDataModel data = new GetAgentSummaryDetailDataModel() {
                         wTotalCommAmt = _headerData.wTotalCommAmt.GetValueOrDefault(),
                         wTotalCommAmtRate = _headerData.wTotalCommAmtRate.GetValueOrDefault(),
@@ -282,6 +302,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         wCommC_Loss_Amt = _headerData.wCommC_Loss_Amt.GetValueOrDefault(),
                         wTotalSettleMRate = _headerData.wTotalSettleMRate.GetValueOrDefault(),
                         wCommC_RateColor = _headerData.wCommC_RateColor,
+                        wOutStandingAmt = _headerData.wOutStandingAmt.GetValueOrDefault(),
+                        wOutStandingComm = _headerData.wOutStandingComm.GetValueOrDefault(),
                         wMarkerAmt = _headerData.wMarkerAmt.GetValueOrDefault(),
                         wSettleMarkerAmt = _headerData.wSettleMarkerAmt.GetValueOrDefault(),
                         wTotalActiveRate = _headerData.wTotalActiveRate.GetValueOrDefault(),
@@ -295,11 +317,21 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         wCreditRatioTargetCount = _headerData.wCreditRatioTargetCount.GetValueOrDefault(),
                         wCreditRatioTargetRateColor = _headerData.wCreditRatioTargetRateColor,
                         wCreditRatioTargetRate = _headerData.wCreditRatioTargetRate.GetValueOrDefault(),
+                        //目標
+                        wFinalRoleCommAmt = _headerData.wFinalRoleCommAmt.GetValueOrDefault(),
+                        wNextTotalActiveRate = _headerData.wNextTotalActiveRate.GetValueOrDefault(),
+                        wNextActiveCount = _headerData.wNextActiveCount.GetValueOrDefault(),
+                        wNextLossCount = _headerData.wNextLossCount.GetValueOrDefault(),
+                        wNextFinalRoleCommAmt = _headerData.wNextFinalRoleCommAmt.GetValueOrDefault(),
 
+                        wAgentMiss = _AgentMiss,
                         wCommM = _CommM,
                         wCommByType = _CommByType,
                         wCommByLocation = _CommByLocation,
-                        wActiveList = _ActiveLst
+                        wActiveList = _ActiveLst,
+                        wMarkerDtlLst = _MarkerDtlLst,
+                        wMarkerHdrLst = _MarkerHdrLst,
+                        wDataMissAgentLst = _DataMissAgentLst
 
                     };
                     _rp_wLst.Add(data);

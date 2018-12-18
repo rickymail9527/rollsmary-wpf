@@ -168,6 +168,41 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
     }
 
+    public class DataMissAgentModel {
+        [JsonProperty(PropertyName = "wAgentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "wAgentCode_Display")]
+        public string wAgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "wAgentCName")]
+        public string wAgentCName { get; set; }
+
+        [JsonProperty(PropertyName = "wAgentNickName")]
+        public string wAgentNickName { get; set; }
+
+        [JsonProperty(PropertyName = "wMDBossCName")]
+        public string wMDBossCName { get; set; }
+
+        [JsonProperty(PropertyName = "wMDBossNickName")]
+        public string wMDBossNickName { get; set; }
+
+        [JsonProperty(PropertyName = "wAccountType")]
+        public string wAccountType { get; set; }
+
+        [JsonProperty(PropertyName = "wDetailRemark")]
+        public string wDetailRemark { get; set; }
+
+        [JsonProperty(PropertyName = "wFollowTeam")]
+        public string wFollowTeam { get; set; }
+
+        [JsonProperty(PropertyName = "wFollowMember")]
+        public string wFollowMember { get; set; }
+
+        [JsonProperty(PropertyName = "wMissAgentRollHKD")]
+        public decimal wMissAgentRollHKD { get; set; }
+    }
+
     public class GetAgentMarkerDataModel {
         [JsonProperty(PropertyName = "wRecordType")]
         public string wRecordType { get; set; }
@@ -210,6 +245,9 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
         [JsonProperty(PropertyName = "wOutStandingAmtHKD")]
         public decimal wOutStandingAmtHKD { get; set; }
+
+        [JsonProperty(PropertyName = "wOutStandingComm")]
+        public decimal wOutStandingComm { get; set; }
 
         [JsonProperty(PropertyName = "wCheckOutDateTime")]
         public DateTime? wCheckOutDateTime { get; set; }
@@ -267,6 +305,12 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         [JsonProperty(PropertyName = "wCommC_RateColor")]
         public string wCommC_RateColor { get; set; }
 
+        [JsonProperty(PropertyName = "wOutStandingAmt")]
+        public decimal wOutStandingAmt { get; set; }  //未回M
+
+        [JsonProperty(PropertyName = "wOutStandingComm")]
+        public decimal wOutStandingComm { get; set; }  //未回M佣
+
         [JsonProperty(PropertyName = "wMarkerAmt")]
         public decimal wMarkerAmt { get; set; } //本月出 (2)
 
@@ -317,9 +361,35 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         [JsonProperty(PropertyName = "wCreditRatioTargetRateColor")]
         public string wCreditRatioTargetRateColor { get; set; } //批額倍數不達標%
 
-
         [JsonProperty(PropertyName = "wCreditRatioTargetCount")]
         public decimal wCreditRatioTargetCount { get; set; } //批額倍數不達標戶 (X)
+
+        [JsonProperty(PropertyName = "wFinalRoleCommAmt")]
+        public decimal wFinalRoleCommAmt { get; set; }   //現級佣
+
+        [JsonProperty(PropertyName = "wNextActiveCount")]
+        public decimal wNextActiveCount { get; set; }  //下級開工
+
+        [JsonProperty(PropertyName = "wNextLossCount")]
+        public decimal wNextLossCount { get; set; }   //下級流失
+
+        [JsonProperty(PropertyName = "wNextTotalActiveRate")]
+        public decimal wNextTotalActiveRate { get; set; }  //下級開發%
+
+        [JsonProperty(PropertyName = "wNextFinalRoleCommAmt")]
+        public decimal wNextFinalRoleCommAmt { get; set; }  //下級佣
+
+        [JsonProperty(PropertyName = "wAgentMiss")] //客戶資料
+        public List<AgentMissDataModel> wAgentMiss { get; set; }
+
+        [JsonProperty(PropertyName = "wMarkerDtlLst")] //Marker Dtl List
+        public List<GetAgentMarkerDataModel> wMarkerDtlLst { get; set; }
+
+        [JsonProperty(PropertyName = "wMarkerHdrLst")] //Marker Header List
+        public List<GetAgentMarkerDataModel> wMarkerHdrLst { get; set; }
+
+        [JsonProperty(PropertyName = "wDataMissAgentLst")] //Marker Header List
+        public List<DataMissAgentModel> wDataMissAgentLst { get; set; }
     }
 
     public class KPIRequestContent {
@@ -354,12 +424,26 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
         [JsonProperty(PropertyName = "wCommLossAmt")]
         public decimal wCommLossAmt { get; set; }
-
-
-
     }
 
+    public class AgentMissDataModel {
+        [JsonProperty(PropertyName = "wHeader")]
+        public string wHeader { get; set; }
+
+        [JsonProperty(PropertyName = "wRate")]
+        public decimal wRate { get; set; }
+
+        [JsonProperty(PropertyName = "wRollAmt")]
+        public decimal wRollAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wColor")]
+        public string wColor { get; set; }
+
+        [JsonProperty(PropertyName = "wCount")]
+        public decimal wCount { get; set; }
+    }
     #endregion
+
 
 }
 

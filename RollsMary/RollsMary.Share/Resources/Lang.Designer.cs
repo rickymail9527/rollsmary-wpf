@@ -39254,6 +39254,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 欠客戶資料.
+        /// </summary>
+        public static string txtMissAgentData {
+            get {
+                return ResourceManager.GetString("txtMissAgentData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 沒有聯繫人.
         /// </summary>
         public static string txtMissingDialAgentCodeIn {
@@ -40997,6 +41006,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNonJobType {
             get {
                 return ResourceManager.GetString("txtNonJobType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 齊客戶資料.
+        /// </summary>
+        public static string txtNonMissAgentData {
+            get {
+                return ResourceManager.GetString("txtNonMissAgentData", resourceCulture);
             }
         }
         
