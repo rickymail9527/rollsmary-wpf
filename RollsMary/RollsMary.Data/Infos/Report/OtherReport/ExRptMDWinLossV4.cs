@@ -3403,9 +3403,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
             }
+            if (_removeYearLst.Count > 0) {
 
-            foreach (var _year in _removeYearLst) {
-                _YearLst.Remove(_year);
+                foreach (var _year in _removeYearLst) {
+                    _YearLst.Remove(_year);
+                }
+                _ws.HorizontalPageBreaks.Add(CurrRow);
+                CurrRow++;
+
             }
 
 
@@ -5765,7 +5770,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "B", CurrRow, Color.White, Color.White, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 1, 12, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 500, MultipleBorders.Horizontal);
                 _ws.Rows[CurrRow].Cells["B"].Value = Lang.txtNoRelativeData;
                 _ws.Cells["B" + (CurrRow + 1)].Row.Height += 1000;
-          
+
             }
 
             //_ws.Cells["B" + (CurrRow + 1)].Value = (LstMDInfo[0].wBackDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
