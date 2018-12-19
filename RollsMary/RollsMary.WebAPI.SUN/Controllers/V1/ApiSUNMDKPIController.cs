@@ -44,8 +44,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             // sample cypher generation
             // ** Becareful that the plain text cannot longer than 128 bytes for RSA, therefore use csv format rather than json
-            //_rsa.FromXmlString(__serverRSAPublic);
-            //pRt.pCypher = Convert.ToBase64String(_rsa.Encrypt(Encoding.UTF8.GetBytes("2019-12-05 16:16:16,1000002268,201807,127.0.0.1"), true));
+            _rsa.FromXmlString(__serverRSAPublic);
+            pRt.pCypher = Convert.ToBase64String(_rsa.Encrypt(Encoding.UTF8.GetBytes("2019-12-05 16:16:16,1000002268,201807,127.0.0.1"), true));
 
             try {
                 _rsa.FromXmlString(__serverRSAPrivate);
@@ -339,6 +339,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         wHeader = Lang.txtMissAgentData,
                         wColor = _headerData.wMissAgentRateColor,
                         wRate = _headerData.wMissAgentRate.GetValueOrDefault(),
+                        wCount = _headerData.wMissAgentCount.GetValueOrDefault(),
                         wRollAmt = _headerData.wMissAgentRollHKD.GetValueOrDefault()
                     });
 
@@ -346,6 +347,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         wHeader = Lang.txtNonMissAgentData,
                         wColor = _headerData.wNonMissAgentRateColor,
                         wRate = _headerData.wNonMissAgentRate.GetValueOrDefault(),
+                        wCount = _headerData.wNonMissAgentCount.GetValueOrDefault(),
                         wRollAmt = _headerData.wNonMissAgentRollHKD.GetValueOrDefault()
                     });
 
