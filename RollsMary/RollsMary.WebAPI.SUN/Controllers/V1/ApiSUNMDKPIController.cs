@@ -45,7 +45,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             // sample cypher generation
             // ** Becareful that the plain text cannot longer than 128 bytes for RSA, therefore use csv format rather than json
             //_rsa.FromXmlString(__serverRSAPublic);
-            //pRt.pCypher = Convert.ToBase64String(_rsa.Encrypt(Encoding.UTF8.GetBytes("2019-12-05 16:16:16,1000001591,201808,127.0.0.1"), true));
+            //pRt.pCypher = Convert.ToBase64String(_rsa.Encrypt(Encoding.UTF8.GetBytes("2019-12-05 16:16:16,1000002268,201807,127.0.0.1"), true));
 
             try {
                 _rsa.FromXmlString(__serverRSAPrivate);
@@ -233,6 +233,67 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             wCommLossAmt = (Location.wRollCashLossComm + Location.wRollIOULossComm).GetValueOrDefault(),
                         };
                         _CommByLocation.Add(LocationData);
+                    }
+
+                    foreach (SetProcessMDKPICommResult _markerData in _DetailData_Marker) {
+
+
+                        GetAgentMarkerDataModel Data = new GetAgentMarkerDataModel() {
+                            wRecordType = "D",
+                            wCommAmt = 0,
+                            wAgentCodeIn = _markerData.wAgentCodeIn,
+                            wAgentCode_Display = _markerData.wAgentCode_Display,
+                            wAgentCName = _markerData.wAgentCName,
+                            wAgentNickName = _markerData.wAgentNickName,
+                            wRefNo = _markerData.wRefNo,
+                            wAmount = _markerData.wMarkerAmt ?? 0,
+                            wCurrCode = _markerData.wCurrCode,
+                            wOutStandingAmt = _markerData.wOutStandingAmt ?? 0,
+                            wCheckOutDateTime = _markerData.wCurDateTime ?? null,
+                            wLatestReturnDateTime = _markerData.wUpdDt ?? null,
+                            wStatus = _markerData.wStatus.ToString(),
+                            wOutStandingComm = _markerData.wOutStandingComm ?? 0
+                        };
+                        _MarkerDtlLst.Add(Data);
+                    }
+
+                    foreach (string _agentCodeIn in _MarkerDtlLst.Select(s => s.wAgentCodeIn).Distinct()) {
+                        GetAgentMarkerDataModel _MarkerDtl = _MarkerDtlLst.Where(s => s.wAgentCodeIn == _agentCodeIn).FirstOrDefault();
+                        GetAgentMarkerDataModel Data = new GetAgentMarkerDataModel() {
+                            wRecordType = "H",
+                            wCommAmt = 0,
+                            wAgentCodeIn = _MarkerDtl.wAgentCodeIn,
+                            wAgentCode_Display = _MarkerDtl.wAgentCode_Display,
+                            wAgentCName = _MarkerDtl.wAgentCName,
+                            wAgentNickName = _MarkerDtl.wAgentNickName,
+                            wRefNo = "",
+                            wAmount = (_MarkerDtlLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wAmount)),
+                            wCurrCode = "",
+                            wOutStandingAmt = (_MarkerDtlLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wOutStandingAmt)),
+                            wCheckOutDateTime = null,
+                            wLatestReturnDateTime = _MarkerDtlLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Max(d => d.wLatestReturnDateTime) ?? null,
+                            wStatus = ""
+                        };
+                        _MarkerHdrLst.Add(Data);
+                    }
+
+                    foreach (SetProcessMDKPICommResult _DataMiss in _DetailData_DataMiss) {
+
+
+                        DataMissAgentModel Data = new DataMissAgentModel() {
+                            wAgentCodeIn = _DataMiss.wAgentCodeIn,
+                            wAgentCode_Display = _DataMiss.wAgentCode_Display,
+                            wAgentCName = _DataMiss.wAgentCName,
+                            wAgentNickName = _DataMiss.wAgentNickName,
+                            wMDBossCName = _DataMiss.wMDBossCName,
+                            wMDBossNickName = _DataMiss.wMDBossNickName,
+                            wAccountType = _DataMiss.wAccountType,
+                            wFollowTeam = _DataMiss.wTeamName,
+                            wFollowMember = _DataMiss.wSalesUsrCName,
+                            wDetailRemark = _DataMiss.wDetailRemark,
+                            wMissAgentRollHKD = _DataMiss.wMissAgentRollHKD ?? 0
+                        };
+                        _DataMissAgentLst.Add(Data);
                     }
 
                     _CommM.Add(new CommByDataModel() {
