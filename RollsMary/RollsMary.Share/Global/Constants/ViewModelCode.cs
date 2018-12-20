@@ -92,6 +92,7 @@
         //public const string AGENTROVETRANDTL = "AGENTROVETRANDTL";
         public const string AGENTMANAGER = "AGENTMANAGER";
         public const string AUTHBY = "AUTHBY";
+        public const string AGENTPROFILE = "AGENTPROFILE";
         //public const string IMPORTROVE = "IMPORTROVE";
         //public const string ROVECUSTOMERLST = "ROVECUSTOMERLST";
         //public const string ROVECUSTOMERDTL = "ROVECUSTOMERDTL";
