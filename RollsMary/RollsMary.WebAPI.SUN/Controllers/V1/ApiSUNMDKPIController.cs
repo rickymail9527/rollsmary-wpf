@@ -247,8 +247,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             wAgentNickName = _markerData.wAgentNickName,
                             wRefNo = _markerData.wRefNo,
                             wAmount = _markerData.wMarkerAmt ?? 0,
+                            wAmountHKD = _markerData.wMarkerAmtHKD ?? 0,
                             wCurrCode = _markerData.wCurrCode,
                             wOutStandingAmt = _markerData.wOutStandingAmt ?? 0,
+                            wOutStandingAmtHKD = _markerData.wOutStandingAmtHKD ?? 0,
                             wCheckOutDateTime = _markerData.wCurDateTime ?? null,
                             wLatestReturnDateTime = _markerData.wUpdDt ?? null,
                             wStatus = _markerData.wStatus.ToString(),
@@ -267,9 +269,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             wAgentCName = _MarkerDtl.wAgentCName,
                             wAgentNickName = _MarkerDtl.wAgentNickName,
                             wRefNo = "",
-                            wAmount = (_MarkerDtlLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wAmount)),
-                            wCurrCode = "",
-                            wOutStandingAmt = (_MarkerDtlLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wOutStandingAmt)),
+                            wAmount = (_MarkerDtlLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wAmountHKD)), //API SUMMARY出HKD
+                            wAmountHKD = (_MarkerDtlLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wAmountHKD)),
+                            wCurrCode = "HKD",
+                            wOutStandingAmt = (_MarkerDtlLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wOutStandingAmtHKD)), //API SUMMARY出HKD
+                            wOutStandingAmtHKD = (_MarkerDtlLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wOutStandingAmtHKD)),
                             wCheckOutDateTime = null,
                             wLatestReturnDateTime = _MarkerDtlLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Max(d => d.wLatestReturnDateTime) ?? null,
                             wStatus = ""

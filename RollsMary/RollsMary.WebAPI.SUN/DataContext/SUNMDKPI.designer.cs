@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
     #endregion
 		
 		public SUNMDKPIDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString2"].ConnectionString, mappingSource)
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMary.Data.Properties.Settings.RollsMaryConnectionString"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -893,7 +893,11 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 		
 		private System.Nullable<decimal> _wNextFinalRoleCommAmt;
 		
+		private System.Nullable<decimal> _wMarkerAmtHKD;
+		
 		private System.Nullable<decimal> _wOutStandingAmt;
+		
+		private System.Nullable<decimal> _wOutStandingAmtHKD;
 		
 		private System.Nullable<decimal> _wOutStandingComm;
 		
@@ -936,6 +940,12 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 		private System.Nullable<char> _wStatus;
 		
 		private string _wRefNo;
+		
+		private string _wYearMth;
+		
+		private string _wIOUType;
+		
+		private System.Nullable<char> _wIsMiss;
 		
 		public SetProcessMDKPICommResult()
 		{
@@ -1933,6 +1943,22 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMarkerAmtHKD", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wMarkerAmtHKD
+		{
+			get
+			{
+				return this._wMarkerAmtHKD;
+			}
+			set
+			{
+				if ((this._wMarkerAmtHKD != value))
+				{
+					this._wMarkerAmtHKD = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutStandingAmt", DbType="Decimal(22,4)")]
 		public System.Nullable<decimal> wOutStandingAmt
 		{
@@ -1945,6 +1971,22 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 				if ((this._wOutStandingAmt != value))
 				{
 					this._wOutStandingAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutStandingAmtHKD", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wOutStandingAmtHKD
+		{
+			get
+			{
+				return this._wOutStandingAmtHKD;
+			}
+			set
+			{
+				if ((this._wOutStandingAmtHKD != value))
+				{
+					this._wOutStandingAmtHKD = value;
 				}
 			}
 		}
@@ -2281,6 +2323,54 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 				if ((this._wRefNo != value))
 				{
 					this._wRefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6)")]
+		public string wYearMth
+		{
+			get
+			{
+				return this._wYearMth;
+			}
+			set
+			{
+				if ((this._wYearMth != value))
+				{
+					this._wYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUType", DbType="VarChar(50)")]
+		public string wIOUType
+		{
+			get
+			{
+				return this._wIOUType;
+			}
+			set
+			{
+				if ((this._wIOUType != value))
+				{
+					this._wIOUType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsMiss", DbType="Char(1)")]
+		public System.Nullable<char> wIsMiss
+		{
+			get
+			{
+				return this._wIsMiss;
+			}
+			set
+			{
+				if ((this._wIsMiss != value))
+				{
+					this._wIsMiss = value;
 				}
 			}
 		}
