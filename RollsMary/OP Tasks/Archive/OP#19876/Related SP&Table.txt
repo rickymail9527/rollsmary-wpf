@@ -1,0 +1,46 @@
+﻿RollsMary_Operate
+1. [RollsMary_Operate].[dbo].[eQueProcs]
+2. [RollsMary_Operate].[dbo].[eQueProcsDone]
+3. [RollsMary_Operate].[dbo].[eOperateTranDtlStatusHis]
+4. [RollsMary_Operate].[spq].[GetQueProcs]
+5. [RollsMary_Operate].[spa].[ExecuteQueProcs]
+6. [RollsMary_Operate].[spa].[UpdateQueProcs]
+7. [RollsMary_Operate].[spa].[SetQueProcs]
+8. [RollsMary_Operate].[spa].[GenOperateTableHis]
+9. [RollsMary_Operate].[spa].[GenOperateTableHisSMS] 
+10.[RollsMary_Operate].[spq].[GetSMSOperateTableHis]
+11.[RollsMary_Operate].[spa].[SetProcessOperateTableHisSMS]
+12.[RollsMary_Operate].[spa].[WriteOperateTranDtlStatusHis]
+13.[RollsMary_Operate].[dbo].[treOperateTranDtlStatusLog]  (觸發器 ON [dbo].[eOperateTranDtl])
+
+RollsMary
+1.[RollsMary].[apiGet].[OP_GetValue_GetSMSOperateTableHis]
+
+2. Insert data to mSysTable
+
+--UAT的wValue為=bw55B, LIVE的話需要改wValue為=bw55A
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'OPERATE_TABLE_HIS_SMS_GROUPID')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('OPERATE_TABLE_HIS_SMS_GROUPID', -- wItemCode - varchar(50)
+			 N'OperateTableHis SMS To OpsMAN -GroupID', -- wDesc - nvarchar(100)
+			 N'=bw55B', -- wValue - nvarchar(3000)
+			 'SYS', -- wType - varchar(10)
+			 0, -- wCompNo - int
+			 0, -- wIsEditByUser - smallint
+			 ''  -- wLocationGrp - varchar(15)
+			 )
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'OPERATE_TABLE_HIS_SMS_URL')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('OPERATE_TABLE_HIS_SMS_URL', -- wItemCode - varchar(50)
+			 N'OperateTableHis SMS To OpsMAN -Url', -- wDesc - nvarchar(100)
+			 N'https://ops-man.com/api/rtm/v2/article', -- wValue - nvarchar(3000)
+			 'SYS', -- wType - varchar(10)
+			 0, -- wCompNo - int
+			 0, -- wIsEditByUser - smallint
+			 ''  -- wLocationGrp - varchar(15)
+			 )
+END

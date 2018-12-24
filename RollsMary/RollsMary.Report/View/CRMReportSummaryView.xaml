@@ -1,0 +1,397 @@
+﻿<base:BaseCore
+    x:Class="RollsMary.Report.View.CRMReportSummaryView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:behavior="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:cmd="clr-namespace:GalaSoft.MvvmLight.Command;assembly=GalaSoft.MvvmLight.Platform"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:intr="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    d:DesignHeight="1920"
+    d:DesignWidth="1080"
+    mc:Ignorable="d ignore">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <ei:CallMethodAction MethodName="ReportSummaryView_Loaded" TargetObject="{Binding}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <base:BaseCore.Resources>
+        <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+
+        <Style TargetType="{x:Type ToggleButton}">
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Padding" Value="1" />
+            <Setter Property="Height" Value="12" />
+            <Setter Property="Width" Value="12" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                        <Image x:Name="img" Source="../Resources/appbar.chevron.down.png" />
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="False">
+                                <Setter TargetName="img" Property="Source" Value="../Resources/appbar.chevron.right.png" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="VerticalListBoxStyle" TargetType="{x:Type ListBox}">
+            <Setter Property="SnapsToDevicePixels" Value="true" />
+            <Setter Property="OverridesDefaultStyle" Value="true" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ListBox}">
+                        <ScrollViewer
+                            Focusable="false"
+                            HorizontalScrollBarVisibility="Disabled"
+                            VerticalScrollBarVisibility="Auto">
+                            <ItemsPresenter />
+                        </ScrollViewer>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ListBoxItemStyle" TargetType="{x:Type ListBoxItem}">
+            <Setter Property="Padding" Value="4" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                        <Border
+                            x:Name="Bd"
+                            Padding="{TemplateBinding Padding}"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            SnapsToDevicePixels="true">
+                            <ContentPresenter
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#1F26A0DA" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#a826A0Da" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#3D26A0DA" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#FF26A0DA" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="TextElement.Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </base:BaseCore.Resources>
+
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <DockPanel Width="320" DockPanel.Dock="Left">
+                <ListBox
+                    ItemContainerStyle="{StaticResource ListBoxItemStyle}"
+                    ItemsSource="{Binding ReportItems}"
+                    SelectedIndex="0"
+                    Style="{StaticResource VerticalListBoxStyle}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged">
+                            <i:CallMethodAction
+                                MethodName="ReportListBox_SelectionChanged"
+                                Parameter="{Binding RelativeSource={RelativeSource AncestorType=ListBox}, Path=SelectedItem}"
+                                TargetObject="{Binding}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock
+                                Margin="0,0,0,5"
+                                Padding="3"
+                                FontSize="14"
+                                Text="{Binding Path=Title}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+            <DockPanel>
+                <TextBlock
+                    Margin="60,0,0,0"
+                    DockPanel.Dock="Top"
+                    Style="{StaticResource TextStyle_ModuleHeader}"
+                    Text="{Binding ReportTitleName}"
+                    Visibility="{Binding IsShowTitle, Converter={StaticResource BoolToVisibilityConverter}}" />
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Visibility="{Binding IsFilterParamVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <!--  戶口  -->
+                        <uc:UcAgentView DataContext="{Binding UcAgentCdVM}" Visibility="{Binding Value.IsUC_AGENTVisible, Source={StaticResource DataContextProxy}, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        <!--<uc:UcCustomerIDView DataContext="{Binding UcCustVM}" Visibility="{Binding Value.IsShowUC_CUST, Source={StaticResource DataContextProxy}, Converter={StaticResource BoolToVisibilityConverter}}"/>-->
+                        <!-- <uc:UcLevelSetView DataContext="{Binding UcLevelSetVM}" Visibility="{Binding IsShowUC_LEVELSET, Converter={StaticResource BoolToVisibilityConverter}}"/> -->
+                        <!-- <uc:UcCompanyView DataContext="{Binding UcCompanyVM}" Visibility="{Binding IsShowUC_COMP, Converter={StaticResource BoolToVisibilityConverter}}"/> -->
+                        <!--  日期/時間段  -->
+                        <uc:UcDateTimePeriodView DataContext="{Binding UcDateTimePeriodVM}" Visibility="{Binding Value.IsUC_DATE_PVisible, Source={StaticResource DataContextProxy}, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        <ItemsControl
+                            Margin="0,5"
+                            ItemsSource="{Binding InsertTextBoxs}"
+                            Visibility="{Binding Value.IsShowTextBox, Source={StaticResource DataContextProxy}, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Style="{StaticResource LabelStyle}"
+                                            Text="{Binding wTextBlock}"
+                                            ToolTip="{Binding wDesc}" />
+                                        <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wTextBox, Mode=TwoWay}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <!--<ItemsControl Visibility="{Binding IsShowUC_DATE, Converter={StaticResource BoolToVisibilityConverter}}" ItemsSource="{Binding InsertDates}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <uc:UcDateView DataContext="{Binding UcDateVM}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>-->
+                        <!--<StackPanel Orientation="Vertical" Visibility="{Binding IsShowRbtUC_DATE, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,5,0,5">
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowRbtUC_DATE_S, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <RadioButton GroupName="DateSelect" IsChecked="{Binding IsCheckDATE_S, Mode=TwoWay}" Margin="105,0,0,0" Panel.ZIndex="1" HorizontalAlignment="Right"  VerticalAlignment="Center"/>
+                                <uc:UcDateShiftView DataContext="{Binding UcRbtDateShiftVM}" IsEnabled="{Binding IsCheckDATE_S}" Margin="-50,0,0,0" Panel.ZIndex="0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton GroupName="DateSelect" IsChecked="{Binding IsCheckDATE_P, Mode=TwoWay}" Margin="105,0,0,0" Panel.ZIndex="1" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                <uc:UcDateTimePeriodView DataContext="{Binding UcDateTimePeriodVM}" IsEnabled="{Binding IsCheckDATE_P}" Margin="-50,0,0,0" Panel.ZIndex="0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton GroupName="DateSelect" IsChecked="{Binding IsCheckDATE, Mode=TwoWay}" Margin="105,0,0,0" Panel.ZIndex="1" VerticalAlignment="Center"/>
+                                <uc:UcDateView DataContext="{Binding UcRbtDateVM}" IsEnabled="{Binding IsCheckDATE}" Margin="-50,0,0,0" Panel.ZIndex="0"/>
+                            </StackPanel>
+                        </StackPanel>-->
+                        <!--<ItemsControl Visibility="{Binding IsShowDatePicker, Converter={StaticResource BoolToVisibilityConverter}}" ItemsSource="{Binding InsertDatePickers}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding wTextBlock}" Style="{StaticResource LabelStyle}"/>
+                                        <DatePicker SelectedDate="{Binding wDate, Mode=TwoWay}" Style="{StaticResource DatePickerStyle}"/>
+                                        <TextBlock Text="{Binding wDesc}" Style="{StaticResource LabelStyle}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <uc:UcAgentView DataContext="{Binding UcAgentCd_I_VM}" Visibility="{Binding IsShowUC_AGENT_I, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                        -->
+                        <!--<StackPanel Visibility="{Binding Value.IsMultiSupplier, Source={StaticResource DataContextProxy}, Converter={StaticResource BoolToVisibilityConverter}}">
+
+                        </StackPanel>-->
+                        <ItemsControl ItemsSource="{Binding InsertComboBoxs}" Visibility="{Binding Value.IsComboBoxVisible, Source={StaticResource DataContextProxy}, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wTextBlock}" />
+                                        <ComboBox
+                                            MinWidth="100"
+                                            DisplayMemberPath="Title"
+                                            ItemsSource="{Binding wComboBoxOption}"
+                                            SelectedIndex="0"
+                                            SelectedItem="{Binding wSelectOption}"
+                                            SelectedValue="{Binding Key}"
+                                            SelectedValuePath="Key" />
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wDesc}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <ItemsControl ItemsSource="{Binding InsertMComboBoxs}" Visibility="{Binding Value.IsMComboBoxVisible, Source={StaticResource DataContextProxy}, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wTextBlock}" />
+                                        <StackPanel Orientation="Vertical">
+                                            <ComboBox
+                                                MinWidth="100"
+                                                DisplayMemberPath="Title"
+                                                ItemsSource="{Binding ComboBoxOptions}"
+                                                SelectedIndex="0"
+                                                SelectedItem="{Binding wSelectOption}"
+                                                SelectedValuePath="Key" />
+                                            <ComboBox
+                                                MinWidth="100"
+                                                DataContext="{Binding wSelectOption}"
+                                                DisplayMemberPath="Title"
+                                                ItemsSource="{Binding ComboBoxOptions}"
+                                                SelectedIndex="0"
+                                                SelectedItem="{Binding wSelectOption}"
+                                                SelectedValuePath="Key" />
+                                        </StackPanel>
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wDesc}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <!--
+                        <ItemsControl Margin="0,5" Visibility="{Binding IsShowListBox, Converter={StaticResource BoolToVisibilityConverter}}" ItemsSource="{Binding InsertListBoxs}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding wTextBlock}" Style="{StaticResource LabelStyle}"/>
+                                        <b:ListBoxEx ItemsSource="{Binding wListBoxOption}" Margin="0,5" SelectedIndex="0" SelectedItem="{Binding wSelectOption}" Style="{StaticResource SingleOptionListStyle_StackPanel}">
+                                            <b:ListBoxEx.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <WrapPanel Width="400" />
+                                                </ItemsPanelTemplate>
+                                            </b:ListBoxEx.ItemsPanel>
+                                            <b:ListBoxEx.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal" Margin="3,0">
+                                                        <TextBlock Text="{Binding Title}" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </b:ListBoxEx.ItemTemplate>
+                                        </b:ListBoxEx>
+                                        <TextBlock Text="{Binding wDesc}" Style="{StaticResource LabelStyle}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>-->
+                        <ItemsControl ItemsSource="{Binding InsertMutiListBoxs}" Visibility="{Binding Value.IsMutiListBoxVisible, Source={StaticResource DataContextProxy}, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wTextBlock}" />
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <ListBox
+                                                x:Name="MultiSelectedListBox"
+                                                Margin="0,5"
+                                                ItemsSource="{Binding wListBoxOption}"
+                                                SelectedIndex="-1"
+                                                SelectedItem="{Binding wSelectOption, Mode=TwoWay}"
+                                                SelectionMode="Multiple"
+                                                Style="{StaticResource VerticalListBoxStyle}">
+                                                <ListBox.Resources>
+                                                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#3399FF" />
+
+                                                    <Style BasedOn="{StaticResource ListBoxItemStyle}" TargetType="{x:Type ListBoxItem}">
+                                                        <Setter Property="IsSelected" Value="{Binding IsSelected}" />
+                                                        <Setter Property="Margin" Value="2" />
+                                                        <Setter Property="MinWidth" Value="80" />
+                                                        <Setter Property="Padding" Value="0,2" />
+                                                    </Style>
+                                                </ListBox.Resources>
+                                                <ListBox.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <UniformGrid
+                                                            MinWidth="900"
+                                                            MaxWidth="900"
+                                                            VerticalAlignment="Top"
+                                                            Columns="5"
+                                                            VirtualizingPanel.IsContainerVirtualizable="True"
+                                                            VirtualizingPanel.IsVirtualizing="True" />
+                                                        <!--<WrapPanel MinWidth="400" MaxWidth="800" />-->
+                                                    </ItemsPanelTemplate>
+                                                </ListBox.ItemsPanel>
+                                                <ListBox.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Border Height="32" Margin="3,0">
+                                                            <TextBlock
+                                                                VerticalAlignment="Center"
+                                                                Text="{Binding Title}"
+                                                                TextWrapping="Wrap" />
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ListBox.ItemTemplate>
+                                            </ListBox>
+                                            <StackPanel
+                                                Grid.Column="1"
+                                                Margin="5,0"
+                                                VerticalAlignment="Top"
+                                                Orientation="Horizontal">
+                                                <Button
+                                                    Width="80"
+                                                    Height="32"
+                                                    Margin="5,0"
+                                                    Content="{x:Static lang:Lang.global_txtSelectAll}">
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="Click">
+                                                            <ei:CallMethodAction MethodName="SelectAll" TargetObject="{Binding ElementName=MultiSelectedListBox}" />
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </Button>
+                                                <Button
+                                                    Width="80"
+                                                    Height="32"
+                                                    Margin="8"
+                                                    Content="{x:Static lang:Lang.global_txtUnSelectAll}">
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="Click">
+                                                            <ei:CallMethodAction MethodName="UnselectAll" TargetObject="{Binding ElementName=MultiSelectedListBox}" />
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </Button>
+                                            </StackPanel>
+                                        </Grid>
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wDesc}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <!--<uc:UcDepositSearchView DataContext="{Binding UcDepSearchVM}" Visibility="{Binding IsShowUC_DEPSEARCH, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                        <ItemsControl Visibility="{Binding IsShowCheckBox, Converter={StaticResource BoolToVisibilityConverter}}" ItemsSource="{Binding InsertCheckBoxs}" >
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="" Style="{StaticResource LabelStyle}"/>
+                                        <CheckBox Content="{Binding wTextBlock}" Margin="0,5" IsChecked="{Binding wIsChecked}"/>
+                                        <TextBlock Text="{Binding wDesc}" Style="{StaticResource LabelStyle}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <ItemsControl Visibility="{Binding IsShowUCIntRange, Converter={StaticResource BoolToVisibilityConverter}}" ItemsSource="{Binding InsertUcIntRangeList}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <ItemsControl Visibility="{Binding IsShowUC_DATE_DR, Converter={StaticResource BoolToVisibilityConverter}}" ItemsSource="{Binding InsertUcDateTimePeriodList}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <uc:UcDateTimePeriodView DataContext="{Binding UcDateTimePeriodVM}"></uc:UcDateTimePeriodView>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <uc:UcMthEndFxRateView DataContext="{Binding UcMthEndFxRateVM}" Visibility="{Binding IsShowUC_FXRATE, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                        <uc:UcAgentLabelListView DataContext="{Binding UcAgentSummaryLabelVM}" Visibility="{Binding IsShowUC_LABEL, Converter={StaticResource BoolToVisibilityConverter}}"/>-->
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </DockPanel>
+    </AdornerDecorator>
+</base:BaseCore>

@@ -1,0 +1,6 @@
+﻿CREATE TABLE [test].[LMF] (
+    [wRowID] INT      NOT NULL,
+    [wA]     CHAR (1) NULL,
+    CONSTRAINT [PK_LMF] PRIMARY KEY CLUSTERED ([wRowID] ASC)
+);
+
