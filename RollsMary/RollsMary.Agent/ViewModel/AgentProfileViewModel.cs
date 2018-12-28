@@ -4,6 +4,7 @@ using RollsMary.Agent.Service;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using System;
+using System.Linq;
 using System.Windows;
 using System.Windows.Forms.Integration;
 
@@ -25,7 +26,12 @@ namespace RollsMary.Agent.ViewModel {
 
         public WindowsFormsHost AgentProfileWindowsFormsHost {
             get {
-                _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser("http://localhost:3000/AgentProfile/");
+                var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == "SUNERP_CLIENT_URL" && w.wType == "SYS").FirstOrDefault();
+                if (sysMode == null || string.IsNullOrWhiteSpace(sysMode.wValue)) {
+                    ShowMessage(DialogType.Warning, "未設置客戶端URL");
+                    return null;
+                }
+                _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + "/AgentProfile");
                 _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
                 _winFormsBrowser.MenuHandler = new MenuHandler();
                 return new WindowsFormsHost() { Child = _winFormsBrowser };
@@ -74,7 +80,7 @@ namespace RollsMary.Agent.ViewModel {
 
 
         public override void Run_SaveCommand() {
-            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('SAVE','{this.FunctionCd}')");
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('SAVE','{this.FunctionCd}','{base.UpdateUserRid}')");
             base.Run_SaveCommand();
         }
         public override void Run_AddCommand() {
