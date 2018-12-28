@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" EntityNamespace="RollsMary.Data.DataContext.SUNERP.PlaceContext" ContextNamespace="RollsMary.Data.DataContext.SUNERP.PlaceContext" Class="PlaceDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Function Name="spq.GetPitGamingInfoTotalAmt" Method="GetPitGamingInfoTotalAmt">
+    <Parameter Name="pCustWinLossTranRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetPitGamingInfoTotalAmtResult">
+      <Column Name="CustWinLossTranRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="AdmissionID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CapitalAmt" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="WinLossAmt" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="CheckOutAmt" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

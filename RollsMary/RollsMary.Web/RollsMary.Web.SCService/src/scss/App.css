@@ -1,0 +1,18 @@
+.App {
+  height: 100vh;
+  text-align: center;
+}
+
+.BTMBg{
+  background-image: url("../containers/app/images/sunTripBgSuncity.png");
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+}
+
+.SunFinanceBg{
+  background-image: url("../components/BTM/image/SunFinanceBg.png");
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+}

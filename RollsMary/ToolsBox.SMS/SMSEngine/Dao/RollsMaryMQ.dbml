@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMaryMQ" Class="RollsMaryMQDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=Rollex_Operate;Persist Security Info=True;User ID=sa;MultipleActiveResultSets=True;Application Name=EntityFramework&amp;quot" SettingsObjectName="SMSEngine.Properties.Settings" SettingsPropertyName="RollsMaryMQ_ConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="spa.ExceptionDM" Method="ExceptionDM">
+    <Parameter Name="wRowId" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="wMessageId" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="wAppId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="wLicenId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="wReturnCode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="wMessageStatus" Type="System.Int32" DbType="Int" />
+    <Parameter Name="wReturnMessage" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="wRecordState" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <ElementType Name="ExceptionDMResult">
+      <Column Name="wRowId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wMessageId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAppId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wLicenId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wReturnCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wReturnMessage" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wStampUser" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wStampDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wMessageStatus" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wLogLife" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wReturnMessageExtra" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.NoticeDM" Method="NoticeDM">
+    <Parameter Name="wRowId" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="wNoticeId" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="wDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="wQueueName" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="wAppId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="wLicenId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="wRecipient" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="wTemplateName" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="wPurpose" Type="System.Int32" DbType="Int" />
+    <Parameter Name="wLang" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="wContent" Type="System.String" DbType="NVarChar(4000)" />
+    <Parameter Name="wSubject" Type="System.String" DbType="NVarChar(4000)" />
+    <Parameter Name="wStatus" Type="System.Int32" DbType="Int" />
+    <Parameter Name="wRetryCount" Type="System.Int32" DbType="Int" />
+    <Parameter Name="wRecordState" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <ElementType Name="NoticeDMResult">
+      <Column Name="wRowId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wNoticeId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="wQueueName" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAppId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wLicenId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wRecipient" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wTemplateName" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wPurpose" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wLang" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wContent" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wSubject" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wRetryCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wStampDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wStampUser" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>
