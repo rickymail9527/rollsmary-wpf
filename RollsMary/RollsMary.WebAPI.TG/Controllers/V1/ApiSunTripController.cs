@@ -545,6 +545,28 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
                         if (AcsUtils.IsOutputMessageOK(_msg, _errorCode)) {
                             _msg = "OK";
                         }
+
+
+                        //Update Auth Right
+                        if (pRt.pLst.Count > 0 && !string.IsNullOrWhiteSpace(agentCodeIn)) {
+                            List<GetAgentAuthAccessLstResult> _tempAgentAuthAccessLstResult = new List<GetAgentAuthAccessLstResult>();
+                            string _agentCodeIn = agentCodeIn;
+                            long _updBy = 1000000000;
+                            DateTime _updDt = DateTime.UtcNow.AddHours(8);
+                            foreach (SUNTrip_GetAuthPermissionResult item in pRt.pLst) {
+                                _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                    wAgentCodeIn = _agentCodeIn,
+                                    wAuTypeCode = item.wType,
+                                    wValue = Convert.ToChar(item.wValue),
+                                    wUpdBy = _updBy,
+                                    wUpdDt = _updDt
+                                });
+                            }
+                            XElement pXMLAuthAccess = null;
+                            string _pXMLStrAuthAccess = Transform.ToXML<GetAgentAuthAccessLstResult>(_tempAgentAuthAccessLstResult).InnerXml;
+                            pXMLAuthAccess = XElement.Parse(_pXMLStrAuthAccess);
+                            _dc.SetAgentAuthAccess(pXMLAuthAccess, 95, 0, "", ref _errorCode, ref _msg);
+                        }
                         //InsertIdPhoto2DB
                         if (!string.IsNullOrWhiteSpace(pRt.pIdCardPhoto) && !string.IsNullOrWhiteSpace(agentCodeIn)) {
                             List<GetDocumentResult> photoLst = new List<GetDocumentResult>();

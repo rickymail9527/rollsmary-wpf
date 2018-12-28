@@ -90,6 +90,9 @@ namespace RollsMary.WebAPI.TG.Models {
 
         [JsonProperty(PropertyName = "IdCardPhoto")]
         public string pIdCardPhoto { get; set; }
+
+        [JsonProperty(PropertyName = "wLst")]
+        public List<SUNTrip_GetAuthPermissionResult> pLst { get; set; }
     }
     #endregion
 

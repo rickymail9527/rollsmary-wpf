@@ -3634,6 +3634,12 @@ namespace RollsMary.Agent.ViewModel {
                                     case "AU_SUN_TRIP":
                                         AgentAuthAccessResult.wAu_Sun_Trip = true;
                                         break;
+
+                                    case "AU_WALLET":
+                                        AgentAuthAccessResult.wAu_Wallet = true;
+                                        break;
+
+
                                 }
                             }
 
@@ -4454,6 +4460,14 @@ namespace RollsMary.Agent.ViewModel {
                                         wUpdDt = _updDt
                                     });
 
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_WALLET",
+                                        wValue = AgentAuthAccessResult.wAu_Wallet ? 'Y' : 'N',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
                                     SetAgentAuthAccessRt _tempRt = new SetAgentAuthAccessRt() { pData = _tempAgentAuthAccessLstResult.ToArray(), bMainCompNo = LoginInfo.wCompMainNo };
                                     SetBaseRp _tempRp = await _repository.SetAgentAuthAccess(_tempRt);
                                     if (_tempRp.msg == "OK") {
@@ -4783,6 +4797,7 @@ namespace RollsMary.Agent.ViewModel {
                                 _oldExpAuthAction += __orgAgentAuthAccess.wAu_Shopping ? "<wtxtAu_Shopping>、" : "";
                                 _oldExpAuthAction += __orgAgentAuthAccess.wAu_Yacht ? "<wtxtAu_Yacht>、" : "";
                                 _oldExpAuthAction += __orgAgentAuthAccess.wAu_Sun_Trip ? "<wtxtAu_Sun_Trip>、" : "";
+                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Wallet ? "<wtxtAu_Wallet>、" : "";
                                 _oldExpAuthAction += __orgAgentExt.wAuRemark == 'Y' ? ("<wtxtAu_Remark>-" + __orgAgentExt.wAuRemarkValue + "、") : "";
 
                                 _newExpAuthAction += AgentAuthAccessResult.wAu_Room ? "<wtxtAu_Room>、" : "";
@@ -4800,6 +4815,7 @@ namespace RollsMary.Agent.ViewModel {
                                 _newExpAuthAction += AgentAuthAccessResult.wAu_Shopping ? "<wtxtAu_Shopping>、" : "";
                                 _newExpAuthAction += AgentAuthAccessResult.wAu_Yacht ? "<wtxtAu_Yacht>、" : "";
                                 _newExpAuthAction += AgentAuthAccessResult.wAu_Sun_Trip ? "<wtxtAu_Sun_Trip>、" : "";
+                                _newExpAuthAction += AgentAuthAccessResult.wAu_Wallet ? "<wtxtAu_Wallet>、" : "";
                                 _newExpAuthAction += AgentExtResult.wAuRemark == 'Y' ? ("<wtxtAu_Remark>-" + AgentExtResult.wAuRemarkValue + "、") : "";
 
 

@@ -2296,6 +2296,11 @@
                                                     Content="{x:Static lang:Lang.txtAu_Sun_Trip}"
                                                     IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Sun_Trip, Mode=TwoWay}" />
                                                 <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.txtAu_Wallet}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Wallet, Mode=TwoWay}" />
+                                                <CheckBox
                                                     Width="50"
                                                     VerticalAlignment="Center"
                                                     Content="{x:Static lang:Lang.txtRemarkTitle}"

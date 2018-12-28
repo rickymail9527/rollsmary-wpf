@@ -29641,5 +29641,8 @@
   <data name="txtAppsAuth" xml:space="preserve">
     <value>Apps授權</value>
   </data>
+  <data name="txtAu_Wallet" xml:space="preserve">
+    <value>錢包消費</value>
+  </data>
 
 </root>

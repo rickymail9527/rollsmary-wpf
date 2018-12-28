@@ -19933,6 +19933,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 錢包消費.
+        /// </summary>
+        public static string txtAu_Wallet {
+            get {
+                return ResourceManager.GetString("txtAu_Wallet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 遊艇.
         /// </summary>
         public static string txtAu_Yacht {
