@@ -7491,12 +7491,6 @@ namespace RollsMary.BPlay.BPlayService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pCapitalTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int pCompNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.BPlay.BPlayService.CheckCanBPlayMaxRatioModel[] pLstField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -7506,32 +7500,6 @@ namespace RollsMary.BPlay.BPlayService {
             }
             set {
                 this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pCapitalType {
-            get {
-                return this.pCapitalTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pCapitalTypeField, value) != true)) {
-                    this.pCapitalTypeField = value;
-                    this.RaisePropertyChanged("pCapitalType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int pCompNo {
-            get {
-                return this.pCompNoField;
-            }
-            set {
-                if ((this.pCompNoField.Equals(value) != true)) {
-                    this.pCompNoField = value;
-                    this.RaisePropertyChanged("pCompNo");
-                }
             }
         }
         
@@ -7571,6 +7539,24 @@ namespace RollsMary.BPlay.BPlayService {
         private string AgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CapitalTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChipCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> CustTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PlayTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal RatioField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -7592,6 +7578,84 @@ namespace RollsMary.BPlay.BPlayService {
                 if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
                     this.AgentCodeInField = value;
                     this.RaisePropertyChanged("AgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CapitalType {
+            get {
+                return this.CapitalTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CapitalTypeField, value) != true)) {
+                    this.CapitalTypeField = value;
+                    this.RaisePropertyChanged("CapitalType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChipCode {
+            get {
+                return this.ChipCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChipCodeField, value) != true)) {
+                    this.ChipCodeField = value;
+                    this.RaisePropertyChanged("ChipCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CompNo {
+            get {
+                return this.CompNoField;
+            }
+            set {
+                if ((this.CompNoField.Equals(value) != true)) {
+                    this.CompNoField = value;
+                    this.RaisePropertyChanged("CompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CurrCode {
+            get {
+                return this.CurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CurrCodeField, value) != true)) {
+                    this.CurrCodeField = value;
+                    this.RaisePropertyChanged("CurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> CustType {
+            get {
+                return this.CustTypeField;
+            }
+            set {
+                if ((this.CustTypeField.Equals(value) != true)) {
+                    this.CustTypeField = value;
+                    this.RaisePropertyChanged("CustType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PlayType {
+            get {
+                return this.PlayTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PlayTypeField, value) != true)) {
+                    this.PlayTypeField = value;
+                    this.RaisePropertyChanged("PlayType");
                 }
             }
         }

@@ -82,8 +82,6 @@
     </ElementType>
   </Function>
   <Function Name="spq.CheckCanBPlayMaxRatio" Method="CheckCanBPlayMaxRatio">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCapitalType" Type="System.String" DbType="VarChar(15)" />
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <ElementType Name="CheckCanBPlayMaxRatioResult">
       <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
