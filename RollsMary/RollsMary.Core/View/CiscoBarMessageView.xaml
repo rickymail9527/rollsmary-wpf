@@ -1,0 +1,29 @@
+﻿<base:BaseCore x:Class="RollsMary.Core.View.CiscoBarMessageView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
+        xmlns:uc="clr-namespace:RollsMary.Core.View.UserControls"
+        MinHeight="80"
+        DataContext="{Binding ViewModelName, Source={StaticResource Locator}}">
+    <StackPanel HorizontalAlignment="Center" Margin="100 25 100 25">
+        <StackPanel HorizontalAlignment="Center">
+            <TextBlock Text="{Binding Path=CiscoBarVM.TelListStr}" FontSize="14" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <uc:CiscoBarView DataContext="{Binding CiscoBarVM}" />
+            <Button Command="{Binding CloseCommand}" Style="{StaticResource ButtonStyle_CoreFooter}" Foreground="#FFFFFFFF" Background="#FF6677FF"
+                          Height="35" MaxWidth="280" Width="Auto" Visibility="{Binding TelExtDisplayStr, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" Margin="13 0 0 0">
+                <Button.Triggers>
+                </Button.Triggers>
+                <Button.Content>
+                    <StackPanel Orientation="Horizontal">
+                        <fa:ImageAwesome Icon="HandPaperOutline"  Foreground="#FFFFFFFF" />
+                        <TextBlock Text="{x:Static lang:Lang.txtWait}" Margin="2 0 0 0" />
+                    </StackPanel>
+                </Button.Content>
+            </Button>
+        </StackPanel>
+    </StackPanel>
+</base:BaseCore>

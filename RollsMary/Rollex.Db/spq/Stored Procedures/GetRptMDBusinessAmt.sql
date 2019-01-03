@@ -1,0 +1,248 @@
+﻿CREATE PROCEDURE  [spq].[GetRptMDBusinessAmt]
+
+-----------------------------------------------
+AS
+BEGIN
+	SET NOCOUNT ON
+	--DECLARE @Result Table(
+	--	wAgentCodeIn VARCHAR(14),
+	--	wYearMth VARCHAR(6),
+	--	wAmtType VARCHAR(10),
+	--	wRollingAmt DECIMAL(18, 4)
+	--)
+	--SELECT * FROM @Result
+		
+-------------------------------------------------
+	CREATE TABLE #sTmpAgentList (
+			wAgentCodeIn VARCHAR(14),
+			wReportType INT
+		)
+
+	CREATE TABLE #sTmpGrpLevelList (
+		wAgentCodeIn VARCHAR(14),
+		wLvlAgentCodeIn VARCHAR(14)
+	)
+
+	CREATE TABLE #sTmpAgentType(
+		wAgentCodeIn varchar(14),
+		wAgentCount int,
+		wGamblersCount int,
+		wAgentCapital numeric(22,4),
+		wGamblersCapital numeric(22,4),
+		wAgentType varchar(15)
+	)
+
+	CREATE TABLE #Result(
+		--wReportType INT,
+		wAgentCodeIn VARCHAR(14),
+		wYearMth VARCHAR(6),
+		wAmtType VARCHAR(10),
+		wRollingAmt DECIMAL(18, 4)
+	)
+-----------------------------------------------
+	DECLARE @sCurYearMth VARCHAR(6),
+			@sCount INT = 0,
+			@sAgentLvl INT,
+			@sGrpAgentLvl INT
+
+	DECLARE @StartYearMTH  DATE = DATEADD(MONTH, -3, GETDATE())
+	DECLARE @LastYearMTH DATE = GETDATE();
+	--DECLARE @StartYearMTH  DATE = '20150701'
+	--DECLARE @LastYearMTH DATE = '20151001'
+	
+	CREATE TABLE #tmpShowYear(
+		RowID	INT,
+		wYearMth  VARCHAR(6)
+	);
+	--Get Show Year
+	WITH cteDateRange AS (
+    
+	SELECT 0 AS RowID, @StartYearMTH AS dt
+	UNION ALL
+	SELECT RowID + 1, DATEADD(MM, 1, dt)
+	FROM cteDateRange s
+	WHERE DATEADD(MM, 1, dt) <= @LastYearMTH
+	)
+	Insert Into #tmpShowYear (RowID, wYearMth)
+	SELECT RowID, CAST(dt AS VARCHAR(4)) + RIGHT('00'+CONVERT(VARCHAR(2),MONTH(dt)),2) AS wYearMTH
+	FROM cteDateRange 
+	;
+	
+	--Get Currency Rate
+	CREATE TABLE #tmpCurrRate(
+		wCurrCode VARCHAR(3),
+		wYearMth  VARCHAR(6),
+		wFxRate DECIMAL(18, 6)		
+	);
+	
+	INSERT INTO #tmpCurrRate(wCurrCode, wYearMth, wFxRate)
+	SELECT cp2.wCurrCode, cp2.wYearMth, ISNULL(cp1.wFxRate, cp2.wFxRate) FROM
+	(
+		SELECT wCurrCode, sy.wYearMth, wFxRate
+		FROM mCurrencyPeriod cp, #tmpShowYear sy
+		WHERE wToCurrCode ='HKD' AND wType = 'DEFAULT'
+	) AS cp2
+	LEFT JOIN 
+	(
+		SELECT cp.wCurrCode, cp.wYearMth, cp.wFxRate
+		FROM mCurrencyPeriod cp
+		INNER JOIN #tmpShowYear sy
+		ON cp.wYearMth = sy.wYearMth
+		WHERE wToCurrCode ='HKD' AND wType = 'MONTH' 
+	) AS cp1
+	ON 	cp1.wCurrCode = cp2.wCurrCode AND cp2.wYearMth = cp1.wYearMth
+	
+	--Agent List
+	INSERT INTO #sTmpAgentList (wAgentCodeIn, wReportType)
+	SELECT DISTINCT ag.wAgentCodeIn, 0
+	FROM mAgent ag
+	INNER JOIN mAgentBal ab
+	ON ag.wAgentCodeIn = ab.wAgentCodeIn
+	WHERE ag.wType ='AGENT' AND ag.wStatus = 'A'
+	
+------------------------------------------------------------------------------------------------
+	Declare @CountMth INT 
+	Select @CountMth = Count(*) from #tmpShowYear
+	SET @sCount = 0
+	WHILE (@sCount < @CountMth)
+	--WHILE (@sCount <= 0)
+	BEGIN 
+		--本戶連下線
+		Select @sCurYearMth =  wYearMth from #tmpShowYear where RowID = @sCount
+		
+		--Agent level list
+		TRUNCATE TABLE #sTmpGrpLevelList
+		
+		INSERT #sTmpGrpLevelList
+		SELECT mal.wAgentCodeIn, mal.wLvlAgentCodeIn
+		FROM mAgentLevel mal
+		INNER JOIN #sTmpAgentList al
+		ON mal.wLvlAgentCodeIn = al.wAgentCodeIn
+		WHERE wEffectYearMth <= @sCurYearMth
+		AND (
+			wExpireYearMth = ''
+			OR wExpireYearMth >= @sCurYearMth
+		)
+
+		--M轉碼(萬)
+		INSERT INTO #Result
+		SELECT tl.wLvlAgentCodeIn, @sCurYearMth, 'Roll_M', ISNULL(SUM(rdr.wRollRatio * cr.wFxRate), 0)
+		FROM eRollTranDtlRatio rdr
+		INNER JOIN eRollTranDtl rtd
+		ON rdr.wReferRID = rtd.RowID
+		INNER JOIN #sTmpGrpLevelList tl
+		ON tl.wAgentCodeIn = rtd.wAgentCodeIn
+		LEFT JOIN #tmpCurrRate cr
+		ON cr.wCurrCode = rtd.wCurrCode AND cr.wYearMth = @sCurYearMth
+		WHERE (rtd.wYear + rtd.wMonth) = @sCurYearMth 
+		AND rtd.wSetType = 'NORM' AND rdr.wRollTypeCode IN ('S', 'I', 'CI')
+		Group By tl.wLvlAgentCodeIn
+
+		INSERT INTO #Result
+		SELECT tl.wLvlAgentCodeIn, @sCurYearMth, 'Roll_M_F', ISNULL(SUM(wRolling * cr.wFxRate), 0)
+		FROM #sTmpGrpLevelList tl
+		INNER JOIN eForeignTranDtl ftd 
+		ON tl.wAgentCodeIn = ftd.wAgentCodeIn
+		INNER JOIN dbo.mSettlePeriod msp
+		ON msp.wPeriodCodeIn = ftd.wPeriodCodeIn
+		LEFT JOIN #tmpCurrRate cr
+		ON cr.wCurrCode = ftd.wCustCurrCode AND cr.wYearMth = @sCurYearMth
+		WHERE (msp.wYear + msp.wMonth) = @sCurYearMth
+		GROUP BY tl.wLvlAgentCodeIn
+		
+		--現金轉碼(萬)
+		INSERT INTO #Result
+		SELECT tl.wLvlAgentCodeIn, @sCurYearMth, 'Roll_Cash', 
+			ISNULL(SUM(rdr.wRollRatio * cr.wFxRate), 0) AS wRollRatio
+		FROM eRollTranDtlRatio rdr
+		INNER JOIN eRollTranDtl rtd
+		ON rdr.wReferRID = rtd.RowID
+		INNER JOIN eRollTran rt
+		ON rt.RowID = rtd.wTranNo
+		INNER JOIN #sTmpGrpLevelList tl
+		ON tl.wAgentCodeIn = rtd.wAgentCodeIn
+		LEFT JOIN #tmpCurrRate cr
+		ON cr.wCurrCode = rtd.wCurrCode AND cr.wYearMth = @sCurYearMth
+		WHERE (rtd.wYear + rtd.wMonth) = @sCurYearMth
+		AND rtd.wSetType = 'NORM' AND rdr.wRollTypeCode IN ('C', 'MI')
+		AND ISNULL(rtd.wSettleInstantTranNo,'') <> ''
+		AND (wShowType ='BX' or wShowType = '')
+		Group By tl.wLvlAgentCodeIn
+
+		--澳門區人民幣轉碼(萬)
+		INSERT INTO #Result
+		SELECT gl.wLvlAgentCodeIn, @sCurYearMth, 'Roll_CNY', ISNULL(SUM(rt.wRolling * cr.wFxRate), 0) 
+		FROM eRollTran rt 
+		INNER JOIN #sTmpGrpLevelList gl
+		ON rt.wAgentCodeIn = gl.wAgentCodeIn
+		INNER JOIN dbo.mSettlePeriod msp
+		ON msp.wPeriodCodeIn = rt.wPeriodCodeIn 
+		LEFT JOIN mCompany c
+		ON c.wCompNo = rt.wCompNo
+		LEFT JOIN mCage cg
+		ON cg.wCageCodeIn = rt.wCageCodeIn
+		LEFT JOIN #tmpCurrRate cr
+		ON rt.wCurrCode = cr.wCurrCode AND cr.wYearMth = @sCurYearMth
+		WHERE rt.wCurrCode = 'CNY' AND c.wLocationGrp = 'mac01'
+		AND (msp.wYear + msp.wMonth) = @sCurYearMth
+		GROUP BY gl.wLvlAgentCodeIn
+
+		--營運轉碼(萬)
+		INSERT INTO #Result
+		SELECT gl.wLvlAgentCodeIn, @sCurYearMth, 'Roll_Y', SUM((wMutiplyPercentage/100 * wRolling * cr.wFxRate))
+		FROM eOperateTranDtl od
+		INNER JOIN #sTmpGrpLevelList gl
+		ON od.wAgentCodeIn = gl.wAgentCodeIn 
+		INNER JOIN dbo.mSettlePeriod msp
+		ON msp.wPeriodCodeIn = od.wPeriodCodeIn 
+		LEFT JOIN #tmpCurrRate cr
+		ON od.wCustCurrCode = cr.wCurrCode AND cr.wYearMth = @sCurYearMth
+		WHERE (msp.wYear + msp.wMonth) = @sCurYearMth
+		GROUP BY gl.wLvlAgentCodeIn
+
+		--入場平均本金 
+		INSERT INTO #Result
+		SELECT gl.wLvlAgentCodeIn, @sCurYearMth, 'In_Amt', SUM(wRollingHKD) 
+		FROM eRollTranDtl rd
+		INNER JOIN #sTmpGrpLevelList gl
+		ON rd.wAgentCodeIn = gl.wAgentCodeIn 
+		WHERE rd.wSeqNo = 1 AND (rd.wYear + rd.wMonth) = @sCurYearMth
+		GROUP BY gl.wLvlAgentCodeIn
+
+		--入場次數
+		INSERT INTO #Result
+		SELECT gl.wLvlAgentCodeIn, @sCurYearMth, 'In_Count', COUNT(*) 
+		FROM eRollTranDtl rd
+		INNER JOIN #sTmpGrpLevelList gl
+		ON rd.wAgentCodeIn = gl.wAgentCodeIn 
+		WHERE rd.wSeqNo = 1 AND (rd.wYear + rd.wMonth) = @sCurYearMth
+		GROUP BY gl.wLvlAgentCodeIn
+		
+		--市場系數
+		INSERT INTO #Result
+		----Select * from #tmpShowYear left join
+		SELECT distinct '', @sCurYearMth, 'MD_Rate', 100
+		--FROM #sTmpGrpLevelList gl
+
+		---------------------------------------------------------------------------------------
+		SET @sCount = @sCount + 1
+	END
+
+	SELECT * FROM #Result ORDER BY wAgentCodeIn, wYearMth, wAmtType
+	
+------------------------------------------------------------------------------------------------
+	IF OBJECT_ID('tempdb..#sTmpAgentList') IS NOT NULL
+				DROP TABLE #sTmpAgentList
+	IF OBJECT_ID('tempdb..#sTmpGrpLevelList') IS NOT NULL
+				DROP TABLE #sTmpGrpLevelList
+	IF OBJECT_ID('tempdb..#tmpCurrRate') IS NOT NULL
+				DROP TABLE #tmpCurrRate
+	IF OBJECT_ID('tempdb..#tmpShowYear') IS NOT NULL
+				DROP TABLE #tmpShowYear		
+	IF OBJECT_ID('tempdb..#sTmpAgentType') IS NOT NULL
+				DROP TABLE #sTmpAgentType	
+	IF OBJECT_ID('tempdb..#Result') IS NOT NULL
+				DROP TABLE #Result	
+		
+
+END
