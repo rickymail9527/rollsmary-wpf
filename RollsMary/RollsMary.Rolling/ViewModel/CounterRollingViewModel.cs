@@ -164,7 +164,7 @@ namespace RollsMary.Rolling.ViewModel {
 
             isEnableChipCode = false;
             UcCompanyCurrVM.IsCurrCodeEnabled = false;
-            
+
             VisPlayType = isAllSelectRollModeComp ? Visibility.Visible : Visibility.Collapsed;
 
             switch (LoginInfo.wCompNo) {
@@ -2534,7 +2534,7 @@ namespace RollsMary.Rolling.ViewModel {
                         CallFlow();
 
                         SaveStatus = "Success";
-                        SetQuickTranRequest();
+                        //  SetQuickTranRequest();
 
                         if (_rtn.wAgentMsg != "" && _rtn.wAgentMsg != "OK") {
                             ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rtn.wAgentMsg);

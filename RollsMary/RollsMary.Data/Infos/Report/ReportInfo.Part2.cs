@@ -405,7 +405,7 @@ namespace RollsMary.Data.Infos {
 
         //GetRptMarkerResult
         public List<GetRptMarkerResult> GetMarkerReport(string pAgentCodeIn, string pIOUType, string pTranType, string pShowSubLevel, string pCompNo, string pCageCodeIn, string pRefNo, DateTime? pDate,
-                                     string pShift, string pLineGrp, string pShowLevel, string pShowOverDueOnly, string pShowLineGrp, string pIncludeOthLineGrp, int? pOverDueDays, string pType, string pIOUSource, string pLang = "zh-TW", string pIncludeInactiveAccount="N") {
+                                     string pShift, string pLineGrp, string pShowLevel, string pShowOverDueOnly, string pShowLineGrp, string pIncludeOthLineGrp, int? pOverDueDays, string pType, string pIOUSource, string pLang = "zh-TW", string pIncludeInactiveAccount = "N") {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
@@ -993,7 +993,7 @@ namespace RollsMary.Data.Infos {
         public List<GetRptMDWinLossMthDtlResult> GetRptMDWinLossMthDtl(string pAgentCodeIn, string pShowSubLevel, string pLocation) {
             try {
                 List<GetRptMDWinLossMthDtlResult> _return = null;
-                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                using (ReportDataContext _dc = new ReportDataContext(SUNERPconnectionString_rpt)) {
                     _return = _dc.GetRptMDWinLossMthDtl(pAgentCodeIn, pShowSubLevel, pLocation).ToList();
                 }
                 return _return;
@@ -1380,7 +1380,7 @@ namespace RollsMary.Data.Infos {
         public List<GetIOUNewCreditDayUpdateHistoryResult> GetIOUNewCreditDayUpdateHistory(string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pDirectCreditAcc, string pChangedPromoDay) {
             try {
                 List<GetIOUNewCreditDayUpdateHistoryResult> _return = null;
-                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                using (ReportDataContext _db = new ReportDataContext(SUNERPconnectionString_rpt)) {
                     _return = _db.GetIOUNewCreditDayUpdateHistory(pAgentCodeIn, pFDate, pTDate, pDirectCreditAcc, pChangedPromoDay).ToList();
                 }
                 return _return;
@@ -2227,7 +2227,7 @@ namespace RollsMary.Data.Infos {
         public List<GetRptMDV4CheckInInfoResult> GetRptMDV4CheckInInfo(string pAgentCodeIn) {
             List<GetRptMDV4CheckInInfoResult> _rtnList = new List<GetRptMDV4CheckInInfoResult>();
             try {
-                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                using (ReportDataContext _dc = new ReportDataContext(SUNERPconnectionString_rpt)) {
                     _rtnList = _dc.GetRptMDV4CheckInInfo(pAgentCodeIn).ToList();
                 }
             } catch (Exception _ex) {

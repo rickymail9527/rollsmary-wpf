@@ -26,6 +26,7 @@ namespace RollsMary.Queue.Infos {
             public string wUpBody { get; set; }
         }
 
+        private string SUNERPconnectionString = string.Empty;
         private string connectionString = string.Empty;
         private string syncConnectionString = string.Empty;
         private string crmConnectionString = string.Empty;
@@ -48,6 +49,9 @@ namespace RollsMary.Queue.Infos {
                 }
                 if (string.IsNullOrEmpty(operateconnectionString)) {
                     operateconnectionString = RollsMary.Queue.Properties.Settings.Default.RollsMary_OperateConnectionString;
+                }
+                if (string.IsNullOrEmpty(SUNERPconnectionString)) {
+                    SUNERPconnectionString = RollsMary.Queue.Properties.Settings.Default.SUNERPConnectionString;
                 }
             } catch {
             }
@@ -3694,7 +3698,7 @@ namespace RollsMary.Queue.Infos {
             List<GetSMSBirthdayReminderResult> _rtn = new List<GetSMSBirthdayReminderResult>();
 
             try {
-                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(SUNERPconnectionString)) {
                     _rtn = _dc.GetSMSBirthdayReminder(pDateTime, pDaysBeforeBD).ToList();
                 }
             } catch (Exception _ex) {

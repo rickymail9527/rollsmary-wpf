@@ -34,6 +34,7 @@ namespace RollsMary.Data.Infos.WebApi {
         private string connectionString_api = RollsMary.Data.Properties.Settings.Default.RollsMaryApiConnectionString;
         private string CRMConnectionString = RollsMary.Data.Properties.Settings.Default.CRMConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
+
         private string connectionString_sunerp_api = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
 
         private string UOApiAddress() {
@@ -1944,7 +1945,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<GetTableResult> GetTable(GetTableRt pRt, ref string pMsg) {
             var _rtnList = new List<GetTableResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetTable(pRt.pCompNo, string.Empty, pRt.pTableCName, pRt.pRoomCName, pRt.pStatus, pRt.pPageSize, pRt.pPageNumber).ToList();
                     pMsg = "OK";
@@ -9025,7 +9026,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<GetVLineAgentSceneResult> GetVLineAgentScene(GetVLineAgentSceneRt pRt, ref string pMsg) {
             List<GetVLineAgentSceneResult> _rtnList = new List<GetVLineAgentSceneResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetVLineAgentScene(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pAgentName, pRt.pFromDate, pRt.pToDate, pRt.pYearMonth, pRt.pCompNo).ToList();
                     pMsg = "OK";

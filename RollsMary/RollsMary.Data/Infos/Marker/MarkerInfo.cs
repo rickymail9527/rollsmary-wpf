@@ -15,6 +15,8 @@ using System.Xml.Linq;
 namespace RollsMary.Data.Infos.Marker {
     public class MarkerInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string SUNERPconnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+
         public List<GetAgentCreditResult> GetAgentCredit(GetAgentCreditRt pRt, ref string pMsg) {
             List<GetAgentCreditResult> _rtnList = null;
             try {
@@ -733,7 +735,7 @@ namespace RollsMary.Data.Infos.Marker {
         public int GetCustWinLossTranOnBoard(GetCustWinLossTranOnBoardRt pRt, ref string pMsg) {
             int? _rtn = 0;
             try {
-                using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
+                using (MarkerDataContext _dc = new MarkerDataContext(SUNERPconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtn = _dc.GetCustWinLossTranOnBoard(pRt.bCageCodeIn, pRt.pAgentCodeIn, pRt.pLineGrp, ref _rtn, ref pMsg);
                 }

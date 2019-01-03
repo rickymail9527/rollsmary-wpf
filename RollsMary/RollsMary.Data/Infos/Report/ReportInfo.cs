@@ -18,6 +18,9 @@ namespace RollsMary.Data.Infos {
     public partial class ReportInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private string SUNERPconnectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string SUNERPconnectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+
         private NameValueCollection __valCollect;
         private string __reportName;
         private byte[] __streamArr = new byte[0];

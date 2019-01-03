@@ -1856,10 +1856,10 @@ namespace RollsMary.Place.ViewModel {
                     }
 
                     if ((CustWinLossData.wStatus == 'C' || pSPActionType != 'D') && IsCalAgentTypeV2 == "Y")
-                        UpdateAgentTypeRatio();
-                    SetQuickTranRequest(pSPActionType);
-                    //Run_CloseCommand();
-                    Run_CloseCommand(PopupResultType.Success);
+                        //      UpdateAgentTypeRatio();
+                        //   SetQuickTranRequest(pSPActionType);
+                        //Run_CloseCommand();
+                        Run_CloseCommand(PopupResultType.Success);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
                 }

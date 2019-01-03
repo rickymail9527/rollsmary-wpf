@@ -26,8 +26,11 @@ namespace RollsMary.Data.Infos.Agent {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private string connectionString_CreditSummary = RollsMary.Data.Properties.Settings.Default.RollsMaryCreditSummaryConnectionString;
+        private string SUNERPconnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
         private string connectionString_sunerp = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+
+
 
         public List<GetAgentSummary_PermitResult> GetAgentSummary_Permit(GetAgentSummary_PermitRt pRt, ref string pMsg) {
             List<GetAgentSummary_PermitResult> _rtn = null;
@@ -4408,7 +4411,7 @@ namespace RollsMary.Data.Infos.Agent {
         public List<GetCustWinLossTranLogResult> GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt) {
             List<GetCustWinLossTranLogResult> _result = null;
             try {
-                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _result = _dc.GetCustWinLossTranLog(pRt.pCustWinLossTranRID).ToList();
                 }
@@ -4888,7 +4891,6 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
-
         public List<GetRemittanceLabelResult> GetRemittanceLabel(RequestModels.GetByAgentCodeIn pRt, ref string pMsg) {
             List<GetRemittanceLabelResult> _rtnList = null;
             try {
