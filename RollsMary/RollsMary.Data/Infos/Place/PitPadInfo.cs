@@ -1041,7 +1041,7 @@ namespace RollsMary.Data.Infos.Place {
                         case "SUNCRM_GetAgentSchedule":
 
                             using (Place_PitPadDataContext _dc_sunapi = new Place_PitPadDataContext(SUNERPconnectionString)) {
-                                _rtnList.Schedule = _dc.SUNCRM_GetAgentScheduleByDate(param[0], DateTime.Parse(param[1]).AddDays(-3), DateTime.Parse(param[1]).AddDays(3), ref errCode, ref errMsg).ToList();
+                                _rtnList.Schedule = _dc_sunapi.SUNCRM_GetAgentScheduleByDate(param[0], DateTime.Parse(param[1]).AddDays(-3), DateTime.Parse(param[1]).AddDays(3), ref errCode, ref errMsg).ToList();
 
                                 _rtnList.AgentActivity = _dc_sunapi.SUNCRM_GetAgentActivityDate(param[0], DateTime.Parse(param[1]), ref errCode, ref errMsg).ToList();
                             }

@@ -1919,7 +1919,7 @@ namespace RollsMary.Data.Infos.Place {
                         case "SUNCRM_GetAgentLastActivity": //right也需要
 
                             using (Place_CRMDataContext _dc_sunerp = new Place_CRMDataContext(SUNERPconnectionString)) {
-                                _rtnList.LastActivity = _dc.SUNCRM_GetAgentLastActivity(param[0]).ToList();
+                                _rtnList.LastActivity = _dc_sunerp.SUNCRM_GetAgentLastActivity(param[0]).ToList();
 
                             }
                             break;
