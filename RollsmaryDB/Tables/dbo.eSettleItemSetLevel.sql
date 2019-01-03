@@ -1,0 +1,23 @@
+CREATE TABLE [dbo].[eSettleItemSetLevel]
+(
+[RowID] [bigint] NOT NULL,
+[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wLvlAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wAgentLevel] [int] NOT NULL,
+[wType] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wEffectYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wExpireYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wIsShareGrp] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wShareLevel] [int] NULL
+) ON [PRIMARY]
+WITH
+(
+DATA_COMPRESSION = PAGE
+)
+GO
+ALTER TABLE [dbo].[eSettleItemSetLevel] ADD CONSTRAINT [eSettleItemSetLevel_pk] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [PI_eSettleItemSetLevel01] ON [dbo].[eSettleItemSetLevel] ([wAgentCodeIn], [wLvlAgentCodeIn], [wEffectYearMth]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [PI_eSettleItemSetLevel02] ON [dbo].[eSettleItemSetLevel] ([wLvlAgentCodeIn], [wAgentCodeIn], [wEffectYearMth]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+GO

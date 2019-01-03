@@ -1,0 +1,40 @@
+CREATE TABLE [dbo].[eFBPlayTran]
+(
+[RowID] [bigint] NOT NULL IDENTITY(1, 1),
+[wCompNo] [int] NOT NULL,
+[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eFBPlayTr__wCurD__4EB3945D] DEFAULT ([dbo].[fnUTC8Now]()),
+[wDate] [datetime2] NOT NULL,
+[wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wPeriodCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wRefNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wSPIOURefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wCustomerRID] [bigint] NULL,
+[wCustCName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eFBPlayTr__wCust__6EAB62A3] DEFAULT (''),
+[wFBPlayType] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eFBPlayTr__wStat__27A7E190] DEFAULT ('O'),
+[wStatusSMS] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eFBPlayTr__wStat__289C05C9] DEFAULT (''),
+[wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wCapital] [numeric] (18, 4) NULL,
+[wRolling] [numeric] (18, 4) NULL,
+[wWinLoss] [numeric] (18, 4) NULL,
+[wStartDate] [date] NULL,
+[wEndDate] [date] NULL,
+[wLastSeqNo] [int] NULL,
+[wUpdBy] [bigint] NOT NULL,
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eFBPlayTr__wUpdD__4FA7B896] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCountryCode] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wCustExtID] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eFBPlayTran_wCustExtID] DEFAULT (''),
+[wCustExtName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eFBPlayTran_wCustExtName] DEFAULT (''),
+[wCompCommRate] [numeric] (18, 4) NULL CONSTRAINT [DF_eFBPlayTran_wCompCommRate] DEFAULT ((0)),
+[wCompDrinkRate] [numeric] (18, 4) NULL CONSTRAINT [DF_eFBPlayTran_wCompDrinkCommRate] DEFAULT ((0)),
+[wCompDiscountRebateRate] [numeric] (18, 4) NULL CONSTRAINT [DF_eFBPlayTran_wCompDiscountRebate] DEFAULT ((0)),
+[wCapLimit] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eFBPlayTran_wCapLimit] DEFAULT ('N'),
+[wGuarantor] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wExchangeStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wCapLimitAmt] [numeric] (18, 4) NULL CONSTRAINT [DF_eFBPlayTran_wCapLimitAmt] DEFAULT ((0))
+) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[eFBPlayTran] ADD CONSTRAINT [PK_eFBPlayTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+GO

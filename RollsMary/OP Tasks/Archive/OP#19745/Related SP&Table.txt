@@ -1,0 +1,99 @@
+﻿1.[RollsMary].[dbo].[eIVRActionVerifyRequest]
+2.[RollsMary].[dbo].[eIVRActionVerifyRequestDtl]
+3.[RollsMary].[spq].[GetIVRActionVerifyRequestDtl]
+4.[RollsMary].[spa].[SetIVRActionVerifyRequest]
+5.[RollsMary].[spa].[SetIVRActionVerifyRequestDtl]
+6.[RollsMary].[spa].[SetProcessIVRActionVerifyRequest]
+7.[RollsMary].[spq].[GetCiscoActionHistoryDtl_Enquiry]
+8.[RollsMary].[spq].[GetIVRActionVerifyRequestDtl_Enquiry]
+9.[RollsMary].[apiSet].[SUN_SetActionVerify]
+10.[RollsMary].[spq].[GetIVRActionVerifyRequestByRowID]
+
+11.insert data into mFunction 
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mFunction WHERE wFunctionCd = 'IVRACTIONVERIFYREQUEST')
+BEGIN
+	INSERT INTO RollsMary.dbo.mFunction (wFunctionCd, wParentCd, wNamespace, wActionType, wStatus, wDllName, wSort, wChkStaffCard, wChkActionCode, wChkAuthStaffCard,
+							wChkAuthActionCode, wChkIVR, wIsKeepLog, wReqAgentLock, wDesc)
+	VALUES  ('IVRACTIONVERIFYREQUEST', -- wFunctionCd - varchar(40)
+			 'IVR', -- wParentCd - varchar(40)
+			 'RollsMary.Base.View.Popup.PopupIVRActionVerifyRequestView', -- wNamespace - varchar(100)
+			 'SUBMIT', -- wActionType - varchar(15)
+			 'A', -- wStatus - char(1)
+			 'RollsMary.Base.dll', -- wDllName - varchar(30)
+			 1, -- wSort - int
+			 'Y', -- wChkStaffCard - char(1)
+			 'N', -- wChkActionCode - char(1)
+			 'N', -- wChkAuthStaffCard - char(1)
+			 'N', -- wChkAuthActionCode - char(1)
+			 'N', -- wChkIVR - char(1)
+			 'N', -- wIsKeepLog - char(1)
+			 'N', -- wReqAgentLock - char(1)
+			 NULL  -- wDesc - nvarchar(50)
+			 )
+END
+
+12.insert data into mSysTable 
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_USE_IVR_ACTIONVERIFYREQUEST')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('IS_USE_IVR_ACTIONVERIFYREQUEST', -- wItemCode - varchar(50)
+			 N'IVR ActionVerifyRequest on/off', -- wDesc - nvarchar(100)
+			 N'N', -- wValue - nvarchar(3000)
+			 'SYS', -- wType - varchar(10)
+			 0, -- wCompNo - int
+			 0, -- wIsEditByUser - smallint
+			 ''  -- wLocationGrp - varchar(15)
+			 )
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IVR_VERIFY_TO_PLAY_ACTION_URL')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('IVR_VERIFY_TO_PLAY_ACTION_URL', -- wItemCode - varchar(50)
+			 N'IVR ACTION Set Play Actions URL(SC_APISpecification 3.10 Set Play Actions)', -- wDesc - nvarchar(100)
+			 N'http://10.201.102.70:8888/setplayactions/notify', -- wValue - nvarchar(3000)
+			 'SYS', -- wType - varchar(10)
+			 0, -- wCompNo - int
+			 0, -- wIsEditByUser - smallint
+			 ''  -- wLocationGrp - varchar(15)
+			 )
+END
+
+13.insert data into mUniTest
+IF NOT EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'GetIVRActionVerifyRequestDtl')
+BEGIN
+	INSERT INTO util.mUnitTest (wNamespace, wModule, wVersion, wFunctionName, wInputJson, wResultJson, wMaxSec, wIsCoreCase, wResultCode, wStatus, wType, wSeq, wDesc)
+	VALUES  ('', -- wNamespace - varchar(50)
+	         'IVR', -- wModule - varchar(200)
+	         '', -- wVersion - varchar(50)
+	         N'GetIVRActionVerifyRequestDtl', -- wFunctionName - nvarchar(100)
+	         N'{"pRowID":-1,"pIVRActionVerifyRequestRid":10000000010001}', -- wInputJson - nvarchar(max)
+	         N'', -- wResultJson - nvarchar(max)
+	         2, -- wMaxSec - int
+	         'N', -- wIsCoreCase - char(1)
+	         '0', -- wResultCode - varchar(10)
+	         'A', -- wStatus - char(1)
+	         '', -- wType - varchar(50)
+	         0, -- wSeq - int
+	         N''  -- wDesc - nvarchar(200)
+	         )
+END
+
+IF NOT EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'GetIVRActionVerifyRequestByRowID')
+BEGIN
+	INSERT INTO util.mUnitTest (wNamespace, wModule, wVersion, wFunctionName, wInputJson, wResultJson, wMaxSec, wIsCoreCase, wResultCode, wStatus, wType, wSeq, wDesc)
+	VALUES  ('', -- wNamespace - varchar(50)
+	         'IVR', -- wModule - varchar(200)
+	         '', -- wVersion - varchar(50)
+	         N'GetIVRActionVerifyRequestByRowID', -- wFunctionName - nvarchar(100)
+	         N'{"RowID":"10000000010001"}', -- wInputJson - nvarchar(max)
+	         N'', -- wResultJson - nvarchar(max)
+	         2, -- wMaxSec - int
+	         'N', -- wIsCoreCase - char(1)
+	         '0', -- wResultCode - varchar(10)
+	         'A', -- wStatus - char(1)
+	         '', -- wType - varchar(50)
+	         0, -- wSeq - int
+	         N''  -- wDesc - nvarchar(200)
+	         )
+END
