@@ -1,0 +1,471 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [util].[spaCreateSystemConfig] (
+	/*
+		exec [util].[spaCreateSystemConfig] 'GEN_CURR_LIST'
+		exec [util].[spaCreateSystemConfig] 'CHECK_ROLLTRAN_FXRATE'
+		exec [util].[spaCreateSystemConfig] 'GEN_COMP_ACC'
+		exec [util].[spaCreateSystemConfig] 'GEN_SPECAPP_M_ACC'
+	*/
+	@pType VARCHAR(50) -- 'GEN_CURR_LIST'				-- 'GEN_SPECAPP_M_ACC'(要在Sp Daily Call 加上新增的類型(自動生成) OP#16359 [好e投] 設定好E投 [特批M戶口]  20180206) 
+	)
+AS
+BEGIN
+	SET NOCOUNT ON;
+
+	BEGIN TRY
+		DECLARE @sBeginTranCount INT = 0
+
+		SET @sBeginTranCount = @@trancount;
+
+		IF @sBeginTranCount = 0
+		BEGIN
+			BEGIN TRAN
+		END
+
+		DECLARE @sRecCount INT = 0,
+			@sRuningIndex INT = 1,
+			@sRowID BIGINT = 0
+
+		DECLARE @sYearMth VARCHAR(6)
+		DECLARE @sPrevYearMth VARCHAR(6)
+		DECLARE @sCurDate DATE
+		
+		IF @pType = 'GEN_SPECAPP_M_ACC' OR @pType = 'GEN_COMP_ACC' BEGIN	-- 'GEN_SPECAPP_M_ACC'(要在Sp Daily Call 加上新增的類型(自動生成) OP#16359 [好e投] 設定好E投 [特批M戶口]  20180206) 
+			CREATE TABLE #sDataSet (
+					wRowNum BIGINT,
+					RowID BIGINT,
+					wType VARCHAR(30),
+					wValue NVARCHAR(30),
+					wYearMth VARCHAR(6),
+					wUpdBy BIGINT,
+					wRemark NVARCHAR(200)
+			)
+		END
+
+		SET @sCurDate = GETDATE()
+
+
+		IF (@pType = 'GEN_CURR_LIST')
+		BEGIN
+			DECLARE @sCurrCode VARCHAR(3)
+			DECLARE @sToCurrCode VARCHAR(3)
+			DECLARE @count INT
+			DECLARE @rowId BIGINT
+			DECLARE @CurrperiodCombo TABLE (
+				wCurrCode VARCHAR(3),
+				wToCurrCode VARCHAR(3)
+				)
+			DECLARE @YearMthMissingCombo TABLE (
+				wCurrCode VARCHAR(3),
+				wToCurrCode VARCHAR(3)
+				)
+			DECLARE @DateMissingCombo TABLE (
+				wCurrCode VARCHAR(3),
+				wToCurrCode VARCHAR(3)
+				)
+
+			INSERT INTO @CurrperiodCombo (
+				wCurrCode,
+				wToCurrCode
+				)
+			SELECT mcp.wCurrCode,
+				mcp.wToCurrCode
+			FROM dbo.mCurrencyPeriod mcp
+			GROUP BY mcp.wCurrCode,
+				mcp.wToCurrCode
+
+			------------------------------------------------------------------------------------------	
+			-- Check YearMth mCurrencyPeriod and auto gen 
+			Select 
+    			@sYearMth = wYear + wMonth
+			From 
+				mSettlePeriod 
+			Where 
+				wCompNo= 10 And @sCurDate Between wStartDate And wEndDate
+
+			;WITH cteCurrYearMthCombo
+			AS (
+				SELECT *
+				FROM dbo.mCurrencyPeriod mcp
+				WHERE mcp.wYearMth = @sYearMth
+					AND wType = 'MONTH'
+				),
+			cteMissingCombo
+			AS (
+				SELECT ccc.wCurrCode,
+					ccc.wToCurrCode
+				FROM @CurrperiodCombo AS ccc
+				LEFT JOIN cteCurrYearMthCombo AS ccymc
+					ON ccc.wCurrCode = ccymc.wCurrCode
+						AND ccc.wToCurrCode = ccymc.wToCurrCode
+				WHERE ccymc.RowID IS NULL
+				)
+			INSERT INTO @YearMthMissingCombo (wCurrCode, wToCurrCode)
+			SELECT wCurrCode, wToCurrCode
+			FROM cteMissingCombo
+			
+			DECLARE @merge_cursor CURSOR
+
+			SELECT @count = count(*) FROM @YearMthMissingCombo
+
+			IF (@count > 0)
+			BEGIN 
+				SET @merge_cursor = CURSOR FAST_FORWARD FOR SELECT mc.wCurrCode, mc.wToCurrCode FROM @YearMthMissingCombo mc
+				
+				OPEN @merge_cursor
+				
+				FETCH NEXT FROM @merge_cursor INTO @sCurrCode, @sToCurrCode
+				
+				WHILE @@FETCH_STATUS = 0
+				BEGIN
+				    EXEC spaGetRowID 10, 'mCurrencyPeriod', 1, @rowId OUTPUT
+					
+					INSERT INTO dbo.mCurrencyPeriod
+					(
+					    RowID,
+					    wCompNo,
+					    wCageCodeIn,
+					    wCurrCode,
+					    wPeriodCodeIn,
+					    wFxRate,
+					    wFxRateDivide,
+					    wToCurrCode,
+					    wYearMth,
+					    wUpdBy,
+					    wUpdDt,
+						wDate,
+						wType
+					)
+					SELECT TOP 1 @rowId,
+					    wCompNo,
+					    wCageCodeIn,
+					    wCurrCode,
+					    wPeriodCodeIn,
+					    wFxRate,
+					    wFxRateDivide,
+					    wToCurrCode,
+					    @sYearMth,
+					    1000000000,
+					    GETDATE(),
+						null,
+						'MONTH'
+					FROM dbo.mCurrencyPeriod mcp
+					WHERE mcp.wCurrCode = @sCurrCode AND mcp.wToCurrCode = @sToCurrCode AND mcp.wYearMth < @sYearMth AND wType = 'MONTH'
+					ORDER BY mcp.wYearMth DESC
+
+					FETCH NEXT FROM @merge_cursor INTO @sCurrCode, @sToCurrCode
+				END
+				
+				CLOSE @merge_cursor 
+				DEALLOCATE @merge_cursor 
+			END 
+			------------------------------------------------------------------------------------------	
+			-- Check Date mCurrencyPeriod and auto gen 
+			;WITH cteCurrDateCombo
+			AS (
+				SELECT *
+				FROM dbo.mCurrencyPeriod mcp
+				WHERE mcp.wDate = @sCurDate
+					AND wType = 'DATE'
+				),
+			cteMissingCombo
+			AS (
+				SELECT ccc.wCurrCode,
+					ccc.wToCurrCode
+				FROM @CurrperiodCombo AS ccc
+				LEFT JOIN cteCurrDateCombo AS ccymc
+					ON ccc.wCurrCode = ccymc.wCurrCode
+						AND ccc.wToCurrCode = ccymc.wToCurrCode
+				WHERE ccymc.RowID IS NULL
+				)
+			INSERT INTO @DateMissingCombo (wCurrCode, wToCurrCode)
+			SELECT wCurrCode, wToCurrCode
+			FROM cteMissingCombo
+			
+			SELECT @count = count(*) FROM @DateMissingCombo
+
+			IF (@count > 0)
+			BEGIN 
+				SET @merge_cursor = CURSOR FAST_FORWARD FOR SELECT mc.wCurrCode, mc.wToCurrCode FROM @DateMissingCombo mc
+				
+				OPEN @merge_cursor
+				
+				FETCH NEXT FROM @merge_cursor INTO @sCurrCode, @sToCurrCode
+				
+				WHILE @@FETCH_STATUS = 0
+				BEGIN
+				    EXEC spaGetRowID 10, 'mCurrencyPeriod', 1, @rowId OUTPUT
+					
+					INSERT INTO dbo.mCurrencyPeriod
+					(
+					    RowID,
+					    wCompNo,
+					    wCageCodeIn,
+					    wCurrCode,
+					    wPeriodCodeIn,
+					    wFxRate,
+					    wFxRateDivide,
+					    wToCurrCode,
+					    wYearMth,
+					    wUpdBy,
+					    wUpdDt,
+						wDate,
+						wType
+					)
+					SELECT TOP 1 @rowId,
+					    wCompNo,
+					    wCageCodeIn,
+					    wCurrCode,
+					    wPeriodCodeIn,
+					    wFxRate,
+					    wFxRateDivide,
+					    wToCurrCode,
+					    NULL,
+					    1000000000,
+					    GETDATE(),
+						@sCurDate,
+						'DATE'
+					FROM dbo.mCurrencyPeriod mcp
+					WHERE mcp.wCurrCode = @sCurrCode AND mcp.wToCurrCode = @sToCurrCode AND mcp.wDate < @sCurDate AND wType = 'DATE'
+					ORDER BY mcp.wDate DESC
+
+					FETCH NEXT FROM @merge_cursor INTO @sCurrCode, @sToCurrCode
+				END
+				
+				CLOSE @merge_cursor 
+				DEALLOCATE @merge_cursor 
+			END 
+		END
+
+		IF (@pType = 'CHECK_ROLLTRAN_FXRATE')
+		BEGIN
+			DECLARE @sRecCnt int
+
+			Select 
+    			@sYearMth = wYear + wMonth
+			From 
+				mSettlePeriod 
+			Where 
+				wCompNo= 10 And @sCurDate Between wStartDate And wEndDate
+			
+			SELECT @sRecCnt = COUNT(1)
+			--,(ertd.wFxRate - mcp.wFxRate) AS wDiff,  ertd.wFxRate, mcp.wFxRate
+			FROM dbo.eRollTran ert
+			INNER JOIN dbo.eRollTranDtl ertd
+				ON ertd.wTranNo = ert.wTranNo
+			LEFT JOIN dbo.mCurrencyPeriod mcp
+				ON ertd.wCurrCode = mcp.wCurrCode
+					AND mcp.wToCurrCode = 'HKD'
+					AND mcp.wType = 'MONTH'
+					AND mcp.wYearMth = @sYearMth
+			WHERE ertd.wYear + ertd.wMonth = @sYearMth
+			AND ertd.wFxRate <> mcp.wFxRate
+
+			IF (@sRecCnt > 0)
+			BEGIN
+				DECLARE @sRecipients VARCHAR(MAX) = ''
+				DECLARE @sSubject NVARCHAR(100)
+				DECLARE @sMessage NVARCHAR(MAX)
+				BEGIN TRY
+					SELECT @sRecipients = 'rollex.support@acsdev.net'
+					IF @sRecipients != '' BEGIN
+						Set @sSubject = N'轉碼滙率問題'
+						Set @sMessage = N'有問題記錄數為: ' + CAST(@sRecCnt AS nvarchar(100))
+				                
+						EXEC msdb.dbo.sp_send_dbmail 'SUNCITY', @recipients=@sRecipients,
+							@subject = @sSubject,
+							@body = @sMessage,
+							@body_format = 'TEXT';
+					END
+				END TRY
+				BEGIN CATCH    
+				END CATCH
+			END
+		END
+
+		IF (@pType = 'GEN_COMP_ACC')
+		BEGIN
+			
+			-- 'GEN_SPECAPP_M_ACC'(要在Sp Daily Call 加上新增的類型(自動生成) OP#16359 [好e投] 設定好E投 [特批M戶口]  20180206) 
+			--CREATE TABLE #sDataSet (
+			--	wRowNum BIGINT,
+			--	RowID BIGINT,
+			--	wType VARCHAR(30),
+			--	wValue NVARCHAR(30),
+			--	wYearMth VARCHAR(6),
+			--	wUpdBy BIGINT,
+			--	wRemark NVARCHAR(200)
+			--)
+
+			SELECT @sYearMth = wYear + wMonth
+			FROM mSettlePeriod
+			WHERE wCompNo = 10
+				AND @sCurDate BETWEEN wStartDate AND wEndDate
+
+			IF (SELECT COUNT(1) FROM dbo.mAgentCategory mac WHERE mac.wType = 'COMP_ACC' AND mac.wYearMth = @sYearMth) = 0
+			BEGIN
+				SELECT TOP 1 @sPrevYearMth = mac.wYearMth
+				FROM dbo.mAgentCategory mac
+				WHERE mac.wType = 'COMP_ACC'
+					AND mac.wYearMth < @sYearMth
+				ORDER BY mac.wYearMth DESC
+				
+				INSERT INTO #sDataSet
+				        ( wRowNum ,
+				          RowID ,
+				          wType ,
+				          wValue ,
+				          wYearMth ,
+				          wUpdBy ,
+						  wRemark
+				        )
+				SELECT ROW_NUMBER() OVER ( ORDER BY RowID ),
+					   mac.RowID ,
+                       mac.wType ,
+                       mac.wValue ,
+                       @sYearMth ,
+                       1000000000 ,
+					   mac.wRemark
+				FROM dbo.mAgentCategory mac
+				WHERE mac.wYearMth = @sPrevYearMth
+					AND mac.wType = 'COMP_ACC'
+
+				-- Set RowID by Sequence
+				UPDATE #sDataSet
+				SET RowID = 0;
+
+				SELECT @sRecCount = COUNT(*)
+				FROM #sDataSet
+
+				WHILE @sRuningIndex <= @sRecCount
+				BEGIN
+					EXEC spa.GetRowId 95, 'mAgentCategory', @sRowID OUTPUT
+
+					UPDATE #sDataSet
+					SET RowID = @sRowID
+					WHERE wRowNum = @sRuningIndex
+
+					SET @sRuningIndex = @sRuningIndex + 1;
+				END
+
+				INSERT INTO [dbo].[mAgentCategory] (
+					[RowID],
+					[wType],
+					[wValue],
+					[wYearMth],
+					[wUpdBy],
+					[wUpdDt],
+					[wRemark]
+					)
+				SELECT [RowID],
+					[wType],
+					[wValue],
+					[wYearMth],
+					[wUpdBy],
+					dbo.fnUTC8Now(),
+					[wRemark]
+				FROM #sDataSet
+
+			END
+			--
+		END
+        
+	-- (要在Sp Daily Call 加上新增的類型(自動生成) OP#16359 [好e投] 設定好E投 [特批M戶口]  20180206) 
+		IF (@pType = 'GEN_SPECAPP_M_ACC')
+		BEGIN	
+			SELECT @sYearMth = wYear + wMonth
+			FROM mSettlePeriod
+			WHERE wCompNo = 10
+				AND @sCurDate BETWEEN wStartDate AND wEndDate
+
+			IF (SELECT COUNT(1) FROM dbo.mAgentCategory mac WHERE mac.wType = 'SPECAPP_M_ACC' AND mac.wYearMth = @sYearMth) = 0
+			BEGIN
+				SELECT TOP 1 @sPrevYearMth = mac.wYearMth
+				FROM dbo.mAgentCategory mac
+				WHERE mac.wType = 'SPECAPP_M_ACC'
+					AND mac.wYearMth < @sYearMth
+				ORDER BY mac.wYearMth DESC
+				
+				INSERT INTO #sDataSet
+				        ( wRowNum ,
+				          RowID ,
+				          wType ,
+				          wValue ,
+				          wYearMth ,
+				          wUpdBy ,
+						  wRemark
+				        )
+				SELECT ROW_NUMBER() OVER ( ORDER BY RowID ),
+					   mac.RowID ,
+                       mac.wType ,
+                       mac.wValue ,
+                       @sYearMth ,
+                       1000000000 ,
+					   mac.wRemark
+				FROM dbo.mAgentCategory mac
+				WHERE mac.wYearMth = @sPrevYearMth
+					AND mac.wType = 'SPECAPP_M_ACC'
+
+				-- Set RowID by Sequence
+				UPDATE #sDataSet
+				SET RowID = 0;
+
+				SELECT @sRecCount = COUNT(*)
+				FROM #sDataSet
+
+				WHILE @sRuningIndex <= @sRecCount
+				BEGIN
+					EXEC spa.GetRowId 95, 'mAgentCategory', @sRowID OUTPUT
+
+					UPDATE #sDataSet
+					SET RowID = @sRowID
+					WHERE wRowNum = @sRuningIndex
+
+					SET @sRuningIndex = @sRuningIndex + 1;
+				END
+
+				INSERT INTO [dbo].[mAgentCategory] (
+					[RowID],
+					[wType],
+					[wValue],
+					[wYearMth],
+					[wUpdBy],
+					[wUpdDt],
+					[wRemark]
+					)
+				SELECT [RowID],
+					[wType],
+					[wValue],
+					[wYearMth],
+					[wUpdBy],
+					dbo.fnUTC8Now(),
+					[wRemark]
+				FROM #sDataSet
+
+			END
+			--
+		END
+
+		IF @sBeginTranCount = 0
+			AND @@trancount > 0
+		BEGIN
+			COMMIT
+		END
+
+		RETURN 0
+	END TRY
+
+	BEGIN CATCH
+		IF @@trancount <> 0
+			ROLLBACK TRAN
+
+		SELECT ERROR_MESSAGE()
+
+		RETURN - 1
+	END CATCH
+END
+
+GO

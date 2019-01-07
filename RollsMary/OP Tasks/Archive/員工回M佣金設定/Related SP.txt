@@ -1,0 +1,5 @@
+wFunctionCD: RETURNMCOMMISSIONSETTING_USR
+
+[spa].[SetReturnMCommSetUsr]
+[spq].[GetUsrFilter]
+[spq].[GetReturnMCommSetUsr]
