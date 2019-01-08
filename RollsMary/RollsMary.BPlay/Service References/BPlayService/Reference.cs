@@ -4283,6 +4283,9 @@ namespace RollsMary.BPlay.BPlayService {
         private System.Nullable<long> wAuthByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBPlayCashAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wBPlayTranRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4786,6 +4789,19 @@ namespace RollsMary.BPlay.BPlayService {
                 if ((this.wAuthByField.Equals(value) != true)) {
                     this.wAuthByField = value;
                     this.RaisePropertyChanged("wAuthBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBPlayCashAmt {
+            get {
+                return this.wBPlayCashAmtField;
+            }
+            set {
+                if ((this.wBPlayCashAmtField.Equals(value) != true)) {
+                    this.wBPlayCashAmtField = value;
+                    this.RaisePropertyChanged("wBPlayCashAmt");
                 }
             }
         }

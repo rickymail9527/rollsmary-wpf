@@ -14058,7 +14058,6 @@
       <Column Name="wAuthBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  
   <Function Name="spq.GetCustWinLossTranByComp" Method="GetCustWinLossTranByComp">
     <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />

@@ -202,6 +202,9 @@
     <None Include="Service References\BPlayService\BPlayService9.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\BPlayService\BPlayService91.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.CheckCanBPlayMaxRatioRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
