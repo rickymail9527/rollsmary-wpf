@@ -2,7 +2,6 @@
     x:Class="RollsMary.CreditControl.View.UserControls.CreditControlDtlView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:auc="clr-namespace:RollsMary.Agent.View.UserControls;assembly=RollsMary.Agent"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:baseRouted="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
@@ -774,7 +773,7 @@
                                                                 <StackPanel HorizontalAlignment="Left">
 
 
-                                                                    <auc:UcAgentFollowView DataContext="{Binding UcAgentFollowVM}" />
+                                                                    <ccctl:UcAgentFollowView DataContext="{Binding UcAgentFollowVM}" />
 
                                                                 </StackPanel>
                                                             </DataTemplate>
