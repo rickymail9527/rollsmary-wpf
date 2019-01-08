@@ -1353,7 +1353,7 @@ namespace RollsMary.BPlay.ViewModel {
             }
 
             if (BPlayTranRatioData != null && BPlayTranRatioData.Where(s => !string.IsNullOrEmpty(s.wAgentCodeIn) && s.wRatio > 0).Any()) {
-                bool _isCanBPlayMaxRatio = CheckCanBPlayMaxRatio(UcCompanyVM.wCompNo, BPlayTranDtlData.wCapitalType, BPlayTranRatioData.Where(s => !string.IsNullOrEmpty(s.wAgentCodeIn) && s.wRatio > 0).ToList());
+                bool _isCanBPlayMaxRatio = CheckCanBPlayMaxRatio(UcCompanyVM.wCompNo, BPlayTranDtlData.wCapitalType, BPlayTranDtlData.wCustType, BPlayTranDtlData.wPlayType, BPlayTranDtlData.wChipCode, BPlayTranDtlData.wCustCurrCode, BPlayTranRatioData.Where(s => !string.IsNullOrEmpty(s.wAgentCodeIn) && s.wRatio > 0).ToList());
                 if (_isCanBPlayMaxRatio == false) {
                     return false;
                 }
@@ -1910,17 +1910,23 @@ namespace RollsMary.BPlay.ViewModel {
             }
         }
 
-        private bool CheckCanBPlayMaxRatio(int pCompNo, string pCapitalType, List<GetBPlayTranAgentResult> pAgentRatioList) {
+        private bool CheckCanBPlayMaxRatio(int pCompNo, string pCapitalType, char? pCustType, string pPlayType, string pChipCode, string pCurrCode, List<GetBPlayTranAgentResult> pAgentRatioList) {
             bool _isCanBPlayMaxRatio = true;
             try {
                 List<CheckCanBPlayMaxRatioModel> _modelList = new List<CheckCanBPlayMaxRatioModel>();
                 if (pAgentRatioList != null && pAgentRatioList.Count > 0) {
                     pAgentRatioList.ForEach(s => _modelList.Add(new CheckCanBPlayMaxRatioModel() {
+                        CompNo = pCompNo,
+                        CapitalType = pCapitalType,
+                        CustType = pCustType,
+                        PlayType = pPlayType,
+                        ChipCode = pChipCode,
+                        CurrCode = pCurrCode,
                         AgentCodeIn = s.wAgentCodeIn,
                         Ratio = s.wRatio
                     }));
                 }
-                CheckCanBPlayMaxRatioRt _rt = new CheckCanBPlayMaxRatioRt() { pCompNo = pCompNo, pCapitalType = pCapitalType, pLst = _modelList.ToArray() };
+                CheckCanBPlayMaxRatioRt _rt = new CheckCanBPlayMaxRatioRt() { pLst = _modelList.ToArray() };
                 CheckCanBPlayMaxRatioRp _u = __repository.CheckCanBPlayMaxRatio(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {

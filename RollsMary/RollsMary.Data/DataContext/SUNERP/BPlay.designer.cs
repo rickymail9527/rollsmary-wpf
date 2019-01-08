@@ -87,9 +87,9 @@ namespace RollsMary.Data.DataContext.SUNERP.BPlaytContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.CheckCanBPlayMaxRatio")]
-		public ISingleResult<CheckCanBPlayMaxRatioResult> CheckCanBPlayMaxRatio([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pCapitalType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML)
+		public ISingleResult<CheckCanBPlayMaxRatioResult> CheckCanBPlayMaxRatio([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCapitalType, pXML);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML);
 			return ((ISingleResult<CheckCanBPlayMaxRatioResult>)(result.ReturnValue));
 		}
 	}

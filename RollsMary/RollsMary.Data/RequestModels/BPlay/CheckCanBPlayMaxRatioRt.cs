@@ -6,18 +6,29 @@ namespace RollsMary.Data.RequestModels.BPlay {
     [DataContract]
     public class CheckCanBPlayMaxRatioRt : BaseRt {
         [DataMember]
-        public int pCompNo { get; set; }
-
-        [DataMember]
-        public string pCapitalType { get; set; }
-
-        [DataMember]
         public List<CheckCanBPlayMaxRatioModel> pLst { get; set; }
 
     }
 
     [DataContract]
     public class CheckCanBPlayMaxRatioModel {
+        [DataMember]
+        public int CompNo { get; set; }
+
+        [DataMember]
+        public string CapitalType { get; set; }
+
+        [DataMember]
+        public char? CustType { get; set; }
+
+        [DataMember]
+        public string PlayType { get; set; }
+
+        [DataMember]
+        public string ChipCode { get; set; }
+
+        [DataMember]
+        public string CurrCode { get; set; }
 
         [DataMember]
         public string AgentCodeIn { get; set; }

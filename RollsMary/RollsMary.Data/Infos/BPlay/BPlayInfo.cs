@@ -562,7 +562,7 @@ namespace RollsMary.Data.Infos.BPlay {
                     string _pXMLStr = Transform.ToXML<CheckCanBPlayMaxRatioModel>(pRt.pLst).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
 
-                    _rtnList = _dc.CheckCanBPlayMaxRatio(pRt.pCompNo, pRt.pCapitalType, pXML).ToList();
+                    _rtnList = _dc.CheckCanBPlayMaxRatio(pXML).ToList();
                     pMsg = "OK";
                 }
 
