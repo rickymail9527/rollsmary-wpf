@@ -1,0 +1,97 @@
+1.[RollsMary].[spq].[GetIVRAuthPerson]
+2.insert data into mLookUp
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mLookUp WHERE wType = 'TIMEZONE')
+BEGIN
+	INSERT INTO RollsMary.dbo.mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
+	VALUES  ('TIMEZONE', -- wType - varchar(15)
+	         'macau', -- wCode - varchar(30)
+	         1, -- wSeqNo - smallint
+	         N'8', -- wTitle - nvarchar(50)
+	         N'°ÄéT…^•r-–|°Ë…^', -- wDescr - nvarchar(500)
+	         'Y', -- wActive - char(1)
+	         1, -- wUpdBy - bigint
+	         SYSDATETIME(), -- wUpdDt - datetime2
+	         N'', -- wUserLineGrp - nvarchar(10)
+	         NULL, -- wParentCode - varchar(15)
+	         'N', -- wCanEdit - char(1)
+	         'Y'  -- wCanSelect - char(1)
+	         ),
+			('TIMEZONE', -- wType - varchar(15)
+	         'philippines', -- wCode - varchar(30)
+	         2, -- wSeqNo - smallint
+	         N'8', -- wTitle - nvarchar(50)
+	         N'·ÆÂÉÙe…^•r-–|°Ë…^', -- wDescr - nvarchar(500)
+	         'Y', -- wActive - char(1)
+	         1, -- wUpdBy - bigint
+	         SYSDATETIME(), -- wUpdDt - datetime2
+	         N'', -- wUserLineGrp - nvarchar(10)
+	         NULL, -- wParentCode - varchar(15)
+	         'N', -- wCanEdit - char(1)
+	         'Y'  -- wCanSelect - char(1)
+	         ),
+			('TIMEZONE', -- wType - varchar(15)
+	         'korea', -- wCode - varchar(30)
+	         3, -- wSeqNo - smallint
+	         N'9', -- wTitle - nvarchar(50)
+	         N'ín‡ø…^•r-–|¾Å…^', -- wDescr - nvarchar(500)
+	         'Y', -- wActive - char(1)
+	         1, -- wUpdBy - bigint
+	         SYSDATETIME(), -- wUpdDt - datetime2
+	         N'', -- wUserLineGrp - nvarchar(10)
+	         NULL, -- wParentCode - varchar(15)
+	         'N', -- wCanEdit - char(1)
+	         'Y'  -- wCanSelect - char(1)
+	         ),
+			('TIMEZONE', -- wType - varchar(15)
+	         'australia', -- wCode - varchar(30)
+	         4, -- wSeqNo - smallint
+	         N'10', -- wTitle - nvarchar(50)
+	         N'°ÄÖÞ…^•r-–|Ê®…^', -- wDescr - nvarchar(500)
+	         'Y', -- wActive - char(1)
+	         1, -- wUpdBy - bigint
+	         SYSDATETIME(), -- wUpdDt - datetime2
+	         N'', -- wUserLineGrp - nvarchar(10)
+	         NULL, -- wParentCode - varchar(15)
+	         'N', -- wCanEdit - char(1)
+	         'Y'  -- wCanSelect - char(1)
+	         ),
+			('TIMEZONE', -- wType - varchar(15)
+	         'australia_hkd', -- wCode - varchar(30)
+	         5, -- wSeqNo - smallint
+	         N'10', -- wTitle - nvarchar(50)
+	         N'°ÄÖÞHKD…^•r-–|Ê®…^', -- wDescr - nvarchar(500)
+	         'Y', -- wActive - char(1)
+	         1, -- wUpdBy - bigint
+	         SYSDATETIME(), -- wUpdDt - datetime2
+	         N'', -- wUserLineGrp - nvarchar(10)
+	         NULL, -- wParentCode - varchar(15)
+	         'N', -- wCanEdit - char(1)
+	         'Y'  -- wCanSelect - char(1)
+	         ),
+			('TIMEZONE', -- wType - varchar(15)
+	         'cambodia', -- wCode - varchar(30)
+	         6, -- wSeqNo - smallint
+	         N'7', -- wTitle - nvarchar(50)
+	         N'¼íÆÒÕ¯…^•r-–|Æß…^', -- wDescr - nvarchar(500)
+	         'Y', -- wActive - char(1)
+	         1, -- wUpdBy - bigint
+	         SYSDATETIME(), -- wUpdDt - datetime2
+	         N'', -- wUserLineGrp - nvarchar(10)
+	         NULL, -- wParentCode - varchar(15)
+	         'N', -- wCanEdit - char(1)
+	         'Y'  -- wCanSelect - char(1)
+	         ),
+			('TIMEZONE', -- wType - varchar(15)
+	         'vietnam', -- wCode - varchar(30)
+	         7, -- wSeqNo - smallint
+	         N'7', -- wTitle - nvarchar(50)
+	         N'Ô½ÄÏ…^•r-–|Æß…^', -- wDescr - nvarchar(500)
+	         'Y', -- wActive - char(1)
+	         1, -- wUpdBy - bigint
+	         SYSDATETIME(), -- wUpdDt - datetime2
+	         N'', -- wUserLineGrp - nvarchar(10)
+	         NULL, -- wParentCode - varchar(15)
+	         'N', -- wCanEdit - char(1)
+	         'Y'  -- wCanSelect - char(1)
+	         )
+END

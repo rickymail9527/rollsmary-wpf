@@ -1,0 +1,11 @@
+﻿using RollsMary.Share.Models;
+
+namespace RollsMary.Base.Model.Flow {
+    public class FlowSCMv3TelbApprovalModel : ModelBase {
+        public long RowID { get; set; }
+        public string CustCName { get; set; }
+        public decimal Amount { get; set; }
+        public decimal TelbBPlayRatio { get; set; }
+        public string CurrCode { get; set; }
+    }
+}
