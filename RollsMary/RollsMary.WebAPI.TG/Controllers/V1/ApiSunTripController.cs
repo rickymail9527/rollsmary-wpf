@@ -161,7 +161,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
             int? _errCode = 0;
             GetAuthAccessRp _rtn = new GetAuthAccessRp();
 
-            if (string.IsNullOrWhiteSpace(pRt.pAgentCodeIn) || string.IsNullOrWhiteSpace(pRt.pAgentCodeInAuth)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pAgentCodeInAuth)) {
                 _rtn.wCode = 1000;
                 _rtn.wSuccess = false;
                 _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
@@ -198,7 +198,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
             int? _errCode = 0;
             GetAgentCommissionRp _rtn = new GetAgentCommissionRp();
 
-            if (string.IsNullOrWhiteSpace(pRt.pAgentCodeIn)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
                 _rtn.wCode = 1000;
                 _rtn.wSuccess = false;
                 _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
@@ -232,7 +232,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
             int? _errCode = 0;
             GetAgentLabelV2Rp _rtn = new GetAgentLabelV2Rp();
 
-            if (string.IsNullOrWhiteSpace(pRt.pAgentCodeIn)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
                 _rtn.wCode = 1000;
                 _rtn.wSuccess = false;
                 _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
@@ -272,7 +272,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
             string _msg = "";
             int? _errCode = 0;
             SetAuthAccessRp _rtn = new SetAuthAccessRp();
-            if (string.IsNullOrWhiteSpace(pRt.pAgentCodeIn) && string.IsNullOrWhiteSpace(pRt.pAgentCodeInAuth) && pRt.pLst.Count() == 0) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) && string.IsNullOrEmpty(pRt.pAgentCodeInAuth) && pRt.pLst.Count() == 0) {
                 _rtn.wCode = 1000;
                 _rtn.wSuccess = false;
                 _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
@@ -395,7 +395,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
             string[] _byTel = pRt.pTel.Split(',');
             string[] _byTelCode = pRt.pTelCode.Split(',');
 
-            if (string.IsNullOrWhiteSpace(pRt.pAgentCodeIn) && string.IsNullOrWhiteSpace(pRt.pName) && string.IsNullOrWhiteSpace(pRt.pAgentType) && string.IsNullOrWhiteSpace(pRt.pAuthIdentity) && _byTel.Length != _byTelCode.Length) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) && string.IsNullOrEmpty(pRt.pName) && string.IsNullOrEmpty(pRt.pAgentType) && string.IsNullOrEmpty(pRt.pAuthIdentity) && _byTel.Length != _byTelCode.Length) {
                 _rtn.wCode = 1000;
                 _rtn.wSuccess = false;
                 _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
@@ -425,13 +425,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
                         List<GetUsrSMSTel_ByUserResult> _usrSMSTelChangeList = new List<GetUsrSMSTel_ByUserResult>();
                         GetUsrSMSTel_ByUserResult _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserResult();
 
-                        if (!string.IsNullOrWhiteSpace(pRt.pAuthIdentity) && !string.IsNullOrWhiteSpace(pRt.pAuthIdentity)) {
-                            _usrSMSTelChangeListItem.RowID = 0;
-                            _usrSMSTelChangeListItem.wAgentCodeIn = ".";
-                            _usrSMSTelChangeListItem.wSMSGrp = "TEL_GRP_TEL";
-                            _usrSMSTelChangeListItem.wType = "AUTH";
-                            _usrSMSTelChangeListItem.RecordState = "I";
-
+                        if (!string.IsNullOrEmpty(pRt.pTel) && !string.IsNullOrEmpty(pRt.pTelCode)) {
                             for (int i = 0; i < _byTel.Length; i++) {
                                 _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserResult() {
                                     RowID = 0,
@@ -548,7 +542,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
 
 
                         //Update Auth Right
-                        if (pRt.pLst.Count > 0 && !string.IsNullOrWhiteSpace(agentCodeIn)) {
+                        if (pRt.pLst.Count > 0 && !string.IsNullOrEmpty(agentCodeIn)) {
                             List<GetAgentAuthAccessLstResult> _tempAgentAuthAccessLstResult = new List<GetAgentAuthAccessLstResult>();
                             string _agentCodeIn = agentCodeIn;
                             long _updBy = 1000000000;
@@ -568,7 +562,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
                             _dc.SetAgentAuthAccess(pXMLAuthAccess, 95, 0, "", ref _errorCode, ref _msg);
                         }
                         //InsertIdPhoto2DB
-                        if (!string.IsNullOrWhiteSpace(pRt.pIdCardPhoto) && !string.IsNullOrWhiteSpace(agentCodeIn)) {
+                        if (!string.IsNullOrEmpty(pRt.pIdCardPhoto) && !string.IsNullOrEmpty(agentCodeIn)) {
                             List<GetDocumentResult> photoLst = new List<GetDocumentResult>();
                             photoLst.Add(new GetDocumentResult() {
                                 RowID = 0,

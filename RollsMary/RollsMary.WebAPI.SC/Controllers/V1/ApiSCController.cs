@@ -1377,6 +1377,286 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                         #endregion
                                         break;
+                                    case "SET_AUTH_ACCESS":
+                                        #region SET_AUTH_ACCESS
+                                        if (_requestData.SetAuthAccess_Data.Any()) {
+                                            SetAuthAccess_Data _saad = new SetAuthAccess_Data();
+                                            _saad = _requestData.SetAuthAccess_Data.FirstOrDefault();
+
+                                            List<GetAgentAuthAccessLstResult> _tempAgentAuthAccessLstResult = new List<GetAgentAuthAccessLstResult>();
+                                            string _agentCodeIn = _saad.AgentCodeInAuth;
+                                            long _updBy = 1000000000;
+                                            DateTime _updDt = DateTime.UtcNow.AddHours(8);
+                                            foreach (var item in _saad.Lst) {
+                                                _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                                    wAgentCodeIn = _agentCodeIn,
+                                                    wAuTypeCode = item.wType,
+                                                    wValue = Convert.ToChar(item.wValue),
+                                                    wUpdBy = _updBy,
+                                                    wUpdDt = _updDt
+                                                });
+                                            }
+
+                                            string _pXMLString = string.Empty;
+                                            _pXMLString = Transform.ToXML<GetAgentAuthAccessLstResult>(_tempAgentAuthAccessLstResult).InnerXml;
+
+                                            _webApiInfo.SetAgentAuthAccess(_pXMLString, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            if (_apiDone_ErrCode != 0) {
+                                                _rtn.wStatus = "SET_AUTH_ACCESS Failed";
+                                                _rtn.wStatusMsg = "All Password OK But SET_AUTH_ACCESS Failed";
+                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += _apiDone_ErrMsg;
+                                                _isValid = false;
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                return _rtn;
+                                            } else {
+                                                _rtn.wStatus = "OK";
+                                                _rtn.wStatusMsg = "SET_AUTH_ACCESS Success";
+                                                _rtn.wMsgNo = 0;
+                                                _rtn.wSuccess = true;
+                                                _rtn.wMsg = "Success";
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            }
+                                        }
+                                        #endregion
+                                        break;
+                                    case "SET_AGENT_AUTH":
+                                        #region SET_AGENT_AUTH
+                                        if (_requestData.SetAgentAuth_Data.Any()) {
+                                            SetAgentAuth_Data _saad = new SetAgentAuth_Data();
+                                            _saad = _requestData.SetAgentAuth_Data.FirstOrDefault();
+
+                                            int _thisLv = 0;
+                                            int _Level_wo_ShareGrp = 0;
+                                            string[] _byTel = _saad.pTel.Split(',');
+                                            string[] _byTelCode = _saad.pTelCode.Split(',');
+
+                                            //Generate UsrSMSGroupSet
+                                            List<GetUsrSMSGroupSetModel> UsrSMSGroupSet = new List<GetUsrSMSGroupSetModel>();
+                                            List<Option> _sMSGroupTypeLst = new List<Option>();
+                                            List<GetLookUpResult> _mlookup = _webApiInfo.GetLookUp().ToList();
+                                            foreach (GetLookUpResult item in _mlookup.Where(q => q.wType == "SMSTYPE_AGENT" && q.wLang == "CHN_T" && (q.wCanSelect == 'Y')).OrderBy(o => o.wSeqNo)) {
+                                                _sMSGroupTypeLst.Add(new Option() { Key = item.wCode, Title = item.wTitle });
+                                            }
+                                            foreach (var item in _sMSGroupTypeLst) {
+                                                UsrSMSGroupSet.Add(new GetUsrSMSGroupSetModel() { wSMSGrp = item.Key, wOutputType = "SMS_UO", wStatus = 'A', RecordState = "I" });
+                                                UsrSMSGroupSet.Add(new GetUsrSMSGroupSetModel() { wSMSGrp = item.Key, wOutputType = "APP_UO", wStatus = 'A', RecordState = "I" });
+                                            }
+
+                                            //Generate CountryCode List
+                                            List<GetCountryCodeResult> _getCountryCode = _webApiInfo.GetCountryCode().ToList();
+
+                                            //Generate GetUsrSMSTel_ByUserResult
+                                            List<GetUsrSMSTel_ByUserModel> _usrSMSTelChangeList = new List<GetUsrSMSTel_ByUserModel>();
+                                            GetUsrSMSTel_ByUserModel _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel();
+
+                                            if (!string.IsNullOrWhiteSpace(_saad.pAuthIdentity) && !string.IsNullOrWhiteSpace(_saad.pAuthIdentity)) {
+                                                _usrSMSTelChangeListItem.RowID = 0;
+                                                _usrSMSTelChangeListItem.wAgentCodeIn = ".";
+                                                _usrSMSTelChangeListItem.wSMSGrp = "TEL_GRP_TEL";
+                                                _usrSMSTelChangeListItem.wType = "AUTH";
+                                                _usrSMSTelChangeListItem.RecordState = "I";
+
+                                                for (int i = 0; i < _byTel.Length; i++) {
+                                                    _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel() {
+                                                        RowID = 0,
+                                                        wAgentCodeIn = ".",
+                                                        wSMSGrp = "TEL_GRP_TEL",
+                                                        wType = "AUTH",
+                                                        RecordState = "I",
+                                                        wDialCode = _byTelCode[i],
+                                                        wTel = _byTel[i],
+                                                        wCountryCode = _getCountryCode.First(item => item.wDialCode == Int32.Parse(_byTelCode[i])).wCountryCode
+
+                                                    };
+                                                    _usrSMSTelChangeList.Add(_usrSMSTelChangeListItem);
+                                                }
+
+                                            }
+
+                                            //Generate AgentDtlResult
+                                            GetAgent_ByKeyResult _agentDtlResult = new GetAgent_ByKeyResult();
+                                            List<GetAgent_ByKeyResult> _agentDtlResultList = new List<GetAgent_ByKeyResult>();
+                                            GetAgent_ByKeyResult UpLvAgent = _webApiInfo.GetAgent_ByKey(_saad.pAgentCodeIn).FirstOrDefault();
+                                            if (UpLvAgent.RowID > 0) {
+                                                _thisLv = (Convert.ToInt32(UpLvAgent.wAgentLevel) + 1);
+                                                _Level_wo_ShareGrp = Convert.ToInt16(_thisLv) - (UpLvAgent.wShareLevel ?? 1);
+                                            }
+                                            _agentDtlResult = new GetAgent_ByKeyResult() {
+                                                RowID = 0,
+                                                wStatus = 'A',
+                                                wType = _saad.pAgentType,
+                                                wCompNo = 95,
+                                                wSex = 'M',
+                                                wLang1 = "CN",
+                                                wLang2 = "EN",
+                                                wCageCodeIn = "9500000001",
+                                                wGroupNo = UpLvAgent.wGroupNo,
+                                                wAgentNo = "",
+                                                wAgentCodeIn = ".",
+                                                wUpLvlAgentCodeIn = UpLvAgent.wAgentCodeIn,
+                                                wAgentLevel = _thisLv,
+                                                wRelateAgentCodeIn = "",
+                                                wAccountType = "1",
+                                                wStoreLock = 'N',
+                                                wStoreNegative = 'N',
+                                                wStoreNoInt = "N",
+                                                wCreateDate = LoginInfo.wInputDate ?? DateTime.Now.Date,
+                                                wIsShareGrp = _thisLv == 2 ? 'Y' : 'N',
+                                                wShareLevel = UpLvAgent.wShareLevel,
+                                                wShareGrp = UpLvAgent.wShareGrp,
+                                                wLineGrp = UpLvAgent.wLineGrp,
+                                                wCanBeElite = ' ',
+                                                wIsInterestedInGoft = ' ',
+                                                wIsBindingMobileSunApps = ' ',
+                                                wIsNameCardProvided = ' ',
+                                                wOverseasVIPExp = ' ',
+                                                wOverseasVIPExpDtl = "",
+                                                wSpokenLang = "",
+                                                wSpokenOther = "",
+                                                wWrittenLang = "",
+                                                wContactMethod = "",
+                                                wLevelType = "",
+                                                wHoldStoreCashChip = 0,
+                                                wStoreNegativeAmt = 0,
+                                                wIOUContractNo = "",
+                                                wCashIOUContractNo = "",
+                                                wIsDirectCreditAcc = 'N',
+                                                wNoIVR = "N",
+                                                wTelebetCurrCode = "CNY",
+                                                wTelbCashType = "CREDIT",
+                                                wCName = _saad.pName,
+                                                wAuthIdentity = _saad.pAuthIdentity,
+                                                wAgentType = _saad.pAgentType,
+                                                wIDType = _saad.pIdCardType,
+                                                wIDNo = _saad.pIdCardNo,
+                                                wUpdBy = 1000000000
+                                            };
+                                            _agentDtlResult.wType = "AUTH";
+                                            _agentDtlResult.wGroupNo = UpLvAgent.wGroupNo;
+                                            _agentDtlResult.wAgentNo = UpLvAgent.wAgentNo;
+                                            _agentDtlResult.wAgentCode = UpLvAgent.wAgentCode;
+                                            _agentDtlResult.wAgentCode_Src = UpLvAgent.wAgentCode_Src;
+                                            _agentDtlResult.wAgentCode_Old = UpLvAgent.wAgentCode_Old;
+                                            _agentDtlResult.wAgentCode_Display = UpLvAgent.wAgentCode_Display;
+                                            _agentDtlResult.wUpLvlAgentCodeIn = UpLvAgent.wAgentCodeIn;
+                                            _agentDtlResult.wAgentLevel = UpLvAgent.wAgentLevel;
+                                            _agentDtlResult.wStoreLock = 'N';
+                                            _agentDtlResult.wStoreNegative = 'N';
+                                            if (UpLvAgent.wAgentLevel.Equals("1")) {
+                                                _agentDtlResult.wIsShareGrp = 'Y';
+                                            }
+
+                                            _agentDtlResult.wEliteMember = "";
+
+                                            string _pXMLString = string.Empty;
+                                            string _pXMLStr_UsrSMSTel = string.Empty;
+                                            string _pXMLStr_UsrSMSGroupSet = string.Empty;
+                                            string _pXMLStrAuthAccess = string.Empty;
+
+                                            string _newAgentCodeIn = string.Empty;
+                                            _pXMLString = Transform.ToXML<GetAgent_ByKeyResult>(_agentDtlResultList).InnerXml;
+                                            _pXMLStr_UsrSMSTel = Transform.ToXML<GetUsrSMSTel_ByUserModel>(_usrSMSTelChangeList).InnerXml;
+                                            _pXMLStr_UsrSMSGroupSet = Transform.ToXML<GetUsrSMSGroupSetModel>(UsrSMSGroupSet).InnerXml;
+
+                                            _newAgentCodeIn = _webApiInfo.SetAgentInsert(_pXMLString, _pXMLStr_UsrSMSTel, _pXMLStr_UsrSMSGroupSet, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            if (!string.IsNullOrWhiteSpace(_newAgentCodeIn)) {
+                                                List<GetAgentAuthAccessLstResult> _tempAgentAuthAccessLstResult = new List<GetAgentAuthAccessLstResult>();
+                                                string _agentCodeIn = _newAgentCodeIn;
+                                                long _updBy = 1000000000;
+                                                DateTime _updDt = DateTime.UtcNow.AddHours(8);
+                                                foreach (var item in _saad.Lst) {
+                                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                                        wAgentCodeIn = _agentCodeIn,
+                                                        wAuTypeCode = item.wType,
+                                                        wValue = Convert.ToChar(item.wValue),
+                                                        wUpdBy = _updBy,
+                                                        wUpdDt = _updDt
+                                                    });
+                                                }
+
+                                                _pXMLStrAuthAccess = Transform.ToXML<GetAgentAuthAccessLstResult>(_tempAgentAuthAccessLstResult).InnerXml;
+
+                                                _webApiInfo.SetAgentAuthAccess(_pXMLStrAuthAccess, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                            }
+
+                                            //InsertIdPhoto2DB
+                                            if (!string.IsNullOrWhiteSpace(_saad.pIdCardPhoto) && !string.IsNullOrWhiteSpace(_newAgentCodeIn)) {
+                                                List<GetDocumentResult> photoLst = new List<GetDocumentResult>();
+                                                photoLst.Add(new GetDocumentResult() {
+                                                    RowID = 0,
+                                                    wCageCodeIn = "9500000001",
+                                                    wCompNo = 95,
+                                                    wRefTable = "mAgent",
+                                                    wRefRID = Convert.ToInt64(_newAgentCodeIn),
+                                                    wStatus = 'A',
+                                                    wType = "ID",
+                                                    wUpdDt = DateTime.UtcNow.AddHours(8),
+                                                    wCategory = "AGENT",
+                                                    wDesc = "",
+                                                    wDocExt = "jpg",
+                                                    wDocName = "IDPhoto",
+                                                    wUpdBy = 1000000000,
+                                                    wSysRemark = "",
+
+                                                });
+                                                SetDocumentRt rt = new SetDocumentRt() {
+                                                    bActionType = 'I',
+                                                    pDocumentModel = photoLst,
+                                                    pByteFile = Convert.FromBase64String(_saad.pIdCardPhoto),
+                                                    bMainCompNo = 95
+                                                };
+                                                string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                                                if (rt.pDocumentModel.Any()) {
+                                                    if (_fileExt.Contains(rt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()))
+                                                        rt.pByteFile = Share.Utils.ResampleJPG(rt.pByteFile);
+                                                }
+
+                                                var _docGuid = string.IsNullOrEmpty(rt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault()) ?
+                                                    Share.Global.Func.GenGuid("DOC") :
+                                                    rt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault();
+
+                                                rt.pDocumentModel.Foreach(m => m.wGuid = _docGuid);
+
+                                                string _pXMLStrPhoto = Transform.ToXML<GetDocumentResult>(rt.pDocumentModel).InnerXml;
+                                                if (_fileExt.Contains(rt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && rt.bActionType == 'I' && rt.pDocumentModel.All(m => m.wSizeType == 'O' || m.wSizeType == null)) {
+                                                    _webApiInfo.SetDocumentWithThumbnail(_pXMLStrPhoto, rt.pByteFile, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                                } else {
+                                                    _webApiInfo.SetDocument(_pXMLStrPhoto, rt.pByteFile, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                }
+                                            }
+
+
+                                            if (_apiDone_ErrCode != 0) {
+                                                _rtn.wStatus = "SET_AGENT_AUTH Failed";
+                                                _rtn.wStatusMsg = "All Password OK But SET_AGENT_AUTH Failed";
+                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += _apiDone_ErrMsg;
+                                                _isValid = false;
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                return _rtn;
+                                            } else {
+                                                _rtn.wStatus = "OK";
+                                                _rtn.wStatusMsg = "SET_AGENT_AUTH Success";
+                                                _rtn.wMsgNo = 0;
+                                                _rtn.wSuccess = true;
+                                                _rtn.wMsg = "Success";
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            }
+                                        }
+                                        #endregion
+                                        break;
                                 }
                                 break;
                             case "IPAD3BO":
