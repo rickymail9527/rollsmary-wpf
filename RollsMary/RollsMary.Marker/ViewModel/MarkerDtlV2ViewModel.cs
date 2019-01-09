@@ -2000,13 +2000,15 @@ namespace RollsMary.Marker.ViewModel {
                 return;
             }
 
-            if (((MarkerModel)ParamIn).bFlowCd == "SCMv3_APlay" && ParamIn.bActionType == ActionType.INSERT) {
-                if (pTCM.pTME == null) {
-                    pTCM.pTME = new TransferModelExtend();
+            if (IsFlow) {
+                if (((MarkerModel)ParamIn).bFlowCd == "SCMv3_APlay" && ParamIn.bActionType == ActionType.INSERT) {
+                    if (pTCM.pTME == null) {
+                        pTCM.pTME = new TransferModelExtend();
+                    }
+                    pTCM.pTME.TelebetTranDtlRowID = wTelebetTranDtlRowID;
+                    pTCM.pTME.FlowCd = "SCMv3_APlay";
+                    pTCM.pTME.ActionType = ((MarkerModel)ParamIn).bType;
                 }
-                pTCM.pTME.TelebetTranDtlRowID = wTelebetTranDtlRowID;
-                pTCM.pTME.FlowCd = "SCMv3_APlay";
-                pTCM.pTME.ActionType = ((MarkerModel)ParamIn).bType;
             }
 
             bool _RtnResult = Set_Transfer(ref pTCM, true);

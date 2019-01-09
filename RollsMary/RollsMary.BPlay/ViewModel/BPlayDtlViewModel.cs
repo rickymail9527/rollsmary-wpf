@@ -1389,11 +1389,13 @@ namespace RollsMary.BPlay.ViewModel {
             }
 
             BPlayModelExtend bExt = null;
-            if (((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay" && PageActionType == ActionType.INSERT) {
-                bExt = new BPlayModelExtend() {
-                    pTelebetTranDtlRowID = wTelebetTranDtlRowID,
-                    pFlowCd = "SCMv3_BPlay"
-                };
+            if (IsFlow) {
+                if (((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay" && PageActionType == ActionType.INSERT) {
+                    bExt = new BPlayModelExtend() {
+                        pTelebetTranDtlRowID = wTelebetTranDtlRowID,
+                        pFlowCd = "SCMv3_BPlay"
+                    };
+                }
             }
 
             SetBPlayRp _u = __repository.SetBPlay(new SetBPlayRt() {
