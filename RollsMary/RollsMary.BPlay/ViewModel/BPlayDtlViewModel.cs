@@ -1640,12 +1640,12 @@ namespace RollsMary.BPlay.ViewModel {
                 _LastCapital = _data.wCapital;
             }
             // 今場離枱 - (上場離枱 + 今場本金 - 上場本金) 
-            //BPlayTranDtlData.wWinLoss = _CurrentCheckOutAmt - (_LastCheckOutAmt + _CurrentCapital - _LastCapital);
+            BPlayTranDtlData.wWinLoss = _CurrentCheckOutAmt - (_LastCheckOutAmt + _CurrentCapital - _LastCapital);
 
             // 2019-01-02
             // 原輸嬴數 = 離枱數 - 本金 + 水錢
-            // 更改後輸嬴數 = 離枱數 - (本金 + 水錢 + 取現)
-            BPlayTranDtlData.wWinLoss = _CurrentCheckOutAmt - ((_LastCheckOutAmt + _CurrentCapital - _LastCapital) + _CurrentTipsAmt + _CurrentCashAmt);
+            // 更改後輸嬴數 = 離枱數 - 本金 + 水錢 + 取現
+            //BPlayTranDtlData.wWinLoss = _CurrentCheckOutAmt - (_LastCheckOutAmt + _CurrentCapital - _LastCapital) + _CurrentTipsAmt + _CurrentCashAmt;
 
 
             #endregion

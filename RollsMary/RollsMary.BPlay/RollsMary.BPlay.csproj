@@ -73,6 +73,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Model\BPlaySettleModel.cs" />
+    <Compile Include="Model\Extend\GetBPlayTranDtlResult.cs" />
     <Compile Include="Model\Message\PrintPreviewConfirmSheetMessage.cs" />
     <Compile Include="Service References\BPlayService\Reference.cs">
       <AutoGen>True</AutoGen>
