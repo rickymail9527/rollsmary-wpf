@@ -452,6 +452,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 _rtn.amount = _rp.SunTrip_SyncExpense_Data.Sum(syncExpenseData => syncExpenseData.expenseAmount);
                                 break;
                             case "SETEXPTRANSFER":
+                            case "SETEXPTRANSFER_V2":
                                 _rtn.curr_code = _rp.TG_SetExpTransfer_Data.FirstOrDefault().wCurrCode;
                                 _rtn.dial_code = _rp.dial_code;
                                 _rtn.phone_no = _rp.tel;
