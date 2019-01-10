@@ -1031,7 +1031,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 this.__wechat = null;
             };
 
-            Messenger.Default.Send<string>(_reqRoom.RequestNo, "WeChat_Title");
+            Messenger.Default.Send<Tuple<string, string>>(new Tuple<string, string>(_reqRoom.RequestNo, string.Format($"{{0}} - {Lang.txtRoomBookSpoken}", _reqRoom.RequestNo)), "WeChat_Title");
 
             this.__wechat.Show();
         }

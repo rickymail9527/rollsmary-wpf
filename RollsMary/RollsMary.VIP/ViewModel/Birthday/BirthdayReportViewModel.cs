@@ -8,16 +8,12 @@ using RollsMary.VIP.Service;
 using RollsMary.VIP.VIPService;
 using System;
 using System.Collections.ObjectModel;
-using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace RollsMary.VIP.ViewModel.Birthday {
     public class BirthdayReportViewModel : MvvmObserver {
         private IVIPRepository __repository;
-
-        // 跟進部門權限
-        private string FollowDept { get; }
 
         // 報表類型
         public ReadOnlyCollection<Option> ReportTypeLst { get; }
@@ -50,7 +46,6 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             this.BirthdayMonth = DateTime.Today;
             this.ReportTypeLst = OptionLst.LoadBirthdayReportType();
             this.ReportType = ReportTypeLst[0].Key;
-            this.FollowDept = string.Join(",", LoginInfo.RoleFunctionList.Where(item => item.wFunctionCd == this.FunctionCd && item.wStatus == 'A' && (item.wActionType == "MDFOLLOW" || item.wActionType == "VIPFOLLOW")).Select(item => item.wActionType.Replace("FOLLOW", "")));
         }
         #endregion
 
@@ -74,34 +69,29 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 return false;
             }
 
-            // 沒有跟進權限
-            if (string.IsNullOrWhiteSpace(this.FollowDept))
-                return false;
-
             return base.Before_ExportCommand();
         }
 
         public override void Run_ExportCommand() {
-            if (!string.IsNullOrWhiteSpace(this.FollowDept))
-                this.ExportBirthdayReport(this.ReportType, this.BirthdayMonth.Value, this.FollowDept);
+            this.ExportBirthdayReport(this.ReportType, this.BirthdayMonth.Value);
         }
         #endregion
 
         // 匯出權限 + 跟進權限
         public void ExportBirthdayReport() {
-            if (!this.IsExportEnabled || string.IsNullOrWhiteSpace(this.FollowDept)) {
+            if (!this.IsExportEnabled) {
                 ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED);
             }
         }
 
-        private async void ExportBirthdayReport(string pReportName, DateTime pBirthdayMonth, string pDeptFollow) {
+        private async void ExportBirthdayReport(string pReportName, DateTime pBirthdayMonth) {
             try {
                 this.IsBusy = true;
 
                 var _rt = new GetBirthdayReportRt {
                     pReportName = pReportName,
                     pBirthdayMonth = pBirthdayMonth,
-                    pDeptFollow = pDeptFollow,
+                    pDeptFollow = string.Empty,
                     pLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };

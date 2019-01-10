@@ -1,11 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using GalaSoft.MvvmLight;
 
 namespace RollsMary.Report.Helpers {
-    public abstract class InsertBase {
+    public abstract class InsertBase : ViewModelBase {
         public string wParamName { get; set; }
         public string wDesc { get; set; }
         public string wTextBlock { get; set; }

@@ -337,5 +337,14 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetAppSIPTelInfoBySIPNumber")]
         GetAppSIPTelInfoBySIPNumberRp GetAppSIPTelInfoBySIPNumber(GetAppSIPTelInfoBySIPNumberRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetTranFundInRequestCount")]
+        GetTelebetTranFundInRequestCountRp GetTelebetTranFundInRequestCount(GetTelebetTranFundInRequestCountRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetTranListCount")]
+        GetTelebetTranListCountRp GetTelebetTranListCount(GetTelebetTranListCountRt pRt);
     }
 }

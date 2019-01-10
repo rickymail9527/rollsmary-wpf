@@ -153,13 +153,13 @@
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUnreadMessageCountResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUserReadMessageResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUserRoomResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.ofMessageArchive.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetChatFilesResponse.datasource">

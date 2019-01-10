@@ -77,6 +77,8 @@ namespace RollsMary.Base.ViewModel {
 
         public long? UpdateUserRid { get; private set; }
 
+        public string UpdateUserActionCd { get; private set; } //經手人明文
+
         public long? ByPassIVRUpdateUserRid { get; set; }
 
         public long? AssignUpdateUserRid { get; set; }
@@ -389,6 +391,7 @@ namespace RollsMary.Base.ViewModel {
             pFunctionCd = pFunctionCd == "" ? FunctionCd : pFunctionCd;
             if (pCheckType == Action_CheckingType.ActionCode) {
                 UpdateUserRid = null;
+                UpdateUserActionCd = null;
             }
             if (pCheckType == Action_CheckingType.AuthCode) {
                 UpdateAuthRid = null;
@@ -903,6 +906,7 @@ namespace RollsMary.Base.ViewModel {
             //Fill Rid
             if (pCheckType == Action_CheckingType.ActionCode) {
                 UpdateUserRid = _u.wLst[0].wUpdateUserRid;
+                UpdateUserActionCd = pRt.pActionCode;
             }
             if (pCheckType == Action_CheckingType.AuthCode) {
                 UpdateAuthRid = _u.wLst[0].wUpdateUserRid;
@@ -915,6 +919,7 @@ namespace RollsMary.Base.ViewModel {
 
             if (pRt.pActionCode == SysInfo.SUPERPWD) {
                 UpdateUserRid = 1000000000; // 系統操作
+                UpdateUserActionCd = pRt.pActionCode;
                 _u.wLst[0].wResult = 0;
             }
 

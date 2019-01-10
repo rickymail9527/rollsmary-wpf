@@ -129,5 +129,9 @@ namespace RollsMary.Core.Service {
         Task<GetAddressListRp> GetAddressListAsync(GetAddressListRt pRt);
 
         GetAppSIPTelInfoBySIPNumberRp GetAppSIPTelInfoBySIPNumber(GetAppSIPTelInfoBySIPNumberRt pRt);
+
+        Task<GetTelebetTranFundInRequestCountRp> GetTelebetTranFundInRequestCountAsync(GetTelebetTranFundInRequestCountRt pRt);
+
+        Task<GetTelebetTranListCountRp> GetTelebetTranListCountAsync(GetTelebetTranListCountRt pRt);
     }
 }

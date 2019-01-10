@@ -1,13 +1,15 @@
-﻿using RollsMary.UnitTest.Models;
+﻿using Newtonsoft.Json;
+using NUnit.Framework;
+using RollsMary.UnitTest.Models;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using System.Data.SqlClient;
-using System.Threading.Tasks;
 
 namespace RollsMary.UnitTest {
     public static class Func {
@@ -148,22 +150,20 @@ namespace RollsMary.UnitTest {
             return _mismatchColList;
         }
 
-        public static TestResultDtlModel GetTestResultObject(string sTestBatchID, DateTime dtStart , DateTime dtEnd , long iDuration , string sClassName , string sFunctionName , int iTestCaseSeqNo , string sInputJson , string sOutputJson , string sTestResult ,string sTestResultMessage)
-        {
-            TestResultDtlModel testresult = new TestResultDtlModel()
-            {
+        public static TestResultDtlModel GetTestResultObject(string sTestBatchID, DateTime dtStart, DateTime dtEnd, long iDuration, string sClassName, string sFunctionName, int iTestCaseSeqNo, string sInputJson, string sOutputJson, string sTestResult, string sTestResultMessage) {
+            TestResultDtlModel testresult = new TestResultDtlModel() {
                 wDuration = iDuration,
                 wTestBatchID = sTestBatchID,
                 wTestStartTime = dtStart,
                 wTestEndTime = dtEnd,
                 wClassName = sClassName,
                 wFunctionName = sFunctionName,
-                wTestCaseSeqNo= iTestCaseSeqNo,
+                wTestCaseSeqNo = iTestCaseSeqNo,
                 wInputJson = sInputJson,
                 wResultJson = sOutputJson,
                 wTestResult = sTestResult,
                 wTestResultMessage = sTestResultMessage
-               
+
             };
 
             return testresult;
@@ -171,10 +171,8 @@ namespace RollsMary.UnitTest {
         }
 
 
-        public static void SaveTestResult(DateTime dtTestStartTime , List<TestResultDtlModel> listTestResult , int iPassCount , int iFailCount , string sConnectionString )
-        {
-            if (listTestResult.Count == 0)
-            {
+        public static void SaveTestResult(DateTime dtTestStartTime, List<TestResultDtlModel> listTestResult, int iPassCount, int iFailCount, string sConnectionString, string testProcessID = "") {
+            if (listTestResult.Count == 0) {
                 return;
             }
             StringBuilder sbOutput = new StringBuilder();
@@ -183,7 +181,7 @@ namespace RollsMary.UnitTest {
             string sIPAddress = GetLocalIPAddress();
             string dtNow = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
 
-            string sSQLInsertTest = " INSERT INTO [UnitTest].[dbo].[UnitTestResult] ([wTestBatchID] ";
+            string sSQLInsertTest = " INSERT INTO [UnitTest].[dbo].[UnitTestResult] ([wTestProcessID],[wTestBatchID] ";
             sSQLInsertTest += ",[wTestingEnvironment]";
             sSQLInsertTest += ",[wTestStartDt]";
             sSQLInsertTest += ",[wClassName]";
@@ -195,7 +193,7 @@ namespace RollsMary.UnitTest {
             sSQLInsertTest += ",[wUpdBy]";
             sSQLInsertTest += ",[wTestMachineName]";
             sSQLInsertTest += ",[wTestMachineIP]) ";
-            sSQLInsertTest += " VALUES(";
+            sSQLInsertTest += " VALUES('" + testProcessID + "',";
             sSQLInsertTest += "'" + listTestResult[0].wTestBatchID + "',";
             sSQLInsertTest += "'UAT',";
             sSQLInsertTest += "'" + dtTestStartTime.ToString("yyyy-MM-dd HH:mm:ss") + "',";
@@ -212,8 +210,7 @@ namespace RollsMary.UnitTest {
             sbOutput.AppendLine(sSQLInsertTest);
 
 
-            for (int i = 0; i< listTestResult.Count; i++)
-            {
+            for (int i = 0; i < listTestResult.Count; i++) {
                 string sSQLInsertTestDtl = "INSERT INTO [UnitTest].[dbo].[UnitTestResultDtl]";
 
                 sSQLInsertTestDtl += "([wTestBatchID] ";
@@ -239,7 +236,7 @@ namespace RollsMary.UnitTest {
                 sSQLInsertTestDtl += "'" + listTestResult[i].wTestStartTime.ToString("yyyy-MM-dd HH:mm:ss") + "',";
                 sSQLInsertTestDtl += "'" + listTestResult[i].wTestEndTime.ToString("yyyy-MM-dd HH:mm:ss") + "',";
                 sSQLInsertTestDtl += "'" + listTestResult[i].wDuration.ToString() + "',";
-                sSQLInsertTestDtl += "N'" + listTestResult[i].wInputJson.Replace("'","''") + "' , ";
+                sSQLInsertTestDtl += "N'" + listTestResult[i].wInputJson.Replace("'", "''") + "' , ";
                 sSQLInsertTestDtl += "N'" + listTestResult[i].wResultJson.Replace("'", "''") + "' , ";
                 sSQLInsertTestDtl += "N'" + listTestResult[i].wTestResult.Replace("'", "''") + "' , ";
                 sSQLInsertTestDtl += "N'" + listTestResult[i].wTestResultMessage.Replace("'", "''") + "',";
@@ -247,16 +244,14 @@ namespace RollsMary.UnitTest {
                 sSQLInsertTestDtl += "'" + sUserName + "',";
                 sSQLInsertTestDtl += "'" + dtNow + "',";
                 sSQLInsertTestDtl += "'" + sUserName + "'";
-                sSQLInsertTestDtl += ")" ;
+                sSQLInsertTestDtl += ")";
                 sbOutput.AppendLine(sSQLInsertTestDtl);
-              
+
             }
-            
+
             // Insert to DB
-            using (SqlConnection _sqlConn = new SqlConnection(sConnectionString))
-            {
-                using (SqlCommand _sqlCmd = new SqlCommand())
-                {
+            using (SqlConnection _sqlConn = new SqlConnection(sConnectionString)) {
+                using (SqlCommand _sqlCmd = new SqlCommand()) {
                     _sqlCmd.Connection = _sqlConn;
 
                     if (_sqlCmd.Connection.State != ConnectionState.Open)
@@ -264,28 +259,74 @@ namespace RollsMary.UnitTest {
 
                     _sqlCmd.CommandType = CommandType.Text;
                     _sqlCmd.CommandText = sbOutput.ToString();
-                    
+
                     _sqlCmd.Notification = null;
 
                     int iResult = _sqlCmd.ExecuteNonQuery();
-                  
+
                 }
             }
 
         }
-
-        public static string GetLocalIPAddress()
-        {
+        [TestFixtureSetUp]
+        public static string GetLocalIPAddress() {
             var host = System.Net.Dns.GetHostEntry(System.Net.Dns.GetHostName());
-            foreach (var ip in host.AddressList)
-            {
-                if (ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
-                {
+            foreach (var ip in host.AddressList) {
+                if (ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork) {
                     return ip.ToString();
                 }
             }
             throw new Exception("No network adapters with an IPv4 address in the system!");
         }
+        public static TestResultDtlModel AddToTestResult(object _rtnList, string sGUIDForTestBatchNo, Stopwatch _sw, int iTestCaseSeqNo, TestCaseModel _t, string rtnMsg, bool isError) {
 
+            string testResult = "";
+            string returnData = "";
+            string sMessage = "";
+            string inputJson = "";
+            if (_t == null) {
+                inputJson = "No test data.";
+            } else {
+                inputJson = _t.wInputJson;
+            }
+            DateTime dtStart = DateTime.Now;
+            if (isError) {
+                sMessage = rtnMsg;
+                testResult = "Fail";
+
+            } else {
+
+                if (rtnMsg.ToUpper() == "OK" || _rtnList != null) {
+                    if ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
+                        testResult = "Fail";
+                        sMessage = rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
+                    } else if (_rtnList == null) {
+                        testResult = "Fail";
+                        sMessage = "There is no result output from Stored Procedure.";
+                    } else {
+                        sMessage = "Test case is passed";
+                        testResult = "Pass";
+                        returnData = JsonConvert.SerializeObject(_rtnList);
+                    }
+                } else {
+                    testResult = "Fail";
+                    sMessage = rtnMsg;
+                }
+                //if (rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
+                //    sMessage = rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
+                //} else if (_rtnList == null) {
+                //    testResult = "Fail";
+                //    sMessage = rtnMsg;
+
+                //} else {
+                //    sMessage = "Test case is passed";
+                //    testResult = "Pass";
+                //    returnData = JsonConvert.SerializeObject(_rtnList);
+                //}
+            }
+            return Func.GetTestResultObject(sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                         TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, inputJson, returnData, testResult, sMessage);
+
+        }
     }
 }

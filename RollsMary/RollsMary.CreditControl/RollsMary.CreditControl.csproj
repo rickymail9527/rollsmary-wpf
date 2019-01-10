@@ -199,6 +199,7 @@
     <Compile Include="ViewModel\UserControls\AgentViewModel.cs" />
     <Compile Include="ViewModel\CreditControlLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\FilterLabelViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAgentFollowViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="View\CCAgentAssessHistoryV2View.xaml.cs">
       <DependentUpon>CCAgentAssessHistoryV2View.xaml</DependentUpon>
@@ -311,6 +312,9 @@
     <Compile Include="View\UserControls\FilterLabelView.xaml.cs">
       <DependentUpon>FilterLabelView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\UcAgentFollowView.xaml.cs">
+      <DependentUpon>UcAgentFollowView.xaml</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -369,7 +373,13 @@
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentCredit_AgentSummaryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentFollowDtl_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentFollowGroupDetailRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentFollowRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentSummary_BAmountByCurrCodeRp.datasource">
@@ -642,6 +652,10 @@
       <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
       <Name>Acs.Gz.ServiceModel</Name>
     </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Agent\RollsMary.Agent.csproj">
+      <Project>{f659fc96-5008-4b2c-8f58-d648001b3493}</Project>
+      <Name>RollsMary.Agent</Name>
+    </ProjectReference>
     <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
       <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
       <Name>RollsMary.Base</Name>
@@ -801,6 +815,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\FilterLabelView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcAgentFollowView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

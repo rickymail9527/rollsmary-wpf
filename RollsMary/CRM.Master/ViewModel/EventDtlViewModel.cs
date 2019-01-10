@@ -223,27 +223,27 @@ namespace CRM.Master.ViewModel {
         private async Task<bool> SaveResult() {
             bool hasError = false;
 
-            var list = new[] {
-                    new SetEventResult {
-                         wType = "MD",
-                         RowID = EventResult.RowID,
-                         wCode = EventResult.wCode,
-                         wName = string.IsNullOrWhiteSpace(EventResult.wName) ? string.Empty : EventResult.wName,
-                         wStartDate = EventResult.wStartDate,
-                         wEndDate = EventResult.wEndDate,
-                         wColorRGB = EventResult.wColorRGB.Length > 7 ? EventResult.wColorRGB.Replace("#FF", "#") : EventResult.wColorRGB,
-                         wStatus = EventResult.wStatus,
-                         wBookingStartDate = EventResult.wBookingStartDate?.Date == DateTime.MinValue.Date ? null : EventResult.wBookingStartDate?.Date,
-                         wBookingEndDate = EventResult.wBookingEndDate?.Date == DateTime.MinValue.Date ? null : EventResult.wBookingEndDate?.Date,
-                         wCrtBy = base.UpdateUserRid ?? 0,
-                         wCrtDt = DateTime.Now,
-                         wUpdBy = base.UpdateUserRid ?? 0,
-                         wUpdDt = DateTime.Now,
-                     }
-                };
+            var _result = new SetEventResult {
+                wType = "MD",
+                RowID = EventResult.RowID,
+                wCode = EventResult.wCode,
+                wName = string.IsNullOrWhiteSpace(EventResult.wName) ? string.Empty : EventResult.wName,
+                wStartDate = EventResult.wStartDate,
+                wEndDate = EventResult.wEndDate,
+                wColorRGB = EventResult.wColorRGB.Length > 7 ? EventResult.wColorRGB.Replace("#FF", "#") : EventResult.wColorRGB,
+                wStatus = EventResult.wStatus,
+                wBookingStartDate = EventResult.wBookingStartDate?.Date == DateTime.MinValue.Date ? null : EventResult.wBookingStartDate?.Date,
+                wBookingEndDate = EventResult.wBookingEndDate?.Date == DateTime.MinValue.Date ? null : EventResult.wBookingEndDate?.Date,
+                wSunCRMStartDate = EventResult.wSunCRMStartDate?.Date == DateTime.MinValue.Date ? null : EventResult.wSunCRMStartDate?.Date,
+                wSunCRMEndDate = EventResult.wSunCRMEndDate?.Date == DateTime.MinValue.Date ? null : EventResult.wSunCRMEndDate?.Date,
+                wCrtBy = base.UpdateUserRid ?? 0,
+                wCrtDt = DateTime.Now,
+                wUpdBy = base.UpdateUserRid ?? 0,
+                wUpdDt = DateTime.Now,
+            };
 
             var _rt = new SetEventRt();
-            _rt.pLst = list;
+            _rt.pLst = new[] { _result };
             _rt.bActionType = ParamIn.bActionType.ToString()[0];
             _rt.bMainCompNo = LoginInfo.wCompMainNo;
             _rt.bIp = LoginInfo.wCurrentIp;

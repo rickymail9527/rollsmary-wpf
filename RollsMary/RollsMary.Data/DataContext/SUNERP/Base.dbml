@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" EntityNamespace="RollsMary.Data.DataContext.SUNERP.BaseContext" ContextNamespace="RollsMary.Data.DataContext.SUNERP.BaseContext" Class="BaseDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=SUNERP;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="SUNERPConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="spq.GetDocumentByCategoryDocType" Method="GetDocumentByCategoryDocType">
+    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCategory" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pDocType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pSizeType" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetDocumentByCategoryDocTypeResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="RefTable" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="RefRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="FileDataStreamID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="FileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
+      <Column Name="DocName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="DocExt" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="DocType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="Category" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="DocDesc" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="SysRemark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="UUID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="SizeType" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetTelebetTranDtlByRowID" Method="GetTelebetTranDtlByRowID">
+    <Parameter Name="pRowId" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetTelebetTranDtlByRowIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="AdmissionID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="TelbTranVer" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="PitDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="PitYear" Type="System.String" DbType="VarChar(4) NOT NULL" CanBeNull="false" />
+      <Column Name="PitMonth" Type="System.String" DbType="VarChar(2) NOT NULL" CanBeNull="false" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="ActionType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AmountC" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AmountS" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AmountI" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AmountCI" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AmountMI" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="WithdrawalCapital" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="WithdrawalWin" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="SysStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="ResponseStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="UUID" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="RefRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdBy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetProcessTelebetTranDtlFundInRef" Method="SetProcessTelebetTranDtlFundInRef">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pReturnResultSet" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetProcessTelebetTranDtlFundInRefResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentProfileOthers_ByAgentCodeIn" Method="GetAgentProfileOthers_ByAgentCodeIn">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetAgentProfileOthers_ByAgentCodeInResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="UseDefaultSet" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="CallBeforeIOU" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="CreditAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="CreditDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ReceivePromoSMS" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="AllowChipInvoice" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="AllowWithdrawWin" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="NotifyRollingCash" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

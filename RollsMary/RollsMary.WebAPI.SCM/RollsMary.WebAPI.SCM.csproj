@@ -15,7 +15,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>RollsMary.WebAPI.SCM</RootNamespace>
     <AssemblyName>RollsMary.WebAPI.SCM</AssemblyName>
-    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.7.1</TargetFrameworkVersion>
     <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
@@ -81,9 +81,8 @@
     <Reference Include="Microsoft.Web.Infrastructure">
       <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\packages\Newtonsoft.Json.6.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
       <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
@@ -101,9 +100,9 @@
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System" />
     <Reference Include="System.Data" />
-    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
       <Private>True</Private>
@@ -136,7 +135,7 @@
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\V2\SCMController.cs" />
-    <Compile Include="Controllers\V3\SCMController.cs" />
+    <Compile Include="Controllers\V3\SCMv3Controller.cs" />
     <Compile Include="DataContext\Extend\SCM_GetTelebetTranInfo_EasyBetResult.cs" />
     <Compile Include="DataContext\Extend\SCM_GetTelebetTranCheckOutResult.cs" />
     <Compile Include="DataContext\Extend\GetUsrSMSGroupSet_WebApiResult.cs" />
@@ -154,6 +153,9 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Info\DataAccessObject.cs" />
+    <Compile Include="Models\Attributes\ExceptionHandlingAttribute.cs" />
+    <Compile Include="Models\Extension\ObjectExtension.cs" />
     <Compile Include="Models\RequestModels\CustDailyInfoRt.cs" />
     <Compile Include="Models\RequestModels\EasyBetGameInfoRt.cs" />
     <Compile Include="Models\RequestModels\EasyBetGameHistRt.cs" />
@@ -166,7 +168,37 @@
     <Compile Include="Models\RequestModels\NewTelebetRollingRequestRt.cs" />
     <Compile Include="Models\RequestModels\SetTelebetRollingRequestRt.cs" />
     <Compile Include="Models\RequestModels\CustPlayExitRt.cs" />
-    <Compile Include="Models\RequestModels\SyncGameHistRt.cs" />
+    <Compile Include="Models\RequestModels\V3\ChangeZoneRt.cs" />
+    <Compile Include="Models\RequestModels\V3\GameOperatorFundInOutRt.cs" />
+    <Compile Include="Models\RequestModels\V3\GameOperatorLoginRt.cs" />
+    <Compile Include="Models\RequestModels\V3\GetCageDetailsRt.cs" />
+    <Compile Include="Models\RequestModels\V3\GetAgentDetailsRt.cs" />
+    <Compile Include="Models\RequestModels\V3\GetTelebetCreditTranRt.cs" />
+    <Compile Include="Models\RequestModels\V3\GetTelebetWalletTranRt.cs" />
+    <Compile Include="Models\RequestModels\V3\GetUserInfoByActionCodeRt.cs" />
+    <Compile Include="Models\RequestModels\V3\SetAgentLoginPwRt.cs" />
+    <Compile Include="Models\RequestModels\V3\SetCustomerLoginPwRt.cs" />
+    <Compile Include="Models\RequestModels\V3\SetGunnerTypeRt.cs" />
+    <Compile Include="Models\RequestModels\V3\EasybetFundInRequestRt.cs" />
+    <Compile Include="Models\RequestModels\V3\SetPitGamingInfoRt.cs" />
+    <Compile Include="Models\RequestModels\V3\TelebetPremiumAssignPointRt.cs" />
+    <Compile Include="Models\RequestModels\V3\TelebetFundInFromEasyBetRt.cs" />
+    <Compile Include="Models\RequestModels\V3\TelebetFundInRequestRt.cs" />
+    <Compile Include="Models\RequestModels\V3\UpLvlCustLoginRt.cs" />
+    <Compile Include="Models\RequestModels\V3\EditCustWinLossRt.cs" />
+    <Compile Include="Models\RequestModels\V3\EditCustPointRt.cs" />
+    <Compile Include="Models\RequestModels\V3\CageLoginRt.cs" />
+    <Compile Include="Models\RequestModels\V3\AgentLoginRt.cs" />
+    <Compile Include="Models\RequestModels\V3\GetCustSummaryByCageRt.cs" />
+    <Compile Include="Models\RequestModels\V3\GetCustSummaryByUpLvlCustRt.cs" />
+    <Compile Include="Models\RequestModels\V3\GetCustSummaryByAgentRt.cs" />
+    <Compile Include="Models\RequestModels\V3\GetTelebetWalletBalRt.cs" />
+    <Compile Include="Models\RequestModels\V3\SetTelebetRequestAccountRt.cs" />
+    <Compile Include="Models\RequestModels\V3\UpdateTelebetCustomerRt.cs" />
+    <Compile Include="Models\RequestModels\V3\TelebetCustLoginRt.cs" />
+    <Compile Include="Models\RequestModels\V3\SetCustomerRt.cs" />
+    <Compile Include="Models\RequestModels\V3\NewTelebetCustomerRt.cs" />
+    <Compile Include="Models\RequestModels\V3\SyncGameHistRt.cs" />
     <Compile Include="Models\RequestModels\TelebetPremiumAssignPointRequestRt.cs" />
     <Compile Include="Models\RequestModels\TelebetAgentWalletAssignPointRequestRt.cs" />
     <Compile Include="Models\RequestModels\TelebetMonitoringSMSRt.cs" />
@@ -175,6 +207,9 @@
     <Compile Include="Models\RequestModels\TelebetCustLoginRt.cs" />
     <Compile Include="Models\RequestModels\NewTelebetCustomerRt.cs" />
     <Compile Include="Models\RequestModels\SetCustomerRt.cs" />
+    <Compile Include="Models\RequestModels\V3\TelebetExitRt.cs" />
+    <Compile Include="Models\RequestModels\V3\TelebetFundOutRt.cs" />
+    <Compile Include="Models\RequestModels\V3\TelebetAssignPointRt.cs" />
     <Compile Include="Models\ResponseModels\CustDailyInfoRp.cs" />
     <Compile Include="Models\ResponseModels\CustFundOutRp.cs" />
     <Compile Include="Models\ResponseModels\EasyBetGameInfoRp.cs" />
@@ -184,7 +219,36 @@
     <Compile Include="Models\ResponseModels\GetTelebetTranInfoRp.cs" />
     <Compile Include="Models\ResponseModels\GetTelebet_Agent_WalletBalRp.cs" />
     <Compile Include="Models\ResponseModels\NewTelebetRollingRequestRp.cs" />
-    <Compile Include="Models\ResponseModels\SyncGameHistRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\GetCageDetailsRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\GetAgentDetailsRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\GameOperatorFundInOutRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\GameOperatorLoginRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\GetTelebetCreditTranRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\GetTelebetWalletTranRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\GetUserInfoByActionCodeRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\ChangeZoneRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\EasybetFundInRequestRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\SetPitGamingInfoRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\TelebetPremiumAssignPointRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\TelebetFundInFromEasyBetRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\TelebetFundInRequestRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\SetCustomerLoginPwRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\SetAgentLoginPwRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\SetGunnerTypeRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\UpLvlCustLoginRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\EditCustWinLossRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\EditCustPointRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\CageLoginRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\AgentLoginRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\GetCustSummaryByCageRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\GetCustSummaryByUpLvlCustRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\GetCustSummaryByAgentRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\GetTelebetWalletBalRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\SetTelebetRequestAccountRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\UpdateTelebetCustomerRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\TelebetCustLoginRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\NewTelebetCustomerRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\SyncGameHistRp.cs" />
     <Compile Include="Models\ResponseModels\TelebetPremiumAssignPointRequestRp.cs" />
     <Compile Include="Models\ResponseModels\TelebetAgentWalletAssignPointRequestRp.cs" />
     <Compile Include="Models\ResponseModels\TelebetMonitoringSMSRp.cs" />
@@ -193,12 +257,16 @@
     <Compile Include="Models\ResponseModels\TelebetCustLoginRp.cs" />
     <Compile Include="Models\ResponseModels\GetCustSummaryRp.cs" />
     <Compile Include="Models\ResponseModels\NewTelebetCustomerRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\TelebetExitRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\TelebetFundOutRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\TelebetAssignPointRp.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
+    <Compile Include="SystemClass\AcsUtils.cs" />
     <Compile Include="SystemClass\WebApiLogHandler.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -246,9 +314,9 @@
       <Project>{6f647b59-df08-4cef-bee0-eb9dae39259d}</Project>
       <Name>AcsFabric.Data</Name>
     </ProjectReference>
-    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
-      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
-      <Name>RollsMary.Share</Name>
+    <ProjectReference Include="..\RollsMary.Share.WebAPI\RollsMary.Share.WebAPI.csproj">
+      <Project>{8e18055f-4020-433c-897a-b6cadb8d7702}</Project>
+      <Name>RollsMary.Share.WebAPI</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

@@ -80,6 +80,9 @@
     <Reference Include="QRCoder">
       <HintPath>..\Libs\QRCoder\QRCoder.dll</HintPath>
     </Reference>
+    <Reference Include="RestSharp, Version=106.5.4.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.106.5.4\lib\net452\RestSharp.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.configuration" />
@@ -139,6 +142,7 @@
     <Compile Include="CRM\Helper\ScrollViewerProxy.cs" />
     <Compile Include="CRM\Helper\TextBoxProxy.cs" />
     <Compile Include="CRM\Helper\Toggle.cs" />
+    <Compile Include="CRM\Helper\ValueTypeUtils.cs" />
     <Compile Include="CRM\Helper\Visual.cs" />
     <Compile Include="CRM\Markup\FalseExtension.cs" />
     <Compile Include="CRM\Markup\TrueExtension.cs" />
@@ -175,6 +179,8 @@
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
     <Compile Include="Global\OptionLst\RemittanceMoneyChangerLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
+    <Compile Include="Global\OptionLst\TelbTranVerOptLst.cs" />
+    <Compile Include="Global\OptionLst\TelebetAccountStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TipsTranOptLst.cs" />
     <Compile Include="Global\OptionLst\ActiveStatusForMLookUpLst.cs" />
     <Compile Include="Global\OptionLst\AgentAccountTypeLstV2.cs" />
@@ -826,6 +832,7 @@
     <Compile Include="Models\AgentFollowImportV2Model.cs" />
     <Compile Include="Models\AgentFollowImportModel.cs" />
     <Compile Include="Models\AgentIdentifyUpdateModel.cs" />
+    <Compile Include="Models\APICallLoggingModel.cs" />
     <Compile Include="Models\BPlayModel.cs" />
     <Compile Include="Models\Chart\ChartPieDisplayModel.cs" />
     <Compile Include="Models\Chart\ChartPieModel.cs" />

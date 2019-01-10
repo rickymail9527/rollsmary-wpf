@@ -4144,6 +4144,12 @@ namespace CRM.Master.MasterService {
         private string wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wSunCRMEndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wSunCRMStartDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4301,6 +4307,32 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wSunCRMEndDate {
+            get {
+                return this.wSunCRMEndDateField;
+            }
+            set {
+                if ((this.wSunCRMEndDateField.Equals(value) != true)) {
+                    this.wSunCRMEndDateField = value;
+                    this.RaisePropertyChanged("wSunCRMEndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wSunCRMStartDate {
+            get {
+                return this.wSunCRMStartDateField;
+            }
+            set {
+                if ((this.wSunCRMStartDateField.Equals(value) != true)) {
+                    this.wSunCRMStartDateField = value;
+                    this.RaisePropertyChanged("wSunCRMStartDate");
                 }
             }
         }
@@ -16183,6 +16215,12 @@ namespace CRM.Master.MasterService {
         private string wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wSunCRMEndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wSunCRMStartDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -16374,6 +16412,32 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wSunCRMEndDate {
+            get {
+                return this.wSunCRMEndDateField;
+            }
+            set {
+                if ((this.wSunCRMEndDateField.Equals(value) != true)) {
+                    this.wSunCRMEndDateField = value;
+                    this.RaisePropertyChanged("wSunCRMEndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wSunCRMStartDate {
+            get {
+                return this.wSunCRMStartDateField;
+            }
+            set {
+                if ((this.wSunCRMStartDateField.Equals(value) != true)) {
+                    this.wSunCRMStartDateField = value;
+                    this.RaisePropertyChanged("wSunCRMStartDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wType {
             get {
                 return this.wTypeField;
@@ -16499,6 +16563,12 @@ namespace CRM.Master.MasterService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wSunCRMEndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wSunCRMStartDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTypeField;
@@ -16674,6 +16744,32 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wSunCRMEndDate {
+            get {
+                return this.wSunCRMEndDateField;
+            }
+            set {
+                if ((this.wSunCRMEndDateField.Equals(value) != true)) {
+                    this.wSunCRMEndDateField = value;
+                    this.RaisePropertyChanged("wSunCRMEndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wSunCRMStartDate {
+            get {
+                return this.wSunCRMStartDateField;
+            }
+            set {
+                if ((this.wSunCRMStartDateField.Equals(value) != true)) {
+                    this.wSunCRMStartDateField = value;
+                    this.RaisePropertyChanged("wSunCRMStartDate");
                 }
             }
         }

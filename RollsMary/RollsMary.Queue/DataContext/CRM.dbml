@@ -1029,4 +1029,26 @@
       <Column Name="wStoreWarehouse_TW" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSMSDeptRespRoomRemind" Method="GetSMSDeptRespRoomRemind">
+    <Parameter Name="pDeptRespRoomRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetSMSDeptRespRoomRemindResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRequestNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelRefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wHotelName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelRoomName" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wRoomCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCheckInDate" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wCheckOutDate" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wRequestStatus" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wDeptStatus" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wCancelReason" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wStaffName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wStaffTel" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

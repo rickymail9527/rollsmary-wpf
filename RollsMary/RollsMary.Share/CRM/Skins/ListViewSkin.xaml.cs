@@ -323,4 +323,30 @@ namespace RollsMary.Share.CRM.Skins {
             }
         }
     }
+
+    public static class GridViewColumn {
+        public static bool GetIsVisible(DependencyObject obj) => (bool)obj.GetValue(IsVisibleProperty);
+        public static void SetIsVisible(DependencyObject obj, bool value) => obj.SetValue(IsVisibleProperty, value);
+        public static readonly DependencyProperty IsVisibleProperty = DependencyProperty.RegisterAttached("IsVisible", typeof(bool), typeof(GridViewColumn), new PropertyMetadata(true, (sender, e) => {
+            var _newValue = (bool)e.NewValue;
+            var _column = sender as System.Windows.Controls.GridViewColumn;
+
+            if (_column != null) {
+                _column.Width = _newValue ? double.NaN : 0;
+            }
+        }));
+    }
+
+    public static class GridViewColumnHeader {
+        public static bool GetIsVisible(DependencyObject obj) => (bool)obj.GetValue(IsVisibleProperty);
+        public static void SetIsVisible(DependencyObject obj, bool value) => obj.SetValue(IsVisibleProperty, value);
+        public static readonly DependencyProperty IsVisibleProperty = DependencyProperty.RegisterAttached("IsVisible", typeof(bool), typeof(GridViewColumnHeader), new PropertyMetadata(true, (sender, e) => {
+            var _newValue = (bool)e.NewValue;
+            var _header = sender as System.Windows.Controls.GridViewColumnHeader;
+
+            if (_header != null) {
+                _header.Visibility = _newValue ? Visibility.Visible : Visibility.Collapsed;
+            }
+        }));
+    }
 }

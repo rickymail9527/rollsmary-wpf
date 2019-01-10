@@ -1542,5 +1542,32 @@ namespace RollsMary.Queue {
                 WriteEventLog(_ex.Message);
             }
         }
+        //部門酒店訂房 SMS 通知
+        public void ProcessDeptrespRoomSMSCRM(long pRowID, DateTime pSendDateTime, string pProcsType) {
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pTranType = pProcsType;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_DEPTRESPROOM;
+
+            try {
+                GetSMSDeptRespRoomRemindResult _smsDataSet = __info.GetSMSDeptRespRoomRemind(pRowID, "zh-TW");
+                if (_smsDataSet != null) {
+                    pRt.pAgentCodeIn = _smsDataSet.wAgentCodeIn;
+                    pRt.pData = _smsDataSet;
+                    var _telNumber = _smsDataSet.wStaffTel;
+                    var _isTel = _smsDataSet.wStaffTel?.Replace("+", "").Replace("-", "").Replace(",", "");
+                    if (!string.IsNullOrWhiteSpace(_isTel) && System.Text.RegularExpressions.Regex.IsMatch(_isTel, @"^[+-]?\d*[.]?\d*$")) {
+                        pRt.pExtNo = _telNumber;
+                    } else {
+                        pRt.pExtNo = string.Empty;
+                    }
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
     }
 }

@@ -116,6 +116,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>CRMApiSC.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\SUNERPApiSC.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SUNERPApiSC.dbml</DependentUpon>
+    </Compile>
     <Compile Include="Models\RequestModel\OP_GetSysTable_ByItemCodeRt.cs" />
     <Compile Include="Models\RequestModel\SC_GetAdviceAndReqRt.cs" />
     <Compile Include="Models\RequestModel\SC_GetAdviceTypeRt.cs" />
@@ -141,6 +146,7 @@
     <Compile Include="Models\RequestModel\SC_SetComplaintAndFollowRt.cs" />
     <Compile Include="Models\RequestModel\SC_SetGrpAdviceAndReqRt.cs" />
     <Compile Include="Models\RequestModel\SC_SetResetAgentLockRt.cs" />
+    <Compile Include="Models\RequestModel\SetDocumentRt.cs" />
     <Compile Include="Models\RequestModel\SUN_SetTransferCentreRt.cs" />
     <Compile Include="NamespaceHttpControllerSelector.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -205,6 +211,14 @@
       <LastGenOutput>CRMApiSC.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="DataContext\SUNERPApiSC.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>SUNERPApiSC.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="DataContext\SUNERPApiSC.dbml.layout">
+      <DependentUpon>SUNERPApiSC.dbml</DependentUpon>
+    </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

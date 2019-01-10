@@ -5218,6 +5218,112 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAppsAuthAccessRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentAppsAuthAccessRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetAgentAppsAuthAccessRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class SetAgentAppsAuthAccessRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pPermissionNamesField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pPermissionNames {
+            get {
+                return this.pPermissionNamesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pPermissionNamesField, value) != true)) {
+                    this.pPermissionNamesField = value;
+                    this.RaisePropertyChanged("pPermissionNames");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummaryRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
     public partial class GetAgentSummaryRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -29656,6 +29762,46 @@ namespace RollsMary.Agent.AgentService {
             }
             set {
                 this.wTargetStrField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAppsAuthAccessRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentAppsAuthAccessRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wResultField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wResult {
+            get {
+                return this.wResultField;
+            }
+            set {
+                this.wResultField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetAgentAppsAuthAccessRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class SetAgentAppsAuthAccessRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wResultField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wResult {
+            get {
+                return this.wResultField;
+            }
+            set {
+                this.wResultField = value;
             }
         }
     }
@@ -99368,6 +99514,18 @@ namespace RollsMary.Agent.AgentService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetRemittanceLabel", ReplyAction="http://tempuri.org/IAgentService/GetRemittanceLabelResponse")]
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetRemittanceLabelRp> GetRemittanceLabelAsync(RollsMary.Agent.AgentService.GetByAgentCodeIn pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentAppsAuthAccess", ReplyAction="http://tempuri.org/IAgentService/GetAgentAppsAuthAccessResponse")]
+        RollsMary.Agent.AgentService.GetAgentAppsAuthAccessRp GetAgentAppsAuthAccess(RollsMary.Agent.AgentService.GetAgentAppsAuthAccessRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentAppsAuthAccess", ReplyAction="http://tempuri.org/IAgentService/GetAgentAppsAuthAccessResponse")]
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetAgentAppsAuthAccessRp> GetAgentAppsAuthAccessAsync(RollsMary.Agent.AgentService.GetAgentAppsAuthAccessRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SetAgentAppsAuthAccess", ReplyAction="http://tempuri.org/IAgentService/SetAgentAppsAuthAccessResponse")]
+        RollsMary.Agent.AgentService.SetAgentAppsAuthAccessRp SetAgentAppsAuthAccess(RollsMary.Agent.AgentService.SetAgentAppsAuthAccessRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SetAgentAppsAuthAccess", ReplyAction="http://tempuri.org/IAgentService/SetAgentAppsAuthAccessResponse")]
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetAgentAppsAuthAccessRp> SetAgentAppsAuthAccessAsync(RollsMary.Agent.AgentService.SetAgentAppsAuthAccessRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentSummary_Permit", ReplyAction="http://tempuri.org/IAgentService/GetAgentSummary_PermitResponse")]
         RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt);
         
@@ -100904,6 +101062,22 @@ namespace RollsMary.Agent.AgentService {
         
         public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetRemittanceLabelRp> GetRemittanceLabelAsync(RollsMary.Agent.AgentService.GetByAgentCodeIn pRt) {
             return base.Channel.GetRemittanceLabelAsync(pRt);
+        }
+        
+        public RollsMary.Agent.AgentService.GetAgentAppsAuthAccessRp GetAgentAppsAuthAccess(RollsMary.Agent.AgentService.GetAgentAppsAuthAccessRt pRt) {
+            return base.Channel.GetAgentAppsAuthAccess(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetAgentAppsAuthAccessRp> GetAgentAppsAuthAccessAsync(RollsMary.Agent.AgentService.GetAgentAppsAuthAccessRt pRt) {
+            return base.Channel.GetAgentAppsAuthAccessAsync(pRt);
+        }
+        
+        public RollsMary.Agent.AgentService.SetAgentAppsAuthAccessRp SetAgentAppsAuthAccess(RollsMary.Agent.AgentService.SetAgentAppsAuthAccessRt pRt) {
+            return base.Channel.SetAgentAppsAuthAccess(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetAgentAppsAuthAccessRp> SetAgentAppsAuthAccessAsync(RollsMary.Agent.AgentService.SetAgentAppsAuthAccessRt pRt) {
+            return base.Channel.SetAgentAppsAuthAccessAsync(pRt);
         }
         
         public RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt) {

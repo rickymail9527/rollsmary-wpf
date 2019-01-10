@@ -10,6 +10,30 @@ namespace RollsMary.WebAPI.SC.Models {
         public int wMsgNo { get; set; }
         public string verify_digits { get; set; }
     }
+
+    public class SC_SetRequestIDV2 : WsMsg {
+        public long RequestID { get; set; }
+        public int wMsgNo { get; set; }
+        public string verify_digits { get; set; }
+        public string sctoken { get; set; }
+    }
+
+
+    public class SC_SetRequestID_Dtl : WsMsg {
+        public long RequestID { get; set; }
+        public int wMsgNo { get; set; }
+        public string verify_digits { get; set; }
+        public string sys_source { get; set; }
+        public string sys_function { get; set; }
+        public string agentcodein { get; set; }
+        public string agentcode { get; set; }
+        public string agentcname { get; set; }
+        public decimal amount { get; set; } = 0;
+        public string curr_code { get; set; } = "HKD";
+        public string dial_code { get; set; } = "";
+        public string phone_no { get; set; } = "";
+    }
+
     //1.2 Set Verify All Type of Password (One Time and IVR password)
     public class SetVerifyAllPassLst {
         public string license_key { get; set; }
@@ -20,6 +44,7 @@ namespace RollsMary.WebAPI.SC.Models {
         public string wOneTimePassword { get; set; }
         public string wIVRPassword { get; set; }
         public string wIVRPasswordNew { get; set; }
+        public string wNotifyUrl { get; set; }
     }
 
     public class SC_SetVerifyAllPass : WsMsg {
@@ -366,7 +391,18 @@ namespace RollsMary.WebAPI.SC.Models {
     public class GetBTMRequestData : WsMsg {
         public string wCurrCode { get; set; }
         public decimal wAmount { get; set; }
-    
+
+    }
+
+
+    public class SC_GetAgentInfo : WsMsg {
+        public string AgentCName { get; set; }
+        public string AgentCode { get; set; }
+
+    }
+
+    public class SC_GetAgentInfoRt : WsMsg {
+        public string AgentCodeIn { get; set; }
     }
 
     /*

@@ -13,14 +13,23 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.ServiceModel;
+using SwaggerWcf.Attributes;
+using System.Net;
 
 namespace RollsMary.Wcf.Services {
 
     // NOTE: You can use the "Rename" command on the "Refactor" menu to change the class name "AgentService" in code, svc and config file together.
     // NOTE: In order to launch WCF Test Client for testing this service, please select AgentService.svc or AgentService.svc.cs at the Solution Explorer and start debugging.
     [ServiceBehavior(AddressFilterMode = AddressFilterMode.Any)]
+    [SwaggerWcf("/AgentService.svc")]
+    [SwaggerWcfTag("AgentService")]
+
     public class AgentService : IAgentService {
 
+        [SwaggerWcfTag("AgentService")]
+        [SwaggerWcfResponse(HttpStatusCode.OK, "Agent (戶口) Permit Data found")]
+        [SwaggerWcfResponse(HttpStatusCode.NotFound, "Service Not Found")]
+        [SwaggerWcfResponse(HttpStatusCode.InternalServerError, "Internal error (錯誤)", true)]
         public GetAgentSummary_PermitRp GetAgentSummary_Permit(GetAgentSummary_PermitRt pRt) {
             GetAgentSummary_PermitRp _rp = new GetAgentSummary_PermitRp();
 
@@ -37,6 +46,11 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        [SwaggerWcfTag("AgentService")]
+        [SwaggerWcfResponse(HttpStatusCode.OK, "Agent (戶口) found")]
+        [SwaggerWcfResponse(HttpStatusCode.NotFound, "Service Not Found")]
+        [SwaggerWcfResponse(HttpStatusCode.InternalServerError, "Internal error (錯誤)", true)]
         public GetAgentSummary_ExistRp GetAgentSummary_Exist(GetAgentSummaryRt pRt) {
             GetAgentSummary_ExistRp _rp = new GetAgentSummary_ExistRp();
 
@@ -54,6 +68,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        [SwaggerWcfTag("AgentService")]
         public GetAgentSummaryRp GetAgentSummary(GetAgentSummaryRt pRt) {
             GetAgentSummaryRp _rp = new GetAgentSummaryRp();
 
@@ -3284,6 +3299,10 @@ namespace RollsMary.Wcf.Services {
         //    return _rp;
         //}
 
+        [SwaggerWcfTag("AgentService2")]
+        [SwaggerWcfResponse(HttpStatusCode.OK, "MD Agent (戶口) Data found")]
+        [SwaggerWcfResponse(HttpStatusCode.NotFound, "Service Not Found")]
+        [SwaggerWcfResponse(HttpStatusCode.InternalServerError, "Internal error (錯誤)", true)]
         public GetMDAgentList_MDDRp GetMDAgentList_MDD(GetMDAgentSearchRt pRt) {
             GetMDAgentList_MDDRp _rp = new GetMDAgentList_MDDRp();
             string _msg = string.Empty;
@@ -4090,7 +4109,39 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetAgentAppsAuthAccessRp GetAgentAppsAuthAccess(GetAgentAppsAuthAccessRt pRt) {
+            GetAgentAppsAuthAccessRp _rp = new GetAgentAppsAuthAccessRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wResult = _info.GetAgentAppsAuthAccess(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+
+            }
+
+            return _rp;
+
+        }
+
+        public SetAgentAppsAuthAccessRp SetAgentAppsAuthAccess(SetAgentAppsAuthAccessRt pRt) {
+            SetAgentAppsAuthAccessRp _rp = new SetAgentAppsAuthAccessRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wResult = _info.SetAgentAppsAuthAccess(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+
+        }
     }
 }
-
-

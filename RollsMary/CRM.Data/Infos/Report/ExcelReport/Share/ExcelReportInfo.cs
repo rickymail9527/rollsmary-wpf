@@ -10,6 +10,7 @@ using System.Xml.Linq;
 namespace CRM.Data.Infos.Report.ExcelReport {
     class ExcelReportInfo {
         private string crmRptConnectionString = Properties.Settings.Default.CRMRptConnectionString;
+        private string imRptConnectionString = Properties.Settings.Default.IMConnectionString;
         private ReportDataContext ReportDataContext => new ReportDataContext(crmRptConnectionString);
 
         public GetRptAdditionalExpensesResult[] GetRptAdditionalExpenses(GetRptAdditionalExpensesRt pRt, ref string pMsg) {
@@ -242,9 +243,25 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
         public GetRptDeptRequestRoomResult[] GetRptDeptRequestRoom(string pXMLFilter, string pLangCd, ref string pMsg) {
             GetRptDeptRequestRoomResult[] list = null;
+            GetRptDeptRequestRoomChatMessageResult[] msgLst = null;
             try {
                 using (var dc = this.ReportDataContext) {
                     list = dc.GetRptDeptRequestRoom(XElement.Parse(pXMLFilter), pLangCd).ToArray();
+                }
+
+                if (list?.Length > 0) {
+                    var _xmlDeptReqRoom = $"<DataSet>{string.Join("", list.Select(item => $"<DeptReqRoom RowID=\"{item.RowID}\" wRequestNo=\"{item.wRequestNo}\"/>"))}</DataSet>";
+
+                    using (var dc = new ReportDataContext(imRptConnectionString)) {
+                        msgLst = dc.GetRptDeptRequestRoomChatMessage(XElement.Parse(_xmlDeptReqRoom)).ToArray();
+                    }
+                }
+
+                // 2019-01-02： CRM_IM的db部署在另外一台服務器，不可以直接這樣取數據，要在code再call CRM_IM的sp取數據
+                if (list?.Length > 0 && msgLst?.Length > 0) {
+                    foreach (var item in list) {
+                        item.wChatMessage = msgLst.FirstOrDefault(x => x.RowID == item.RowID)?.wChatMessage ?? string.Empty;
+                    }
                 }
             } catch (Exception e) {
                 pMsg = e.Message;

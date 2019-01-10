@@ -52,6 +52,7 @@ namespace RollsMary.BPlay.ViewModel {
         private bool _afterload_Data = false;
         private bool _afterload_Ratio = false;
         private bool _afterCommRateInit = false;
+        private GetBPlayAgentProfileExtResult __BPlayAgentProfileExtResult = null;
 
         public BPlayDtlViewModel(IBPlayRepository pRepository) { __repository = pRepository; }
 
@@ -674,6 +675,7 @@ namespace RollsMary.BPlay.ViewModel {
                         UcCustomerVM.wAgentCodeIn = null;
                     }
 
+                    LoadBPlayAgentProfileExtData();
                     Cal_MaxIOU();
                 }
             }
@@ -724,6 +726,9 @@ namespace RollsMary.BPlay.ViewModel {
                     Cal_Amount();
                     BPlayTranDtlData.wOnTableCapitalAmt = BPlayTranDtlData.wCapital;
                     Cal_WinLoss();
+                    if (__BPlayAgentProfileExtResult != null && __BPlayAgentProfileExtResult.BPlayMaxLimitMultiple > 0) {
+                        BPlayTranDtlData.wCapLimitAmt = BPlayTranDtlData.wCapital * __BPlayAgentProfileExtResult.BPlayMaxLimitMultiple;
+                    }
                     break;
                 case "wTableCheckOutAmt":
                     Cal_WinLoss();
@@ -1028,6 +1033,7 @@ namespace RollsMary.BPlay.ViewModel {
 
                         break;
                     case "TelebetB_V2":
+                    case "SCMv3_BPlay":
                         BPlayTranDtlData.wPlayType = "TEL";
                         BPlayTranDtlData.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
                         BPlayTranDtlData.wCapitalType = "C";
@@ -1196,16 +1202,15 @@ namespace RollsMary.BPlay.ViewModel {
 
                 String _AgentCode = _u.wLst.Where(q => q.wType == "CUST").FirstOrDefault().wAgentCode;
 
-                //string[] _mthcomm = new string[] { "MTHCOMM", "MTHCOMMRTN", "LVLMTHCOMM", "REWARDS" };
-                string[] _mthcomm = new string[] { "MTHCOMM", "MTHCOMMRTN", "LVLMTHCOMM" };
+                string[] _mthcomm = new string[] { "MTHCOMM", "MTHCOMMRTN", "LVLMTHCOMM", "REWARDS" };
+                //string[] _mthcomm = new string[] { "MTHCOMM", "MTHCOMMRTN", "LVLMTHCOMM" };
 
                 //Update Name 月結
                 if (_u.wLst.Where(q => _mthcomm.Contains(q.wType)).Any()) {
                     foreach (var item in _u.wLst.Where(q => _mthcomm.Contains(q.wType))) {
-                        //if (item.wType == "REWARDS") {
-                        //    item.wBPlayAgentCode_Display = item.wBPlayAgentCode_Display + "(" + Lang.global_txtIsIncludeRewards + ")";
-                        //} else 
-                        if (string.IsNullOrEmpty(item.wBPlayAgentCode)) {
+                        if (item.wType == "REWARDS") {
+                            item.wBPlayAgentCode_Display = item.wBPlayAgentCode_Display + "(" + Lang.global_txtIsIncludeRewards + ")";
+                        } else if (string.IsNullOrEmpty(item.wBPlayAgentCode)) {
                             item.wBPlayAgentCode_Display = item.wBPlayAgentCode_Display + "(" + Lang.txtStoreSettle + ")";
                         } else {
                             item.wBPlayAgentCode_Display = item.wBPlayAgentCode_Display + "(" + Lang.typeSETTLEMENT_Core + ")";
@@ -1345,6 +1350,13 @@ namespace RollsMary.BPlay.ViewModel {
                 ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgInfoInputMissing, ' ', Lang.txtCompRateCurrCode));
                 return false;
             }
+
+            if (BPlayTranRatioData != null && BPlayTranRatioData.Where(s => !string.IsNullOrEmpty(s.wAgentCodeIn) && s.wRatio > 0).Any()) {
+                bool _isCanBPlayMaxRatio = CheckCanBPlayMaxRatio(UcCompanyVM.wCompNo, BPlayTranDtlData.wCapitalType, BPlayTranDtlData.wCustType, BPlayTranDtlData.wPlayType, BPlayTranDtlData.wChipCode, BPlayTranDtlData.wCustCurrCode, BPlayTranRatioData.Where(s => !string.IsNullOrEmpty(s.wAgentCodeIn) && s.wRatio > 0).ToList());
+                if (_isCanBPlayMaxRatio == false) {
+                    return false;
+                }
+            }
             return true;
         }
 
@@ -1376,12 +1388,23 @@ namespace RollsMary.BPlay.ViewModel {
                 BPlayTranDtlData.wRollAmount = (BPlayTranDtlData.wCapitalTemp ?? 0) > 0 ? BPlayTranDtlData.wCapitalTemp ?? 0 : BPlayTranDtlData.wCapital;
             }
 
+            BPlayModelExtend bExt = null;
+            if (IsFlow) {
+                if (((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay" && PageActionType == ActionType.INSERT) {
+                    bExt = new BPlayModelExtend() {
+                        pTelebetTranDtlRowID = wTelebetTranDtlRowID,
+                        pFlowCd = "SCMv3_BPlay"
+                    };
+                }
+            }
+
             SetBPlayRp _u = __repository.SetBPlay(new SetBPlayRt() {
                 bMainCompNo = LoginInfo.wCompMainNo,
 
                 pBPlayTranDtl_Lst = new List<GetBPlayTranDtlResult>() { BPlayTranDtlData }.ToArray(),
                 pBPlayTranAgent_Lst = BPlayTranRatioData.GetChange().ToArray(),
-                pBPlayTranDtlInOut_Lst = BPlayTranDtlInOutData.GetChange().ToArray()
+                pBPlayTranDtlInOut_Lst = BPlayTranDtlInOutData.GetChange().ToArray(),
+                pBPlayModelExtend = bExt
             });
             if (_u.ErrCode == 0) {
 
@@ -1609,6 +1632,8 @@ namespace RollsMary.BPlay.ViewModel {
             decimal _LastCapital = 0;
             decimal _CurrentCheckOutAmt = BPlayTranDtlData.wTableCheckOutAmt ?? 0;
             decimal _CurrentCapital = BPlayTranDtlData.wCapital;
+            decimal _CurrentTipsAmt = BPlayTranDtlData.wTips ?? 0;
+            decimal _CurrentCashAmt = BPlayTranDtlData.wBPlayCashAmt ?? 0;
 
             if (BPlayTranDtlDataLst.Where(q => q.wSeqNo == (BPlayTranDtlData.wSeqNo - 1)).Any()) {
                 GetBPlayTranDtlResult _data = BPlayTranDtlDataLst.Where(q => q.wSeqNo == (BPlayTranDtlData.wSeqNo - 1)).FirstOrDefault();
@@ -1617,6 +1642,11 @@ namespace RollsMary.BPlay.ViewModel {
             }
             // 今場離枱 - (上場離枱 + 今場本金 - 上場本金) 
             BPlayTranDtlData.wWinLoss = _CurrentCheckOutAmt - (_LastCheckOutAmt + _CurrentCapital - _LastCapital);
+
+            // 2019-01-02
+            // 原輸嬴數 = 離枱數 - 本金 + 水錢
+            // 更改後輸嬴數 = 離枱數 - 本金 + 水錢 + 取現
+            //BPlayTranDtlData.wWinLoss = _CurrentCheckOutAmt - (_LastCheckOutAmt + _CurrentCapital - _LastCapital) + _CurrentTipsAmt + _CurrentCashAmt;
 
 
             #endregion
@@ -1838,6 +1868,86 @@ namespace RollsMary.BPlay.ViewModel {
                 CommRateHistory.wDrinkRateTo = BPlayTranDtlData.wDrinkRate;
             }
         }
+
+        private async void LoadBPlayAgentProfileExtData() {
+            if (PageActionType == ActionType.INSERT) {
+                if (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
+                    try {
+                        GetBPlayAgentProfileExtRt _rt = new GetBPlayAgentProfileExtRt() { pAgentCodeIn = UcAgentVM.wAgentCodeIn };
+                        GetBPlayAgentProfileExtRp _u = await __repository.GetBPlayAgentProfileExtAsync(_rt);
+                        if (_u.msg == "OK") {
+                            if (_u.wRecordCount > 0) {
+                                __BPlayAgentProfileExtResult = _u.wLst.FirstOrDefault();
+                                if (_u.wLst.Where(s => !string.IsNullOrEmpty(s.UpLvlAgentCodeIn)).Any()) {
+                                    List<GetBPlayAgentProfileExtResult> _upLvlList = _u.wLst.Where(s => !string.IsNullOrEmpty(s.UpLvlAgentCodeIn)).ToList();
+                                    foreach (GetBPlayAgentProfileExtResult _tempResult in _upLvlList) {
+                                        BPlayTranRatioData.Add(new GetBPlayTranAgentResult() {
+                                            RowID = 0,
+                                            wBPlayTranRID = 0,
+                                            wAgentCodeIn = _tempResult.UpLvlAgentCodeIn,
+                                            wAgentCode = _tempResult.UpLvlAgentCode,
+                                            wParticipantType = "",
+                                            wParticipantName = "",
+                                            wRatio = 0,
+                                            wShareRatio = 0,
+                                            wCommRate = 0,
+                                            wCName = _tempResult.UpLvlAgentCName,
+                                            wAgentCode_Display = _tempResult.UpLvlAgentCode_Display
+                                        });
+                                    }
+                                }
+                            }
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                        }
+                    } catch (Exception ex) {
+                        ShowMessage(DialogType.Error, ex.Message);
+                    }
+
+                } else {
+                    __BPlayAgentProfileExtResult = null;
+                }
+
+            }
+        }
+
+        private bool CheckCanBPlayMaxRatio(int pCompNo, string pCapitalType, char? pCustType, string pPlayType, string pChipCode, string pCurrCode, List<GetBPlayTranAgentResult> pAgentRatioList) {
+            bool _isCanBPlayMaxRatio = true;
+            try {
+                List<CheckCanBPlayMaxRatioModel> _modelList = new List<CheckCanBPlayMaxRatioModel>();
+                if (pAgentRatioList != null && pAgentRatioList.Count > 0) {
+                    pAgentRatioList.ForEach(s => _modelList.Add(new CheckCanBPlayMaxRatioModel() {
+                        CompNo = pCompNo,
+                        CapitalType = pCapitalType,
+                        CustType = pCustType,
+                        PlayType = pPlayType,
+                        ChipCode = pChipCode,
+                        CurrCode = pCurrCode,
+                        AgentCodeIn = s.wAgentCodeIn,
+                        Ratio = s.wRatio
+                    }));
+                }
+                CheckCanBPlayMaxRatioRt _rt = new CheckCanBPlayMaxRatioRt() { pLst = _modelList.ToArray() };
+                CheckCanBPlayMaxRatioRp _u = __repository.CheckCanBPlayMaxRatio(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.wRecordCount > 0) {
+                        string AgentListStr = string.Join(Environment.NewLine, _u.wLst.Select(s => s.AgentCode_Display).ToArray());
+                        if (MessageBox.Show(Lang.global_msgInfoAskCanBPlayMaxRatio + Environment.NewLine + AgentListStr, Lang.msgAskConfirm, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
+                        } else {
+                            _isCanBPlayMaxRatio = false;
+                        }
+                    }
+                } else {
+                    _isCanBPlayMaxRatio = false;
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
+            } catch (Exception ex) {
+                _isCanBPlayMaxRatio = false;
+                ShowMessage(DialogType.Error, ex.Message);
+            }
+            return _isCanBPlayMaxRatio;
+        }
+
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pRtnType == PopupResultType.Success) {

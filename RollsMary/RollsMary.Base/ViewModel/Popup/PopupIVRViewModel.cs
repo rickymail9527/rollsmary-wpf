@@ -2543,7 +2543,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         private async void Load_IVRAuthPerson() {
             try {
-                GetIVRAuthPersonRp _rp = __repository.GetIVRAuthPerson(new GetByAgentCodeIn_Base() { pAgentCodeIn = __PageAgentCodeIn });
+                GetIVRAuthPersonRp _rp = __repository.GetIVRAuthPerson(new GetIVRAuthPersonRt() { pAgentCodeIn = __PageAgentCodeIn, pLocation = LoginInfo.wLocation });
                 if (_rp.wRecordCount > 0 && _rp.wLst != null) {
                     _rp.wLst.ToList().ForEach(e => {
                         e.wIVRMethod = IVRMethod;

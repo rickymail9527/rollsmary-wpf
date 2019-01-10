@@ -3,7 +3,9 @@ using NUnit.Framework;
 using RollsMary.Data.DataContext.ForeignDataContext;
 using RollsMary.Data.RequestModels;
 using RollsMary.Data.RequestModels.Foreign;
+using RollsMary.UnitTest;
 using RollsMary.UnitTest.Models;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -14,380 +16,900 @@ namespace RollsMary.Data.Infos.Foreign.Tests {
         private List<TestCaseModel> __testCaseList = null;
         private ForeignInfo __info = null;
 
+        private List<TestResultDtlModel> __testresultlist = null;
+        DateTime __dtTestStartTime;
+        string __sGUIDForTestBatchNo = null;
+        string __testProcessID = null;
         [TestFixtureSetUp]
         public void Setup() {
             UnitTest.Data.Repository.InitRepository("ROLLSMARY");
 
-            if (__testCaseList == null) {
-                __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "Foreign");
+            try {
+                UnitTest.Data.Repository.InitRepository("ROLLSMARY");
+
+                if (__testCaseList == null) {
+                    __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "Foreign");
+                }
+
+                if (__info == null)
+                    __info = new ForeignInfo();
+
+                if (__testresultlist == null)
+                    __testresultlist = new List<TestResultDtlModel>();
+                if (__sGUIDForTestBatchNo == null)
+                    __sGUIDForTestBatchNo = Guid.NewGuid().ToString();
+
+                if (RollsMary.UnitTest.Global.Func.TestProcessID == "") {
+                    RollsMary.UnitTest.Global.Func.TestProcessID = Guid.NewGuid().ToString();
+                    __testProcessID = RollsMary.UnitTest.Global.Func.TestProcessID;
+                } else {
+                    __testProcessID = RollsMary.UnitTest.Global.Func.TestProcessID;
+                }
+
+                __dtTestStartTime = DateTime.Now;
+
+            } catch (System.Exception) {
+
+                throw;
             }
 
-            if (__info == null)
-                __info = new ForeignInfo();
-        }
 
+
+        }
         [Test()]
         public void GetForeignTourLstTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTourLst").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignTourLst")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTourLst").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignTourLstResult> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetForeignTourLst(JsonConvert.DeserializeObject<GetForeignTourLstRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignTourLstResult> _rtnList = __info.GetForeignTourLst(JsonConvert.DeserializeObject<GetForeignTourLstRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
 
         [Test()]
         public void GetForeignTourByRowIdTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTourByRowId").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignTourByRowId")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTourByRowId").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignTourByRowIdResult> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetForeignTourByRowId(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignTourByRowIdResult> _rtnList = __info.GetForeignTourByRowId(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
 
         [Test()]
         public void GetForeignTourDtlByRIDTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTourDtlByRID").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignTourDtlByRID")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTourDtlByRID").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignTourDtlByRIDResult> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetForeignTourDtlByRID(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignTourDtlByRIDResult> _rtnList = __info.GetForeignTourDtlByRID(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
 
         [Test()]
         public void GetForeignTourDtlByTourRIDTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTourDtlByRID").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignTourDtlByTourRID")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTourDtlByTourRID").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignTourDtlByTourRIDResult> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetForeignTourDtlByTourRID(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignTourDtlByTourRIDResult> _rtnList = __info.GetForeignTourDtlByTourRID(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
 
         [Test()]
         public void GetForeignGameSiteListTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignGameSiteList").ToList();
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignGameSiteList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignGameSiteList").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignGameSiteListResult> _rtnList = null;
+                    try {
 
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+                        _rtnList = __info.GetForeignGameSiteList(ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignGameSiteListResult> _rtnList = __info.GetForeignGameSiteList(ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void SetForeignTourTest() {
-        //    Assert.Fail();
-        //}
 
-        //[Test()]
-        //public void SetForeignTourDtlTest() {
-        //    Assert.Fail();
-        //}
-
-        [Test()]    
+        [Test()]
         public void GetForeignGameSiteLstTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignGameSiteLst").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignGameSiteLst")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignGameSiteLst").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignGameSiteLstResult> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetForeignGameSiteLst(JsonConvert.DeserializeObject<GetForeignGameSiteLstRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignGameSiteLstResult> _rtnList = __info.GetForeignGameSiteLst(JsonConvert.DeserializeObject<GetForeignGameSiteLstRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
 
         [Test()]
         public void GetForeignGameSite_ByRowIDTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignGameSite_ByRowID").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignGameSite_ByRowID")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignGameSite_ByRowID").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignGameSiteResult> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetForeignGameSite_ByRowID(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignGameSiteResult> _rtnList = __info.GetForeignGameSite_ByRowID(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
 
         [Test()]
         public void GetForeignGameSiteDtl_ByGameSiteRowIDTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignGameSiteDtl_ByGameSiteRowID").ToList();
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignGameSiteDtl_ByGameSiteRowID")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignGameSiteDtl_ByGameSiteRowID").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignGameSiteDtl_ByGameSiteRowIDResult> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetForeignGameSiteDtl_ByGameSiteRowID(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
 
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignGameSiteDtl_ByGameSiteRowIDResult> _rtnList = __info.GetForeignGameSiteDtl_ByGameSiteRowID(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
 
         [Test()]
         public void GetForeignGameSiteDtl_ByRowIDTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignGameSiteDtl_ByRowID").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignGameSiteDtl_ByRowID")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignGameSiteDtl_ByRowID").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignGameSiteDtl_ByRowIDResult> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetForeignGameSiteDtl_ByRowID(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignGameSiteDtl_ByRowIDResult> _rtnList = __info.GetForeignGameSiteDtl_ByRowID(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void SetForeignGameSiteTest() {
-        //    Assert.Fail();
-        //}
-
-        //[Test()]
-        //public void SetForeignGameSiteDtlTest() {
-        //    Assert.Fail();
-        //}
 
         [Test()]
         public void GetForeignTranDtlTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTranDtl").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignTranDtl")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTranDtl").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignTranDtlResult> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetForeignTranDtl(JsonConvert.DeserializeObject<GetForeignTranDtlRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignTranDtlResult> _rtnList = __info.GetForeignTranDtl(JsonConvert.DeserializeObject<GetForeignTranDtlRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
-
+        ///////////////////////////////////////
         [Test()]
         public void GetForeignTranAgentTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTranAgent").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignTranAgent")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTranAgent").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignTranAgentResult> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetForeignTranAgent(JsonConvert.DeserializeObject<GetForeignRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignTranAgentResult> _rtnList = __info.GetForeignTranAgent(JsonConvert.DeserializeObject<GetForeignRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
 
         [Test()]
         public void GetBPlayTranDtlInOutTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBPlayTranDtlInOut").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "GetBPlayTranDtlInOut")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBPlayTranDtlInOut").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignTranDtlInOutResult> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetBPlayTranDtlInOut(JsonConvert.DeserializeObject<GetForeignRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignTranDtlInOutResult> _rtnList = __info.GetBPlayTranDtlInOut(JsonConvert.DeserializeObject<GetForeignRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
 
         [Test()]
         public void GetForeignSiteCommDrinkTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignSiteCommDrink").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignSiteCommDrink")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignSiteCommDrink").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignSiteCommDrinkResult> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetForeignSiteCommDrink(JsonConvert.DeserializeObject<GetForeignSiteCommDrinkRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignSiteCommDrinkResult> _rtnList = __info.GetForeignSiteCommDrink(JsonConvert.DeserializeObject<GetForeignSiteCommDrinkRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
 
         [Test()]
         public void GetForeignTranSettleTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTranSettle").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignTranSettle")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTranSettle").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignTranSettleResult> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetForeignTranSettle(JsonConvert.DeserializeObject<GetForeignRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignTranSettleResult> _rtnList = __info.GetForeignTranSettle(JsonConvert.DeserializeObject<GetForeignRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
 
         [Test()]
         public void GetForeignTourByTourNoTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTourByTourNo").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignTourByTourNo")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTourByTourNo").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignTourByTourNoResult> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetForeignTourByTourNo(JsonConvert.DeserializeObject<GetForeignRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignTourByTourNoResult> _rtnList = __info.GetForeignTourByTourNo(JsonConvert.DeserializeObject<GetForeignRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void SetForeignSettleTest() {
-        //    Assert.Fail();
-        //}
-
-        //[Test()]
-        //public void SetForeignTest() {
-        //    Assert.Fail();
-        //}
 
         [Test()]
         public void GetForeignTranDtlRollTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTranDtlRoll").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignTranDtlRoll")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTranDtlRoll").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignTranDtlRollResult> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetForeignTranDtlRoll(JsonConvert.DeserializeObject<GetForeignTranDtlRollRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignTranDtlRollResult> _rtnList = __info.GetForeignTranDtlRoll(JsonConvert.DeserializeObject<GetForeignTranDtlRollRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void SetForeignV2Test() {
-        //    Assert.Fail();
-        //}
 
         [Test()]
         public void GetForeignTranDtl_ByRowIDTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTranDtl_ByRowID").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignTranDtl_ByRowID")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTranDtl_ByRowID").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignTranDtl_ByRowIDResult> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetForeignTranDtl_ByRowID(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignTranDtl_ByRowIDResult> _rtnList = __info.GetForeignTranDtl_ByRowID(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void SetForeignSettleV2Test() {
-        //    Assert.Fail();
-        //}
 
         [Test()]
         public void GetForeignTranDtlV2Test() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTranDtlV2").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignTranDtlV2")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTranDtlV2").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignTranDtlV2Result> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetForeignTranDtlV2(JsonConvert.DeserializeObject<GetForeignTranDtlRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignTranDtlV2Result> _rtnList = __info.GetForeignTranDtlV2(JsonConvert.DeserializeObject<GetForeignTranDtlRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
 
         [Test()]
         public void GetForeignTranDtl_ByRefNoTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTranDtl_ByRefNo").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignTranDtl_ByRefNo")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTranDtl_ByRefNo").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignTranDtl_ByRefNoResult> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetForeignTranDtl_ByRefNo(JsonConvert.DeserializeObject<GetForeignTranDtlRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignTranDtl_ByRefNoResult> _rtnList = __info.GetForeignTranDtl_ByRefNo(JsonConvert.DeserializeObject<GetForeignTranDtlRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
 
         [Test()]
         public void GetForeignTranSettleV2Test() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTranSettleV2").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "GetForeignTranSettleV2")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTranSettleV2").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetForeignTranSettleV2Result> _rtnList = null;
+                    try {
+                        _rtnList = __info.GetForeignTranSettleV2(JsonConvert.DeserializeObject<GetForeignRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
+                        __testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
+                        __testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignTranSettleV2Result> _rtnList = __info.GetForeignTranSettleV2(JsonConvert.DeserializeObject<GetForeignRt>(_t.wInputJson), ref _rtnMsg);
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                string msg = "No insert record into util.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
 
 
+
+
+
+        /// <summary>
+        /// This function will run after all selected test in this class is finished.
+        /// </summary>
+        [NUnit.Framework.OneTimeTearDown]
+        public void AfterAllTest() {
+            //Save result to DB.
+            Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, System.Configuration.ConfigurationManager.ConnectionStrings["RollsMary.Data.Properties.Settings.RollsMaryRptConnectionString"].ConnectionString, __testProcessID);
+
+        }
 
     }
 }

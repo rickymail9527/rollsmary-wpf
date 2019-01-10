@@ -24,5 +24,8 @@
         public const string CRM_DeptReqRoom = "DeptReqRoom";
         public const string CRM_DeptRespRoom = "DeptRespRoom";
         public const string CRM_AllotmentHotelDaily = "AllotmentHotelDaily";
+
+        public const string SUNERP_TelebetTranFundInRequest = "TelebetTranFundInRequest";
+        public const string SUNERP_TelebetTranList = "TelebetTranList";
     }
 }

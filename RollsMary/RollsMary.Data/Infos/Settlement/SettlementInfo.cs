@@ -1626,7 +1626,7 @@ namespace RollsMary.Data.Infos.Settlement {
             return _result;
         }
 
-        #region 存款回贈
+        #region 回贈
         //dbo  schemas name，並且以spa作為前綴的全部不改
         // e.g.  [dbo].[spaDeleteAdjustRollingByTranNo]
         public List<CalcChipTranInterestResult> GetCalcChipTranInterest(GetCalcChipTranInterestRt pRt, ref string reBatchNo, ref int? retCode, ref string pMsg) {
@@ -2326,7 +2326,7 @@ namespace RollsMary.Data.Infos.Settlement {
             string _errMsg = string.Empty;
 
             using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
-                _dc.CommandTimeout = 15;
+                _dc.CommandTimeout = 180;
 
                 _syncURL = _dc.GetSysTable_ByItemCode("Telebet_API_URL").Select(s => s.wValue).FirstOrDefault();
                 try {
@@ -2353,7 +2353,7 @@ namespace RollsMary.Data.Infos.Settlement {
             int? _errCode = 0;
 
             using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
-                _dc.CommandTimeout = 15;
+                _dc.CommandTimeout = 180;
 
                 try {
                     XElement pXML = null;
@@ -2568,7 +2568,7 @@ namespace RollsMary.Data.Infos.Settlement {
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    
+
                     XElement _pCurrXML = XElement.Parse(string.IsNullOrEmpty(pRt.pCurrLst) ? "<CurrList><Curr/></CurrList>" : pRt.pCurrLst);
                     XElement _pCommXML = XElement.Parse(string.IsNullOrEmpty(pRt.pCommLst) ? "<CommSetLst><CommSet/></CommSetLst>" : pRt.pCommLst);
 

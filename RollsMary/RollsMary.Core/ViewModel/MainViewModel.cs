@@ -171,6 +171,8 @@ namespace RollsMary.Core.ViewModel {
                     StartCageCardRead();
                 }
                 GetCustomerCountTelebetTran();
+                GetTelebetTranFundInRequestCount();
+                GetTelebetTranListCount();
                 GetTelebetV2TranCount();
                 GetCustExtRollRequestCount();
                 GetCreditControlMessage();
@@ -1131,6 +1133,20 @@ namespace RollsMary.Core.ViewModel {
             set { Set(() => TeleBCnt, ref __teleBCnt, value); }
         }
 
+        private int __SCMv3TelbApprovalDtlCnt = 0;
+
+        public int SCMv3TelbApprovalDtlCnt {
+            get { return __SCMv3TelbApprovalDtlCnt; }
+            set { Set(() => SCMv3TelbApprovalDtlCnt, ref __SCMv3TelbApprovalDtlCnt, value); }
+        }
+
+        private int __SCMv3TelebTranLstCnt = 0;
+
+        public int SCMv3TelebTranLstCnt {
+            get { return __SCMv3TelebTranLstCnt; }
+            set { Set(() => SCMv3TelebTranLstCnt, ref __SCMv3TelebTranLstCnt, value); }
+        }
+
         private int __telbV2Cnt = 0;
 
         public int TelbV2Cnt {
@@ -1164,6 +1180,34 @@ namespace RollsMary.Core.ViewModel {
         public SolidColorBrush TelebetBtnBackgroundColor {
             get { return __telebetBtnBackgroundColor; }
             set { Set(() => TelebetBtnBackgroundColor, ref __telebetBtnBackgroundColor, value); }
+        }
+
+        private SolidColorBrush __SCMv3TelbApprovalDtlBtnForegroundColor = new SolidColorBrush(Colors.White);
+
+        public SolidColorBrush SCMv3TelbApprovalDtlBtnForegroundColor {
+            get { return __SCMv3TelbApprovalDtlBtnForegroundColor; }
+            set { Set(() => SCMv3TelbApprovalDtlBtnForegroundColor, ref __SCMv3TelbApprovalDtlBtnForegroundColor, value); }
+        }
+
+        private SolidColorBrush __SCMv3TelbApprovalDtlBtnBackgroundColor = new SolidColorBrush(Colors.Black);
+
+        public SolidColorBrush SCMv3TelbApprovalDtlBtnBackgroundColor {
+            get { return __SCMv3TelbApprovalDtlBtnBackgroundColor; }
+            set { Set(() => SCMv3TelbApprovalDtlBtnBackgroundColor, ref __SCMv3TelbApprovalDtlBtnBackgroundColor, value); }
+        }
+
+        private SolidColorBrush __SCMv3TelebTranLstBtnForegroundColor = new SolidColorBrush(Colors.White);
+
+        public SolidColorBrush SCMv3TelebTranLstBtnForegroundColor {
+            get { return __SCMv3TelebTranLstBtnForegroundColor; }
+            set { Set(() => SCMv3TelebTranLstBtnForegroundColor, ref __SCMv3TelebTranLstBtnForegroundColor, value); }
+        }
+
+        private SolidColorBrush __SCMv3TelebTranLstBtnBackgroundColor = new SolidColorBrush(Colors.Black);
+
+        public SolidColorBrush SCMv3TelebTranLstBtnBackgroundColor {
+            get { return __SCMv3TelebTranLstBtnBackgroundColor; }
+            set { Set(() => SCMv3TelebTranLstBtnBackgroundColor, ref __SCMv3TelebTranLstBtnBackgroundColor, value); }
         }
 
         private SolidColorBrush __telebetV2BtnForegroundColor = new SolidColorBrush(Colors.White);
@@ -1417,6 +1461,8 @@ namespace RollsMary.Core.ViewModel {
                 __signalRHubService.RegisterListener();
 
                 GetCustomerCountTelebetTran();
+                GetTelebetTranFundInRequestCount();
+                GetTelebetTranListCount();
                 GetTelebetV2TranCount();
                 GetCustExtRollRequestCount();
                 GetDeptNotificationCount();
@@ -1436,6 +1482,8 @@ namespace RollsMary.Core.ViewModel {
             Messenger.Default.Register<CiscoStatusMessage>(this, OnCiscoStatusMessage);
             Messenger.Default.Register<UpdateCountMessage>(this, OnUpdateCountMessage);
             Messenger.Default.Register<UpdateTelebetCountMessage>(this, OnUpdateTelebetCountMessage);
+            Messenger.Default.Register<UpdateTelebetTranFundInRequestCountMessage>(this, OnUpdateTelebetTranFundInRequestCountMessage);
+            Messenger.Default.Register<UpdateTelebetTranListCountMessage>(this, OnUpdateTelebetTranListCountMessage);
             Messenger.Default.Register<UpdateTelebetV2CountMessage>(this, OnUpdateTelebetV2CountMessage);
             Messenger.Default.Register<ProfileReturnMessage>(this, OnProFileMessage);
             Messenger.Default.Register<TypeKeyTaskMessage>(this, OnTypeKeyTaskMessage);
@@ -2190,10 +2238,21 @@ namespace RollsMary.Core.ViewModel {
 
         }
 
+        private void OnUpdateTelebetTranFundInRequestCountMessage(UpdateTelebetTranFundInRequestCountMessage pMessage) {
+            GetTelebetTranFundInRequestCount();
+
+        }
+
+        private void OnUpdateTelebetTranListCountMessage(UpdateTelebetTranListCountMessage pMessage) {
+            GetTelebetTranListCount();
+
+        }
+
         private void OnUpdateTelebetV2CountMessage(UpdateTelebetV2CountMessage pMessage) {
             GetTelebetV2TranCount();
 
         }
+
 
         private async void WriteAPILog(WriteApiLog_CoreRt pRt) {
             await __repository.WriteApiLog_Core(pRt);
@@ -3060,25 +3119,27 @@ namespace RollsMary.Core.ViewModel {
         private void OnStartTrace() {
             Tracing = true;
             RollsMary.Share.Global.Variable.bIsTracing = true;
-            RollsMary.Share.Global.Variable.TraceID = Environment.MachineName + DateTime.Now.ToString("yyyyMMddHHmmss");
-            Messenger.Default.Send(new DialogMessage {
-                dialogType = DialogType.Information,
-                Message = "Start Trace. ID: " + RollsMary.Share.Global.Variable.TraceID,
-                timeoutInMilliseconds = 3 * 1000,
-                PopupCloseMsg = false
-            });
+            RollsMary.Share.Global.Variable.TraceID = (RollsMary.Share.Global.Variable.TraceID == null) ? Environment.MachineName + DateTime.Now.ToString("yyyyMMddHHmmss") : RollsMary.Share.Global.Variable.TraceID;
+            CreatePopup(typeof(Core.View.TraceRemarkView), "", new ModelBase() { }, false);
+            //Messenger.Default.Send(new DialogMessage {
+            //    dialogType = DialogType.Information,
+            //    Message = "Start Trace. ID: " + RollsMary.Share.Global.Variable.TraceID,
+            //    timeoutInMilliseconds = 3 * 1000,
+            //    PopupCloseMsg = false
+            //});
         }
 
         private void OnEndTrace() {
             Tracing = false;
-            RollsMary.Share.Global.Variable.bIsTracing = false;
-            RollsMary.Share.Global.Variable.TraceID = null;
             Messenger.Default.Send(new DialogMessage {
                 dialogType = DialogType.Information,
-                Message = "End Trace",
+                Message = "End Trace : " + RollsMary.Share.Global.Variable.TraceID,
                 timeoutInMilliseconds = 3 * 1000,
                 PopupCloseMsg = false
             });
+            RollsMary.Share.Global.Variable.bIsTracing = false;
+            RollsMary.Share.Global.Variable.TraceID = null;
+            RollsMary.Share.Global.Variable.TraceRemark = null;
         }
 
 
@@ -3259,6 +3320,38 @@ namespace RollsMary.Core.ViewModel {
                     } else {
                         GetCustomerCountTelebetTranResult _data = _u.wLst.FirstOrDefault();
                         TeleBCnt = _data.cnt ?? 0;
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            }
+        }
+
+        private async void GetTelebetTranFundInRequestCount() {
+            try {
+                GetTelebetTranFundInRequestCountRt _rt = new GetTelebetTranFundInRequestCountRt() { pCompNo = LoginInfo.wCompNo, pCageCodeIn = LoginInfo.wCageCodeIn };
+                GetTelebetTranFundInRequestCountRp _u = await __repository.GetTelebetTranFundInRequestCountAsync(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.wLst == null || _u.wRecordCount == 0) {
+                        ShowMessage(DialogType.Information, Lang.txtNoData);
+                    } else {
+                        GetTelebetTranFundInRequestCountResult _data = _u.wLst.FirstOrDefault();
+                        SCMv3TelbApprovalDtlCnt = _data.RecCount ?? 0;
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            }
+        }
+
+        private async void GetTelebetTranListCount() {
+            try {
+                GetTelebetTranListCountRt _rt = new GetTelebetTranListCountRt() { pCompNo = LoginInfo.wCompNo };
+                GetTelebetTranListCountRp _u = await __repository.GetTelebetTranListCountAsync(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.wLst != null) {
+                        GetTelebetTranListCountResult _data = _u.wLst.FirstOrDefault();
+                        SCMv3TelebTranLstCnt = _data.RecCount ?? 0;
                     }
                 }
             } catch (Exception _ex) {
@@ -3584,6 +3677,32 @@ namespace RollsMary.Core.ViewModel {
                 TelebetBtnForegroundColor = new SolidColorBrush(Colors.White);
             }
 
+            if (SCMv3TelbApprovalDtlCnt > 0) {
+                if (Colors.Red.Equals(SCMv3TelbApprovalDtlBtnBackgroundColor.Color)) {
+                    Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                    SCMv3TelbApprovalDtlBtnBackgroundColor = new SolidColorBrush(color);
+                } else {
+                    SCMv3TelbApprovalDtlBtnBackgroundColor = new SolidColorBrush(Colors.Red);
+                }
+            } else {
+                Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                SCMv3TelbApprovalDtlBtnBackgroundColor = new SolidColorBrush(color);
+                SCMv3TelbApprovalDtlBtnForegroundColor = new SolidColorBrush(Colors.White);
+            }
+
+            if (SCMv3TelebTranLstCnt > 0) {
+                if (Colors.Red.Equals(SCMv3TelebTranLstBtnBackgroundColor.Color)) {
+                    Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                    SCMv3TelebTranLstBtnBackgroundColor = new SolidColorBrush(color);
+                } else {
+                    SCMv3TelebTranLstBtnBackgroundColor = new SolidColorBrush(Colors.Red);
+                }
+            } else {
+                Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                SCMv3TelebTranLstBtnBackgroundColor = new SolidColorBrush(color);
+                SCMv3TelebTranLstBtnForegroundColor = new SolidColorBrush(Colors.White);
+            }
+
             if (TelbV2Cnt > 0) {
                 if (Colors.Red.Equals(TelebetV2BtnBackgroundColor.Color)) {
                     Color color = (Color)ColorConverter.ConvertFromString("#545554");
@@ -3835,6 +3954,28 @@ namespace RollsMary.Core.ViewModel {
                     _TelbDetailCommand = new RelayCommand(OnTelbDetailCommand);
                 }
                 return _TelbDetailCommand;
+            }
+        }
+
+        private ICommand _SCMv3TelbApprovalDtlCommand;
+
+        public ICommand SCMv3TelbApprovalDtlCommand {
+            get {
+                if (_SCMv3TelbApprovalDtlCommand == null) {
+                    _SCMv3TelbApprovalDtlCommand = new RelayCommand(OnSCMv3TelbApprovalDtlCommand);
+                }
+                return _SCMv3TelbApprovalDtlCommand;
+            }
+        }
+
+        private ICommand _SCMv3TelebTranLstCommand;
+
+        public ICommand SCMv3TelebTranLstCommand {
+            get {
+                if (_SCMv3TelebTranLstCommand == null) {
+                    _SCMv3TelebTranLstCommand = new RelayCommand(OnSCMv3TelebTranLstCommand);
+                }
+                return _SCMv3TelebTranLstCommand;
             }
         }
 
@@ -4149,6 +4290,14 @@ namespace RollsMary.Core.ViewModel {
 
         private void OnTelbDetailCommand() {
             CreatePage("RollsMary.TeleBet.dll", "RollsMary.TeleBet.View.TelbApprovalDtlView", ViewModelCode.TELBAPPROVALDTL, new ModelBase() { bRefNo = "CAGE" });//這裡的bRefNo當pOperateType用
+        }
+
+        private void OnSCMv3TelbApprovalDtlCommand() {
+            CreatePage("RollsMary.TeleBet.dll", "RollsMary.TeleBet.View.SCMv3TelbApprovalDtlView", ViewModelCode.SCMV3TELBAPPROVALDTL, new ModelBase() { bRefNo = "CAGE" });//這裡的bRefNo當pOperateType用
+        }
+
+        private void OnSCMv3TelebTranLstCommand() {
+            CreatePage("RollsMary.TeleBet.dll", "RollsMary.TeleBet.View.SCMv3TelbTranLstView", ViewModelCode.SCMV3TELBTRANLST, new ModelBase() { bRefNo = "MAINPAGE" });
         }
 
         private void OnTelbV2Command() {

@@ -1065,6 +1065,8 @@ namespace CRM.Booking.ViewModel {
                         ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Cash Transfer Details", ParamIn.bActionType.ToString(), _rp.msg));
                     } else {
                         if (_rp.wCashTransferRid > 0) {
+                            PageActionType = ParamIn.bActionType = ActionType.UPDATE;
+
                             long _rowID = (long)_rp.wCashTransferRid;
                             SendExchangeSMS(_rp.wTransferGUID, "CashTransferDtlViewModel");
                             //Reset
@@ -1072,8 +1074,6 @@ namespace CRM.Booking.ViewModel {
                             BookingRefNoLstData.Clear();
                             CashTransferDtlData.Clear();
                             SelectedBookingRefNoLstData.Clear();
-
-                            PageActionType = ParamIn.bActionType = ActionType.UPDATE;
 
                             LoadCashTransfer(_rowID);
                             LoadCashTransferDtl(_rowID);

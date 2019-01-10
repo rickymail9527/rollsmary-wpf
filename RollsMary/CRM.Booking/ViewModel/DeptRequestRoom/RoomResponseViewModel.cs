@@ -269,17 +269,40 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        public void CreateRoomResponse() {
-            var _rep = new RoomResponseModel(this.DeptRequestRoomRid, LoginInfo.wDept?.ToUpper() == "ROOM" ? "CB" : "RA", "P") {
-                IsEdit = true,
-                HotelRid = this.HotelRid,
-                RoomTypeRid = this.RoomTypeRid,
-                CheckInDate = this.CheckInDate,
-                CheckOutDate = this.CheckOutDate,
-                DeptStatus = LoginInfo.wDept?.ToUpper() == "ROOM" ? "CB" : "RA"
-            };
+        public void AddRoomResponse(RoomRequestModel<RoomResponseViewModel> roomRequest) {
+            //var _rep = new RoomResponseModel(this.DeptRequestRoomRid, LoginInfo.wDept?.ToUpper() == "ROOM" ? "CB" : "RA", "P") {
+            //    IsEdit = true,
+            //    HotelRid = this.HotelRid,
+            //    RoomTypeRid = this.RoomTypeRid,
+            //    CheckInDate = this.CheckInDate,
+            //    CheckOutDate = this.CheckOutDate,
+            //    DeptStatus = LoginInfo.wDept?.ToUpper() == "ROOM" ? "CB" : "RA"
+            //};
 
-            this.RoomResponseLst.Insert(0, _rep);
+            // this.RoomResponseLst.Insert(0, _rep);
+
+            // 2019-01-03
+            var _req = roomRequest;
+            if (_req != null) {
+                var _deptStatus = _req.RequestDeptCd == _req.DeptFollowedCd ? "CB" : "RA";
+
+                var _rep = new RoomResponseModel(_req.RowId, _deptStatus, "P") {
+                    IsEdit = true,
+                    BigBedRoomAmt = _req.BigBedRoomAmt,
+                    DoubleBedRoomAmt = _req.DoubleBedRoomAmt,
+                    SuiteRoomAmt = _req.SuiteRoomAmt,
+                    HotelRid = _req.HotelRid,
+                    RoomTypeRid = _req.RoomTypeRid,
+                    CheckInDate = _req.CheckInDate,
+                    CheckOutDate = _req.CheckOutDate,
+                    DeptStatus = _deptStatus
+                };
+
+                this.RoomResponseLst.Insert(0, _rep);
+
+                // 從需求把房間數量帶了過來，此處要計算一次總值
+                this.LoadHotelRoomAmount(_rep);
+            }
         }
 
         public void SaveRoomResponse(RoomResponseModel roomResponse) {

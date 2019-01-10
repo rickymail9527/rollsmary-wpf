@@ -16,5 +16,14 @@ namespace RollsMary.Data.RequestModels.BPlay {
 
         [DataMember]
         public List<GetBPlayTranDtlInOutResult> pBPlayTranDtlInOut_Lst { get; set; }
+
+        [DataMember]
+        public BPlayModelExtend pBPlayModelExtend { get; set; }
     }
+
+    public class BPlayModelExtend {
+        public long pTelebetTranDtlRowID { get; set; }
+        public string pFlowCd { get; set; }
+    }
+
 }

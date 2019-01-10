@@ -1051,8 +1051,8 @@ namespace RollsMary.Marker.Service {
                 }
             }
             return _rtn;
-          }
-		 public async Task<GetIVRActionVerifyRequestDtlByRidRp> GetIVRActionVerifyRequestDtlByRid(GetIVRActionVerifyRequestDtlByRidRt pRt) {
+        }
+        public async Task<GetIVRActionVerifyRequestDtlByRidRp> GetIVRActionVerifyRequestDtlByRid(GetIVRActionVerifyRequestDtlByRidRt pRt) {
             GetIVRActionVerifyRequestDtlByRidRp _rtn = new GetIVRActionVerifyRequestDtlByRidRp();
             using (var _client = CreateClient()) {
                 try {
@@ -1075,5 +1075,29 @@ namespace RollsMary.Marker.Service {
             }
             return _rtn;
         }
+
+        #region "SUNERP"
+        public async Task<GetTelebetWalletTranByRowIDRp> GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt) {
+            GetTelebetWalletTranByRowIDRp _rtn = new GetTelebetWalletTranByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetWalletTranByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetProcessTelebetWalletTranRp> SetProcessTelebetWalletTran(SetProcessTelebetWalletTranRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return await _client.SetProcessTelebetWalletTranAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+        }
+        #endregion
     }
 }

@@ -1372,7 +1372,7 @@
     <value>必需填入單號碼</value>
   </data>
   <data name="global_msgErrInterestMonthNotCompleted" xml:space="preserve">
-    <value>存款回贈月份不能為未結束之月份</value>
+    <value>回贈月份不能為未結束之月份</value>
   </data>
   <data name="global_msgErrIVRAuthExpired" xml:space="preserve">
     <value>IVR操作逾時; 請重新授權</value>
@@ -2532,6 +2532,9 @@
   <data name="global_txtExpired" xml:space="preserve">
     <value>已過期</value>
   </data>
+  <data name="MDRpt_txtExpired" xml:space="preserve">
+    <value>已簽已過期</value>
+  </data>
   <data name="global_txtExpParentCode" xml:space="preserve">
     <value>消費類型</value>
   </data>
@@ -2777,6 +2780,9 @@
   </data>
   <data name="global_txtNotExpired" xml:space="preserve">
     <value>未過期</value>
+  </data>
+  <data name="MDRtp_txtNotExpired" xml:space="preserve">
+    <value>已簽未過期</value>
   </data>
   <data name="global_txtNotFound" xml:space="preserve">
     <value>找不到</value>
@@ -5326,7 +5332,7 @@
     <value>帳戶利益最終歸屬者</value>
   </data>
   <data name="txtBPlayCashOutLstTitle" xml:space="preserve">
-    <value>B數水錢支出列表</value>
+    <value>B數支出列表</value>
   </data>
   <data name="txtBPlayCompSummary" xml:space="preserve">
     <value>來貨人總表</value>
@@ -8611,7 +8617,7 @@
     <value>每月</value>
   </data>
   <data name="txtMonthlyInt" xml:space="preserve">
-    <value>存款回贈</value>
+    <value>回贈</value>
   </data>
   <data name="txtMonthlyInterestWorkList" xml:space="preserve">
     <value>月息派發管理</value>
@@ -13056,6 +13062,9 @@
   <data name="typeCHIPTRANB_Report" xml:space="preserve">
     <value>存卡報表</value>
   </data>
+  <data name="typeAGENTSTATUSRPT_Report" xml:space="preserve">
+    <value>戶口狀態變動報表</value>
+  </data>
   <data name="typeCHIPTRANCURREXCHANGE_Core" xml:space="preserve">
     <value>貨幣轉換</value>
   </data>
@@ -15220,7 +15229,7 @@
     <value>即出佣金</value>
   </data>
   <data name="typeSETTLEINTERESTRATELST_Core" xml:space="preserve">
-    <value>存款回贈</value>
+    <value>回贈</value>
   </data>
   <data name="typeSETTLEITEMDRINKSETDTL_Core" xml:space="preserve">
     <value>股東組佣金食津設記錄</value>
@@ -18145,7 +18154,7 @@
     <value>派息日期</value>
   </data>
   <data name="wInterested" xml:space="preserve">
-    <value>已派存款回贈</value>
+    <value>已派回贈</value>
   </data>
   <data name="wInterestRate" xml:space="preserve">
     <value>利率</value>
@@ -24809,7 +24818,7 @@
     <value>顯示日曆</value>
   </data>
   <data name="txtDeptRoomRequestTitle" xml:space="preserve">
-    <value>酒店訂房管理</value>
+    <value>部門酒店訂房管理</value>
   </data>
   <data name="txtHelpTitle" xml:space="preserve">
     <value>幫助</value>
@@ -26973,6 +26982,9 @@
   <data name="txtSelfEmployed" xml:space="preserve">
     <value>自僱</value>
   </data>
+  <data name="txtCreditIncublePreset" xml:space="preserve">
+    <value>總批額(包臨時額)</value>
+  </data>
   <data name="txtFullTime" xml:space="preserve">
     <value>全職受僱</value>
   </data>
@@ -27140,6 +27152,12 @@
   </data>
   <data name="txtBookingEndDate" xml:space="preserve">
     <value>預訂截止日期</value>
+  </data>
+  <data name="txtSunCRMStartDate" xml:space="preserve">
+    <value>SunCRM開始日期</value>
+  </data>
+  <data name="txtSunCRMEndDate" xml:space="preserve">
+    <value>SunCRM結束日期</value>
   </data>
   <data name="txtBookingDeptRoomNotStart" xml:space="preserve">
     <value>特別日子《{0}》活動尚未開始{1}</value>
@@ -29060,7 +29078,7 @@
     <value>戶主/授權人修改密碼</value>
   </data>
   <data name="txtIsComm" xml:space="preserve">
-    <value>業績歸屬</value>
+    <value>業績跟進</value>
   </data>
   <data name="txtNewIsComm" xml:space="preserve">
     <value>新業績歸屬</value>
@@ -29626,6 +29644,12 @@
   <data name="wLastNoticeDate" xml:space="preserve">
     <value>最後通報日期</value>
   </data>
+  <data name="typeTELEBETWALLETTRANDTL_Core" xml:space="preserve">
+    <value>好E投錢包記錄V3</value>
+  </data>
+  <data name="typeTELEBETWALLETTRANLST_Core" xml:space="preserve">
+    <value>好E投錢包管理V3</value>
+  </data>
   <data name="Msg_txtAskDeleteCashTransferDtl" xml:space="preserve">
     <value>是否確定刪除交易？</value>
   </data>
@@ -29641,6 +29665,96 @@
   <data name="wCustomer" xml:space="preserve">
     <value>在場客人</value>
   </data>
+  <data name="typeTELEBETREQUESTACCOUNTLST_Core" xml:space="preserve">
+    <value>線上會員申請管理</value>
+  </data>
+  <data name="txtTelebetAccountStatusI" xml:space="preserve">
+    <value>待處理</value>
+  </data>
+  <data name="txtTelebetAccountStatusS" xml:space="preserve">
+    <value>確認</value>
+  </data>
+  <data name="txtTelebetAccountStatusF" xml:space="preserve">
+    <value>拒絕</value>
+  </data>
+  <data name="txtCrtTimestamp" xml:space="preserve">
+    <value>提交日期</value>
+  </data>
+  <data name="txtFirstNameTel" xml:space="preserve">
+    <value>姓</value>
+  </data>
+  <data name="txtLastNameTel" xml:space="preserve">
+    <value>名</value>
+  </data>
+  <data name="txtTelbDisplayName" xml:space="preserve">
+    <value>電投顯示名稱</value>
+  </data>
+  <data name="txtTelbTel" xml:space="preserve">
+    <value>電投電話</value>
+  </data>
+  <data name="txtRatioTelb" xml:space="preserve">
+    <value>電投占成</value>
+  </data>
+  <data name="txtCurrCodeTelb" xml:space="preserve">
+    <value>電投貨幣</value>
+  </data>
+  <data name="txtCreditAmountTelb" xml:space="preserve">
+    <value>電投存點</value>
+  </data>
+  <data name="txtIsReadyRemittance" xml:space="preserve">
+    <value>客人是否現在裝備匯款</value>
+  </data>
+  <data name="txtContactIM" xml:space="preserve">
+    <value>可聯絡之聊天軟件</value>
+  </data>
+  <data name="txtRemarkTelb" xml:space="preserve">
+    <value>電投備註</value>
+  </data>
+  <data name="btnInfo" xml:space="preserve">
+    <value>查看</value>
+  </data>
+  <data name="txtApprovedTelb" xml:space="preserve">
+    <value>審批</value>
+  </data>
+  <data name="txtWorldCheckStatus" xml:space="preserve">
+    <value>World check</value>
+  </data>
+  <data name="btnSendSMS" xml:space="preserve">
+    <value>發送SMS</value>
+  </data>
+  <data name="txtTelbDialCode" xml:space="preserve">
+    <value>電話區號</value>
+  </data>
+  <data name="txtTelbTelNumber" xml:space="preserve">
+    <value>電話號碼</value>
+  </data>
+  <data name="txtApprovedStatusTelb" xml:space="preserve">
+    <value>審批狀態</value>
+  </data>
+  <data name="typeSCMV3TELBTRANLST_Core" xml:space="preserve">
+    <value>電投記錄管理V3</value>
+  </data>
+  <data name="txtIDFront" xml:space="preserve">
+    <value>正面</value>
+  </data>
+  <data name="txtIDBack" xml:space="preserve">
+    <value>反面</value>
+  </data>
+  <data name="txtSCMv3TelbApprovalDtl" xml:space="preserve">
+    <value>e城出碼</value>
+  </data>
+  <data name="txtTelbTranVer" xml:space="preserve">
+    <value>電投方式</value>
+  </data>
+  <data name="txtTelbTranVer_v1" xml:space="preserve">
+    <value>v1</value>
+  </data>
+  <data name="txtTelbTranVer_v2" xml:space="preserve">
+    <value>v2</value>
+  </data>
+  <data name="typeSCMV3TELBAPPROVALDTL_Core" xml:space="preserve">
+    <value>SCMv3出碼確認</value>
+  </data>
   <data name="msgDiaOrSmsNumEmpty" xml:space="preserve">
     <value>電話或短信號碼沒有填寫，繼續儲存嗎？</value>
   </data>
@@ -29649,8 +29763,8 @@
   </data>
   <data name="typeAGENTRELATED_OTHERDATA_Core" xml:space="preserve">
     <value>查數易快捷按鍵</value>
-  </data>  
-  <data name="txtReceive" xml:space="preserve">  
+  </data>
+  <data name="txtReceive" xml:space="preserve">
     <value>收到</value>
   </data>
   <data name="wHightlyAgent" xml:space="preserve">
@@ -29704,6 +29818,78 @@
   <data name="txtNewFollow" xml:space="preserve">
     <value>最新跟進</value>
   </data>
+  <data name="typeSCMV3TELBAPPROVALINFO_Core" xml:space="preserve">
+    <value>出碼確認</value>
+  </data>
+  <data name="txtChooseAction" xml:space="preserve">
+    <value>請選擇動作</value>
+  </data>
+  <data name="typePOPUPSCMV3TELBCAGEBUYCHIP_Core" xml:space="preserve">
+    <value>賬房買碼</value>
+  </data>
+  <data name="txtBPlayRefNoSample2" xml:space="preserve">
+    <value>例如: BTA00019</value>
+  </data>
+  <data name="txtMsgInfoPlsInputOperateRefNoOrBPlayRefNo" xml:space="preserve">
+    <value>請輸入營運編號或者B數編號</value>
+  </data>
+  <data name="txtOperateRefNoSample2" xml:space="preserve">
+    <value>例如: YTA00017</value>
+  </data>
+  <data name="typePOPUPSCMV3TELEBETTRANPLAYTYPEINFO_Core" xml:space="preserve">
+    <value>電投記錄玩法</value>
+  </data>
+  <data name="global_msgInvalidOperateRefNo" xml:space="preserve">
+    <value>營運編號不存在/已取消/已離場/已結算</value>
+  </data>
+  <data name="txtSCMv3TelbTranLst" xml:space="preserve">
+    <value>e城結算</value>
+  </data>
+  <data name="txtTelbActionType_EXCHANGE" xml:space="preserve">
+    <value>交易完成</value>
+  </data>
+  <data name="txtTelbActionType_FUND_IN" xml:space="preserve">
+    <value>點數存入</value>
+  </data>
+  <data name="txtTelbActionType_FUND_OUT_REQUEST" xml:space="preserve">
+    <value>提取要求</value>
+  </data>
+  <data name="txtTelbActionType_FUND_OUT_SUCCESS" xml:space="preserve">
+    <value>提取完成</value>
+  </data>
+  <data name="txtTelbActionType_PLAY_EXIT" xml:space="preserve">
+    <value>客人離場</value>
+  </data>
+  <data name="txtTelbActionType_ROLLBACK_EXCHANGE" xml:space="preserve">
+    <value>取消交易</value>
+  </data>
+  <data name="txtTelbActionType_TRANSFER_FUND_IN" xml:space="preserve">
+    <value>點數轉入</value>
+  </data>
+  <data name="txtTelbActionType_TRANSFER_FUND_OUT" xml:space="preserve">
+    <value>點數轉出</value>
+  </data>
+  <data name="txtTelbSysStageOptLst_v3_1" xml:space="preserve">
+    <value>資金存入設定中</value>
+  </data>
+  <data name="txtTelbSysStageOptLst_v3_2" xml:space="preserve">
+    <value>資金存入未確認</value>
+  </data>
+  <data name="txtTelbSysStageOptLst_v3_3" xml:space="preserve">
+    <value>資金存入已確認</value>
+  </data>
+  <data name="txtTelbSysStageOptLst_v3_8" xml:space="preserve">
+    <value>客人離場</value>
+  </data>
+  <data name="txtTelbSysStageOptLst_v3_9" xml:space="preserve">
+    <value>交易完成</value>
+  </data>
+  <data name="typeSCMV3TELEBETADJUSTROLLING_Core" xml:space="preserve">
+    <value>電投轉碼調整</value>
+  </data>
+  <data name="global_msgAdmissionIDNotExists" xml:space="preserve">
+    <value>入場編號不存在</value>
+  </data>
   <data name="txtIsComm" xml:space="preserve">
     <value>業績跟進</value>
   </data>
@@ -29716,7 +29902,6 @@
   <data name="txtRemittanceSummary" xml:space="preserve">
     <value>匯款概況</value>
   </data>
-
   <data name="txtOtherBusinessCoop" xml:space="preserve">
     <value>洽談其他業務合作</value>
   </data>
@@ -29729,10 +29914,100 @@
   <data name="typeREMITTANCE_Core" xml:space="preserve">
     <value>匯款概況</value>
   </data>
+  <data name="txtNoCheckInRec" xml:space="preserve">
+    <value>沒有入場記錄</value>
+  </data>
+  <data name="typeVIPRPT_Core" xml:space="preserve">
+    <value>VIP報表</value>
+  </data>
+  <data name="typeVIPCONTACTTRANRPT_Core" xml:space="preserve">
+    <value>VIP飯局/約會/應酬報表</value>
+  </data>
+  <data name="typeVIPRPT_ReportGrp" xml:space="preserve">
+    <value>VIP報表</value>
+  </data>
+  <data name="typeVIPCONTACTTRANRPT_Report" xml:space="preserve">
+    <value>VIP飯局/約會/應酬報表</value>
+  </data>
+  <data name="txtVIPBirthdaySpoken" xml:space="preserve">
+    <value>生日對話</value>
+  </data>
+  <data name="txtTurnoverTran" xml:space="preserve">
+    <value>雙面轉碼</value>
+  </data>
+  <data name="txtSessionID" xml:space="preserve">
+    <value>SessionID</value>
+  </data>
+  <data name="txtTurnoverTranBetAmt" xml:space="preserve">
+    <value>投注額(萬)</value>
+  </data>
+  <data name="txtTotalTurnoverTranBetAmt" xml:space="preserve">
+    <value>總投注額(萬)</value>
+  </data>
+  <data name="txtCurTotalTurnoverTranBetAmt" xml:space="preserve">
+    <value>本場總投注</value>
+  </data>
+  <data name="SMS_CRM_DEPTRESPROOM" xml:space="preserve">
+    <value>部門酒店訂房訊息</value>
+   </data>
   <data name="txtMissAgentData" xml:space="preserve">
     <value>欠客戶資料</value>
   </data>
   <data name="txtNonMissAgentData" xml:space="preserve">
     <value>齊客戶資料</value>
+  </data>
+  <data name="typeEDITROUTEMACHINEBETTING_Core" xml:space="preserve">
+    <value>修改投注記錄</value>
+  </data>
+  <data name="typeEDITROUTEMACHINEBETTINGDTL_Core" xml:space="preserve">
+    <value>修改投注記錄</value>
+  </data>
+  <data name="global_msgInfoAskUpLvlNotAllowWithdrawWin" xml:space="preserve">
+    <value>上線已經關閉本戶口提取贏錢功能,是否要繼續?</value>
+  </data>
+  <data name="global_msgInfoUpLvlNotAllowChipInvoice" xml:space="preserve">
+    <value>上線已經關閉本戶口暫存功能</value>
+  </data>
+  <data name="global_msgInfoAskCanBPlayMaxRatio" xml:space="preserve">
+    <value>已經關閉下列戶口最高佔成功能，是否繼續?</value>
+  </data>
+  <data name="txtCallPeriod" xml:space="preserve">
+    <value>時段</value>
+  </data>
+  <data name="txtDuplicate" xml:space="preserve">
+    <value>重複</value>
+  </data>
+  <data name="txtSunAppAuth" xml:space="preserve">
+    <value>查數易Apps授權</value>
+  </data>
+  <data name="txtAppsAuth" xml:space="preserve">
+    <value>Apps授權</value>
+  </data>
+  <data name="txtAu_Wallet" xml:space="preserve">
+    <value>錢包消費</value>
+  </data>
+  <data name="typeAGENTPROFILE_Core" xml:space="preserve">
+    <value>個人化設定</value>
+  </data>
+  <data name="msgNotSetClientURL" xml:space="preserve">
+    <value>未設置客戶端URL</value>
+  </data>
+  <data name="wNeedDocumentPhoto" xml:space="preserve">
+    <value>需出示證件</value>
+  </data>
+  <data name="txtQueryNeedDocumentPhoto" xml:space="preserve">
+    <value>需出示證件</value>
+  </data>
+  <data name="global_btnCreateLiveGameAdmission" xml:space="preserve">
+    <value>穫取入場編號</value>
+  </data>
+  <data name="global_msgAdmissionIDExists" xml:space="preserve">
+    <value>入場編號已經存在</value>
+  </data>
+  <data name="global_msgCustWinLossTranNotExists" xml:space="preserve">
+    <value>客人還未入場</value>
+  </data>
+  <data name="wBPlayCashAmt" xml:space="preserve">
+    <value>取現</value>
   </data>
 </root>

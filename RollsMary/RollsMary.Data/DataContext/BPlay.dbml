@@ -699,6 +699,7 @@
       <Column Name="wLastBPlayTranDtlRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wAuthBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wTips" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBPlayCashAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wRollAmount" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
       <Column Name="wTelbSessionID" Type="System.String" DbType="VarChar(35)" CanBeNull="true" />
       <Column Name="wRollTranYearMth" Type="System.String" DbType="VarChar(35)" CanBeNull="true" />

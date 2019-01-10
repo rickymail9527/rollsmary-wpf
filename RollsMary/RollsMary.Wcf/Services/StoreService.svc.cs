@@ -940,5 +940,64 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        #region "SUNERP"
+        /// <summary>
+        ///  2018-11-14 R#52752  SCM V3 
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+
+        public GetTelebetWalletTranByRowIDRp GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt) {
+            GetTelebetWalletTranByRowIDRp _rp = new GetTelebetWalletTranByRowIDRp();
+            string _msg = string.Empty;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetTelebetWalletTranByRowID(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+        /// <summary>
+        /// 2018-11-14 R#52752  SCM V3 
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public SetProcessTelebetWalletTranRp SetProcessTelebetWalletTran(SetProcessTelebetWalletTranRt pRt) {
+            SetProcessTelebetWalletTranRp _rp = new SetProcessTelebetWalletTranRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.ReturnRowID = _info.SetProcessTelebetWalletTran(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.ReturnRowID = -1;
+            }
+            return _rp;
+        }
+
+        public GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt) {
+            GetAgentProfileOthers_ByAgentCodeInRp _rp = new GetAgentProfileOthers_ByAgentCodeInRp();
+            string _msg = string.Empty;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetAgentProfileOthers_ByAgentCodeIn(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+        #endregion "SUNERP"
     }
 }

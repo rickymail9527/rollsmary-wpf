@@ -322,6 +322,12 @@
         //[SUNPEOPLE] 提醒客戶生日訊息
         SMS_BIRTHDAY_REMINDER_FOLLOW,
         //HOLD SMS EXPIRED
-        SMS_ROLLTRAN_EXPIRED_HOLD
+        SMS_ROLLTRAN_EXPIRED_HOLD,
+
+        //酒店訂房--SunPeople群組
+        SMS_CRM_DEPTRESPROOM_CL2,
+        //酒店訂房--跟進人
+        SMS_CRM_DEPTRESPROOM_CL3,
+        SMS_CRM_DEPTRESPROOM_CSAHC
     }
 }

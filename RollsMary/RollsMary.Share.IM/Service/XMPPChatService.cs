@@ -559,6 +559,12 @@ namespace RollsMary.Share.IM.Service {
 
         }
 
+        public int GetUnreadMessageCount_User(long pRequestRid, long pUserRid, string pRequestNo, string pUserID, string dept) {
+            var room = XMPPHelper.GetRoomStr(XMPPHelper.RoomId_Prefix + pRequestNo);
+            return repository.GetUnreadMessageCount_User(new GetUnreadMessageCountRt() { pRoomId = room, pRequestRid = pRequestRid, pUserRid = pUserRid, pUserId = pUserID, pDept = dept });
+
+        }
+
         public List<string> GetUserRoom(string userid) {
             return repository.GetUserRoom(new IMChatService.GetUserRoomRt() { pUserID = userid });
         }

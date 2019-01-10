@@ -72,7 +72,7 @@
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+      <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
       <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
@@ -81,10 +81,15 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\QRCoder\QRCoder.dll</HintPath>
     </Reference>
+    <Reference Include="SwaggerWcf, Version=0.2.15.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\SwaggerWcf.dll</HintPath>
+    </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Data.Entity" />
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.IO.Compression" />
+    <Reference Include="System.ServiceModel.Activation" />
     <Reference Include="System.Spatial, Version=5.6.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\System.Spatial\System.Spatial.dll</HintPath>
@@ -113,6 +118,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="ExcelTemplate\RptGamblingIOU.xlsx" />
+    <Content Include="Global.asax" />
     <Content Include="HTMLPage\css\bootstrap.min.css" />
     <Content Include="HTMLPage\css\style.css" />
     <Content Include="HTMLPage\CompanyGPSCoverageMap.html" />
@@ -412,6 +418,8 @@
     <Content Include="ExcelTemplate\RptAgentSpecialCreate.xlsx" />
     <Content Include="ExcelTemplate\RptMDAgentInfoEnquiryHistory.xlsx" />
     <Content Include="ExcelTemplate\RptMDWinLossFormV4.xlsx" />
+    <Content Include="ExcelTemplate\RptCRMContactTran.xlsx" />
+    <Content Include="ExcelTemplate\KPIRptMarkerOpDtl.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -423,6 +431,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Behaviors\OperationInspectorBehavior.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
     <Compile Include="HealthCheck.aspx.cs">
       <DependentUpon>HealthCheck.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -485,6 +496,7 @@
     <Compile Include="ResponseModels\Accounting\SetAccountingMiscRp.cs" />
     <Compile Include="ResponseModels\Agent\GetRemittanceLabelRp.cs" />
     <Compile Include="ResponseModels\Agent\GetIOURejectLogRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentAppsAuthAccessRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_PermitRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceLstRp.cs" />
@@ -507,13 +519,22 @@
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
     <Compile Include="ResponseModels\Agent\GetRemittanceTranListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetUsr_ByRowIDForAgentRp.cs" />
+    <Compile Include="ResponseModels\Agent\SetAgentAppsAuthAccessRp.cs" />
     <Compile Include="ResponseModels\Agent\SetApiGoogleTranslateRp.cs" />
+    <Compile Include="ResponseModels\Base\GetAgentProfileOthers_ByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Base\GetDocumentByCategoryDocTypeRp.cs" />
     <Compile Include="ResponseModels\Base\SetApiGoogleTranslateRp.cs" />
+    <Compile Include="ResponseModels\BPlay\CheckCanBPlayMaxRatioRp.cs" />
+    <Compile Include="ResponseModels\BPlay\GetBPlayAgentProfileExtRp.cs" />
     <Compile Include="ResponseModels\BPlay\GetBPlayTranCommRateHistoryLstRp.cs" />
     <Compile Include="ResponseModels\BPlay\GetBPlayTranCommRateHistoryRp.cs" />
     <Compile Include="ResponseModels\BPlay\SetBPlayTranCommRateHistoryRp.cs" />
     <Compile Include="ResponseModels\Core\GetAppSIPTelInfoBySIPNumberRp.cs" />
+    <Compile Include="ResponseModels\Core\GetTelebetTranFundInRequestCountRp.cs" />
+    <Compile Include="ResponseModels\Core\GetTelebetTranListCountRp.cs" />
     <Compile Include="ResponseModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRp.cs" />
+    <Compile Include="ResponseModels\CreditControl\GetAgentFollowDtl_ByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\CreditControl\GetAgentFollowRp.cs" />
     <Compile Include="ResponseModels\IVR\GetApiLookUpRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestByRowIDRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestDtlRp.cs" />
@@ -521,6 +542,8 @@
     <Compile Include="ResponseModels\Agent\SetIOURejectLogRp.cs" />
     <Compile Include="ResponseModels\IVR\SetProcessIVRActionVerifyRequestRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Marker\GetTelebetWalletTranByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Marker\SetProcessTelebetWalletTranRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentFollowByIsCommRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetGiftLstRp.cs" />
     <Compile Include="ResponseModels\Marker\CheckAgentIsCanCancelCreditRp.cs" />
@@ -905,12 +928,14 @@
     <Compile Include="ResponseModels\PitPad\SetSMSTableRollRp.cs" />
     <Compile Include="ResponseModels\PitPad\SetUserEnquiryLogRp.cs" />
     <Compile Include="ResponseModels\PitPad\SUNCRM_GetAgentRp.cs" />
+    <Compile Include="ResponseModels\Place\CallCreateLiveGameAdmissionRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentQRCodeRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossIPadTableAmtRp.cs" />
     <Compile Include="ResponseModels\Place\GetOpenTranRequestDtlLstRp.cs" />
     <Compile Include="ResponseModels\Place\GetOpenTranRequestLstRp.cs" />
     <Compile Include="ResponseModels\Place\GetOpenTranRequestRp.cs" />
     <Compile Include="ResponseModels\Place\GetMDContactNotesAgentTypeRatioRp.cs" />
+    <Compile Include="ResponseModels\Place\GetPitGamingInfoTotalAmtRp.cs" />
     <Compile Include="ResponseModels\Place\GetRoleFunctionList_ByTypeRp.cs" />
     <Compile Include="ResponseModels\Place\GetVersionRp.cs" />
     <Compile Include="ResponseModels\Core\SetDeptNotificationRp.cs" />
@@ -1543,12 +1568,14 @@
     <Compile Include="ResponseModels\SMS\GetListStringRp.cs" />
     <Compile Include="ResponseModels\SMS\SetTransferSMSRp.cs" />
     <Compile Include="ResponseModels\Store\GetAgentIsCreateQualifiedRp.cs" />
+    <Compile Include="ResponseModels\Store\GetAgentProfileOthers_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Store\GetGroupMarkerInfo_ByAgentRp.cs" />
     <Compile Include="ResponseModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetAgentWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetTranInfo_StoreRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetTranLstRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetTranDtlRp.cs" />
+    <Compile Include="ResponseModels\Store\GetTelebetWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Store\GetWinLossDtlForGroupMarkerInfoRp.cs" />
     <Compile Include="ResponseModels\Store\GetRollTranForGroupMarkerInfoRp.cs" />
     <Compile Include="ResponseModels\Store\GetCapitalTran_ByAgent_FreezeRp.cs" />
@@ -1574,6 +1601,7 @@
     <Compile Include="ResponseModels\Store\SetChipTranMappingRp.cs" />
     <Compile Include="ResponseModels\Store\SetIVRActionVerifyRequestDtlRp.cs" />
     <Compile Include="ResponseModels\Store\SetProcessTelebetAgentWalletTranRp.cs" />
+    <Compile Include="ResponseModels\Store\SetProcessTelebetWalletTranRp.cs" />
     <Compile Include="ResponseModels\Store\SetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Store\SetPropsChipTranRp.cs" />
     <Compile Include="ResponseModels\Store\SetChipTranDtlTelebetRp.cs" />
@@ -1581,6 +1609,7 @@
     <Compile Include="ResponseModels\SUNVIP_SetVIPRealTimeWorkRecordRp.cs" />
     <Compile Include="ResponseModels\Telebet\ActionTelebetMovementRp.cs" />
     <Compile Include="ResponseModels\Telebet\CallFundInReadyFastStartRp.cs" />
+    <Compile Include="ResponseModels\Telebet\CallFundInRequestRp.cs" />
     <Compile Include="ResponseModels\Telebet\CallPreFundInFastStartRp.cs" />
     <Compile Include="ResponseModels\Telebet\CallPreFundInRejectRp.cs" />
     <Compile Include="ResponseModels\Telebet\CallPreFundInRequestRp.cs" />
@@ -1601,36 +1630,55 @@
     <Compile Include="ResponseModels\Telebet\GetCustomerTelebetReservation_TelebetRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetCustomerTelebetTran_TelebetRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetCustomer_ByRowID_TelebetRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetDocumentByRefRidRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetEasyBetGameHistBySessionIDRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetEasyBetGameRollingHistBySessionIDRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetPitLocationRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetPropsChipTranRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelbCustCreditRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetCustomerIDAmountInfoRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetAgentWalletBalByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetAgentWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetAgentWalletTranListRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetRequestAccountLstRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetRollingRequestRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetTranDtlLst_ByAdmissionIDRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetTranDtlLst_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetTranDtlLst_TelebetRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetTranDtl_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetTranDtlRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetTranFundInRequestByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetTranFundInRequestRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetTranListRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetTranList_ByAdmissionIDRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetTranLstRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetTranInfoRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetTranLst_TelebetRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetTranPlayTypeInfoListRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetWalletBalByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetWalletTranAmountInfoRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetWalletTranByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetWalletTranListRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetUsrSMSGroupSet_TelbRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetUsrSMSTel_ByUser_TelbRp.cs" />
     <Compile Include="ResponseModels\Telebet\LockCustomerTelebetRequestRp.cs" />
     <Compile Include="ResponseModels\Telebet\RejectReserveRollingRp.cs" />
+    <Compile Include="ResponseModels\Telebet\CallFundInCompleteRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetCustomerChipMovementCentreRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetCustomerTelebetLogRp.cs" />
+    <Compile Include="ResponseModels\Telebet\SetProcessTelebetAdjustRollingRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetProcessTelebetAgentWalletTranRp.cs" />
+    <Compile Include="ResponseModels\Telebet\SetProcessTelebetTranPlayTypeInfoRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetProcessTelebetTranRp.cs" />
+    <Compile Include="ResponseModels\Telebet\SetProcessTelebetWalletTranRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetTelebetAgentWalletCashoutRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetTelebetExchangeRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetTelebetFundOutRp.cs" />
+    <Compile Include="ResponseModels\Telebet\SetTelebetRequestAccountStatusRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetPropsChipTranRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetTelebetRollingRequestRp.cs" />
+    <Compile Include="ResponseModels\Telebet\SetTelebetWalletCashoutRp.cs" />
     <Compile Include="ResponseModels\Telebet\UpdateTelbStatusRp.cs" />
     <Compile Include="ResponseModels\Telebet\UpdateTelebetExtNoRp.cs" />
     <Compile Include="ResponseModels\Telebet\WriteCustTelebetLogRp.cs" />
@@ -2097,7 +2145,9 @@
       <Name>RollsMary.Share</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="ResponseModels\Telebet\ScmApi\" />
+  </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>

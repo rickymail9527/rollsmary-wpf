@@ -3,6 +3,7 @@ using RollsMary.Wcf.Behaviors;
 using RollsMary.Wcf.ResponseModels.Agent;
 using System.ServiceModel;
 using System.ServiceModel.Web;
+using SwaggerWcf.Attributes;
 
 namespace RollsMary.Wcf.Interfaces {
 
@@ -10,11 +11,15 @@ namespace RollsMary.Wcf.Interfaces {
     public interface IAgentService {
 
         //Agent
+        [SwaggerWcfPath("Get AgentSummary (戶口) Permit", "Get Agent Permit Data (版面: 查數易)")]
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummary_Permit")]
-        GetAgentSummary_PermitRp GetAgentSummary_Permit(GetAgentSummary_PermitRt pRt);
+        GetAgentSummary_PermitRp GetAgentSummary_Permit(
+                [SwaggerWcfParameter(Description = "AgentCodeIn must be input")]
+                GetAgentSummary_PermitRt pRt);
 
+        [SwaggerWcfPath("Check Agent (戶口) Exist", "Check Agent Exist (版面: 查數易, 戶口管理)")]
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummary_Exist")]
@@ -1189,5 +1194,16 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetRemittanceLabel")]
         GetRemittanceLabelRp GetRemittanceLabel(Data.RequestModels.GetByAgentCodeIn pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAppsAuthAccess")]
+        GetAgentAppsAuthAccessRp GetAgentAppsAuthAccess(GetAgentAppsAuthAccessRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetAgentAppsAuthAccess")]
+        SetAgentAppsAuthAccessRp SetAgentAppsAuthAccess(SetAgentAppsAuthAccessRt pRt);
+
     }
 }

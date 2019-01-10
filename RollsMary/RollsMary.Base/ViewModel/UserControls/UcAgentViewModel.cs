@@ -362,7 +362,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 Console.WriteLine("Check Flag");
                 if (IsShowAgentRemark) {
                     Console.WriteLine("PopupRemarkView");
-                    CreatePopup(typeof(PopupRemarkView), string.Empty, new ModelBase() { bData = new AgentRemarkPopupMessage() { AgentRemarkHisLst = AgentRemarkList.ToList(), AgentLabelList = AgentLabelList }, bAgentCodeIn = pAgentCodeIn });
+                    CreatePopup(typeof(PopupRemarkView), string.Empty, new ModelBase() { bData = new AgentRemarkPopupMessage() { AgentRemarkHisLst = AgentRemarkList == null ? null : AgentRemarkList.ToList(), AgentLabelList = AgentLabelList }, bAgentCodeIn = pAgentCodeIn });
                 }
             }
         }

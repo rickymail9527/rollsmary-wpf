@@ -40,7 +40,7 @@ namespace RollsMary.Base.Service {
 
         GetAgentLock_ByRowIDRp GetAgentLock_ByRowID(GetByRowIdRt_Base pRt);
 
-        GetIVRAuthPersonRp GetIVRAuthPerson(GetByAgentCodeIn_Base pRt);
+        GetIVRAuthPersonRp GetIVRAuthPerson(GetIVRAuthPersonRt pRt);
 
         SetAgentLockRp SetAgentLock(SetAgentLockRt pSetAgentLockRt);
 
@@ -317,5 +317,13 @@ namespace RollsMary.Base.Service {
         Task<GetUsrSMSTel_ByAgentCodeInRp> GetUsrSMSTel_ByAgentCodeInAsync(GetUsrSMSRt pRt);
 
         Task<SetApiGoogleTranslateRp> SetApiGoogleTranslate(SetApiGoogleTranslateRt pRt);
+
+        #region "SUNERP"
+        Task<GetDocumentByCategoryDocTypeRp> GetDocumentByCategoryDocTypeAsync(GetDocumentByCategoryDocTypeRt pRt);
+
+        GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt);
+
+        GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt);
+        #endregion  "SUNERP"
     }
 }

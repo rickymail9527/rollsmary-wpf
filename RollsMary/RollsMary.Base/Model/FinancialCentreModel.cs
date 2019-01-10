@@ -43,5 +43,7 @@ namespace RollsMary.Base.Model {
 
         public string wExtendSysRemark { get; set; }
 
+        public string wCapitalType { get; set; }
+
     }
 }

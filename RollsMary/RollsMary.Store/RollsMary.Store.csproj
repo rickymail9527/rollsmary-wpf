@@ -228,6 +228,9 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentIsCreateQualifiedRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentProfileOthers_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCapitalTranWithSameRefNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -330,6 +333,9 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetTelebetTranDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetTelebetWalletTranByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetWinLossDtlForGroupMarkerInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -349,6 +355,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetProcessTelebetAgentWalletTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetProcessTelebetWalletTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetPropsChipTranRp.datasource">
@@ -374,6 +383,12 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\StoreService\StoreService112.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\StoreService\StoreService113.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\StoreService\StoreService114.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\StoreService\StoreService2.xsd">

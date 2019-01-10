@@ -111,7 +111,6 @@
     <Compile Include="Helper\ExportExcel.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Helper\CustomQueryView.cs" />
-    <Compile Include="Helper\ValueTypeUtils.cs" />
     <Compile Include="Helper\WindowHelper.cs" />
     <Compile Include="Model\AdditionalExpensesDetails.cs" />
     <Compile Include="Model\AdditionalExpensesModel.cs" />

@@ -19,7 +19,7 @@ namespace SMSEngine.Lang {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -5110,7 +5110,7 @@ namespace SMSEngine.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 確認發送此月份存款回贈訊息嗎？.
+        ///   Looks up a localized string similar to 確認發送此月份回贈訊息嗎？.
         /// </summary>
         public static string msgAskConfirmInterestSMS {
             get {
@@ -5609,7 +5609,7 @@ namespace SMSEngine.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 存款回贈月份不能為未結束之月份.
+        ///   Looks up a localized string similar to 回贈月份不能為未結束之月份.
         /// </summary>
         public static string msgErrInterestMonthNotCompleted {
             get {
@@ -14836,7 +14836,7 @@ namespace SMSEngine.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 存款回贈.
+        ///   Looks up a localized string similar to 回贈.
         /// </summary>
         public static string txtMonthlyInt {
             get {

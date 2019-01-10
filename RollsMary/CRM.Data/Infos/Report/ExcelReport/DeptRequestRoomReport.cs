@@ -167,6 +167,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                             _ws.Cells[_row, 19].Value = rep.wTotalAmount.ToString("#,##0.##");
                             // 已批核
                             _ws.Cells[_row, 20].Value = rep.wIsApproved;
+                            // 部門狀態
+                            _ws.Cells[_row, 21].Value = rep.wDeptStatus;
 
                             _row++;
                         }
@@ -283,6 +285,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     _ws.Cells[_row, 18].Value = item.wTotalAmount.ToString("#,##0.##");
                     // 已批核
                     _ws.Cells[_row, 19].Value = item.wIsApproved;
+                    // 部門狀態
+                    _ws.Cells[_row, 20].Value = item.wDeptStatus;
 
                     _row++;
                 }

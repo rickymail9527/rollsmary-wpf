@@ -5,6 +5,7 @@ using RollsMary.Data.Infos.Report.MarketingReport;
 using RollsMary.Data.Infos.Report.OtherReport;
 using RollsMary.Data.Infos.Report.Rolling;
 using RollsMary.Data.Infos.Report.Store;
+using RollsMary.Data.Infos.Report.VIPReport;
 using RollsMary.Share.Global.Constants;
 using System;
 using System.Web;
@@ -412,6 +413,14 @@ namespace RollsMary.Data.Infos {
                 case "RAGENTNAGSTORERPT":
                     _rpt = new ExRptAgentNegativeStore(__valCollect);
                     break;
+                #endregion
+                #region 戶口狀態變動報表(AGENTSTATUSRPT)
+                case "AGENTSTATUSRPT":
+                    _rpt = new ExRptAgentStatus(__valCollect);
+                    // _rtnArr = ExportRptAgentInfo(pIsReturnStream);
+                    break;
+
+
                 #endregion
 
                 #region 戶口身份級別報表(RAGENTLEVELINFORPT)
@@ -1403,11 +1412,14 @@ namespace RollsMary.Data.Infos {
 
 
                 case "KPIMDMARKERDTLRPT": //MD MARKER 明細報表
-                    _rpt = new KPIMDMARKERDTLRPT(__valCollect);
+                    _rpt = new KPIMDMARKERDTLRPT(__valCollect, "");
+                    break;
+                case "KPIMDMARKERDTLRPT_OP": //MD MARKER 明細報表
+                    _rpt = new KPIMDMARKERDTLRPT(__valCollect, "Y");
                     break;
 
                 case "KPIMDCOMMISSIONDTLRPT": //MD佣金明細報表
-                    _rpt = new KPIMDCOMMISSIONDTLRPT(__valCollect);
+                    _rpt = new KPIMDCOMMISSIONDTLRPT(__valCollect, "");
                     break;
                 case "KPIMDCOMMISSIONDTLRPT_OP": //MD佣金明細報表(營運)
                     _rpt = new KPIMDCOMMISSIONDTLRPT(__valCollect, "Y");
@@ -1445,6 +1457,12 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+
+                #region VIP飯局/約會/應酬報表
+                case "VIPCONTACTTRANRPT":
+                    _rpt = new ExRptCRMContactTran(__valCollect);
+                    break;
+                #endregion
 
                 default:
                     //PrintTest("Error Param");

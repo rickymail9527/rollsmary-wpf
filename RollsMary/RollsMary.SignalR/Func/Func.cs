@@ -1,5 +1,4 @@
 ﻿using RollsMary.SignalR.DataContext;
-using RollsMary.SignalR.Helper;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,8 +17,7 @@ namespace RollsMary.SignalR {
                 }
 
                 _rtnRowID = (_rtnList.Count > 0) ? _rtnList[0] : default(T);
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 Console.WriteLine(ex.ToString());
                 throw ex;
             }
@@ -36,8 +34,7 @@ namespace RollsMary.SignalR {
                     if (_errMsg != "")
                         throw new Exception(_errMsg);
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 Console.WriteLine(ex.ToString());
                 throw ex;
             }
@@ -55,8 +52,27 @@ namespace RollsMary.SignalR {
                 }
 
                 _rtnUpdateTime = (_rtnList.Count > 0) ? _rtnList[0] : default(T);
+            } catch (Exception ex) {
+                Console.WriteLine(ex.ToString());
+                throw ex;
             }
-            catch (Exception ex) {
+
+            return _rtnUpdateTime;
+        }
+
+        public static T GetSUNERPLatestUpdateTime<T>(string pTableName, string pConnectionStr) {
+            T _rtnUpdateTime = default(T);
+
+            try {
+                List<T> _rtnList = new List<T>();
+                string _cmdStr = "SELECT CAST(COALESCE(MAX([UpdDT]), GETDATE()) as DATETIME2) FROM " + pTableName;
+
+                using (QueryNotificationDataContext _db = new QueryNotificationDataContext(pConnectionStr)) {
+                    _rtnList = _db.ExecuteQuery(typeof(T), _cmdStr).Cast<T>().ToList();
+                }
+
+                _rtnUpdateTime = (_rtnList.Count > 0) ? _rtnList[0] : default(T);
+            } catch (Exception ex) {
                 Console.WriteLine(ex.ToString());
                 throw ex;
             }
@@ -73,8 +89,7 @@ namespace RollsMary.SignalR {
                     if (_errMsg != "")
                         throw new Exception(_errMsg);
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 Console.WriteLine(ex.ToString());
                 throw ex;
             }
@@ -89,8 +104,7 @@ namespace RollsMary.SignalR {
                 using (QueryNotificationDataContext _db = new QueryNotificationDataContext(pConnectionStr)) {
                     _compNoList = _db.ExecuteQuery(typeof(int), _cmdStr).Cast<int>().ToList();
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 Console.WriteLine(ex.ToString());
                 throw ex;
             }

@@ -27,9 +27,9 @@ namespace RollsMary.Share.IM.ViewModel {
         private string __assemblyName;
         private XMPPChatService __xmpp;
         public WeChatWindowViewModel() {
-            GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<string>(this, "WeChat_Title", false, (req) => {
-                __requestNo = req;
-                Title = string.Format("{0} - 訂房對話", __requestNo);
+            GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<Tuple<string, string>>(this, "WeChat_Title", false, (req) => {
+                __requestNo = req.Item1;
+                Title = req.Item2;
             });
 
 

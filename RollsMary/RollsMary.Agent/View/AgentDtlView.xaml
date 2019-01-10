@@ -2147,9 +2147,11 @@
                                         <Grid.RowDefinitions>
                                             <RowDefinition />
                                             <RowDefinition />
+                                            <RowDefinition />
                                         </Grid.RowDefinitions>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="*" />
                                         </Grid.ColumnDefinitions>
                                         <TextBlock
@@ -2166,6 +2168,13 @@
                                             VerticalAlignment="Top"
                                             Style="{StaticResource LabelStyle}"
                                             Text="{x:Static lang:Lang.txtExpAuth}" />
+                                        <TextBlock
+                                            Grid.Row="2"
+                                            Grid.Column="0"
+                                            Margin="0,0,10,0"
+                                            VerticalAlignment="Top"
+                                            Style="{StaticResource LabelStyle}"
+                                            Text="{x:Static lang:Lang.txtSunAppAuth}" />
                                         <StackPanel Grid.Row="0" Grid.Column="1">
                                             <StackPanel Margin="0,2,0,5" Orientation="Horizontal">
 
@@ -2287,6 +2296,11 @@
                                                     Content="{x:Static lang:Lang.txtAu_Sun_Trip}"
                                                     IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Sun_Trip, Mode=TwoWay}" />
                                                 <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.txtAu_Wallet}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Wallet, Mode=TwoWay}" />
+                                                <CheckBox
                                                     Width="50"
                                                     VerticalAlignment="Center"
                                                     Content="{x:Static lang:Lang.txtRemarkTitle}"
@@ -2307,6 +2321,59 @@
                                                     Style="{StaticResource LabelStyle}"
                                                     Text="{x:Static lang:Lang.wAuShoppingHint}" />
                                             </StackPanel>-->
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="2" Grid.Column="1">
+                                            <StackPanel Margin="0,0,0,0" Orientation="Horizontal">
+                                                <ListBox
+                                                    x:Name="SunAppAuthAccessRight"
+                                                    ItemsSource="{Binding SunAppAuthRight, NotifyOnSourceUpdated=True}"
+                                                    SelectionMode="Multiple">
+                                                    <ListBox.Template>
+                                                        <ControlTemplate TargetType="{x:Type ListBox}">
+                                                            <WrapPanel
+                                                                Width="700"
+                                                                Margin="-5,0,0,0"
+                                                                IsItemsHost="True"
+                                                                Orientation="Horizontal" />
+                                                        </ControlTemplate>
+                                                    </ListBox.Template>
+                                                    <ListBox.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <CheckBox
+                                                                Width="200"
+                                                                Padding="5,5"
+                                                                VerticalAlignment="Center"
+                                                                Content="{Binding Title}"
+                                                                IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+                                                        </DataTemplate>
+                                                    </ListBox.ItemTemplate>
+                                                    <ListBox.ItemContainerStyle>
+                                                        <Style TargetType="{x:Type ListBoxItem}">
+                                                            <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+                                                            <Setter Property="Template">
+                                                                <Setter.Value>
+                                                                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                                        <Grid Background="{TemplateBinding Background}">
+                                                                            <ContentPresenter
+                                                                                Margin="{TemplateBinding Padding}"
+                                                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                                                Content="{TemplateBinding Content}"
+                                                                                ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                                                        </Grid>
+                                                                    </ControlTemplate>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </Style>
+                                                    </ListBox.ItemContainerStyle>
+
+                                                </ListBox>
+                                                <!--<StackPanel Margin="0" Orientation="Horizontal">
+                                                <TextBlock
+                                                    Width="auto"
+                                                    Style="{StaticResource LabelStyle}"
+                                                    Text="{x:Static lang:Lang.wAuShoppingHint}" />
+                                            </StackPanel>-->
+                                            </StackPanel>
                                         </StackPanel>
                                     </Grid>
                                 </Border>

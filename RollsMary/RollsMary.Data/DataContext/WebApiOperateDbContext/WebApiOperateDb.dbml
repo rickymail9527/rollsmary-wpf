@@ -511,6 +511,13 @@
       <Column Name="wSeatID" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.OPDB_GetValue_SetProcessTelebetTranPlayTypeInfo" Method="OPDB_GetValue_SetProcessTelebetTranPlayTypeInfo">
+    <Parameter Name="pOperateRefNo" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="OPDB_GetValue_SetProcessTelebetTranPlayTypeInfoResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="apiSet.OPDB_SetOpTeleBetMonitoringTableInfo" Method="OPDB_SetOpTeleBetMonitoringTableInfo">
     <Parameter Name="pOpRefNo" Type="System.String" DbType="VarChar(20)" />
     <Parameter Name="pTableName" Type="System.String" DbType="NVarChar(50)" />

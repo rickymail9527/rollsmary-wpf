@@ -812,6 +812,8 @@ namespace RollsMary.Data.Infos {
         }
 
         //GetRptBusinessRollingHeader
+
+
         public List<GetRptBusinessRollingHeaderResult> GetRptBusinessRollingHeader(string pAgentCodeIn, string pLocationGrp, string pCurrCode, string pCompanies,
                                                                              int pMthAddition, string pYearMth, int pVIP, int pGolden, int pNormal, int pHolder,
                                                                              int pRollingOperate, int pRollingForeign, string pMarketLevelType) {
@@ -2275,6 +2277,18 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+        public List<GetRptAgentStatusResult> GetRptAgentStatus(string pAgentCodeIn, int pCompNo, string pCageCodeIn, DateTime? pFromDate, DateTime? pToDate) {
+            try {
+                List<GetRptAgentStatusResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptAgentStatus(pAgentCodeIn, pCompNo, pCageCodeIn, pFromDate, pToDate).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
         public List<GetRptSalary_SettleTranIOUSpecialCommResult> GetRptSalary_SettleTranIOUSpecialComm(string pYearMth, string pAgentCodeIn, string pLineGrp, string pLocationGrp, string pTryRunMode) {
             List<GetRptSalary_SettleTranIOUSpecialCommResult> _rtnList = null;
@@ -2286,6 +2300,19 @@ namespace RollsMary.Data.Infos {
             } catch (System.Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptSalary_SettleTranIOUSpecialComm", _ex);
                 throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptCRMContactTranResult> GetRptCRMContactTran(string pXMLFilter, string pLangCd) {
+            List<GetRptCRMContactTranResult> _lst = null;
+            try {
+                using (var _dc = new ReportDataContext(connectionString_rpt)) {
+                    _lst = _dc.GetRptCRMContactTran(XElement.Parse(pXMLFilter), pLangCd).ToList();
+                }
+                return _lst;
+            } catch (Exception e) {
+                AcsUtils.WriteEvtLog("GetRptCRMContactTran", e);
+                throw new Exception(e.Message);
             }
         }
     }

@@ -63,7 +63,7 @@
         public const string DBJob = "DBJOB";
 
         /// <summary>
-        /// DBJOB 存款回贈
+        /// DBJOB 回贈
         /// </summary>
         public const string DBJob_ChipintGrp = "DBJOB_CHIPINTGRP";
 

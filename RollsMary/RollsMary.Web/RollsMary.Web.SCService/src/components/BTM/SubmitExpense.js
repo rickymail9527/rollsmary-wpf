@@ -85,7 +85,7 @@ class SubmitExpense extends Component {
               </div>
             )}
 
-            {style === "SunFinancial" && (
+            {style === "SunFinance" && (
               <div>
                 <div style={{ position: "relative" }}>
                   <input

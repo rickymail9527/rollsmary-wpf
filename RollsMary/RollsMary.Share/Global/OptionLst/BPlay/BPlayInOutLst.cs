@@ -10,6 +10,7 @@ namespace RollsMary.Share.Global.OptionLst.BPlay {
 
         static BPlayInOutLst() {
             __lst.Add(new Option() { Key = "TIPS", Title = Lang.wTIPS, Color = new SolidColorBrush(Colors.Green) });
+            __lst.Add(new Option() { Key = "CASH", Title = Lang.txtCash, Color = new SolidColorBrush(Colors.Green) });
         }
 
         public static List<Option> Options {

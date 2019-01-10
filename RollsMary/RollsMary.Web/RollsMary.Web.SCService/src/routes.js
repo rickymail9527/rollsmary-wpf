@@ -1,21 +1,62 @@
-
 import Loadable from "react-loadable";
 import Loading from "./components/Loading";
 
-const BTM = Loadable({
-  loader: () => import("./containers/BTM/SubmitExpenseContainers"),
-  loading: Loading
-});
-
-const SunFinancial = Loadable({
-  loader: () => import("./containers/SunFinancial/SunFinancialContainer"),
-  loading: Loading
-});
-
-// https://github.com/ReactTraining/react-router/tree/master/packages/react-router-config
 const routes = [
-  { path: "/BTM", name: "BTM", component: BTM },
-  { path: "/SunFinancial", name: "SunFinancial", component: SunFinancial },
+  {
+    path: "/AUTH",
+    name: "AUTH",
+    component: Loadable({
+      loader: () => import("./containers/Authorization/AuthRoutesContainers"),
+      loading: Loading
+    })
+  },
+
+  {
+    path: "/AUTH_IVR_OTP",
+    name: "AUTH_IVR_OTP",
+    component: Loadable({
+      loader: () => import("./containers/Authorization/IVR_OTPContainers"),
+      loading: Loading
+    })
+  },
+
+  {
+    path: "/AUTH_IVR_CAPTCHA",
+    name: "AUTH_IVR_CAPTCHA",
+    component: Loadable({
+      loader: () => import("./containers/Authorization/IVR_CaptchaContainers"),
+      loading: Loading
+    })
+  },
+
+  {
+    path: "/AUTH_RESET_FIVR_OTP",
+    name: "AUTH_RESET_FIVR_OTP",
+    component: Loadable({
+      loader: () =>
+        import("./containers/Authorization/Reset_FIVR_OTPContainers"),
+      loading: Loading
+    })
+  },
+
+  {
+    path: "/AUTH_CHANGE_IVR_OTP",
+    name: "AUTH_CHANGE_IVR_OTP",
+    component: Loadable({
+      loader: () =>
+        import("./containers/Authorization/Change_IVR_OTPContainers"),
+      loading: Loading
+    })
+  },
+
+  {
+    path: "/AUTH_CAPTCHA",
+    name: "AUTH_CAPTCHA",
+    component: Loadable({
+      loader: () => import("./containers/Authorization/CaptchaContainers"),
+      loading: Loading
+    })
+  }
 ];
 
 export default routes;

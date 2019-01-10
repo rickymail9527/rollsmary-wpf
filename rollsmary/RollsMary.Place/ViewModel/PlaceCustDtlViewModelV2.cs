@@ -156,6 +156,16 @@ namespace RollsMary.Place.ViewModel {
                 return __FollowStaffCommand;
             }
         }
+
+        private RelayCommand __CreateLiveGameAdmissionCommand;
+
+        public RelayCommand CreateLiveGameAdmissionCommand {
+            get {
+                if (__CreateLiveGameAdmissionCommand == null)
+                    __CreateLiveGameAdmissionCommand = new RelayCommand(OnCreateLiveGameAdmissionCommand);
+                return __CreateLiveGameAdmissionCommand;
+            }
+        }
         #endregion
 
         #region getters and setters
@@ -260,6 +270,12 @@ namespace RollsMary.Place.ViewModel {
         public bool NotConnectedRoute {
             get { return __showNotConnectedRoute; }
             set { Set(() => NotConnectedRoute, ref __showNotConnectedRoute, value); }
+        }
+
+        private bool __IsEnableCreateLiveGameAdmission = false;
+        public bool IsEnableCreateLiveGameAdmission {
+            get { return __IsEnableCreateLiveGameAdmission; }
+            set { Set(() => IsEnableCreateLiveGameAdmission, ref __IsEnableCreateLiveGameAdmission, value); }
         }
 
         private bool __showOperateType = true;
@@ -1074,6 +1090,10 @@ namespace RollsMary.Place.ViewModel {
                     if (CustWinLossData.wSeatID != null)
                         SeatID = CustWinLossData.wSeatID.ToString();
 
+                    if ((CustWinLossData.wAdmissionID ?? 0) == 0) {
+                        IsEnableCreateLiveGameAdmission = true;
+                    }
+
                     GetCustWinLossRemarkRp _remarkRp = await __repository.GetCustWinLossRemark(CustWinLossData.RowID, 99999, 1);
 
                     bool _hasL = false;
@@ -1347,6 +1367,29 @@ namespace RollsMary.Place.ViewModel {
             // Change to RollsMary\RollsMary.Wcf\Helpers\CalWinLoss by Nick at 2016-07-25
         }
 
+        public void GetPitGamingInfo(long pCustWinLossRID, ref decimal pCapitalAmt, ref decimal pWinLossAmt, ref decimal pCheckOutAmt, ref bool pIsNeedCheck, ref bool pIsError) {
+            try {
+                GetPitGamingInfoTotalAmtRt _getRt = new GetPitGamingInfoTotalAmtRt() {
+                    pCustWinLossTranRID = pCustWinLossRID
+                };
+                GetPitGamingInfoTotalAmtRp _getRp = __repository.GetPitGamingInfoTotalAmt(_getRt);
+                if (_getRp.msg == "OK") {
+                    if (_getRp.wResult != null) {
+                        pCapitalAmt = _getRp.wResult.CapitalAmt ?? 0;
+                        pWinLossAmt = _getRp.wResult.WinLossAmt ?? 0;
+                        pCheckOutAmt = _getRp.wResult.CheckOutAmt ?? 0;
+                        pIsNeedCheck = true;
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _getRp.msg);
+                    pIsError = true;
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+                pIsError = true;
+            }
+        }
+
 
         private void OnGetRollTranRollingCommand() {
             CustWinLossData.wRollingAmt = CustWinLossData.wRollTranRollingAmt;
@@ -1362,6 +1405,7 @@ namespace RollsMary.Place.ViewModel {
             decimal lastWinLoss = decimal.Zero;
             string capitalLeaveStr = "";
             string winLossStr = "";
+            decimal convertWinLoss = decimal.Zero;
             capitalLeaveStr = GetCapitalLeaveAmt(ref _capitalRemarkAmt, ref _leaveRemarkAmt, ref _capitalCashAmt);
             CapitalAmt = _capitalRemarkAmt;
             CapitalCashAmt = _capitalCashAmt;
@@ -1373,15 +1417,15 @@ namespace RollsMary.Place.ViewModel {
 
             SetOperateType();
 
+            Amount10kConvertor _convertor = new Amount10kConvertor();
+            winLossStr = GetWinLossAmt(ref lastWinLoss);
+            totalWinLoss += lastWinLoss;
+            totalWinLoss += CustWinLossData.wWinLoss ?? 0;
+            convertWinLoss = (decimal)_convertor.Convert(totalWinLoss, null, null, null);
+
             if (CustWinLossData.wStatus == 'C' && CustWinLossData.wDate == LoginInfo.wPlaceDate) {
                 isCheckCustWinLoss = SysInfo.GetLoginInfoSysParam("IS_CHECK_CUSTWINLOSS", "");
                 if (isCheckCustWinLoss != "N") {
-                    Amount10kConvertor _convertor = new Amount10kConvertor();
-                    winLossStr = GetWinLossAmt(ref lastWinLoss);
-                    totalWinLoss += lastWinLoss;
-                    totalWinLoss += CustWinLossData.wWinLoss ?? 0;
-                    decimal convertWinLoss = (decimal)_convertor.Convert(totalWinLoss, null, null, null);
-
                     if (convertWinLoss != _leaveRemarkAmt - _capitalRemarkAmt) {
                         ShowMessage(DialogType.Information, Lang.global_msgWinLossInputAmountError +
                             "\r\n" + capitalLeaveStr +
@@ -1390,6 +1434,42 @@ namespace RollsMary.Place.ViewModel {
                         return false;
                     }
                 }
+            }
+
+            //OP#24350, 海外現場路紙機加on/off flag
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_CHECK_PITGAMINGINFO", "") == "Y") {
+                decimal _piGamingInfoCapitalAmt = decimal.Zero;
+                decimal _piGamingInfoWinLossAmt = decimal.Zero;
+                decimal _piGamingInfoCheckOutAmt = decimal.Zero;
+                decimal _piGamingInfoCapitalAmt10k = decimal.Zero;
+                decimal _piGamingInfoWinLossAmt10k = decimal.Zero;
+                decimal _piGamingInfoCheckOutAmt10k = decimal.Zero;
+                bool _isNeedCheck = false;
+                bool _isError = false;
+                GetPitGamingInfo(CustWinLossData.RowID, ref _piGamingInfoCapitalAmt, ref _piGamingInfoWinLossAmt, ref _piGamingInfoCheckOutAmt, ref _isNeedCheck, ref _isError);
+                if (_isError) {
+                    return false;
+                } else {
+                    _piGamingInfoCapitalAmt10k = (decimal)_convertor.Convert(_piGamingInfoCapitalAmt, null, null, null);
+                    _piGamingInfoWinLossAmt10k = (decimal)_convertor.Convert(_piGamingInfoWinLossAmt, null, null, null);
+                    _piGamingInfoCheckOutAmt10k = (decimal)_convertor.Convert(_piGamingInfoCheckOutAmt, null, null, null);
+                    if (CustWinLossData.wStatus == 'C' && CustWinLossData.wDate == LoginInfo.wPlaceDate) {//離場才需要check輸贏數和離枱數
+                        if (_isNeedCheck && (_capitalRemarkAmt != _piGamingInfoCapitalAmt10k || (convertWinLoss) != _piGamingInfoWinLossAmt10k || _leaveRemarkAmt != _piGamingInfoCheckOutAmt10k)) {
+                            ShowMessage(DialogType.Information, Lang.global_msgInputAmountError +
+                            "\r\n" + Lang.global_txtCapital + ":" + string.Format(ConstantString.STR_AMT_FORMAT_SMS, _capitalRemarkAmt) + Lang.global_txt10k + "," + Lang.global_txtRouteMachine + Lang.global_txtCapital + ":" + string.Format(ConstantString.STR_AMT_FORMAT_SMS, _piGamingInfoCapitalAmt10k) + Lang.global_txt10k +
+                            "\r\n" + Lang.global_txtShowAgentSummaryWinLoss + ":" + string.Format(ConstantString.STR_AMT_FORMAT_SMS, convertWinLoss) + Lang.global_txt10k + "," + Lang.global_txtRouteMachine + Lang.global_txtShowAgentSummaryWinLoss + ":" + string.Format(ConstantString.STR_AMT_FORMAT_SMS, _piGamingInfoWinLossAmt10k) + Lang.global_txt10k +
+                            "\r\n" + Lang.txtTableCheckOut + ":" + string.Format(ConstantString.STR_AMT_FORMAT_SMS, _leaveRemarkAmt) + Lang.global_txt10k + "," + Lang.global_txtRouteMachine + Lang.txtTableCheckOut + ":" + string.Format(ConstantString.STR_AMT_FORMAT_SMS, _piGamingInfoCheckOutAmt10k) + Lang.global_txt10k);
+                            return false;
+                        }
+                    } else {
+                        if (_isNeedCheck && _capitalRemarkAmt != _piGamingInfoCapitalAmt10k) {
+                            ShowMessage(DialogType.Information, Lang.global_msgInputAmountError +
+                            "\r\n" + Lang.global_txtCapital + ":" + string.Format(ConstantString.STR_AMT_FORMAT_SMS, _capitalRemarkAmt) + Lang.global_txt10k + "," + Lang.global_txtRouteMachine + Lang.global_txtCapital + ":" + string.Format(ConstantString.STR_AMT_FORMAT_SMS, _piGamingInfoCapitalAmt10k) + Lang.global_txt10k);
+                            return false;
+                        }
+                    }
+                }
+
             }
 
             #region Place Follower
@@ -2775,6 +2855,37 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private async void OnCreateLiveGameAdmissionCommand() {
+            if (CustWinLossData.RowID == 0) {
+                ShowMessage(DialogType.Information, Lang.global_msgCustWinLossTranNotExists);
+                return;
+            }
+
+            if ((CustWinLossData.wAdmissionID ?? 0) > 0) {
+                ShowMessage(DialogType.Information, Lang.global_msgAdmissionIDExists);
+                return;
+            }
+
+            IsBusy2 = true;
+            try {
+                CallCreateLiveGameAdmissionRt _rt = new CallCreateLiveGameAdmissionRt() {
+                    pCustWinLossTranRID = CustWinLossData.RowID
+                };
+                CallCreateLiveGameAdmissionRp _rp = await __repository.CallCreateLiveGameAdmission(_rt);
+                if (_rp.msg == "OK") {
+                    if (_rp.wAdmissionID > 0) {
+                        CustWinLossData.wAdmissionID = _rp.wAdmissionID;
+                        IsEnableCreateLiveGameAdmission = false;
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            } finally {
+                IsBusy2 = false;
+            }
+        }
 
         #endregion
     }

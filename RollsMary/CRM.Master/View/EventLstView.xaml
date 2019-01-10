@@ -48,6 +48,8 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wEndDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtEnddate}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wBookingStartDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtBookingStartDate}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wBookingEndDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtBookingEndDate}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wSunCRMStartDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtSunCRMStartDate}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wSunCRMEndDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtSunCRMEndDate}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='COMMON_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCrtDt}" />
                         <GridViewColumn b:GridViewSort.PropertyName="wUpdByCName" DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />

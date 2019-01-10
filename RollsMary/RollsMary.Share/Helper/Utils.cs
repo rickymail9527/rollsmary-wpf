@@ -4,6 +4,7 @@ using ImageProcessor.Imaging.Formats;
 using Newtonsoft.Json;
 using NLog;
 using QRCoder;
+using RestSharp;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -493,10 +494,86 @@ namespace RollsMary.Share {
 
         #region HTTP Post method
 
+        public static T CallApi<T>(string pBaseUrl, string pAction, Object reqParam, int pTimeout = 5000) where T : new() {
+            DateTime _utcNow = DateTime.UtcNow;
+            IRestResponse<T> _response = null;
+
+            var _client = new RestClient(pBaseUrl) {
+                Timeout = pTimeout
+            };
+
+            var _request = new RestRequest(pAction, Method.POST);
+            _request.AddJsonBody(reqParam);
+            _response = _client.Execute<T>(_request);
+
+            if (_response.StatusCode != HttpStatusCode.OK) {
+                throw new Exception();
+            }
+
+            // Logging
+
+            string _elasticIndexName = "rollsmary-callout-" + DateTime.Now.ToString("yyyyMMdd");
+
+            APICallLoggingModel _log = new APICallLoggingModel() {
+                RequestTimeUTC = _utcNow,
+                ClientIP = HttpContext.Current != null ? HttpContext.Current.Request.UserHostAddress : "",
+                App = "rollsmary",
+                Direction = LoggingDirection.OUT,
+                ApiName = pAction,
+                ClientRequestTime = new DateTime(1990, 1, 1),
+                ResponseTimeUTC = DateTime.UtcNow,
+                RequestBody = JsonConvert.SerializeObject(reqParam),
+                ResponseStatus = _response.StatusCode.ToString(),
+                ResponseBody = JsonConvert.SerializeObject(_response.Data),
+                UserRID = 0
+            };
+
+            LoggingApiCall(_elasticIndexName, _log);
+
+            return _response.Data;
+        }
+
+        public static bool CallApi(string pBaseUrl, string pAction, Object reqParam, int pTimeout = 5000) {
+            DateTime _utcNow = DateTime.UtcNow;
+
+            var _client = new RestClient(pBaseUrl) {
+                Timeout = pTimeout
+            };
+
+            var _request = new RestRequest(pAction, Method.POST);
+            _request.AddJsonBody(reqParam);
+            var _response = _client.Execute(_request);
+
+            // Logging
+
+            string _elasticIndexName = "rollsmary-callout-" + DateTime.Now.ToString("yyyyMMdd");
+
+            APICallLoggingModel _log = new APICallLoggingModel() {
+                RequestTimeUTC = _utcNow,
+                ClientIP = HttpContext.Current != null ? HttpContext.Current.Request.UserHostAddress : "",
+                App = "rollsmary",
+                EndPoint = pBaseUrl,
+                Direction = LoggingDirection.OUT,
+                ApiName = pAction,
+                ClientRequestTime = new DateTime(1990, 1, 1),
+                ResponseTimeUTC = DateTime.UtcNow,
+                RequestBody = JsonConvert.SerializeObject(reqParam),
+                ResponseStatus = _response.StatusCode.ToString(),
+                ResponseBody = string.Empty,
+                UserRID = 0
+            };
+
+            LoggingApiCall(_elasticIndexName, _log);
+
+            return _response.StatusCode == HttpStatusCode.OK;
+        }
+
         public static string PostDataToRESTSimple(string endPoint, string paramters, string pHeaderType = "BASE", int pTimeout = 5000, bool pIsNLog = false, string operationName = "PostDataToRESTSimple") {
             string _responseStr = string.Empty;
+            DateTime _utcNow = DateTime.UtcNow;
             DateTime _startCall = DateTime.Now;
             DateTime _endCall = DateTime.Now;
+            HttpWebResponse _response = null;
 
             byte[] bytes = Encoding.UTF8.GetBytes(paramters);
             int _timeout = 0;
@@ -514,7 +591,11 @@ namespace RollsMary.Share {
                     request = CreateWebRequest_JSON(endPoint, bytes.Length);
                 } else if (pHeaderType == "JSON2") {
                     request = CreateWebRequest_JSON2(endPoint, bytes.Length, pTimeout);
+                } else if (pHeaderType == "AgentSunAppsAuthAccess") {
+                    request = CreateWebRequest_JSON(endPoint, bytes.Length);
+                    request.Accept = "application/vnd.suncitygroup.v1.0+json";
                 }
+
 
                 request.Timeout = _timeout;
                 if (endPoint.StartsWith("https")) {
@@ -528,7 +609,7 @@ namespace RollsMary.Share {
                 }
 
                 _startCall = DateTime.Now;//為了記錄響應時間
-                HttpWebResponse _response = (HttpWebResponse)request.GetResponse();
+                _response = (HttpWebResponse)request.GetResponse();
                 _responseStr = new StreamReader(_response.GetResponseStream()).ReadToEnd().ToString();
                 _response.Close();
                 _endCall = DateTime.Now;//為了記錄響應時間
@@ -561,17 +642,36 @@ namespace RollsMary.Share {
             }
 
             if (pIsNLog) {
-                LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
-                theEvent.Properties["operationName"] = operationName;
-                theEvent.Properties["type"] = "RESPONSE";
-                theEvent.Properties["endpoint"] = endPoint;
-                theEvent.Properties["queryParams"] = paramters;
-                theEvent.Properties["durationMS"] = _endCall.Subtract(_startCall).Milliseconds;
-                theEvent.Properties["reponse"] = _responseStr;
+                string _elasticIndexName = "rollsmary-callout-" + DateTime.Now.ToString("yyyyMMdd");
 
-                //NLog
-                Logger _log = LogManager.GetLogger("requestApiLogger");
-                _log.Log(theEvent);
+                APICallLoggingModel _log = new APICallLoggingModel() {
+                    RequestTimeUTC = _utcNow,
+                    ClientIP = HttpContext.Current != null ? HttpContext.Current.Request.UserHostAddress : "",
+                    App = "rollsmary",
+                    EndPoint = endPoint,
+                    Direction = LoggingDirection.OUT,
+                    ApiName = operationName,
+                    ClientRequestTime = new DateTime(1990, 1, 1),
+                    ResponseTimeUTC = DateTime.UtcNow,
+                    RequestBody = paramters,
+                    ResponseStatus = _response == null ? "" : _response.StatusCode.ToString(),
+                    ResponseBody = _responseStr,
+                    UserRID = 0
+                };
+
+                LoggingApiCall(_elasticIndexName, _log);
+
+                //LogEventInfo theEvent = new LogEventInfo(NLog.LogLevel.Trace, "", "");
+                //theEvent.Properties["operationName"] = operationName;
+                //theEvent.Properties["type"] = "RESPONSE";
+                //theEvent.Properties["endpoint"] = endPoint;
+                //theEvent.Properties["queryParams"] = paramters;
+                //theEvent.Properties["durationMS"] = _endCall.Subtract(_startCall).Milliseconds;
+                //theEvent.Properties["reponse"] = _responseStr;
+
+                ////NLog
+                //Logger _log = LogManager.GetLogger("requestApiLogger");
+                //_log.Log(theEvent);
             }
 
             return _responseStr;
@@ -792,9 +892,26 @@ namespace RollsMary.Share {
             return paramterBuilder.ToString();
         }
 
+        public static string CreateFormattedPostRequest2(ICollection<KeyValuePair<string, string>> values) {
+            var paramterBuilder = new StringBuilder();
+            var counter = 0;
+            foreach (var value in values) {
+                paramterBuilder.AppendFormat("\"{0}\":\"{1}\"", value.Key, HttpUtility.UrlEncode(value.Value, Encoding.UTF8));
+
+                if (counter != values.Count - 1) {
+                    paramterBuilder.Append(",");
+                }
+
+                counter++;
+            }
+
+            return "{" + paramterBuilder.ToString() + "}";
+        }
+
         public static string PostDataToRESTSimpleUrl(string url, int pTimeout = 5000, bool pIsNLog = false, string operationName = "PostDataToRESTSimpleUrl") {
             string _responseStr = string.Empty;
-
+            string _responseStatus = string.Empty;
+            DateTime _utcNow = DateTime.UtcNow;
             DateTime _startCall = DateTime.Now;
             DateTime _endCall = DateTime.Now;
             try {
@@ -804,6 +921,7 @@ namespace RollsMary.Share {
                     using (Stream stream = response.GetResponseStream()) {
                         using (StreamReader reader = new StreamReader(stream)) {
                             _responseStr = reader.ReadToEnd();
+                            _responseStatus = response.StatusCode.ToString();
                             _endCall = DateTime.Now;
                         }
                     }
@@ -837,16 +955,36 @@ namespace RollsMary.Share {
             }
 
             if (pIsNLog) {
-                LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
-                theEvent.Properties["operationName"] = operationName;
-                theEvent.Properties["type"] = "RESPONSE";
-                theEvent.Properties["url"] = _responseStr;
-                theEvent.Properties["durationMS"] = _endCall.Subtract(_startCall).Milliseconds;
-                theEvent.Properties["reponse"] = _responseStr;
+                string _elasticIndexName = "rollsmary-callout-" + DateTime.Now.ToString("yyyyMMdd");
 
-                //NLog
-                Logger _log = LogManager.GetLogger("requestApiLogger");
-                _log.Log(theEvent);
+                APICallLoggingModel _log = new APICallLoggingModel() {
+                    RequestTimeUTC = _utcNow,
+                    ClientIP = HttpContext.Current != null ? HttpContext.Current.Request.UserHostAddress : "",
+                    App = "rollsmary",
+                    EndPoint = url,
+                    Direction = LoggingDirection.OUT,
+                    ApiName = operationName,
+                    ClientRequestTime = new DateTime(1990, 1, 1),
+                    ResponseTimeUTC = DateTime.UtcNow,
+                    RequestBody = "",
+                    ResponseStatus = _responseStatus,
+                    ResponseBody = _responseStr,
+                    UserRID = 0
+                };
+
+                LoggingApiCall(_elasticIndexName, _log);
+
+                //LogEventInfo theEvent = new LogEventInfo(NLog.LogLevel.Trace, "", "");
+                //theEvent.Properties["operationName"] = operationName;
+                //theEvent.Properties["type"] = "RESPONSE";
+               // theEvent.Properties["url"] = _responseStr;
+                //theEvent.Properties["queryParams"] = string.Empty;
+                //theEvent.Properties["durationMS"] = _endCall.Subtract(_startCall).Milliseconds;
+                //theEvent.Properties["reponse"] = _responseStr;
+
+                ////NLog
+                //Logger _log = LogManager.GetLogger("requestApiLogger");
+                //_log.Log(theEvent);
             }
 
             return _responseStr;
@@ -1277,7 +1415,7 @@ namespace RollsMary.Share {
             }
         }
 
-        public static char ParseActionType(ActionType type) {
+        public static char ParseActionType(Global.Constants.ActionType type) {
             return type.ToString().ToCharArray()[0];
         }
 
@@ -1576,5 +1714,50 @@ namespace RollsMary.Share {
             client.ClientCredentials.UserName.UserName = SysInfo.WCF_USERNAME;
             client.ClientCredentials.UserName.Password = SysInfo.WCF_PASSWORD;
         }
+
+        public static void LoggingApiCall(string pIndexName, APICallLoggingModel pLog) {
+            //if (System.Configuration.ConfigurationManager.AppSettings["ElasticSearchEndPoint"] != null) {
+            //    string _elasticEndpoint = System.Configuration.ConfigurationManager.AppSettings["ElasticSearchEndPoint"].ToString();
+            //    pIndexName = pIndexName.ToLower();
+
+            //    //Sync to ElasticSearch Directly
+            //    try {
+            //        var _connectionPool = new SingleNodeConnectionPool(new Uri(_elasticEndpoint));
+            //        var _connectionSettings = new ConnectionSettings(_connectionPool);
+            //        _connectionSettings.RequestTimeout(new TimeSpan(0, 0, 0, 0, 300));
+            //        var _client = new ElasticClient(_connectionSettings);
+            //        var _rp = _client.IndexExists(pIndexName);
+
+            //        if (_rp.IsValid && !_rp.Exists) {
+            //            _client.CreateIndex(pIndexName);
+            //        }
+
+            //        _client.IndexAsync(pLog, i => i.Index(pIndexName));
+            //    } catch (Exception ex) {
+            //        Console.WriteLine(ex.Message);
+            //    }
+            //} else {
+            //NLog
+            Logger _logger = LogManager.GetLogger("requestApiLogger");
+
+            LogEventInfo _thisEvent = new LogEventInfo(NLog.LogLevel.Trace, "", "");
+            //_thisEvent.Properties["datetime"] = Utils.Now;
+            _thisEvent.Properties["App"] = pLog.App;
+            _thisEvent.Properties["ApiName"] = pLog.ApiName;
+            _thisEvent.Properties["ClientIP"] = pLog.ClientIP;
+            _thisEvent.Properties["ClientRequestTime"] = pLog.ClientRequestTime;
+            _thisEvent.Properties["RequestTime"] = pLog.RequestTimeUTC;
+            _thisEvent.Properties["RequestBody"] = pLog.RequestBody;
+            _thisEvent.Properties["ResponseStatus"] = pLog.ResponseStatus;
+            _thisEvent.Properties["ResponseTime"] = pLog.ResponseTimeUTC;
+            _thisEvent.Properties["ResponseBody"] = pLog.ResponseBody;
+            _thisEvent.Properties["UserRID"] = pLog.UserRID;
+            _thisEvent.Properties["Direction"] = pLog.Direction;
+            _thisEvent.Properties["DurationMS"] = pLog.DurationMS;
+
+            _logger.Log(_thisEvent);
+            //}
+        }
+
     }
 }

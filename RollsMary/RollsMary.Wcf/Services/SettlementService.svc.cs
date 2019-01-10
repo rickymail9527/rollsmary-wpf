@@ -1258,7 +1258,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        #region 存款回贈
+        #region 回贈
 
         public GetCalcChipTranInterestRp GetCalcChipTranInterest(GetCalcChipTranInterestRt pRt) {
             var _rp = new GetCalcChipTranInterestRp();
@@ -1378,7 +1378,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        #endregion 存款回贈
+        #endregion 回贈
 
         public GetAgentByCodeInRp GetAgentByCodeIn(GetAgentByCodeInRt pRt) {
             var _rp = new GetAgentByCodeInRp();

@@ -31,6 +31,7 @@ namespace RollsMary.Data.Infos.Base {
         private string connectionString_CreditSummary = RollsMary.Data.Properties.Settings.Default.RollsMaryCreditSummaryConnectionString;
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
+        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
 
         public List<GetCheckActionAuthorityResult> GetCheckActionAuthority(GetCheckActionAuthorityRt pRt, ref string pMsg) {
             List<GetCheckActionAuthorityResult> _rtnList = null;
@@ -193,11 +194,11 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
-        public List<GetIVRAuthPersonResult> GetIVRAuthPerson(GetByAgentCodeIn_Base pRt, ref string pMsg) {
+        public List<GetIVRAuthPersonResult> GetIVRAuthPerson(GetIVRAuthPersonRt pRt, ref string pMsg) {
             List<GetIVRAuthPersonResult> _rtnList = null;
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetIVRAuthPerson(pRt.pAgentCodeIn).ToList();
+                    _rtnList = _dc.GetIVRAuthPerson(pRt.pAgentCodeIn, pRt.pLocation).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2957,6 +2958,96 @@ namespace RollsMary.Data.Infos.Base {
                 throw new Exception(_ex.Message);
             }
             return pTargetStr;
+        }
+
+        public List<DataContext.SUNERP.BaseContext.GetDocumentByCategoryDocTypeResult> GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.BaseContext.GetDocumentByCategoryDocTypeResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetDocumentByCategoryDocType(pRt.pRefRID, pRt.pCategory, pRt.pDocType, pRt.pSizeType, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetProcessTelebetTranDtlFundInRef(SetProcessTelebetTranDtlFundInRefRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(SUNERPConnectionString)) {
+                    XElement pXMLHdr = null;
+                    string _pXMLHdrStr = Transform.ToXML<TelebetTranDtlFundInRef>(pRt.pLst).InnerXml;
+                    pXMLHdr = XElement.Parse(_pXMLHdrStr);
+
+
+                    _dc.SetProcessTelebetTranDtlFundInRef(pXMLHdr, pRt.bMainCompNo, 0, "", 'N', ref pErrCode, ref pMsg).ToList();
+
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetProcessTelebetTranDtlFundInRef", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.BaseContext.GetTelebetTranDtlByRowIDResult> GetTelebetTranDtlByRowID(long pTelebetTranRowID, ref string pMsg) {
+
+            List<DataContext.SUNERP.BaseContext.GetTelebetTranDtlByRowIDResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetTelebetTranDtlByRowID(pTelebetTranRowID).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTelebetTranDtlByRowID", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetChipTranMappingResult> SetChipTranMapping(SetChipTranMappingRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetChipTranMappingResult> _rtn = new List<SetChipTranMappingResult>();
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<ChipTranMappingDtl>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    //throw new NotImplementedException();
+
+                    _rtn = _dc.SetChipTranMapping(pXML, pRt.bMainCompNo, pRt.bToken, 'Y', ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.BaseContext.GetAgentProfileOthers_ByAgentCodeInResult> GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt, ref string pMsg) {
+
+            List<DataContext.SUNERP.BaseContext.GetAgentProfileOthers_ByAgentCodeInResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetAgentProfileOthers_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                }
+
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentProfileOthers_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
     }
 

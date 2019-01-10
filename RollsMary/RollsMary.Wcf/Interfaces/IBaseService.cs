@@ -86,7 +86,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetIVRAuthPerson")]
-        GetIVRAuthPersonRp GetIVRAuthPerson(GetByAgentCodeIn_Base pRt);
+        GetIVRAuthPersonRp GetIVRAuthPerson(GetIVRAuthPersonRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -844,5 +844,17 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetApiGoogleTranslate")]
         SetApiGoogleTranslateRp SetApiGoogleTranslate(SetApiGoogleTranslateRt pRt);
+
+        #region "SUNERP"
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByCategoryDocType")]
+        GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentProfileOthers_ByAgentCodeIn")]
+        GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt);
+        #endregion
     }
 }

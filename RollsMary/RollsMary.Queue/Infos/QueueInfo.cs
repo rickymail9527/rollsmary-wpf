@@ -1796,6 +1796,32 @@ namespace RollsMary.Queue.Infos {
 
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
+                            case SMSTemplateType.SMS_CRM_DEPTRESPROOM:
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                if (pRt.pTranType == "DEPTRESPROOM_CL2SMS") {
+                                    _smsEbolaTemplateType = TemplateType.SMS_CRM_DEPTRESPROOM_CL2;
+                                    _smsTemplateType = SMSTemplateType.SMS_CRM_DEPTRESPROOM_CL2;
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                } else if (pRt.pTranType == "DEPTRESPROOM_CL3SMS") {
+                                    _smsEbolaTemplateType = TemplateType.SMS_CRM_DEPTRESPROOM_CL3;
+                                    _smsTemplateType = SMSTemplateType.SMS_CRM_DEPTRESPROOM_CL3;
+                                    _smsRecipientType = RecipientType.AGENT;
+                                    if (!string.IsNullOrEmpty(pRt.pExtNo))
+                                        _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = pRt.pExtNo });
+
+                                } else if (pRt.pTranType == "DEPTRESPROOM_CSAHCSMS") {
+                                    _smsEbolaTemplateType = TemplateType.SMS_CRM_DEPTRESPROOM_CSAHC;
+                                    _smsTemplateType = SMSTemplateType.SMS_CRM_DEPTRESPROOM_CSAHC;
+                                    _smsRecipientType = RecipientType.AGENT;
+
+                                    if (!string.IsNullOrEmpty(pRt.pExtNo))
+                                        _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = pRt.pExtNo });
+                                }
+                                _lang = "zh-TW";
+                                _smsType = SMSTemplateType.SMS_CRM_DEPTRESPROOM;
+                                _smsEbolaKey = "SMS";
+                                _smsDataObj = pRt.pData;
+                                break;
                         }
 
                         #region set sms ebola
@@ -1830,6 +1856,7 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_AGENT_SPECIALCREATE:
                             case SMSTemplateType.SMS_AGENTTYPE:
                             case SMSTemplateType.SMS_VIP_BIRTHDAY:
+                            case SMSTemplateType.SMS_CRM_DEPTRESPROOM:
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
@@ -1934,7 +1961,7 @@ namespace RollsMary.Queue.Infos {
                                 pRt.pSMSType != SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_WELCOME_LVL4TO9 &&
                                 pRt.pSMSType != SMSTemplateType.SMS_AGENT_SPECIALCREATE &&
                                 _smsTemplateType != SMSTemplateType.SMS_VIP_BIRTHDAY_BOSS && _smsTemplateType != SMSTemplateType.SMS_VIP_BIRTHDAY_MANAGE &&
-                                pRt.pSMSType != SMSTemplateType.SMS_BIRTHDAY_REMINDER_FOLLOW) {
+                                pRt.pSMSType != SMSTemplateType.SMS_BIRTHDAY_REMINDER_FOLLOW && _smsTemplateType != SMSTemplateType.SMS_CRM_DEPTRESPROOM_CL2) {
                                 SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
                             }
                             _telStr = "";
@@ -1959,7 +1986,7 @@ namespace RollsMary.Queue.Infos {
                             foreach (string _manageSMSType in ManageSMSTypeList) {
 
                                 #region 管理層 Template
-                                if (_smsTemplateType == SMSTemplateType.SMS_VIP_BIRTHDAY_CLIENT) break;
+                                if (_smsTemplateType == SMSTemplateType.SMS_VIP_BIRTHDAY_CLIENT || _smsTemplateType == SMSTemplateType.SMS_CRM_DEPTRESPROOM_CL3 || _smsTemplateType == SMSTemplateType.SMS_CRM_DEPTRESPROOM_CSAHC) break;
 
                                 GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)RecipientType.MANAGEMENT, "zh-TW", ref _l1List, ref _l2List, ref _l3List);
                                 _se.SetRules(_l1List, _l2List, _l3List);
@@ -3720,6 +3747,18 @@ namespace RollsMary.Queue.Infos {
             try {
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
                     _rtn = _dc.GetAgentAuthTelByCodeIn(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+        public GetSMSDeptRespRoomRemindResult GetSMSDeptRespRoomRemind(long pRowID, string pLangCd) {
+            GetSMSDeptRespRoomRemindResult _rtn = null;
+            try {
+                using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
+                    _rtn = _dc.GetSMSDeptRespRoomRemind(pRowID, pLangCd).FirstOrDefault();
                 }
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);

@@ -445,7 +445,8 @@ namespace RollsMary.Agent.Service {
             GetAgentSummary_PermitRp _rtn = new GetAgentSummary_PermitRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.GetAgentSummary_Permit(new GetAgentSummary_PermitRt() {
+                    _rtn = _client.GetAgentSummary_Permit(new GetAgentSummary_PermitRt()
+                    {
                         pAgentCodeIn = pAgentCodeIn,
                         pUsrRid = pUsrRid
                     });
@@ -954,7 +955,8 @@ namespace RollsMary.Agent.Service {
             SetAgentRp _rtn = new SetAgentRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.SetAgentAsync(new SetAgentRt() {
+                    _rtn = await _client.SetAgentAsync(new SetAgentRt()
+                    {
                         bIsOperateNewDbFlow = LoginInfo.wIsOperateNewDbFlow,
                         pAgentLstData = pCustomerData.ToArray(),
                         pUsrSMSTelData = pUsrSMSTelData.ToArray(),
@@ -1141,7 +1143,8 @@ namespace RollsMary.Agent.Service {
             GetAgentExistsRp _rtn = new GetAgentExistsRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetAgentExistsAsync(new GetAgentExistsRt() {
+                    _rtn = await _client.GetAgentExistsAsync(new GetAgentExistsRt()
+                    {
                         pType = pType,
                         pValue = pValue,
                         pRowId = pRowId,
@@ -3163,6 +3166,30 @@ namespace RollsMary.Agent.Service {
                     _rtn = await _client.GetRemittanceLabelAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentAppsAuthAccessRp> GetAgentAppsAuthAccessAsync(GetAgentAppsAuthAccessRt pRt) {
+            GetAgentAppsAuthAccessRp _rtn = new GetAgentAppsAuthAccessRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentAppsAuthAccessAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetAgentAppsAuthAccessRp> SetAgentAppsAuthAccessAsync(SetAgentAppsAuthAccessRt pRt) {
+            SetAgentAppsAuthAccessRp _rtn = new SetAgentAppsAuthAccessRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetAgentAppsAuthAccessAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
                 }
             }
             return _rtn;

@@ -34,6 +34,7 @@
         public const string AGENTEXTMEMBERSHIPDTL = "AGENTEXTMEMBERSHIPDTL";
         public const string AGENTSYSIDENTIFYLST = "AGENTSYSIDENTIFYLST";
         public const string AGENTSYSIDENTIFYDTL = "AGENTSYSIDENTIFYDTL";
+        public const string AGENTPROFILE = "AGENTPROFILE";
 
 
         public const string UCMDAGENTLIST = "UCMDAGENTLIST";
@@ -70,6 +71,8 @@
         public const string PLACE_MDCONTACTNOTES = "PLACE_MDCONTACTNOTES";
         public const string PLACEV2MEETUP = "PLACEV2MEETUP";
         public const string PLACEV2TRAVEL = "PLACEV2TRAVEL";
+        public const string EDITROUTEMACHINEBETTING = "EDITROUTEMACHINEBETTING";
+        public const string EDITROUTEMACHINEBETTINGDTL = "EDITROUTEMACHINEBETTINGDTL";
 
         public const string AGENTCONTACTLST = "AGENTCONTACTLST";
         public const string AGENTCONTACTDTL = "AGENTCONTACTDTL";
@@ -503,6 +506,7 @@
         public const string POPUPEASYBETGAMEHIST = "POPUPEASYBETGAMEHIST";
         public const string POPUPEASYBETGAMEROLLINGHIST = "POPUPEASYBETGAMEROLLINGHIST";
         public const string POPUPTELBWALLETTRANAMOUNTINFO = "POPUPTELBWALLETTRANAMOUNTINFO";
+        public const string TELEBETREQUESTACCOUNTLST = "TELEBETREQUESTACCOUNTLST";
 
         public const string OTHERJUNKETLST = "OTHERJUNKETLST";
         public const string OTHERJUNKETDTL = "OTHERJUNKETDTL";
@@ -1195,5 +1199,31 @@
 
         // SMS Recovery
         public const string SMSRECOVERYLST = "SMSRECOVERYLST";
+
+        //好E投錢包管理V3
+        public const string TELEBETWALLETTRANLST = "TELEBETWALLETTRANLST";
+        public const string TELEBETWALLETTRANDTL = "TELEBETWALLETTRANDTL";
+        public const string POPUPSCMV3TELBWALLETTRAN = "POPUPSCMV3TELBWALLETTRAN";
+
+        //電投記錄管理V3
+        public const string SCMV3TELBTRANLST = "SCMV3TELBTRANLST";
+        public const string POPUPTELEBETACCOUNTIMG = "POPUPTELEBETACCOUNTIMG";
+        public const string UCSUNERPPHOTOENLARGE = "UCSUNERPPHOTOENLARGE";
+
+        //SCMv3
+        public const string SCMV3TELBAPPROVALDTL = "SCMV3TELBAPPROVALDTL";
+        public const string SCMV3TELBAPPROVALINFO = "SCMV3TELBAPPROVALINFO";
+
+        //賬房買碼
+        public const string POPUPSCMV3TELBCAGEBUYCHIP = "POPUPSCMV3TELBCAGEBUYCHIP";
+
+        //電投玩法記錄
+        public const string POPUPSCMV3TELEBETTRANPLAYTYPEINFO = "POPUPSCMV3TELEBETTRANPLAYTYPEINFO";
+
+        //電投轉碼調整
+        public const string SCMV3TELEBETADJUSTROLLING = "SCMV3TELEBETADJUSTROLLING";
+
+        //電投轉碼調整確認
+        public const string POPUPSCMV3TELEBETADJUSTROLLINGCONFIRM = "POPUPSCMV3TELEBETADJUSTROLLINGCONFIRM";
     }
 }

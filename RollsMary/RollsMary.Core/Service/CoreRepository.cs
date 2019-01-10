@@ -810,5 +810,31 @@ namespace RollsMary.Core.Service {
 
             return _rtn;
         }
+
+        public async Task<GetTelebetTranFundInRequestCountRp> GetTelebetTranFundInRequestCountAsync(GetTelebetTranFundInRequestCountRt pRt) {
+            GetTelebetTranFundInRequestCountRp _rtn = new GetTelebetTranFundInRequestCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetTranFundInRequestCountAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetTelebetTranListCountRp> GetTelebetTranListCountAsync(GetTelebetTranListCountRt pRt) {
+            GetTelebetTranListCountRp _rtn = new GetTelebetTranListCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetTranListCountAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
     }
 }

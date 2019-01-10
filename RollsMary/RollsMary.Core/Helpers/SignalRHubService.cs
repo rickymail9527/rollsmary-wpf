@@ -137,6 +137,8 @@ namespace RollsMary.Core {
                 __proxy = __connection.CreateHubProxy("RollsMaryHub");
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateCount", OnUpdateCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetCount", OnUpdateTelebetCount);
+                __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetTranFundInRequestCount", OnUpdateTelebetTranFundInRequestCount);
+                __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetTranListCount", OnUpdateTelebetTranListCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetV2Count", OnUpdateTelebetV2Count);
                 __proxy.On<string, char>("pushRollsMaryVersion", OnPushRollsMaryVersion);
                 __proxy.On<string, string>("pushIVRActionVerifyRequestData", OnPushIVRActionVerifyRequestData);
@@ -306,6 +308,32 @@ namespace RollsMary.Core {
             });
 
             OnPushMessage(new UpdateTelebetCountMessage {
+                Type = pType,
+                Count = pCount,
+                UpdByName = pUpdByName
+            });
+        }
+
+        private static void OnUpdateTelebetTranFundInRequestCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {
+            Messenger.Default.Send(new UpdateTelebetTranFundInRequestCountMessage {
+                Type = pType,
+                Count = pCount
+            });
+
+            OnPushMessage(new UpdateTelebetTranFundInRequestCountMessage {
+                Type = pType,
+                Count = pCount,
+                UpdByName = pUpdByName
+            });
+        }
+
+        private static void OnUpdateTelebetTranListCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {
+            Messenger.Default.Send(new UpdateTelebetTranListCountMessage {
+                Type = pType,
+                Count = pCount
+            });
+
+            OnPushMessage(new UpdateTelebetTranListCountMessage {
                 Type = pType,
                 Count = pCount,
                 UpdByName = pUpdByName

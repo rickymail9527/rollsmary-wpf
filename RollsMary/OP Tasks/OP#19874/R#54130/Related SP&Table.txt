@@ -1,0 +1,33 @@
+﻿1.[SUNERP].[spq].[GetCountUpdatedTelebetTranList]
+2.[SUNERP].[spq].[GetTelebetTranListCount]
+3.insert data into mQueryNotification
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mQueryNotification WHERE wQueryName = 'TelebetTranList')
+BEGIN
+	INSERT INTO RollsMary.dbo.mQueryNotification
+	(
+		wDBName,
+		wTableName,
+		wStatus,
+		wType,
+		wQueryName,
+		wObserveCmd,
+		wAnalyseCmd,
+		wLastestUpdateTime,
+		wLastRowID,
+		wNoticeID,
+		wExtraCondition
+	)
+	VALUES
+	(   'SUNERP',            -- wDBName - varchar(50)
+		'TelebetTran',    -- wTableName - varchar(50)
+		'A',            -- wStatus - char(1)
+		'COUNT',            -- wType - varchar(50)
+		'TelebetTranList',            -- wQueryName - varchar(100)
+		'SELECT RowID from [dbo].[TelebetTran] m',            -- wObserveCmd - varchar(1000)
+		'exec [spq].[GetCountUpdatedTelebetTranList]',            -- wAnalyseCmd - varchar(1000)
+		SYSDATETIME(), -- wLastestUpdateTime - datetime2(7)
+		-1,             -- wLastRowID - bigint
+		'',            -- wNoticeID - varchar(100)
+		''             -- wExtraCondition - varchar(100)
+		)
+END

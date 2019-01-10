@@ -1598,5 +1598,42 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetAgentFollowRp GetAgentFollow(GetAgentFollowRt pRt) {
+            GetAgentFollowRp _rp = new GetAgentFollowRp();
+
+            string _msg = String.Empty;
+
+            try {
+                CreditControlInfo _info = new CreditControlInfo();
+                _rp.wLst = _info.GetAgentFollow(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
+        public GetAgentFollowDtl_ByAgentCodeInRp GetAgentFollowDtl_ByAgentCodeIn(GetAgentFollowDtl_ByAgentCodeInRt pRt) {
+            GetAgentFollowDtl_ByAgentCodeInRp _rp = new GetAgentFollowDtl_ByAgentCodeInRp();
+
+            string _msg = String.Empty;
+
+            try {
+                CreditControlInfo _info = new CreditControlInfo();
+                _rp.wLst = _info.GetAgentFollowDtl_ByAgentCodeIn(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }

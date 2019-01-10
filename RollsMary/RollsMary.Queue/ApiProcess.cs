@@ -1064,6 +1064,33 @@ namespace RollsMary.Queue {
                         ProcessExpiredHoldSMS(pRowID);
                     }
                     break;
+                case "DEPTRESPROOM_CL2SMS":
+                case "DEPTRESPROOM_CL3SMS":
+                case "DEPTRESPROOM_CSAHCSMS":
+                    try {
+                        //因為日期有空格 ,所以不能Replace pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        pData.wSpParam = pData.wSpParam.Trim();
+                        spParamLst = pData.wSpParam.Split(',');
+                        DateTime _sendDateTime = DateTime.MinValue;
+                        string _sendDateTimeStr = "";
+                        string _procsType = pData.wProcsType;
+
+                        foreach (string _spParam in spParamLst) {
+                            if (_spParam.StartsWith("@pDeptRespRoomRid")) {
+                                pRowID = long.Parse(_spParam.Substring(_spParam.Replace("'", "").IndexOf("=") + 1));
+                            } else if (_spParam.StartsWith("@pSendDateTime")) {
+                                _sendDateTimeStr = _spParam.Substring(_spParam.IndexOf("\'") + 1, _spParam.LastIndexOf("\'") - 1 - _spParam.IndexOf("\'"));
+                            }
+                        }
+                        _sendDateTime = Convert.ToDateTime(_sendDateTimeStr);
+
+                        ProcessDeptrespRoomSMSCRM(pRowID, _sendDateTime, _procsType);
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
             }
         }
 

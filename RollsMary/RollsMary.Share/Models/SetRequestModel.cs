@@ -21,6 +21,16 @@ namespace RollsMary.Share.Models {
         public List<SUN_APPIVR_Data> SUN_APPIVR_Data { get; set; }
         public List<SunTrip_SyncExpense_Data> SunTrip_SyncExpense_Data { get; set; }
         public List<BTM_SubmitExpense_Data> BTM_SubmitExpense_Data { get; set; }
+        public List<AgentProfile_NotifyBeforeDueDate_Data> AgentProfile_NotifyBeforeDueDate_Data { get; set; }
+        public List<AgentProfile_DnAgentProfile_Data> AgentProfile_DnAgentProfile_Data { get; set; }
+        public List<AgentProfile_OverdueApproval_Data> AgentProfile_OverdueApproval_Data { get; set; }
+        public List<AgentProfile_DefaultSet_Data> AgentProfile_DefaultSet_Data { get; set; }
+        public List<AgentProfile_CallPeriod_Data> AgentProfile_CallPeriod_Data { get; set; }
+        public List<AgentProfile_AgentCustCredit_Data> AgentProfile_AgentCustCredit_Data { get; set; }
+
+        public List<SetAuthAccess_Data> SetAuthAccess_Data { get; set; }
+        public List<SetAgentAuth_Data> SetAgentAuth_Data { get; set; }
+
 
 
         public SetRequest() {
@@ -30,6 +40,15 @@ namespace RollsMary.Share.Models {
             SUN_APPIVR_Data = new List<SUN_APPIVR_Data>();
             SunTrip_SyncExpense_Data = new List<SunTrip_SyncExpense_Data>();
             BTM_SubmitExpense_Data = new List<BTM_SubmitExpense_Data>();
+            AgentProfile_NotifyBeforeDueDate_Data = new List<AgentProfile_NotifyBeforeDueDate_Data>();
+            AgentProfile_DnAgentProfile_Data = new List<AgentProfile_DnAgentProfile_Data>();
+            AgentProfile_OverdueApproval_Data = new List<AgentProfile_OverdueApproval_Data>();
+            AgentProfile_DefaultSet_Data = new List<AgentProfile_DefaultSet_Data>();
+            AgentProfile_CallPeriod_Data = new List<AgentProfile_CallPeriod_Data>();
+            AgentProfile_AgentCustCredit_Data = new List<AgentProfile_AgentCustCredit_Data>();
+
+            SetAuthAccess_Data = new List<SetAuthAccess_Data>();
+            SetAgentAuth_Data = new List<SetAgentAuth_Data>();
         }
     }
     public class TG_SetExpTransfer {
@@ -136,4 +155,118 @@ namespace RollsMary.Share.Models {
 
     }
 
+    public class AgentProfile_NotifyBeforeDueDate_Data {
+        public string AgentCodeIn { get; set; }
+        public int NotifyDay { get; set; }
+
+    }
+
+    public class AgentProfile_DnAgentProfile_Data {
+        public string AgentCodeIn { get; set; }
+        public string UseDefaultSet { get; set; }
+        public string CallBeforeIOU { get; set; }
+        public decimal CreditAmt { get; set; }
+        public int CreditDay { get; set; }
+        public string NotifyRollingCash { get; set; }
+        public string ReceivePromoSMS { get; set; }
+        public string AllowChipInvoice { get; set; }
+        public string AllowWithdrawWin { get; set; }
+    }
+
+    public class AgentProfile_OverdueApproval_Data {
+        public string AgentCodeIn { get; set; }
+        public string EnableOverdueApproval { get; set; }
+        public int ConditionOverdueDay { get; set; }
+        public decimal ConditionOverAmout { get; set; }
+        public string ApproveRolling { get; set; }
+        public string ApproveWithdrawal { get; set; }
+    }
+
+    public class AgentProfile_DefaultSet_Data {
+        public string AgentCodeIn { get; set; }
+        public string CallBeforeIOU { get; set; }
+        public string NotifyRollingCash { get; set; }
+        public string ReceivePromoSMS { get; set; }
+        public string AllowChipInvoice { get; set; }
+        public string AllowWithdrawWin { get; set; }
+        public decimal CreditAmt { get; set; }
+        public int CreditDay { get; set; }
+        public decimal MthEndComm { get; set; }
+        public decimal MthEndSharePoint { get; set; }
+        public decimal MthEndNoSharePoint { get; set; }
+
+    }
+
+    public class AgentProfile_CallPeriod_Data {
+        public long CallPeriodRID { get; set; }
+        public string AgentCodeIn { get; set; }
+        public string AuthAgentCodeIn { get; set; }
+        public char TelStatus { get; set; }
+        public char RecStatus { get; set; }
+        public long UsrSMSTelRID { get; set; }
+        public string WeekDayList { get; set; }
+        public TimeSpan StartTime { get; set; }
+        public TimeSpan EndTime { get; set; }
+
+    }
+
+    public class AgentProfile_AgentCustCredit_Data {
+        public string AgentCodeIn { get; set; }
+        public string LocationGrp { get; set; }
+        public long CustomerRID { get; set; }
+        public decimal CustCreditAmount { get; set; }
+        public DateTime ExpiryDate { get; set; }
+        public char IsDelete { get; set; }
+    }
+
+
+    public class SetAuthAccess_Data {
+        public string AgentCodeInAuth { get; set; }
+        //  public string pLst { get; set; }
+        public List<SUNTrip_GetAuthPermissionDataModel> Lst { get; set; }
+    }
+
+    public class SUNTrip_GetAuthPermissionDataModel {
+        public string wType { get; set; }
+        public string wValue { get; set; }
+    }
+
+    public class SetAgentAuth_Data {
+        public string pAgentCodeIn { get; set; }
+        public string pName { get; set; }
+        public string pAgentType { get; set; }
+        public string pAuthIdentity { get; set; }
+        public string pTelCode { get; set; }
+        public string pTel { get; set; }
+        public string pIdCardType { get; set; }
+        public string pIdCardNo { get; set; }
+        public string pIdCardPhoto { get; set; }
+        //  public string pLst { get; set; }
+        public List<SUNTrip_GetAuthPermissionDataModel> Lst { get; set; }
+    }
+
+    public class GetUsrSMSGroupSetModel {
+        public long RowID { get; set; }
+        public string wSMSGrp { get; set; }
+        public string wAgentCodeIn { get; set; }
+        public System.Nullable<long> wCustomerRid { get; set; }
+        public string wOutputType { get; set; }
+        public char wStatus { get; set; }
+        public string RecordState { get; set; }
+    }
+
+    public class GetUsrSMSTel_ByUserModel {
+        public long RowID { get; set; }
+        public string wAgentCodeIn { get; set; }
+        public System.Nullable<long> wCustomerRid { get; set; }
+        public string wType { get; set; }
+        public string wUserLineGrp { get; set; }
+        public string wDialCode { get; set; }
+        public string wTel { get; set; }
+        public string wSMSGrp { get; set; }
+        public string wManageLvlAgentCodeIn { get; set; }
+        public int wSeq { get; set; }
+        public string wCountryCode { get; set; }
+        public string RecordState { get; set; }
+    }
 }

@@ -19,14 +19,14 @@
   margin-bottom: 50px;
 }
 
-.inputSunFinancialStyle {
+.inputSunFinanceStyle {
   border: 1px solid rgb(93, 48, 91) !important;
   background-color: rgba(21, 7, 26, 0.6) !important ;
   line-height: 15vw;
   margin-bottom: 50px;
 }
 
-.inputSunFinancialStyle::placeholder {
+.inputSunFinanceStyle::placeholder {
   /* Most modern browsers support this now. */
   color: rgb(144, 130, 148) !important;
 }

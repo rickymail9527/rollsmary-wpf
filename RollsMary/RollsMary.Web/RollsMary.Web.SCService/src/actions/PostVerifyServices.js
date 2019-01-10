@@ -4,53 +4,42 @@ import { PostVerify as PostVerifyActions } from "../constants/actionTypes";
 import { JSEncrypt } from "jsencrypt";
 
 export function PostVerify(params) {
+  console.log("PostVerify", params);
+
   const encrypt = new JSEncrypt();
   encrypt.setPublicKey(getPublicKey(params.sys_source));
 
-  let encryptoPasswd=params.ivrpwd?encrypt.encrypt(params.ivrpwd):encrypt.encrypt(params.ivrPassword1+params.ivrPassword2+params.ivrPassword3+params.ivrPassword4);
+  let encryptoPasswd = params.ivrpwd
+    ? encrypt.encrypt(params.ivrpwd)
+    : encrypt.encrypt(
+        params.ivrPassword1 +
+          params.ivrPassword2 +
+          params.ivrPassword3 +
+          params.ivrPassword4
+      );
+  let encryptoNewPasswd = encrypt.encrypt(params.NewPW);
 
-  const encryptedOTP=encrypt.encrypt(params.wOneTimePassword);
+  const encryptedOTP = encrypt.encrypt(params.wOneTimePassword);
 
   const url = apisc_root + "/apiSC/v1/SetVerifyAllPassV2/";
   let jsonBody;
 
-  switch (params.sys_source) {
-    case "SUN":
-      jsonBody = {
-        license_key: getLicenseKey(params.sys_source),
-        wOneTimePassword: encryptedOTP,
-        wIVRPassword :encryptoPasswd,
-        sys_source: params.sys_source,
-        wRequestID: params.requestId
-      };
+  jsonBody = {
+    license_key: getLicenseKey(params.sys_source),
+    wOneTimePassword: encryptedOTP,
+    wIVRPassword: encryptoPasswd,
+    wIVRPasswordNew:
+      params.sys_function === "IVR_RESET" ||
+      params.sys_function === "IVR_CHANGE"
+        ? encryptoNewPasswd
+        : null,
+    sys_source: params.sys_source,
+    sys_function: params.sys_function,
+    wRequestID: params.requestId,
+    wNotifyUrl: params.notify_url
+  };
 
-      break;
-
-    case "TG":
-    case "SUNTRIP":
-      jsonBody = {
-        license_key: getLicenseKey(params.sys_source),
-        wOneTimePassword: encryptedOTP,
-        sys_source: params.sys_source,
-        wRequestID : params.requestId
-      };
-
-      break;
-
-    case "BTM":
-      jsonBody = {
-        license_key: getLicenseKey(params.sys_source),
-        sys_source: params.sys_source,
-        wRequestID: params.requestid,
-        wIVRPassword: encryptoPasswd,
-        wIVRPasswordNew: "",
-        wOneTimePassword: ""
-      };
-      break;
-
-    default:
-      jsonBody = {};
-  }
+  console.log("body", jsonBody);
 
   let config = getAPIConfig("POST", jsonBody);
 

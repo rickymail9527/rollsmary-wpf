@@ -762,7 +762,25 @@
                                             Style="{StaticResource BorderStyle_LeftTop}">
                                             <Border Style="{StaticResource BorderStyle_OddRow}">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button
+                                                    <ItemsControl Grid.IsSharedSizeScope="False" ItemsSource="{Binding AgentFollowVMList}">
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate>
+                                                                <WrapPanel />
+                                                            </ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel HorizontalAlignment="Left">
+
+
+                                                                    <ccctl:UcAgentFollowView DataContext="{Binding UcAgentFollowVM}" />
+
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+
+                                                    </ItemsControl>
+                                                    <!--   <Button
                                                         x:Name="btnPopupFollowGroup1"
                                                         MinWidth="50"
                                                         HorizontalAlignment="Left"
@@ -959,7 +977,7 @@
                                                                 </b:ListViewEx>
                                                             </StackPanel>
                                                         </Border>
-                                                    </Popup>
+                                                    </Popup>-->
                                                 </StackPanel>
                                             </Border>
                                         </Border>
@@ -1941,7 +1959,7 @@
                                             <DockPanel>
                                                 <StackPanel DockPanel.Dock="Left">
                                                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                                                        <!--2018-05-23  OP#18517-->
+                                                        <!--  2018-05-23  OP#18517  -->
                                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wNextFollowDateTime}" />
                                                         <DatePicker SelectedDate="{Binding wFollowDateTime}" Style="{StaticResource DatePickerStyle}" />
                                                         <CheckBox
@@ -2158,7 +2176,7 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
-                                                <!--  wTotBasicRateAmount    -->
+                                                <!--  wTotBasicRateAmount  -->
                                                 <GridViewColumn Width="150" Header="{x:Static lang:Lang.wTotBasicRateAmount}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
@@ -2167,7 +2185,7 @@
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
 
-                                                <!--  wTotIOURateDiffAmount   -->
+                                                <!--  wTotIOURateDiffAmount  -->
                                                 <GridViewColumn Width="150" Header="{x:Static lang:Lang.wTotIOURateDiffAmount}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
@@ -3554,6 +3572,3 @@
 
     </DockPanel>
 </base:BaseCore>
-
-
-

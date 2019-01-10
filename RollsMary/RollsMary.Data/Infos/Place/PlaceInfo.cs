@@ -1,5 +1,7 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
+using RollsMary.Data.Api.RequestModels.Place;
+using RollsMary.Data.Api.ResponseModels.Place;
 using RollsMary.Data.DataContext.Place_CRMContext;
 using RollsMary.Data.DataContext.PlaceContext;
 using RollsMary.Data.RequestModels.Place;
@@ -26,6 +28,7 @@ namespace RollsMary.Data.Infos.Place {
     public class PlaceInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
 
         public List<GetCustWinLossTranByCompResult> GetCustWinLossTranByComp(GetCustWinLossTranByCompRt pRt, ref string pMsg) {
             List<GetCustWinLossTranByCompResult> _rtnList = null;
@@ -396,8 +399,36 @@ namespace RollsMary.Data.Infos.Place {
 
                     SetWinLoss_PLACEResult _rslt = _dc.SetWinLoss_PLACE(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).FirstOrDefault();
 
-                    if (_rslt != null)
+                    if (_rslt != null) {
                         _rtnRowId = _rslt.wCustWinLossRowID;
+
+                        if (pRt.bActionType == 'I') {//OP#24349, 海外場館現場路址機
+                            try {//如果call api失敗之後不要影響原先的操作
+                                int? _apiErrCode = 0;
+                                string _apiMsg = string.Empty;
+                                string _gameAdmissionEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "CREATE_LIVE_GAME_ADMISSION_URL").Select(s => s.wValue).FirstOrDefault();
+                                GetCustWinLossTranForCreateLiveGameAdmissionResult _custWinLossTranResult = _dc.GetCustWinLossTranForCreateLiveGameAdmission(_rtnRowId).FirstOrDefault();
+                                if (_custWinLossTranResult != null && !string.IsNullOrEmpty(_gameAdmissionEndPoint)) {
+                                    CreateLiveGameAdmissionRt _rt = new CreateLiveGameAdmissionRt();
+                                    _rt.agentExternalId = _custWinLossTranResult.wAgentCodeIn;
+                                    _rt.agentLogin = string.IsNullOrEmpty(_custWinLossTranResult.wAgentCode_Old) ? _custWinLossTranResult.wAgentCode : _custWinLossTranResult.wAgentCode_Old;
+                                    _rt.agentName = _custWinLossTranResult.wAgentCName;
+                                    _rt.memberExternalId = _custWinLossTranResult.wCustomerRid ?? 0;
+                                    _rt.memberName = _custWinLossTranResult.wCustCName;
+                                    _rt.referenceId = _custWinLossTranResult.RowID;
+                                    _rt.zoneCd = _custWinLossTranResult.wZoneCD;
+
+                                    CreateLiveGameAdmissionRp _rtn = Utils.CallApi<CreateLiveGameAdmissionRp>(_gameAdmissionEndPoint, "/api/Rollex/CreateLiveGameAdmission", _rt);
+                                    if (_rtn != null && _rtn.admissionId > 0) {
+                                        _dc.SetCustWinLossTranAdmissionID(_custWinLossTranResult.RowID, _rtn.admissionId, 0, ref _apiErrCode, ref _apiMsg);
+                                    }
+                                }
+                            } catch (Exception _ex) {
+
+                            }
+                        }
+
+                    }
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -3044,5 +3075,58 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
+        public long CallCreateLiveGameAdmission(CallCreateLiveGameAdmissionRt pRt, ref int? pErrCode, ref string pMsg) {
+            long _admissionID = 0;
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    string _gameAdmissionEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "CREATE_LIVE_GAME_ADMISSION_URL").Select(s => s.wValue).FirstOrDefault();
+                    GetCustWinLossTranForCreateLiveGameAdmissionResult _custWinLossTranResult = _dc.GetCustWinLossTranForCreateLiveGameAdmission(pRt.pCustWinLossTranRID).FirstOrDefault();
+                    if (_custWinLossTranResult != null && !string.IsNullOrEmpty(_gameAdmissionEndPoint)) {
+                        CreateLiveGameAdmissionRt _rt = new CreateLiveGameAdmissionRt();
+                        _rt.agentExternalId = _custWinLossTranResult.wAgentCodeIn;
+                        _rt.agentLogin = string.IsNullOrEmpty(_custWinLossTranResult.wAgentCode_Old) ? _custWinLossTranResult.wAgentCode : _custWinLossTranResult.wAgentCode_Old;
+                        _rt.agentName = _custWinLossTranResult.wAgentCName;
+                        _rt.memberExternalId = _custWinLossTranResult.wCustomerRid ?? 0;
+                        _rt.memberName = _custWinLossTranResult.wCustCName;
+                        _rt.referenceId = _custWinLossTranResult.RowID;
+                        _rt.zoneCd = _custWinLossTranResult.wZoneCD;
+
+                        CreateLiveGameAdmissionRp _rtn = Utils.CallApi<CreateLiveGameAdmissionRp>(_gameAdmissionEndPoint, "/api/Rollex/CreateLiveGameAdmission", _rt);
+                        if (_rtn != null && _rtn.admissionId > 0) {
+                            _admissionID = _rtn.admissionId;
+                            _dc.SetCustWinLossTranAdmissionID(_custWinLossTranResult.RowID, _rtn.admissionId, 0, ref pErrCode, ref pMsg);
+                        }
+                    }
+                    
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _admissionID;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("CallCreateLiveGameAdmission", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        #region "SUNERP"
+        public DataContext.SUNERP.PlaceContext.GetPitGamingInfoTotalAmtResult GetPitGamingInfoTotalAmt(GetPitGamingInfoTotalAmtRt pRt, ref string pMsg) {
+            DataContext.SUNERP.PlaceContext.GetPitGamingInfoTotalAmtResult _rtn = null;
+            try {
+                using (DataContext.SUNERP.PlaceContext.PlaceDataContext _dc = new DataContext.SUNERP.PlaceContext.PlaceDataContext(SUNERPConnectionString)) {
+                    _rtn = _dc.GetPitGamingInfoTotalAmt(pRt.pCustWinLossTranRID).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPitGamingInfoTotalAmt", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
     }
 }

@@ -149,5 +149,15 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetBPlayTranCommRateHistory")]
         SetBPlayTranCommRateHistoryRp SetBPlayTranCommRateHistory(SetBPlayTranCommRateHistoryRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBPlayAgentProfileExt")]
+        GetBPlayAgentProfileExtRp GetBPlayAgentProfileExt(GetBPlayAgentProfileExtRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CheckCanBPlayMaxRatio")]
+        CheckCanBPlayMaxRatioRp CheckCanBPlayMaxRatio(CheckCanBPlayMaxRatioRt pRt);
     }
 }

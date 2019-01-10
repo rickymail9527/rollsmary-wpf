@@ -1,161 +1,157 @@
-﻿@font-face{
-    font-family:myFont;
-    src: url('../fonts/myfont.ttf');
+﻿@font-face {
+  font-family: myFont;
+  src: url("../fonts/myfont.ttf");
 }
 
-body{
-   background-color:rgba(0,0,0,0);
+body {
+  background-color: rgba(0, 0, 0, 0);
 }
 
-table{    
-    height:50px;
+table {
+  height: 50px;
 }
-.sunTable{
-    height:40px;
-}
-
-
-.remark{
-    display: block;
-    font-size:70%;   
+.sunTable {
+  height: 40px;
 }
 
-.title{
-    color: #A48F68;
-    padding: 0px;
-    height:100%;
-    margin:0px;
-    font-size:1.15%;
-    font-weight:900;
-    margin-bottom:7%;
+.remark {
+  display: block;
+  font-size: 70%;
 }
 
-
-.title_margin{
-    margin-bottom:3%;
+.title {
+  color: #a48f68;
+  padding: 0px;
+  height: 100%;
+  margin: 0px;
+  font-size: 1.15%;
+  font-weight: 900;
+  margin-bottom: 7%;
 }
 
-table > tbody > tr > th{
-    text-align:center;
-    vertical-align:middle;
-    font-size:105%;
-    color: #A48F68;
-    text-align:center;
-    padding: 0px;
-    height:100%;
-    padding-left:15px;
-    margin:0px;
+.title_margin {
+  margin-bottom: 3%;
 }
 
-canvas{
-   background-color:dimgray;
-   height:50px;
+table > tbody > tr > th {
+  text-align: center;
+  vertical-align: middle;
+  font-size: 105%;
+  color: #a48f68;
+  text-align: center;
+  padding: 0px;
+  height: 100%;
+  padding-left: 15px;
+  margin: 0px;
 }
 
-.iconStyle{
-    color: #ffffff;
-    font-size: 115%;
+canvas {
+  background-color: dimgray;
+  height: 50px;
 }
 
-#Refresh{
-  height:50px;
-  padding:0px;
-  margin:0px;
-  background-color:#2e2e2e;
-  border:0;
- 
+.iconStyle {
+  color: #ffffff;
+  font-size: 115%;
 }
 
-button:focus {outline:0;}
-
-#textCanvas{
-    display: none;
-    width:0px;
-    height:0px;
+#Refresh {
+  height: 50px;
+  padding: 0px;
+  margin: 0px;
+  background-color: #2e2e2e;
+  border: 0;
 }
 
-#image{
-  height:50px;
-  padding:0px;
-  margin:0px;
-  border-right: solid rgba(255,255,255,0.3);
+button:focus {
+  outline: 0;
+}
+
+#textCanvas {
+  display: none;
+  width: 0px;
+  height: 0px;
+}
+
+#image {
+  height: 50px;
+  padding: 0px;
+  margin: 0px;
+  border-right: solid rgba(255, 255, 255, 0.3);
   border-right-width: 1px;
 
-  border-left: solid rgba(0,0,0,0);
+  border-left: solid rgba(0, 0, 0, 0);
   border-left-width: 2px;
 }
 
-.firstDiv{
-     display:table;
-     margin:0 auto;
+.firstDiv {
+  display: table;
+  margin: 0 auto;
 }
 
-.mainDiv{
-    text-align: center;
-    vertical-align: middle;
-    height:100vh;
-    width:100vh;
-    display: table-cell;
-    max-width:500px;
+.mainDiv {
+  text-align: center;
+  vertical-align: middle;
+  height: 100vh;
+  width: 100vh;
+  display: table-cell;
+  max-width: 500px;
 }
-.inputDiv{
-    height:50px;
-    padding:0px;
-    margin-bottom:0px;
-}
-
-.inputDivSun{
-    height:40px;
-    padding:0px;
-    margin-bottom:0px;
-
+.inputDiv {
+  height: 50px;
+  padding: 0px;
+  margin-bottom: 0px;
 }
 
-.resultDiv{
-   height:25px;
-    padding:0px;
-    margin:15px;
-    margin-top:5px;
-    margin-bottom:5px;
-
+.inputDivSun {
+  height: 40px;
+  padding: 0px;
+  margin-bottom: 0px;
 }
 
-.valDiv{
-    height:auto; /*30px*/
-    padding:0px;
-    margin:0px;
-    margin-top:5px;
-    margin-bottom:5px;
-    pointer-events: none;
+.resultDiv {
+  height: 25px;
+  padding: 0px;
+  margin: 15px;
+  margin-top: 5px;
+  margin-bottom: 5px;
 }
 
-
-.valDivSun{
-    height:10px; /*10px*/
-    padding:0px;
-    margin:0px;
-    margin-top:5px;
-    margin-bottom:5px;
-   pointer-events: none;
+.valDiv {
+  height: auto; /*30px*/
+  padding: 0px;
+  margin: 0px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  pointer-events: none;
 }
 
-.valClass{
-    height:auto;
-    padding:0px;
-    text-align:left;
-    color: #aa9670;
-    font-size:125%;
-    font-weight:600;
-    padding-top:5px;
+.valDivSun {
+  height: 10px; /*10px*/
+  padding: 0px;
+  margin: 0px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  pointer-events: none;
 }
 
-label{
-    color: #A48F68;
-    text-align:right;
-    padding: 0px;
-    height:100%;
-    padding-left:15px;
-    margin:0px;
+.valClass {
+  height: auto;
+  padding: 0px;
+  text-align: left;
+  color: #aa9670;
+  font-size: 125%;
+  font-weight: 600;
+  padding-top: 5px;
+}
+
+label {
+  color: #a48f68;
+  text-align: right;
+  padding: 0px;
+  height: 100%;
+  padding-left: 15px;
+  margin: 0px;
 }
 
 /*.textFont{
@@ -163,109 +159,105 @@ label{
      line-height:250%;
 }*/
 
-.myButtonStyle[disabled]{
-      background: #94949E; 
+.myButtonStyle[disabled] {
+  background: #94949e;
 }
 
 /*input[type=submit]*/
 .myButtonStyle {
-    width: 100%;
-    /*background-color: #A48F68;*/
-    color: white;
-    padding: 14px;
-    margin: 8px 0;
-    border: none;
-    cursor: pointer;
-    font-size:125%;
+  width: 100%;
+  /*background-color: #A48F68;*/
+  color: white;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  cursor: pointer;
+  font-size: 125%;
 
-    background: #A48F68; 
-    background: -webkit-linear-gradient(left,#6d5f45, #c6b38f);
-    background: -o-linear-gradient(right, #6d5f45, #c6b38f);
-    background: -moz-linear-gradient(right,#6d5f45,#c6b38f);
-    background: linear-gradient(to right,#6d5f45,#c6b38f); 
+  background: #a48f68;
+  background: -webkit-linear-gradient(left, #6d5f45, #c6b38f);
+  background: -o-linear-gradient(right, #6d5f45, #c6b38f);
+  background: -moz-linear-gradient(right, #6d5f45, #c6b38f);
+  background: linear-gradient(to right, #6d5f45, #c6b38f);
 }
-/*input[type=submit]:hover*/ 
+/*input[type=submit]:hover*/
 .myButtonStyle:hover[disabled] {
-   background: #94949E; 
+  background: #94949e;
 }
 
 .myButtonStyle:hover {
-     background-color: #847350;
-     background: -webkit-linear-gradient(left,#4c4537, #c6b38f);
-    background: -o-linear-gradient(right, #4c4537, #c6b38f);
-    background: -moz-linear-gradient(right,#4c4537,#c6b38f);
-    background: linear-gradient(to right,#4c4537,#c6b38f); 
+  background-color: #847350;
+  background: -webkit-linear-gradient(left, #4c4537, #c6b38f);
+  background: -o-linear-gradient(right, #4c4537, #c6b38f);
+  background: -moz-linear-gradient(right, #4c4537, #c6b38f);
+  background: linear-gradient(to right, #4c4537, #c6b38f);
 }
 
-.sunButton{
-     margin: 20px 0;
+.sunButton {
+  margin: 20px 0;
 }
 
-.sunButton:disabled{
-    opacity:1;
+.sunButton:disabled {
+  opacity: 1;
 }
-
 
 .wrapper {
-    text-align: center;
+  text-align: center;
 }
 
 .lwrapper {
-    text-align: left;
-    padding-left:5%;
+  text-align: left;
+  padding-left: 5%;
 }
 
-input[type=text] {
-    -webkit-text-security: disc;
+input[type="text"] {
+  -webkit-text-security: disc;
 }
 
-input[type=tel] {
-    -webkit-text-security: disc;
+input[type="tel"] {
+  -webkit-text-security: disc;
 }
 
-
-.inputClass{
-   background-color:lightgray;
-   border-width:0px;
-   border:1px;
-   border-color:rgba(0,0,0,0.3);
-   border-style:solid;
-   padding: 0px;
-   height:100%;
-   font-size:150%;
-   color:black; /*white*/
-   background-color:rgba(255,255,255,0.3);
+.inputClass {
+  background-color: lightgray;
+  border-width: 0px;
+  border: 1px;
+  border-color: rgba(0, 0, 0, 0.3);
+  border-style: solid;
+  padding: 0px;
+  height: 100%;
+  font-size: 150%;
+  color: black; /*white*/
+  background-color: rgba(255, 255, 255, 0.3);
 }
 
 /* ----------- iPhone 5 and 5S ----------- */
-@media screen and (min-width: 320px){
-table > tbody > tr > th {
-    font-size:87.5%;
-}
+@media screen and (min-width: 320px) {
+  table > tbody > tr > th {
+    font-size: 87.5%;
+  }
 
-.title{
-    font-size:85%;
-}
-
+  .title {
+    font-size: 85%;
+  }
 }
 /* ----------- iPhone 6,7 ----------- */
-@media screen and (min-width: 375px){
-table > tbody > tr > th {
-    font-size:100%;
-}
+@media screen and (min-width: 375px) {
+  table > tbody > tr > th {
+    font-size: 100%;
+  }
 
-.title{
-    font-size:100%;
-}
+  .title {
+    font-size: 100%;
+  }
 }
 /* ----------- iPhone 6+,7+ ----------- */
 @media screen and (min-width: 414px) {
-table > tbody > tr > th {
-    font-size:115%;
-}
+  table > tbody > tr > th {
+    font-size: 115%;
+  }
 
-.title{
-    font-size:115%;
+  .title {
+    font-size: 115%;
+  }
 }
-}
-

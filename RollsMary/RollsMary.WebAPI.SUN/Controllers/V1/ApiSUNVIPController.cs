@@ -2009,7 +2009,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rp.wMessage = _errMsg;
                     _rp.wRoomRespone = !_rp.wSuccess ? null : new DeptRoomResponeModel { RowID = _result?.wDeptRespRoomRid ?? 0 };
 
-                    if (_rp.wSuccess && _result != null && !String.IsNullOrWhiteSpace(pRt.pRemark)) {
+                    if (_rp.wSuccess && _result != null && !string.IsNullOrWhiteSpace(pRt.pRemark)) {
                         var _requestNo = _result.wRequestNo;
                         var _deptCd_CRM = _result.wCRM_Dept;
                         var _userId = _result.wUsrId;

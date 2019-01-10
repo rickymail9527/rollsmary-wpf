@@ -9,6 +9,8 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lstV2 = new List<Option>();
         private static List<Option> __lstAllV2 = new List<Option>();
         private static List<Option> __lstEasyBet = new List<Option>();
+        private static List<Option> __lstAllV3 = new List<Option>();
+        private static List<Option> __lstAllV3_V2 = new List<Option>();
 
         static TelbSysStageOptLst() {
 
@@ -62,6 +64,18 @@ namespace RollsMary.Share.Global.OptionLst {
             __lstAllV2.Add(new Option() { Key = "203", Title = Lang.txtTelbSysStageOptLst_v2_3 });
             __lstAllV2.Add(new Option() { Key = "208", Title = Lang.txtTelbSysStageOptLst_v2_8 });
             __lstAllV2.Add(new Option() { Key = "209", Title = Lang.txtTelbSysStageOptLst_v2_9 });
+
+            __lstAllV3.Add(new Option() { Key = "", Title = Lang.All });
+            __lstAllV3.Add(new Option() { Key = "301", Title = Lang.txtTelbSysStageOptLst_v3_1 });
+            __lstAllV3.Add(new Option() { Key = "302", Title = Lang.txtTelbSysStageOptLst_v3_2 });
+            __lstAllV3.Add(new Option() { Key = "303", Title = Lang.txtTelbSysStageOptLst_v3_3 });
+            __lstAllV3.Add(new Option() { Key = "308", Title = Lang.txtTelbSysStageOptLst_v3_8 });
+            __lstAllV3.Add(new Option() { Key = "309", Title = Lang.txtTelbSysStageOptLst_v3_9 });
+
+            __lstAllV3_V2.Add(new Option() { Key = "", Title = Lang.All });
+            __lstAllV3_V2.Add(new Option() { Key = "303", Title = Lang.txtTelbSysStageOptLst_v3_3 });
+            __lstAllV3_V2.Add(new Option() { Key = "308", Title = Lang.txtTelbSysStageOptLst_v3_8 });
+            __lstAllV3_V2.Add(new Option() { Key = "309", Title = Lang.txtTelbSysStageOptLst_v3_9 });
         }
 
         public static List<Option> Options { get { return __lst; } }
@@ -71,5 +85,9 @@ namespace RollsMary.Share.Global.OptionLst {
         public static List<Option> Options_V2 { get { return __lstV2; } }
 
         public static List<Option> Options_AllV2 { get { return __lstAllV2; } }
+
+        public static List<Option> Options_AllV3 { get { return __lstAllV3; } }
+
+        public static List<Option> Options_AllV3_V2 { get { return __lstAllV3_V2; } }
     }
 }

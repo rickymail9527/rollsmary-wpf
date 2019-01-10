@@ -85,6 +85,7 @@
     <Compile Include="Model\CheckQuickTranCustWinLossModel.cs" />
     <Compile Include="Model\CheckSMSCustWinLossModel.cs" />
     <Compile Include="Model\CustWinLossSummaryModel.cs" />
+    <Compile Include="Model\EditRouteMachineBettingModel.cs" />
     <Compile Include="Model\Extend\GetCompWinLossTranDtl_ByCompWLTranRIDResult.cs" />
     <Compile Include="Model\Extend\GetCompTableResult.cs" />
     <Compile Include="Model\Extend\GetCustWinLossTranByCompResult.cs" />
@@ -112,6 +113,8 @@
     <Compile Include="ViewModel\CustWinLossTableStaffLstViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossTranRatioDtlViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossTranRatioLstViewModel.cs" />
+    <Compile Include="ViewModel\EditRouteMachineBettingDtlViewModel.cs" />
+    <Compile Include="ViewModel\EditRouteMachineBettingViewModel.cs" />
     <Compile Include="ViewModel\MDContactNotesViewModel.cs" />
     <Compile Include="ViewModel\PlaceManagementViewModel.cs" />
     <Compile Include="ViewModel\PlaceCustDtlViewModelV2.cs" />
@@ -145,6 +148,12 @@
     </Compile>
     <Compile Include="View\CompWinLossTranRatioLstView.xaml.cs">
       <DependentUpon>CompWinLossTranRatioLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\EditRouteMachineBettingDtlView.xaml.cs">
+      <DependentUpon>EditRouteMachineBettingDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\EditRouteMachineBettingView.xaml.cs">
+      <DependentUpon>EditRouteMachineBettingView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\MDContactNotesView.xaml.cs">
       <DependentUpon>MDContactNotesView.xaml</DependentUpon>
@@ -262,6 +271,9 @@
     <None Include="Service References\PlaceService\PlaceService13.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\PlaceService\PlaceService131.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\PlaceService\PlaceService1310.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -278,6 +290,30 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService1315.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1316.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1317.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1318.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1319.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1320.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1321.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1322.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1323.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService1324.xsd">
@@ -354,6 +390,9 @@
     </None>
     <None Include="Service References\PlaceService\PlaceService9.xsd">
       <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.CallCreateLiveGameAdmissionRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.CheckCustWinLossSeatRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -505,6 +544,9 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetOperateTranDtl_PLACE_CntRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetPitGamingInfoTotalAmtRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetPlaceNotifyTranLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -641,6 +683,14 @@
     <Page Include="View\CompWinLossTranRatioLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\EditRouteMachineBettingDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\EditRouteMachineBettingView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\MDContactNotesView.xaml">
       <Generator>MSBuild:Compile</Generator>

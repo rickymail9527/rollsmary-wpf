@@ -1,9 +1,11 @@
 ﻿using AcsFabric.Data.Helper;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using RollsMary.WebAPI.SC.DataContext;
 using RollsMary.WebAPI.SC.DataContext.ApiSCDataContext;
 using RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext;
 using RollsMary.WebAPI.SC.DataContext.RequestModel;
@@ -23,6 +25,7 @@ namespace RollsMary.WebAPI.SC.Service {
 
         private string connectionString = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
         private string CRMConnectionString = ConfigurationManager.ConnectionStrings["CRMConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["CRMConnectionString"].ConnectionString;
+        private string SUNERPConnectionString = ConfigurationManager.ConnectionStrings["SUNERPConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPConnectionString"].ConnectionString;
         private string connectionString_api = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
 
 
@@ -957,5 +960,212 @@ namespace RollsMary.WebAPI.SC.Service {
             }
         }
 
+        public void SetAgentProfile(string pAgentCodeIn, int pNotifyBeforeDueDate, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (SUNERPApiSCDataContext _dc = new SUNERPApiSCDataContext(SUNERPConnectionString)) {
+                    _dc.SUN_SetAgentProfile(pAgentCodeIn, pNotifyBeforeDueDate, 0, ref pErrCode, ref pMsg);
+                }
+
+                WriteApiLog(99, "v1/SetAgentProfile", "", pAgentCodeIn + "&" + pNotifyBeforeDueDate, "I", "SC", string.Concat("ErrorCode : ", pErrCode, " Msg : ", pMsg), 0, "C");
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetAgentProfile", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetAgentProfileSet(string pXMLString, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (SUNERPApiSCDataContext _dc = new SUNERPApiSCDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = 45;
+                    _dc.SUN_SetAgentProfileSet(XElement.Parse(pXMLString), 0, 0, 'N', ref pErrCode, ref pMsg);
+                }
+
+                WriteApiLog(99, "v1/SetAgentProfileSet", "", pXMLString, "I", "SC", string.Concat("ErrorCode : ", pErrCode, " Msg : ", pMsg), 0, "C");
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetAgentProfileSet", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetAgentProfileOverdueApproval(string pXMLString, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (SUNERPApiSCDataContext _dc = new SUNERPApiSCDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = 45;
+                    _dc.SUN_SetAgentProfileOverdueApproval(XElement.Parse(pXMLString), 'N', ref pErrCode, ref pMsg);
+                }
+
+                WriteApiLog(99, "v1/SetAgentProfileOverdueApproval", "", pXMLString, "I", "SC", string.Concat("ErrorCode : ", pErrCode, " Msg : ", pMsg), 0, "C");
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetAgentProfileOverdueApproval", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetAgentProfileDefaultSet(string pXMLString, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (SUNERPApiSCDataContext _dc = new SUNERPApiSCDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = 45;
+                    _dc.SUN_SetAgentProfileDefaultSet(XElement.Parse(pXMLString), 0, 0, 'N', ref pErrCode, ref pMsg);
+                }
+
+                WriteApiLog(99, "v1/SetAgentProfileDefaultSet", "", pXMLString, "I", "SC", string.Concat("ErrorCode : ", pErrCode, " Msg : ", pMsg), 0, "C");
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetAgentProfileDefaultSet", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetAgentProfileCallPeriod(string pXMLString, ref int? pErrCode, ref string pMsg) {
+            try {
+
+                using (SUNERPApiSCDataContext _dc = new SUNERPApiSCDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = 45;
+                    _dc.SUN_SetAgentProfileCallPeriod(XElement.Parse(pXMLString), 'N', ref pErrCode, ref pMsg);
+                }
+
+                WriteApiLog(99, "v1/SetAgentProfileCallPeriod", "", pXMLString, "I", "SC", string.Concat("ErrorCode : ", pErrCode, " Msg : ", pMsg), 0, "C");
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetAgentProfileCallPeriod", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetAgentProfileCustCredit(string pAgentCodeIn, string pLocationGrp, long pCustomerRID, decimal pCustCreditAmount, DateTime pExpiryDate, char pIsDelete, ref int? pErrCode, ref string pMsg) {
+            List<SC_SetVerifyAllPassResult> _rtnList = new List<SC_SetVerifyAllPassResult>();
+            try {
+                using (SUNERPApiSCDataContext _dc = new SUNERPApiSCDataContext(SUNERPConnectionString)) {
+                    _dc.SUN_SetAgentProfileCustCredit(pAgentCodeIn, pLocationGrp, pCustomerRID, pCustCreditAmount, pExpiryDate, pIsDelete, 0, ref pErrCode, ref pMsg);
+                }
+
+                WriteApiLog(99, "v1/SetAgentProfileCustCredit", "", pAgentCodeIn + "&" + pLocationGrp + "&" + pCustomerRID + "&" + pCustCreditAmount + "&" + pExpiryDate + "&" + pIsDelete, "I", "SC", string.Concat("ErrorCode : ", pErrCode, " Msg : ", pMsg), 0, "C");
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetAgentProfileCustCredit", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetAgentAuthAccess(string pXMLString, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString)) {
+                    _dc.CommandTimeout = 45;
+                    _dc.SetAgentAuthAccess(XElement.Parse(pXMLString), 95, 0, "", ref pErrCode, ref pMsg);
+                }
+
+                WriteApiLog(99, "v1/SetAgentAuthAccess", "", pXMLString, "I", "SC", string.Concat("ErrorCode : ", pErrCode, " Msg : ", pMsg), 0, "C");
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetAgentAuthAccess", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetLookUpResult> GetLookUp() {
+            List<GetLookUpResult> _rtn = new List<GetLookUpResult>();
+            try {
+                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString_api)) {
+                    _rtn = _dc.GetLookUp().ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetLookUp", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<GetCountryCodeResult> GetCountryCode() {
+            List<GetCountryCodeResult> _rtn = new List<GetCountryCodeResult>();
+            try {
+                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString_api)) {
+                    _rtn = _dc.GetCountryCode().ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetCountryCode", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<GetAgent_ByKeyResult> GetAgent_ByKey(string pAgentCodeIn) {
+            List<GetAgent_ByKeyResult> _rtn = new List<GetAgent_ByKeyResult>();
+            try {
+                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString_api)) {
+                    _rtn = _dc.GetAgent_ByKey(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgent_ByKey", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public string SetAgentInsert(string pXMLString, string pXML_UsrSMSTel, string pXML_UsrSMSGroupSet, ref int? pErrCode, ref string pMsg) {
+            string _agentCodeIn = "";
+            try {
+                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString)) {
+                    _dc.CommandTimeout = 45;
+                    var obj = _dc.SetAgentInsert("", ref pErrCode, ref pMsg, 95, XElement.Parse(pXMLString), true, XElement.Parse(pXML_UsrSMSTel), XElement.Parse(pXML_UsrSMSGroupSet)).FirstOrDefault();
+                    _agentCodeIn = obj.wAgentCodeIn;
+                }
+
+                WriteApiLog(99, "v1/SetAgentInsert", "", pXMLString, "I", "SC", string.Concat("ErrorCode : ", pErrCode, " Msg : ", pMsg), 0, "C");
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetAgentInsert", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _agentCodeIn;
+        }
+
+        public void SetDocumentWithThumbnail(string pXMLPhotoStr, byte[] pByteFile, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString)) {
+                    _dc.CommandTimeout = 45;
+                    _dc.SetDocumentWithThumbnail(XElement.Parse(pXMLPhotoStr), 'I', 95, pByteFile, Utils.ResampleJPG(pByteFile, 750), Utils.ResampleJPG(pByteFile, 75), 'N', "", ref pErrCode, ref pMsg);
+                }
+
+                WriteApiLog(99, "v1/SetDocumentWithThumbnail", "", pXMLPhotoStr, "I", "SC", string.Concat("ErrorCode : ", pErrCode, " Msg : ", pMsg), 0, "C");
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetDocumentWithThumbnail", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetDocument(string pXMLPhotoStr, byte[] pByteFile, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString)) {
+                    _dc.CommandTimeout = 45;
+                    _dc.SetDocument(XElement.Parse(pXMLPhotoStr), 'I', 95, new System.Data.Linq.Binary(pByteFile), 'N', "", ref pErrCode, ref pMsg);
+                }
+
+                WriteApiLog(99, "v1/SetDocument", "", pXMLPhotoStr, "I", "SC", string.Concat("ErrorCode : ", pErrCode, " Msg : ", pMsg), 0, "C");
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetDocument", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+		
+		public List<GetCompany_ByCompNoResult> GetCompany_ByCompNo(int pCompNo, ref string pMsg) {
+            List<GetCompany_ByCompNoResult> _rtnList = null;
+            try {
+                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString_api)) {
+                    _rtnList = _dc.GetCompany_ByCompNo(pCompNo).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCompany_ByCompNo", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
     }
 }

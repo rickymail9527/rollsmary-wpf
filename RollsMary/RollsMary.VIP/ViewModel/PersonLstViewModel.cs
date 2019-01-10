@@ -551,6 +551,8 @@ namespace RollsMary.VIP.ViewModel {
 
             if (_rp?.msg == "OK") {
                 ShowMessage(DialogType.Information, Lang.txtVIPPerson_Save_Success);
+
+                await this.LoadData();
             } else {
                 ShowMessage(DialogType.Error, _rp.msg);
             }

@@ -1,4 +1,5 @@
 ﻿using GalaSoft.MvvmLight.Command;
+using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.CRM.Controls;
 using RollsMary.Share.CRM.Utils;
@@ -6,6 +7,9 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Helper;
+using RollsMary.Share.IM.Helper;
+using RollsMary.Share.IM.Service;
+using RollsMary.Share.IM.View;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.VIP.Helper;
@@ -16,6 +20,8 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -26,7 +32,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
     public sealed class BirthdayLstViewModel : MvvmObserver {
         private bool __isInitial = true;
         private Option __region;
-        private BackgroundWorker __worker;
+        private BackgroundWorker __bgWorker;
         private IVIPRepository __repositoty;
         private BirthdayDtlViewModel __edithBirthday;
 
@@ -262,15 +268,25 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         #region CONSTRUCTOR
         public BirthdayLstViewModel() {
-            __repositoty = new VIPRepository();
+            this.__repositoty = new VIPRepository();
 
             // 篩選條件
             this.InitialDefaultFilter();
             this.InitialManualFilter();
+            this.InitialWeChat();
         }
         #endregion
 
         #region OVERRIDE
+        public override void Cleanup() {
+            this.__bgWorker?.CancelAsync();
+            this.WechatTokenLst.ForEach(item => item.Cancel());
+
+            this.CleanupWeChat();
+
+            base.Cleanup();
+        }
+
         public override void Set_ViewModel() {
             this.FunctionCd = "VIPBIRTHDAY";
 
@@ -401,8 +417,8 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             IEnumerable<Option> _currencyLst = null;
             IEnumerable<Option> _birthdaySourceLst = null;
 
-            this.__worker?.CancelAsync();
-            this.__worker = BgWorker.DoWork(
+            this.__bgWorker?.CancelAsync();
+            this.__bgWorker = BgWorker.DoWork(
                 () => {
                     this.IsBusy = true;
 
@@ -616,8 +632,10 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     this.BirthdayLst.Clear();
 
                     if (_rp.wLst?.Length > 0) {
-                        var _lst = _rp.wLst.Select(result => this.ConvertToBirthdayModel(result, pAgentFollowLst));
+                        var _lst = _rp.wLst.Select(result => this.ConvertToBirthdayModel(result, pAgentFollowLst)).ToArray();
                         this.BirthdayLst.AddRange(_lst);
+
+                        EnterRoom(_lst);
                     } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
@@ -792,6 +810,18 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             this.PageVM.PageNum = 1;
         }
 
+        #region EVENT
+        public void OnLoaded(object sender, RoutedEventArgs e) {
+            // 登录IM
+            XMPPChatService.GetSingleton().Login(LoginInfo.wUserId, XMPPHelper.LoginKey);
+        }
+
+        public void OnUnloaded(object sender, RoutedEventArgs e) {
+            // 註銷IM
+            XMPPChatService.GetSingleton().Logout();
+        }
+        #endregion
+
         #region Record Action Method
         public void EditBirthday(BirthdayDtlViewModel birthday) {
             if (birthday?.IsEditabled == true) {
@@ -828,6 +858,134 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         public void SaveBirthday(BirthdayDtlViewModel birthday) {
             this.__edithBirthday = birthday;
+        }
+        #endregion
+
+        #region WeChat
+        private Window __wechat;
+        private XMPPChatService __xmpp;
+        private string __deptCd_CRM; // 登錄部門簡寫
+
+        private List<CancellationTokenSource> __wechatTokenLst;
+        private List<CancellationTokenSource> WechatTokenLst {
+            [MethodImpl(MethodImplOptions.Synchronized)]
+            get { return __wechatTokenLst ?? (__wechatTokenLst = new List<CancellationTokenSource>()); }
+        }
+
+        private void InitialWeChat() {
+            __xmpp = XMPPChatService.GetSingleton();
+            __xmpp.NewGroupChatMessage += OnNewGroupChatMessage;
+            __xmpp.UserLeaveRoom += OnUserLeaveRoom;
+            var _dept_crm = SysInfo.Department
+                            .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
+                            .Select(x => x.wDeptCode_CRM).FirstOrDefault();
+            __deptCd_CRM = _dept_crm.IsNull(LoginInfo.wDept?.ToUpper());
+        }
+
+        private void CleanupWeChat() {
+            if (__xmpp != null) {
+                __xmpp.NewGroupChatMessage -= OnNewGroupChatMessage;
+                __xmpp.UserLeaveRoom -= OnUserLeaveRoom;
+                __xmpp = null;
+            }
+        }
+
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        private void OnNewGroupChatMessage(RollsMary.Share.IM.Model.User user, string roomid, string message, string[] fileIDs, DateTime stamp) {
+            var _refno = roomid.Substring(roomid.IndexOf("_") + 1);
+            var _birthday = BirthdayLst.FirstOrDefault(item => String.Compare(item.RefNo, _refno, true) == 0);
+            if (_birthday != null) {
+                try {
+                    if (user.UserID == LoginInfo.wUserId) {
+                        _birthday.ChatContext.UnreadMessageCount = 0;
+                    } else {
+                        _birthday.ChatContext.UnreadMessageCount += 1;
+                    }
+                } catch (Exception) {
+
+                } finally {
+
+                }
+            }
+        }
+
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        private void OnUserLeaveRoom(RollsMary.Share.IM.Model.User user, string roomid) {
+            var _refno = roomid.Substring(roomid.IndexOf("_") + 1);
+            var _birthday = BirthdayLst.FirstOrDefault(item => item.RefNo == _refno);
+            if (_birthday != null) {
+                if (user.Dept == __deptCd_CRM) {
+                    _birthday.ChatContext.UnreadMessageCount = 0;
+                }
+            }
+        }
+
+        // 進入聊天室
+        private void EnterRoom(params BirthdayDtlViewModel[] list) {
+            if (list?.Length > 0) {
+                var _cancelToken = new CancellationTokenSource();
+                this.WechatTokenLst.Add(_cancelToken);
+
+                Task.Factory.StartNew(state => {
+                    var _token = state as CancellationTokenSource;
+
+                    foreach (var item in list.Where(item => item != null)) {
+                        if (_token.Token.IsCancellationRequested) {
+                            break;
+                        } else {
+                            // 未讀信息數量
+                            item.ChatContext.UnreadMessageCount = (ulong)__xmpp.GetUnreadMessageCount_User(item.RowID, LoginInfo.wUserRid ?? 0, item.RefNo, LoginInfo.wUserId, __deptCd_CRM);
+                            // 進入聊天室
+                            __xmpp.EnterRoom(__deptCd_CRM + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, XMPPHelper.RoomId_Prefix + item.RefNo);
+                        }
+                    }
+
+                    try {
+                        if (this.WechatTokenLst.Contains(_token))
+                            this.WechatTokenLst.Remove(_token);
+                    } catch { }
+                }, _cancelToken, _cancelToken.Token);
+            }
+        }
+
+        public void WeChatButton_Click(BirthdayDtlViewModel birthday) {
+            var _birthday = birthday;
+            // 記錄上一次wechat窗口位置，新窗口load完變釋放掉
+            var _wechat = this.__wechat;
+            var _nickname = __deptCd_CRM + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName;
+            this.__wechat?.Close();
+            this.__wechat = new WeChatWindow(LoginInfo.wUserId, _nickname);
+            // 在原來的位置顯示新聊天窗口
+            this.__wechat.Loaded += (sender, e) => {
+                if (_wechat != null) {
+                    var window = sender as Window;
+                    window.Top = _wechat.Top;
+                    window.Left = _wechat.Left;
+                    _wechat = null;
+                }
+            };
+            this.__wechat.Closed += (sender, e) => {
+                //触发一次离开chatroom事件，用于更新部门其他用户的未读数
+                __xmpp.ExitRoom(XMPPHelper.RoomId_Prefix + _birthday.RefNo);
+                // 進入聊天室
+                __xmpp.EnterRoom(_nickname, XMPPHelper.RoomId_Prefix + _birthday.RefNo);
+                // 窗口已關閉
+                _birthday.ChatContext.IsOpened = false;
+                // 重設未讀數量
+                Task.Run(() => {
+                    __xmpp.SetUserReadMessageByRoomId(_birthday.RowID, _birthday.RefNo, LoginInfo.wUserRid ?? 0, LoginInfo.wUserId, __deptCd_CRM);
+                });
+
+                var _room = this.BirthdayLst.FirstOrDefault(item => item.RefNo == _birthday.RefNo);
+                if (_room != null)
+                    _room.ChatContext.UnreadMessageCount = 0;
+
+                this.__wechat = null;
+            };
+
+            Messenger.Default.Send<Tuple<string, string>>(new Tuple<string, string>(_birthday.RefNo, string.Format($"{{0}} - {Lang.txtVIPBirthdaySpoken}", _birthday.RowID)), "WeChat_Title");
+
+            this.__wechat.Show();
         }
         #endregion
     }

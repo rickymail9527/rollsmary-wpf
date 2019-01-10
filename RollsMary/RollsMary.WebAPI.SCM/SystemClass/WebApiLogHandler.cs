@@ -21,7 +21,6 @@ namespace RollsMary.WebAPI.SCM {
             DateTime _requestTime = DateTime.UtcNow.AddHours(8);
             string _responseStr = "";
             string _requestHeaderStr = "";
-            string _resultType = "NORMAL";
 
             double _durationInMS = 0;
 
@@ -48,10 +47,12 @@ namespace RollsMary.WebAPI.SCM {
 
                 await OutgoingMessageAsync(_corrId, _requestInfo, responseMessage);
 
-                Logger _logger = LogManager.GetLogger("requestLogger");
+                Logger _logger = LogManager.GetLogger("ApiLog");
                 LogEventInfo _thisEvent = new LogEventInfo(LogLevel.Trace, "", "");
+                _thisEvent.Properties["application"] = "SCM";
                 _thisEvent.Properties["start_datetime"] = _startTime;
                 _thisEvent.Properties["end_datetime"] = DateTime.UtcNow.AddHours(8);
+                _thisEvent.Properties["direction"] = "IN";
                 _thisEvent.Properties["duration_ms"] = _durationInMS = DateTime.UtcNow.AddHours(8).Subtract(_startTime).TotalMilliseconds;
                 _thisEvent.Properties["method"] = request.Method.Method;
                 _thisEvent.Properties["url"] = request.RequestUri;
@@ -81,7 +82,6 @@ namespace RollsMary.WebAPI.SCM {
 
                 _logger.Log(_thisEvent);
             } catch (Exception _ex) {
-                _resultType = "ERROR";
                 _responseStr += "(" + _ex == null ? "" : ((_ex.Message == null ? "" : _ex.Message) + (_ex.InnerException == null ? "" : _ex.InnerException.Message == null ? "" : _ex.InnerException.Message)) + ")";
             } finally {
                 // Log somewhere 

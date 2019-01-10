@@ -27,6 +27,7 @@ namespace RollsMary.Share.Global {
         #region LogID
         public static bool bIsTracing = false;
         public static string TraceID;
+        public static string TraceRemark;
 
         #endregion
 
@@ -65,8 +66,7 @@ namespace RollsMary.Share.Global {
                 if (TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Count() == 0) {
                     TypeKeyIsTaskInProgressDict.Remove(pTypeKeyTask.TypeKey);
                 }
-            }
-            else {
+            } else {
                 if (TypeKeyIsTaskInProgressDict.ContainsKey(pTypeKeyTask.TypeKey)
                     && TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Where(w => w.TaskKey == pTypeKeyTask.TaskKey).Any()) {
                     //Change Type Key task data
@@ -80,15 +80,13 @@ namespace RollsMary.Share.Global {
                     _tkt.TargetPageLibraryName = pTypeKeyTask.TargetPageLibraryName;
                     _tkt.TargetPageNamespace = pTypeKeyTask.TargetPageNamespace;
                     _tkt.TargetPageParam = pTypeKeyTask.TargetPageParam;
-                }
-                else if (TypeKeyIsTaskInProgressDict.ContainsKey(pTypeKeyTask.TypeKey)
-                    && !TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Where(w => w.TaskKey == pTypeKeyTask.TaskKey).Any()) {
+                } else if (TypeKeyIsTaskInProgressDict.ContainsKey(pTypeKeyTask.TypeKey)
+                      && !TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Where(w => w.TaskKey == pTypeKeyTask.TaskKey).Any()) {
                     //Add Type Key task data
                     TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Add(pTypeKeyTask);
 
                     CheckMaxCount();
-                }
-                else if (!TypeKeyIsTaskInProgressDict.ContainsKey(pTypeKeyTask.TypeKey)) {
+                } else if (!TypeKeyIsTaskInProgressDict.ContainsKey(pTypeKeyTask.TypeKey)) {
                     //Add TypeKey task data list
                     List<TypeKeyTaskModel> _lst = new List<TypeKeyTaskModel>();
                     _lst.Add(pTypeKeyTask);

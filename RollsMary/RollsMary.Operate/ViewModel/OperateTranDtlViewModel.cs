@@ -3621,7 +3621,7 @@ namespace RollsMary.Operate.ViewModel {
                             bPageNum = 1,
                             bPageSize = 9999
                         });
-            if (_docRp != null && _docRp.wLst.Count() > 0) {
+            if (_docRp != null && _docRp.wLst != null && _docRp.wLst.Count() > 0) {
                 OperateCustPhotoDtlLst = new ObservableCollection<Model.OpDocumentModel>();
                 _docRp.wLst.ToList().ForEach(s => OperateCustPhotoDtlLst.Add(new Model.OpDocumentModel() {
                     wCageCodeIn = s.wCageCodeIn,

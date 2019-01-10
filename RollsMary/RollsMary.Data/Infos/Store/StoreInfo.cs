@@ -13,6 +13,7 @@ namespace RollsMary.Data.Infos.Store {
 
     public class StoreInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         public List<GetChipTranResult> GetChipTran(GetChipTranRt pRt, ref string pMsg) {
             List<GetChipTranResult> _rtnList = null;
             try {
@@ -1190,7 +1191,7 @@ namespace RollsMary.Data.Infos.Store {
             }
 
         }
-        
+
 
         public void CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
@@ -1207,6 +1208,78 @@ namespace RollsMary.Data.Infos.Store {
                 throw new Exception(_ex.Message);
             }
         }
+
+        // "SUNERP db"
+        #region "SUNERP db"
+        public List<DataContext.SUNERP.StoreContext.GetTelebetWalletTranByRowIDResult> GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.StoreContext.GetTelebetWalletTranByRowIDResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTelebetWalletTranByRowID(pRt.pRowID).ToList();
+
+                }
+                pMsg = "OK";
+                return _rtnList;
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTelebetWalletTranByRowID", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public long SetProcessTelebetWalletTran(SetProcessTelebetWalletTranRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+            DataContext.SUNERP.StoreContext.SetProcessTelebetWalletTranResult _rst = new DataContext.SUNERP.StoreContext.SetProcessTelebetWalletTranResult();
+            if (pRt == null || pRt.pData == null) {
+                throw new Exception(Share.Resources.Lang.global_msgInvalidInputData);
+            }
+            if (pRt.pData != null && pRt.pData.Count() > 0) {
+                pRt.pData.Where(r => string.IsNullOrEmpty(r.CageCodeIn)).ToList().ForEach(r => r.CageCodeIn = pRt.bCageCodeIn);
+            }
+
+            try {
+                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<DataContext.SUNERP.StoreContext.GetTelebetWalletTranByRowIDResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rst = _dc.SetProcessTelebetWalletTran(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).FirstOrDefault();
+                    _rtnRowId = _rst == null ? 0 : _rst.RowID;
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+
+                return _rtnRowId ?? -1;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetProcessTelebetAgentWalletTran", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.StoreContext.GetAgentProfileOthers_ByAgentCodeInResult> GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.StoreContext.GetAgentProfileOthers_ByAgentCodeInResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentProfileOthers_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                }
+
+                return _rtnList;
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentProfileOthers_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+        #endregion  "SUNERP db"
 
     }
 }

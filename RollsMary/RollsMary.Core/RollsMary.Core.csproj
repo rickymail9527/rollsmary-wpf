@@ -190,6 +190,7 @@
     <Compile Include="ViewModel\CiscoBarMessageViewModel.cs" />
     <Compile Include="ViewModel\TelExtViewModel.cs" />
     <Compile Include="ViewModel\ShiftCutViewModel.cs" />
+    <Compile Include="ViewModel\TraceRemarkViewModel.cs" />
     <Compile Include="ViewModel\UserControls\NavigationBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\NavigateHistoryViewModel.cs" />
     <Compile Include="ViewModel\UserControls\AgentNavigateHistoryViewModel.cs" />
@@ -241,6 +242,9 @@
     <Compile Include="View\UserControls\TaskBoardView.xaml.cs">
       <DependentUpon>TaskBoardView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\TraceRemarkView.xaml.cs">
+      <DependentUpon>TraceRemarkView.xaml</DependentUpon>
+    </Compile>	
     <Page Include="Login.xaml">
       <SubType>Form</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -280,6 +284,10 @@
     <Page Include="View\ShiftCutView.xaml">
       <SubType>Form</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\TraceRemarkView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\NavigationBarView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -356,6 +364,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\CoreService\CoreService1111.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CoreService\CoreService12.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\CoreService\CoreService2.xsd">
@@ -509,6 +520,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetSysTableTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetTelebetTranFundInRequestCountRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetTelebetTranListCountRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetTelebetV2TranCountRp.datasource">

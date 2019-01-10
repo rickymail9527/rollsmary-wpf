@@ -28,6 +28,7 @@ namespace RollsMary.Core.ViewModel {
                 SimpleIoc.Default.Register<TelExtViewModel>();
                 SimpleIoc.Default.Register<CiscoBarMessageViewModel>();
                 SimpleIoc.Default.Register<DeptNotificationLstViewModel>();
+                SimpleIoc.Default.Register<TraceRemarkViewModel>();
             } else {
                 SimpleIoc.Default.Register<ISignalRHubService, SignalRHubService>();
                 SimpleIoc.Default.Register<Service.ICoreRepository, Service.CoreRepository>();
@@ -42,6 +43,7 @@ namespace RollsMary.Core.ViewModel {
                 SimpleIoc.Default.Register<TelExtViewModel>();
                 SimpleIoc.Default.Register<CiscoBarMessageViewModel>();
                 SimpleIoc.Default.Register<DeptNotificationLstViewModel>();
+                SimpleIoc.Default.Register<TraceRemarkViewModel>();
             }
         }
 
@@ -99,10 +101,14 @@ namespace RollsMary.Core.ViewModel {
 
         public static TelExtViewModel TelExt {
             get { return ServiceLocator.Current.GetInstance<TelExtViewModel>(); }
-        }        
+        }
 
         public static CiscoBarMessageViewModel CiscoBarMessage {
             get { return ServiceLocator.Current.GetInstance<CiscoBarMessageViewModel>(); }
+        }
+
+        public static TraceRemarkViewModel TraceRemark {
+            get { return ServiceLocator.Current.GetInstance<TraceRemarkViewModel>(); }
         }
 
         public static void ResetMain() {
@@ -132,6 +138,7 @@ namespace RollsMary.Core.ViewModel {
             SimpleIoc.Default.Unregister<ChangeCompViewModel>();
             SimpleIoc.Default.Unregister<ProfileViewModel>();
             SimpleIoc.Default.Unregister<DeptNotificationLstViewModel>();
+            SimpleIoc.Default.Unregister<TraceRemarkViewModel>();
         }
     }
 }

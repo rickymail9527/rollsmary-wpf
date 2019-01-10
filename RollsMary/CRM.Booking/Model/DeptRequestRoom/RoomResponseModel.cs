@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.Helper.OptionLst;
 using Microstar.Navigator.MvvmSharp;
 using Newtonsoft.Json;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -296,10 +297,10 @@ namespace CRM.Booking.Model {
         }
 
         // 酒店預訂編號
-        private string __HotelRefNo;
+        private string __hotelRefNo;
         public string HotelRefNo {
-            get { return __HotelRefNo.IsNull(string.Empty); }
-            set { this.SetValue(ref __HotelRefNo, value); }
+            get { return __hotelRefNo.IsNull(string.Empty); }
+            set { this.SetValue(ref __hotelRefNo, value); }
         }
 
         // eBooking.RowID

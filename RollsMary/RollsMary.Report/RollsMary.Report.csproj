@@ -116,6 +116,10 @@
     <Compile Include="Helpers\CRMRptOptionLst\VoucherStatusLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\VoucherTypeLst.cs" />
     <Compile Include="Helpers\InsertMComboBox.cs" />
+    <Compile Include="Helpers\RptOptionLst\ContactTranCategoryLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ContactTranDeptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ContactTranStatusLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ContactTranSubCategoryLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TelbWalletTranRatioOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TelebCurrCodeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\DepCondSearchTypeLst_DICJ.cs" />

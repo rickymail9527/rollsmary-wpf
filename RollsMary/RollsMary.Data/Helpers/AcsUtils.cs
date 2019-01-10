@@ -711,46 +711,6 @@ namespace RollsMary.Data {
             }
         }
 
-        public static Int64 GetRowID(string pTableName, int? pCompNo) {
-            //string _fromUO = "N";
-            //string _fromCRM = "N";
-            //int _fromIPadCompNo = -1;
-            //int _fromRollexCompNo = -1;
-            Int64 _rowID = 0;
-            long? _nextRowId = 0;
-            //int _return = -1;
-            //if (HttpContextCurrentAppGet("gbFromUO") != null)
-            //    _fromUO = HttpContextCurrentAppGet("gbFromUO").ToString();
-            //if (HttpContextCurrentAppGet("gbFromCRM") != null)
-            //    _fromCRM = HttpContextCurrentAppGet("gbFromCRM").ToString();
-            //if (HttpContextCurrentAppGet("gbFromIPadCompNo") != null)
-            //    _fromIPadCompNo = Convert.ToInt32(HttpContextCurrentAppGet("gbFromIPadCompNo"));
-            //if (HttpContextCurrentAppGet("gbFromRollexCompNo") != null)
-            //    _fromRollexCompNo = Convert.ToInt32(HttpContextCurrentAppGet("gbFromRollexCompNo"));
-
-            //ObjectParameter _nextRowId = new ObjectParameter("rtn", typeof(Int64));
-            //using (spRollexDataContext _spDbCtx = new spRollexDataContext()) {
-            //    _spDbCtx.spaGetRowID(pCompNo, pTableName, 0, ref _nextRowId);
-            //}
-            //if (_fromUO == "Y") {
-            //    ObjectContext.spaGetRowID(99, pTableName, 0, _nextRowId);
-            //}
-            //else if (_fromCRM == "Y") {
-            //    ObjectContext.spaGetRowID(98, pTableName, 0, _nextRowId);
-            //}
-            //else if (_fromIPadCompNo > 0) {
-            //    ObjectContext.spaGetRowID(_fromIPadCompNo, pTableName, 0, _nextRowId);
-            //}
-            //else if (_fromRollexCompNo > 0) {
-            //    ObjectContext.spaGetRowID(_fromRollexCompNo, pTableName, 0, _nextRowId);
-            //}
-            //else {
-            //    ObjectContext.spaGetRowID(GetCompMainNo(), pTableName, 0, _nextRowId);
-            //}
-            _rowID = Convert.ToInt64(_nextRowId.Value);
-            return _rowID;
-        }
-
         public static string GetExceptionMsg(Exception ex) {
             string _errMsg = string.Empty;
             try {
@@ -808,9 +768,21 @@ namespace RollsMary.Data {
             return false;
         }
 
+        public static void WriteSCMCallOutLog(DateTime pStartDT, DateTime pEndDT, string pURL, string pRequestContent, string pResponseContent, string pMethod = "POST") {
+            NLog.Logger _logger = NLog.LogManager.GetLogger("SCMCallOutLogger");
+            NLog.LogEventInfo _thisEvent = new NLog.LogEventInfo(NLog.LogLevel.Trace, "", "");
+            _thisEvent.Properties["application"] = "SCM";
+            _thisEvent.Properties["start_datetime"] = Share.Utils.Now;
+            _thisEvent.Properties["end_datetime"] = DateTime.UtcNow.AddHours(8);
+            _thisEvent.Properties["direction"] = "OUT";
+            _thisEvent.Properties["duration_ms"] = pEndDT.Subtract(pStartDT).TotalMilliseconds;
+            _thisEvent.Properties["method"] = pMethod;
+            _thisEvent.Properties["url"] = pURL;
+            _thisEvent.Properties["post_data"] = pRequestContent;
+            _thisEvent.Properties["response"] = pResponseContent;
 
-
-
+            _logger.Log(_thisEvent);
+        }
 
         #region Converter For SetTransferCentre
 

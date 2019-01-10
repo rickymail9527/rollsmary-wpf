@@ -1,5 +1,6 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
+using Newtonsoft.Json;
 using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Model;
 using RollsMary.Agent.Service;
@@ -1857,6 +1858,16 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private ObservableCollection<SunAppAuthRightItem> _SunAppAuthRight = new ObservableCollection<SunAppAuthRightItem>();
+        public ObservableCollection<SunAppAuthRightItem> SunAppAuthRight {
+            get { return _SunAppAuthRight; }
+            set {
+                Set(() => SunAppAuthRight, ref _SunAppAuthRight, value);
+                this.RaisePropertyChanged("SunAppAuthRight");
+
+            }
+        }
+
         #region ICommand
 
         private RelayCommand _deleteCommand = null;
@@ -3180,6 +3191,7 @@ namespace RollsMary.Agent.ViewModel {
                     UsrSMSGroupSet.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = item.Key, wOutputType = "APP_UO", wStatus = 'A' });
                 }
 
+
                 UcTelVM.SMSData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "SMS_UO"));
                 UcTelVM.AppData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "APP_UO"));
                 foreach (GetUsrSMSGroupSetResult result in UcTelVM.SMSData)
@@ -3190,6 +3202,7 @@ namespace RollsMary.Agent.ViewModel {
                 LoadCRMAgentSMSPreference("");
                 UcNationVM.LoadNationData(AgentNation, string.Empty, string.Empty, string.Empty);
                 SetAgentCreateState();
+                GetAgentSunAppsAuth("0");
             } else {
                 var param = ((EditAgentMessage)ParamIn);
                 //load agent
@@ -3322,6 +3335,10 @@ namespace RollsMary.Agent.ViewModel {
                 }
 
                 UcTelVM.TelData = new ObservableCollection<dynamic>(UsrSMSTel_ByUser_Display);
+
+
+
+
                 foreach (SMSTelModel model in UcTelVM.TelData)
                     __TelData.Add(new SMSTelModel {
                         wTel = model.wTel,
@@ -3477,6 +3494,7 @@ namespace RollsMary.Agent.ViewModel {
 
                         LoadAgentExt(AgentDtlResult.wAgentCodeIn);
                         LoadAgentAuthAccess(AgentDtlResult.wAgentCodeIn);
+                        GetAgentSunAppsAuth(AgentDtlResult.wAgentCodeIn);
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
                     }
@@ -3636,6 +3654,12 @@ namespace RollsMary.Agent.ViewModel {
                                     case "AU_SUN_TRIP":
                                         AgentAuthAccessResult.wAu_Sun_Trip = true;
                                         break;
+
+                                    case "AU_WALLET":
+                                        AgentAuthAccessResult.wAu_Wallet = true;
+                                        break;
+
+
                                 }
                             }
 
@@ -3816,6 +3840,10 @@ namespace RollsMary.Agent.ViewModel {
                 ContractNoVisibility = Visibility.Visible;
                 CrContractNoVisibility = Visibility.Visible;
                 AgentCodeOldVisibility = Visibility.Visible;
+            } else if (AgentDtlResult.wType == "AUTH") {
+                UnderAgentAndAuthorizeButtonsVisibility = Visibility.Collapsed;
+                ChangeIVRPwdVisibility = Visibility.Collapsed;
+
             }
 
             //bind to chkOverseasVIPExp.IsChecked
@@ -4083,6 +4111,7 @@ namespace RollsMary.Agent.ViewModel {
             }
             //    (LoginInfo.wDept == "DEVELOP" && AgentDtlResult.wAuthIdentity == "MDBOSS")) {
             else {
+
                 Cal_UsrSMSTel_ByUser();
 
                 Fill_SMSTel();
@@ -4156,6 +4185,7 @@ namespace RollsMary.Agent.ViewModel {
                         //    AgentDtlResult.wTelOther = _othersTelStr;
                     }
 
+
                     GetAgentAccountTypeTranV2LstResult _agentAccountType = new GetAgentAccountTypeTranV2LstResult {
                         RowID = 0,
                         wDate = DateTime.UtcNow.AddHours(8),
@@ -4211,6 +4241,9 @@ namespace RollsMary.Agent.ViewModel {
 
                             // AgentExtResult.wCityDesc = UcNationVM.EnteredCity.wCName;
                         }
+
+                        //Post Agent SunApps New Auth Right to WebAPI
+                        SetAgentAppsNewAuthAccess(((EditAgentMessage)ParamIn).pActionType == 'I' ? _rtn.wResult.RowID.ToString() : AgentDtlResult.wAgentCodeIn);
 
                         // Update CRM SMS Template Setting
                         if (AgentDtlResult.wType == "AGENT") {
@@ -4448,6 +4481,14 @@ namespace RollsMary.Agent.ViewModel {
                                         wUpdDt = _updDt
                                     });
 
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_WALLET",
+                                        wValue = AgentAuthAccessResult.wAu_Wallet ? 'Y' : 'N',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
                                     SetAgentAuthAccessRt _tempRt = new SetAgentAuthAccessRt() { pData = _tempAgentAuthAccessLstResult.ToArray(), bMainCompNo = LoginInfo.wCompMainNo };
                                     SetBaseRp _tempRp = await _repository.SetAgentAuthAccess(_tempRt);
                                     if (_tempRp.msg == "OK") {
@@ -4566,6 +4607,7 @@ namespace RollsMary.Agent.ViewModel {
                             foreach (SMSTelModel model in __TelData) {
                                 if (model.SMS_GRP_ACCOUNT == 'A') {
                                     oldTelNoModel.wTelSMS_Account += (oldTelNoModel.wTelSMS_Account.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+
                                 }
                                 if (model.SMS_GRP_IOU == 'A') {
                                     oldTelNoModel.wTelSMS_IOU += (oldTelNoModel.wTelSMS_IOU.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
@@ -4777,6 +4819,7 @@ namespace RollsMary.Agent.ViewModel {
                                 _oldExpAuthAction += __orgAgentAuthAccess.wAu_Shopping ? "<wtxtAu_Shopping>、" : "";
                                 _oldExpAuthAction += __orgAgentAuthAccess.wAu_Yacht ? "<wtxtAu_Yacht>、" : "";
                                 _oldExpAuthAction += __orgAgentAuthAccess.wAu_Sun_Trip ? "<wtxtAu_Sun_Trip>、" : "";
+                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Wallet ? "<wtxtAu_Wallet>、" : "";
                                 _oldExpAuthAction += __orgAgentExt.wAuRemark == 'Y' ? ("<wtxtAu_Remark>-" + __orgAgentExt.wAuRemarkValue + "、") : "";
 
                                 _newExpAuthAction += AgentAuthAccessResult.wAu_Room ? "<wtxtAu_Room>、" : "";
@@ -4794,6 +4837,7 @@ namespace RollsMary.Agent.ViewModel {
                                 _newExpAuthAction += AgentAuthAccessResult.wAu_Shopping ? "<wtxtAu_Shopping>、" : "";
                                 _newExpAuthAction += AgentAuthAccessResult.wAu_Yacht ? "<wtxtAu_Yacht>、" : "";
                                 _newExpAuthAction += AgentAuthAccessResult.wAu_Sun_Trip ? "<wtxtAu_Sun_Trip>、" : "";
+                                _newExpAuthAction += AgentAuthAccessResult.wAu_Wallet ? "<wtxtAu_Wallet>、" : "";
                                 _newExpAuthAction += AgentExtResult.wAuRemark == 'Y' ? ("<wtxtAu_Remark>-" + AgentExtResult.wAuRemarkValue + "、") : "";
 
 
@@ -5329,11 +5373,27 @@ namespace RollsMary.Agent.ViewModel {
             PropertyInfo _propInfo_wDialCode = typeof(SMSTelModel).GetProperty("wDialCode");
             PropertyInfo _propInfo_wTel = typeof(SMSTelModel).GetProperty("wTel");
             PropertyInfo _propInfo_wCountryCode = typeof(SMSTelModel).GetProperty("wCountryCode");
-
             foreach (var item in UcTelVM.TelData) {
                 string _wDialCode = _propInfo_wDialCode.GetValue(item);
                 string _wTel = _propInfo_wTel.GetValue(item);
                 string _wCountryCode = _propInfo_wCountryCode.GetValue(item);
+                var _DisplayData = UsrSMSTel_ByUser_Display.Where(q => q.wTel == item.wTel);
+                if (!_DisplayData.Any()) {
+                    UsrSMSTel_ByUser_Display.Add(new SMSTelModel() {
+                        wTel = item.wTel,
+                        wDialCode = item.wDialCode,
+                        wCountryCode = item.wCountryCode,
+                        SMS_GRP_ACCOUNT = item.SMS_GRP_ACCOUNT,
+                        SMS_GRP_COMMISSION = item.SMS_GRP_COMMISSION,
+                        SMS_GRP_EXPENSE = item.SMS_GRP_EXPENSE,
+                        SMS_GRP_IOU = item.SMS_GRP_IOU,
+                        SMS_GRP_OTHER = item.SMS_GRP_OTHER,
+                        SMS_GRP_ROLLING = item.SMS_GRP_ROLLING,
+                        SMS_GRP_STORE = item.SMS_GRP_STORE,
+                        SMS_GRP_TELEBET = item.SMS_GRP_TELEBET,
+                        SMS_GRP_PROMO = item.SMS_GRP_PROMO
+                    });
+                }
                 foreach (var prop in _properties.Where(q => q.Name.Contains("SMS_GRP_"))) {
                     var _query = UsrSMSTel_ByUser.Where(q => q.wDialCode == _wDialCode && q.wTel == _wTel && q.wSMSGrp == prop.Name && q.wCountryCode == _wCountryCode);
                     char _itemvalue = prop.GetValue(item);
@@ -5344,6 +5404,13 @@ namespace RollsMary.Agent.ViewModel {
                     } else if (_itemvalue == 'A') {
                         UsrSMSTel_ByUser.Add(new GetUsrSMSTel_ByUserResult() { wAgentCodeIn = AgentDtlResult.wAgentCodeIn, wDialCode = _wDialCode, wTel = _wTel, wSMSGrp = prop.Name, wType = AgentDtlResult.wType, wCountryCode = _wCountryCode });
                     }
+                }
+
+            }
+            foreach (SMSTelModel item in UsrSMSTel_ByUser_Display.ToList()) {
+                var _RemoveDisplayData = UcTelVM.TelData.Where(q => q.wTel == item.wTel);
+                if (!_RemoveDisplayData.Any()) {
+                    UsrSMSTel_ByUser_Display.Remove(item);
                 }
             }
         }
@@ -5676,6 +5743,71 @@ namespace RollsMary.Agent.ViewModel {
                     }
                 }
             }
+        }
+
+        private async void GetAgentSunAppsAuth(string pAgentCodeIn) {
+            try {
+                GetAgentAppsAuthAccessRp _rp = await _repository.GetAgentAppsAuthAccessAsync(new GetAgentAppsAuthAccessRt() { pAgentCodeIn = pAgentCodeIn });
+                if (_rp.msg == "OK" && _rp.wResult.IndexOf("\"status_code\":", StringComparison.CurrentCultureIgnoreCase) < 0) {
+                    SunAppAuthRight = new ObservableCollection<SunAppAuthRightItem>(JsonConvert.DeserializeObject<List<SunAppAuthRightItem>>(_rp.wResult));
+                    if (pAgentCodeIn == "0") {
+                        SunAppAuthRight.ToList().ForEach(p => p.IsSelected = false);
+                    } else {
+
+                    }
+
+                } else {
+                    SunAppAuthRightResult _sunAppAuthRightResult = JsonConvert.DeserializeObject<SunAppAuthRightResult>(_rp.wResult);
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _sunAppAuthRightResult.wMessage);
+                }
+            } catch (System.Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        private async void SetAgentAppsNewAuthAccess(string pAgentCodeIn) {
+            try {
+                string _updatedPermissionNames = "[";
+                SetAgentAppsAuthAccessRt _pRt = new SetAgentAppsAuthAccessRt();
+                _pRt.pAgentCodeIn = pAgentCodeIn;
+                if (SunAppAuthRight != null) {
+                    foreach (SunAppAuthRightItem item in SunAppAuthRight) {
+                        if (item.IsSelected) {
+                            _updatedPermissionNames += "\"";
+                            _updatedPermissionNames += item.Code;
+                            _updatedPermissionNames += "\",";
+                        } else {
+                            continue;
+                        }
+                    }
+
+                    _updatedPermissionNames = _updatedPermissionNames.Remove(_updatedPermissionNames.Length - 1, 1) + "]";
+                }
+                _pRt.pPermissionNames = _updatedPermissionNames;
+
+                SetAgentAppsAuthAccessRp _rp = await _repository.SetAgentAppsAuthAccessAsync(_pRt);
+
+                if (_rp.msg == "OK" && _rp.wResult.IndexOf("\"status_code\":", StringComparison.CurrentCultureIgnoreCase) > 0) {
+                    SunAppAuthRightResult _sunAppAuthRightResult = JsonConvert.DeserializeObject<SunAppAuthRightResult>(_rp.wResult);
+                    if (_sunAppAuthRightResult != null) {
+                        int _statusCode = _sunAppAuthRightResult.wStatusCode;
+                        string _message = _sunAppAuthRightResult.wMessage;
+                        if (_statusCode == 200) {
+                            ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _message);
+                        }
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                }
+            } catch (System.Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+                throw new Exception(_ex.Message);
+            }
+
         }
         #endregion Function
     }

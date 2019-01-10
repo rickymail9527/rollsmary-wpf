@@ -109,8 +109,8 @@ export class SubmitExpenseContainers extends Component {
       case 'BTM':
         console.log('BTM');
         break;
-      case 'SunFinancial':
-        console.log('SunFinancial');
+      case 'SunFinance':
+        console.log('SunFinance');
         break;
       default:     
         break;

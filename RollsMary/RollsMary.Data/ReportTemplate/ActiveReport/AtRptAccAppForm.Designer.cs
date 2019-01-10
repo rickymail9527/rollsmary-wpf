@@ -2071,7 +2071,7 @@
             this.txtComp2,
             this.txtQ2_Transportation,
             this.textBox4});
-            this.groupHeader1.Height = 10.99192F;
+            this.groupHeader1.Height = 10.32525F;
             this.groupHeader1.KeepTogether = true;
             this.groupHeader1.Name = "groupHeader1";
             // 
@@ -2084,7 +2084,7 @@
             this.SignData.Name = "SignData";
             this.SignData.PictureAlignment = DataDynamics.ActiveReports.PictureAlignment.TopLeft;
             this.SignData.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.SignData.Top = 10.073F;
+            this.SignData.Top = 9.366F;
             this.SignData.Width = 3.6F;
             // 
             // label85
@@ -2099,22 +2099,23 @@
             this.label85.Name = "label85";
             this.label85.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
             this.label85.Text = "";
-            this.label85.Top = 10.073F;
+            this.label85.Top = 9.366F;
             this.label85.Width = 3.6F;
             // 
             // label53
             // 
             this.label53.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.label53.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label53.Height = 9.573F;
+            this.label53.Height = 8.866F;
             this.label53.HyperLink = null;
             this.label53.Left = 0F;
+            this.label53.LineSpacing = 0.5F;
             this.label53.Name = "label53";
             this.label53.Padding = new DataDynamics.ActiveReports.PaddingEx(5, 5, 0, 0);
-            this.label53.Style = "font-family: PMingLiU; font-size: 7pt; font-weight: normal; text-align: left; ver" +
+            this.label53.Style = "font-family: PMingLiU; font-size: 6pt; font-weight: normal; text-align: left; ver" +
     "tical-align: top; ddo-char-set: 136";
             this.label53.Text = resources.GetString("label53.Text");
-            this.label53.Top = 0.3F;
+            this.label53.Top = 0.31F;
             this.label53.Width = 7.125F;
             // 
             // label84
@@ -2131,7 +2132,7 @@
             this.label84.Style = "background-color: #CDBA88; font-family: PMingLiU; font-size: 8pt; font-weight: bo" +
     "ld; text-align: left; vertical-align: middle";
             this.label84.Text = "申請人簽署式樣 Signature Sample";
-            this.label84.Top = 9.873F;
+            this.label84.Top = 9.166F;
             this.label84.Width = 3.6F;
             // 
             // label52
@@ -2165,7 +2166,7 @@
             this.label54.Style = "background-color: #CDBA88; font-family: PMingLiU; font-size: 8pt; font-weight: bo" +
     "ld; text-align: left; vertical-align: middle";
             this.label54.Text = "經手人/見證人 Handled by/ Witnessed by";
-            this.label54.Top = 9.873F;
+            this.label54.Top = 9.166F;
             this.label54.Width = 3.525F;
             // 
             // label60
@@ -2180,7 +2181,7 @@
             this.label60.Name = "label60";
             this.label60.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
             this.label60.Text = "";
-            this.label60.Top = 10.073F;
+            this.label60.Top = 9.366F;
             this.label60.Width = 3.525F;
             // 
             // label90
@@ -2191,7 +2192,7 @@
             this.label90.Name = "label90";
             this.label90.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
             this.label90.Text = "姓名Name:   ";
-            this.label90.Top = 10.136F;
+            this.label90.Top = 9.429F;
             this.label90.Width = 1.5F;
             // 
             // label91
@@ -2202,7 +2203,7 @@
             this.label91.Name = "label91";
             this.label91.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
             this.label91.Text = "員工號碼Staff Number:";
-            this.label91.Top = 10.336F;
+            this.label91.Top = 9.629001F;
             this.label91.Width = 1.5F;
             // 
             // label92
@@ -2213,7 +2214,7 @@
             this.label92.Name = "label92";
             this.label92.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
             this.label92.Text = "日期及時間Date & Time:";
-            this.label92.Top = 10.536F;
+            this.label92.Top = 9.829F;
             this.label92.Width = 1.5F;
             // 
             // label93
@@ -2224,7 +2225,7 @@
             this.label93.Name = "label93";
             this.label93.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
             this.label93.Text = "地點Location: ";
-            this.label93.Top = 10.736F;
+            this.label93.Top = 10.029F;
             this.label93.Width = 1.5F;
             // 
             // txtApprovedByName
@@ -2235,7 +2236,7 @@
             this.txtApprovedByName.Name = "txtApprovedByName";
             this.txtApprovedByName.Style = "font-family: PMingLiU; text-decoration: none; vertical-align: bottom";
             this.txtApprovedByName.Text = null;
-            this.txtApprovedByName.Top = 10.136F;
+            this.txtApprovedByName.Top = 9.429F;
             this.txtApprovedByName.Width = 1.75F;
             // 
             // txtApprovedByID
@@ -2246,7 +2247,7 @@
             this.txtApprovedByID.Name = "txtApprovedByID";
             this.txtApprovedByID.Style = "font-family: PMingLiU; text-decoration: none; vertical-align: bottom";
             this.txtApprovedByID.Text = null;
-            this.txtApprovedByID.Top = 10.336F;
+            this.txtApprovedByID.Top = 9.629001F;
             this.txtApprovedByID.Width = 1.75F;
             // 
             // txtCreateDate2
@@ -2257,7 +2258,7 @@
             this.txtCreateDate2.Name = "txtCreateDate2";
             this.txtCreateDate2.Style = "font-family: PMingLiU; text-decoration: none; vertical-align: bottom";
             this.txtCreateDate2.Text = null;
-            this.txtCreateDate2.Top = 10.536F;
+            this.txtCreateDate2.Top = 9.829F;
             this.txtCreateDate2.Width = 1.75F;
             // 
             // txtComp2
@@ -2268,7 +2269,7 @@
             this.txtComp2.Name = "txtComp2";
             this.txtComp2.Style = "font-family: PMingLiU; text-decoration: none; vertical-align: bottom";
             this.txtComp2.Text = null;
-            this.txtComp2.Top = 10.736F;
+            this.txtComp2.Top = 10.029F;
             this.txtComp2.Width = 1.75F;
             // 
             // txtQ2_Transportation
@@ -2278,13 +2279,13 @@
             this.txtQ2_Transportation.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.txtQ2_Transportation.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.txtQ2_Transportation.Height = 0.19F;
-            this.txtQ2_Transportation.Left = 0.093F;
+            this.txtQ2_Transportation.Left = 0.061F;
             this.txtQ2_Transportation.MultiLine = false;
             this.txtQ2_Transportation.Name = "txtQ2_Transportation";
             this.txtQ2_Transportation.Style = "font-family: 微軟正黑體; font-size: 8.25pt; text-align: center; vertical-align: middle" +
     "; ddo-char-set: 136";
             this.txtQ2_Transportation.Text = "✓";
-            this.txtQ2_Transportation.Top = 9.008F;
+            this.txtQ2_Transportation.Top = 8.172F;
             this.txtQ2_Transportation.Width = 0.19F;
             // 
             // textBox4
@@ -2294,13 +2295,13 @@
             this.textBox4.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.textBox4.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.textBox4.Height = 0.19F;
-            this.textBox4.Left = 0.093F;
+            this.textBox4.Left = 0.061F;
             this.textBox4.MultiLine = false;
             this.textBox4.Name = "textBox4";
             this.textBox4.Style = "font-family: 微軟正黑體; font-size: 8.25pt; text-align: center; vertical-align: middle" +
     "; ddo-char-set: 136";
             this.textBox4.Text = "✓";
-            this.textBox4.Top = 9.353001F;
+            this.textBox4.Top = 8.497001F;
             this.textBox4.Width = 0.19F;
             // 
             // groupFooter1

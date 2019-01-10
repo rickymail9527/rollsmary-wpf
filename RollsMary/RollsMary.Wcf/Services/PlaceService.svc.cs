@@ -1711,5 +1711,38 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetPitGamingInfoTotalAmtRp GetPitGamingInfoTotalAmt(GetPitGamingInfoTotalAmtRt pRt) {
+            GetPitGamingInfoTotalAmtRp _rp = new GetPitGamingInfoTotalAmtRp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wResult = _info.GetPitGamingInfoTotalAmt(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+
+            return _rp;
+        }
+
+        public CallCreateLiveGameAdmissionRp CallCreateLiveGameAdmission(CallCreateLiveGameAdmissionRt pRt) {
+            CallCreateLiveGameAdmissionRp _rp = new CallCreateLiveGameAdmissionRp();
+            string _msg = string.Empty;
+            int? _errCode = 0;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wAdmissionID = _info.CallCreateLiveGameAdmission(pRt, ref _errCode, ref _msg);
+                _rp.ErrCode = _errCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
     }
 }

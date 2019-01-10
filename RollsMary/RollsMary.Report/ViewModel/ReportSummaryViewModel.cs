@@ -1101,6 +1101,15 @@ namespace RollsMary.Report.ViewModel {
                                             wComboBoxOption = GetOptions(_item.wHasAllOption.ToString(), _item.wSource)
                                         });
                                         IsShowComboBox = true;
+
+                                        // VIP飯局/約會/應酬報表
+                                        if (pFunctionCd == "VIPCONTACTTRANRPT") {
+                                            if (_item.wParamName == "pFollowDeptCd={0}") {
+                                                var _dept = InsertComboBoxs.FirstOrDefault(x => x.wParamName == "pFollowDeptCd={0}");
+                                                _dept.wSelectIndex = _dept.wComboBoxOption.FindIndex(x => x.Key == "HOUSEKEEPER");
+                                            }
+                                        }
+
                                         break;
                                     case ParamType.LISTBOX:
                                         InsertListBoxs.Add(new InsertListBox() {
@@ -1113,12 +1122,35 @@ namespace RollsMary.Report.ViewModel {
                                         break;
                                     case ParamType.MLISTBOX:
                                         InsertMutiListBoxs.Add(new InsertListBox() {
+                                            wSelectIndex = -1,
                                             wDesc = string.IsNullOrWhiteSpace(_item.wDesc) ? String.Empty : string.Format("({0})", _item.wDesc),
                                             wParamName = _item.wParamName,
                                             wTextBlock = string.IsNullOrWhiteSpace(_item.wLabelName) ? String.Empty : Utils.GetLangByKey(_item.wLabelName),
                                             wListBoxOption = GetOptions(_item.wHasAllOption.ToString(), _item.wSource)
                                         });
                                         IsShowMutiListBox = true;
+
+                                        // VIP飯局/約會/應酬報表
+                                        if (pFunctionCd == "VIPCONTACTTRANRPT") {
+                                            if (_item.wParamName == "pCategoryCd={0}") {
+                                                var _ColdCall = InsertMutiListBoxs.FirstOrDefault(x => x.wParamName == "pCategoryCd={0}")?.wListBoxOption.FirstOrDefault(x => x.Key == "09");
+                                                if (_ColdCall != null) {
+                                                    _ColdCall.PropertyChanged += (sender, e) => {
+                                                        if (e.PropertyName == "IsSelected") {
+                                                            var _op = sender as Option;
+                                                            var _subCategory = InsertMutiListBoxs.FirstOrDefault(x => x.wParamName == "pSubCategoryCd={0}");
+                                                            if (_subCategory != null) {
+                                                                _subCategory.wIsVisible = _op.IsSelected;
+                                                                _subCategory.wSelectIndex = -1;
+                                                            }
+                                                        }
+                                                    };
+                                                }
+                                            } else if (_item.wParamName == "pSubCategoryCd={0}") {
+                                                InsertMutiListBoxs.First(x => x.wParamName == "pSubCategoryCd={0}").wIsVisible = false;
+                                            }
+                                        }
+
                                         break;
                                     case ParamType.MCHECKLIST:
                                         InsertMutiListBoxs.Add(new InsertListBox() {
@@ -1196,7 +1228,7 @@ namespace RollsMary.Report.ViewModel {
                                         break;
                                     case ParamType.UC_AGENT:
                                         if (UcAgentCdVM == null) UcAgentCdVM = new UcAgentViewModel() { wAgentCodeText = Utils.GetLangByKey(_item.wLabelName) };
-                                        if (pFunctionCd == "RMDWINLOSSRPTV2") {
+                                        if (pFunctionCd == "RMDWINLOSSRPTV2" || pFunctionCd == "RMDWINLOSSRPTV3" || pFunctionCd == "RMDWINLOSSRPTV4" || pFunctionCd == "AGENTSTATUSRPT") {
                                             UcAgentCdVM.IncludeTerminate = "Y";
                                         }
                                         IsShowUC_AGENT = true;
@@ -1205,7 +1237,7 @@ namespace RollsMary.Report.ViewModel {
                                         if (UcAgentCdVM == null) UcAgentCdVM = new UcAgentViewModel() { wAgentCodeText = Utils.GetLangByKey(_item.wLabelName), VisCompRelate = System.Windows.Visibility.Visible };
 
                                         if (pFunctionCd == "RMARKERRPT") {
-                                            UcAgentCdVM.IncludeTerminate = "Y";                                       
+                                            UcAgentCdVM.IncludeTerminate = "Y";
                                         }
                                         IsShowUC_AGENT = true;
                                         break;
@@ -1610,7 +1642,9 @@ namespace RollsMary.Report.ViewModel {
 
                         case ParamType.UC_AGENT:
                             if (UcAgentCdVM != null) {
-                                if (__crtFunCd != "RSPECIALMARKERRPT") {//報表-->營運借貸報表單獨處理
+                                if (__crtFunCd == "VIPCONTACTTRANRPT") {
+
+                                } else if (__crtFunCd != "RSPECIALMARKERRPT") {//報表-->營運借貸報表單獨處理
                                     if (_item.wIsNull.ToString().Equals(ConstantString.CHECKBOXVALUE_N) && String.IsNullOrWhiteSpace(UcAgentCdVM.wAgentCode))
                                         throw new CustomException(DialogType.Error, Lang.msgRptNeedAgentCd);
                                 }

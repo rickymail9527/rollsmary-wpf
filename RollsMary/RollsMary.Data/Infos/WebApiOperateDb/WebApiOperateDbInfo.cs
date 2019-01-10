@@ -953,6 +953,22 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
             }
         }
 
+        public List<OPDB_GetValue_SetProcessTelebetTranPlayTypeInfoResult> OPDB_GetValue_SetProcessTelebetTranPlayTypeInfo(OPDB_GetValue_SetProcessTelebetTranPlayTypeInfoRt pRt, ref string pMsg) {
+            List<OPDB_GetValue_SetProcessTelebetTranPlayTypeInfoResult> _rtnList = null;
+            try {
+                using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.OPDB_GetValue_SetProcessTelebetTranPlayTypeInfo(pRt.pOperateRefNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OPDB_GetValue_SetProcessTelebetTranPlayTypeInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public void OPDB_SetOpTeleBetMonitoringTableInfo(OPDB_SetOpTeleBetMonitoringTableInfoRt pRt, ref string pMsg) {
             int? pErrCode = 0;
             try {

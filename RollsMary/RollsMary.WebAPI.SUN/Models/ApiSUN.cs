@@ -49,8 +49,12 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string id_card_type { get; set; }
         public string tel_code { get; set; }
         public string tel { get; set; }
+        public string bindingSunApp { get; set; }
         public string sms_language { get; set; }
         public string status { get; set; }
+        public string location { get; set; }
+        public int company_no { get; set; }
+        public string company_name { get; set; }
     }
 
 

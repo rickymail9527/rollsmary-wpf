@@ -19,6 +19,14 @@
     skin:ListViewSkin.ScrollableWidth="0"
     skin:ListViewSkin.ViewportWidth="0"
     crm_util:Visual.AncestorName="RootGrid">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <ei:CallMethodAction MethodName="OnLoaded" TargetObject="{Binding}" />
+        </i:EventTrigger>
+        <i:EventTrigger EventName="Unloaded">
+            <ei:CallMethodAction MethodName="OnUnloaded" TargetObject="{Binding}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -1106,18 +1114,18 @@
                                 </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Grid Width="48" Height="48">
+                                        <Grid Height="48">
                                             <ToggleButton
                                                 x:Name="WeChatButton"
-                                                DockPanel.Dock="Left"
                                                 Width="56"
+                                                Cursor="Hand"
                                                 Content="&#xF700;"
                                                 FontSize="22"
-                                                Foreground="{StaticResource Faded_Blue_FF347BCC}"
                                                 FontFamily="{IconFontFamily}"
-                                                IsChecked="{Binding IsIMChatOpened}"
-                                                IsEnabled="False"
-                                                Style="{StaticResource StandardToggleButtonStyle}">
+                                                Foreground="{StaticResource Faded_Blue_FF347BCC}"
+                                                IsChecked="{Binding ChatContext.IsOpened}"
+                                                Style="{StaticResource StandardToggleButtonStyle}"
+                                                IsEnabled="{Binding RelativeSource={RelativeSource Self}, Path=IsChecked, Converter={Comparison Operator=NotEqual}, ConverterParameter='True'}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="Click">
                                                         <i:Interaction.Behaviors>
@@ -1127,23 +1135,36 @@
                                                                 </ei:ConditionalExpression>
                                                             </ei:ConditionBehavior>
                                                         </i:Interaction.Behaviors>
-                                                        <i:CallMethodAction MethodName="WeChatButton_Click" Parameter="{Binding RelativeSource={RelativeSource AncestorType=ListViewItem}, Path=DataContext}" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
+                                                        <i:CallMethodAction MethodName="WeChatButton_Click" Parameter="{Binding}" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
                                                     </i:EventTrigger>
                                                 </i:Interaction.Triggers>
                                             </ToggleButton>
-                                            <!--<Border
-                                                Width="16"
-                                                Height="16"
-                                                CornerRadius="8"
+                                            <TextBlock
+                                                Width="20"
+                                                Height="20"
+                                                Padding="0,2"
+                                                Background="Red"
+                                                FontSize="12"
+                                                Foreground="White"
+                                                TextAlignment="Center"
                                                 HorizontalAlignment="Right"
                                                 VerticalAlignment="Top"
-                                                Background="Red">
-                                                <TextBlock
-                                                    Text="1"
-                                                    Foreground="White"
-                                                    HorizontalAlignment="Center"
-                                                    VerticalAlignment="Center" />
-                                            </Border>-->
+                                                DataContext="{Binding ChatContext}"
+                                                Visibility="{Binding UnreadMessageCount, Converter={ValueToVisibility Operator=GreaterThan}, ConverterParameter='0'}">
+                                                <TextBlock.Clip>
+                                                    <EllipseGeometry RadiusX="9" RadiusY="9" Center="10,10" />
+                                                </TextBlock.Clip>
+                                                <TextBlock.Style>
+                                                    <Style TargetType="{x:Type TextBlock}">
+                                                        <Setter Property="Text" Value="{Binding UnreadMessageCount}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding UnreadMessageCount, Converter={Comparison Operator=GreaterThan}, ConverterParameter=99}" Value="True">
+                                                                <Setter Property="Text" Value="99" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
                                         </Grid>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>

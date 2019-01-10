@@ -10,6 +10,7 @@ namespace RollsMary.Data.Infos.BPlay {
 
     public class BPlayInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         //Get
         public List<GetBPlaySetResult> GetBPlaySet(GetBPlaySetRt pRt, ref string pMsg) {
             List<GetBPlaySetResult> _rtnList = null;
@@ -493,6 +494,86 @@ namespace RollsMary.Data.Infos.BPlay {
                 AcsUtils.WriteEvtLog("SetBPlayTranCommRateHistory", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public void SetTelebetTranPlayTypeInfo_Base(BPlayModelExtend pExt, string playType, string refNo, int? compNo, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (DataContext.SUNERP.BPlaytContext.BPlayDataContext _dc = new DataContext.SUNERP.BPlaytContext.BPlayDataContext(SUNERPConnectionString)) {
+
+                    if (pExt != null) {
+                        if (pExt.pFlowCd == "SCMv3_BPlay") {
+                            var tranDtl = _dc.GetTelebetTranDtlByRowID(pExt.pTelebetTranDtlRowID).FirstOrDefault();
+                            if (tranDtl != null) {
+                                SetProcessTelebetTranPlayTypeInfoRt rt = new SetProcessTelebetTranPlayTypeInfoRt();
+                                rt.pLst = new List<TelebetTranPlayTypeInfo>();
+                                rt.pLst.Add(new TelebetTranPlayTypeInfo {
+                                    AdmissionID = tranDtl.AdmissionID,
+                                    PlayType = playType,
+                                    RefNo = refNo,
+                                    RecordState = "I"
+                                });
+
+                                XElement pXML = null;
+                                string _pXMLStr = Transform.ToXML<TelebetTranPlayTypeInfo>(rt.pLst).InnerXml;
+                                pXML = XElement.Parse(_pXMLStr);
+                                _dc.SetProcessTelebetTranPlayTypeInfo(pXML, compNo, 0, "", 'N', ref pErrCode, ref pMsg);
+                            }
+                        }
+                    }
+
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.BPlaytContext.GetBPlayAgentProfileExtResult> GetBPlayAgentProfileExt(GetBPlayAgentProfileExtRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.BPlaytContext.GetBPlayAgentProfileExtResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.BPlaytContext.BPlayDataContext _dc = new DataContext.SUNERP.BPlaytContext.BPlayDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetBPlayAgentProfileExt(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                }
+
+                return _rtnList;
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetBPlayAgentProfileExt", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<DataContext.SUNERP.BPlaytContext.CheckCanBPlayMaxRatioResult> CheckCanBPlayMaxRatio(CheckCanBPlayMaxRatioRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.BPlaytContext.CheckCanBPlayMaxRatioResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.BPlaytContext.BPlayDataContext _dc = new DataContext.SUNERP.BPlaytContext.BPlayDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<CheckCanBPlayMaxRatioModel>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtnList = _dc.CheckCanBPlayMaxRatio(pXML).ToList();
+                    pMsg = "OK";
+                }
+
+                return _rtnList;
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("CheckCanBPlayMaxRatio", _ex);
+                throw new Exception(_ex.Message);
+            }
+
         }
     }
 }

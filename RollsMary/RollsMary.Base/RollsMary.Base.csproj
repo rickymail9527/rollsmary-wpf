@@ -214,6 +214,7 @@
     <Compile Include="Model\Flow\FlowChipModel.cs" />
     <Compile Include="Model\DatePickerCalendarControl.cs" />
     <Compile Include="Model\Flow\FlowEasyBetWalletModel.cs" />
+    <Compile Include="Model\Flow\FlowSCMv3TelbApprovalModel.cs" />
     <Compile Include="Model\IOUCallingListModel.cs" />
     <Compile Include="Model\IVRActionVerifyRequestModel.cs" />
     <Compile Include="Model\IVRDirectCallingModel.cs" />
@@ -235,6 +236,8 @@
     <Compile Include="Model\Messages\TelbWalletTranToFlowModelMessage.cs" />
     <Compile Include="Model\Messages\UcMDMonthScheduleSingleDateSelectedMessage.cs" />
     <Compile Include="Model\Messages\UcMDMonthScheduleStartTimeChangedMessage.cs" />
+    <Compile Include="Model\Messages\UpdateTelebetTranFundInRequestCountMessage.cs" />
+    <Compile Include="Model\Messages\UpdateTelebetTranListCountMessage.cs" />
     <Compile Include="Model\Messages\WeekSchedulerSelectionChangedMessage.cs" />
     <Compile Include="Model\Messages\WeekSchedulerDblClickSelectedMessage.cs" />
     <Compile Include="Model\Messages\MthSchedulerDblClickSelectedMessage.cs" />
@@ -292,6 +295,7 @@
     <Compile Include="Model\ScheduleActivityLst.cs" />
     <Compile Include="Model\ScheduleLocationLst.cs" />
     <Compile Include="Model\ScheduleModel.cs" />
+    <Compile Include="Model\UploadSUNERPFileModel.cs" />
     <Compile Include="Model\WeekScheduleModel.cs" />
     <Compile Include="Model\ShortSearchPanelItemModel.cs" />
     <Compile Include="Model\SMSTelModel.cs" />
@@ -514,6 +518,8 @@
     <Compile Include="ViewModel\UserControls\UcPhotoViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcQuestionnaireViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcStaffViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcSUNERPPhotoEnlargeViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcSUNERPPhotoViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcTeamMemberListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcTelInputListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcTelViewModel.cs" />
@@ -1009,6 +1015,12 @@
     </Compile>
     <Compile Include="View\UserControls\UcStaffView.xaml.cs">
       <DependentUpon>UcStaffView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcSUNERPPhotoEnlargeView.xaml.cs">
+      <DependentUpon>UcSUNERPPhotoEnlargeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcSUNERPPhotoView.xaml.cs">
+      <DependentUpon>UcSUNERPPhotoView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcTeamMemberListView.xaml.cs">
       <DependentUpon>UcTeamMemberListView.xaml</DependentUpon>
@@ -1706,6 +1718,14 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\UserControls\UcSUNERPPhotoEnlargeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcSUNERPPhotoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\UserControls\UcTeamMemberListView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -1821,6 +1841,12 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService22.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService23.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService231.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService3.xsd">
@@ -1973,6 +1999,9 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPreferenceAndInterestV2_MasterRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentProfileOthers_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentProfileRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -2103,6 +2132,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDeptCommunicationListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentByCategoryTypeRp.datasource">
@@ -2391,21 +2423,6 @@
     <WCFMetadataStorage Include="Service References\IVRService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\BaseService\BaseService.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\BaseService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\BaseService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\BaseService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Service References\IVRService\IVRService.disco" />
   </ItemGroup>
   <ItemGroup>
@@ -2416,6 +2433,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\IVRService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\BaseService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

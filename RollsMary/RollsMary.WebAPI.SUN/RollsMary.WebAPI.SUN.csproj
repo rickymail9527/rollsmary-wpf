@@ -159,6 +159,14 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="ExcelTemplate\RptMDWinLossFormV4.xlsx" />
+    <Content Include="DataContext\SUN_SUNERP.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>SUN_SUNERP.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="DataContext\SUN_SUNERP.dbml.layout">
+      <DependentUpon>SUN_SUNERP.dbml</DependentUpon>
+    </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -182,6 +190,7 @@
     <Compile Include="Controllers\V1\ApiSUNMDKPIController.cs" />
     <Compile Include="Controllers\V1\ApiSUNVIPController.cs" />
     <Compile Include="Controllers\V1\ApiSUNMDController.cs" />
+    <Compile Include="Controllers\V2\ApiSUNV2Controller.cs" />
     <Compile Include="DataContext\SUN.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -207,13 +216,20 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>SUNVIP.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\SUN_SUNERP.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SUN_SUNERP.dbml</DependentUpon>
+    </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="IMService\XMPPChatService.cs" />
     <Compile Include="IMService\XMPPHelper.cs" />
+    <Compile Include="Info\DataAccessObject.cs" />
     <Compile Include="Models\ApiSUN.cs" />
     <Compile Include="Models\ApiSUNCRM\setGift.cs" />
+    <Compile Include="Models\ApiSUNCRM\SUNCRMApiBase.cs" />
     <Compile Include="Models\ApiSUNMDKPI.cs" />
     <Compile Include="Models\ApiSUNVIP\ApiSUNVIP.cs" />
     <Compile Include="Models\ApiSUNMD.cs" />
@@ -270,7 +286,43 @@
     <Compile Include="Models\RequestModels\SUN_GetPenaltySummaryRt.cs" />
     <Compile Include="Models\RequestModels\SUN_GetSubAgentLevelInfoRt.cs" />
     <Compile Include="Models\RequestModels\SUN_ReportMarkerRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_SetBindingSunAppTelRt.cs" />
     <Compile Include="Models\RequestModels\SUN_ShareRollingRankRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileCallPeriodRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileCustCreditListRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileCustCreditRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileCustListRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileDefaultSetRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileLocationListRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileOverdueApprovalRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileSetListRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileSetRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileTelListRt.cs" />
+    <Compile Include="Models\RequestModels\V2\SetAgentProfileCallPeriodRt.cs" />
+    <Compile Include="Models\RequestModels\V2\SetAgentProfileCustCreditRt.cs" />
+    <Compile Include="Models\RequestModels\V2\SetAgentProfileDefaultSetRt.cs" />
+    <Compile Include="Models\RequestModels\V2\SetAgentProfileOverdueApprovalRt.cs" />
+    <Compile Include="Models\RequestModels\V2\SetAgentProfileRt.cs" />
+    <Compile Include="Models\RequestModels\V2\SetAgentProfileSetRt.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileCallPeriodRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileCustCreditListRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileCustCreditRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileCustListRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileDefaultSetRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileLocationListRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileOverdueApprovalRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileSetListRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileSetRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileTelListRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\ResponseBaseModel.cs" />
+    <Compile Include="Models\ResponseModels\V2\SetAgentProfileCallPeriodRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\SetAgentProfileCustCreditRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\SetAgentProfileDefaultSetRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\SetAgentProfileOverdueApprovalRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\SetAgentProfileRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\SetAgentProfileSetRp.cs" />
     <Compile Include="NamespaceHttpControllerSelector.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">

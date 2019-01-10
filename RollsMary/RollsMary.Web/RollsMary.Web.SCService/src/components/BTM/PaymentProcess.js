@@ -40,7 +40,7 @@ class PaymentProcess extends Component {
                 </div>
               )}
 
-              {style === "SunFinancial" && (
+              {style === "SunFinance" && (
                 <div>
                   <div style={{ position: "relative" }}>
                     <input
@@ -80,7 +80,7 @@ class PaymentProcess extends Component {
                 </div>
               )}
 
-              {style === "SunFinancial" && (
+              {style === "SunFinance" && (
                 <div>
                   <div style={{ position: "relative" }}>
                     <input

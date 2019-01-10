@@ -18,6 +18,12 @@ namespace RollsMary.WebAPI.SUN {
                 defaults: new { controller = "ApiSUN", action = RouteParameter.Optional }
             );
 
+            config.Routes.MapHttpRoute(
+              name: "ApiSUNv2",
+              routeTemplate: "api/{controller}/{action}",
+              defaults: new { action = RouteParameter.Optional }
+          );
+
             config.Services.Replace(typeof(IHttpControllerSelector), new NamespaceHttpControllerSelector(config));
         }
     }

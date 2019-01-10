@@ -327,7 +327,7 @@ namespace CRM.Booking.ViewModel {
             this.IsBusy = true;
 
             BookingResult = new GetBookingResult();
-            BookingRestaurantResult = new GetBookingRestaurantByBookingRidResult() { wBookingStatus = "P" };
+            BookingRestaurantResult = new GetBookingRestaurantByBookingRidResult();
 
             UcStrCounterAndAccountVM.IsVisibleDebitAccount = Visibility.Collapsed;
             UcStrCounterAndAccountVM.IsUpdate = false;
@@ -422,6 +422,9 @@ namespace CRM.Booking.ViewModel {
                         BookingRestaurantResult.wRestaurantRid = RestaurantSettingResult?.RowID ?? 0;
                     }
                 }
+
+                // Copy時不能有狀態，否則確認消費Button就會看得見（必須要保證保存一次之後才能確認）
+                BookingRestaurantResult.wBookingStatus = string.Empty;
 
                 ParamIn.bActionType = ActionType.INSERT;
             }
@@ -1437,8 +1440,6 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LockUnLockFields(string pBookingStatus) {
-            pBookingStatus = pBookingStatus.IsNull("P");
-
             UpdateGridVisibilityHandler(pBookingStatus);
 
             UcAdditionalExpensesLstVM.IsVisibleAddAdditionalExpBtn = AdditionalExpGridStatusHandler.AddVisibility;
@@ -1448,7 +1449,7 @@ namespace CRM.Booking.ViewModel {
             if (ParamIn.bActionType == ActionType.UPDATE)
                 this.SetCopyButtonVisible();
 
-            switch (pBookingStatus.ToUpper()) {
+            switch (pBookingStatus?.ToUpper()) {
                 case "IN PROGRESS":
                 case "P":
                     SetLockUnlockControlsForInProgress();

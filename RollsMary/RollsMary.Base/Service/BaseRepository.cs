@@ -271,7 +271,7 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public GetIVRAuthPersonRp GetIVRAuthPerson(GetByAgentCodeIn_Base pRt) {
+        public GetIVRAuthPersonRp GetIVRAuthPerson(GetIVRAuthPersonRt pRt) {
             GetIVRAuthPersonRp _rtn = new GetIVRAuthPersonRp();
             using (var _client = CreateClient()) {
                 try {
@@ -2361,5 +2361,69 @@ namespace RollsMary.Base.Service {
             }
             return _rtn;
         }
+
+        #region "SUNERP"
+        public async Task<GetDocumentByCategoryDocTypeRp> GetDocumentByCategoryDocTypeAsync(GetDocumentByCategoryDocTypeRt pRt) {
+            GetDocumentByCategoryDocTypeRp _rtn = new GetDocumentByCategoryDocTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetDocumentByCategoryDocTypeAsync(pRt);
+                    if (_rtn.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rtn.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetDocumentByCategoryDocTypeResult wResult in _rtn.wLst) {
+                            Binary bin = wResult.FileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            wResult.FileDataByte = bin.ToArray();
+                            i++;
+                        }
+                        _rtn.wByteFileLst = _wByteFileLst;
+                    }
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt) {
+            GetDocumentByCategoryDocTypeRp _rtn = new GetDocumentByCategoryDocTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetDocumentByCategoryDocType(pRt);
+                    if (_rtn.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rtn.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetDocumentByCategoryDocTypeResult wResult in _rtn.wLst) {
+                            Binary bin = wResult.FileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            wResult.FileDataByte = bin.ToArray();
+                            i++;
+                        }
+                        _rtn.wByteFileLst = _wByteFileLst;
+                    }
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+
+        }
+
+        public GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt) {
+            GetAgentProfileOthers_ByAgentCodeInRp _rtn = new GetAgentProfileOthers_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentProfileOthers_ByAgentCodeIn(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
     }
+
 }

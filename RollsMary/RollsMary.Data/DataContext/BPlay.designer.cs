@@ -7368,6 +7368,8 @@ namespace RollsMary.Data.DataContext.BPlayDataContext
 		
 		private System.Nullable<decimal> _wTips;
 		
+		private System.Nullable<decimal> _wBPlayCashAmt;
+		
 		private decimal _wRollAmount;
 		
 		private string _wTelbSessionID;
@@ -9218,6 +9220,22 @@ namespace RollsMary.Data.DataContext.BPlayDataContext
 				if ((this._wTips != value))
 				{
 					this._wTips = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBPlayCashAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wBPlayCashAmt
+		{
+			get
+			{
+				return this._wBPlayCashAmt;
+			}
+			set
+			{
+				if ((this._wBPlayCashAmt != value))
+				{
+					this._wBPlayCashAmt = value;
 				}
 			}
 		}

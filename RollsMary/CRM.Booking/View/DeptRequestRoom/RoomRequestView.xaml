@@ -214,6 +214,7 @@
             </DataTemplate>
 
             <Style x:Key="SwitchToggleButtonStyle" TargetType="{x:Type ToggleButton}">
+                <Setter Property="Cursor" Value="Hand" />
                 <Setter Property="Height" Value="26" />
                 <Setter Property="Width" Value="54" />
                 <Setter Property="IsThreeState" Value="False" />
@@ -529,6 +530,7 @@
             <!--  Header  -->
             <Button
                 DockPanel.Dock="Right"
+                Cursor="Hand"
                 Width="90"
                 Height="26"
                 Margin="0,0,20,0"
@@ -547,6 +549,7 @@
             </Button>
             <Button
                 DockPanel.Dock="Right"
+                Cursor="Hand"
                 Width="90"
                 Height="26"
                 Margin="0,0,20,0"
@@ -571,6 +574,7 @@
             </Button>
             <ToggleButton
                 DockPanel.Dock="Right"
+                Cursor="Hand"
                 Width="90"
                 Height="26"
                 Margin="0,0,20,0"
@@ -638,7 +642,11 @@
                         <SortBehavior Direction="Ascending" PropertyName="Sort" />
                     </i:Interaction.Behaviors>
                 </ComboBox>
-                <Button Width="32" Height="32" Style="{StaticResource StandardButtonStyle}">
+                <Button
+                    Width="32"
+                    Height="32"
+                    Cursor="Hand"
+                    Style="{StaticResource StandardButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
                             <i:CallMethodAction MethodName="AddFilter" Parameter="{Binding ElementName=ManualFilterLst, Path=SelectedItem}" TargetObject="{Binding}" />
@@ -873,6 +881,8 @@
                                             <Border
                                                 x:Name="LastIMChatMessage"
                                                 Width="280"
+                                                MinHeight="289"
+                                                Height="{Binding ElementName=RoomResponseLst, Path=ActualHeight}"
                                                 BorderBrush="{StaticResource Faded_Gray_FF8F8F8F}"
                                                 BorderThickness="1,0"
                                                 SnapsToDevicePixels="True">
@@ -943,7 +953,11 @@
                                                     <Rectangle DockPanel.Dock="Left" Width="1" Fill="{StaticResource Faded_Gray_FF8F8F8F}" />
                                                     <ScrollViewer Padding="8">
                                                         <StackPanel VerticalAlignment="Center">
-                                                            <TextBlock DataContext="{Binding IMChatMessageLst[0]}" Padding="0,8" TextWrapping="Wrap">
+                                                            <TextBlock
+                                                                DataContext="{Binding IMChatMessageLst[0]}"
+                                                                Padding="0,4"
+                                                                TextWrapping="Wrap"
+                                                                Visibility="{Binding RelativeSource={RelativeSource Self}, Path=DataContext, Converter={ValueToVisibility Operator=NotEqual}, ConverterParameter={x:Null}}">
                                                                 <TextBlock
                                                                     Foreground="White"
                                                                     Padding="4,2"
@@ -955,7 +969,11 @@
                                                                 <LineBreak />
                                                                 <Run Text="{Binding IMChatMessage}" />
                                                             </TextBlock>
-                                                            <TextBlock DataContext="{Binding IMChatMessageLst[1]}" Padding="0,8" TextWrapping="Wrap">
+                                                            <TextBlock
+                                                                DataContext="{Binding IMChatMessageLst[1]}"
+                                                                Padding="0,4"
+                                                                TextWrapping="Wrap"
+                                                                Visibility="{Binding RelativeSource={RelativeSource Self}, Path=DataContext, Converter={ValueToVisibility Operator=NotEqual}, ConverterParameter={x:Null}}">
                                                                 <TextBlock
                                                                     Foreground="White"
                                                                     Padding="4,2"
@@ -967,7 +985,11 @@
                                                                 <LineBreak />
                                                                 <Run Text="{Binding IMChatMessage}" />
                                                             </TextBlock>
-                                                            <TextBlock DataContext="{Binding IMChatMessageLst[2]}" Padding="0,8" TextWrapping="Wrap">
+                                                            <TextBlock
+                                                                DataContext="{Binding IMChatMessageLst[2]}"
+                                                                Padding="0,4"
+                                                                TextWrapping="Wrap"
+                                                                Visibility="{Binding RelativeSource={RelativeSource Self}, Path=DataContext, Converter={ValueToVisibility Operator=NotEqual}, ConverterParameter={x:Null}}">
                                                                 <TextBlock
                                                                     Foreground="White"
                                                                     Padding="4,2"
@@ -987,14 +1009,9 @@
                                             <!--  派房記錄  -->
                                             <ListView
                                                 x:Name="RoomResponseLst"
+                                                VerticalAlignment="Top"
                                                 ItemsSource="{Binding RoomResponseLst, Mode=OneWay, IsAsync=True}"
-                                                VerticalAlignment="{Binding RoomResponseLst.Count, Converter={ValueSelector Operator=GreaterThan, TrueValue='Top', FalseValue='Stretch'}, ConverterParameter='4'}"
                                                 skin:ListViewSkin.RaiseMouseWheelEvent="{Binding Source={StaticResource PopupProxy}, Path=Value, Converter={Comparison}, ConverterParameter='False'}">
-                                                <i:Interaction.Triggers>
-                                                    <i:EventTrigger EventName="SizeChanged">
-                                                        <ei:ChangePropertyAction TargetObject="{Binding ElementName=LastIMChatMessage}" PropertyName="Height" Value="{Binding ElementName=RoomResponseLst, Path=ActualHeight}" />
-                                                    </i:EventTrigger>
-                                                </i:Interaction.Triggers>
                                                 <ListView.Resources>
                                                     <!--  房務部Save權限  -->
                                                     <BindingProxy x:Key="HasRoomRespAuthProxy" Value="{Binding IsSaveEnabled}" />
@@ -1343,7 +1360,7 @@
                                                                     Style="{StaticResource ControlButtonStyle}">
                                                                     <i:Interaction.Triggers>
                                                                         <i:EventTrigger EventName="Click">
-                                                                            <ei:CallMethodAction MethodName="CreateRoomResponse" TargetObject="{Binding}" />
+                                                                            <i:CallMethodAction MethodName="AddRoomResponse" TargetObject="{Binding}" Parameter="{Binding RelativeSource={RelativeSource AncestorType=ListViewItem}, Path=DataContext}"/>
                                                                         </i:EventTrigger>
                                                                     </i:Interaction.Triggers>
                                                                     <Path Stroke="White" Style="{StaticResource PlusSignPathStyle}" />
@@ -1383,10 +1400,10 @@
                                                                                     <Style.Triggers>
                                                                                         <MultiDataTrigger>
                                                                                             <MultiDataTrigger.Conditions>
-                                                                                                <Condition Binding="{Binding HotelRefNo, Converter={IsNullOrWhiteSpace}}" Value="True"/>
+                                                                                                <Condition Binding="{Binding HotelRefNo, Converter={IsNullOrWhiteSpace}}" Value="True" />
                                                                                                 <Condition Binding="{Binding ResponseStatus, Converter={In List='P,C'}}" Value="True" />
                                                                                                 <Condition Binding="{Binding OldDeptStatus}" Value="CS_AH" />
-                                                                                                <Condition Binding="{Binding Source={StaticResource HasRoomRespAuthProxy}, Path=Value}" Value="True"/>
+                                                                                                <Condition Binding="{Binding Source={StaticResource HasRoomRespAuthProxy}, Path=Value}" Value="True" />
                                                                                             </MultiDataTrigger.Conditions>
                                                                                             <Setter Property="IsEnabled" Value="True" />
                                                                                         </MultiDataTrigger>
@@ -2117,7 +2134,7 @@
                                             IsReadOnly="True"
                                             DisplayMemberPath="Title"
                                             SelectedValuePath="Key"
-                                            SelectedValue="{Binding DeptFollowedCd}"
+                                            SelectedValue="{Binding DeptFollowedCd, Mode=OneWay}"
                                             Style="{StaticResource LabelCombBoxStyle}"
                                             ItemsSource="{Binding Value.DeptFollowedLst, Source={StaticResource DataContextProxy}}"
                                             IsDropDownOpen="{Binding Source={StaticResource PopupProxy}, Path=Value, Mode=OneWayToSource}" />

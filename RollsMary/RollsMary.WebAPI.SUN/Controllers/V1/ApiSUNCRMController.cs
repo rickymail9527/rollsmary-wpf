@@ -3139,6 +3139,150 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region CRM送禮特批 
         [HttpPost]
+        public JsonResult<GetEventRp> GetEvent([FromBody]GetEventRt pRt) {
+            var _rp = new GetEventRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                SUNCRM_GetEventCodeLstResult[] _lst = null;
+
+                using (var _dc = new SUNCRMDataContext(__cs_api)) {
+                    _lst = _dc.SUNCRM_GetEventCodeLst(pRt?.pStartDate, pRt?.pEndDate, string.Empty).ToArray();
+                }
+
+                _rp.wEventLst = _lst?.Select(item => new EventCodeModel {
+                    RowID = item.RowID,
+                    wEventCode = item.wEventCode,
+                    wEventName = item.wEventName
+                }).ToArray();
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        [HttpGet]
+        [HttpPost]
+        public JsonResult<GetGiftOptionListRp> GetGiftOptionList() {
+            var _rp = new GetGiftOptionListRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                SUNCRM_GetGiftOptionLstResult[] _lst = null;
+
+                using (var _dc = new SUNCRMDataContext(__cs_api)) {
+                    _lst = _dc.SUNCRM_GetGiftOptionLst().ToArray();
+                }
+
+                if (_lst?.Length > 0) {
+                    // 扣數櫃台
+                    _rp.wDebitCounterLst = _lst.Where(item => item.wType == "ServiceCounter").Select(item => new DebitCounterModel {
+                        RowID = item.RowID,
+                        wCode = item.wCode,
+                        wName = item.wTitle,
+                        wSeqNo = item.wSeqNo
+                    }).ToArray();
+
+                    // 送禮類別、副類別
+                    _rp.wGiftTypeLst = _lst.Where(item => item.wType == "GIFT_TYPE").Select(item => new GiftTypeModel {
+                        wCode = item.wCode,
+                        wTitle = item.wTitle,
+                        wSeqNo = item.wSeqNo,
+                        wGiftSubTypeLst = _lst.Where(x => x.wType == "GIFT_SUB_TYPE" && x.wParent == item.wCode).Select(x => new GiftSubTypeModel {
+                            wCode = x.wCode,
+                            wTitle = x.wTitle,
+                            wSeqNo = x.wSeqNo
+                        }).ToArray()
+                    }).ToArray();
+
+                    // 貨幣
+                    _rp.wGiftCurrencyLst = _lst.Where(item => item.wType == "Currency").Select(item => new GiftCurrencyModel {
+                        wCode = item.wCode,
+                        wTitle = item.wTitle,
+                        wSeqNo = item.wSeqNo
+                    }).ToArray();
+
+                    // 送禮原因
+                    _rp.wGiftReasonLst = _lst.Where(item => item.wType == "GIFT_REASON").Select(item => new GiftReasonModel {
+                        wCode = item.wCode,
+                        wTitle = item.wTitle,
+                        wSeqNo = item.wSeqNo
+                    }).ToArray();
+
+                    // 部門
+                    _rp.wGiftDeptLst = _lst.Where(item => item.wType == "Department").Select(item => new GiftDepartmentModel {
+                        wDeptCd = item.wCode,
+                        wCRMDeptCd = item.wShortCd,
+                        wDeptName = item.wTitle,
+                        wSeqNo = item.wSeqNo
+                    }).ToArray();
+                }
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        [HttpPost]
+        public JsonResult<GetGiftRp> GetGift([FromBody]GetGiftRt pRt) {
+            var _rp = new GetGiftRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                SUNCRM_GetGiftLstResult[] _lst = null;
+
+                using (var _dc = new SUNCRMDataContext(__cs_api)) {
+                    _lst = _dc.SUNCRM_GetGiftLst(pRt.pAgentCodeIn).ToArray();
+                }
+
+                _rp.wGiftLst = _lst?.Select(item => new GiftModel {
+                    RowID = item.RowID,
+                    wReqDeptCd = item.wReqDeptCd,
+                    wReqStaffRid = item.wReqStaffRid,
+                    wReqAgentCodeIn = item.wReqAgentCodeIn,
+                    wDate = item.wDate,
+                    wRecipient = item.wRecipient,
+                    wCurrCode = item.wCurrCode,
+                    wAmount = item.wAmount,
+                    wType = item.wType,
+                    wSubType = item.wSubType,
+                    wIsReceived = item.wIsReceived,
+                    wRemark = item.wRemark,
+                    wEventCodeRid = item.wEventCodeRid,
+                    wReasonCd = item.wReasonCd,
+                    wDebitCounterRid = item.wDebitCounterRid,
+                    wCost = item.wCost.GetValueOrDefault(),
+                    wStatus = item.wStatus,
+                    wCrtDt = item.wCrtDt,
+                    wCrtBy = item.wCrtBy,
+                    wUpdDt = item.wUpdDt,
+                    wUpdBy = item.wUpdBy,
+                }).ToArray();
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        [HttpPost]
         public JsonResult<setGiftRp> setGift([FromBody]setGiftRt pRt) {
             var _rp = new setGiftRp() {
                 wCode = 0,
@@ -3157,7 +3301,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rp.wCode = _errCode.GetValueOrDefault();
                     _rp.wSuccess = !(_errCode > 0);
                     _rp.wMessage = _errMsg;
-                    _rp.GiftResult = !_rp.wSuccess ? null : new GiftModel { RowID = _result?.RowID ?? 0 };
+                    _rp.GiftResult = !_rp.wSuccess ? null : new ResultDataModel { RowID = _result?.RowID ?? 0 };
                 }
             } catch (Exception e) {
                 _rp.wCode = 999;

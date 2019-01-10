@@ -1312,5 +1312,48 @@ namespace RollsMary.CreditControl.Service {
             return _rtn;
         }
 
+        public GetAgentFollowRp GetAgentFollow(GetAgentFollowRt pRt) {
+            GetAgentFollowRp _rtn = new GetAgentFollowRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.GetAgentFollow(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+
+        public async Task<GetAgentFollowRp> GetAgentFollowAsync(GetAgentFollowRt pRt) {
+            GetAgentFollowRp _rtn = new GetAgentFollowRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetAgentFollowAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetAgentFollowDtl_ByAgentCodeInRp> GetAgentFollowDtl_ByAgentCodeInAsync(GetAgentFollowDtl_ByAgentCodeInRt pRt) {
+            GetAgentFollowDtl_ByAgentCodeInRp _rtn = new GetAgentFollowDtl_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentFollowDtl_ByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+
     }
 }

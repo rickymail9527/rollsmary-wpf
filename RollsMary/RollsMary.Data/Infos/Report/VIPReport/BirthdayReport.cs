@@ -37,6 +37,14 @@ namespace RollsMary.Data.Infos.Report {
             return _rpt == null ? null : (byte[])_rpt.Invoke(this, new object[] { _path, pBirthdayMonth, pDeptFollow, pLangCd });
         }
 
+        private byte[] ExportBirthdayMDPersonRpt(string pTemplatePath, DateTime pBirthdayMonth, string pDeptFollow, string pLangCd) {
+            return this.ExportBirthdayPersonRpt(pTemplatePath, pBirthdayMonth, "MD", pLangCd);
+        }
+
+        private byte[] ExportBirthdayVIPPersonRpt(string pTemplatePath, DateTime pBirthdayMonth, string pDeptFollow, string pLangCd) {
+            return this.ExportBirthdayPersonRpt(pTemplatePath, pBirthdayMonth, "VIP", pLangCd);
+        }
+
         private byte[] ExportBirthdayPersonRpt(string pTemplatePath, DateTime pBirthdayMonth, string pDeptFollow, string pLangCd) {
             using (var _tempMS = new MemoryStream(File.ReadAllBytes(pTemplatePath))) {
                 var _tempExcel = ExcelFile.Load(_tempMS, LoadOptions.XlsxDefault);

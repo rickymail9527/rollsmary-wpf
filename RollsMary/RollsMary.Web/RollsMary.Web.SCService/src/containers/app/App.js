@@ -4,7 +4,8 @@ import routes from "../../routes";
 import { Switch, Route } from "react-router-dom";
 
 class App extends Component {
-  render() {
+  
+  render() {    
     return (
       <div className="App">
         <Switch>

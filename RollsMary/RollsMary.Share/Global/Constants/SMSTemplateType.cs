@@ -233,6 +233,9 @@
         //客戶入場存貨提示
         public const string SMS_CRM_INV_CUSTWINLOSS_OPEN = "SMS_CRM_INV_CUSTWINLOSS_OPEN";
 
+        //酒店訂房
+        public const string SMS_CRM_DEPTRESPROOM = "SMS_CRM_DEPTRESPROOM";
+
         // 會計每天集團SMS
         public const string SMS_DAILY_ACCOUNT = "SMS_DAILY_ACCOUNT";
         public const string SMS_PLACE_POTENTIAL_FOREIGN_TEL = "SMS_PLACE_POTENTIAL_FOREIGN_TEL";
@@ -327,5 +330,9 @@
         public const string SMS_SETTLE_TRAN_INSTANT_CANCEL_TO = "SMS_SETTLE_TRAN_INSTANT_CANCEL_TO";
 
         public const string SMS_ROLLTRAN_EXPIRED_HOLD = "SMS_ROLLTRAN_EXPIRED_HOLD";
+
+        public const string SMS_CRM_DEPTRESPROOM_CL2 = "SMS_CRM_DEPTRESPROOM_CL2";
+        public const string SMS_CRM_DEPTRESPROOM_CL3 = "SMS_CRM_DEPTRESPROOM_CL3";
+        public const string SMS_CRM_DEPTRESPROOM_CSAHC = "SMS_CRM_DEPTRESPROOM_CSAHC";
     }
 }

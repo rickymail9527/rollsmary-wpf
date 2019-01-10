@@ -4,6 +4,7 @@ using Newtonsoft.Json.Converters;
 using RollsMary.SignalR.Constants;
 using RollsMary.SignalR.Helper;
 using RollsMary.SignalR.Hubs;
+using RollsMary.SignalR.Model.SUNERP;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -22,6 +23,7 @@ namespace RollsMary.SignalR.Model {
         private string __connectionStr = "";
         private string __queryName = QueryName.NONE;
         private string __queryType = QueryType.COUNT;
+        private string __queryDBName = "";
         //public event UserChangeLogDelegate OnUserChangeLogChanged;
         //public event SessionChangedDelegate OnSessionChanged;
         //public event UserCreditAdjTranChangedDelegate OnUserCreditAdjTranChanged;
@@ -33,7 +35,7 @@ namespace RollsMary.SignalR.Model {
         #endregion private properties
 
         //Constructor
-        public QueryListenerModel(string pConnectionStr, string pQueryName, string pQueryType, string pObserveCmd, string pAnalyseCmd, DateTime pLastestUpdatetime, string pTableName, string pExtraCondition) {
+        public QueryListenerModel(string pConnectionStr, string pQueryName, string pQueryType, string pObserveCmd, string pAnalyseCmd, DateTime pLastestUpdatetime, string pTableName, string pExtraCondition, string pDBName) {
             __connectionStr = pConnectionStr;
             __observeCmd = pObserveCmd;
             __analyseCmd = pAnalyseCmd;
@@ -42,6 +44,7 @@ namespace RollsMary.SignalR.Model {
             __lastValue = pLastestUpdatetime;
             __tableName = pTableName;
             __extraCondition = pExtraCondition;
+            __queryDBName = pDBName;
             __conn = new SqlConnection(__connectionStr);
             //Init(__connectionStr);
         }
@@ -110,7 +113,11 @@ namespace RollsMary.SignalR.Model {
                 if (LastValue == null || LastValue.ToString() == "" || ObserveCmd.ToUpper().Contains("EXEC"))
                     return "";
 
-                return Constants.ConstantString.CONDITION_UPDATE_DATE_STR;
+                if (__queryDBName == "SUNERP") {
+                    return Constants.ConstantString.SUNERPCONDITION_UPDATE_DATE_STR;
+                } else {
+                    return Constants.ConstantString.CONDITION_UPDATE_DATE_STR;
+                }
             }
         }
 
@@ -119,7 +126,11 @@ namespace RollsMary.SignalR.Model {
                 if (LastValue == null || LastValue.ToString() == "" || AnalyseCmd.ToUpper().Contains("EXEC"))
                     return "";
 
-                return Constants.ConstantString.CONDITION_UPDATE_DATE_STR;
+                if (__queryDBName == "SUNERP") {
+                    return Constants.ConstantString.SUNERPCONDITION_UPDATE_DATE_STR;
+                } else {
+                    return Constants.ConstantString.CONDITION_UPDATE_DATE_STR;
+                }
             }
         }
 
@@ -229,33 +240,64 @@ namespace RollsMary.SignalR.Model {
                         using (SqlDataReader _reader = _sqlAnalyseCmd.ExecuteReader()) {
                             _tbl.Load(_reader);
                             if (__queryType == QueryType.COUNT) {
-                                List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
-                                if (_dataList.Count() > 0) {
-                                    DataAnalyseCountModel _model = _tbl.DataTableToList<DataAnalyseCountModel>().OrderByDescending(od => od.wUpdDt).FirstOrDefault();
-                                    _model.wCount = _dataList.Count();
+                                if (__queryName == QueryName.SUNERP_TelebetTranFundInRequest) {
+                                    List<SUNERPDataAnalyseCountModel> _dataList = _tbl.DataTableToList<SUNERPDataAnalyseCountModel>();
+                                    if (_dataList.Count() > 0) {
+                                        SUNERPDataAnalyseCountModel _model = _tbl.DataTableToList<SUNERPDataAnalyseCountModel>().OrderByDescending(od => od.UpdDT).FirstOrDefault();
+                                        _model.RecCount = _dataList.Count();
 
-                                    var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
 
-                                    if (__queryName == QueryName.CompShift.ToString()) {
-                                        _context.Clients.Group(_model.wCompNo.ToString()).pushCompShiftCut(_model.wShiftDate, _model.wShift, _model.wUpdByName);
-                                    } else if (__queryName == QueryName.PlaceShift.ToString()) {
-                                        _context.Clients.Group(_model.wCompNo.ToString()).pushPlaceShiftCut(_model.wShiftDate, _model.wUpdByName);
-                                    } else if (__queryName == QueryName.QNData.ToString()) {
-                                        _context.Clients.Group("99999").pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
-                                    } else if (__queryName == QueryName.NewDeptNotification.ToString()) {
-                                        _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
-                                    } else if (__queryName == QueryName.CustTelB_ROLLING.ToString()) {
-                                        _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateTelebetCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
-                                    } else if (__queryName == QueryName.TelebetTranDtl.ToString()) {
-                                        _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateTelebetV2Count(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
-                                    } else {
-                                        _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
+                                        _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranFundInRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                                     }
+
+                                    DateTime _latestUpdateTime = Func.GetSUNERPLatestUpdateTime<DateTime>(TableName, __connectionStr);
+                                    Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
+                                    LastValue = _latestUpdateTime;
+                                } else if (__queryName == QueryName.SUNERP_TelebetTranList) {
+                                    List<SUNERPDataAnalyseCountModel> _dataList = _tbl.DataTableToList<SUNERPDataAnalyseCountModel>();
+                                    if (_dataList.Count() > 0) {
+                                        SUNERPDataAnalyseCountModel _model = _tbl.DataTableToList<SUNERPDataAnalyseCountModel>().OrderByDescending(od => od.UpdDT).FirstOrDefault();
+                                        _model.RecCount = _dataList.Count();
+
+                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+
+                                        _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranListCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                                    }
+
+                                    DateTime _latestUpdateTime = Func.GetSUNERPLatestUpdateTime<DateTime>(TableName, __connectionStr);
+                                    Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
+                                    LastValue = _latestUpdateTime;
+                                } else {
+                                    List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
+                                    if (_dataList.Count() > 0) {
+                                        DataAnalyseCountModel _model = _tbl.DataTableToList<DataAnalyseCountModel>().OrderByDescending(od => od.wUpdDt).FirstOrDefault();
+                                        _model.wCount = _dataList.Count();
+
+                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+
+                                        if (__queryName == QueryName.CompShift.ToString()) {
+                                            _context.Clients.Group(_model.wCompNo.ToString()).pushCompShiftCut(_model.wShiftDate, _model.wShift, _model.wUpdByName);
+                                        } else if (__queryName == QueryName.PlaceShift.ToString()) {
+                                            _context.Clients.Group(_model.wCompNo.ToString()).pushPlaceShiftCut(_model.wShiftDate, _model.wUpdByName);
+                                        } else if (__queryName == QueryName.QNData.ToString()) {
+                                            _context.Clients.Group("99999").pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
+                                        } else if (__queryName == QueryName.NewDeptNotification.ToString()) {
+                                            _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
+                                        } else if (__queryName == QueryName.CustTelB_ROLLING.ToString()) {
+                                            _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateTelebetCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
+                                        } else if (__queryName == QueryName.TelebetTranDtl.ToString()) {
+                                            _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateTelebetV2Count(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
+                                        } else {
+                                            _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
+                                        }
+                                    }
+
+                                    DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
+                                    Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
+                                    LastValue = _latestUpdateTime;
                                 }
 
-                                DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
-                                Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
-                                LastValue = _latestUpdateTime;
                                 //long _maxRowID = Func.GetMaxRowID<long>(TableName, __connectionStr);
                                 //Func.SetMaxRowID(__queryName, _maxRowID, __connectionStr);
                             } else if (__queryType == QueryType.CHANGE) {

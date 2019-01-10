@@ -288,7 +288,7 @@ namespace RollsMary.Store.ViewModel {
                             }
 
                             break;
-
+                        case "EasyBetWallet_V3": //2018-11-14 R#52752  SCM V3 
                         case "EasyBetWallet":
                             FinancialServiceType = ((FinancialCentreModel)ParamIn).wFinancialServiceType;
 
@@ -306,6 +306,7 @@ namespace RollsMary.Store.ViewModel {
                             break;
 
                         case "BPlay":
+                        case "SCMv3_BPlay":
                             IsShowBPlayChip_I = true;
                             //UcAgentVM.wAgentCodeIn = ((FinancialCentreModel)ParamIn).bAgentCodeIn;
                             FinancialServiceType = ((FinancialCentreModel)ParamIn).wFinancialServiceType;
@@ -330,8 +331,19 @@ namespace RollsMary.Store.ViewModel {
                             if (FinancialServiceType != "WITHDRAWAL") {
                                 __DisplayType = FinancialDisplayType.ALL; // Reset __DisplayType = ALL, 如果佢人手轉去提款時, 可以出晒所有單
                             }
+                            wTelebetTranDtlRowID = ((FinancialCentreModel)ParamIn).wTelebetTranDtlRowID;
                             break;
-
+                        case "SCMv3_APlay":
+                            FinancialServiceType = ((FinancialCentreModel)ParamIn).wFinancialServiceType;
+                            wTelebetTranDtlRowID = ((FinancialCentreModel)ParamIn).wTelebetTranDtlRowID;
+                            UcCustomerVM.wCustomerRID = ((FinancialCentreModel)ParamIn).wCustomerRID;
+                            UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                            UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+                            wRemark = ((FinancialCentreModel)ParamIn).wRemark;
+                            if (FinancialServiceType == "TRANSFER") {
+                                UcAgentVM_Transfer.wAgentCodeIn = ((FinancialCentreModel)ParamIn).wPropsChipAgentCodeIn;
+                            }
+                            break;
                     }
                 }
             }
@@ -517,6 +529,11 @@ namespace RollsMary.Store.ViewModel {
                 case "wAgentCodeIn":
                     if (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
                         Load_Data();
+
+                        //OP#24155, [UI] 新增客戶關閉下線暫存提示
+                        if (FinancialTranType == "CHIPI") {
+                            CheckAgentIsAllowChipInvoice(UcAgentVM.wAgentCodeIn);
+                        }
 
                         if (TransferAgent_Data.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).Any()) {
                             TransferAgent_Data.Remove(TransferAgent_Data.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).FirstOrDefault());
@@ -741,7 +758,8 @@ namespace RollsMary.Store.ViewModel {
                     } else {
                         if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
                             AmountLock = true;
-                            UcAmountVM.wAmount_Win = Math.Ceiling(UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1);
+                            //UcAmountVM.wAmount_Win = Math.Ceiling(UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1);
+                            UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
                             AmountLock = false;
                         } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
                             AmountLock = true;
@@ -905,6 +923,11 @@ namespace RollsMary.Store.ViewModel {
                 Reset_Detail_data();
 
                 FilterText = "";
+
+                //OP#24155, [UI] 新增客戶關閉下線暫存提示 及 提取贏錢提示
+                if (FinancialTranType == "CHIPI" && !string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
+                    CheckAgentIsAllowChipInvoice(UcAgentVM.wAgentCodeIn);
+                }
             }
         }
 
@@ -1878,7 +1901,9 @@ namespace RollsMary.Store.ViewModel {
 
                             decimal _transferAmt = 0;
                             if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2"
-                                || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "BPlay" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet" || ((FinancialCentreModel)ParamIn).bFlowCd == "IVR_Chip_transfer") {
+                                || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "BPlay"
+                                || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet_V3" //2018-11-14 R#52752  SCM V3 
+                                || ((FinancialCentreModel)ParamIn).bFlowCd == "IVR_Chip_transfer" || ((FinancialCentreModel)ParamIn).bFlowCd == "SCMv3_APlay" || ((FinancialCentreModel)ParamIn).bFlowCd == "SCMv3_BPlay") {
                                 _transferAmt = ((FinancialCentreModel)ParamIn).wAmount;
                             }
 
@@ -1898,7 +1923,9 @@ namespace RollsMary.Store.ViewModel {
                         UcAgentVM_Transfer.Reset();
                     }
                 }
-            } else if (((FinancialCentreModel)ParamIn).bFlowCd != "Telebet_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "TelebetB_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBet" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBetWallet" && ((FinancialCentreModel)ParamIn).bFlowCd != "IVR_Chip_transfer" && (((FinancialCentreModel)ParamIn).bFlowCd != "IVR_ChipB_Roll")) {
+            } else if (((FinancialCentreModel)ParamIn).bFlowCd != "Telebet_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "TelebetB_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBet"
+                && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBetWallet" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBetWallet_V3" && ((FinancialCentreModel)ParamIn).bFlowCd != "IVR_Chip_transfer" && (((FinancialCentreModel)ParamIn).bFlowCd != "IVR_ChipB_Roll")
+                && ((FinancialCentreModel)ParamIn).bFlowCd != "SCMv3_APlay") {
                 if (e.PropertyName == "wAgentCodeIn") {
                     UcAgentVM_Transfer.Reset();
                 }
@@ -2350,7 +2377,8 @@ namespace RollsMary.Store.ViewModel {
             //* 13. SCM, EasyBet 出碼貨幣同Amount 要一樣
             if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB"
              || ((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2"
-             || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet") {
+             || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet"
+             || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet_V3") {
                 if (AreaType == "O") {
                     if (UcAmountVM_To.wCurrCode != ((FinancialCentreModel)ParamIn).wCurrCode) {
                         ShowMessage(DialogType.Caution, Lang.global_msgInputCurrCodeError);
@@ -3965,6 +3993,29 @@ namespace RollsMary.Store.ViewModel {
                         pTCM.pTME = new TransferModelExtend();
                     }
                     pTCM.pTME.wTelebetWalletRowID = wTelebetWalletRowID;
+                } else if (((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet_V3") { //2018-11-14 R#52752  SCM V3 
+                    //賦值rowid 用於發送sms時取數
+                    if (pTCM.pTME == null) {
+                        pTCM.pTME = new TransferModelExtend();
+                    }
+                    pTCM.pTME.wTelebetWalletRowID = wTelebetWalletRowID;
+                } else if (((FinancialCentreModel)ParamIn).bFlowCd == "SCMv3_APlay") {
+                    if (pTCM.pTME == null) {
+                        pTCM.pTME = new TransferModelExtend();
+                    }
+                    pTCM.pTME.TelebetTranDtlRowID = wTelebetTranDtlRowID;
+                    pTCM.pTME.FlowCd = "SCMv3_APlay";
+                    pTCM.pTME.ActionType = ((FinancialCentreModel)ParamIn).bType;
+                } else if (((FinancialCentreModel)ParamIn).bFlowCd == "SCMv3_BPlay") {
+                    if (FinancialTranType == "CHIPB" || FinancialTranType == "CHIPI") {
+                        if (pTCM.pTME == null) {
+                            pTCM.pTME = new TransferModelExtend();
+                        }
+                        pTCM.pTME.FlowCd = "SCMv3_BPlay";
+                        pTCM.pTME.FinancialTranType = FinancialTranType;
+                        pTCM.pTME.BPlayRefRowID = _BPlayRefRowID;
+                        pTCM.pTME.BPlayRefNo = wBPlayRefNo;
+                    }
                 }
 
                 bool _RtnResult = Set_Transfer(ref pTCM, true);
@@ -4066,6 +4117,9 @@ namespace RollsMary.Store.ViewModel {
                             break;
                         case "EasyBetWallet":
                             UpdateTelebetAgentWalletTran(pTCM.pGUID);
+                            break;
+                        case "EasyBetWallet_V3"://2018-11-14 R#52752  SCM V3 
+                            UpdateTelebetWalletTran(pTCM.pGUID);
                             break;
                         //2018-07-31 OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wGuid)
                         /*IVR_Chip_WithDrawal
@@ -4454,8 +4508,12 @@ namespace RollsMary.Store.ViewModel {
             if (ParamIn is FinancialCentreModel && ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet") {
                 wSysRemark = string.Concat(wSysRemark, ((FinancialCentreModel)ParamIn).wExtendSysRemark);
             }
+            //2018-11-14 R#52752  SCM V3 
+            if (ParamIn is FinancialCentreModel && ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet_V3") {
+                wSysRemark = string.Concat(wSysRemark, ((FinancialCentreModel)ParamIn).wExtendSysRemark);
+            }
 
-            if (((FinancialCentreModel)ParamIn).bFlowCd == "BPlay") {
+            if (((FinancialCentreModel)ParamIn).bFlowCd == "BPlay" || ((FinancialCentreModel)ParamIn).bFlowCd == "SCMv3_BPlay") {
                 var _radioText = (((FinancialCentreModel)ParamIn).wRemark ?? "").Replace("<Ratio>", Lang.txtBPlayRatio);
 
                 wSysRemark = string.Concat(
@@ -5928,6 +5986,38 @@ namespace RollsMary.Store.ViewModel {
             }
         }
         /// <summary>
+        /// 2018-11-14 R#52752  SCM V3 
+        /// </summary>
+        /// <param name="pGuid"></param>
+        private async void UpdateTelebetWalletTran(string pGuid) {
+            //要更新SUNERP.dbo.TelebetWalletTran
+            GetTelebetWalletTranByRowIDRp _u = await __repository.GetTelebetWalletTranByRowID(new GetTelebetWalletTranByRowIDRt() { pRowID = wTelebetWalletRowID });
+            if (_u.wRecordCount > 0) {
+                _u.wLst.ToList().ForEach(r => {
+                    r.UUIDChipB = pGuid;
+                    r.SysStatus = "C";
+                    r.RecordState = "U";
+                });
+
+                SetProcessTelebetWalletTranRt _rt = new SetProcessTelebetWalletTranRt() {
+                    pData = _u.wLst,
+                    bActionType = 'U',
+                    bMainCompNo = LoginInfo.wCompMainNo,
+                    bCageCodeIn = LoginInfo.wCageCodeIn
+                };
+
+                SetProcessTelebetWalletTranRp _setTranDtlRp = await __repository.SetProcessTelebetWalletTran(_rt);
+                if (_setTranDtlRp.msg != "OK") {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _setTranDtlRp.msg);
+                } else {
+                    //sms 未處理
+                    // SendTelbetAgentWalletSMS(UcAgentVM.wAgentCodeIn, _u.wLst.Select(s => s.UUID).FirstOrDefault());
+                }
+
+            }
+
+        }
+        /// <summary>
         /// OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wGuid)
         /// </summary>
         /// <param name="pGuid"></param>
@@ -5956,6 +6046,30 @@ namespace RollsMary.Store.ViewModel {
                 ShowMessage(DialogType.Error, _u.msg);
             }
 
+        }
+
+        /// <summary>
+        /// OP#24155, [UI] 新增客戶關閉下線暫存提示 及 提取贏錢提示
+        /// </summary>
+        /// <param name="pAgentCodeIn"></param>
+        private async void CheckAgentIsAllowChipInvoice(string pAgentCodeIn) {
+            try {
+                GetAgentProfileOthers_ByAgentCodeInRt _rt = new GetAgentProfileOthers_ByAgentCodeInRt() { pAgentCodeIn = pAgentCodeIn };
+                GetAgentProfileOthers_ByAgentCodeInRp _u = await __repository.GetAgentProfileOthers_ByAgentCodeInAsync(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.wRecordCount > 0) {
+                        GetAgentProfileOthers_ByAgentCodeInResult _agentProfileOthersResult = _u.wLst.FirstOrDefault();
+                        if (_agentProfileOthersResult.AllowChipInvoice == "N") {
+                            //MessageBox.Show(Lang.global_msgInfoUpLvlNotAllowChipInvoice);
+                            ShowDialogMessage(Lang.global_msgInfoUpLvlNotAllowChipInvoice, DialogType.Warning);
+                        }
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, ex.Message);
+            }
         }
 
         #endregion

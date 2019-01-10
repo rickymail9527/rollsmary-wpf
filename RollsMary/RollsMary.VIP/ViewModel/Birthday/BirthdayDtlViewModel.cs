@@ -6,6 +6,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using RollsMary.VIP.Model;
 using RollsMary.VIP.Service;
 using RollsMary.VIP.VIPService;
 using System;
@@ -32,11 +33,16 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         /// <param name="pYear">生日年份</param>
         /// <param name="pIsLeapMonth">是否閏月生日</param>
         public BirthdayDtlViewModel(long pRowID, long pVIPPersonRid, int pYear, char pIsLeapMonth) : this() {
+            this.RefNo = $"B{pRowID}";
             this.RowID = pRowID;
             this.VIPPersonRid = pVIPPersonRid;
             this.Year = pYear;
             this.IsLeapMonth = pIsLeapMonth;
         }
+
+        // 編號
+        [JsonIgnore]
+        public string RefNo { get; }
 
         // eBirthday.RowID
         [JsonIgnore]
@@ -379,6 +385,11 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         private ObservableCollection<BirthdayGiftDtlViewModel> __birthdayGiftLst;
         public ObservableCollection<BirthdayGiftDtlViewModel> BirthdayGiftLst {
             get { return __birthdayGiftLst ?? (__birthdayGiftLst = new ObservableCollection<BirthdayGiftDtlViewModel>()); }
+        }
+
+        public IMChatModel __chatContext;
+        public IMChatModel ChatContext {
+            get { return __chatContext ?? (__chatContext = new IMChatModel()); }
         }
 
         public void OnLoaded() {

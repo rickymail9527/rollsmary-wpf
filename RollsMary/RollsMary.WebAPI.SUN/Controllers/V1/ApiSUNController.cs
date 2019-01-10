@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
 using RollsMary.Data.Infos.WebApi;
 using RollsMary.Share;
 using RollsMary.Share.Global;
@@ -20,6 +21,7 @@ using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
 using System.Web.Http.Results;
+using System.Xml.Linq;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiSUNController : ApiController {
@@ -1359,8 +1361,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         // R#24861 一熊戶口同步  取得tel和telCode  From  dbo.eUsrSMSTel eust WHERE eust.wSMSGrp IN('TEL_GRP_OTHERS', 'TEL_GRP_TEL')
                         tel_code = Share.Global.Func.GetStringRemoveLastStr(_m.wDialCode, ",") ?? "", //去掉Tel_cole后面的","號
                         tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? "",    //去掉Tel后面的","號
+                        bindingSunApp = Share.Global.Func.GetStringRemoveLastStr(_m.wSunBinding, ",") ?? "",
                         sms_language = Share.Global.Func.CountryCodeToLangCode(_m.wWrittenLang),
-                        status = _m.wStatus.ToString()
+                        status = _m.wStatus.ToString(),
+                        location = _m.wLocation,
+                        company_no = _m.wCompNo ?? 0,
+                        company_name = _m.wCompCName
 
                     }).ToList();
 
@@ -3971,12 +3977,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_resultLst != null) {
 
                     var createdDateTime = DateTime.Now;
-                    var _str = 
-                        _resultLst.wAgentCode + "|" + string.Empty + "|" + 
+                    var _str =
+                        _resultLst.wAgentCode + "|" + string.Empty + "|" +
                         _resultLst.wCName + "|" + string.Empty + "|" +
-                        _resultLst.wMemberCardNo + "|" + string.Empty + "|" + 
-                        createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" + 
-                        _rp.agent_codein + "|" + string.Empty + "|" + 
+                        _resultLst.wMemberCardNo + "|" + string.Empty + "|" +
+                        createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" +
+                        _rp.agent_codein + "|" + string.Empty + "|" +
                         _rp.device_id;
                     Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
                     _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
@@ -4041,7 +4047,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     //ImageConverter converter = new ImageConverter();
                     //_rtn = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
                     _rtn = "``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z";
-                    
+
                     int? _eCode = 0;
                     string _eMsg = "";
                     using (SUNDataContext _dc = new SUNDataContext(__cs)) {
@@ -4106,22 +4112,24 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //11.1   SetBindingSunAppTel (Apps後台解綁 / 綁定電話同步到系統)
         [HttpPost]
-        public RequestRtn SetBindingSunAppTel(string agent_codein, string binding_tel) {
+        public RequestRtn SetBindingSunAppTel(string pData/*string agent_codein, List<string> Lst*/) {
             RequestRtn _rtn = new RequestRtn();
             bool _isValid = true;
             try {
-
+                SUN_SetBindingSunAppTelRt _rp = JsonConvert.DeserializeObject<SUN_SetBindingSunAppTelRt>(pData);
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(_rp.agent_codein)) {
                     _rtn.wSuccess = false;
                     _rtn.wMsg += "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
                 if (_isValid) {
-                    binding_tel = binding_tel.Replace(" ", "");
+                    string _pXMLTelStr = Transform.ToXML<SUN_SunAppTelModel>(_rp.Lst).InnerXml;
+                    XElement pXML = null;
+                    pXML = XElement.Parse(_pXMLTelStr);
 
-                    List<SUN_SetBindingSunAppTelResult> _resultLst = _dc.SUN_SetBindingSunAppTel(agent_codein, binding_tel, ref __errNo, ref __errMsg).ToList();
+                    List<SUN_SetBindingSunAppTelResult> _resultLst = _dc.SUN_SetBindingSunAppTel(_rp.agent_codein, pXML, ref __errNo, ref __errMsg).ToList();
 
 
                     if (_resultLst == null) {

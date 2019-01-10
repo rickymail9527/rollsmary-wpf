@@ -176,13 +176,14 @@ namespace RollsMary.VIP.Helper {
 
         public static ReadOnlyCollection<Option> LoadBirthdayReportType() {
             return new ReadOnlyCollection<Option>(new[] {
-                new Option { Key = "BirthdayPersonRpt", Title = Lang.txtBirthdayPersonRpt },
+                new Option { Key = "BirthdayMDPersonRpt", Title = $"{Lang.txtBirthdayPersonRpt}（MD）" },
+                new Option { Key = "BirthdayVIPPersonRpt", Title = $"{Lang.txtBirthdayPersonRpt}（VIP）" },
                 new Option { Key = "BirthdayApprovalForMFMRpt", Title = $"{Lang.txtBirthdayApprovalRpt}（{Lang.txtMacau}）" },
                 new Option { Key = "BirthdayRefundForMFMRpt", Title = $"{Lang.txtBirthdayRefundRpt}（{Lang.txtMacau}）" },
                 new Option { Key = "BirthdayApprovalForMNLRpt", Title = $"{Lang.txtBirthdayApprovalRpt}（{Lang.txtManila}）" },
                 new Option { Key = "BirthdayRefundForMNLRpt", Title = $"{Lang.txtBirthdayRefundRpt}（{Lang.txtManila}）" },
                 new Option { Key = "BirthdayApprovalForMDRpt", Title = $"{Lang.txtBirthdayApprovalRpt}（{Lang.txtMDBirthdayRpt}）" },
-                });
+            });
         }
     }
 }

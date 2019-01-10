@@ -152,7 +152,7 @@ namespace RollsMary.Wcf.Services {
                 _rp.wGUID = _GUID;
 
                 // Special Handle for Easybet FundIn
-                EasyBetFundInProcess(_ErrCode, pRt.pTransferModelExtend, pRt.pTryRun, _GUID);
+                EasyBetFundInProcess(_rp, pRt, pRt.pTryRun, _GUID);
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
@@ -161,34 +161,72 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        private void EasyBetFundInProcess(int? pErrCode, TransferModelExtend pTransferModelExtend, char pTryRun, string pGUID) {
+        private void EasyBetFundInProcess(SetTransferCentreRp rp, SetTransferCentreRt pRt, char pTryRun, string pGUID) {
             string _msg = "";
             int? _ErrCode = 0;
             try {
                 // Special Handle for Easybet FundIn
-                if (pErrCode == 0 && pTransferModelExtend != null && pTryRun == 'N' && pGUID != "") {
+                if (rp.ErrCode == 0 && pRt.pTransferModelExtend != null && pTryRun == 'N' && pGUID != "") {
                     BaseInfo _info = new BaseInfo();
 
-                    long _telebetTranRowID = 0;
-                    _info.SetTelebetTranDtl_Base(pTransferModelExtend.wEasybetData.wTelebetTranDtlRowID, pGUID, ref _telebetTranRowID, ref _ErrCode, ref _msg);
+                    if (pRt.pTransferModelExtend.wEasybetData != null) {
+                        long _telebetTranRowID = 0;
+                        _info.SetTelebetTranDtl_Base(pRt.pTransferModelExtend.wEasybetData.wTelebetTranDtlRowID, pGUID, ref _telebetTranRowID, ref _ErrCode, ref _msg);
 
-                    if (_ErrCode == 0 && string.IsNullOrEmpty(_msg)) {
-                        List<GetTelebetTranLstResult> _lst = new List<GetTelebetTranLstResult>();
-                        _lst = _info.GetTelebetTranLst_Base(_telebetTranRowID, ref _msg);
-                        if (_lst.Any()) {
-                            _lst.FirstOrDefault().wSysStage = "202";
+                        if (_ErrCode == 0 && string.IsNullOrEmpty(_msg)) {
+                            List<GetTelebetTranLstResult> _lst = new List<GetTelebetTranLstResult>();
+                            _lst = _info.GetTelebetTranLst_Base(_telebetTranRowID, ref _msg);
+                            if (_lst.Any()) {
+                                _lst.FirstOrDefault().wSysStage = "202";
 
-                            _info.SetTelebetTran(_lst.FirstOrDefault(), ref _ErrCode, ref _msg);
+                                _info.SetTelebetTran(_lst.FirstOrDefault(), ref _ErrCode, ref _msg);
 
-                            SCMv2APIRespModel _v2RespModel = new SCMv2APIRespModel();
-                            _v2RespModel = _info.CallPreFundInComplete_EasyBet(pTransferModelExtend.wEasybetData.wTelebetTranDtlRowID, _lst.FirstOrDefault());
-                            if (_v2RespModel.errCd == 0) {
-                                _lst.FirstOrDefault().wSysStage = "203";
-                                _lst.FirstOrDefault().wSessionID = _v2RespModel.memberSessionId ?? 0;
+                                SCMv2APIRespModel _v2RespModel = new SCMv2APIRespModel();
+                                _v2RespModel = _info.CallPreFundInComplete_EasyBet(pRt.pTransferModelExtend.wEasybetData.wTelebetTranDtlRowID, _lst.FirstOrDefault());
+                                if (_v2RespModel.errCd == 0) {
+                                    _lst.FirstOrDefault().wSysStage = "203";
+                                    _lst.FirstOrDefault().wSessionID = _v2RespModel.memberSessionId ?? 0;
 
-                                _info.SetTelebetTranAndDtl(pTransferModelExtend.wEasybetData.wTelebetTranDtlRowID, _telebetTranRowID, _v2RespModel, _lst.FirstOrDefault(), ref _ErrCode, ref _msg);
+                                    _info.SetTelebetTranAndDtl(pRt.pTransferModelExtend.wEasybetData.wTelebetTranDtlRowID, _telebetTranRowID, _v2RespModel, _lst.FirstOrDefault(), ref _ErrCode, ref _msg);
 
+                                }
                             }
+                        }
+                    }
+
+                    if (pRt.pTransferModelExtend.FlowCd == "SCMv3_APlay") {
+                        var tranDtl = _info.GetTelebetTranDtlByRowID(pRt.pTransferModelExtend.TelebetTranDtlRowID, ref _msg).FirstOrDefault();
+                        if (tranDtl != null) {
+                            SetProcessTelebetTranDtlFundInRefRt rt = new SetProcessTelebetTranDtlFundInRefRt();
+                            rt.pLst = new List<TelebetTranDtlFundInRef>();
+                            rt.pLst.Add(new TelebetTranDtlFundInRef {
+                                TelebetTranDtlRID = pRt.pTransferModelExtend.TelebetTranDtlRowID,
+                                ActionType = pRt.pTransferModelExtend.ActionType,
+                                AdmissionID = tranDtl.AdmissionID,
+                                UUID = pGUID,
+                                RecordState = "I",
+                                UpdBy = pRt.pTransferModel.wUpdBy.Value,
+                                UpdDT = DateTime.Now
+                            });
+                            _info.SetProcessTelebetTranDtlFundInRef(rt, ref _ErrCode, ref _msg);
+                        }
+                    } else if (pRt.pTransferModelExtend.FlowCd == "SCMv3_BPlay") {
+                        if (pRt.pTransferModelExtend.FinancialTranType == "CHIPB" || pRt.pTransferModelExtend.FinancialTranType == "CHIPI") {
+                            List<ChipTranMappingDtl> _tmpBPlayMappingLst = new List<ChipTranMappingDtl>();
+                            foreach (var item in rp.wLst.Where(s => s.wIsInternalTran == 'N' && s.wPrtPage == 1)) {
+                                _tmpBPlayMappingLst.Add(new ChipTranMappingDtl() {
+                                    RowID = 0,
+                                    wChipTranRid = item.RowID ?? 0,
+                                    wType = pRt.pTransferModelExtend.FinancialTranType == "CHIPB" ? "BPLAY" : "BPLAY_B",
+                                    wRefRid = pRt.pTransferModelExtend.BPlayRefRowID,
+                                    wRefNo = pRt.pTransferModelExtend.BPlayRefNo,
+                                    RecordState = "I"
+                                });
+                            }
+                            SetChipTranMappingRt _chipMappingRt = new SetChipTranMappingRt();
+                            _chipMappingRt.pData = _tmpBPlayMappingLst;
+                            _chipMappingRt.bMainCompNo = pRt.pTransferModel.wCompNo;
+                            _info.SetChipTranMapping(_chipMappingRt, ref _ErrCode, ref _msg);
                         }
                     }
                 }
@@ -459,7 +497,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetIVRAuthPersonRp GetIVRAuthPerson(GetByAgentCodeIn_Base pRt) {
+        public GetIVRAuthPersonRp GetIVRAuthPerson(GetIVRAuthPersonRt pRt) {
             GetIVRAuthPersonRp _rp = new GetIVRAuthPersonRp();
             string _msg = String.Empty;
 
@@ -2944,5 +2982,39 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        #region "SUNERP"
+        public GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt) {
+            GetDocumentByCategoryDocTypeRp _rp = new GetDocumentByCategoryDocTypeRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetDocumentByCategoryDocType(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                // _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt) {
+            GetAgentProfileOthers_ByAgentCodeInRp _rp = new GetAgentProfileOthers_ByAgentCodeInRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetAgentProfileOthers_ByAgentCodeIn(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+        #endregion  "SUNERP"
     }
 }

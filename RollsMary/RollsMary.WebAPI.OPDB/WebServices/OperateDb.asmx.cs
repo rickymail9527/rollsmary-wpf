@@ -249,10 +249,16 @@ namespace RollsMary.WebAPI.OPDB.WebServices {
 
         [WebMethod]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<OPDB_GetValue_SetProcessTelebetTranPlayTypeInfoResult> OPDB_GetValue_SetProcessTelebetTranPlayTypeInfo(OPDB_GetValue_SetProcessTelebetTranPlayTypeInfoRt pRt, ref string pMsg) {
+            WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
+            List<OPDB_GetValue_SetProcessTelebetTranPlayTypeInfoResult> _rtnList = _webApiInfo.OPDB_GetValue_SetProcessTelebetTranPlayTypeInfo(pRt, ref pMsg);
+            return _rtnList;
+        }
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public void OPDB_SetOpTeleBetMonitoringTableInfo(OPDB_SetOpTeleBetMonitoringTableInfoRt pRt, ref string pMsg) {
             WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
             _webApiInfo.OPDB_SetOpTeleBetMonitoringTableInfo(pRt, ref pMsg);
         }
-
     }
 }

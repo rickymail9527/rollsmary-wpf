@@ -18,6 +18,7 @@ namespace RollsMary.Data.Infos.Core {
     public class CoreInfo {
         private string connectionString = Properties.Settings.Default.RollsMaryConnectionString;
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
+        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
 
         public string HealthCheck() {
             try {
@@ -335,50 +336,6 @@ namespace RollsMary.Data.Infos.Core {
                 throw new Exception(_ex.Message);
             }
         }
-
-        //public void SetPlaceShift(SetPlaceShiftRt pRt, ref string pMsg) {
-        //    try {
-        //        if (pRt != null) {
-        //            DateTime _endDateTime = DateTime.UtcNow.AddHours(8);
-        //            GetPlaceShiftResult _data = new GetPlaceShiftResult() {
-        //                wCageCodeIn = pRt.pCageCodeIn,
-        //                wCompNo = pRt.pCompNo,
-        //                wComplete = 0,
-        //                wDate = DateTime.UtcNow.AddHours(8).Date,
-        //                wEndDateTime = _endDateTime,
-        //                wUpdBy = pRt.pUpdBy,
-        //                wUpdDt = DateTime.UtcNow.AddHours(8)
-        //            };
-
-        //            string _msg = "";
-        //            List<GetPlaceShiftResult> _qLastShiftList = GetPlaceShiftList(new GetPlaceShiftListRt() { pCompNo = pRt.pCompNo }, ref _msg).Where(w => w.wCageCodeIn == pRt.pCageCodeIn && w.wComplete == 0).ToList();
-
-        //            if (_qLastShiftList.Count() > 0) {
-        //                GetPlaceShiftResult _lastShift = _qLastShiftList.OrderByDescending(q => q.RowID).FirstOrDefault();
-        //                _lastShift.wComplete = 1;
-        //                _data.wDate = _lastShift.wDate.AddDays(1).Date;
-        //            } else {
-        //                //eCompShift _compShift = GetPlaceShiftList(new GetPlaceShiftListRt() {
-        //                //    ObjectContext.eCompShift.Where(q => q.wCageCodeIn == pCageCodeIn && q.wComplete == 0 && q.wLineGrp == "").FirstOrDefault();
-        //                //_data.wDate = _compShift.wDate ?? DateTime.UtcNow.AddHours(8).Date;
-        //            }
-
-        //            //  InsertEPlaceShift(_data);
-
-        //            //string _xmlStr = XmlUtils.Serialize<List<GetPlaceShiftResult>>(pRt.wRoleProgLst, "RoleProg");
-        //            //XElement _xmlLst = XElement.Parse(_xmlStr);
-        //            //using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
-        //            //    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-        //            //    _rtn = _dc.SetPlaceShift(_xmlStr,);
-        //            //}
-        //        }
-        //        //return _rtn;
-        //    } catch (System.Exception _ex) {
-        //        pMsg = _ex.Message;
-        //        AcsUtils.WriteEvtLog("CoreInfo.SetPlaceShift", _ex);
-        //        throw new Exception(_ex.Message);
-        //    }
-        //}
 
         public List<GetCompShift_ByCompNoResult> GetCompShift_ByCompNoList(GetCompShift_ByCompNoRt pRt, ref string pMsg) {
             List<GetCompShift_ByCompNoResult> _rtnList = null;
@@ -1120,6 +1077,36 @@ namespace RollsMary.Data.Infos.Core {
                 throw new Exception(_ex.Message);
             }
             return _rtn;
+        }
+
+        public List<DataContext.SUNERP.CoreContext.GetTelebetTranFundInRequestCountResult> GetTelebetTranFundInRequestCount(GetTelebetTranFundInRequestCountRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.CoreContext.GetTelebetTranFundInRequestCountResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetTelebetTranFundInRequestCount(pRt.pCompNo, pRt.pCageCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTelebetTranFundInRequestCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.CoreContext.GetTelebetTranListCountResult> GetTelebetTranListCount(GetTelebetTranListCountRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.CoreContext.GetTelebetTranListCountResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetTelebetTranListCount(pRt.pCompNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTelebetTranListCount", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
 
 
