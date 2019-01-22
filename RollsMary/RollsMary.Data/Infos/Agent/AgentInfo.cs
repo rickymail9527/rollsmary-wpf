@@ -275,7 +275,8 @@ namespace RollsMary.Data.Infos.Agent {
             List<GetCustWinLossTranListResult> _rtnList = new List<GetCustWinLossTranListResult>();
 
             try {
-                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
                     _rtnList = _dc.GetCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pPlayType, pChipType, pSort, pPageSize, pPageNum, ref pMsg).ToList();
                 }
             } catch (Exception _ex) {
@@ -1213,7 +1214,7 @@ namespace RollsMary.Data.Infos.Agent {
         public List<GetCustomer_UserControlResult> GetCustomer_UserControl(GetCustomerUC_AgentRt pRt, ref string pMsg) {
             List<GetCustomer_UserControlResult> _rtnList = null;
             try {
-                using (AgentDataContext _dc = new AgentDataContext()) {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
                     _rtnList = _dc.GetCustomer_UserControl(pRt.pAgentCodeIn, pRt.pGroup, pRt.pRollTranNo).ToList();
                 }
                 pMsg = "OK";
@@ -4417,6 +4418,20 @@ namespace RollsMary.Data.Infos.Agent {
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetCustWinLossTranLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+
+        public List<GetCustWinLossTranEditLogResult> GetCustWinLossTranEditLog(GetCustWinLossTranEditLogRt pRt) {
+            List<GetCustWinLossTranEditLogResult> _result = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _result = _dc.GetCustWinLossTranEditLog(pRt.pCustWinLossTranRID).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetCustWinLossTranEditLog", _ex);
                 throw new Exception(_ex.Message);
             }
             return _result;

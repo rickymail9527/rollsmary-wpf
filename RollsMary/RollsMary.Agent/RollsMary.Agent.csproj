@@ -1207,6 +1207,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetCustomer_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetCustWinLossTranEditLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetCustWinLossTranListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
