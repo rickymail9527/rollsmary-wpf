@@ -28,7 +28,6 @@ namespace RollsMary.Data.Infos.Agent {
         private string connectionString_CreditSummary = RollsMary.Data.Properties.Settings.Default.RollsMaryCreditSummaryConnectionString;
         private string SUNERPconnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
-        private string connectionString_sunerp = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
 
 
 
@@ -3873,7 +3872,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 List<SUNCRM_GetAgentLastActivityResult> _rtnList = new List<SUNCRM_GetAgentLastActivityResult>();
 
-                using (AgentDataContext _dc = new AgentDataContext(connectionString_sunerp)) {
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.SUNCRM_GetAgentLastActivity(pRt.pAgentCodeIn).ToList();
 
