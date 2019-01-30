@@ -764,6 +764,7 @@ namespace RollsMary.BPlay.ViewModel {
                     break;
                 case "wCommRate":
                 case "wDrinkRate":
+                case "wRewardCommRate":
                     if (!_afterCommRateInit) {
                         SetCommRateHistory(false);
                     }
@@ -1564,7 +1565,9 @@ namespace RollsMary.BPlay.ViewModel {
                         //2017-02-03 偷食拎月結佣金 
                         BPlayTranDtlData.wCommRate = _u.wLst.FirstOrDefault().wCommRate;
                         BPlayTranDtlData.wDrinkRate = _u.wLst.FirstOrDefault().wConsumeRate;
+                        BPlayTranDtlData.wRewardCommRate = _u.wLst.FirstOrDefault().wRewardCommRate;
                     } else {
+                        
                         //偷食...食津變佣金
                         if (BPlayTranDtlData.wIsSecretPlay == 'Y') {
                             BPlayTranDtlData.wCommRate = _u.wLst.FirstOrDefault().wCommRate + _u.wLst.FirstOrDefault().wConsumeRate;
@@ -1573,6 +1576,7 @@ namespace RollsMary.BPlay.ViewModel {
                             BPlayTranDtlData.wCommRate = _u.wLst.FirstOrDefault().wCommRate;
                             BPlayTranDtlData.wDrinkRate = _u.wLst.FirstOrDefault().wConsumeRate;
                         }
+                        BPlayTranDtlData.wRewardCommRate = _u.wLst.FirstOrDefault().wRewardCommRate;
                     }
 
 
@@ -1584,6 +1588,7 @@ namespace RollsMary.BPlay.ViewModel {
                 } else {
                     BPlayTranDtlData.wCommRate = 0;
                     BPlayTranDtlData.wDrinkRate = 0;
+                    BPlayTranDtlData.wRewardCommRate = 0;
 
                     BPlayTranDtlData.wForeignType = 'N';
                     BPlayTranDtlData.wForeignCommRate = 0;
@@ -1834,7 +1839,9 @@ namespace RollsMary.BPlay.ViewModel {
                 if (CommRateHistory == null || string.IsNullOrEmpty(pRefNo))
                     return;
 
-                if (CommRateHistory.wCommRateFrom == CommRateHistory.wCommRateTo && CommRateHistory.wDrinkRateFrom == CommRateHistory.wDrinkRateTo)
+                if (CommRateHistory.wCommRateFrom == CommRateHistory.wCommRateTo 
+                    && CommRateHistory.wDrinkRateFrom == CommRateHistory.wDrinkRateTo 
+                    && CommRateHistory.wRewardCommRateFrom == CommRateHistory.wRewardCommRateTo)
                     return;
 
                 CommRateHistory.RowID = 0;
@@ -1863,9 +1870,12 @@ namespace RollsMary.BPlay.ViewModel {
                 CommRateHistory.wCommRateTo = BPlayTranDtlData.wCommRate;
                 CommRateHistory.wDrinkRateFrom = BPlayTranDtlData.wDrinkRate;
                 CommRateHistory.wDrinkRateTo = BPlayTranDtlData.wDrinkRate;
+                CommRateHistory.wRewardCommRateFrom = BPlayTranDtlData.wRewardCommRate;
+                CommRateHistory.wRewardCommRateTo = BPlayTranDtlData.wRewardCommRate;
             } else {
                 CommRateHistory.wCommRateTo = BPlayTranDtlData.wCommRate;
                 CommRateHistory.wDrinkRateTo = BPlayTranDtlData.wDrinkRate;
+                CommRateHistory.wRewardCommRateTo = BPlayTranDtlData.wRewardCommRate;
             }
         }
 
@@ -2094,6 +2104,7 @@ namespace RollsMary.BPlay.ViewModel {
                 ,"wCommRate"
                 ,"wDrinkRate"
                 ,"BtnRatio_Add"
+                ,"wRewardCommRate"
 
                 //水錢
                 ,"InOut_Del"
@@ -2174,6 +2185,7 @@ namespace RollsMary.BPlay.ViewModel {
                 ,"wCommRate"
                 ,"wDrinkRate"
                 ,"BtnRatio_Add"
+                ,"wRewardCommRate"
 
                 //水錢
                 ,"InOut_Del"
@@ -2450,6 +2462,7 @@ namespace RollsMary.BPlay.ViewModel {
                 ,"wCommRate"
                 ,"wDrinkRate"
                 ,"BtnRatio_Add"
+                ,"wRewardCommRate"
 
                 //水錢
                 ,"InOut_Del"
@@ -2535,6 +2548,7 @@ namespace RollsMary.BPlay.ViewModel {
                 ,"wCommRate"
                 ,"wDrinkRate"
                 ,"BtnRatio_Add"
+                ,"wRewardCommRate"
 
                 //水錢
                 ,"InOut_Del"

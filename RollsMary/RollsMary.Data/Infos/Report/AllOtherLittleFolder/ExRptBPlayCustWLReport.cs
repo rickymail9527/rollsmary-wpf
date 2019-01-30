@@ -132,36 +132,40 @@ namespace RollsMary.Data.Infos.Report {
                             }
 
                             _ws.Cells["T" + _rowNumStr].Value = (item.wCommissionIn == 0) ? 0 : item.wCommissionIn / _sBase;
-                            _ws.Cells["U" + _rowNumStr].Value = item.wRatio;
-                            _ws.Cells["V" + _rowNumStr].Value = item.wShareRatio;
+
+                            _ws.Cells["U" + _rowNumStr].Value = item.wRewardCommRate;
+                            _ws.Cells["V" + _rowNumStr].Value = item.wRewardComm / _sBase;
+
+                            _ws.Cells["W" + _rowNumStr].Value = item.wRatio;
+                            _ws.Cells["X" + _rowNumStr].Value = item.wShareRatio;
 
                             if (item.wAgentCodeIn != item.wBPlayAgentCodeIn) {
-                                _ws.Cells["W" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : (item.wCapitalRealWinLoss_Comp + item.wCommission) / _sBase;
+                                _ws.Cells["Y" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : (item.wCapitalRealWinLoss_Comp + item.wCommission) / _sBase;
                             } else {
-                                _ws.Cells["W" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : (item.wCapitalRealWinLoss_Comp - item.wCommission) / _sBase;
+                                _ws.Cells["Y" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : (item.wCapitalRealWinLoss_Comp - item.wCommission) / _sBase;
                             }
 
-                            _ws.Cells["X" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : item.wCapitalRealWinLoss_Comp / _sBase;
+                            _ws.Cells["Z" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : item.wCapitalRealWinLoss_Comp / _sBase;
 
-                            _ws.Cells["Y" + _rowNumStr].Value = item.wSettleCurrCode;
-                            _ws.Cells["Z" + _rowNumStr].Value = item.wSettleFxRate;
+                            _ws.Cells["AA" + _rowNumStr].Value = item.wSettleCurrCode;
+                            _ws.Cells["AB" + _rowNumStr].Value = item.wSettleFxRate;
 
                             if (item.wAgentCodeIn != item.wBPlayAgentCodeIn) {
-                                _ws.Cells["AA" + _rowNumStr].Value = (item.wSettleRealWinLoss_Comp == 0) ? 0 : (item.wSettleRealWinLoss_Comp + item.wSettleCommission) / _sBase;
+                                _ws.Cells["AC" + _rowNumStr].Value = (item.wSettleRealWinLoss_Comp == 0) ? 0 : (item.wSettleRealWinLoss_Comp + item.wSettleCommission) / _sBase;
                             } else {
-                                _ws.Cells["AA" + _rowNumStr].Value = (item.wSettleRealWinLoss_Comp == 0) ? 0 : (item.wSettleRealWinLoss_Comp - item.wSettleCommission) / _sBase;
+                                _ws.Cells["AC" + _rowNumStr].Value = (item.wSettleRealWinLoss_Comp == 0) ? 0 : (item.wSettleRealWinLoss_Comp - item.wSettleCommission) / _sBase;
                             }
 
-                            _ws.Cells["AB" + _rowNumStr].Value = (item.wSettleRealWinLoss_Comp == 0) ? 0 : item.wSettleRealWinLoss_Comp / _sBase;
+                            _ws.Cells["AD" + _rowNumStr].Value = (item.wSettleRealWinLoss_Comp == 0) ? 0 : item.wSettleRealWinLoss_Comp / _sBase;
                             if (pShowType == "S") {
-                                _ws.Cells["AC" + _rowNumStr].Value = item.wDiffAmt / _sBase;
+                                _ws.Cells["AE" + _rowNumStr].Value = item.wDiffAmt / _sBase;
                             }
-                            _ws.Cells["AD" + _rowNumStr].Value = item.wRemark ?? "";
+                            _ws.Cells["AF" + _rowNumStr].Value = item.wRemark ?? "";
                             if (!string.IsNullOrWhiteSpace(item.wExchangeStatus)) {
-                                _ws.Cells["AE" + _rowNumStr].Value = item.wExchangeStatus;
+                                _ws.Cells["AG" + _rowNumStr].Value = item.wExchangeStatus;
                             }
 
-                            _ws.Cells["AF" + _rowNumStr].Value = item.wRollTranYearMth;
+                            _ws.Cells["AH" + _rowNumStr].Value = item.wRollTranYearMth;
                         } else if (item.wRptType == 'S') { //SubTotal
                             foreach (var charV in "KLMNOPQRSTUVWXYZ") {
                                 _ws.Cells[charV + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -179,6 +183,10 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["AE" + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Double);
                             _ws.Cells["AF" + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                             _ws.Cells["AF" + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Double);
+                            _ws.Cells["AG" + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells["AG" + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Double);
+                            _ws.Cells["AH" + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells["AH" + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Double);
 
 
                             _ws.Cells.GetSubrange("H" + _rowNum.ToString(), "L" + _rowNum.ToString()).Merged = true;
@@ -195,17 +203,17 @@ namespace RollsMary.Data.Infos.Report {
 
                             _ws.Cells["S" + _rowNumStr].Value = (item.wCommission == 0) ? 0 : item.wCommission / _sBase;
                             if (pShowCompWinLoss == "Y") {
-                                _ws.Cells["W" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : (decimal)item.wCapitalRealWinLoss_Comp / _sBase;
-                                _ws.Cells["X" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : (decimal)(item.wCapitalRealWinLoss_Comp - item.wCommission) / _sBase;
-                                _ws.Cells["AA" + _rowNumStr].Value = (item.wSettleRealWinLoss_Comp == 0) ? 0 : (decimal)item.wSettleRealWinLoss_Comp / _sBase;
+                                _ws.Cells["Z" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : (decimal)item.wCapitalRealWinLoss_Comp / _sBase;
+                                _ws.Cells["AA" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : (decimal)(item.wCapitalRealWinLoss_Comp - item.wCommission) / _sBase;
+                                _ws.Cells["AD" + _rowNumStr].Value = (item.wSettleRealWinLoss_Comp == 0) ? 0 : (decimal)item.wSettleRealWinLoss_Comp / _sBase;
                             }
                         } else if (item.wRptType == 'Z') { //GrandTotal
                             _rowNumStr = _rowNum.ToString();
                             foreach (var charV in borderCells) {
                                 _ws.Cells[charV + _rowNumStr].Style.FillPattern.SetSolid(Color.LightGreen);
                             }
-                            _ws.Cells["AA" + _rowNumStr].Style.FillPattern.SetSolid(Color.LightGreen);
-                            _ws.Cells["AB" + _rowNumStr].Style.FillPattern.SetSolid(Color.LightGreen);
+                            _ws.Cells["AD" + _rowNumStr].Style.FillPattern.SetSolid(Color.LightGreen);
+                            _ws.Cells["AE" + _rowNumStr].Style.FillPattern.SetSolid(Color.LightGreen);
 
                             _ws.Cells["L" + _rowNumStr].Value = Lang.All + Lang.txtSum + ":";
 
@@ -226,9 +234,9 @@ namespace RollsMary.Data.Infos.Report {
 
 
                             if (pShowCompWinLoss == "Y") {
-                                _ws.Cells["W" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : (decimal)item.wCapitalRealWinLoss_Comp / _sBase;
-                                _ws.Cells["X" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : (decimal)(item.wCapitalRealWinLoss_Comp - item.wCommission) / _sBase;
-                                _ws.Cells["AA" + _rowNumStr].Value = (item.wSettleRealWinLoss_Comp == 0) ? 0 : (decimal)item.wSettleRealWinLoss_Comp / _sBase;
+                                _ws.Cells["Z" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : (decimal)item.wCapitalRealWinLoss_Comp / _sBase;
+                                _ws.Cells["AA" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : (decimal)(item.wCapitalRealWinLoss_Comp - item.wCommission) / _sBase;
+                                _ws.Cells["AD" + _rowNumStr].Value = (item.wSettleRealWinLoss_Comp == 0) ? 0 : (decimal)item.wSettleRealWinLoss_Comp / _sBase;
                             }
                         }
                         _ws.Cells["I" + _rowNumStr].Style.NumberFormat = _ws.Cells["K" + _rowNumStr].Style.NumberFormat = _ws.Cells["L" + _rowNumStr].Style.NumberFormat =
@@ -236,7 +244,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["P" + _rowNumStr].Style.NumberFormat = _ws.Cells["Q" + _rowNumStr].Style.NumberFormat = _ws.Cells["R" + _rowNumStr].Style.NumberFormat =
                         _ws.Cells["S" + _rowNumStr].Style.NumberFormat = _ws.Cells["T" + _rowNumStr].Style.NumberFormat = _ws.Cells["U" + _rowNumStr].Style.NumberFormat =
                         _ws.Cells["V" + _rowNumStr].Style.NumberFormat = _ws.Cells["W" + _rowNumStr].Style.NumberFormat = _ws.Cells["Z" + _rowNumStr].Style.NumberFormat =
-                        _ws.Cells["AA" + _rowNumStr].Style.NumberFormat =
+                        _ws.Cells["AA" + _rowNumStr].Style.NumberFormat = _ws.Cells["AB" + _rowNumStr].Style.NumberFormat = _ws.Cells["AC" + _rowNumStr].Style.NumberFormat =
                         "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
                         _rowNum++;
                         if (item.wRptType == 'S') _rowNum++;
