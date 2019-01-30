@@ -1,0 +1,10 @@
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
+
+namespace RollsMary.Data.RequestModels.Store {
+    [DataContract]
+    public class SCMv3EasyBetApprovalFundInCompleteRt : BaseRt {
+        [DataMember]
+        public long pTelebetTranDtlRowID { get; set; }
+    }
+}

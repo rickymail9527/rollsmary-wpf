@@ -1,0 +1,93 @@
+﻿<local:BaseCore x:Class="RollsMary.Marker.View.CreditLstView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+             xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+             xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+             xmlns:vm="clr-namespace:RollsMary.Marker.ViewModel"
+             mc:Ignorable="d"
+             d:DesignHeight="500" d:DesignWidth="800">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+        <uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"/>
+        <AdornerDecorator>
+            <b:ListViewEx x:Name="dgCredit" ItemsSource="{Binding AgentCreditList}"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                              VerticalAlignment="Stretch">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn >
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Margin="3" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                        <Button x:Name="btnEdit" Content="{x:Static lang:Lang.global_btnEdit}" ToolTipService.ToolTip="{x:Static lang:Lang.global_btnEdit}" 
+                                                        Command="{Binding DataContext.EditGrid,RelativeSource={RelativeSource AncestorType=ListView}}" 
+                                                        CommandParameter="{Binding}"
+                                                        Style="{StaticResource ButtonStyle_ListView_Edit}">
+                                        </Button>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.wAgentCode}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" Margin="3" VerticalAlignment="Center">
+                                            <Button x:Name="btnAgentInfoLite" Content="{Binding wAgentCode_Display}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>-->
+                        <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wCName}"/>
+
+                        <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTranStatusLst.Options}}"
+                                                Header="{x:Static lang:Lang.wStatus}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
+                                                Header="{x:Static lang:Lang.wCurrCode}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                Header="{x:Static lang:Lang.wCreditAmt}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wURemark, ConverterParameter={x:Static opt:CreditTranURemarkLst.Options}, Converter={StaticResource OptionConverter}}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wCreditCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                Header="{x:Static lang:Lang.wCreditCapitalAmt}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                Header="{x:Static lang:Lang.wCapitalAmt}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wMthInterestAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                Header="{x:Static lang:Lang.wMthInterestAmt}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wForeignCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                Header="{x:Static lang:Lang.wForeignCapitalAmt}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wMasterCasinoCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                Header="{x:Static lang:Lang.wMasterCasinoCreditAmt}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                Header="{x:Static lang:Lang.wTotalAmount10k}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wCashLoanAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                Header="{x:Static lang:Lang.wCashLoanAmt}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wCreditAmtYellow, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                Header="{x:Static lang:Lang.txtShowYellowCredit}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wCreditAmtForeign, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                Header="{x:Static lang:Lang.txtShowForeignCredit}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wIOUContractNo}" Header="{x:Static lang:Lang.txtIOUContractNo}"/>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wUserCName}" Header="{x:Static lang:Lang.wUpdBy}"/>
+
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
+    </DockPanel>
+
+</local:BaseCore>

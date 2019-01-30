@@ -1,0 +1,91 @@
+{
+	"variables": [],
+	"info": {
+		"name": "CRMDB",
+		"_postman_id": "8d3bc4ec-9a4a-f16c-2fc8-de62b08bcaef",
+		"description": "",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1.0 GetAgentInfo",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.CRMDB/api_for_CRMBar/v1/GetAgentInfo",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"AgentCodeIn\":\"123456\"\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "2.0 GetAgentRelatedAccount",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.CRMDB/ApiCRMDB/v1/GetAgentRelatedAccount",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"AgentCodeIn\":\"123456\"\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "3.0 GetAgentTreeView",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.CRMDB/ApiCRMDB/v1/GetAgentTreeView",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"AgentCodeIn\":\"123456\"\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "4.0 GetAgentHSCheckIn",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.CRMDB/v1/GetAgentHSCheckIn",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"AgentCodeIn\":\"123456\",\r\n    \"Period\":\"1\",\r\n    \"NumberOfMonths\":\"1\",\r\n    \"CompNo\":\"12345\"\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		}
+	]
+}

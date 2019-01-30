@@ -1,0 +1,19 @@
+﻿using RollsMary.Share.Models;
+using System;
+using System.Runtime.Serialization;
+
+namespace RollsMary.Data.RequestModels.Agent {
+    [DataContract]
+    public class GetAgentContractLstRt : BaseRt {
+        [DataMember]
+        public string pAgentCodeIn { get; set; }
+        [DataMember]
+        public char? pStatus { get; set; }
+        [DataMember]
+        public string pLangCd { get; set; }
+        [DataMember]
+        public int? pPageNum { get; set; }
+        [DataMember]
+        public int? pPageSize { get; set; }
+    }
+}

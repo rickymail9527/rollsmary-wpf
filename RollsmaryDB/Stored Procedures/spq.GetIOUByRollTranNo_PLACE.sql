@@ -1,0 +1,50 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [spq].[GetIOUByRollTranNo_PLACE] (@pRollTranNo VARCHAR(30))
+	WITH RECOMPILE
+AS
+BEGIN
+	SET NOCOUNT ON;
+
+	WITH cteAllRollTranDtl AS
+	(
+		Select RowID, wTranNo, wIOURefNo from arch.vwRollTranDtl WITH (nolock)
+		UNION ALL
+		Select RowID, wTranNo, wIOURefNo from dbo.eRollTranDtl WITH (nolock)
+	), cteAllIOUTran AS (
+	     SELECT
+		    wRefNo, wDate, wShift, wCurDateTime, wCurrCode, wAmount, wTotSetAmt, wUpdBy, wTranType
+	     FROM dbo.eIOUTran AS eit
+	     UNION ALL
+	     SELECT
+		    wRefNo, wDate, wShift, wCurDateTime, wCurrCode, wAmount, wTotSetAmt, wUpdBy, wTranType
+	     FROM arch.vwIOUTran AS vit
+	), cteIOURefNoLst
+	AS (
+		SELECT ertd.wIOURefNo
+		FROM cteAllRollTranDtl ertd WITH (nolock)
+		WHERE ertd.wTranNo = @pRollTranNo
+		GROUP BY ertd.wIOURefNo
+		)
+	SELECT ROW_NUMBER() OVER (
+			ORDER BY ei.wRefNo
+			) AS wSeqRID,
+		ei.wRefNo,
+		ei.wDate,
+		ei.wShift,
+		ei.wCurDateTime,
+		ei.wCurrCode,
+		ei.wAmount,
+		ei.wTotSetAmt,
+		ISNULL(ei.wAmount, 0) - ISNULL(ei.wTotSetAmt, 0) AS wOutstandingAmt,
+		ei.wUpdBy
+	FROM cteAllIOUTran ei
+	INNER JOIN cteIOURefNoLst cinl
+		ON ei.wRefNo = cinl.wIOURefNo
+	WHERE ei.wTranType LIKE '%O'
+END
+
+
+GO
