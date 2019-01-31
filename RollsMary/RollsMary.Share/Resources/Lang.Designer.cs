@@ -66515,6 +66515,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to MD MARKER 明細報表(營運).
+        /// </summary>
+        public static string typeKPIMDMARKERDTLRPT_OP_Report {
+            get {
+                return ResourceManager.GetString("typeKPIMDMARKERDTLRPT_OP_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to MD MARKER 明細報表.
         /// </summary>
         public static string typeKPIMDMARKERDTLRPT_Report {

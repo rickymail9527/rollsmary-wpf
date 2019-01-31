@@ -30219,4 +30219,7 @@
   <data name="txtLineGrpType" xml:space="preserve">
     <value>外圍</value>
   </data>
+  <data name="typeKPIMDMARKERDTLRPT_OP_Report" xml:space="preserve">
+    <value>MD MARKER 明細報表(營運)</value>
+  </data>
 </root>
