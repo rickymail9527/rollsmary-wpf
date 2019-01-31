@@ -2172,6 +2172,18 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
+        public List<GetRptMDV4WinLossMthDtlResult> GetRptMDV4WinLossMthDtl(string pAgentCodeIn, string pShowSubLevel, string pLocation) {
+            try {
+                List<GetRptMDV4WinLossMthDtlResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetRptMDV4WinLossMthDtl(pAgentCodeIn, pShowSubLevel, pLocation).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetRptMDV4EAgentMDCompInfoResult> GetRptMDV4EAgentMDCompInfo(string pAgentCodeIn) {
             List<GetRptMDV4EAgentMDCompInfoResult> _rtnList = new List<GetRptMDV4EAgentMDCompInfoResult>();
             try {
