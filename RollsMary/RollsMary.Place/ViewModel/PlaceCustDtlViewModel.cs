@@ -1478,7 +1478,8 @@ namespace RollsMary.Place.ViewModel {
                     if (CustWinLossData.wSeatID != null)
                         SeatID = CustWinLossData.wSeatID.ToString();
 
-                    if ((CustWinLossData.wAdmissionID ?? 0) == 0) {
+                    //SUNERP.dbo.TelebetCompSet有ZoneCd才需要獲取入場編號
+                    if ((CustWinLossData.wAdmissionID ?? 0) == 0 && !string.IsNullOrEmpty(CustWinLossData.wZoneCD)) {
                         IsEnableCreateLiveGameAdmission = true;
                     }
 

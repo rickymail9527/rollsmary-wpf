@@ -21695,6 +21695,9 @@ namespace RollsMary.Place.PlaceService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wWinLossHKDField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wZoneCDField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -23014,6 +23017,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wWinLossHKDField.Equals(value) != true)) {
                     this.wWinLossHKDField = value;
                     this.RaisePropertyChanged("wWinLossHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wZoneCD {
+            get {
+                return this.wZoneCDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wZoneCDField, value) != true)) {
+                    this.wZoneCDField = value;
+                    this.RaisePropertyChanged("wZoneCD");
                 }
             }
         }
