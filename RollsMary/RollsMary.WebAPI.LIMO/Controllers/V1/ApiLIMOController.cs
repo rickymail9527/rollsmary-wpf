@@ -169,8 +169,9 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                                 MarketLevelType = _item.MarketLevelType,
                                 StopExp = _item.StopExp.ToString(),
                                 PhoneNo = _item.PhoneNo,
-                                Status = _item.Status.ToString(),
-                                UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat),
+                                Status = _item.Status.ToString(), 
+                                //2019-01-31 因有OP#24942, OP#25336  bug， 爲避免出錯，時間加上毫秒 __dtFormat --> __dtFormat_detail
+                                UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat_detail),
                                 AccountType = _item.wAccountType,
                                 IsNewAccount = (System.DateTime.UtcNow.AddHours(8).Subtract((DateTime)_item.wCreateDate).Days < 15) ? "Y" : "N",
                                 AuthType = _item.wType,
@@ -294,7 +295,8 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                                 StopExp = _item.StopExp.ToString(),
                                 PhoneNo = _item.PhoneNo,
                                 Status = _item.Status.ToString(),
-                                UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat),
+                                //2019-01-31 因有OP#24942, OP#25336  bug， 爲避免出錯，時間加上毫秒 __dtFormat --> __dtFormat_detail
+                                UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat_detail),
                                 AccountType = _item.wAccountType,
                                 IsNewAccount = (System.DateTime.UtcNow.AddHours(8).Subtract((DateTime)_item.wCreateDate).Days < 15) ? "Y" : "N",
                                 AuthType = _item.wType,
@@ -402,7 +404,9 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                                     Date = ((DateTime)_item.wDate).ToString(__dFormat),
                                     RollHeadCount = _item.wRollHeadCnt ?? 0,
                                     HKDRolling = _item.wHKDRolling,
-                                    UpdDatetime = ((DateTime)_item.wUpdDatetime).ToString(__dtFormat)
+                                    //2019-01-31 OP#24942, OP#25336  戶口轉碼數Limo & Mary不一致， 經check原因是時間少傳了最後毫秒fff
+                                    //__dtFormat--> __dtFormat_detail
+                                    UpdDatetime = ((DateTime)_item.wUpdDatetime).ToString(__dtFormat_detail)
                                 });
                             }
                             _rtn.Data.Add(_temp);
@@ -412,7 +416,9 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                                 Date = ((DateTime)_item.wDate).ToString(__dFormat),
                                 RollHeadCount = _item.wRollHeadCnt ?? 0,
                                 HKDRolling = _item.wHKDRolling,
-                                UpdDatetime = ((DateTime)_item.wUpdDatetime).ToString(__dtFormat)
+                                //2019-01-31 OP#24942, OP#25336  戶口轉碼數Limo & Mary不一致， 經check原因是時間少傳了最後毫秒fff
+                                //__dtFormat--> __dtFormat_detail
+                                UpdDatetime = ((DateTime)_item.wUpdDatetime).ToString(__dtFormat_detail)
                             });
                         }
                     }

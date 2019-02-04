@@ -1395,7 +1395,8 @@ namespace RollsMary.Data.Infos.Rolling {
                     //Call SCM Fundin PropsChip
                     if (pRt.pIsEnableSCMv3 == "Y" && (pRt.pChipCode == "EB" || pRt.pChipCode == "TB")) {
                         //2019-01-30 R#55062 Fix Bug 發現AdminFundInProgZoneWallet取值是現金碼， 而實際上應該是泥碼， 所以將現金碼&泥碼調換（regularChip 是現金碼, rollingChip 是泥碼）
-                        _scmAPIModel = CallPreFundInForZoneSCMv3(pRt.pCompNo, pRt.pCageCodeIn, pRt.pChipCode == "EB" ? "V2" : "V1", pRt.pRollTranRid, 0, pRt.pAmount);
+                        //2019-01-31    R#55062 Fix Bug 發現AdminFundInProgZoneWallet 有重複fundInOutId, 所以改 pRollTranRid-->pFundInTranRid 
+                        _scmAPIModel = CallPreFundInForZoneSCMv3(pRt.pCompNo, pRt.pCageCodeIn, pRt.pChipCode == "EB" ? "V2" : "V1", pRt.pFundInTranRid, 0, pRt.pAmount);
                         //_scmAPIModel = CallPreFundInForZoneSCMv3(pRt.pCompNo, pRt.pCageCodeIn, pRt.pChipCode == "EB" ? "V2" : "V1", pRt.pRollTranRid, pRt.pAmount, 0);
                     } else {
                         _scmAPIModel = CallPreFundInForZone(pRt.pCompNo, pRt.pCageCodeIn, pRt.pRollTranRid, pRt.pFundInTranRid, pRt.pTranType, pRt.pAmount, pRt.pCurrCode, pRt.pChipCode);

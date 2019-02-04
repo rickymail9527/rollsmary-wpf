@@ -427,7 +427,8 @@ namespace RollsMary.Data.Infos.Place {
                                 string _apiMsg = string.Empty;
                                 string _gameAdmissionEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "CREATE_LIVE_GAME_ADMISSION_URL").Select(s => s.wValue).FirstOrDefault();
                                 GetCustWinLossTranForCreateLiveGameAdmissionResult _custWinLossTranResult = _dc.GetCustWinLossTranForCreateLiveGameAdmission(_rtnRowId).FirstOrDefault();
-                                if (_custWinLossTranResult != null && !string.IsNullOrEmpty(_gameAdmissionEndPoint)) {
+                                //SUNERP.dbo.TelebetCompSet有ZoneCd才需要獲取入場編號
+                                if (_custWinLossTranResult != null && !string.IsNullOrEmpty(_gameAdmissionEndPoint) && !string.IsNullOrEmpty(_custWinLossTranResult.wZoneCD)) {
                                     CreateLiveGameAdmissionRt _rt = new CreateLiveGameAdmissionRt();
                                     _rt.agentExternalId = _custWinLossTranResult.wAgentCodeIn;
                                     _rt.agentLogin = string.IsNullOrEmpty(_custWinLossTranResult.wAgentCode_Old) ? _custWinLossTranResult.wAgentCode : _custWinLossTranResult.wAgentCode_Old;

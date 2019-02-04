@@ -2519,6 +2519,7 @@
       <Column Name="wLastStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wLastPotentialSMS" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wAdmissionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wZoneCD" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

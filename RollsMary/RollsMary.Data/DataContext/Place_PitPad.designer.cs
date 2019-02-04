@@ -32260,6 +32260,8 @@ namespace RollsMary.Data.DataContext.PitPadContext
 		
 		private System.Nullable<long> _wAdmissionID;
 		
+		private string _wZoneCD;
+		
 		public GetCustWinLoss_PLACEResult()
 		{
 		}
@@ -33860,6 +33862,22 @@ namespace RollsMary.Data.DataContext.PitPadContext
 				if ((this._wAdmissionID != value))
 				{
 					this._wAdmissionID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wZoneCD", DbType="VarChar(10)")]
+		public string wZoneCD
+		{
+			get
+			{
+				return this._wZoneCD;
+			}
+			set
+			{
+				if ((this._wZoneCD != value))
+				{
+					this._wZoneCD = value;
 				}
 			}
 		}
