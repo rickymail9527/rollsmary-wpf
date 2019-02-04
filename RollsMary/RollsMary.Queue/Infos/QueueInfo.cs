@@ -2988,7 +2988,7 @@ namespace RollsMary.Queue.Infos {
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                Data.AcsUtils.WriteEvtLog("", _ex);
+                Data.AcsUtils.WriteEvtLog("QueueInfo", new Exception(pRt.pRowID + " " + pRt.pSMSType.ToString() + " " + _ex.Message));
                 throw new Exception(_ex.Message);
             }
         }

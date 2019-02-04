@@ -35,6 +35,8 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAgentWrittenLang { get; set; }
 
+        public int wRollTranDtlCount { get; set; }
+
         public string wRollingKeyStr {
             get {
                 return Func.FormatAmtWithBillionString(Func.GetValueByBase(wRollingKey), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');

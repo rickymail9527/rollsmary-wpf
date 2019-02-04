@@ -37,9 +37,9 @@ namespace RollsMary.Queue {
                 CallApi_Sms_Internal(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.Sms_SunPeople) {
                 CallApi_Sms_SunPeople(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.Sms_SunSMS) {
+            } else if (pData.wQueueType == QueueType.Sms_SunSMS || pData.wQueueType == QueueType.SMS_SUN_MTHINT) {
                 CallApi_Sms_SunSMS(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.Sms_UO) {
+            } else if (pData.wQueueType == QueueType.Sms_UO || pData.wQueueType == QueueType.SMS_MTHINT) {
                 System.Threading.Thread.Sleep(ApiUtil.GetSms_UODelayTimeOut());
                 CallApi_Sms_UO(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.CRM) {
