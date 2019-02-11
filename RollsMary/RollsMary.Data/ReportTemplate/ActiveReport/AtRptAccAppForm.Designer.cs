@@ -2285,7 +2285,7 @@
             this.txtQ2_Transportation.Style = "font-family: 微軟正黑體; font-size: 8.25pt; text-align: center; vertical-align: middle" +
     "; ddo-char-set: 136";
             this.txtQ2_Transportation.Text = "✓";
-            this.txtQ2_Transportation.Top = 8.172F;
+            this.txtQ2_Transportation.Top = 8.38F;
             this.txtQ2_Transportation.Width = 0.19F;
             // 
             // textBox4
@@ -2301,7 +2301,7 @@
             this.textBox4.Style = "font-family: 微軟正黑體; font-size: 8.25pt; text-align: center; vertical-align: middle" +
     "; ddo-char-set: 136";
             this.textBox4.Text = "✓";
-            this.textBox4.Top = 8.497001F;
+            this.textBox4.Top = 8.705001F;
             this.textBox4.Width = 0.19F;
             // 
             // groupFooter1
