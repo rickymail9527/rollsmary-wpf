@@ -3,6 +3,7 @@ import LocalizedStrings from "react-localization";
 let strings = new LocalizedStrings({
   "zh-TW": {
     lang: "zh-TW",
+    timeout : "似乎已斷開與互聯網的連接。",
     msg: "短訊序號: ",
     confirm: "確認",
     confirm2: "確定",
@@ -69,6 +70,7 @@ let strings = new LocalizedStrings({
   },
   "zh-CN": {
     lang: "zh-CN",
+    timeout : "似乎已断开与互联网的连接。",
     msg: "短讯序号:-",
     confirm: "确定",
     confirmChange: "确认更改",
@@ -134,6 +136,7 @@ let strings = new LocalizedStrings({
   },
   "en-US": {
     lang: "en-US",
+    timeout : "It seems like you are disconnected from the internet.",
     msg: "SMS serial No.:-",
     confirm: "Confirm",
     confirmChange: "Confirm changes",
@@ -200,6 +203,7 @@ let strings = new LocalizedStrings({
   },
   "ja-JP": {
     lang: "ja-JP",
+    timeout : "インターネット接続が切断されているようです。",
     msg: "SMS番号：-",
     confirm: "確定",
     confirmChange: "変更を確認",
@@ -266,6 +270,7 @@ let strings = new LocalizedStrings({
   },
   "ko-KR": {
     lang: "ko-KR",
+    timeout : "네트워크에 연결되어 있지 않습니다",
     msg: "SMS 번호:-",
     confirm: "확인",
     confirmChange: "변경 확인",
@@ -330,6 +335,7 @@ let strings = new LocalizedStrings({
   },
   "th-TH": {
     lang: "th-TH",
+    timeout : "เหมือนหลุดจากการเชื่อมต่ออินเตอร์เน็ตแล้ว",
     msg: "หมายเลข SMS :-",
     confirm: "ยืนยัน",
     confirmChange: "ยืนยันการเปลี่ยนแปลง",

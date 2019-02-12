@@ -128,6 +128,18 @@ namespace RollsMary.Data.Infos.BPlay {
             List<GetBPlayCommResult> _rtnList = null;
             try {
                 using (BPlayDataContext _dc = new BPlayDataContext()) {
+                    var aa = _dc.GetBPlayComm(pRt.pCompNo,
+                        pRt.bCageCodeIn,
+                        pRt.pCapitalType,
+                        pRt.pCustType,
+                        pRt.pAgentRatio,
+                        pRt.pCurDateTime,
+                        pRt.pChipCode,
+                        pRt.pCurrCode,
+                        pRt.pPlayType,
+                        pRt.pAgentCodeIn,
+                        pRt.pIsSecretPlay
+                        );
                     _rtnList = _dc.GetBPlayComm(pRt.pCompNo,
                         pRt.bCageCodeIn,
                         pRt.pCapitalType,

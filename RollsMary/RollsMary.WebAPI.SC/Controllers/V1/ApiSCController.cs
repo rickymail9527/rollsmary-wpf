@@ -2216,7 +2216,15 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                 string e_errmsg = "";
                 int? e_errCode = 0;
                 _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', ex.Message + "  " + pData, ref e_errCode, ref e_errmsg);
+
+
+                _rtn.wMsgNo = 999;
+                _rtn.wSuccess = false;
+                _rtn.wMsg += ex.Message;
+
                 _rtn.ThrowException(ex);
+
+               
             }
 
             return _rtn;

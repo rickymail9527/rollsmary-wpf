@@ -6,6 +6,7 @@ import "../../scss/SunFinance.css";
 import strings from "../../constants/lang";
 import AlertConfirm from "../AlertConfirm/AlertConfirm";
 import Loading from "../../components/Loading";
+import { rtnMsgTitle, rtnMsg } from "../../utils/apiUtils"
 
 export default class Captcha extends Component {
   componentDidUpdate(prevProps, prevState) {
@@ -20,7 +21,7 @@ export default class Captcha extends Component {
     if (
       prevProps.verifyResult !== this.props.verifyResult &&
       this.props.verifyResult.processState === 3
-    ) {
+    ) {      
       this.props.showAlert(this.getAlertMsgTitle(), this.getAlertMsgBody());
     }
   }
@@ -30,24 +31,11 @@ export default class Captcha extends Component {
   };
 
   getAlertMsgTitle = () => {
-    switch (this.props.verifyResult.error.wMsgNo) {
-      case "10000026":
-      case "10005002":
-      case "10000027":
-      case "10005003":
-      case "10016011":
-        return strings.av_title;
-      default:
-        return "";
-    }
+    return rtnMsgTitle(this.props.verifyResult.error.wMsgNo) 
   };
 
   getAlertMsgBody = () => {
-    if (strings[this.props.verifyResult.error.wMsgNo] === undefined) {
-      return strings.av_title + " " + this.props.verifyResult.error.wMsgNo;
-    } else {
-      return strings[this.props.verifyResult.error.wMsgNo];
-    }
+    return rtnMsg(this.props.verifyResult.error.wMsgNo)
   };
 
   render() {

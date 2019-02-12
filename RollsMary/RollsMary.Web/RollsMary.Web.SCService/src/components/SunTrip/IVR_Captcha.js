@@ -8,6 +8,7 @@ import AlertConfirm from "../AlertConfirm/AlertConfirm";
 import convertToWords from "../../utils/convertNumToWords";
 import Loading from "../../components/Loading";
 import tickIcon from "../../images/tickIcon.png";
+import { rtnMsgTitle, rtnMsg } from "../../utils/apiUtils"
 
 export default class IVR_Captcha extends Component {
   componentDidUpdate(prevProps, prevState) {
@@ -88,24 +89,11 @@ export default class IVR_Captcha extends Component {
   };
 
   getAlertMsgTitle = () => {
-    switch (this.props.verifyResult.error.wMsgNo) {
-      case "10000026":
-      case "10005002":
-      case "10000027":
-      case "10005003":
-      case "10016011":
-        return strings.av_title;
-      default:
-        return "";
-    }
+    return rtnMsgTitle(this.props.verifyResult.error.wMsgNo)
   };
 
   getAlertMsgBody = () => {
-    if (strings[this.props.verifyResult.error.wMsgNo] === undefined) {
-      return strings.av_title + " " + this.props.verifyResult.error.wMsgNo;
-    } else {
-      return strings[this.props.verifyResult.error.wMsgNo];
-    }
+    return rtnMsg(this.props.verifyResult.error.wMsgNo)
   };
 
   getText = (sys_function, textType) => {
