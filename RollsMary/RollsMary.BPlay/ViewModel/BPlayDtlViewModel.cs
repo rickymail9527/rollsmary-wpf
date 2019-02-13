@@ -538,6 +538,19 @@ namespace RollsMary.BPlay.ViewModel {
                 }
             }
         }
+
+        public char _wExchangeStatus;
+        public char wExchangeStatus {
+            get { return _wExchangeStatus; }
+            set {
+                if (_afterload_Data) {
+                    Check_ActionCodeProcess("UPDATE", new ModelBase() { bActionType = ActionType.UPDATE }, ViewModelCode.BPLAY_DTL);
+                    value = BPlayTranDtlData.wExchangeStatus ?? 'N';
+                }                
+                Set(() => wExchangeStatus, ref _wExchangeStatus, value);
+            }
+        }
+
         #endregion
 
         #region Ratio
@@ -772,6 +785,20 @@ namespace RollsMary.BPlay.ViewModel {
             }
         }
 
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            try {
+                switch (pFunctionCd) {
+                    case ViewModelCode.BPLAY_DTL:
+                        if (pActionType == "UPDATE") {
+                            BPlayTranDtlData.wExchangeStatus = (BPlayTranDtlData.wExchangeStatus == 'Y' ? 'N' : 'Y');
+                        }
+                        break;
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            }
+        }
+
         private void ResetExchangeCurrCode() {
             if (IsEnabled == BPlayStatusType.NEW) {
                 if (BPlayTranDtlData.wRateType == 'D') {
@@ -903,6 +930,7 @@ namespace RollsMary.BPlay.ViewModel {
 
                             RollComboSource = SysInfo.RollCombo.Where(q => q.wCompNo == BPlayTranDtlData.wGameSite && q.wShowType == "B" && (BPlayTranDtlData.wPlayType == q.wPlayType || string.IsNullOrEmpty(q.wPlayType))).ToList();
                             wRollCombo = BPlayTranDtlData.wChipCode + "|" + BPlayTranDtlData.wCustCurrCode;
+                            wExchangeStatus = BPlayTranDtlData.wExchangeStatus ?? 'N';
 
                             wTelebetTranDtlRowID = BPlayTranDtlData.wTelebetTranDtlRowID ?? 0;
                             //電投V2 再存入做B數加彩自動跳

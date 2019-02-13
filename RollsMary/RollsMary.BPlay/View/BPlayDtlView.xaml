@@ -945,7 +945,7 @@
                                     Grid.Column="3"
                                     Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <CheckBox IsChecked="{Binding BPlayTranDtlData.wExchangeStatus, Converter={StaticResource CheckBoxValConverter}}" IsEnabled="{Binding IsEnabled_ExChangeStatus, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wExchangeStatus'}" />
+                                        <CheckBox IsChecked="{Binding wExchangeStatus, Converter={StaticResource CheckBoxValConverter}}" IsEnabled="{Binding IsEnabled_ExChangeStatus, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wExchangeStatus'}" />
                                     </Border>
                                 </Border>
 
