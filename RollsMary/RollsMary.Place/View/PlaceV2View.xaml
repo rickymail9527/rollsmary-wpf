@@ -1565,7 +1565,7 @@
 
                                                                                 <GridViewColumn
                                                                                     Width="auto"
-                                                                                    DisplayMemberBinding="{Binding Path=wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options}}"
+                                                                                    DisplayMemberBinding="{Binding Path=wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.OptionsStatusPit}}"
                                                                                     Header="{x:Static lang:Lang.global_txtStatus}" />
 
                                                                                 <GridViewColumn
