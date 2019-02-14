@@ -535,7 +535,7 @@ namespace RollsMary.WebAPI.YEALINK.Controllers.V1 {
                                 wTel = _result.wTel,
                                 wAgentCode = _result.wAgentCode,
                                 wCName = _result.wCName,
-                                wAgent_identity = Share.Global.OptionLst.AgentIdentifyLst.Options.Where(p => p.Key.Equals(_result.wAgent_identity)).Select(x => x.Title).FirstOrDefault().ToString(),
+                                wAgent_identity = Share.Global.OptionLst.AgentIdentifyLst.Options.Where(p => p.Key.Equals(_result.wAgent_identity)).Select(x => x.Title).FirstOrDefault() ?? "",
                                 wAgentIdentityRemark = _result.wAgentIdentityRemark,
                                 wStaffCName = "",
                                 wStaffExtNo = "",

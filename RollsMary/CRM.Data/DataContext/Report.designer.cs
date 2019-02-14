@@ -324,6 +324,22 @@ namespace CRM.Data.DataContext.ReportDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXMLDeptReqRoom, pLangCd);
 			return ((ISingleResult<GetRptDeptResponseRoomResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetEventLst_Report")]
+		public ISingleResult<GetEventLst_ReportResult> GetEventLst_Report([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLangCd);
+			return ((ISingleResult<GetEventLst_ReportResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptDeptRequestRoomSummary")]
+		public ISingleResult<GetRptDeptRequestRoomSummaryResult> GetRptDeptRequestRoomSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pEventRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pEventRid, pLangCd, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((ISingleResult<GetRptDeptRequestRoomSummaryResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetParamListResult
@@ -16379,6 +16395,202 @@ namespace CRM.Data.DataContext.ReportDataContext
 				if ((this._wFollowedUserTel != value))
 				{
 					this._wFollowedUserTel = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetEventLst_ReportResult
+	{
+		
+		private long _RowID;
+		
+		private string _wName;
+		
+		public GetEventLst_ReportResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(133) NOT NULL", CanBeNull=false)]
+		public string wName
+		{
+			get
+			{
+				return this._wName;
+			}
+			set
+			{
+				if ((this._wName != value))
+				{
+					this._wName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptDeptRequestRoomSummaryResult
+	{
+		
+		private System.DateTime _wDate;
+		
+		private long _wHotelRid;
+		
+		private string _wHotelName;
+		
+		private string _wEventName;
+		
+		private int _wTotalBigBedCount;
+		
+		private int _wTotalTwinBedCount;
+		
+		private int _wSetRoomCount;
+		
+		private int _wTotalCount;
+		
+		public GetRptDeptRequestRoomSummaryResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date NOT NULL")]
+		public System.DateTime wDate
+		{
+			get
+			{
+				return this._wDate;
+			}
+			set
+			{
+				if ((this._wDate != value))
+				{
+					this._wDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHotelRid", DbType="BigInt NOT NULL")]
+		public long wHotelRid
+		{
+			get
+			{
+				return this._wHotelRid;
+			}
+			set
+			{
+				if ((this._wHotelRid != value))
+				{
+					this._wHotelRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHotelName", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
+		public string wHotelName
+		{
+			get
+			{
+				return this._wHotelName;
+			}
+			set
+			{
+				if ((this._wHotelName != value))
+				{
+					this._wHotelName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEventName", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
+		public string wEventName
+		{
+			get
+			{
+				return this._wEventName;
+			}
+			set
+			{
+				if ((this._wEventName != value))
+				{
+					this._wEventName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalBigBedCount", DbType="Int NOT NULL")]
+		public int wTotalBigBedCount
+		{
+			get
+			{
+				return this._wTotalBigBedCount;
+			}
+			set
+			{
+				if ((this._wTotalBigBedCount != value))
+				{
+					this._wTotalBigBedCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalTwinBedCount", DbType="Int NOT NULL")]
+		public int wTotalTwinBedCount
+		{
+			get
+			{
+				return this._wTotalTwinBedCount;
+			}
+			set
+			{
+				if ((this._wTotalTwinBedCount != value))
+				{
+					this._wTotalTwinBedCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSetRoomCount", DbType="Int NOT NULL")]
+		public int wSetRoomCount
+		{
+			get
+			{
+				return this._wSetRoomCount;
+			}
+			set
+			{
+				if ((this._wSetRoomCount != value))
+				{
+					this._wSetRoomCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalCount", DbType="Int NOT NULL")]
+		public int wTotalCount
+		{
+			get
+			{
+				return this._wTotalCount;
+			}
+			set
+			{
+				if ((this._wTotalCount != value))
+				{
+					this._wTotalCount = value;
 				}
 			}
 		}

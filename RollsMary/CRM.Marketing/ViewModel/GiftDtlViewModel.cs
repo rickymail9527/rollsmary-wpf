@@ -637,8 +637,8 @@ namespace CRM.Marketing.ViewModel {
                             // 房間需要注意：續房（wAction=EX），eGift.wRefTableRid = eHotelChange.wBookingRid，其他，eGift.wRefTableRid = eBookingRoom.wBookingRid
                             var _rt = new GetRoomBookingRefNoForMarketingRt() { pBookingRid = GiftResultData.wRefTableRid, bIp = LoginInfo.wCurrentIp };
                             var _rp = __repository.GetRoomBookingRefNoForMarketing(_rt);
-                            if (_rp != null && _rp.wLst != null) {
-                                _param.bRowID = _rp.wLst.wBookingRoomRid;
+                            if (_rp != null && _rp.wLst != null && _rp.wLst.wBookingRoomRid > 0) {
+                                _param.bRowID = _rp.wLst.wBookingRoomRid.Value;
                                 CreatePopup("CRM.Booking.dll", "CRM.Booking.View.RoomBookingDtlView", "", _param, true, ActionType.UPDATE, true, false);
                             }
                             break;

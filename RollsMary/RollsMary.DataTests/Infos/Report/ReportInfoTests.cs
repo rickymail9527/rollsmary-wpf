@@ -4739,7 +4739,7 @@ namespace RollsMary.Data.Infos.Tests {
                     try {
                         ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                         _rtnList = __info.GetMarkerList(rt.pAgentCodeIn, rt.pCompLst, rt.pCageCodeIn, rt.pRefNo, rt.pShowSubLevel, rt.pLineGrp, rt.pShowOverDueOnly,
-                                                                            rt.pCutOffDate, rt.pShowLineGrp, rt.pIncludeOthLineGrp, rt.pType, rt.pIOUSource, rt.pLang).ToList();
+                                                                            rt.pCutOffDate, rt.pShowLineGrp, rt.pIncludeOthLineGrp, rt.pType, rt.pRollSource, rt.pLang).ToList();
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
                         __testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -4870,9 +4870,9 @@ namespace RollsMary.Data.Infos.Tests {
                     List<GetRptMarkerReturnTypeLstResult> _rtnList = null;
                     try {
                         ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
-                        _rtnList = __info.GetMarkerReturnTypeList(rt.pAgentCodeIn, rt.pShowSubLevel, Convert.ToString(rt.pCompNo), rt.pCageCodeIn, rt.pFDate,
+                        _rtnList = __info.GetMarkerReturnTypeList(rt.pAgentCodeIn, rt.pShowSubLevel, rt.pCompLst, rt.pCageCodeIn, rt.pFDate,
                                                                               rt.pTDate, rt.pRefNo, rt.pReturnType, rt.pUseCurDateTimeFilter, rt.pLineGrp,
-                                                                              rt.pType, rt.pMarkerType, rt.pSettleDate, rt.pIOUSource, rt.pLang, rt.pIncludeNonSettle).ToList();
+                                                                              rt.pType, rt.pMarkerType, rt.pSettleDate, rt.pRollSource, rt.pLang, rt.pIncludeNonSettle).ToList();
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
                         __testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -5523,10 +5523,14 @@ namespace RollsMary.Data.Infos.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    GetRptAccQueFormDataResult _rtnList = null;
+                    List<GetRptAccQueFormDataResult> _rtnList = null;
                     try {
                         ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                         GetRptAccQueFormDataResult _rtn = __info.GetRptAccQueForm(rt.pAgentCodeIn);
+                        if (_rtn != null) {
+                            _rtnList = new List<GetRptAccQueFormDataResult>();
+                            _rtnList.Add(_rtn);
+                        }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
                         __testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -6040,10 +6044,14 @@ namespace RollsMary.Data.Infos.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    GetSysTableResult _rtnList = null;
+                    List<GetSysTableResult> _rtnList = null;
                     try {
                         ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                         GetSysTableResult _rtn = __info.GetRptSysTableFirst(rt.pItemCode);
+                        if (_rtn != null) {
+                            _rtnList = new List<GetSysTableResult>();
+                            _rtnList.Add(_rtn);
+                        }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
                         __testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -6673,7 +6681,7 @@ namespace RollsMary.Data.Infos.Tests {
             }
         }
 
-
+        /*
         [Test()]
         public void GetRptVwAgentRoveTranTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetRptVwAgentRoveTran")) {
@@ -6715,7 +6723,7 @@ namespace RollsMary.Data.Infos.Tests {
                 Assert.Fail(msg);
             }
         }
-
+        */
 
         [Test()]
         public void GetUserEnquiryLogTest() {
@@ -7319,7 +7327,7 @@ namespace RollsMary.Data.Infos.Tests {
             }
         }
 
-
+        /*
         [Test()]
         public void GetRptERollTranListTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetRptERollTranList")) {
@@ -7360,7 +7368,7 @@ namespace RollsMary.Data.Infos.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
-        }
+        }*/
 
 
         [Test()]
@@ -7976,7 +7984,7 @@ namespace RollsMary.Data.Infos.Tests {
             }
         }
 
-
+        /*
         [Test()]
         public void GetSettleInstantRptHeaderTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetSettleInstantRptHeader")) {
@@ -8020,7 +8028,7 @@ namespace RollsMary.Data.Infos.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
-        }
+        }*/
 
 
         [Test()]

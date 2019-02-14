@@ -1045,5 +1045,65 @@ namespace RollsMary.TeleBet.Service {
             }
             return _rtn;
         }
+
+        public async Task<SendTelebetSMSRp> SendTelebetSMSAsync(SendTelebetSMSRt pRt) {
+            SendTelebetSMSRp _rtn = new SendTelebetSMSRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SendTelebetSMSAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SCMv3_ActionTelebetExchangeRp> SCMv3_ActionTelebetExchangeAsync(SCMv3_ActionTelebetExchangeRt pRt) {
+            SCMv3_ActionTelebetExchangeRp _rtn = new SCMv3_ActionTelebetExchangeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SCMv3_ActionTelebetExchangeAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTelebetTranDtlTransferAllTranRp> GetTelebetTranDtlTransferAllTranAsync(GetTelebetTranDtlTransferAllTranRt pRt) {
+            GetTelebetTranDtlTransferAllTranRp _rtn = new GetTelebetTranDtlTransferAllTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetTranDtlTransferAllTranAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTelebetGameHistByAdmissionIDRp> GetTelebetGameHistByAdmissionIDAsync(GetTelebetGameHistByAdmissionIDRt pRt) {
+            GetTelebetGameHistByAdmissionIDRp _rtn = new GetTelebetGameHistByAdmissionIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetGameHistByAdmissionIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTeleBetGameRollingHistByAdmissionIDRp> GetTeleBetGameRollingHistByAdmissionIDAsync(GetTeleBetGameRollingHistByAdmissionIDRt pRt) {
+            GetTeleBetGameRollingHistByAdmissionIDRp _rtn = new GetTeleBetGameRollingHistByAdmissionIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTeleBetGameRollingHistByAdmissionIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

@@ -1834,18 +1834,6 @@
       <Column Name="wLvl2CreditContractNo" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetUser_UserControl" Method="GetUser_UserControl">
-    <ElementType Name="GetUser_UserControlResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wUsrId" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
-      <Column Name="wUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUsrEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wDisplayTitle" Type="System.String" DbType="NVarChar(48)" CanBeNull="true" />
-      <Column Name="wTTLCapitalAmt" Type="System.Decimal" DbType="Decimal(38,6) NOT NULL" CanBeNull="false" />
-      <Column Name="wTTLChipAmt" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wDept" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetFlowSet" Method="GetFlowSet">
     <Parameter Name="pFlowCd" Type="System.String" DbType="VarChar(40)" />
     <ElementType Name="GetFlowSetResult">
@@ -3629,22 +3617,6 @@
       <Column Name="wManagerCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spa.WriteRequestLog" Method="WriteRequestLog">
-    <Parameter Name="pDBName" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pIISName" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pThreadID" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pModuleName" Type="System.String" DbType="VarChar(100)" />
-    <Parameter Name="pOperateName" Type="System.String" DbType="VarChar(100)" />
-    <Parameter Name="pParams" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pDuration" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pDataLength" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pTimeSpent" Type="System.TimeSpan" DbType="Time" />
-    <Parameter Name="pTraceID" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pIp" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pClientRtDt" Type="System.DateTime" DbType="DateTime2" />
-    <Return Type="System.Int32" />
-  </Function>
   <Function Name="spq.GetAgentPointExp_V2" Method="GetAgentPointExp_V2">
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
@@ -4151,6 +4123,36 @@
       <Column Name="wCallPeriod" Type="System.String" DbType="VarChar(11) NOT NULL" CanBeNull="false" />
       <Column Name="wWeekDayListTitle" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="wIsEnableCallPeriod" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.WriteRequestLog" Method="WriteRequestLog">
+    <Parameter Name="pDBName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pIISName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pThreadID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pModuleName" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pOperateName" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pParams" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pDuration" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pDataLength" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTimeSpent" Type="System.TimeSpan" DbType="Time" />
+    <Parameter Name="pTraceID" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pIp" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pClientRtDt" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pTraceRemark" Type="System.String" DbType="NVarChar(50)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spq.GetUser_UserControl" Method="GetUser_UserControl">
+    <ElementType Name="GetUser_UserControlResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrId" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUsrEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wDisplayTitle" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wTTLCapitalAmt" Type="System.Decimal" DbType="Decimal(38,6) NOT NULL" CanBeNull="false" />
+      <Column Name="wTTLChipAmt" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wDept" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wTeamRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

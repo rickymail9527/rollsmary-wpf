@@ -15,6 +15,7 @@ namespace CRM.Wcf.Inspectors {
             public string bTraceID { get; set; }
             public string bIp { get; set; }
             public DateTime bClientRtDt { get; set; }
+            public string bTraceRemark { get; set; }
         }
 
 
@@ -24,6 +25,7 @@ namespace CRM.Wcf.Inspectors {
             public string wTraceID { get; set; }
             public string wIp { get; set; }
             public DateTime wClientRtDt { get; set; }
+            public string wTraceRemark { get; set; }
         }
 
         private int __threadID = 0;
@@ -74,7 +76,8 @@ namespace CRM.Wcf.Inspectors {
 
             string _params = (returnValue != null) ? theEvent.Properties["queryParms"].ToString() : "";
             new Task(() => {
-                WriteRequestLog(__threadID, "RESPONSE", _moduleName, operationName, _params, _params.Length, new TimeSpan(), objFromBeforeCall?.wTraceID, objFromBeforeCall?.wIp, objFromBeforeCall?.wClientRtDt ?? new DateTime(1, 1, 1));
+                WriteRequestLog(__threadID, "RESPONSE", _moduleName, operationName, _params, _params.Length, new TimeSpan(), objFromBeforeCall?.wTraceID, objFromBeforeCall?.wIp, objFromBeforeCall?.wClientRtDt ?? new DateTime(1, 1, 1),
+                                objFromBeforeCall?.wTraceRemark);
             }).Start();
         }
 
@@ -114,11 +117,13 @@ namespace CRM.Wcf.Inspectors {
                 _requestCommonObj.bClientRtDt = new DateTime(1, 1, 1);
                 _requestCommonObj.bIp = "";
                 _requestCommonObj.bTraceID = "";
+                _requestCommonObj.bTraceRemark = "";
             }
 
             string _params = (inputs != null && inputs.Length > 0) ? JsonConvert.SerializeObject(inputs[0]) : "";
             new Task(() => {
-                WriteRequestLog(__threadID, "REQUEST", _moduleName, operationName, _params, _params.Length, new TimeSpan(), _requestCommonObj?.bTraceID, _requestCommonObj?.bIp, _requestCommonObj?.bClientRtDt ?? new DateTime(1, 1, 1));
+                WriteRequestLog(__threadID, "REQUEST", _moduleName, operationName, _params, _params.Length, new TimeSpan(), _requestCommonObj?.bTraceID, _requestCommonObj?.bIp, _requestCommonObj?.bClientRtDt ?? new DateTime(1, 1, 1),
+                                _requestCommonObj?.bTraceRemark);
             }).Start();
 
             BeforeCallReturnObjectClass objreturn = new BeforeCallReturnObjectClass();
@@ -127,6 +132,7 @@ namespace CRM.Wcf.Inspectors {
                 objreturn.wTraceID = _requestCommonObj.bTraceID;
                 objreturn.wIp = _requestCommonObj.bIp;
                 objreturn.wClientRtDt = _requestCommonObj.bClientRtDt;
+                objreturn.wTraceRemark = _requestCommonObj.bTraceRemark;
             }
 
             return objreturn;
@@ -144,9 +150,9 @@ namespace CRM.Wcf.Inspectors {
                 String.Join(", ", inputs));
         }
 
-        private static void WriteRequestLog(int pThreadID, string pType, string pModuleName, string pOperationName, string pParams, Int64 pLen, TimeSpan pTimeSpent, string pTraceID, string pIp, DateTime pClientRtDt) {
+        private static void WriteRequestLog(int pThreadID, string pType, string pModuleName, string pOperationName, string pParams, Int64 pLen, TimeSpan pTimeSpent, string pTraceID, string pIp, DateTime pClientRtDt, string pTraceRemark) {
             LogInfo _info = new LogInfo();
-            _info.WriteRequestLog("CRM", Environment.MachineName, pThreadID, pType, pModuleName, pOperationName, pParams, pLen, pTimeSpent, pTraceID, pIp, pClientRtDt);
+            _info.WriteRequestLog("CRM", Environment.MachineName, pThreadID, pType, pModuleName, pOperationName, pParams, pLen, pTimeSpent, pTraceID, pIp, pClientRtDt, pTraceRemark);
         }
     }
 }

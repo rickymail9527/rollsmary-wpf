@@ -1,54 +1,54 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <root>
-  <!-- 
+  <!--
     Microsoft ResX Schema 
-    
+
     Version 2.0
-    
+
     The primary goals of this format is to allow a simple XML format 
     that is mostly human readable. The generation and parsing of the 
     various data types are done through the TypeConverter classes 
     associated with the data types.
-    
+
     Example:
-    
+
     ... ado.net/XML headers & schema ...
     <resheader name="resmimetype">text/microsoft-resx</resheader>
     <resheader name="version">2.0</resheader>
     <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
     <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
-    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
-    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
-    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+        <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+        <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
         <value>[base64 mime encoded serialized .NET Framework object]</value>
     </data>
-    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
         <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
         <comment>This is a comment</comment>
     </data>
-                
+
     There are any number of "resheader" rows that contain simple 
     name/value pairs.
-    
+
     Each data row contains a name, and value. The row also contains a 
     type or mimetype. Type corresponds to a .NET class that support 
     text/value conversion through the TypeConverter architecture. 
     Classes that don't support this are serialized and stored with the 
     mimetype set.
-    
+
     The mimetype is used for serialized objects, and tells the 
     ResXResourceReader how to depersist the object. This is currently not 
     extensible. For a given mimetype the value must be set accordingly:
-    
+
     Note - application/x-microsoft.net.object.binary.base64 is the format 
     that the ResXResourceWriter will generate, however the reader can 
     read any of the formats listed below.
-    
+
     mimetype: application/x-microsoft.net.object.binary.base64
     value   : The object must be serialized with 
             : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
             : and then encoded with base64 encoding.
-    
+
     mimetype: application/x-microsoft.net.object.soap.base64
     value   : The object must be serialized with 
             : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
@@ -4786,10 +4786,10 @@
     <value>會藉部</value>
   </data>
   <data name="txtAgentFollowDtl" xml:space="preserve">
-    <value>代理跟進組別人</value>
+    <value>跟進組員</value>
   </data>
   <data name="txtAgentFollowGrp" xml:space="preserve">
-    <value>代理跟進組別</value>
+    <value>跟進組別</value>
   </data>
   <data name="txtAgentFollowUp" xml:space="preserve">
     <value>戶口跟進組別管理</value>
@@ -8474,6 +8474,12 @@
   </data>
   <data name="txtMDFollower" xml:space="preserve">
     <value>MD跟進人</value>
+  </data>
+  <data name="txtNoFollower" xml:space="preserve">
+    <value>沒有跟進人</value>
+  </data>
+  <data name="txtCreditControlFollower" xml:space="preserve">
+    <value>信貸跟進人</value>
   </data>
   <data name="txtMDOnSiteContacter" xml:space="preserve">
     <value>MD駐場接觸人</value>
@@ -12520,7 +12526,7 @@
     <value>戶口跟進組別管理</value>
   </data>
   <data name="typeAGENTFOLLOW_Core" xml:space="preserve">
-    <value>代理跟進管理</value>
+    <value>戶口跟進(獨立指派)</value>
   </data>
   <data name="typeAGENTIDENTITYLST_Core" xml:space="preserve">
     <value>客戶分類</value>
@@ -14215,7 +14221,7 @@
     <value>貸款管理</value>
   </data>
   <data name="typeMARKETING_Core" xml:space="preserve">
-    <value>市場部</value>
+    <value>MD</value>
   </data>
   <data name="typeMARKETING_LIST_Core" xml:space="preserve">
     <value>巿場管理</value>
@@ -15403,7 +15409,7 @@
     <value>員工跟進代理記錄</value>
   </data>
   <data name="typeSTAFFFOLLOWLST_Core" xml:space="preserve">
-    <value>員工跟進代理管理</value>
+    <value>戶口跟進(接管指派)</value>
   </data>
   <data name="typeSTAFF_OPINION_Core" xml:space="preserve">
     <value>同事意見</value>
@@ -15550,7 +15556,7 @@
     <value>部門組別管理</value>
   </data>
   <data name="typeTEAMMEMBERLST_Core" xml:space="preserve">
-    <value>部門組別管理</value>
+    <value>分組(小組管理)</value>
   </data>
   <data name="typeTEAMTARGET_SETTING_Core" xml:space="preserve">
     <value>組別目標設定</value>
@@ -15860,6 +15866,9 @@
   </data>
   <data name="type_CounterChipCode_EB" xml:space="preserve">
     <value>好E投碼</value>
+  </data>
+  <data name="type_CounterChipCode_TB" xml:space="preserve">
+    <value>電投碼</value>
   </data>
   <data name="type_CR" xml:space="preserve">
     <value>提卡</value>
@@ -19685,6 +19694,37 @@
   </data>
   <data name="wRouteTicket" xml:space="preserve">
     <value />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   </data>
   <data name="wRouteTicket1" xml:space="preserve">
     <value>航線</value>
@@ -20684,6 +20724,37 @@
   </data>
   <data name="wURemarkOpt" xml:space="preserve">
     <value />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   </data>
   <data name="wURemarkOptCIOU" xml:space="preserve">
     <value>公Ｕ</value>
@@ -24182,7 +24253,7 @@
     <value>VIP戶口批量編輯</value>
   </data>
   <data name="typeMDAGENTFOLLOWMOVEMENT_Core" xml:space="preserve">
-    <value>MD戶口批量管理</value>
+    <value>戶口跟進(批量指派)</value>
   </data>
   <data name="typeVIPAGENTFOLLOWMOVEMENT_Core" xml:space="preserve">
     <value>VIP戶口批量管理</value>
@@ -25294,7 +25365,7 @@
     <value>工作總分</value>
   </data>
   <data name="typeMD_ACCOUNTDATAANALYSISV2_Core" xml:space="preserve">
-    <value>客戶數據分析V2</value>
+    <value>客戶數據分析</value>
   </data>
   <data name="txtCashRate" xml:space="preserve">
     <value>現金比率</value>
@@ -26167,7 +26238,7 @@
     <value>員工組別管理</value>
   </data>
   <data name="typeTEAMMEMBERBYUSRLST_Core" xml:space="preserve">
-    <value>員工組別管理</value>
+    <value>分組(組員管理)</value>
   </data>
   <data name="txtInTeam" xml:space="preserve">
     <value>所在組別</value>
@@ -29949,7 +30020,7 @@
   </data>
   <data name="SMS_CRM_DEPTRESPROOM" xml:space="preserve">
     <value>部門酒店訂房訊息</value>
-   </data>
+  </data>
   <data name="txtMissAgentData" xml:space="preserve">
     <value>欠客戶資料</value>
   </data>
@@ -29977,6 +30048,24 @@
   <data name="txtDuplicate" xml:space="preserve">
     <value>重複</value>
   </data>
+  <data name="msgCallBeforeIOU" xml:space="preserve">
+    <value>請確認有關貸款已經電話通知上線</value>
+  </data>
+  <data name="txtCallBeforeIOU" xml:space="preserve">
+    <value>*此戶口貸款時必須電話通知上線</value>
+  </data>
+  <data name="msgApproveWithdrawa" xml:space="preserve">
+    <value>請確認已獲取上線批示提款/轉賬</value>
+  </data>
+  <data name="txtApproveWithdrawa" xml:space="preserve">
+    <value>*此戶口提款/轉賬時必須獲取上線批示</value>
+  </data>
+  <data name="msgApproveRolling" xml:space="preserve">
+    <value>請確認已獲取上線批示出碼</value>
+  </data>
+  <data name="txtApproveRolling" xml:space="preserve">
+    <value>*此戶口出碼時必須獲取上線批示</value>
+  </data>
   <data name="txtSunAppAuth" xml:space="preserve">
     <value>查數易Apps授權</value>
   </data>
@@ -29988,6 +30077,33 @@
   </data>
   <data name="typeAGENTPROFILE_Core" xml:space="preserve">
     <value>個人化設定</value>
+  </data>
+  <data name="txtSMSSCMv3TelbStartBet" xml:space="preserve">
+    <value>第一口電投訊息</value>
+  </data>
+  <data name="typeSCMV3SMSENQUIRY_Core" xml:space="preserve">
+    <value>SMS查詢(e城)</value>
+  </data>
+  <data name="txtSMSSCMv3NewCustomer" xml:space="preserve">
+    <value>新增客人</value>
+  </data>
+  <data name="txtSMSSCMv3TelbResendPw" xml:space="preserve">
+    <value>重發密碼</value>
+  </data>
+  <data name="txtSMSSCMv3TelbResetPw" xml:space="preserve">
+    <value>重設密碼</value>
+  </data>
+  <data name="txtSMSSCMv3CustStore" xml:space="preserve">
+    <value>電投存卡</value>
+  </data>
+  <data name="txtSMSSCMv3TelbAgentWebPw" xml:space="preserve">
+    <value>代理登入密碼</value>
+  </data>
+  <data name="txtApproveData_EasyBet" xml:space="preserve">
+    <value>批准資料(好E投)</value>
+  </data>
+  <data name="txtApproveData_Telebet" xml:space="preserve">
+    <value>批准資料(電投)</value>
   </data>
   <data name="msgNotSetClientURL" xml:space="preserve">
     <value>未設置客戶端URL</value>
@@ -30009,5 +30125,101 @@
   </data>
   <data name="wBPlayCashAmt" xml:space="preserve">
     <value>取現</value>
+  </data>
+  <data name="txtTelbWallet" xml:space="preserve">
+    <value>好E投錢包v3</value>
+  </data>
+  <data name="txtAmountActual" xml:space="preserve">
+    <value>實際金額(萬)</value>
+  </data>
+  <data name="wRemainAmountActual" xml:space="preserve">
+    <value>錢包餘點實際金額(萬)</value>
+  </data>
+  <data name="txtSMSSCMv3BuyChip" xml:space="preserve">
+    <value>買碼</value>
+  </data>
+  <data name="txtSMSSCMv3TelbExit" xml:space="preserve">
+    <value>離場</value>
+  </data>
+  <data name="txtSMSSCMv3TelbWalletAgentAssignPoint" xml:space="preserve">
+    <value>電投戶口錢包(好E投買點)</value>
+  </data>
+  <data name="txtLeaveRemarkAction_S" xml:space="preserve">
+    <value>轉</value>
+  </data>
+  <data name="msgCanNotSelectS" xml:space="preserve">
+    <value>不能選擇轉</value>
+  </data>
+  <data name="typeVIPROllTRANINTOUCHMANAGEMENTRPT_Core" xml:space="preserve">
+    <value>VIP見客管理報表</value>
+  </data>
+  <data name="typeVIPROllTRANINTOUCHMANAGEMENTRPT_Report" xml:space="preserve">
+    <value>VIP見客管理報表</value>
+  </data>
+  <data name="txtInDateTime" xml:space="preserve">
+    <value>入場時間</value>
+  </data>
+  <data name="txtFollowTeam" xml:space="preserve">
+    <value>跟進組別</value>
+  </data>
+  <data name="txtLocationAndCompanies" xml:space="preserve">
+    <value>地區|場館</value>
+  </data>
+  <data name="wPlaceUpdBy" xml:space="preserve">
+    <value>場面轉碼經手人</value>
+  </data>
+  <data name="action_PLACE_UPDATE_type" xml:space="preserve">
+    <value>場面轉碼經手人</value>
+  </data>
+  <data name="typeCREDITCONTROLV3FOLLOWERMANAGEMENT_Core" xml:space="preserve">
+    <value>信貸跟進人管理</value>
+  </data>
+  <data name="typeDEPTREQUESTROOMSUMMARYRPT_Core" xml:space="preserve">
+    <value>特別事件派房報表</value>
+  </data>
+  <data name="typeDEPTREQUESTROOMSUMMARYRPT_CRMReport" xml:space="preserve">
+    <value>特別事件派房報表</value>
+  </data>
+  <data name="wDeptRequestRoomEventType" xml:space="preserve">
+    <value>特別事件</value>
+  </data>
+  <data name="txtSMSSCMv3TelbWalletCustFundOut" xml:space="preserve">
+    <value>電投戶口錢包(好E投客人退點)</value>
+  </data>
+  <data name="global_msgAvailableFundInLimit" xml:space="preserve">
+    <value>金額超過上限</value>
+  </data>
+  <data name="txtTelbActionType_FUND_IN_REQUEST" xml:space="preserve">
+    <value>存入要求</value>
+  </data>
+  <data name="txtInAgentCName" xml:space="preserve">
+    <value>轉入戶口名稱</value>
+  </data>
+  <data name="txtOutAgentCName" xml:space="preserve">
+    <value>轉出戶口名稱</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_BH" xml:space="preserve">
+    <value>開牌輸贏</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_MEX" xml:space="preserve">
+    <value>客人離場/全部提取</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_MFI" xml:space="preserve">
+    <value>客人存入</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_MFO" xml:space="preserve">
+    <value>客人提取</value>
+  </data>
+  <data name="txtSMSSCMv3TelbFundInFromEasyBet" xml:space="preserve">
+    <value>好E投錢包至電投賬戶</value>
+  </data>
+  <data name="msgErrorNotice" xml:space="preserve">
+    <value>錯誤提示</value>
+  </data>
+  <data name="txtLineGrpType" xml:space="preserve">
+    <value>外圍</value>
+  </data>
+  <data name="typeKPIMDMARKERDTLRPT_OP_Report" xml:space="preserve">
+    <value>MD MARKER 明細報表(營運)</value>
   </data>
 </root>

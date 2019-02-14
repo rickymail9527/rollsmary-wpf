@@ -417,7 +417,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             // 事件時間中Calendar等有關聯，需要特別處理
             var eventFilter = this.FilterLst.First(item => item.Name == "Event");
             eventFilter.ItemLst = eventLst;
-            eventFilter.LostKeyboardFocus += filter => {
+            eventFilter.LostFocus += filter => {
                 if (filter.SelectedItem == null)
                     filter.SelectedItem = filter.ItemLst?.FirstOrDefault();
             };

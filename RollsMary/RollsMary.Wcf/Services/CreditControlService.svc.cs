@@ -1426,6 +1426,23 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+        public GetTeamMemberList_CreditControlRp GetTeamMemberList_CreditControl(GetTeamMemberList_CreditControlRt pRt) {
+            GetTeamMemberList_CreditControlRp _rp = new GetTeamMemberList_CreditControlRp();
+
+            string _msg = String.Empty;
+
+            try {
+                CreditControlInfo _info = new CreditControlInfo();
+                _rp.wLst = _info.GetTeamMemberList_CreditControl(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
 
         public GetAgentSummary_CapitalTran_DtlRp GetAgentSummary_CapitalTran_Dtl(GetAgentSummary_CapitalTran_DtlRt pRt) {
             GetAgentSummary_CapitalTran_DtlRp _rp = new GetAgentSummary_CapitalTran_DtlRp();
@@ -1616,7 +1633,41 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+        public GetCreditControlAgentFollowRp GetCreditControlAgentFollow(GetCreditControlAgentFollowRt pRt) {
+            GetCreditControlAgentFollowRp _rp = new GetCreditControlAgentFollowRp();
 
+            string _msg = String.Empty;
+
+            try {
+                CreditControlInfo _info = new CreditControlInfo();
+                _rp.wLst = _info.GetCreditControlAgentFollow(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetCreditControlAgentFollowDtl_ByAgentCodeInRp GetCreditControlAgentFollowDtl_ByAgentCodeIn(GetCreditControlAgentFollowDtl_ByAgentCodeInRt pRt) {
+            GetCreditControlAgentFollowDtl_ByAgentCodeInRp _rp = new GetCreditControlAgentFollowDtl_ByAgentCodeInRp();
+
+            string _msg = String.Empty;
+
+            try {
+                CreditControlInfo _info = new CreditControlInfo();
+                _rp.wLst = _info.GetCreditControlAgentFollowDtl_ByAgentCodeIn(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
 
         public GetAgentFollowDtl_ByAgentCodeInRp GetAgentFollowDtl_ByAgentCodeIn(GetAgentFollowDtl_ByAgentCodeInRt pRt) {
             GetAgentFollowDtl_ByAgentCodeInRp _rp = new GetAgentFollowDtl_ByAgentCodeInRp();

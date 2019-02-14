@@ -5,7 +5,7 @@
 
         public decimal wRealWinLoss {
             get {
-                return wWinLoss + wBPlayCashAmt + wTips ?? 0;
+                return wWinLoss + (wBPlayCashAmt ?? 0) + (wTips ?? 0);
             }
             set { }
         }

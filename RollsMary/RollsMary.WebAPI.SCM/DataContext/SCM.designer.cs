@@ -345,6 +345,15 @@ namespace RollsMary.WebAPI.SCM.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
 			return ((ISingleResult<GetCustomer_ByRowID_WebApiResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetAgentUpdate")]
+		public int SetAgentUpdate([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(255)")] string pSessionInfo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pRtnCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(2000)")] ref string pErrMessage, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pRowCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(1)")] string pAction, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pMAgent, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Bit")] System.Nullable<bool> pIsSyncOthLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pUsrSMSTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pUsrSMSGroupSet)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSessionInfo, pRtnCode, pErrMessage, pRowCompNo, pAction, pMAgent, pIsSyncOthLineGrp, pUsrSMSTel, pUsrSMSGroupSet);
+			pRtnCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
+			pErrMessage = ((string)(result.GetParameterValue(2)));
+			return ((int)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetSysTable_ByItemCodeResult

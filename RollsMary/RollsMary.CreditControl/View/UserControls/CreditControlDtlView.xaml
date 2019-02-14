@@ -981,7 +981,24 @@
                                                 </StackPanel>
                                             </Border>
                                         </Border>
-
+                                        <Border
+                                            Grid.Row="2"
+                                            Grid.Column="7"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.txtCreditControlFollower}" />
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="2"
+                                            Grid.Column="8"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgentFollower}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
                                         <!--  Row 3  -->
                                         <Border
                                             Grid.Row="3"

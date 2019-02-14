@@ -1222,6 +1222,11 @@ namespace RollsMary.Report.ViewModel {
                                                 if (_isLocationSelectedAll) {
                                                     UcCompanyVM.wLocation = "";
                                                 }
+
+                                                if (pFunctionCd == "VIPROllTRANINTOUCHMANAGEMENTRPT") {
+                                                    UcCompanyVM.wLocationText = Utils.GetLangByKey(_item.wLabelName).Split('|')[0];
+                                                    UcCompanyVM.wCompanyText = Utils.GetLangByKey(_item.wLabelName).Split('|')[1];
+                                                }
                                             }
                                         }
                                         IsShowUC_COMP = true;
@@ -1290,6 +1295,10 @@ namespace RollsMary.Report.ViewModel {
                                                 //IsShowTime= false會去掉日期時間，加上這一句，再初始化日期
                                                 UcDateTimePeriodVM.wDateShift = UcDateTimePeriodVM.wDateShift;
                                             }
+                                        }
+                                        if (pFunctionCd == "VIPROllTRANINTOUCHMANAGEMENTRPT") {
+                                            UcDateTimePeriodVM.wFmDate = DateTime.Today;
+                                            UcDateTimePeriodVM.wToDate = DateTime.Today;
                                         }
                                         IsShowUC_DATE_P = true;
                                         break;
@@ -1408,6 +1417,11 @@ namespace RollsMary.Report.ViewModel {
                                             } else if (pFunctionCd == "AGENTMDCONTACTNOTERPT") {
                                                 UcDepartmentVM.IsShowTeamMember = false;
                                                 UcDepartmentVM.SelectedDepartment = UcDepartmentVM.DepartmentResult.Where(d => d.Key == "DEVELOP").Single();
+                                            } else if (pFunctionCd == "VIPROllTRANINTOUCHMANAGEMENTRPT") {
+                                                UcDepartmentVM.IsShowDepartment = false;
+                                                UcDepartmentVM.IsShowTeamMember = false;
+                                                UcDepartmentVM.SelectedDepartment = UcDepartmentVM.DepartmentResult.Where(d => d.Key == "HOUSEKEEPER").Single();
+                                                UcDepartmentVM.txtTeamText = Utils.GetLangByKey(_item.wLabelName);
                                             }
                                             IsShowUC_DEPT = true;
                                         }

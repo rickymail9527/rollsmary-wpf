@@ -45,5 +45,9 @@ namespace RollsMary.Base.Model {
 
         public string wCapitalType { get; set; }
 
+        public string wOperateRefNo { get; set; }
+
+        public long wAdmissionID { get; set; }
+
     }
 }

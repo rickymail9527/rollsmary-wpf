@@ -774,7 +774,7 @@
                                 <Border
                                     Style="{StaticResource BorderStyle_LeftTop}"
                                     Grid.Column="1"
-                                    Grid.Row="20"
+                                    Grid.Row="21"
                                     Visibility="{Binding VisAddCapital, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
                                         <b:TextBoxEx Text="{Binding ForeignTranDtlData.wCapitalTemp, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" />

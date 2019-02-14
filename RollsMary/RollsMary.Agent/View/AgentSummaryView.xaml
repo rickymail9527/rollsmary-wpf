@@ -2562,7 +2562,30 @@
                             </StackPanel>
                         </Border>
                         <StackPanel Visibility="{Binding IsShowCompAllStatusDtl, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <uc:UcCompanyView DataContext="{Binding UcCompAllStatusVM}" />
+                            <StackPanel Orientation="Horizontal">
+                                <uc:UcCompanyView DataContext="{Binding UcCompAllStatusVM}" />
+                                <TextBlock
+                                    Margin="30,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtCallBeforeIOU}"
+                                    Visibility="{Binding IsCallBeforeIOU, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                <TextBlock
+                                    Margin="30,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtApproveWithdrawa}"
+                                    Visibility="{Binding IsApproveWithdrawa, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                <TextBlock
+                                    Margin="30,0,0,0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtApproveRolling}"
+                                    Visibility="{Binding IsApproveRolling, Converter={StaticResource BoolToVisibilityConverter}}" />
+                            </StackPanel>
+
                             <b:ListViewEx
                                 x:Name="lvAgentSummaryComp"
                                 b:GridViewSort.DataSort="True"
@@ -4818,6 +4841,12 @@
                                         </Button.InputBindings>
                                     </Button>
                                 </StackPanel>
+                                <TextBlock
+                                    Margin="30,0,0,0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtCallBeforeIOU}"
+                                    Visibility="{Binding IsCallBeforeIOU, Converter={StaticResource BoolToVisibilityConverter}}" />
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal">
@@ -4854,7 +4883,18 @@
                                         </i:Interaction.Triggers>
                                     </TextBlock>
                                 </Border>
-
+                                <TextBlock
+                                    Margin="30,0,0,0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtApproveWithdrawa}"
+                                    Visibility="{Binding IsApproveWithdrawa, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                <TextBlock
+                                    Margin="30,0,0,0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtApproveRolling}"
+                                    Visibility="{Binding IsApproveRolling, Converter={StaticResource BoolToVisibilityConverter}}" />
                             </StackPanel>
 
                             <dxg:GridControl
@@ -5356,8 +5396,6 @@
                             <b:ListViewEx
                                 x:Name="lvUserList"
                                 VerticalAlignment="Stretch"
-                                b:AdornerBehaviour.Control="{StaticResource BusyCtrl_Remittance}"
-                                b:AdornerBehaviour.ShowAdorner="{Binding IsRemittanceBusy}"
                                 ItemsSource="{Binding RemittanceTranList}"
                                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                 ScrollViewer.VerticalScrollBarVisibility="Visible"

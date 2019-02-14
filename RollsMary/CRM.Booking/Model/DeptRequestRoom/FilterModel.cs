@@ -96,7 +96,7 @@ namespace CRM.Booking.Model {
         #endregion
 
         #region AutoCompletedTextBox
-        public event Action<FilterModel> LostKeyboardFocus;
+        public event Action<FilterModel> LostFocus;
 
         private bool __isKeyVisible = true;
         public bool IsKeyVisible {
@@ -142,15 +142,15 @@ namespace CRM.Booking.Model {
                 if (this.SelectedItem == null)
                     this.SelectedItem = this.ItemLst?.FirstOrDefault(item => string.Compare(item.Key, text, true) == 0 || string.Compare(item.Title, text, true) == 0);
                 else {
-                    var selectedItem = this.ItemLst?.FirstOrDefault(item => string.Compare(item.Key, text, true) == 0);
-                    if (selectedItem == null)
-                        selectedItem = this.ItemLst?.FirstOrDefault(item => string.Compare(item.Title, text, true) == 0);
+                    //var selectedItem = this.ItemLst?.FirstOrDefault(item => string.Compare(item.Key, text, true) == 0);
+                    //if (selectedItem == null)
+                    //    selectedItem = this.ItemLst?.FirstOrDefault(item => string.Compare(item.Title, text, true) == 0);
 
-                    this.SelectedItem = selectedItem;
+                    //this.SelectedItem = selectedItem;
                 }
             }
 
-            this.LostKeyboardFocus?.Invoke(this);
+            this.LostFocus?.Invoke(this);
         }
 
         public void Clearup() {

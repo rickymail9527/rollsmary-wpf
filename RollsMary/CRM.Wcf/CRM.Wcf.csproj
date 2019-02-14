@@ -419,6 +419,7 @@
     <Compile Include="ResponseModels\Other\GetUsers_ByDeptRp.cs" />
     <Compile Include="ResponseModels\Report\GetAccessTokenRp.cs" />
     <Compile Include="ResponseModels\Report\GetCRMReportLstRp.cs" />
+    <Compile Include="ResponseModels\Report\GetEventLstRp.cs" />
     <Compile Include="ResponseModels\Report\GetExcelReportRp.cs" />
     <Compile Include="ResponseModels\Report\GetExpenseType_ReportRp.cs" />
     <Compile Include="ResponseModels\Report\GetFilterParamLstRp.cs" />
@@ -461,6 +462,7 @@
     <Compile Include="ResponseModels\Share\GetSMSSendToSunPeopleRp.cs" />
     <Compile Include="ResponseModels\Share\GetSMSTemplateByPrefix_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetSMSHistory_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetStockSalesRefNoForShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetTaskSheetType_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetTaskSheetUsrLstRp.cs" />
     <Compile Include="ResponseModels\Share\GetTaskSheetUsr_ShareRp.cs" />

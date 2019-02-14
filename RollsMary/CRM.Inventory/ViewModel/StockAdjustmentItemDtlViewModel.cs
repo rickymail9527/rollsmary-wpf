@@ -559,7 +559,7 @@ namespace CRM.Inventory.ViewModel {
                                 wUnitCostHKD = item.wUnitCost,
                                 wConfirmQty = 0,
                                 wQty = 0,
-                                wOrgQty = StockInventoryLst.Where(x => x.wItemRid == item.wItemRid).Select(x => x.wQty - x.wOnHoldQty).FirstOrDefault(),
+                                wOrgQty = StockInventoryLst.Where(x => x.wPurchaseRid == item.wPurchaseRid && x.wCategoryRid == item.wCategoryRid && x.wItemRid == item.wItemRid).Select(x => x.wQty - x.wOnHoldQty).FirstOrDefault(),
                                 wCrtDt = DateTime.Now,
                                 wUpdDt = DateTime.Now,
                                 wStatus = 'A'
@@ -601,7 +601,7 @@ namespace CRM.Inventory.ViewModel {
                                 wUnitCostHKD = item.wUnitCost,
                                 wConfirmQty = 0,
                                 wQty = 0,
-                                wOrgQty = StockInventoryLst.Where(x => x.wItemRid == item.wItemRid).Select(x => x.wQty - x.wOnHoldQty).FirstOrDefault(),
+                                wOrgQty = StockInventoryLst.Where(x => x.wPurchaseRid == item.wPurchaseRid && x.wCategoryRid == item.wCategoryRid && x.wItemRid == item.wItemRid).Select(x => x.wQty - x.wOnHoldQty).FirstOrDefault(),
                                 wCrtDt = DateTime.Now,
                                 wUpdDt = DateTime.Now,
                                 wStatus = 'A'
@@ -648,7 +648,7 @@ namespace CRM.Inventory.ViewModel {
                             wUnitCostHKD = item.wUnitCost,
                             wConfirmQty = 0,
                             wQty = 0,
-                            wOrgQty = StockInventoryLst.Where(x => x.wItemRid == item.wItemRid).Select(x => x.wQty - x.wOnHoldQty).FirstOrDefault(),
+                            wOrgQty = StockInventoryLst.Where(x => x.wPurchaseRid == item.wPurchaseRid && x.wCategoryRid == item.wCategoryRid && x.wItemRid == item.wItemRid).Select(x => x.wQty - x.wOnHoldQty).FirstOrDefault(),
                             wCrtDt = DateTime.Now,
                             wUpdDt = DateTime.Now,
                             wStatus = 'A'

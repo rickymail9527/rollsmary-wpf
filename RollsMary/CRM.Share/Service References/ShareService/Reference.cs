@@ -4001,6 +4001,51 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetStockSalesRefNoForShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.SerializableAttribute()]
+    public partial class GetStockSalesRefNoForShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pStockSalesRidField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pStockSalesRid {
+            get {
+                return this.pStockSalesRidField;
+            }
+            set {
+                if ((this.pStockSalesRidField.Equals(value) != true)) {
+                    this.pStockSalesRidField = value;
+                    this.RaisePropertyChanged("pStockSalesRid");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetComplaintForShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
     public partial class GetComplaintForShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -5097,6 +5142,7 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.SetUnqualifiedRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetHotelRequestNoForShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetPurchaseLotNoForShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetStockSalesRefNoForShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetComplaintForShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.BaseListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetPersonTravelDoc_ShareRp))]
@@ -5401,6 +5447,29 @@ namespace CRM.Share.ShareService {
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public CRM.Share.ShareService.GetPurchaseLotNoForShareResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetStockSalesRefNoForShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.SerializableAttribute()]
+    public partial class GetStockSalesRefNoForShareRp : CRM.Share.ShareService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Share.ShareService.GetStockSalesRefNoForShareResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Share.ShareService.GetStockSalesRefNoForShareResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -7960,6 +8029,67 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetStockSalesRefNoForShareResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
+    [System.SerializableAttribute()]
+    public partial class GetStockSalesRefNoForShareResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wStockSalesRidField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
+                    this.wRefNoField = value;
+                    this.RaisePropertyChanged("wRefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wStockSalesRid {
+            get {
+                return this.wStockSalesRidField;
+            }
+            set {
+                if ((this.wStockSalesRidField.Equals(value) != true)) {
+                    this.wStockSalesRidField = value;
+                    this.RaisePropertyChanged("wStockSalesRid");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetComplaintForShareResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
     [System.SerializableAttribute()]
     public partial class GetComplaintForShareResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -9839,6 +9969,9 @@ namespace CRM.Share.ShareService {
         private string wEnameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGetKeyMethodField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wIsAgentHotelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -9858,6 +9991,9 @@ namespace CRM.Share.ShareService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wNeedDocumentPhotoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wPriorityField;
@@ -10049,6 +10185,19 @@ namespace CRM.Share.ShareService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGetKeyMethod {
+            get {
+                return this.wGetKeyMethodField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGetKeyMethodField, value) != true)) {
+                    this.wGetKeyMethodField = value;
+                    this.RaisePropertyChanged("wGetKeyMethod");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int wIsAgentHotel {
             get {
                 return this.wIsAgentHotelField;
@@ -10135,6 +10284,19 @@ namespace CRM.Share.ShareService {
                 if ((object.ReferenceEquals(this.wNameField, value) != true)) {
                     this.wNameField = value;
                     this.RaisePropertyChanged("wName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wNeedDocumentPhoto {
+            get {
+                return this.wNeedDocumentPhotoField;
+            }
+            set {
+                if ((this.wNeedDocumentPhotoField.Equals(value) != true)) {
+                    this.wNeedDocumentPhotoField = value;
+                    this.RaisePropertyChanged("wNeedDocumentPhoto");
                 }
             }
         }
@@ -20155,6 +20317,12 @@ namespace CRM.Share.ShareService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetPurchaseLotNoForShare", ReplyAction="http://tempuri.org/IShareService/GetPurchaseLotNoForShareResponse")]
         System.Threading.Tasks.Task<CRM.Share.ShareService.GetPurchaseLotNoForShareRp> GetPurchaseLotNoForShareAsync(CRM.Share.ShareService.GetPurchaseLotNoForShareRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetStockSalesRefNoForShare", ReplyAction="http://tempuri.org/IShareService/GetStockSalesRefNoForShareResponse")]
+        CRM.Share.ShareService.GetStockSalesRefNoForShareRp GetStockSalesRefNoForShare(CRM.Share.ShareService.GetStockSalesRefNoForShareRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetStockSalesRefNoForShare", ReplyAction="http://tempuri.org/IShareService/GetStockSalesRefNoForShareResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetStockSalesRefNoForShareRp> GetStockSalesRefNoForShareAsync(CRM.Share.ShareService.GetStockSalesRefNoForShareRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetAirportList", ReplyAction="http://tempuri.org/IShareService/GetAirportListResponse")]
         CRM.Share.ShareService.GetAirportListForShareRp GetAirportList(CRM.Share.ShareService.GetAirportListForShareRt pRt);
         
@@ -20705,6 +20873,14 @@ namespace CRM.Share.ShareService {
         
         public System.Threading.Tasks.Task<CRM.Share.ShareService.GetPurchaseLotNoForShareRp> GetPurchaseLotNoForShareAsync(CRM.Share.ShareService.GetPurchaseLotNoForShareRt pRt) {
             return base.Channel.GetPurchaseLotNoForShareAsync(pRt);
+        }
+        
+        public CRM.Share.ShareService.GetStockSalesRefNoForShareRp GetStockSalesRefNoForShare(CRM.Share.ShareService.GetStockSalesRefNoForShareRt pRt) {
+            return base.Channel.GetStockSalesRefNoForShare(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetStockSalesRefNoForShareRp> GetStockSalesRefNoForShareAsync(CRM.Share.ShareService.GetStockSalesRefNoForShareRt pRt) {
+            return base.Channel.GetStockSalesRefNoForShareAsync(pRt);
         }
         
         public CRM.Share.ShareService.GetAirportListForShareRp GetAirportList(CRM.Share.ShareService.GetAirportListForShareRt pRt) {

@@ -11,7 +11,7 @@ namespace RollsMary.Queue {
             //foreach (var _apiLog in list) {
             try {
                 //__res = PostDataToRESTSimpleRAW(_apiLog.wQueryStr, _apiLog.wPostData);
-                __res = PostDataToRESTSimple(_apiLog.wQueryStr, _apiLog.wPostData, false, "", null, QueueType.LUCKY_DRAW);
+                __res = PostDataToRESTSimple(_apiLog.wQueryStr, _apiLog.wPostData, false, "", null, QueueType.SUNPBX);
 
 
                 _apiLog.wResponse = __res;

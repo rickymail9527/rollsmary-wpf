@@ -1,4 +1,5 @@
 import fetch from "isomorphic-fetch";
+import strings from "../constants/lang";
 
 export function checkStatus(response) {
   if (!response.ok) {
@@ -81,3 +82,47 @@ export function getAPIConfig(method, jsonBody) {
   };
   return config;
 }
+
+export function rtnFail(errorCode){
+  switch(errorCode){
+    case 999:
+    case 9999:
+    case 10016004:
+    case 10016005:
+      return true;
+    default:
+      return false
+  }
+}
+
+export function rtnMsgTitle(wMsgNo){
+  console.log('tmsg',wMsgNo)
+  switch (wMsgNo) {
+    case "10000026":
+    case "10005002":
+    case "10000027":
+    case "10005003":
+    case "10016011":
+      return strings.av_title;
+    default:
+      return "";
+  }
+}
+
+export function rtnMsg(wMsgNo){
+  console.log('msg',strings[wMsgNo])
+  if (strings[wMsgNo] === undefined) {
+    return strings.timeout + " " + wMsgNo;
+  } else {
+    switch(wMsgNo){
+      case "10000026":
+      case "10005002":
+      case "10000027":
+      case "10005003":
+        return strings.av_title;
+      default:
+        return strings[wMsgNo];
+    }    
+  }
+}
+

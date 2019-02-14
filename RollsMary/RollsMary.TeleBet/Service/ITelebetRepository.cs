@@ -129,5 +129,14 @@ namespace RollsMary.TeleBet.Service {
         GetTelebetTranDtlLst_ByAdmissionIDRp GetTelebetTranDtlLst_ByAdmissionID(GetTelebetTranDtlLst_ByAdmissionIDRt pRt);
         Task<GetTelebetTranList_ByAdmissionIDRp> GetTelebetTranList_ByAdmissionIDAsync(GetTelebetTranList_ByAdmissionIDRt pRt);
         Task<SetProcessTelebetAdjustRollingRp> SetProcessTelebetAdjustRollingAsync(SetProcessTelebetAdjustRollingRt pRt);
+        Task<SendTelebetSMSRp> SendTelebetSMSAsync(SendTelebetSMSRt pRt);
+
+        Task<SCMv3_ActionTelebetExchangeRp> SCMv3_ActionTelebetExchangeAsync(SCMv3_ActionTelebetExchangeRt pRt);
+
+        Task<GetTelebetTranDtlTransferAllTranRp> GetTelebetTranDtlTransferAllTranAsync(GetTelebetTranDtlTransferAllTranRt pRt);
+
+        Task<GetTelebetGameHistByAdmissionIDRp> GetTelebetGameHistByAdmissionIDAsync(GetTelebetGameHistByAdmissionIDRt pRt);
+
+        Task<GetTeleBetGameRollingHistByAdmissionIDRp> GetTeleBetGameRollingHistByAdmissionIDAsync(GetTeleBetGameRollingHistByAdmissionIDRt pRt);
     }
 }

@@ -48,6 +48,10 @@
     <StartupObject />
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="CefSharp, Version=69.0.0.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\CefSharp.Common.67.0.0\CefSharp\x64\CefSharp.dll</HintPath>
+    </Reference>
     <Reference Include="DevExpress.Data.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\DevExpress\DevExpress.Data.v15.2.dll</HintPath>
@@ -824,6 +828,12 @@
     <None Include="Service References\AgentService\AgentService18.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\AgentService\AgentService19.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AgentService\AgentService191.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\AgentService\AgentService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -867,6 +877,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAnyTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAppsAuthAccessRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAppsAuthAccessRp1.datasource">
@@ -996,6 +1009,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentPreferenceByAgentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentProfileAppsSettingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentRemarkHisForAgentSummay_MDDRp.datasource">
@@ -1409,7 +1425,13 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.ProcessAgentTypeImportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SendTelbAgentWebPasswordSMSRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetActionUpdateTelRequestAgentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetAgentAppsAuthAccessRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetAgentAppsAuthAccessRp1.datasource">

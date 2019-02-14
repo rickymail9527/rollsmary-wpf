@@ -395,6 +395,29 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo);
 			return ((ISingleResult<GetCompany_ByCompNoResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SC_GetCompanyLstV2")]
+		public ISingleResult<SC_GetCompanyLstV2Result> SC_GetCompanyLstV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pIPAddress, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Float")] System.Nullable<double> pLongitude, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Float")] System.Nullable<double> pLatitude, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pIPAddress, pLongitude, pLatitude, pLangCd);
+			return ((ISingleResult<SC_GetCompanyLstV2Result>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SC_GetCustomerLst")]
+		public ISingleResult<SC_GetCustomerLstResult> SC_GetCustomerLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pLangCd);
+			return ((ISingleResult<SC_GetCustomerLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetApiAuthLog")]
+		public ISingleResult<SetApiAuthLogResult> SetApiAuthLog([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pProcessID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pQueryStr, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(1000)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRequestID, pProcessID, pQueryStr, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<SetApiAuthLogResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class WriteApiLogResult
@@ -11686,6 +11709,246 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 				if ((this._wCity != value))
 				{
 					this._wCity = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SC_GetCompanyLstV2Result
+	{
+		
+		private long _RowID;
+		
+		private int _wCompNo;
+		
+		private string _wName;
+		
+		private int _wSortSeq;
+		
+		private char _wMatchIP;
+		
+		private char _wMatchGPS;
+		
+		public SC_GetCompanyLstV2Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
+		public int wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
+		public string wName
+		{
+			get
+			{
+				return this._wName;
+			}
+			set
+			{
+				if ((this._wName != value))
+				{
+					this._wName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSortSeq", DbType="Int NOT NULL")]
+		public int wSortSeq
+		{
+			get
+			{
+				return this._wSortSeq;
+			}
+			set
+			{
+				if ((this._wSortSeq != value))
+				{
+					this._wSortSeq = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMatchIP", DbType="Char(1) NOT NULL")]
+		public char wMatchIP
+		{
+			get
+			{
+				return this._wMatchIP;
+			}
+			set
+			{
+				if ((this._wMatchIP != value))
+				{
+					this._wMatchIP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMatchGPS", DbType="Char(1) NOT NULL")]
+		public char wMatchGPS
+		{
+			get
+			{
+				return this._wMatchGPS;
+			}
+			set
+			{
+				if ((this._wMatchGPS != value))
+				{
+					this._wMatchGPS = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SC_GetCustomerLstResult
+	{
+		
+		private long _RowID;
+		
+		private string _wType;
+		
+		private string _wName;
+		
+		private string _wNickName;
+		
+		private string _wIdentity;
+		
+		public SC_GetCustomerLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wName
+		{
+			get
+			{
+				return this._wName;
+			}
+			set
+			{
+				if ((this._wName != value))
+				{
+					this._wName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNickName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wNickName
+		{
+			get
+			{
+				return this._wNickName;
+			}
+			set
+			{
+				if ((this._wNickName != value))
+				{
+					this._wNickName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIdentity", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wIdentity
+		{
+			get
+			{
+				return this._wIdentity;
+			}
+			set
+			{
+				if ((this._wIdentity != value))
+				{
+					this._wIdentity = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetApiAuthLogResult
+	{
+		
+		private int _Column1;
+		
+		public SetApiAuthLogResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Name="", Storage="_Column1", DbType="Int NOT NULL")]
+		public int Column1
+		{
+			get
+			{
+				return this._Column1;
+			}
+			set
+			{
+				if ((this._Column1 != value))
+				{
+					this._Column1 = value;
 				}
 			}
 		}

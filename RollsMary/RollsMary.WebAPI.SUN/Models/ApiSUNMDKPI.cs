@@ -159,6 +159,18 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         [JsonProperty(PropertyName = "wCreditRollingRatio")]
         public decimal wCreditRollingRatio { get; set; }
 
+        [JsonProperty(PropertyName = "wLatestCapital")]
+        public decimal wLatestCapital { get; set; }
+
+        [JsonProperty(PropertyName = "wLatestRolling")]
+        public decimal wLatestRolling { get; set; }
+
+        [JsonProperty(PropertyName = "wLatestWinLoss")]
+        public decimal wLatestWinLoss { get; set; }
+
+        [JsonProperty(PropertyName = "wIsBossSpecial")]
+        public string wIsBossSpecial { get; set; }
+
         //[JsonProperty(PropertyName = "wIsCurMth")]
         //public string wIsCurMth { get; set; }
 
@@ -446,4 +458,3 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
 
 }
-

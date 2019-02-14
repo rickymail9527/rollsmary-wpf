@@ -971,7 +971,7 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <TextBlock x:Name="PART_Watermark" Visibility="Collapsed" />
-                            <TextBox x:Name="PART_Editor" Text="{Binding Text, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox x:Name="PART_Editor" Text="{Binding Text, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
                             <Button x:Name="arrowBtn" Grid.Column="1" BorderBrush="{TemplateBinding BorderBrush}" />
                             <Popup
                                 x:Name="PART_Popup"

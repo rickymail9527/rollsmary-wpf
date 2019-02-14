@@ -11,6 +11,7 @@
         MCHECKLIST,
         DATEPICKER,
         TEXTBOX,
+        AC_TEXTBOX,
         /// <summary>
         /// 公司組件 多選   UcCompanyView.xaml
         /// </summary>

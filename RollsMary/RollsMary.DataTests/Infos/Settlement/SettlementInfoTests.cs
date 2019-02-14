@@ -2905,7 +2905,7 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
             }
         }
 
-
+        /*
         [Test()]
         public void GetSettleInstantInfoTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetSettleInstantInfo")) {
@@ -2945,9 +2945,9 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
-        }
+        }*/
 
-
+        /*
         [Test()]
         public void spqGetSettleInstantInfoTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "spqGetSettleInstantInfo")) {
@@ -2987,7 +2987,7 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
-        }
+        }*/
 
 
         [Test()]
@@ -3157,7 +3157,7 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
             }
         }
 
-
+        /*
         [Test()]
         public void GetSettleInstantPrintOutV2Test() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetSettleInstantPrintOutV2")) {
@@ -3197,7 +3197,7 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
-        }
+        }*/
 
 
         [Test()]

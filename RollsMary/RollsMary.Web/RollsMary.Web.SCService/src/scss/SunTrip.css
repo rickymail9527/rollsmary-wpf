@@ -34,7 +34,12 @@ body {
   font-size: 115%;
   color: rgb(175, 160, 119);
 }
-
+.sc-title-suntrip {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-weight: bold;
+  color: rgb(74, 74, 74);
+}
 .sc-title {
   color: black;
   border-style: solid;
@@ -55,7 +60,7 @@ body {
 
 .remark {
   font-family: "PingFangHK-Light";
-  color: rgb(182, 168, 127);
+  color: rgb(177, 43, 43);
   display: block;
   font-size: 70%;
 }
@@ -299,6 +304,64 @@ input[type="tel"] {
   -webkit-text-security: disc;
 }
 
+.myButtonStyle.sun-btn#SunButton {
+  background-color: #847350;
+  background: -webkit-linear-gradient(
+    -45deg,
+    rgb(134, 117, 77),
+    rgb(179, 168, 139),
+    rgb(144, 128, 91),
+    rgb(148, 133, 96),
+    rgb(207, 199, 177),
+    rgb(134, 117, 77)
+  );
+  background: -o-linear-gradient(
+    -45deg,
+    rgb(134, 117, 77),
+    rgb(179, 168, 139),
+    rgb(144, 128, 91),
+    rgb(148, 133, 96),
+    rgb(207, 199, 177),
+    rgb(134, 117, 77)
+  );
+  background: -moz-linear-gradient(
+    -45deg,
+    rgb(134, 117, 77),
+    rgb(179, 168, 139),
+    rgb(144, 128, 91),
+    rgb(148, 133, 96),
+    rgb(207, 199, 177),
+    rgb(134, 117, 77)
+  );
+  background: linear-gradient(
+    -45deg,
+    rgb(134, 117, 77),
+    rgb(179, 168, 139),
+    rgb(144, 128, 91),
+    rgb(148, 133, 96),
+    rgb(207, 199, 177),
+    rgb(134, 117, 77)
+  );
+}
+.myButtonStyle.btn-disabled {
+  /* background: rgb(218, 214, 203); */
+  background: rgb(238, 236, 229);
+
+  /* color: rgb(160, 158, 150); */
+  color: rgb(226, 223, 213);
+  text-shadow: 0 1px rgb(196, 194, 186);
+  border: 1px;
+  border-color: rgb(196, 194, 186, 0.5);
+  border-style: solid;
+}
+
+img.tick,
+img.tick-grey {
+  height: 15px;
+  padding-right: 30px;
+  padding-bottom: 3px;
+}
+
 .inputClass {
   border-width: 0px;
   border: 1px;
@@ -319,6 +382,10 @@ input[type="tel"] {
 
   padding-left: 6px;
   color: rgb(182, 168, 127);
+}
+
+.confirm-marg {
+  margin-top: 0px;
 }
 
 /* ----------- iPhone 5 and 5S ----------- */

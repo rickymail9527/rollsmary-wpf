@@ -55,9 +55,9 @@ namespace RollsMary.Data.Infos.SMSOperateDb.Tests {
 
 
         [Test()]
-        public void GetOpValue_SMSOperateCustStatus_ByKeyListTestTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetOpValue_SMSOperateCustStatus_ByKeyListTest")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOpValue_SMSOperateCustStatus_ByKeyListTest").ToList();
+        public void GetOpValue_SMSOperateCustStatus_ByKeyListTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetOpValue_SMSOperateCustStatus_ByKeyList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOpValue_SMSOperateCustStatus_ByKeyList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 0;
                 string TestResult = "";

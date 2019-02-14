@@ -203,6 +203,7 @@
     <Compile Include="Model\Extend\GetAgentRemarkHisForAgentSummayResult.cs" />
     <Compile Include="Model\Extend\GetIVRActionVerifyRequestDtlResult.cs" />
     <Compile Include="Model\Extend\GetMDAgentList_MDD_V2Result.cs" />
+    <Compile Include="Model\Extend\GetMthEndFxRateResult.cs" />
     <Compile Include="Model\Extend\GetUsrSMSTel_ByAgentCodeInResult.cs" />
     <Compile Include="Model\Extend\SUNCRM_GetAgentType_tagsResult.cs" />
     <Compile Include="Model\Extend\GetFunctionSearchPanelResult.cs" />
@@ -224,6 +225,7 @@
     <Compile Include="Model\MDAgentTripSubList_Month_MDDModel.cs" />
     <Compile Include="Model\Messages\AgentRemarkPopupMessage.cs" />
     <Compile Include="Model\Messages\AuthorizedMessage.cs" />
+    <Compile Include="Model\Messages\BtnCommandMessage.cs" />
     <Compile Include="Model\Messages\ChartDisplayModelMessage.cs" />
     <Compile Include="Model\Messages\ChartPieDisplayModelMessage.cs" />
     <Compile Include="Model\Messages\MDMthSchedulerSelectionChangedMessage.cs" />
@@ -387,6 +389,7 @@
     <Compile Include="ViewModel\MvvmObserver.cs" />
     <Compile Include="ViewModel\PopupIVRDirectCallViewModel.cs" />
     <Compile Include="ViewModel\Popup\CountDownViewModel.cs" />
+    <Compile Include="ViewModel\Popup\NotifyMessageBoxViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopCustomerRemarkViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAddressViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupCRMUploadFileViewModel.cs" />
@@ -475,6 +478,7 @@
     <Compile Include="ViewModel\UserControls\UcAgentCRMListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAgentLabelListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcComboCheckBoxViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCompanyViewModelV2.cs" />
     <Compile Include="ViewModel\UserControls\UcCRMCreditDescViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcListV2ViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcCRMDataSummaryByPeriodViewModel.cs" />
@@ -534,6 +538,9 @@
     <Compile Include="View\BaseCore.cs" />
     <Compile Include="View\Popup\CountDownView.xaml.cs">
       <DependentUpon>CountDownView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\NotifyMessageBoxView.xaml.cs">
+      <DependentUpon>NotifyMessageBoxView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupAddressView.xaml.cs">
       <DependentUpon>PopupAddressView.xaml</DependentUpon>
@@ -664,6 +671,10 @@
     <Page Include="Skins\Agent\CRMCreditSummaryTemplates.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\NotifyMessageBoxView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Popup\PopupIVRActionVerifyRequestView.xaml">
       <SubType>Designer</SubType>
@@ -876,6 +887,9 @@
     </Compile>
     <Compile Include="View\UserControls\UcComboCheckBoxView.xaml.cs">
       <DependentUpon>UcComboCheckBoxView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCompanyViewV2.xaml.cs">
+      <DependentUpon>UcCompanyViewV2.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcCRMCreditDescView.xaml.cs">
       <DependentUpon>UcCRMCreditDescView.xaml</DependentUpon>
@@ -1355,6 +1369,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\UcComboCheckBoxView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcCompanyViewV2.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1847,6 +1865,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService231.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService233.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService3.xsd">

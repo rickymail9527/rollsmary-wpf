@@ -89,6 +89,10 @@
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
+    <Reference Include="WpfControls, Version=1.0.0.8, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\WpfControls.dll</HintPath>
+    </Reference>
     <Reference Include="Xceed.Wpf.Toolkit, Version=2.9.15603.14400, Culture=neutral, PublicKeyToken=ba83ff368b7563c6, processorArchitecture=MSIL">
       <HintPath>..\Libs\Extended.Wpf.Toolkit\Xceed.Wpf.Toolkit.dll</HintPath>
     </Reference>
@@ -100,6 +104,7 @@
     <Compile Include="Helpers\CRMRptOptionLst\CheckInStatusLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ExpenseTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\FerryClassLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\DeptRoomEventLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\FerryRouteLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\FerryTicketStatus.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\FerryTicketTypeLst.cs" />
@@ -115,6 +120,7 @@
     <Compile Include="Helpers\CRMRptOptionLst\Utils.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\VoucherStatusLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\VoucherTypeLst.cs" />
+    <Compile Include="Helpers\InsertAutoCompleteTextBox.cs" />
     <Compile Include="Helpers\InsertMComboBox.cs" />
     <Compile Include="Helpers\RptOptionLst\ContactTranCategoryLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ContactTranDeptLst.cs" />
@@ -314,6 +320,9 @@
     <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetCRMReportLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetEventLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetExcelReportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -454,21 +463,6 @@
     <WCFMetadataStorage Include="Service References\ReportService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\CRMReportService\ReportService.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\CRMReportService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\CRMReportService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\CRMReportService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Service References\ReportService\ReportService.disco" />
   </ItemGroup>
   <ItemGroup>
@@ -479,6 +473,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\ReportService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\ReportService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

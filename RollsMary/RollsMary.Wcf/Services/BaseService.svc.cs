@@ -228,6 +228,24 @@ namespace RollsMary.Wcf.Services {
                             _chipMappingRt.bMainCompNo = pRt.pTransferModel.wCompNo;
                             _info.SetChipTranMapping(_chipMappingRt, ref _ErrCode, ref _msg);
                         }
+
+                        if (string.IsNullOrEmpty(_msg) || _msg == "OK") {//B數確認也需要update到TelebetTranDtlFundInRef
+                            var tranDtl = _info.GetTelebetTranDtlByRowID(pRt.pTransferModelExtend.TelebetTranDtlRowID, ref _msg).FirstOrDefault();
+                            if (tranDtl != null) {
+                                SetProcessTelebetTranDtlFundInRefRt rt = new SetProcessTelebetTranDtlFundInRefRt();
+                                rt.pLst = new List<TelebetTranDtlFundInRef>();
+                                rt.pLst.Add(new TelebetTranDtlFundInRef {
+                                    TelebetTranDtlRID = pRt.pTransferModelExtend.TelebetTranDtlRowID,
+                                    ActionType = pRt.pTransferModelExtend.ActionType,
+                                    AdmissionID = tranDtl.AdmissionID,
+                                    UUID = pGUID,
+                                    RecordState = "I",
+                                    UpdBy = pRt.pTransferModel.wUpdBy.Value,
+                                    UpdDT = DateTime.Now
+                                });
+                                _info.SetProcessTelebetTranDtlFundInRef(rt, ref _ErrCode, ref _msg);
+                            }
+                        }
                     }
                 }
             } catch (Exception _ex) {

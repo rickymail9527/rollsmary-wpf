@@ -1471,4 +1471,11 @@
       <Column Name="wLangCd" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetStockSalesRefNoForShare" Method="GetStockSalesRefNoForShare">
+    <Parameter Name="pStockSalesRid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetStockSalesRefNoForShareResult">
+      <Column Name="wStockSalesRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

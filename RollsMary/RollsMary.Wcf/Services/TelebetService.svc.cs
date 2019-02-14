@@ -1563,5 +1563,101 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public SendTelebetSMSRp SendTelebetSMS(SendTelebetSMSRt pRt) {
+            SendTelebetSMSRp _rp = new SendTelebetSMSRp();
+            int? _errCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _info.SendTelebetSMS(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public SCMv3_ActionTelebetExchangeRp SCMv3_ActionTelebetExchange(SCMv3_ActionTelebetExchangeRt pRt) {
+            SCMv3_ActionTelebetExchangeRp _rp = new SCMv3_ActionTelebetExchangeRp();
+
+            int? _errCode = 0;
+            string _msg = string.Empty;
+            string _guid = string.Empty;
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _rp.wLst = _info.SCMv3_ActionTelebetExchange(pRt, ref _errCode, ref _msg, ref _guid);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _errCode;
+                _rp.pErrMessage = _msg;
+                _rp.pGuid = _guid;
+                if ((_errCode ?? 0) != 0) {
+                    _rp.pRtnCode = _errCode.ToString();
+                }
+
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetTelebetTranDtlTransferAllTranRp GetTelebetTranDtlTransferAllTran(GetTelebetTranDtlTransferAllTranRt pRt) {
+            GetTelebetTranDtlTransferAllTranRp _rp = new GetTelebetTranDtlTransferAllTranRp();
+
+            string _msg = String.Empty;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _rp.wLst = _info.GetTelebetTranDtlTransferAllTran(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetTelebetGameHistByAdmissionIDRp GetTelebetGameHistByAdmissionID(GetTelebetGameHistByAdmissionIDRt pRt) {
+            GetTelebetGameHistByAdmissionIDRp _rp = new GetTelebetGameHistByAdmissionIDRp();
+
+            string _msg = String.Empty;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _rp.wLst = _info.GetTelebetGameHistByAdmissionID(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetTeleBetGameRollingHistByAdmissionIDRp GetTeleBetGameRollingHistByAdmissionID(GetTeleBetGameRollingHistByAdmissionIDRt pRt) {
+            GetTeleBetGameRollingHistByAdmissionIDRp _rp = new GetTeleBetGameRollingHistByAdmissionIDRp();
+
+            string _msg = String.Empty;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _rp.wLst = _info.GetTeleBetGameRollingHistByAdmissionID(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }

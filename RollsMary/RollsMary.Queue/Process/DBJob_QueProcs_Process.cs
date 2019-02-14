@@ -1542,6 +1542,88 @@ namespace RollsMary.Queue {
                 WriteEventLog(_ex.Message);
             }
         }
+
+        public void ProcessSCMv3StartTeleBettingSMS(long pCustomerRID, decimal pCapitalAmt, string pGunner) {
+            try {
+                __info.SetSCMv3StartTeleBettingSMS(pCustomerRID, pCapitalAmt, pGunner);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessSCMv3TelbNewCustomerSMS(long pCustomerRID) {
+            try {
+                __info.SetSCMv3TelbNewCustomerSMS(pCustomerRID);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessSCMv3TelbResendPasswordSMS(long pCustomerRID) {
+            try {
+                __info.SetSCMv3TelbResendPasswordSMS(pCustomerRID);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessSCMv3TelbResetPasswordSMS(long pCustomerRID) {
+            try {
+                __info.SetSCMv3TelbResetPasswordSMS(pCustomerRID);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessSCMv3TelbAgentWebPasswordSMS(string pAgentCodeIn) {
+            try {
+                __info.SetSCMv3TelbAgentWebPasswordSMS(pAgentCodeIn);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessSCMv3TelbExitSMS(long pAdmissionID) {
+            try {
+                __info.SetSCMv3TelbExitSMS(pAdmissionID);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessSCMv3TelebetWalletAgentAssignPointSMS(long pRowID) {
+            try {
+                __info.SetSCMv3TelebetWalletAgentAssignPointSMS(pRowID);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessSCMv3TelebetWalletCustFundOutSMS(long pRowID) {
+            try {
+                __info.SetSCMv3TelebetWalletCustFundOutSMS(pRowID);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessSCMv3TelebetFundInFromEasyBetSMS(long pRowID) {
+            try {
+                __info.SetSCMv3TelebetFundInFromEasyBetSMS(pRowID);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         //部門酒店訂房 SMS 通知
         public void ProcessDeptrespRoomSMSCRM(long pRowID, DateTime pSendDateTime, string pProcsType) {
 

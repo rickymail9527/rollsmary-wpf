@@ -44,20 +44,34 @@ namespace RollsMary.Place.ViewModel {
             base.Preload();
         }
 
-        public override bool Before_SaveCommand() {
-
+        public override bool Before_SearchCommand() {
             if ((AdmissionID ?? 0) == 0) {
                 ShowMessage(DialogType.Warning, Lang.msgInfoPlsInput + Lang.txtSession);
                 return false;
             }
 
-            return base.Before_SaveCommand();
+            return base.Before_SearchCommand();
         }
 
-        public override void Run_SaveCommand() {
-            SaveData();
-            base.Run_SaveCommand();
+        public override void Run_SearchCommand() {
+            SearchData();
+            base.Run_SearchCommand();
         }
+
+        //public override bool Before_SaveCommand() {
+
+        //    if ((AdmissionID ?? 0) == 0) {
+        //        ShowMessage(DialogType.Warning, Lang.msgInfoPlsInput + Lang.txtSession);
+        //        return false;
+        //    }
+
+        //    return base.Before_SaveCommand();
+        //}
+
+        //public override void Run_SaveCommand() {
+        //    SearchData();
+        //    base.Run_SaveCommand();
+        //}
 
         public override void Run_ResetCommand() {
             ResetData();
@@ -72,7 +86,7 @@ namespace RollsMary.Place.ViewModel {
 
         #region private
 
-        private void SaveData() {
+        private void SearchData() {
             CreatePage(typeof(View.EditRouteMachineBettingDtlView).Module.Name, typeof(View.EditRouteMachineBettingDtlView).FullName, ViewModelCode.EDITROUTEMACHINEBETTINGDTL, new EditRouteMachineBettingModel() {
                 AdmissionID = AdmissionID,
                 ActionCd = base.UpdateUserActionCd

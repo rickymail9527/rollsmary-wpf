@@ -12,6 +12,6 @@
             mc:Ignorable="d" >
 
     <DockPanel>
-        <WebBrowser b:WebBrowserBehavior.Source="{Binding EditRouteMachineBettingUrl}"/>
+        <ContentControl Content="{Binding EditRouteMachineBettingHost}" />
     </DockPanel>
 </local:BaseCore>

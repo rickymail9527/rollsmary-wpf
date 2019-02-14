@@ -382,6 +382,17 @@ namespace RollsMary.Enquiry.ViewModel {
                 FunctionCd = ViewModelCode.FOREIGNSMSENQUIRY;
                 _spvm.UcList1VM.ItemList = ForeignSMSTypeLst.Options;
             }
+            //SMS查詢(e城)
+            else if (base.MenuFunctionCd == ViewModelCode.SCMV3SMSENQUIRY) {
+                __smsType = "scmv3";
+                base.TitleName = Lang.typeSCMV3SMSENQUIRY_Core;
+                TitleName = Lang.typeSCMV3SMSENQUIRY_Core;
+                FunctionCd = ViewModelCode.SCMV3SMSENQUIRY;
+                _spvm.UcList1VM.ItemList = SCMv3TelbSMSTypeLst.Options;
+                if (_spvm != null) {
+                    _spvm.UcAgentCodeVM.IsShowAgentRemark = false;
+                }
+            }
             //SMS查詢(B數)
             else {
                 __smsType = "bplay";

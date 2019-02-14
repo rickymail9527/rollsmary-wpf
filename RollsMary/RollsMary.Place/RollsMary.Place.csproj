@@ -40,6 +40,18 @@
     <StartupObject />
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="CefSharp">
+      <HintPath>..\packages\CefSharp.Common.69.0.0\CefSharp\x86\CefSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp.Core">
+      <HintPath>..\packages\CefSharp.Common.69.0.0\CefSharp\x86\CefSharp.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp.WinForms">
+      <HintPath>..\packages\CefSharp.WinForms.69.0.0\CefSharp\x86\CefSharp.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp.Wpf">
+      <HintPath>..\packages\CefSharp.Wpf.69.0.0\CefSharp\x86\CefSharp.Wpf.dll</HintPath>
+    </Reference>
     <Reference Include="FontAwesome.WPF, Version=4.5.0.37524, Culture=neutral, PublicKeyToken=0758b07a11a4f466, processorArchitecture=MSIL" />
     <Reference Include="GalaSoft.MvvmLight">
       <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
@@ -62,6 +74,8 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows" />
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\MvvmLightLibs.5.0.2.0\lib\net45\System.Windows.Interactivity.dll</HintPath>
     </Reference>
@@ -76,6 +90,7 @@
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsFormsIntegration" />
     <Reference Include="Xceed.Wpf.Toolkit, Version=2.9.15603.14400, Culture=neutral, PublicKeyToken=ba83ff368b7563c6, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Extended.Wpf.Toolkit\Xceed.Wpf.Toolkit.dll</HintPath>
@@ -92,6 +107,7 @@
     <Compile Include="Model\Extend\GetPlaceNotifyTranLstResult.cs" />
     <Compile Include="Model\Extend\GetIOU_PLACEResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranDtl_PLACEResult.cs" />
+    <Compile Include="Model\Extend\GetRemark_PLACEResult.cs" />
     <Compile Include="Model\Extend\GetRollTranInForPlaceByCageResult.cs" />
     <Compile Include="Model\Extend\GetRollTranInForPlaceByCageV2Result.cs" />
     <Compile Include="Model\Extend\GetTableDtl_ByRowIdResult.cs" />
@@ -247,6 +263,7 @@
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -302,6 +319,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService1319.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService132.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService1320.xsd">
@@ -368,6 +388,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService20.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService21.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService3.xsd">

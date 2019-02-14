@@ -14623,6 +14623,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<char> wIsOperateTranField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsUsedRouteMachineField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLeaveRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -15383,6 +15386,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wIsOperateTranField.Equals(value) != true)) {
                     this.wIsOperateTranField = value;
                     this.RaisePropertyChanged("wIsOperateTran");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsUsedRouteMachine {
+            get {
+                return this.wIsUsedRouteMachineField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsUsedRouteMachineField, value) != true)) {
+                    this.wIsUsedRouteMachineField = value;
+                    this.RaisePropertyChanged("wIsUsedRouteMachine");
                 }
             }
         }
@@ -21679,6 +21695,9 @@ namespace RollsMary.Place.PlaceService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wWinLossHKDField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wZoneCDField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -22998,6 +23017,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wWinLossHKDField.Equals(value) != true)) {
                     this.wWinLossHKDField = value;
                     this.RaisePropertyChanged("wWinLossHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wZoneCD {
+            get {
+                return this.wZoneCDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wZoneCDField, value) != true)) {
+                    this.wZoneCDField = value;
+                    this.RaisePropertyChanged("wZoneCD");
                 }
             }
         }
@@ -31801,6 +31833,9 @@ namespace RollsMary.Place.PlaceService {
         private string wIsTripField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsUsedRouteMachineField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLeaveRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -32538,6 +32573,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wIsTripField, value) != true)) {
                     this.wIsTripField = value;
                     this.RaisePropertyChanged("wIsTrip");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsUsedRouteMachine {
+            get {
+                return this.wIsUsedRouteMachineField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsUsedRouteMachineField, value) != true)) {
+                    this.wIsUsedRouteMachineField = value;
+                    this.RaisePropertyChanged("wIsUsedRouteMachine");
                 }
             }
         }

@@ -346,6 +346,7 @@
         public const string CREDITCONTROL_APPOINTMENT = "CREDITCONTROL_APPOINTMENT";
         public const string LYNCSONCREDITRPTLST = "LYNCSONCREDITRPTLST";
         public const string LYNCSONCREDITRPTDTL = "LYNCSONCREDITRPTDTL";
+        public const string CREDITCONTROLV3FOLLOWERMANAGEMENT = "CREDITCONTROLV3FOLLOWERMANAGEMENT";
 
         //Rolling
         public const string COUNTERBAL = "COUNTERBAL";
@@ -614,6 +615,9 @@
 
         //SMS查詢(CRM)
         public const string CRMSMSENQUIRY = "CRMSMSENQUIRY";
+
+        //SMS查詢(e城)
+        public const string SCMV3SMSENQUIRY = "SCMV3SMSENQUIRY";
 
         //SMS IOU Reject Preview
         public const string POPUPIOUREJECTSMSPREVIEW = "POPUPIOUREJECTSMSPREVIEW";
@@ -1225,5 +1229,14 @@
 
         //電投轉碼調整確認
         public const string POPUPSCMV3TELEBETADJUSTROLLINGCONFIRM = "POPUPSCMV3TELEBETADJUSTROLLINGCONFIRM";
+
+        //電投記錄管理，右手邊List的詳情button popup
+        public const string POPUPSCMV3TELEBETTRANDTLTRANSFERALLTRAN = "POPUPSCMV3TELEBETTRANDTLTRANSFERALLTRAN";
+
+        //電投記錄管理,點數Popup
+        public const string POPUPSCMV3TELEBETGAMEHIST = "POPUPSCMV3TELEBETGAMEHIST";
+
+        //電投記錄管理,轉碼數Popup
+        public const string POPUPSCMV3TELEBETGAMEROLLINGHIST = "POPUPSCMV3TELEBETGAMEROLLINGHIST";
     }
 }

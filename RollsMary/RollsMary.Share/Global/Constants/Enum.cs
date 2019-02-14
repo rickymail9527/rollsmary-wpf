@@ -1341,6 +1341,8 @@ namespace RollsMary.Share.Global.Constants {
         SECOND = 1 << 1,
 
         STOREOUTAUTHCODE = 1 << 2,
+
+        PLACEUPDATE = 1 << 3,
     }
 
     //public enum CardReaderType {

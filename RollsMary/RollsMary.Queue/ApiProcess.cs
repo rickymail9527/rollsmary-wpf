@@ -37,9 +37,9 @@ namespace RollsMary.Queue {
                 CallApi_Sms_Internal(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.Sms_SunPeople) {
                 CallApi_Sms_SunPeople(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.Sms_SunSMS) {
+            } else if (pData.wQueueType == QueueType.Sms_SunSMS || pData.wQueueType == QueueType.SMS_SUN_MTHINT) {
                 CallApi_Sms_SunSMS(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.Sms_UO) {
+            } else if (pData.wQueueType == QueueType.Sms_UO || pData.wQueueType == QueueType.SMS_MTHINT) {
                 System.Threading.Thread.Sleep(ApiUtil.GetSms_UODelayTimeOut());
                 CallApi_Sms_UO(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.CRM) {
@@ -123,7 +123,8 @@ namespace RollsMary.Queue {
             //有一些先要執行成功才sp才算OK的，並且ProcessQueProcs不處理其它內容，e.g.Get Report，
             //為了避免下面的執行有錯，還Update Status，所以ProcessQueProcs放到後面才執行
             string[] _runExtFirstProcsType = { "ACCAPPFORM", "SALARYPDF", "DAILYEASYBETSMS", "OPERATETABLEHISSMS", "OPSTOTALWINLOSSROLLINGBYDATESMS", "TELEBET_WALLET_AGENT_ASSIGN_POINT_SMS", "TELEBET_WALLET_CUST_FUND_OUT_SMS", "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS",
-"MDMONITORLSTSMS","OP_TELEBET_MONITORING_SMS", "BDREMINDERFOLLOWSMS","AGENTSPECIALCREATESMS", "AGENTSPECIALCREATEREMINDSMS"};
+            "MDMONITORLSTSMS","OP_TELEBET_MONITORING_SMS", "BDREMINDERFOLLOWSMS","AGENTSPECIALCREATESMS", "AGENTSPECIALCREATEREMINDSMS","SCMV3_OP_TELEBET_MONITORING_SMS","SCMV3_START_TELEBETTING_SMS","SCMV3_TELB_NEWCUSTOMER_SMS","SCMV3_TELB_RESENDPW_SMS","SCMV3_TELB_RESETPW_SMS",
+            "SCMV3_TELB_AGENT_WEBPW_SMS","SCMV3_TELB_EXIT_SMS","SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS","SCMV3_TELB_WALLET_CUST_FUND_OUT_SMS","SCMV3_TELB_FUND_IN_FROM_EASYBET_SMS"};
 
             if (!_runExtFirstProcsType.Contains(pData.wProcsType)) {
                 ProcessQueProcs(pData.RowID, ref pRtnBatchNo);
@@ -1004,6 +1005,36 @@ namespace RollsMary.Queue {
                         __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                     }
                     break;
+                case "SCMV3_OP_TELEBET_MONITORING_SMS":
+                    try {
+
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        string _pOpStatus = string.Empty;
+                        string _pOpRefNo = string.Empty;
+                        string _pTelbCustomerID = string.Empty;
+                        string _pTableName = string.Empty;
+                        string _pSeatIDStr = string.Empty;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pOpStatus")) {
+                                _pOpStatus = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            } else if (spParam.StartsWith("@pOpRefNo")) {
+                                _pOpRefNo = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            } else if (spParam.StartsWith("@pTelbCustomerID")) {
+                                _pTelbCustomerID = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            } else if (spParam.StartsWith("@pTableName")) {
+                                _pTableName = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            } else if (spParam.StartsWith("@pSeatID")) {
+                                _pSeatIDStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        ProcessOpTeleBetMonitoringSMS(_pOpStatus, _pOpRefNo, _pTelbCustomerID, _pTableName, Convert.ToInt32(_pSeatIDStr));
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
                 case "BDREMINDERFOLLOWSMS":
                     try {
                         pData.wSpParam = pData.wSpParam.Replace(" ", "");
@@ -1062,6 +1093,174 @@ namespace RollsMary.Queue {
                     }
                     if (pHoldExpired == "Y") {
                         ProcessExpiredHoldSMS(pRowID);
+                    }
+                    break;
+                case "SCMV3_START_TELEBETTING_SMS":
+                    try {
+
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        long _pCustomerRID = 0;
+                        decimal _pCapitalAmt = 0;
+                        string _pGunner = string.Empty;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pCustomerRID")) {
+                                _pCustomerRID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                            } else if (spParam.StartsWith("@pCapitalAmt")) {
+                                _pCapitalAmt = decimal.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                            } else if (spParam.StartsWith("@pGunner")) {
+                                _pGunner = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        ProcessSCMv3StartTeleBettingSMS(_pCustomerRID, _pCapitalAmt, _pGunner);
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
+                case "SCMV3_TELB_NEWCUSTOMER_SMS":
+                    try {
+
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        long _pCustomerRID = 0;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pCustomerRID")) {
+                                _pCustomerRID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                            }
+                        }
+                        ProcessSCMv3TelbNewCustomerSMS(_pCustomerRID);
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
+                case "SCMV3_TELB_RESENDPW_SMS":
+                    try {
+
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        long _pCustomerRID = 0;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pCustomerRID")) {
+                                _pCustomerRID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                            }
+                        }
+                        ProcessSCMv3TelbResendPasswordSMS(_pCustomerRID);
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
+                case "SCMV3_TELB_RESETPW_SMS":
+                    try {
+
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        long _pCustomerRID = 0;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pCustomerRID")) {
+                                _pCustomerRID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                            }
+                        }
+                        ProcessSCMv3TelbResetPasswordSMS(_pCustomerRID);
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
+                case "SCMV3_TELB_AGENT_WEBPW_SMS":
+                    try {
+
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        pAgentCodeIn = "";
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pAgentCodeIn")) {
+                                pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        ProcessSCMv3TelbAgentWebPasswordSMS(pAgentCodeIn);
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
+                case "SCMV3_TELB_EXIT_SMS":
+                    try {
+
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        long _pAdmissionID = 0;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pAdmissionID")) {
+                                _pAdmissionID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                            }
+                        }
+                        ProcessSCMv3TelbExitSMS(_pAdmissionID);
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
+                case "SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS"://R#54742, OP#23490, [API+SP] 電投戶口錢包(好E投買點) 
+                    try {
+
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        long _RowID = 0;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pRowID")) {
+                                _RowID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                            }
+                        }
+                        ProcessSCMv3TelebetWalletAgentAssignPointSMS(_RowID);
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
+                case "SCMV3_TELB_WALLET_CUST_FUND_OUT_SMS"://R#54743, OP#23490, [API+SP] 電投戶口至代理錢包
+                    try {
+
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        long _RowID = 0;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pRowID")) {
+                                _RowID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                            }
+                        }
+                        ProcessSCMv3TelebetWalletCustFundOutSMS(_RowID);
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
+                case "SCMV3_TELB_FUND_IN_FROM_EASYBET_SMS"://R#54744, OP#23490, [API+SP] 好E投錢包至電投賬戶（E城）
+                    try {
+
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        long _RowID = 0;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pRowID")) {
+                                _RowID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                            }
+                        }
+                        ProcessSCMv3TelebetFundInFromEasyBetSMS(_RowID);
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                     }
                     break;
                 case "DEPTRESPROOM_CL2SMS":

@@ -22,5 +22,8 @@ namespace RollsMary.Data.RequestModels.Telebet {
         [DataMember]
         public decimal pAmount { get; set; }
 
+        [DataMember]
+        public bool pIsUpdateSysStatus { get; set; }
+
     }
 }

@@ -56700,6 +56700,9 @@ namespace RollsMary.Base.BaseService {
         private decimal wTTLChipAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wTeamRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUsrCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -56779,6 +56782,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wTTLChipAmtField.Equals(value) != true)) {
                     this.wTTLChipAmtField = value;
                     this.RaisePropertyChanged("wTTLChipAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wTeamRID {
+            get {
+                return this.wTeamRIDField;
+            }
+            set {
+                if ((this.wTeamRIDField.Equals(value) != true)) {
+                    this.wTeamRIDField = value;
+                    this.RaisePropertyChanged("wTeamRID");
                 }
             }
         }

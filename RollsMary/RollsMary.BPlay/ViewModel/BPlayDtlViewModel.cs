@@ -538,6 +538,19 @@ namespace RollsMary.BPlay.ViewModel {
                 }
             }
         }
+
+        public char _wExchangeStatus;
+        public char wExchangeStatus {
+            get { return _wExchangeStatus; }
+            set {
+                if (_afterload_Data) {
+                    Check_ActionCodeProcess("UPDATE", new ModelBase() { bActionType = ActionType.UPDATE }, ViewModelCode.BPLAY_DTL);
+                    value = BPlayTranDtlData.wExchangeStatus ?? 'N';
+                }                
+                Set(() => wExchangeStatus, ref _wExchangeStatus, value);
+            }
+        }
+
         #endregion
 
         #region Ratio
@@ -764,10 +777,25 @@ namespace RollsMary.BPlay.ViewModel {
                     break;
                 case "wCommRate":
                 case "wDrinkRate":
+                case "wRewardCommRate":
                     if (!_afterCommRateInit) {
                         SetCommRateHistory(false);
                     }
                     break;
+            }
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            try {
+                switch (pFunctionCd) {
+                    case ViewModelCode.BPLAY_DTL:
+                        if (pActionType == "UPDATE") {
+                            BPlayTranDtlData.wExchangeStatus = (BPlayTranDtlData.wExchangeStatus == 'Y' ? 'N' : 'Y');
+                        }
+                        break;
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
             }
         }
 
@@ -902,6 +930,7 @@ namespace RollsMary.BPlay.ViewModel {
 
                             RollComboSource = SysInfo.RollCombo.Where(q => q.wCompNo == BPlayTranDtlData.wGameSite && q.wShowType == "B" && (BPlayTranDtlData.wPlayType == q.wPlayType || string.IsNullOrEmpty(q.wPlayType))).ToList();
                             wRollCombo = BPlayTranDtlData.wChipCode + "|" + BPlayTranDtlData.wCustCurrCode;
+                            wExchangeStatus = BPlayTranDtlData.wExchangeStatus ?? 'N';
 
                             wTelebetTranDtlRowID = BPlayTranDtlData.wTelebetTranDtlRowID ?? 0;
                             //電投V2 再存入做B數加彩自動跳
@@ -1564,7 +1593,9 @@ namespace RollsMary.BPlay.ViewModel {
                         //2017-02-03 偷食拎月結佣金 
                         BPlayTranDtlData.wCommRate = _u.wLst.FirstOrDefault().wCommRate;
                         BPlayTranDtlData.wDrinkRate = _u.wLst.FirstOrDefault().wConsumeRate;
+                        BPlayTranDtlData.wRewardCommRate = _u.wLst.FirstOrDefault().wRewardCommRate;
                     } else {
+                        
                         //偷食...食津變佣金
                         if (BPlayTranDtlData.wIsSecretPlay == 'Y') {
                             BPlayTranDtlData.wCommRate = _u.wLst.FirstOrDefault().wCommRate + _u.wLst.FirstOrDefault().wConsumeRate;
@@ -1573,6 +1604,7 @@ namespace RollsMary.BPlay.ViewModel {
                             BPlayTranDtlData.wCommRate = _u.wLst.FirstOrDefault().wCommRate;
                             BPlayTranDtlData.wDrinkRate = _u.wLst.FirstOrDefault().wConsumeRate;
                         }
+                        BPlayTranDtlData.wRewardCommRate = _u.wLst.FirstOrDefault().wRewardCommRate;
                     }
 
 
@@ -1584,6 +1616,7 @@ namespace RollsMary.BPlay.ViewModel {
                 } else {
                     BPlayTranDtlData.wCommRate = 0;
                     BPlayTranDtlData.wDrinkRate = 0;
+                    BPlayTranDtlData.wRewardCommRate = 0;
 
                     BPlayTranDtlData.wForeignType = 'N';
                     BPlayTranDtlData.wForeignCommRate = 0;
@@ -1834,7 +1867,9 @@ namespace RollsMary.BPlay.ViewModel {
                 if (CommRateHistory == null || string.IsNullOrEmpty(pRefNo))
                     return;
 
-                if (CommRateHistory.wCommRateFrom == CommRateHistory.wCommRateTo && CommRateHistory.wDrinkRateFrom == CommRateHistory.wDrinkRateTo)
+                if (CommRateHistory.wCommRateFrom == CommRateHistory.wCommRateTo 
+                    && CommRateHistory.wDrinkRateFrom == CommRateHistory.wDrinkRateTo 
+                    && CommRateHistory.wRewardCommRateFrom == CommRateHistory.wRewardCommRateTo)
                     return;
 
                 CommRateHistory.RowID = 0;
@@ -1863,9 +1898,12 @@ namespace RollsMary.BPlay.ViewModel {
                 CommRateHistory.wCommRateTo = BPlayTranDtlData.wCommRate;
                 CommRateHistory.wDrinkRateFrom = BPlayTranDtlData.wDrinkRate;
                 CommRateHistory.wDrinkRateTo = BPlayTranDtlData.wDrinkRate;
+                CommRateHistory.wRewardCommRateFrom = BPlayTranDtlData.wRewardCommRate;
+                CommRateHistory.wRewardCommRateTo = BPlayTranDtlData.wRewardCommRate;
             } else {
                 CommRateHistory.wCommRateTo = BPlayTranDtlData.wCommRate;
                 CommRateHistory.wDrinkRateTo = BPlayTranDtlData.wDrinkRate;
+                CommRateHistory.wRewardCommRateTo = BPlayTranDtlData.wRewardCommRate;
             }
         }
 
@@ -2094,6 +2132,7 @@ namespace RollsMary.BPlay.ViewModel {
                 ,"wCommRate"
                 ,"wDrinkRate"
                 ,"BtnRatio_Add"
+                ,"wRewardCommRate"
 
                 //水錢
                 ,"InOut_Del"
@@ -2174,6 +2213,7 @@ namespace RollsMary.BPlay.ViewModel {
                 ,"wCommRate"
                 ,"wDrinkRate"
                 ,"BtnRatio_Add"
+                ,"wRewardCommRate"
 
                 //水錢
                 ,"InOut_Del"
@@ -2450,6 +2490,7 @@ namespace RollsMary.BPlay.ViewModel {
                 ,"wCommRate"
                 ,"wDrinkRate"
                 ,"BtnRatio_Add"
+                ,"wRewardCommRate"
 
                 //水錢
                 ,"InOut_Del"
@@ -2535,6 +2576,7 @@ namespace RollsMary.BPlay.ViewModel {
                 ,"wCommRate"
                 ,"wDrinkRate"
                 ,"BtnRatio_Add"
+                ,"wRewardCommRate"
 
                 //水錢
                 ,"InOut_Del"

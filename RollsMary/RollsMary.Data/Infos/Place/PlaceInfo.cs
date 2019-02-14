@@ -1,7 +1,7 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
-using RollsMary.Data.Api.RequestModels.Place;
-using RollsMary.Data.Api.ResponseModels.Place;
+using RollsMary.Data.Api.RequestModels;
+using RollsMary.Data.Api.ResponseModels;
 using RollsMary.Data.DataContext.Place_CRMContext;
 using RollsMary.Data.DataContext.PlaceContext;
 using RollsMary.Data.RequestModels.Place;
@@ -399,6 +399,7 @@ namespace RollsMary.Data.Infos.Place {
 
                     SetWinLoss_PLACEResult _rslt = _dc.SetWinLoss_PLACE(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).FirstOrDefault();
 
+                    
                     if (_rslt != null) {
                         _rtnRowId = _rslt.wCustWinLossRowID;
 
@@ -408,7 +409,8 @@ namespace RollsMary.Data.Infos.Place {
                                 string _apiMsg = string.Empty;
                                 string _gameAdmissionEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "CREATE_LIVE_GAME_ADMISSION_URL").Select(s => s.wValue).FirstOrDefault();
                                 GetCustWinLossTranForCreateLiveGameAdmissionResult _custWinLossTranResult = _dc.GetCustWinLossTranForCreateLiveGameAdmission(_rtnRowId).FirstOrDefault();
-                                if (_custWinLossTranResult != null && !string.IsNullOrEmpty(_gameAdmissionEndPoint)) {
+                                //SUNERP.dbo.TelebetCompSet有ZoneCd才需要獲取入場編號
+                                if (_custWinLossTranResult != null && !string.IsNullOrEmpty(_gameAdmissionEndPoint) && !string.IsNullOrEmpty(_custWinLossTranResult.wZoneCD)) {
                                     CreateLiveGameAdmissionRt _rt = new CreateLiveGameAdmissionRt();
                                     _rt.agentExternalId = _custWinLossTranResult.wAgentCodeIn;
                                     _rt.agentLogin = string.IsNullOrEmpty(_custWinLossTranResult.wAgentCode_Old) ? _custWinLossTranResult.wAgentCode : _custWinLossTranResult.wAgentCode_Old;
@@ -3083,7 +3085,8 @@ namespace RollsMary.Data.Infos.Place {
 
                     string _gameAdmissionEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "CREATE_LIVE_GAME_ADMISSION_URL").Select(s => s.wValue).FirstOrDefault();
                     GetCustWinLossTranForCreateLiveGameAdmissionResult _custWinLossTranResult = _dc.GetCustWinLossTranForCreateLiveGameAdmission(pRt.pCustWinLossTranRID).FirstOrDefault();
-                    if (_custWinLossTranResult != null && !string.IsNullOrEmpty(_gameAdmissionEndPoint)) {
+                    //SUNERP.dbo.TelebetCompSet有ZoneCd才需要獲取入場編號
+                    if (_custWinLossTranResult != null && !string.IsNullOrEmpty(_gameAdmissionEndPoint) && !string.IsNullOrEmpty(_custWinLossTranResult.wZoneCD)) {
                         CreateLiveGameAdmissionRt _rt = new CreateLiveGameAdmissionRt();
                         _rt.agentExternalId = _custWinLossTranResult.wAgentCodeIn;
                         _rt.agentLogin = string.IsNullOrEmpty(_custWinLossTranResult.wAgentCode_Old) ? _custWinLossTranResult.wAgentCode : _custWinLossTranResult.wAgentCode_Old;

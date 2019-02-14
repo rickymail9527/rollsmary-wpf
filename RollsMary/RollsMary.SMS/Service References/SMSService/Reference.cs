@@ -1357,6 +1357,9 @@ namespace RollsMary.SMS.SMSService {
         private string pExtNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pFlowCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1681,6 +1684,19 @@ namespace RollsMary.SMS.SMSService {
                 if ((object.ReferenceEquals(this.pExtNoField, value) != true)) {
                     this.pExtNoField = value;
                     this.RaisePropertyChanged("pExtNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pFlowCd {
+            get {
+                return this.pFlowCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pFlowCdField, value) != true)) {
+                    this.pFlowCdField = value;
+                    this.RaisePropertyChanged("pFlowCd");
                 }
             }
         }
@@ -2351,6 +2367,9 @@ namespace RollsMary.SMS.SMSService {
         private string pExcludeAgentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pFlowCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2476,6 +2495,19 @@ namespace RollsMary.SMS.SMSService {
                 if ((object.ReferenceEquals(this.pExcludeAgentField, value) != true)) {
                     this.pExcludeAgentField = value;
                     this.RaisePropertyChanged("pExcludeAgent");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pFlowCd {
+            get {
+                return this.pFlowCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pFlowCdField, value) != true)) {
+                    this.pFlowCdField = value;
+                    this.RaisePropertyChanged("pFlowCd");
                 }
             }
         }

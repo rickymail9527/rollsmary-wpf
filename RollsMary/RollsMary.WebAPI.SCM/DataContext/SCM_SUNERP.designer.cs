@@ -71,15 +71,6 @@ namespace RollsMary.WebAPI.SCM.DataContext
 			return ((ISingleResult<SetTelebetGameHistResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SCM_ActionTelebetExit")]
-		public int SCM_ActionTelebetExit([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAdmissionID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCustCurTableBal, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAdmissionID, pRefRID, pCustCurTableBal, pMainCompNo, pTestMode, pNonceToken, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
-			pErrMsg = ((string)(result.GetParameterValue(7)));
-			return ((int)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SCM_ActionTelebetFundOut")]
 		public int SCM_ActionTelebetFundOut([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAdmissionID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCustCurTableBal, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pFundOutAmt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -244,16 +235,6 @@ namespace RollsMary.WebAPI.SCM.DataContext
 			return ((int)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SCM_ActionTelebetFundInFromEasyBet")]
-		public int SCM_ActionTelebetFundInFromEasyBet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAdmissionIDFrom, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAdmissionIDTo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pAmount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCustCurTableBal, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pTelebetTranDtlRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAdmissionIDFrom, pAdmissionIDTo, pAmount, pCustCurTableBal, pRefRID, pMainCompNo, pTestMode, pNonceToken, pTelebetTranDtlRid, pErrCode, pErrMsg);
-			pTelebetTranDtlRid = ((System.Nullable<long>)(result.GetParameterValue(8)));
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(9)));
-			pErrMsg = ((string)(result.GetParameterValue(10)));
-			return ((int)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SCM_TelebetGameOperatorLogin")]
 		public int SCM_TelebetGameOperatorLogin([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pCompanyCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pUserId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(60)")] string pUserName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(200)")] string pCustTelSMS, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pCustomerRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] ref string pErrMsg)
 		{
@@ -272,13 +253,6 @@ namespace RollsMary.WebAPI.SCM.DataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(9)));
 			pErrMsg = ((string)(result.GetParameterValue(10)));
 			return ((int)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_GetTelbCustInfoByCustomerRID")]
-		public ISingleResult<SCM_GetTelbCustInfoByCustomerRIDResult> SCM_GetTelbCustInfoByCustomerRID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustomerRID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCustomerRID);
-			return ((ISingleResult<SCM_GetTelbCustInfoByCustomerRIDResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_GetTelbCustInfoByAdmissionID")]
@@ -352,16 +326,6 @@ namespace RollsMary.WebAPI.SCM.DataContext
 			return ((ISingleResult<SCM_GetTelebetCreditTranResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SCM_ActionTelebetPremiumAssignPoint")]
-		public int SCM_ActionTelebetPremiumAssignPoint([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAdmissionIDFrom, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAdmissionIDTo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustomerRIDTo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pAmount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCustCurTableBal, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pTelebetTranDtlRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAdmissionIDFrom, pAdmissionIDTo, pCustomerRIDTo, pAmount, pCustCurTableBal, pRefRID, pMainCompNo, pTestMode, pNonceToken, pTelebetTranDtlRid, pErrCode, pErrMsg);
-			pTelebetTranDtlRid = ((System.Nullable<long>)(result.GetParameterValue(9)));
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(10)));
-			pErrMsg = ((string)(result.GetParameterValue(11)));
-			return ((int)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_ActionUpLvlCustLogin")]
 		public ISingleResult<SCM_ActionUpLvlCustLoginResult> SCM_ActionUpLvlCustLogin([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLoginID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pLoginPW, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -394,6 +358,85 @@ namespace RollsMary.WebAPI.SCM.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pTestMode, pErrCode, pErrMsg);
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
 			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SCM_GenTeleBetMonitoringSMS")]
+		public int SCM_GenTeleBetMonitoringSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
+			pErrMsg = ((string)(result.GetParameterValue(2)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SCM_OpTeleBetMonitoringSMS")]
+		public int SCM_OpTeleBetMonitoringSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAdmissionID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTableNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTelebetRequestRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pSeatID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pActionType, pAdmissionID, pTableNo, pTelebetRequestRid, pSeatID);
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SCM_StartTeleBettingSMS")]
+		public int SCM_StartTeleBettingSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustomerRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCapitalAmt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pGunner, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCustomerRID, pCapitalAmt, pGunner, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SCM_ActionTelebetFundInFromEasyBet")]
+		public int SCM_ActionTelebetFundInFromEasyBet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAdmissionIDFrom, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAdmissionIDTo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pAmount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCustCurTableBalFrom, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCustCurTableBalTo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pTelebetTranDtlRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAdmissionIDFrom, pAdmissionIDTo, pAmount, pCustCurTableBalFrom, pCustCurTableBalTo, pRefRID, pMainCompNo, pTestMode, pNonceToken, pTelebetTranDtlRid, pErrCode, pErrMsg);
+			pTelebetTranDtlRid = ((System.Nullable<long>)(result.GetParameterValue(9)));
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(10)));
+			pErrMsg = ((string)(result.GetParameterValue(11)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SCM_ActionTelebetPremiumAssignPoint")]
+		public int SCM_ActionTelebetPremiumAssignPoint([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAdmissionIDFrom, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAdmissionIDTo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustomerRIDTo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pAmount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCustCurTableBalFrom, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCustCurTableBalTo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pTelebetTranDtlRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAdmissionIDFrom, pAdmissionIDTo, pCustomerRIDTo, pAmount, pCustCurTableBalFrom, pCustCurTableBalTo, pRefRID, pMainCompNo, pTestMode, pNonceToken, pTelebetTranDtlRid, pErrCode, pErrMsg);
+			pTelebetTranDtlRid = ((System.Nullable<long>)(result.GetParameterValue(10)));
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(11)));
+			pErrMsg = ((string)(result.GetParameterValue(12)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SCM_SendTelebetSMS")]
+		public int SCM_SendTelebetSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustomerRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pSMSType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCustomerRID, pSMSType, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_GetTelbCustInfoByCustomerRID")]
+		public ISingleResult<SCM_GetTelbCustInfoByCustomerRIDResult> SCM_GetTelbCustInfoByCustomerRID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustomerRID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCustomerRID);
+			return ((ISingleResult<SCM_GetTelbCustInfoByCustomerRIDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SCM_TelbAgentWebPasswordSMS")]
+		public int SCM_TelbAgentWebPasswordSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
+			pErrMsg = ((string)(result.GetParameterValue(2)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SCM_ActionTelebetExit")]
+		public int SCM_ActionTelebetExit([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAdmissionID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCustCurTableBal, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTableNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAdmissionID, pRefRID, pCustCurTableBal, pTableNo, pMainCompNo, pTestMode, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(7)));
+			pErrMsg = ((string)(result.GetParameterValue(8)));
 			return ((int)(result.ReturnValue));
 		}
 	}
@@ -1245,500 +1288,6 @@ namespace RollsMary.WebAPI.SCM.DataContext
 				if ((this._IsSCGunner != value))
 				{
 					this._IsSCGunner = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SCM_GetTelbCustInfoByCustomerRIDResult
-	{
-		
-		private long _RowID;
-		
-		private string _AgentCodeIn;
-		
-		private string _AgentCode_Old;
-		
-		private string _AgentCName;
-		
-		private string _TelbCustomerID;
-		
-		private string _TelbCustomerNumID;
-		
-		private string _TelbCurrCode;
-		
-		private string _CustName;
-		
-		private System.Nullable<decimal> _TelbCredit;
-		
-		private System.Nullable<char> _IsFirstLogin;
-		
-		private char _SysStatus;
-		
-		private decimal _AmountPoint;
-		
-		private decimal _AmountWinLoss;
-		
-		private decimal _AmountLiveWinLoss;
-		
-		private decimal _AmountGameOp;
-		
-		private System.Nullable<decimal> _AvailCredit;
-		
-		private decimal _TelbCustWallet;
-		
-		private System.Nullable<System.DateTime> _CreateDateTime;
-		
-		private string _TelbWrittenLang;
-		
-		private string _TelbNotifyAgent;
-		
-		private string _TelbCreditType;
-		
-		private string _GameOpUserId;
-		
-		private string _Remark;
-		
-		private char _IsTelbPremiumAcc;
-		
-		private long _UpLvlCustomerRid;
-		
-		private string _UpLvlCustomerID;
-		
-		private string _UpLvlCustName;
-		
-		public SCM_GetTelbCustInfoByCustomerRIDResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
-		public string AgentCodeIn
-		{
-			get
-			{
-				return this._AgentCodeIn;
-			}
-			set
-			{
-				if ((this._AgentCodeIn != value))
-				{
-					this._AgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Old", DbType="NVarChar(20)")]
-		public string AgentCode_Old
-		{
-			get
-			{
-				return this._AgentCode_Old;
-			}
-			set
-			{
-				if ((this._AgentCode_Old != value))
-				{
-					this._AgentCode_Old = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(50)")]
-		public string AgentCName
-		{
-			get
-			{
-				return this._AgentCName;
-			}
-			set
-			{
-				if ((this._AgentCName != value))
-				{
-					this._AgentCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustomerID", DbType="VarChar(30)")]
-		public string TelbCustomerID
-		{
-			get
-			{
-				return this._TelbCustomerID;
-			}
-			set
-			{
-				if ((this._TelbCustomerID != value))
-				{
-					this._TelbCustomerID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustomerNumID", DbType="VarChar(30)")]
-		public string TelbCustomerNumID
-		{
-			get
-			{
-				return this._TelbCustomerNumID;
-			}
-			set
-			{
-				if ((this._TelbCustomerNumID != value))
-				{
-					this._TelbCustomerNumID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCurrCode", DbType="VarChar(3)")]
-		public string TelbCurrCode
-		{
-			get
-			{
-				return this._TelbCurrCode;
-			}
-			set
-			{
-				if ((this._TelbCurrCode != value))
-				{
-					this._TelbCurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustName", DbType="NVarChar(30)")]
-		public string CustName
-		{
-			get
-			{
-				return this._CustName;
-			}
-			set
-			{
-				if ((this._CustName != value))
-				{
-					this._CustName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCredit", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> TelbCredit
-		{
-			get
-			{
-				return this._TelbCredit;
-			}
-			set
-			{
-				if ((this._TelbCredit != value))
-				{
-					this._TelbCredit = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsFirstLogin", DbType="Char(1)")]
-		public System.Nullable<char> IsFirstLogin
-		{
-			get
-			{
-				return this._IsFirstLogin;
-			}
-			set
-			{
-				if ((this._IsFirstLogin != value))
-				{
-					this._IsFirstLogin = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SysStatus", DbType="Char(1) NOT NULL")]
-		public char SysStatus
-		{
-			get
-			{
-				return this._SysStatus;
-			}
-			set
-			{
-				if ((this._SysStatus != value))
-				{
-					this._SysStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AmountPoint", DbType="Decimal(38,10) NOT NULL")]
-		public decimal AmountPoint
-		{
-			get
-			{
-				return this._AmountPoint;
-			}
-			set
-			{
-				if ((this._AmountPoint != value))
-				{
-					this._AmountPoint = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AmountWinLoss", DbType="Decimal(38,10) NOT NULL")]
-		public decimal AmountWinLoss
-		{
-			get
-			{
-				return this._AmountWinLoss;
-			}
-			set
-			{
-				if ((this._AmountWinLoss != value))
-				{
-					this._AmountWinLoss = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AmountLiveWinLoss", DbType="Decimal(38,10) NOT NULL")]
-		public decimal AmountLiveWinLoss
-		{
-			get
-			{
-				return this._AmountLiveWinLoss;
-			}
-			set
-			{
-				if ((this._AmountLiveWinLoss != value))
-				{
-					this._AmountLiveWinLoss = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AmountGameOp", DbType="Decimal(38,10) NOT NULL")]
-		public decimal AmountGameOp
-		{
-			get
-			{
-				return this._AmountGameOp;
-			}
-			set
-			{
-				if ((this._AmountGameOp != value))
-				{
-					this._AmountGameOp = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AvailCredit", DbType="Decimal(38,4)")]
-		public System.Nullable<decimal> AvailCredit
-		{
-			get
-			{
-				return this._AvailCredit;
-			}
-			set
-			{
-				if ((this._AvailCredit != value))
-				{
-					this._AvailCredit = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustWallet", DbType="Decimal(38,10) NOT NULL")]
-		public decimal TelbCustWallet
-		{
-			get
-			{
-				return this._TelbCustWallet;
-			}
-			set
-			{
-				if ((this._TelbCustWallet != value))
-				{
-					this._TelbCustWallet = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreateDateTime", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> CreateDateTime
-		{
-			get
-			{
-				return this._CreateDateTime;
-			}
-			set
-			{
-				if ((this._CreateDateTime != value))
-				{
-					this._CreateDateTime = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbWrittenLang", DbType="VarChar(10)")]
-		public string TelbWrittenLang
-		{
-			get
-			{
-				return this._TelbWrittenLang;
-			}
-			set
-			{
-				if ((this._TelbWrittenLang != value))
-				{
-					this._TelbWrittenLang = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbNotifyAgent", DbType="VarChar(10)")]
-		public string TelbNotifyAgent
-		{
-			get
-			{
-				return this._TelbNotifyAgent;
-			}
-			set
-			{
-				if ((this._TelbNotifyAgent != value))
-				{
-					this._TelbNotifyAgent = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCreditType", DbType="VarChar(10)")]
-		public string TelbCreditType
-		{
-			get
-			{
-				return this._TelbCreditType;
-			}
-			set
-			{
-				if ((this._TelbCreditType != value))
-				{
-					this._TelbCreditType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GameOpUserId", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string GameOpUserId
-		{
-			get
-			{
-				return this._GameOpUserId;
-			}
-			set
-			{
-				if ((this._GameOpUserId != value))
-				{
-					this._GameOpUserId = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string Remark
-		{
-			get
-			{
-				return this._Remark;
-			}
-			set
-			{
-				if ((this._Remark != value))
-				{
-					this._Remark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsTelbPremiumAcc", DbType="Char(1) NOT NULL")]
-		public char IsTelbPremiumAcc
-		{
-			get
-			{
-				return this._IsTelbPremiumAcc;
-			}
-			set
-			{
-				if ((this._IsTelbPremiumAcc != value))
-				{
-					this._IsTelbPremiumAcc = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpLvlCustomerRid", DbType="BigInt NOT NULL")]
-		public long UpLvlCustomerRid
-		{
-			get
-			{
-				return this._UpLvlCustomerRid;
-			}
-			set
-			{
-				if ((this._UpLvlCustomerRid != value))
-				{
-					this._UpLvlCustomerRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpLvlCustomerID", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string UpLvlCustomerID
-		{
-			get
-			{
-				return this._UpLvlCustomerID;
-			}
-			set
-			{
-				if ((this._UpLvlCustomerID != value))
-				{
-					this._UpLvlCustomerID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpLvlCustName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
-		public string UpLvlCustName
-		{
-			get
-			{
-				return this._UpLvlCustName;
-			}
-			set
-			{
-				if ((this._UpLvlCustName != value))
-				{
-					this._UpLvlCustName = value;
 				}
 			}
 		}
@@ -4581,6 +4130,500 @@ namespace RollsMary.WebAPI.SCM.DataContext
 				if ((this._RecordCount != value))
 				{
 					this._RecordCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SCM_GetTelbCustInfoByCustomerRIDResult
+	{
+		
+		private long _RowID;
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentCode_Old;
+		
+		private string _AgentCName;
+		
+		private string _TelbCustomerID;
+		
+		private string _TelbCustomerNumID;
+		
+		private string _TelbCurrCode;
+		
+		private string _CustName;
+		
+		private System.Nullable<decimal> _TelbCredit;
+		
+		private System.Nullable<char> _IsFirstLogin;
+		
+		private char _SysStatus;
+		
+		private decimal _AmountPoint;
+		
+		private decimal _AmountWinLoss;
+		
+		private decimal _AmountLiveWinLoss;
+		
+		private decimal _AmountGameOp;
+		
+		private System.Nullable<decimal> _AvailCredit;
+		
+		private decimal _TelbCustWallet;
+		
+		private System.Nullable<System.DateTime> _CreateDateTime;
+		
+		private string _TelbWrittenLang;
+		
+		private string _TelbNotifyAgent;
+		
+		private string _TelbCreditType;
+		
+		private string _GameOpUserId;
+		
+		private string _Remark;
+		
+		private char _IsTelbPremiumAcc;
+		
+		private long _UpLvlCustomerRid;
+		
+		private string _UpLvlCustomerID;
+		
+		private string _UpLvlCustName;
+		
+		public SCM_GetTelbCustInfoByCustomerRIDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Old", DbType="NVarChar(20)")]
+		public string AgentCode_Old
+		{
+			get
+			{
+				return this._AgentCode_Old;
+			}
+			set
+			{
+				if ((this._AgentCode_Old != value))
+				{
+					this._AgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(50)")]
+		public string AgentCName
+		{
+			get
+			{
+				return this._AgentCName;
+			}
+			set
+			{
+				if ((this._AgentCName != value))
+				{
+					this._AgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustomerID", DbType="VarChar(30)")]
+		public string TelbCustomerID
+		{
+			get
+			{
+				return this._TelbCustomerID;
+			}
+			set
+			{
+				if ((this._TelbCustomerID != value))
+				{
+					this._TelbCustomerID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustomerNumID", DbType="VarChar(30)")]
+		public string TelbCustomerNumID
+		{
+			get
+			{
+				return this._TelbCustomerNumID;
+			}
+			set
+			{
+				if ((this._TelbCustomerNumID != value))
+				{
+					this._TelbCustomerNumID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCurrCode", DbType="VarChar(3)")]
+		public string TelbCurrCode
+		{
+			get
+			{
+				return this._TelbCurrCode;
+			}
+			set
+			{
+				if ((this._TelbCurrCode != value))
+				{
+					this._TelbCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustName", DbType="NVarChar(30)")]
+		public string CustName
+		{
+			get
+			{
+				return this._CustName;
+			}
+			set
+			{
+				if ((this._CustName != value))
+				{
+					this._CustName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCredit", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> TelbCredit
+		{
+			get
+			{
+				return this._TelbCredit;
+			}
+			set
+			{
+				if ((this._TelbCredit != value))
+				{
+					this._TelbCredit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsFirstLogin", DbType="Char(1)")]
+		public System.Nullable<char> IsFirstLogin
+		{
+			get
+			{
+				return this._IsFirstLogin;
+			}
+			set
+			{
+				if ((this._IsFirstLogin != value))
+				{
+					this._IsFirstLogin = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SysStatus", DbType="Char(1) NOT NULL")]
+		public char SysStatus
+		{
+			get
+			{
+				return this._SysStatus;
+			}
+			set
+			{
+				if ((this._SysStatus != value))
+				{
+					this._SysStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AmountPoint", DbType="Decimal(38,10) NOT NULL")]
+		public decimal AmountPoint
+		{
+			get
+			{
+				return this._AmountPoint;
+			}
+			set
+			{
+				if ((this._AmountPoint != value))
+				{
+					this._AmountPoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AmountWinLoss", DbType="Decimal(38,10) NOT NULL")]
+		public decimal AmountWinLoss
+		{
+			get
+			{
+				return this._AmountWinLoss;
+			}
+			set
+			{
+				if ((this._AmountWinLoss != value))
+				{
+					this._AmountWinLoss = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AmountLiveWinLoss", DbType="Decimal(38,10) NOT NULL")]
+		public decimal AmountLiveWinLoss
+		{
+			get
+			{
+				return this._AmountLiveWinLoss;
+			}
+			set
+			{
+				if ((this._AmountLiveWinLoss != value))
+				{
+					this._AmountLiveWinLoss = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AmountGameOp", DbType="Decimal(38,10) NOT NULL")]
+		public decimal AmountGameOp
+		{
+			get
+			{
+				return this._AmountGameOp;
+			}
+			set
+			{
+				if ((this._AmountGameOp != value))
+				{
+					this._AmountGameOp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AvailCredit", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> AvailCredit
+		{
+			get
+			{
+				return this._AvailCredit;
+			}
+			set
+			{
+				if ((this._AvailCredit != value))
+				{
+					this._AvailCredit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustWallet", DbType="Decimal(38,10) NOT NULL")]
+		public decimal TelbCustWallet
+		{
+			get
+			{
+				return this._TelbCustWallet;
+			}
+			set
+			{
+				if ((this._TelbCustWallet != value))
+				{
+					this._TelbCustWallet = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreateDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> CreateDateTime
+		{
+			get
+			{
+				return this._CreateDateTime;
+			}
+			set
+			{
+				if ((this._CreateDateTime != value))
+				{
+					this._CreateDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbWrittenLang", DbType="VarChar(10)")]
+		public string TelbWrittenLang
+		{
+			get
+			{
+				return this._TelbWrittenLang;
+			}
+			set
+			{
+				if ((this._TelbWrittenLang != value))
+				{
+					this._TelbWrittenLang = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbNotifyAgent", DbType="VarChar(10)")]
+		public string TelbNotifyAgent
+		{
+			get
+			{
+				return this._TelbNotifyAgent;
+			}
+			set
+			{
+				if ((this._TelbNotifyAgent != value))
+				{
+					this._TelbNotifyAgent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCreditType", DbType="VarChar(10)")]
+		public string TelbCreditType
+		{
+			get
+			{
+				return this._TelbCreditType;
+			}
+			set
+			{
+				if ((this._TelbCreditType != value))
+				{
+					this._TelbCreditType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GameOpUserId", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string GameOpUserId
+		{
+			get
+			{
+				return this._GameOpUserId;
+			}
+			set
+			{
+				if ((this._GameOpUserId != value))
+				{
+					this._GameOpUserId = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
+		public string Remark
+		{
+			get
+			{
+				return this._Remark;
+			}
+			set
+			{
+				if ((this._Remark != value))
+				{
+					this._Remark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsTelbPremiumAcc", DbType="Char(1) NOT NULL")]
+		public char IsTelbPremiumAcc
+		{
+			get
+			{
+				return this._IsTelbPremiumAcc;
+			}
+			set
+			{
+				if ((this._IsTelbPremiumAcc != value))
+				{
+					this._IsTelbPremiumAcc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpLvlCustomerRid", DbType="BigInt NOT NULL")]
+		public long UpLvlCustomerRid
+		{
+			get
+			{
+				return this._UpLvlCustomerRid;
+			}
+			set
+			{
+				if ((this._UpLvlCustomerRid != value))
+				{
+					this._UpLvlCustomerRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpLvlCustomerID", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string UpLvlCustomerID
+		{
+			get
+			{
+				return this._UpLvlCustomerID;
+			}
+			set
+			{
+				if ((this._UpLvlCustomerID != value))
+				{
+					this._UpLvlCustomerID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpLvlCustName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string UpLvlCustName
+		{
+			get
+			{
+				return this._UpLvlCustName;
+			}
+			set
+			{
+				if ((this._UpLvlCustName != value))
+				{
+					this._UpLvlCustName = value;
 				}
 			}
 		}

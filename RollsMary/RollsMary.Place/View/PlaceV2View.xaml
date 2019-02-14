@@ -1568,6 +1568,10 @@
                                                                                     DisplayMemberBinding="{Binding wAdmissionID}"
                                                                                     Header="{x:Static lang:Lang.txtSession}" />
 
+                                                                                <GridViewColumn Width="auto" 
+                                                                                    DisplayMemberBinding="{Binding wIsUsedRouteMachine, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:YesNoOptLst.Options}}" 
+                                                                                    Header="{x:Static lang:Lang.global_txtGunnerMachine}" />
+
                                                                                 <GridViewColumn
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding Path=wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options}}"

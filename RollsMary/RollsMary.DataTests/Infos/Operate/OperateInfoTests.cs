@@ -151,7 +151,7 @@ namespace RollsMary.Data.Infos.Operate.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetOperateCompDtlResult> _rtnList = null;
                     try {
-                        __info.GetOperateCompDtlByAgentCodeIn(JsonConvert.DeserializeObject<GetOperateCompDtlRt>(_t.wInputJson), ref _rtnMsg);
+                        _rtnList = __info.GetOperateCompDtlByAgentCodeIn(JsonConvert.DeserializeObject<GetOperateCompDtlRt>(_t.wInputJson), ref _rtnMsg);
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
                         __testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {

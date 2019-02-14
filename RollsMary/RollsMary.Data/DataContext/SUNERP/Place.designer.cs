@@ -31,6 +31,12 @@ namespace RollsMary.Data.DataContext.SUNERP.PlaceContext
     #region Extensibility Method Definitions
     partial void OnCreated();
     #endregion
+	
+		public PlaceDataContext() : 
+				base(global::RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString, mappingSource)
+		{
+			OnCreated();
+		}
 		
 		public PlaceDataContext(string connection) : 
 				base(connection, mappingSource)

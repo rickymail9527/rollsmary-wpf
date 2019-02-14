@@ -53,18 +53,19 @@ namespace RollsMary.Data.Infos.Report.VIPReport {
                         _ws.Rows[_row].Cells["B"].Value = item.wContactTitle;
                         _ws.Rows[_row].Cells["C"].Value = item.wParticipator;
                         _ws.Rows[_row].Cells["D"].Value = item.wParticipatorID;
-                        _ws.Rows[_row].Cells["E"].Value = item.wCategory;
-                        _ws.Rows[_row].Cells["F"].Value = item.wSubCategory;
-                        _ws.Rows[_row].Cells["G"].Value = item.wStaffName;
-                        _ws.Rows[_row].Cells["H"].Value = item.wStaffID;
-                        _ws.Rows[_row].Cells["I"].Value = item.wFromDt;
-                        _ws.Rows[_row].Cells["J"].Value = item.wToDt;
-                        _ws.Rows[_row].Cells["K"].Value = item.wLocation;
-                        _ws.Rows[_row].Cells["L"].Value = item.wRemark;
-                        _ws.Rows[_row].Cells["M"].Value = item.wContactStatus;
-                        _ws.Rows[_row].Cells["N"].Value = item.wUpdDt;
-                        _ws.Rows[_row].Cells["O"].Value = item.wDept;
-                        _ws.Rows[_row].Cells["P"].Value = item.wUpdBy;
+                        _ws.Rows[_row].Cells["E"].Value = item.wParticipatorName;
+                        _ws.Rows[_row].Cells["F"].Value = item.wCategory;
+                        _ws.Rows[_row].Cells["G"].Value = item.wSubCategory;
+                        _ws.Rows[_row].Cells["H"].Value = item.wStaffName;
+                        _ws.Rows[_row].Cells["I"].Value = item.wStaffID;
+                        _ws.Rows[_row].Cells["J"].Value = item.wFromDt;
+                        _ws.Rows[_row].Cells["K"].Value = item.wToDt;
+                        _ws.Rows[_row].Cells["L"].Value = item.wLocation;
+                        _ws.Rows[_row].Cells["M"].Value = item.wRemark;
+                        _ws.Rows[_row].Cells["N"].Value = item.wContactStatus;
+                        _ws.Rows[_row].Cells["O"].Value = item.wUpdDt;
+                        _ws.Rows[_row].Cells["P"].Value = item.wDept;
+                        _ws.Rows[_row].Cells["Q"].Value = item.wUpdBy;
                     }
 
                     using (var _ms = new MemoryStream()) {

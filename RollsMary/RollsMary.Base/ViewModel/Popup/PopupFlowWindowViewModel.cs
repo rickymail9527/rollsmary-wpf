@@ -541,6 +541,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 Messenger.Default.Unregister<PopupBindingMessage>(this);
             });
             SetCommand_Enable();
+            ReBindingCommand();
             //Attach Global Property
             Variable.StaticPropertyChanged += Variable_GlobalPropertyChanged;
         }
@@ -587,6 +588,13 @@ namespace RollsMary.Base.ViewModel.Popup {
         //for popup command isenabled changed, like code in ForeignGameSiteView->SaveData
         private void SetCommand_Enable() {
             Messenger.Default.Register<BtnEnableMessage>(this, m => {
+                RaisePropertyChanged(m.pbutton);
+            });
+        }
+
+        //for popup command refresh Binding
+        private void ReBindingCommand() {
+            Messenger.Default.Register<BtnCommandMessage>(this, m => {
                 RaisePropertyChanged(m.pbutton);
             });
         }
@@ -687,6 +695,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                     if (pFlowCd == "EasyBetWallet") {
                         _GridView.Columns.Add(_Col_wEasyBetWalletRatioStr);
                     } else if (pFlowCd == "EasyBetWallet_V3") { //2018-11-14 R#52752  SCM V3 
+                        _GridView.Columns.Add(_Col_wEasyBetWalletRatioStr);
+                    } else if (pFlowCd == "SCMv3_EasyBet") {
                         _GridView.Columns.Add(_Col_wEasyBetWalletRatioStr);
                     }
                     break;
@@ -816,7 +826,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                         //Set Title
                         //OP#17393  好E投錢包記錄 Dtl界面左邊部分增加一個綜合借貸(未回M)
-                        if ((item.Item2.wFlowCd == "EasyBetWallet" || item.Item2.wFlowCd == "EasyBetWallet_V3") && item.Item2.wFunctionCd == "MARKERDTLV2" && item.Item2.wParamField == "pAgentCodeIn") {
+                        if ((item.Item2.wFlowCd == "EasyBetWallet" || item.Item2.wFlowCd == "EasyBetWallet_V3" || item.Item2.wFlowCd == "SCMv3_EasyBet") && item.Item2.wFunctionCd == "MARKERDTLV2" && item.Item2.wParamField == "pAgentCodeIn") {
                             item.Item2.Title = Share.Utils.GetLangByKey("type" + item.Item2.wFunctionCd + "_Core") + Lang.txtUnReturnM;
                         } else {
                             item.Item2.Title = Share.Utils.GetLangByKey("type" + item.Item2.wFunctionCd + "_Core");
@@ -841,6 +851,11 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                             //Set new btn
                             if (__FlowParam.bActionType == ActionType.INSERT) {
+                                item.Item2.wCanNew = 'N';
+                            }
+
+                            //好E投錢包管理V3，如果已經被聯盟E城好E投出碼確認綁定了，不可以新增
+                            if (item.Item2.wFlowCd == "EasyBetWallet_V3" && __FlowParam.pTelebetTranDtlRowID > 0 && item.Item2.wCanNew == 'Y') {//好E投錢包管理V3，如果已經
                                 item.Item2.wCanNew = 'N';
                             }
                         }
@@ -929,10 +944,6 @@ namespace RollsMary.Base.ViewModel.Popup {
                     //if no next, Call Current and mark it edit.
                     _Nextfs = _Curfs;
                 }
-            }
-
-            if (_Curfs.wFlowCd == "SCMv3_BPlay" && _Nextfs.wSeq == 6) {
-                _NextSeq = 999;
             }
 
             bool _IsInsert = (_Nextfs != _Curfs || pMessage.pFlowModel.pMustInset);

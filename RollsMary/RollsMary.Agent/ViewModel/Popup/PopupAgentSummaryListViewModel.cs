@@ -710,7 +710,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
         public Visibility VisIsSysTran { get { return _VisIsSysTran; } set { Set(() => VisIsSysTran, ref _VisIsSysTran, value); } }
 
-        private bool _IsSysTran;
+        private bool _IsSysTran = true;
 
         public bool IsThisSysTran {
             get { return _IsSysTran; }

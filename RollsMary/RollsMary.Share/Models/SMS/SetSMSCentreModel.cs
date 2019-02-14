@@ -30,5 +30,7 @@ namespace RollsMary.Share.Models.SMS {
         public string pIsVoid { get; set; }
 
         public long wTelebetWalletRowID { get; set; }
+
+        public string pFlowCd { get; set; }
     }
 }

@@ -126,8 +126,11 @@
   <data name="msgImageTooLarge" xml:space="preserve">
     <value>Photo is too large</value>
   </data>
+  <data name="msgReconnectFailure" xml:space="preserve">
+    <value>Reconnect Failed</value>
+  </data>
   <data name="msgSessionConflict" xml:space="preserve">
-    <value>The message could not be sent. the account has been logged in another device.</value>
+    <value>The message could not be sent. the account has been logged in another device. Will you reconnect?</value>
   </data>
   <data name="txtCopy" xml:space="preserve">
     <value>Copy</value>

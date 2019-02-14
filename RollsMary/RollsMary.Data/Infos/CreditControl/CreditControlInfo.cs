@@ -125,7 +125,9 @@ namespace RollsMary.Data.Infos.CreditControl {
                         pRt.pSuccessFm,
                         pRt.pSuccessTo,
                         pRt.pLineGrp,
-                        pRt.pArrearage
+                        pRt.pArrearage,
+                        pRt.pTeamRid,
+                        pRt.pUsrRID
                         ).ToList();
                 }
                 pMsg = "OK";
@@ -1719,5 +1721,60 @@ namespace RollsMary.Data.Infos.CreditControl {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetCreditControlAgentFollowDtl_ByAgentCodeInResult> GetCreditControlAgentFollowDtl_ByAgentCodeIn(GetCreditControlAgentFollowDtl_ByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetCreditControlAgentFollowDtl_ByAgentCodeInResult> _rtnList = null;
+            try {
+                using (CreditControlDataContext _dc = new CreditControlDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCreditControlAgentFollowDtl_ByAgentCodeIn(pRt.pAgentCodeIn, pRt.pStatus).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCreditControlAgentFollowDtl_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetCreditControlAgentFollowResult> GetCreditControlAgentFollow(GetCreditControlAgentFollowRt pRt, ref string pMsg) {
+            List<GetCreditControlAgentFollowResult> _rtnList = null;
+            try {
+                using (CreditControlDataContext _dc = new CreditControlDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCreditControlAgentFollow(pRt.pAgentCodeIn, pRt.pDeptRid, pRt.pLineGrp, pRt.pStatus, pRt.bPageNum, pRt.bPageSize).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCreditControlAgentFollow", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetTeamMemberList_CreditControlResult> GetTeamMemberList_CreditControl(GetTeamMemberList_CreditControlRt pRt, ref string pMsg) {
+            List<GetTeamMemberList_CreditControlResult> _rtnList = null;
+
+
+            try {
+                using (CreditControlDataContext _dc = new CreditControlDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTeamMemberList_CreditControl(pRt.pTeamRid).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTeamMemberList_CreditControl", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+
     }
 }

@@ -1113,6 +1113,22 @@ namespace CRM.Data.Infos.Share {
 
             return list;
         }
+
+        public List<GetStockSalesRefNoForShareResult> GetStockSalesRefNoForShare(GetStockSalesRefNoForShareRt pRt, ref string pMsg) {
+            List<GetStockSalesRefNoForShareResult> list = null;
+            try {
+                using (var dc = new ShareDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetStockSalesRefNoForShare(pRt.pStockSalesRid).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ShareInfo.GetStockSalesRefNoForShare", e);
+            }
+
+            return list;
+        }
         #endregion
 
         #region get static AirportList

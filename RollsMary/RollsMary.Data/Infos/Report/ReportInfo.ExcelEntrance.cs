@@ -1464,6 +1464,12 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region VIP見客管理報表
+                case "VIPROllTRANINTOUCHMANAGEMENTRPT":
+                    _rpt = new ExRptRollTranInTouchManagement(__valCollect);
+                    break;
+                #endregion
+
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

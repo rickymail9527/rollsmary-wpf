@@ -4251,7 +4251,23 @@ namespace RollsMary.Core.ViewModel {
             get {
                 return __showTelbDet && LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == "CUSTOMERTELBLST" && q.wActionType != "MENU").Any();
             }
-            set { Set(() => ShowTelbDet, ref __showTelbDet, value); }
+            set {
+                Set(() => ShowTelbDet, ref __showTelbDet, value);
+                RaisePropertyChanged("ShowSCMv3Telebet");
+                RaisePropertyChanged("ShowBtnTelbV2");
+            }
+        }
+
+        public bool ShowSCMv3Telebet {
+            get {
+                return ShowTelbDet && SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y";
+            }
+        }
+
+        public bool ShowBtnTelbV2 {
+            get {
+                return ShowTelbDet && !(SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y");
+            }
         }
 
         private int __deptNotificationCnt = 0;

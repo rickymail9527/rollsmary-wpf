@@ -3202,7 +3202,9 @@ namespace RollsMary.Agent.ViewModel {
                 LoadCRMAgentSMSPreference("");
                 UcNationVM.LoadNationData(AgentNation, string.Empty, string.Empty, string.Empty);
                 SetAgentCreateState();
-                GetAgentSunAppsAuth("0");
+                if (__agentType == "AUTH") {
+                    GetAgentSunAppsAuth("0");
+                }
             } else {
                 var param = ((EditAgentMessage)ParamIn);
                 //load agent
@@ -3494,7 +3496,9 @@ namespace RollsMary.Agent.ViewModel {
 
                         LoadAgentExt(AgentDtlResult.wAgentCodeIn);
                         LoadAgentAuthAccess(AgentDtlResult.wAgentCodeIn);
-                        GetAgentSunAppsAuth(AgentDtlResult.wAgentCodeIn);
+                        if (AgentDtlResult.wType == "AUTH") {
+                            GetAgentSunAppsAuth(AgentDtlResult.wAgentCodeIn);
+                        }
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
                     }
@@ -4243,8 +4247,9 @@ namespace RollsMary.Agent.ViewModel {
                         }
 
                         //Post Agent SunApps New Auth Right to WebAPI
-                        SetAgentAppsNewAuthAccess(((EditAgentMessage)ParamIn).pActionType == 'I' ? _rtn.wResult.RowID.ToString() : AgentDtlResult.wAgentCodeIn);
-
+                        if (AgentDtlResult.wType == "AUTH") {
+                            SetAgentAppsNewAuthAccess(((EditAgentMessage)ParamIn).pActionType == 'I' ? _rtn.wResult.RowID.ToString() : AgentDtlResult.wAgentCodeIn);
+                        }
                         // Update CRM SMS Template Setting
                         if (AgentDtlResult.wType == "AGENT") {
                             __SMSCRMData.ForEach(s => s.wAgentCodeIn = (((EditAgentMessage)ParamIn).pActionType == 'I' ? _rtn.wResult.RowID.ToString() : AgentDtlResult.wAgentCodeIn));
@@ -5159,18 +5164,35 @@ namespace RollsMary.Agent.ViewModel {
         private void SendAgentWebPasswordTelebet(string pLineGrp, string pShareGrp) {
             if ((!(pLineGrp == "V" || pShareGrp.StartsWith("ZU"))) && IsSendSMS == true) {
                 if (__IsGenWebPassword) {
-                    List<object> _smsResultList = new List<object>();
-                    if (smsModelList == null)
-                        smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+                    if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
+                        SCMv3SendTelbAgentWebPasswordSMS(AgentDtlResult.wAgentCodeIn);
+                    } else {
+                        List<object> _smsResultList = new List<object>();
+                        if (smsModelList == null)
+                            smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
-                    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-                    _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
-                    _smsModel.SMSType = SMSTemplateType.SMS_TELB_AGENT_WEBPW;
-                    _smsModel.MainCompNo = LoginInfo.wCompMainNo;
-                    _smsModel.ActionType = 'I';
-                    _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-                    smsModelList.Add(_smsModel);
+                        Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                        _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+                        _smsModel.SMSType = SMSTemplateType.SMS_TELB_AGENT_WEBPW;
+                        _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                        _smsModel.ActionType = 'I';
+                        _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                        smsModelList.Add(_smsModel);
+                    }
                 }
+            }
+        }
+
+        private async void SCMv3SendTelbAgentWebPasswordSMS(string pAgentCodeIn) {
+            try {
+                SendTelbAgentWebPasswordSMSRt _rt = new SendTelbAgentWebPasswordSMSRt() { };
+                _rt.pAgentCodeIn = pAgentCodeIn;
+                SendTelbAgentWebPasswordSMSRp _c = await _repository.SendTelbAgentWebPasswordSMSAsync(_rt);
+                if (_c.msg != "OK") {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _c.msg);
+                }
+            } catch (System.Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + ex.Message);
             }
         }
 
@@ -5752,13 +5774,7 @@ namespace RollsMary.Agent.ViewModel {
                     SunAppAuthRight = new ObservableCollection<SunAppAuthRightItem>(JsonConvert.DeserializeObject<List<SunAppAuthRightItem>>(_rp.wResult));
                     if (pAgentCodeIn == "0") {
                         SunAppAuthRight.ToList().ForEach(p => p.IsSelected = false);
-                    } else {
-
                     }
-
-                } else {
-                    SunAppAuthRightResult _sunAppAuthRightResult = JsonConvert.DeserializeObject<SunAppAuthRightResult>(_rp.wResult);
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _sunAppAuthRightResult.wMessage);
                 }
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);

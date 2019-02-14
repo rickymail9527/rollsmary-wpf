@@ -46,6 +46,7 @@
                         <RowDefinition Height="35" />
                         <RowDefinition Height="35" />
                         <RowDefinition Height="35" />
+                        <RowDefinition Height="35" />
                     </Grid.RowDefinitions>
                     <Border
                         Grid.Row="0"
@@ -271,6 +272,28 @@
                                 IsEnabled="False"
                                 Style="{StaticResource TextBoxStyle}"
                                 Text="{Binding TelebetTranFundInRequestByRowID.TelbBPlayRatio, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbBPlayRatioOptLst.Options}}" />
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="10"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtOperateRefNo}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="10"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <TextBox
+                                Width="150"
+                                HorizontalAlignment="Left"
+                                IsEnabled="{Binding IsEnabledOperateRefNo}"
+                                Style="{StaticResource TextBoxStyle}"
+                                Text="{Binding TelebetTranFundInRequestByRowID.OperateRefNo}" />
                         </Border>
                     </Border>
                 </Grid>

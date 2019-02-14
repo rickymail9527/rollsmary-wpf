@@ -25,6 +25,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lstV2.Add(new Option() { Key = "FUND_OUT_PROCESS", Title = Lang.txtFundOutProcess });
 
             __lstV3.Add(new Option() { Key = "FUND_IN", Title = Lang.txtTelbActionType_FUND_IN });
+            __lstV3.Add(new Option() { Key = "FUND_IN_REQUEST", Title = Lang.txtTelbActionType_FUND_IN_REQUEST });
             __lstV3.Add(new Option() { Key = "FUND_OUT_REQUEST", Title = Lang.txtTelbActionType_FUND_OUT_REQUEST });
             __lstV3.Add(new Option() { Key = "FUND_OUT_SUCCESS", Title = Lang.txtTelbActionType_FUND_OUT_SUCCESS });
             __lstV3.Add(new Option() { Key = "PLAY_EXIT", Title = Lang.txtTelbActionType_PLAY_EXIT });

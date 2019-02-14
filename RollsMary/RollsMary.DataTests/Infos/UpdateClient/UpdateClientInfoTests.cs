@@ -53,10 +53,11 @@ namespace RollsMary.Data.Infos.UpdateClient.Tests {
                 throw;
             }
         }
+
         [Test()]
-        public void GetSysTable_ByItem_UpdateClientTestTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetSysTable_ByItem_UpdateClientTest")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetSysTable_ByItem_UpdateClientTest").ToList();
+        public void GetSysTable_ByItem_UpdateClientTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetSysTable_ByItem_UpdateClient")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetSysTable_ByItem_UpdateClient").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 0;
                 string TestResult = "";
@@ -66,7 +67,8 @@ namespace RollsMary.Data.Infos.UpdateClient.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetSysTable_ByItemCode_UpdateClientResult _rtnList = null;
                     try {
-                        _rtnList = __info.GetSysTable_ByItem_UpdateClient(_t.wInputJson, ref _rtnMsg);
+                        ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
+                        _rtnList = __info.GetSysTable_ByItem_UpdateClient(rt.pItemCode, ref _rtnMsg);
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
                         __testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -93,10 +95,11 @@ namespace RollsMary.Data.Infos.UpdateClient.Tests {
                 Assert.Fail(msg);
             }
         }
+
         [Test()]
-        public void GetEndPointByCageCodeInTestTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetEndPointByCageCodeInTest")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetEndPointByCageCodeInTest").ToList();
+        public void GetEndPointByCageCodeInTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetEndPointByCageCodeIn")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetEndPointByCageCodeIn").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 0;
                 string TestResult = "";

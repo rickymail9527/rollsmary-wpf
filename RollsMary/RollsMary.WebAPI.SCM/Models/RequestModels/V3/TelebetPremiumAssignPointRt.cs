@@ -14,8 +14,11 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels.V3 {
         [JsonProperty(PropertyName = "amount")]
         public decimal pAmount { get; set; }
 
-        [JsonProperty(PropertyName = "custCurTableBal")]
-        public decimal pCustCurTableBal { get; set; }
+        [JsonProperty(PropertyName = "custCurTableBalFrom")]
+        public decimal pCustCurTableBalFrom { get; set; }
+
+        [JsonProperty(PropertyName = "custCurTableBalTo")]
+        public decimal pCustCurTableBalTo { get; set; }
 
         [JsonProperty(PropertyName = "fundInOutRowId")]
         public long pRefRID { get; set; }

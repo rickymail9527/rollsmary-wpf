@@ -1325,6 +1325,34 @@ namespace RollsMary.CreditControl.Service {
 
             return _rtn;
         }
+        public GetCreditControlAgentFollowRp GetCreditControlAgentFollow(GetCreditControlAgentFollowRt pRt) {
+            GetCreditControlAgentFollowRp _rtn = new GetCreditControlAgentFollowRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.GetCreditControlAgentFollow(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public GetTeamMemberList_CreditControlRp GetTeamMemberList_CreditControl(GetTeamMemberList_CreditControlRt pRt) {
+            GetTeamMemberList_CreditControlRp _rtn = new GetTeamMemberList_CreditControlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.GetTeamMemberList_CreditControl(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
 
 
         public async Task<GetAgentFollowRp> GetAgentFollowAsync(GetAgentFollowRt pRt) {
@@ -1333,6 +1361,20 @@ namespace RollsMary.CreditControl.Service {
                 try {
                     pRt.bMainCompNo = LoginInfo.wCompMainNo;
                     _rtn = await _client.GetAgentFollowAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetCreditControlAgentFollowRp> GetCreditControlAgentFollowAsync(GetCreditControlAgentFollowRt pRt) {
+            GetCreditControlAgentFollowRp _rtn = new GetCreditControlAgentFollowRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetCreditControlAgentFollowAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -1354,6 +1396,17 @@ namespace RollsMary.CreditControl.Service {
             return _rtn;
         }
 
+        public async Task<GetCreditControlAgentFollowDtl_ByAgentCodeInRp> GetCreditControlAgentFollowDtl_ByAgentCodeInAsync(GetCreditControlAgentFollowDtl_ByAgentCodeInRt pRt) {
+            GetCreditControlAgentFollowDtl_ByAgentCodeInRp _rtn = new GetCreditControlAgentFollowDtl_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCreditControlAgentFollowDtl_ByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
 
+            return _rtn;
+        }
     }
 }

@@ -6,6 +6,7 @@ import "../../scss/SunTrip.css";
 import strings from "../../constants/lang";
 import AlertConfirm from "../AlertConfirm/AlertConfirm";
 import Loading from "../../components/Loading";
+import { rtnMsgTitle, rtnMsg } from "../../utils/apiUtils"
 
 export default class Captcha extends Component {
   componentDidUpdate(prevProps, prevState) {
@@ -14,7 +15,7 @@ export default class Captcha extends Component {
       this.props.verifyResult.response.wSuccess
     ) {
       // this.props.history.push(this.props.successurl);
-      this.props.showAlert("", "成功");
+      this.props.showAlert("", strings.success);
     }
 
     if (
@@ -30,24 +31,11 @@ export default class Captcha extends Component {
   };
 
   getAlertMsgTitle = () => {
-    switch (this.props.verifyResult.error.wMsgNo) {
-      case "10000026":
-      case "10005002":
-      case "10000027":
-      case "10005003":
-      case "10016011":
-        return strings.av_title;
-      default:
-        return "";
-    }
+    return rtnMsgTitle(this.props.verifyResult.error.wMsgNo)
   };
 
   getAlertMsgBody = () => {
-    if (strings[this.props.verifyResult.error.wMsgNo] === undefined) {
-      return strings.av_title + " " + this.props.verifyResult.error.wMsgNo;
-    } else {
-      return strings[this.props.verifyResult.error.wMsgNo];
-    }
+    return rtnMsg(this.props.verifyResult.error.wMsgNo)
   };
 
   render() {
@@ -66,11 +54,13 @@ export default class Captcha extends Component {
           </div> */}
 
           <div className="sc-title">
-            <span className="custom-span">合共需付款</span>
+            <span className="custom-span">{strings.totalAmount}</span>
             <br />
-            <b className="custom-line-height">30,908 分</b>
+            <b className="custom-line-height">30,908 {strings.score}</b>
 
-            <span className="small-text-span">(相等於HKD $30,908)</span>
+            <span className="small-text-span">
+              (${strings.equalTo}HKD $30,908)
+            </span>
           </div>
 
           <div className="form-group row col-12 valDivSun">
@@ -157,7 +147,6 @@ export default class Captcha extends Component {
         )}
 
         {this.props.verifyResult.processState === 1 && <Loading />}
-
       </div>
     );
   }

@@ -1167,5 +1167,25 @@ namespace RollsMary.WebAPI.SC.Service {
             }
 
         }
+
+        public List<SetApiAuthLogResult> SetApiAuthLog(long pRequestID, string pProcessID, string pQueryStr, ref int? pErrCode, ref string pMsg) {
+            List<SetApiAuthLogResult> _rtnList = new List<SetApiAuthLogResult>();
+            try {
+                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString)) {
+                    _rtnList = _dc.SetApiAuthLog(pRequestID, pProcessID, pQueryStr, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetApiAuthLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
     }
 }

@@ -48,6 +48,9 @@ namespace RollsMary.Queue {
                     request.Accept = "application/vnd.suncitygroup.v1.0+json";
                     request.ContentType = "application/json";
                 }
+                if (pApiName == QueueType.SUNPBX) {
+                    request.ContentType = "application/json";
+                }
                 if (endPoint.StartsWith("https")) {
                     ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
                     ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;

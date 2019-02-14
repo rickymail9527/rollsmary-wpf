@@ -429,8 +429,8 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-        private async void OnDeleteStockAdjustment(GetStockAdjustmentLstResult tmp) {
-            if (tmp?.RowID > 0) {
+        private async void OnDeleteStockAdjustment(GetStockAdjustmentLstResult result) {
+            if (result?.RowID > 0) {
                 try {
                     // Check經手人，如果沒有，提示經手人錯誤
                     long _wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
@@ -440,16 +440,16 @@ namespace CRM.Inventory.ViewModel {
                         IsBusy = true;
 
                         var _result = new GetStockAdjustmentResult {
-                            RowID = tmp.RowID,
-                            wAdjustDt = tmp.wAdjustDt,
-                            wAdjustmentStatus = tmp.wAdjustmentStatus,
-                            wApprovalByRid = tmp.wApprovalByRid,
-                            wWarehouseRid = tmp.wWarehouseRid,
-                            wRemarks = tmp.wRemarks,
-                            wUpdDt = tmp.wUpdDt,
-                            wStatus = tmp.wStatus,
-                            wCrtBy = tmp.wCrtBy,
-                            wCrtDt = tmp.wCrtDt,
+                            RowID = result.RowID,
+                            wAdjustDt = result.wAdjustDt,
+                            wAdjustmentStatus = result.wAdjustmentStatus,
+                            wApprovalByRid = result.wApprovalByRid,
+                            wWarehouseRid = result.wWarehouseRid,
+                            wRemarks = result.wRemarks,
+                            wUpdDt = result.wUpdDt,
+                            wStatus = result.wStatus,
+                            wCrtBy = result.wCrtBy,
+                            wCrtDt = result.wCrtDt,
                             wUpdBy = _wUpdBy,
                             RecordState = "D"
                         };

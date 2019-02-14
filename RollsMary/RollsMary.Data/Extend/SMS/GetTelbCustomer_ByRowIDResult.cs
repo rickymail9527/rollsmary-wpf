@@ -17,6 +17,7 @@ namespace RollsMary.Data.DataContext.SMSContext {
         private string _wSMSTitle_EName = "";
         private string _wWebsite = "";
         private bool _wShowRollingAmt = false;
+        private decimal _wAmount = 0;
 
 
         [DataMember]
@@ -130,5 +131,15 @@ namespace RollsMary.Data.DataContext.SMSContext {
             }
         }
 
+        [DataMember]
+        public decimal wAmount {
+            get {
+                return _wAmount;
+            }
+
+            set {
+                _wAmount = value;
+            }
+        }
     }
 }

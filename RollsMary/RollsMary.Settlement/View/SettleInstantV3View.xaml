@@ -97,7 +97,7 @@
                         </StackPanel>
                     </AdornerDecorator>
                     <StackPanel Orientation="Horizontal" Margin="5,0,0,5">
-                        <uc:UcMthEndFxRateView DataContext="{Binding UcMthEndFxRateVM}" />
+                        <uc:UcMthEndFxRateView DataContext="{Binding UcMthEndFxRateVM}"/>
                     </StackPanel>
 
                     <AdornerDecorator>

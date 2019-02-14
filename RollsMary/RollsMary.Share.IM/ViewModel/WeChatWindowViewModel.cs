@@ -218,9 +218,19 @@ namespace RollsMary.Share.IM.ViewModel {
             //IsReconnectVisible = Visibility.Collapsed;
         }
 
-        public void SendMessage(string message) {
+        public async void SendMessage(string message) {
             if (__xmpp.IsSessionConflict) {
-                MessageBox.Show(Lang.msgSessionConflict);
+                MessageBoxResult messageBoxResult = MessageBox.Show(Lang.msgSessionConflict, "", System.Windows.MessageBoxButton.YesNo);
+                if (messageBoxResult == MessageBoxResult.Yes) {
+                    __xmpp.ExitRoom(XMPPHelper.RoomId_Prefix + __requestNo);
+                    var result = await XMPPChatService.GetSingleton().Login(LoginInfo.wUserId, XMPPHelper.LoginKey);
+                    if (result) {
+                        Reconnect();
+                        __xmpp.ResetSessionConflict();
+                    } else {
+                        MessageBox.Show(Lang.msgReconnectFailure);
+                    }
+                }
                 return;
             }
             if (Photo != null) {

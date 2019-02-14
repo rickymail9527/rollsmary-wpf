@@ -22,7 +22,7 @@ BEGIN
 			 ('EDITROUTEMACHINEBETTING', -- wFunctionCd - varchar(40)
 			 'PLACE_ROOT', -- wParentCd - varchar(40)
 			 'RollsMary.Place.View.EditRouteMachineBettingView', -- wNamespace - varchar(100)
-			 'UPDATE', -- wActionType - varchar(15)
+			 'SEARCH', -- wActionType - varchar(15)
 			 'A', -- wStatus - char(1)
 			 'RollsMary.Place.dll', -- wDllName - varchar(30)
 			 10, -- wSort - int

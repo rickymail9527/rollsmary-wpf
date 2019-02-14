@@ -520,9 +520,9 @@ namespace CRM.Inventory.ViewModel {
             __statusKey = "A";
             __isHadStockGoods = "";
             if (!pIsInit) {
-                __warehouseKey = SearchPanelVM.UcList1VM.Key;
-                __itemKey = SearchPanelVM.UcList2VM.Key;
-                __categoryKey = SearchPanelVM.UcList3VM.Key;
+                __warehouseKey = SearchPanelVM.SelectedAutoCompleteTB1?.Key ?? "0";
+                __itemKey = SearchPanelVM.SelectedAutoCompleteTB2?.Key ?? "0";
+                __categoryKey = SearchPanelVM.SelectedAutoCompleteTB3?.Key ?? "0";
                 __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(SearchPanelVM.UcAgentCodeVM.wAgentCodeIn) ? "" : SearchPanelVM.UcAgentCodeVM.wAgentCodeIn);
                 __lotNoKey = SearchPanelVM.wText1;
                 __statusKey = SearchPanelVM.UcList4VM.Key;
@@ -536,38 +536,32 @@ namespace CRM.Inventory.ViewModel {
             };
 
             _spvm.SearchPanelModel.Add(
-               new SearchPanelModel {
-                   pControl = SearchControl.UcList1,
-                   pUcList_ItemListName = Lang.txtWarehouse,
-                   pVisibility = true,
-                   pSeq = 1,
-                   pParentPanel = ParentPanel.NormalPanel,
-                   pUcList_ItemList = WarehouseLst?.ToList() ?? new List<Option>(),
-                   pUcList_SelectionMode = SelectionMode.Single,
-                   pUcList_ShowType = UcListShowType.ComboBox
-               });
+                new SearchPanelModel {
+                    pControl = SearchControl.AutoCompleteTextBox1,
+                    pSeq = 1,
+                    pVisibility = true,
+                    pAutoCompleteProvider = WarehouseLst?.ToList() ?? new List<Option>(),
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pAutoComplete_Text = Lang.txtWarehouse,
+                });
             _spvm.SearchPanelModel.Add(
-              new SearchPanelModel {
-                  pControl = SearchControl.UcList2,
-                  pUcList_ItemListName = Lang.wItemName,
-                  pVisibility = true,
-                  pSeq = 2,
-                  pParentPanel = ParentPanel.NormalPanel,
-                  pUcList_ItemList = ItemLst?.ToList() ?? new List<Option>(),
-                  pUcList_SelectionMode = SelectionMode.Single,
-                  pUcList_ShowType = UcListShowType.ComboBox
-              });
+                new SearchPanelModel {
+                    pControl = SearchControl.AutoCompleteTextBox2,
+                    pSeq = 2,
+                    pVisibility = true,
+                    pAutoCompleteProvider = ItemLst?.ToList() ?? new List<Option>(),
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pAutoComplete_Text = Lang.wItemName,
+                });
             _spvm.SearchPanelModel.Add(
-              new SearchPanelModel {
-                  pControl = SearchControl.UcList3,
-                  pUcList_ItemListName = Lang.txtItemCategory,
-                  pVisibility = true,
-                  pSeq = 3,
-                  pParentPanel = ParentPanel.NormalPanel,
-                  pUcList_ItemList = CategoryLst?.ToList() ?? new List<Option>(),
-                  pUcList_SelectionMode = SelectionMode.Single,
-                  pUcList_ShowType = UcListShowType.ComboBox
-              });
+                new SearchPanelModel {
+                    pControl = SearchControl.AutoCompleteTextBox3,
+                    pSeq = 3,
+                    pVisibility = true,
+                    pAutoCompleteProvider = CategoryLst?.ToList() ?? new List<Option>(),
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pAutoComplete_Text = Lang.txtItemCategory,
+                });
             _spvm.SearchPanelModel.Add(
               new SearchPanelModel {
                   pControl = SearchControl.Text1,

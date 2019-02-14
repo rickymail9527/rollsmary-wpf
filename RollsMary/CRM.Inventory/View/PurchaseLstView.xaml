@@ -40,16 +40,9 @@
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
             <!--  Page Title Name  -->
-            <TextBlock
-                DockPanel.Dock="Top"
-                Text="{x:Static lang:Lang.typePURCHASELST_Core}"
-                Style="{StaticResource TextStyle_ModuleHeader}" />
+            <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typePURCHASELST_Core}" Style="{StaticResource TextStyle_ModuleHeader}" />
             <!--  To bind Status list to DropDown field  -->
-            <local:SearchPanelView
-                DockPanel.Dock="Top"
-                DataContext="{Binding SearchPanelVM}"
-                d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True,
-                                                 Type=design:SearchPanelViewModel}" />
+            <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" />
             <uc:UcPagerView
                 x:Name="pv"
                 DataContext="{Binding UcPagerVM}"
@@ -74,10 +67,7 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
-                                            <Button
-                                                Command="{Binding Path=DataContext.EditGridCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                            <Button Command="{Binding Path=DataContext.EditGridCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                             <!--<Button Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                             CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}"
                                                             IsEnabled="{Binding wStatus, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='A'}"/>-->
@@ -86,10 +76,22 @@
                                                 CommandParameter="{Binding}"
                                                 Style="{StaticResource ButtonStyle_ListView_Del}"
                                                 IsEnabled="{Binding wIsAllowDel}" />
-                                            <Button
-                                                Command="{Binding Path=DataContext.SendSMSCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                Style="{StaticResource ButtonStyle_ListView_SMS}" />
+                                            <Button Command="{Binding Path=DataContext.SendSMSCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}">
+                                                <Button.Style>
+                                                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ButtonStyle_ListView_SMS}">
+                                                        <Setter Property="IsEnabled" Value="False" />
+                                                        <Style.Triggers>
+                                                            <MultiDataTrigger>
+                                                                <MultiDataTrigger.Conditions>
+                                                                    <Condition Binding="{Binding wPurchaseStatus}" Value="COMPLETE" />
+                                                                    <Condition Binding="{Binding wAgentCodeIn, Converter={IsNullOrWhiteSpace}}" Value="False" />
+                                                                </MultiDataTrigger.Conditions>
+                                                                <Setter Property="IsEnabled" Value="True" />
+                                                            </MultiDataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -100,7 +102,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtOrderAccount}" CellTemplate="{StaticResource Template_AgentCode}" />
                             <GridViewColumn Header="{x:Static lang:Lang.txtGuestAccount}" CellTemplate="{StaticResource Template_RelateAgentCodeIn_Display}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wInWarehouse}" DisplayMemberBinding="{Binding wInWarehouseName}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.txtPurchaseServiceCounter}" DisplayMemberBinding="{Binding wPurchaseCounter}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtPurchaseServiceCounter}" DisplayMemberBinding="{Binding wPurchaseCounter}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wCost}" DisplayMemberBinding="{Binding wCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             <GridViewColumn Header="{x:Static lang:Lang.txtType}" DisplayMemberBinding="{Binding wPurchaseTypeName}" />

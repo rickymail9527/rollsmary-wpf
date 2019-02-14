@@ -401,7 +401,7 @@ namespace RollsMary.Data.Infos.Store.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetCapitalTran_Store_RefNoResult _rtnList = null;
                     try {
-                        _rtnList = __info.GetCapitalTran_Store_RefNo(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.Store.GetCapitalTran_Store_RefNoRt>(_t.wInputJson), ref _rtnMsg);
+                        _rtnList = __info.GetCapitalTran_Store_RefNo(JsonConvert.DeserializeObject<GetCapitalTran_Store_RefNoRt>(_t.wInputJson), ref _rtnMsg);
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
                         __testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {

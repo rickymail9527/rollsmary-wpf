@@ -331,6 +331,43 @@
 
         public const string SMS_ROLLTRAN_EXPIRED_HOLD = "SMS_ROLLTRAN_EXPIRED_HOLD";
 
+        //R#52776,OP#23490 第一口電投訊息SMS(E城)
+        public const string SMS_SCMV3_TELB_STARTBET = "SMS_SCMV3_TELB_STARTBET";
+
+        //R#54757,OP#23490 重發密碼（代理戶口/電投戶口）（E城）
+        public const string SMS_SCMV3_TELB_RESENDPW = "SMS_SCMV3_TELB_RESENDPW";
+
+        //R#54659,OP#23490, 重設密碼(代理戶口/電投戶口)（E城）
+        public const string SMS_SCMV3_TELB_RESETPW = "SMS_SCMV3_TELB_RESETPW";
+
+        //R#54658,OP#23490 新增客人(代理戶口/電投戶口)（E城）
+        public const string SMS_SCMV3_TELB_NEWCUSTOMER = "SMS_SCMV3_TELB_NEWCUSTOMER";
+
+        //R#52777,OP#23490, 代理登入密碼（代理戶口）（E城）
+        public const string SMS_SCMV3_TELB_AGENT_WEBPW = "SMS_SCMV3_TELB_AGENT_WEBPW";
+
+        //R#54739,OP#23490,電投存卡（代理戶口）（E城）
+        public const string SMS_SCMV3_CUSTSTORE = "SMS_SCMV3_CUSTSTORE";
+
+        //R#54740,OP#23490,代理存入錢包（E城）
+        public const string SMS_SCMV3_TELB_WALLET = "SMS_SCMV3_TELB_WALLET";
+
+        //R#52772,OP#23490,買碼（E城）
+        public const string SMS_SCMV3_TELB_BUYCHIP = "SMS_SCMV3_TELB_BUYCHIP";
+
+        //R#52774,OP#23490, 離場（E城）
+        public const string SMS_SCMV3_TELB_EXIT = "SMS_SCMV3_TELB_EXIT";
+
+        //R#54742,OP#23490, 電投戶口錢包(好E投買點)（E城）
+        public const string SMS_SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT = "SMS_SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT";
+
+        //R#54743, OP#23490, 電投戶口錢包(好E投客人退點)（E城）
+        public const string SMS_SCMV3_TELB_WALLET_CUST_FUND_OUT = "SMS_SCMV3_TELB_WALLET_CUST_FUND_OUT";
+
+        //R#54744, OP#23490, [API+SP] 好E投錢包至電投賬戶（E城）
+        public const string SMS_SCMV3_TELB_FUND_IN_FROM_EASYBET = "SMS_SCMV3_TELB_FUND_IN_FROM_EASYBET";
+
+
         public const string SMS_CRM_DEPTRESPROOM_CL2 = "SMS_CRM_DEPTRESPROOM_CL2";
         public const string SMS_CRM_DEPTRESPROOM_CL3 = "SMS_CRM_DEPTRESPROOM_CL3";
         public const string SMS_CRM_DEPTRESPROOM_CSAHC = "SMS_CRM_DEPTRESPROOM_CSAHC";

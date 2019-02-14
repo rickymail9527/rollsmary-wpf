@@ -73,7 +73,7 @@ namespace RollsMary.Data.Infos.SMS.Tests {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
                         __testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -115,7 +115,7 @@ namespace RollsMary.Data.Infos.SMS.Tests {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
                         __testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -157,7 +157,7 @@ namespace RollsMary.Data.Infos.SMS.Tests {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
                         __testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -199,7 +199,7 @@ namespace RollsMary.Data.Infos.SMS.Tests {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
                         __testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -241,7 +241,7 @@ namespace RollsMary.Data.Infos.SMS.Tests {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
                         __testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -283,7 +283,7 @@ namespace RollsMary.Data.Infos.SMS.Tests {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
                         __testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -325,7 +325,7 @@ namespace RollsMary.Data.Infos.SMS.Tests {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
                         __testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -361,14 +361,19 @@ namespace RollsMary.Data.Infos.SMS.Tests {
                     object _rtnList = null;
                     try {
                         __info.GetMonthlyInterest_MissingSMS(JsonConvert.DeserializeObject<GetMonthlyInterest_MissingSMSRt>(_t.wInputJson), ref _rtnMsg);
-
+                        if (_rtnMsg == "OK") {
+                            TestReturnModel _rtn = new TestReturnModel() { wType = "SP_Return", wStatus = _rtnMsg };
+                            List<TestReturnModel> _lst = new List<TestReturnModel>();
+                            _lst.Add(_rtn);
+                            _rtnList = _lst;
+                        }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
                         __testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
                         __testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -410,7 +415,7 @@ namespace RollsMary.Data.Infos.SMS.Tests {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
                         __testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";

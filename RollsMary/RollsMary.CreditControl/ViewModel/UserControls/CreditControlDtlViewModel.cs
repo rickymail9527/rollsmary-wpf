@@ -46,6 +46,7 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
         private Amount10kConvertor __converter_10K = new Amount10kConvertor();
         private string _SelectedAgentCodeIn = string.Empty;
 
+
         public CreditControlDtlViewModel() {
             ShowDtl_Command = new RelayCommand<object>((param) => Check_Detail(param as string));
             NextAgentPhotoCommand = new RelayCommand(OnNextAgentPhotoCommand);
@@ -740,6 +741,15 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                 Set(() => AgentFollowVMList, ref __AgentFollowVMList, value);
             }
         }
+
+        private string __CreditControlAgentFollower = "";
+        public string CreditControlAgentFollower {
+            get { return __CreditControlAgentFollower; }
+            set {
+                Set(() => CreditControlAgentFollower, ref __CreditControlAgentFollower, value);
+            }
+        }
+
 
         private List<GetAgentFollowResult> __AgentFollowList = new List<GetAgentFollowResult>();
         public List<GetAgentFollowResult> AgentFollowList {
@@ -1666,14 +1676,36 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                         pStatus = 'A'
                     };
 
+                    GetCreditControlAgentFollowDtl_ByAgentCodeInRt _rt3 = new GetCreditControlAgentFollowDtl_ByAgentCodeInRt {
+                        pAgentCodeIn = pAgentCodeIn,
+                        pStatus = 'A'
+                    };
+
+
                     var _Task_Follow = _repository.GetAgentFollowAsync(_rt);
+
                     var _Task_Follow_Dtl = _repository.GetAgentFollowDtl_ByAgentCodeInAsync(_rt2);
 
-                    await Task.WhenAll(_Task_Follow, _Task_Follow_Dtl);
+                    var _Task_CreditControl_Follow_Dtl = _repository.GetCreditControlAgentFollowDtl_ByAgentCodeInAsync(_rt3);
+                    //   var _Task_Follow = _repository.GetCreditControlAgentFollowAsync(_rt);
+                    //  var _Task_Follow_Dtl = _repository.GetCreditControlAgentFollowDtl_ByAgentCodeInAsync(_rt2);
+
+                    await Task.WhenAll(_Task_Follow, _Task_Follow_Dtl, _Task_CreditControl_Follow_Dtl);
 
 
                     CreditControlService.GetAgentFollowRp _FollowRtn = await _Task_Follow;
                     GetAgentFollowDtl_ByAgentCodeInRp _FollowDtlRtn = await _Task_Follow_Dtl;
+                    GetCreditControlAgentFollowDtl_ByAgentCodeInRp _CreditControlFollowDtlRtn = await _Task_CreditControl_Follow_Dtl;
+
+                    CreditControlAgentFollower = "";
+                    if (_CreditControlFollowDtlRtn.msg == "OK" && _CreditControlFollowDtlRtn.wLst != null && _CreditControlFollowDtlRtn.wLst.Count() > 0) {
+                        foreach (var item in _CreditControlFollowDtlRtn.wLst) {
+                            //if (item.wIsMainInCharge == 'Y') {
+                            CreditControlAgentFollower = CreditControlAgentFollower + item.wCName + " ";
+                            //}
+                        }
+                    }
+
 
                     if (_FollowRtn.msg == "OK" && _FollowRtn.wLst != null && _FollowRtn.wLst.Count() > 0) {
                         AgentFollowList = _FollowRtn.wLst.ToList();
@@ -1710,6 +1742,8 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
                         this.AgentFollowVMList = _rtnlist;
                     }
+
+
 
 
                 } else {
@@ -1861,7 +1895,8 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                 AgentSummaryCredit_Summary_UpLv_V3 = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result>(_u.wLst);
 
                 decimal _outstanding_OD_Sum = 0;
-                _outstanding_OD_Sum = AgentSummaryCredit_Summary_UpLv_V3.Where(x => x.wAgentCodeIn == pAgentCodeIn).FirstOrDefault().wRealOutstanding_OD_Sum;
+                if (AgentSummaryCredit_Summary_UpLv_V3.Count > 0)
+                    _outstanding_OD_Sum = AgentSummaryCredit_Summary_UpLv_V3.Where(x => x.wAgentCodeIn == pAgentCodeIn).FirstOrDefault().wRealOutstanding_OD_Sum;
                 if (_outstanding_OD_Sum == 0) {
                     ContactDtlResult.wAppointmentDate = null;
                     ContactDtlResult.wAppointmentDay = 0;

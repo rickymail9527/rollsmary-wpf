@@ -405,7 +405,7 @@ namespace RollsMary.Data.Infos {
 
         //GetRptMarkerResult
         public List<GetRptMarkerResult> GetMarkerReport(string pAgentCodeIn, string pIOUType, string pTranType, string pShowSubLevel, string pCompNo, string pCageCodeIn, string pRefNo, DateTime? pDate,
-                                     string pShift, string pLineGrp, string pShowLevel, string pShowOverDueOnly, string pShowLineGrp, string pIncludeOthLineGrp, int? pOverDueDays, string pType, string pIOUSource, string pLang = "zh-TW", string pIncludeInactiveAccount="N") {
+                                     string pShift, string pLineGrp, string pShowLevel, string pShowOverDueOnly, string pShowLineGrp, string pIncludeOthLineGrp, int? pOverDueDays, string pType, string pIOUSource, string pLang = "zh-TW", string pIncludeInactiveAccount = "N") {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
@@ -1777,11 +1777,11 @@ namespace RollsMary.Data.Infos {
         }
 
 
-        public List<GetRptVIPRollTranInTouchResult> GetRptVIPRollTranInTouch(int pCompno, string pAgentCodeIn, DateTime? pInDate, string pStatus) {
+        public List<GetRptVIPRollTranInTouchResult> GetRptVIPRollTranInTouch(int pCompno, string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate, string pStatus) {
             List<GetRptVIPRollTranInTouchResult> _rtnList = new List<GetRptVIPRollTranInTouchResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetRptVIPRollTranInTouch(pCompno, pAgentCodeIn, pInDate, pStatus).ToList();
+                    _rtnList = _dc.GetRptVIPRollTranInTouch(pCompno, pAgentCodeIn, pFromDate, pToDate, pStatus).ToList();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptVIPRollTranInTouch", _ex);
@@ -2060,11 +2060,11 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-        public List<GetRptVIPRealTimeWorkRecordListResult> GetRptVIPRealTimeWorkRecordList(DateTime pFromDate, DateTime pToDate, int pUsrRid, int pTeamRid) {
+        public List<GetRptVIPRealTimeWorkRecordListResult> GetRptVIPRealTimeWorkRecordList(DateTime pFromDate, DateTime pToDate, int pUsrRid, long pTeamRid, string pLocation, int pCompNo) {
             List<GetRptVIPRealTimeWorkRecordListResult> _rtnList = new List<GetRptVIPRealTimeWorkRecordListResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetRptVIPRealTimeWorkRecordList(pFromDate, pToDate, pUsrRid, pTeamRid).ToList();
+                    _rtnList = _dc.GetRptVIPRealTimeWorkRecordList(pFromDate, pToDate, pUsrRid, pTeamRid, pLocation, pCompNo).ToList();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptVIPRealTimeWorkRecordList", _ex);
@@ -2170,6 +2170,18 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
             return _rtnList;
+        }
+
+        public List<GetRptMDV4WinLossMthDtlResult> GetRptMDV4WinLossMthDtl(string pAgentCodeIn, string pShowSubLevel, string pLocation) {
+            try {
+                List<GetRptMDV4WinLossMthDtlResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetRptMDV4WinLossMthDtl(pAgentCodeIn, pShowSubLevel, pLocation).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
         }
 
         public List<GetRptMDV4EAgentMDCompInfoResult> GetRptMDV4EAgentMDCompInfo(string pAgentCodeIn) {
@@ -2474,6 +2486,19 @@ namespace RollsMary.Data.Infos {
                 AcsUtils.WriteEvtLog("GetRptMDV4CreditControlContactLabel", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public List<GetRptVIPRollTranInTouchManagementResult> GetRptVIPRollTranInTouchManagement(DateTime? pFromDate, DateTime? pEndDate, long pTeamRID, string pLocation, int pCompNo) {
+            List<GetRptVIPRollTranInTouchManagementResult> _rtnList = new List<GetRptVIPRollTranInTouchManagementResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptVIPRollTranInTouchManagement(pFromDate, pEndDate, pTeamRID, pLocation, pCompNo).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptVIPRollTranInTouch", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
         }
     }
 }

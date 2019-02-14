@@ -181,7 +181,7 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
         }
 
 
-        [Test()]
+       /* [Test()]
         public void GetOperateTranCustHisTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetOperateTranCustHis")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOperateTranCustHis").ToList();
@@ -220,7 +220,7 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
-        }
+        }*/
 
 
         [Test()]

@@ -25,6 +25,7 @@ namespace RollsMary.Data.Infos.Agent {
     public class AgentInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private string connectionString_CreditSummary = RollsMary.Data.Properties.Settings.Default.RollsMaryCreditSummaryConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
 
@@ -4904,6 +4905,22 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+        #region SUNERP
+        public List<DataContext.SUNERP.AgentContext.GetAgentProfileAppsSettingResult> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.AgentContext.GetAgentProfileAppsSettingResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetAgentProfileAppsSetting(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentProfileAppsSetting", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
         public string GetAgentAppsAuthAccess(GetAgentAppsAuthAccessRt pRt, ref string pMsg) {
 
 
@@ -4974,5 +4991,24 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
+
+        #region "SUNERP"
+        public void SendTelbAgentWebPasswordSMS(SendTelbAgentWebPasswordSMSRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.SCM_TelbAgentWebPasswordSMS(pRt.pAgentCodeIn, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SendTelbAgentWebPasswordSMS", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+        #endregion
     }
 }

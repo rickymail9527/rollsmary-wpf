@@ -560,5 +560,32 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
             return _lst;
         }
+
+        /// <summary>
+        /// 特別事件派房報表
+        /// </summary>
+        /// <param name="pEventRid"></param>
+        /// <param name="pLangCd"></param>
+        /// <param name="pMsg"></param>
+        /// <returns></returns>
+        public GetRptDeptRequestRoomSummaryResult[] GetRptDeptRequestRoomSummary(long? pEventRid, string pLangCd, ref string pMsg) {
+            GetRptDeptRequestRoomSummaryResult[] _lst = null;
+
+            try {
+                var _errCode = default(int?);
+                var _errMsg = string.Empty;
+
+                using (var dc = this.ReportDataContext) {
+                    _lst = dc.GetRptDeptRequestRoomSummary(pEventRid, pLangCd, ref _errCode, ref _errMsg).ToArray();
+                }
+
+                pMsg = _errMsg ?? "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptDeptRequestRoomSummary", e);
+            }
+
+            return _lst;
+        }
     }
 }

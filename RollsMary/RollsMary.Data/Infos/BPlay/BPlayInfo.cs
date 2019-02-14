@@ -128,6 +128,18 @@ namespace RollsMary.Data.Infos.BPlay {
             List<GetBPlayCommResult> _rtnList = null;
             try {
                 using (BPlayDataContext _dc = new BPlayDataContext()) {
+                    var aa = _dc.GetBPlayComm(pRt.pCompNo,
+                        pRt.bCageCodeIn,
+                        pRt.pCapitalType,
+                        pRt.pCustType,
+                        pRt.pAgentRatio,
+                        pRt.pCurDateTime,
+                        pRt.pChipCode,
+                        pRt.pCurrCode,
+                        pRt.pPlayType,
+                        pRt.pAgentCodeIn,
+                        pRt.pIsSecretPlay
+                        );
                     _rtnList = _dc.GetBPlayComm(pRt.pCompNo,
                         pRt.bCageCodeIn,
                         pRt.pCapitalType,
@@ -265,6 +277,29 @@ namespace RollsMary.Data.Infos.BPlay {
                     pXML_BPlayTranDtlInOut = XElement.Parse(_pXMLStr_BPlayTranDtlInOut);
 
                     _rtnLst = _dc.SetBPlay(pXML_BPlayTranDtl, pXML_BPlayTranAgent, pXML_BPlayTranDtlInOut, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && _rtnLst != null && _rtnLst.Count > 0 && pRt.pBPlayModelExtend != null) {
+                        if (pRt.pBPlayModelExtend.pFlowCd == "SCMv3_BPlay") {
+                            using (DataContext.SUNERP.BPlaytContext.BPlayDataContext _sunerpDc = new DataContext.SUNERP.BPlaytContext.BPlayDataContext(SUNERPConnectionString)) {
+                                var tranDtl = _sunerpDc.GetTelebetTranDtlByRowID(pRt.pBPlayModelExtend.pTelebetTranDtlRowID).FirstOrDefault();
+                                if (tranDtl != null) {
+                                    SetProcessTelebetTranPlayTypeInfoRt rt = new SetProcessTelebetTranPlayTypeInfoRt();
+                                    rt.pLst = new List<TelebetTranPlayTypeInfo>();
+                                    rt.pLst.Add(new TelebetTranPlayTypeInfo {
+                                        AdmissionID = tranDtl.AdmissionID,
+                                        PlayType = "BPLAY",
+                                        RefNo = _rtnLst.Select(s => s.BPlayRefNo).FirstOrDefault(),
+                                        RecordState = "I"
+                                    });
+
+                                    XElement pXML = null;
+                                    string _pXMLStr = Transform.ToXML<TelebetTranPlayTypeInfo>(rt.pLst).InnerXml;
+                                    pXML = XElement.Parse(_pXMLStr);
+                                    _sunerpDc.SetProcessTelebetTranPlayTypeInfo(pXML, pRt.bMainCompNo, 0, "", 'N', ref pErrCode, ref pMsg);
+                                }
+                            }
+                        }
+                    }
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -492,43 +527,6 @@ namespace RollsMary.Data.Infos.BPlay {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetBPlayTranCommRateHistory", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
-        public void SetTelebetTranPlayTypeInfo_Base(BPlayModelExtend pExt, string playType, string refNo, int? compNo, ref int? pErrCode, ref string pMsg) {
-            try {
-                using (DataContext.SUNERP.BPlaytContext.BPlayDataContext _dc = new DataContext.SUNERP.BPlaytContext.BPlayDataContext(SUNERPConnectionString)) {
-
-                    if (pExt != null) {
-                        if (pExt.pFlowCd == "SCMv3_BPlay") {
-                            var tranDtl = _dc.GetTelebetTranDtlByRowID(pExt.pTelebetTranDtlRowID).FirstOrDefault();
-                            if (tranDtl != null) {
-                                SetProcessTelebetTranPlayTypeInfoRt rt = new SetProcessTelebetTranPlayTypeInfoRt();
-                                rt.pLst = new List<TelebetTranPlayTypeInfo>();
-                                rt.pLst.Add(new TelebetTranPlayTypeInfo {
-                                    AdmissionID = tranDtl.AdmissionID,
-                                    PlayType = playType,
-                                    RefNo = refNo,
-                                    RecordState = "I"
-                                });
-
-                                XElement pXML = null;
-                                string _pXMLStr = Transform.ToXML<TelebetTranPlayTypeInfo>(rt.pLst).InnerXml;
-                                pXML = XElement.Parse(_pXMLStr);
-                                _dc.SetProcessTelebetTranPlayTypeInfo(pXML, compNo, 0, "", 'N', ref pErrCode, ref pMsg);
-                            }
-                        }
-                    }
-
-
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }

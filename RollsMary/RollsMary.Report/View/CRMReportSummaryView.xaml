@@ -11,6 +11,7 @@
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:ignore="http://www.ignore.com"
+    xmlns:editor="http://wpfcontrols.com/"
     xmlns:intr="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -352,6 +353,28 @@
                                                 </Button>
                                             </StackPanel>
                                         </Grid>
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wDesc}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <ItemsControl ItemsSource="{Binding InsertAutoCompleteTextBoxs}" Visibility="{Binding Value.IsAutoCompleteTextBoxVisible, Source={StaticResource DataContextProxy}, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wTextBlock}" />
+                                        <editor:AutoCompleteTextBox Height="26" 
+                                                                    MinWidth="300"
+                                                                    CharacterCasing="Upper" 
+                                                                    DisplayMember="Title"
+                                                                    Provider="{Binding wAutoCompleteTextBoxOptions, Mode=OneWay, Converter={OptionSuggestionProvider OptionType=Title}}"
+                                                                    SelectedItem="{Binding wSelectOption, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}">
+                                            <editor:AutoCompleteTextBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Path=Title}" />
+                                                </DataTemplate>
+                                            </editor:AutoCompleteTextBox.ItemTemplate>
+                                        </editor:AutoCompleteTextBox>
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wDesc}" />
                                     </StackPanel>
                                 </DataTemplate>

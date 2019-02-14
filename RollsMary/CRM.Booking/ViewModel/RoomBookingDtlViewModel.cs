@@ -861,6 +861,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
+            if (this.IsBusy) return false;
+
             string _bookingStatus = BookingRoomResult.wBookingStatus.IsNull("P");
             if (_bookingStatus == "C" && __originalBookingStatus != "C"
                 && BookingResult.wDepositAmt > 0

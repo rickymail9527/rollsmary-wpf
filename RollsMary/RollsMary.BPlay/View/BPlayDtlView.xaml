@@ -73,7 +73,7 @@
                                     <ColumnDefinition Width="160" />
                                     <ColumnDefinition Width="110" />
                                     <ColumnDefinition Width="160" />
-                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="110" />
                                     <ColumnDefinition Width="160" />
                                 </Grid.ColumnDefinitions>
                                 <Grid.RowDefinitions>
@@ -945,7 +945,7 @@
                                     Grid.Column="3"
                                     Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <CheckBox IsChecked="{Binding BPlayTranDtlData.wExchangeStatus, Converter={StaticResource CheckBoxValConverter}}" IsEnabled="{Binding IsEnabled_ExChangeStatus, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wExchangeStatus'}" />
+                                        <CheckBox IsChecked="{Binding wExchangeStatus, Converter={StaticResource CheckBoxValConverter}}" IsEnabled="{Binding IsEnabled_ExChangeStatus, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wExchangeStatus'}" />
                                     </Border>
                                 </Border>
 
@@ -1045,11 +1045,13 @@
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="110" />
-                                        <ColumnDefinition Width="160" />
+                                        <ColumnDefinition Width="100" />
                                         <ColumnDefinition Width="110" />
-                                        <ColumnDefinition Width="160" />
+                                        <ColumnDefinition Width="90" />
                                         <ColumnDefinition Width="110" />
-                                        <ColumnDefinition Width="160" />
+                                        <ColumnDefinition Width="90" />
+                                        <ColumnDefinition Width="110" />
+                                        <ColumnDefinition Width="90" />
                                     </Grid.ColumnDefinitions>
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="*" />
@@ -1061,7 +1063,7 @@
                                         x:Name="lvBPlayTran"
                                         Grid.Row="0"
                                         Grid.Column="0"
-                                        Grid.ColumnSpan="6"
+                                        Grid.ColumnSpan="8"
                                         ItemsSource="{Binding BPlayTranRatioData}"
                                         Tag="GetBPlayTranAgentResult">
                                         <i:Interaction.Behaviors>
@@ -1139,12 +1141,32 @@
                                         Grid.Column="4"
                                         Style="{StaticResource BorderStyle_LeftTop}">
                                         <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtPointsRate}" />
+                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.global_txtIsIncludeRewards}" />
                                         </Border>
                                     </Border>
                                     <Border
                                         Grid.Row="1"
                                         Grid.Column="5"
+                                        Style="{StaticResource BorderStyle_LeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <TextBox
+                                                IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wRewardCommRate'}"
+                                                Style="{StaticResource TextBoxStyle_Text}"
+                                                Text="{Binding BPlayTranDtlData.wRewardCommRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        </Border>
+                                    </Border>
+
+                                    <Border
+                                        Grid.Row="1"
+                                        Grid.Column="6"
+                                        Style="{StaticResource BorderStyle_LeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtPointsRate}" />
+                                        </Border>
+                                    </Border>
+                                    <Border
+                                        Grid.Row="1"
+                                        Grid.Column="7"
                                         Style="{StaticResource BorderStyle_LeftTop}">
                                         <Border Style="{StaticResource BorderStyle_RightBottom}">
                                             <TextBox

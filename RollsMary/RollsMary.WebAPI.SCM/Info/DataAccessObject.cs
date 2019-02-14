@@ -105,7 +105,7 @@ namespace RollsMary.WebAPI.SCM.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (pRt == null || string.IsNullOrEmpty(pRt.pCompanyCode) || string.IsNullOrEmpty(pRt.pUserId) || string.IsNullOrEmpty(pRt.pUserName) || pRt.pAdmissionID <= 0 || string.IsNullOrEmpty(pRt.pCurrCode) || pRt.pTranRID <= 0 || pRt.pAmount <= 0) {
+            if (pRt == null || string.IsNullOrEmpty(pRt.pCompanyCode) || string.IsNullOrEmpty(pRt.pUserId) || string.IsNullOrEmpty(pRt.pUserName) || string.IsNullOrEmpty(pRt.pCurrCode)) {
                 _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -117,8 +117,10 @@ namespace RollsMary.WebAPI.SCM.Info {
                         _dc.SCM_TelebetGameOperatorLogin(pRt.pCompanyCode, pRt.pUserId, pRt.pUserName, pRt.pCustTelSMS, 0, ref _CustomerRID, ref _errCode, ref _errMsg);
                         InspectError(_errCode, _errMsg);
 
-                        _dc.SCM_TelebetGameOperatorFundInOut(pRt.pAdmissionID, pRt.pTranRID, "FUND_IN", pRt.pCompanyCode, pRt.pUserId, pRt.pCurrCode, pRt.pAmount, 0, ref _CustomerRID, ref _errCode, ref _errMsg);
-                        InspectError(_errCode, _errMsg);
+                        if (pRt.pAdmissionID > 0) {
+                            _dc.SCM_TelebetGameOperatorFundInOut(pRt.pAdmissionID, pRt.pTranRID, "FUND_IN", pRt.pCompanyCode, pRt.pUserId, pRt.pCurrCode, pRt.pAmount, 0, ref _CustomerRID, ref _errCode, ref _errMsg);
+                            InspectError(_errCode, _errMsg);
+                        }
 
                         SCM_GetTelbCustInfoByCustomerRIDResult _rtn = _dc.SCM_GetTelbCustInfoByCustomerRID(_CustomerRID).FirstOrDefault();
                         if (_rtn != null) {
@@ -694,7 +696,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                     using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        _dc.SCM_ActionTelebetPremiumAssignPoint(pRt.pAdmissionIDFrom, pRt.pAdmissionIDTo, pRt.pCustomerRIDTo, pRt.pAmount, pRt.pCustCurTableBal, pRt.pRefRID, _defaultMainCompNo, 0, Guid.NewGuid().ToString(), ref _telebetTranDtlRID, ref _errCode, ref _errMsg);
+                        _dc.SCM_ActionTelebetPremiumAssignPoint(pRt.pAdmissionIDFrom, pRt.pAdmissionIDTo, pRt.pCustomerRIDTo, pRt.pAmount, pRt.pCustCurTableBalFrom, pRt.pCustCurTableBalTo, pRt.pRefRID, _defaultMainCompNo, 0, Guid.NewGuid().ToString(), ref _telebetTranDtlRID, ref _errCode, ref _errMsg);
 
                         if (_errCode == (int)SCMv3ErrorCode.NoError) {
                             _rp.TelebetTranDtlRowID = _telebetTranDtlRID ?? 0;
@@ -731,26 +733,29 @@ namespace RollsMary.WebAPI.SCM.Info {
             GetCustomer_ByRowID_WebApiResult _cust = new GetCustomer_ByRowID_WebApiResult();
 
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCustCName) || string.IsNullOrEmpty(pRt.pCustTelSms) || (string.IsNullOrEmpty(pRt.pCurrCode) && pRt.pUpLvlCustomerRid == 0) || string.IsNullOrEmpty(pRt.pSMSLangCd) || (pRt.pRatio < 0 || pRt.pRatio > 100)) {
+            if ((string.IsNullOrEmpty(pRt.pAgentCodeIn) && pRt.pUpLvlCustomerRid == 0) || string.IsNullOrEmpty(pRt.pCustCName) || string.IsNullOrEmpty(pRt.pCustTelSms) || (string.IsNullOrEmpty(pRt.pCurrCode) && pRt.pUpLvlCustomerRid == 0) || string.IsNullOrEmpty(pRt.pSMSLangCd) || (pRt.pRatio < 0 || pRt.pRatio > 100)) {
                 _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
                 try {
                     using (SCMDataContext _dc = new SCMDataContext(__csMary)) {
-                        GetAgent_ByKeyResult _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
-
-                        if (_agent == null) {
-                            _errCode = (int)SCMv3ErrorCode.ERR_AGENT_NOT_FOUND;
-                            _errMsg = SCMv3ErrorCode.ERR_AGENT_NOT_FOUND.ToString();
-                        }
-
                         if (pRt.pUpLvlCustomerRid != 0) {
                             // Check up level customer is not Premium account
                             GetCustomer_ByRowID_WebApiResult _upLvlCust = _dc.GetCustomer_ByRowID_WebApi(pRt.pUpLvlCustomerRid).FirstOrDefault();
-                            if (_upLvlCust.wIsTelbPremiumAcc == 'N') {
-                                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
-                                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+                            if (_upLvlCust != null) {
+                                pRt.pAgentCodeIn = _upLvlCust.wAgentCodeIn;
+
+                                if (_upLvlCust.wIsTelbPremiumAcc == 'N') {
+                                    _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                                    _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+                                }
                             }
+                        }
+
+                        GetAgent_ByKeyResult _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                        if (_agent == null) {
+                            _errCode = (int)SCMv3ErrorCode.ERR_AGENT_NOT_FOUND;
+                            _errMsg = SCMv3ErrorCode.ERR_AGENT_NOT_FOUND.ToString();
                         }
 
                         if (_errCode == (int)SCMv3ErrorCode.NoError) {
@@ -851,7 +856,8 @@ namespace RollsMary.WebAPI.SCM.Info {
 
                                 }
                                 //Send SMS to Customer
-                                AddSMSRequestToApiLog("CreateLogin", _customerRid);
+                                SendTelebetSMS(new SendTelebetSMSRt() { CustomerRID = _customerRid, SMSType = "CreateLogin" });
+                                //AddSMSRequestToApiLog("CreateLogin", _customerRid);
                             }
 
                             //FUND_IN 改用CALL API 不放一個
@@ -901,7 +907,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                         }
 
                         if (_checkSuccess) {
-                            if (_cust.wTelbSMS != pRt.pCustTelSms) {
+                            if (_cust.wTelbSMS != pRt.pCustTelSms && !string.IsNullOrEmpty(pRt.pCustTelSms)) {
                                 _telSMSHasUpdate = true;
                             }
 
@@ -1220,7 +1226,7 @@ namespace RollsMary.WebAPI.SCM.Info {
 
                     // make sure pCustCurTableBal correct with game hist
                     // insert checkout table
-                    _dc.SCM_ActionTelebetExit(pRt.pAdmissionID, pRt.pRefRID, pRt.pCustCurTableBal, 10, 0, Guid.NewGuid().ToString(), ref _errCode, ref _errMsg);
+                    _dc.SCM_ActionTelebetExit(pRt.pAdmissionID, pRt.pRefRID, pRt.pCustCurTableBal, pRt.pTableNo, 10, 0, Guid.NewGuid().ToString(), ref _errCode, ref _errMsg);
 
                     if (_errCode == (int)SCMv3ErrorCode.NoError) {
                         List<SCM_GetTelbCustInfoByAdmissionIDResult> _lst = new List<SCM_GetTelbCustInfoByAdmissionIDResult>();
@@ -1346,7 +1352,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                     using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        _dc.SCM_ActionTelebetFundInFromEasyBet(pRt.pAdmissionIDFrom, pRt.pAdmissionIDTo, pRt.pAmount, pRt.pCustCurTableBal, pRt.pRefRID, _defaultMainCompNo, 0, Guid.NewGuid().ToString(), ref _telebetTranDtlRID, ref _errCode, ref _errMsg);
+                        _dc.SCM_ActionTelebetFundInFromEasyBet(pRt.pAdmissionIDFrom, pRt.pAdmissionIDTo, pRt.pAmount, pRt.pCustCurTableBalFrom, pRt.pCustCurTableBalTo, pRt.pRefRID, _defaultMainCompNo, 0, Guid.NewGuid().ToString(), ref _telebetTranDtlRID, ref _errCode, ref _errMsg);
 
                         if (_errCode == (int)SCMv3ErrorCode.NoError) {
                             _rp.TelebetTranDtlRowID = _telebetTranDtlRID ?? 0;
@@ -1382,7 +1388,7 @@ namespace RollsMary.WebAPI.SCM.Info {
 
             int _defaultMainCompNo = int.Parse(ConfigurationManager.AppSettings["DefaultMainCompNo"].ToString());
 
-            if (pRt == null || pRt.pDataList.Where(q => q.AdmissionID <= 0).Any()) {
+            if (pRt == null || !pRt.pDataList.Any() || pRt.pDataList.Where(q => q.AdmissionID <= 0).Any()) {
                 _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -1555,6 +1561,273 @@ namespace RollsMary.WebAPI.SCM.Info {
         }
         #endregion
 
+        #region 電投/好E投實時下水監察訊息(E城)
+        /// <summary>
+        /// 電投/好E投實時下水監察訊息
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public TelebetMonitoringSMSRp TelebetMonitoringSMS(TelebetMonitoringSMSRt pRt) {
+            TelebetMonitoringSMSRp _rp = new TelebetMonitoringSMSRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (pRt == null || string.IsNullOrEmpty(pRt.GamingType) || string.IsNullOrEmpty(pRt.ConditionType) || pRt.AdmissionID == 0 || string.IsNullOrEmpty(pRt.CustID)) {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    XElement pXML = null;
+                    List<TelebetMonitoringSMSRt> _lst = new List<TelebetMonitoringSMSRt>();
+                    _lst.Add(pRt);
+                    string _pXMLStr = Transform.ToXML<TelebetMonitoringSMSRt>(_lst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        _dc.SCM_GenTeleBetMonitoringSMS(pXML, ref _errCode, ref _errMsg);
+                    }
+                } catch (Exception _ex) {
+                    _errCode = 999;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("telebetMonitoringSMS", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 營運電投轉枱追蹤訊息(E城)
+        /// <summary>
+        /// 營運電投轉枱追蹤訊息
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public OpTelebetMonitoringSMSRp OpTelebetMonitoringSMS(OpTelebetMonitoringSMSRt pRt) {
+            OpTelebetMonitoringSMSRp _rp = new OpTelebetMonitoringSMSRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (pRt == null || pRt.AdmissionID == 0 || string.IsNullOrEmpty(pRt.TableNo) || pRt.SeatID == 0) {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        _dc.SCM_OpTeleBetMonitoringSMS("TRANSTABLE", pRt.AdmissionID, pRt.TableNo, 0, pRt.SeatID);
+                    }
+                } catch (Exception _ex) {
+                    _errCode = 999;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("opTelebetMonitoringSMS", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 第一口電投訊息(E城)
+        /// <summary>
+        /// 第一口電投訊息
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public StartTeleBettingSMSRp StartTeleBettingSMS(StartTeleBettingSMSRt pRt) {
+            StartTeleBettingSMSRp _rp = new StartTeleBettingSMSRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (pRt == null || pRt.CustomerRID <= 0 || pRt.CapitalAmt <= 0 || string.IsNullOrEmpty(pRt.Gunner)) {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        _dc.SCM_StartTeleBettingSMS(pRt.CustomerRID, pRt.CapitalAmt, pRt.Gunner, ref _errCode, ref _errMsg);
+                    }
+                } catch (Exception _ex) {
+                    _errCode = 999;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("startTeleBettingSMS", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 重發密碼（代理戶口/電投戶口）（E城)
+        /// <summary>
+        /// 重發密碼（代理戶口/電投戶口）（E城）/ 重設密碼(代理戶口/電投戶口)（E城）/ 新增客人(代理戶口/電投戶口)（E城）
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public ResendPasswordRp ResendPassword(ResendPasswordRt pRt) {
+            ResendPasswordRp _rp = new ResendPasswordRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (pRt == null || pRt.CustomerRID <= 0) {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    //Send SMS to Customer
+                    SendTelebetSMS(new SendTelebetSMSRt() { CustomerRID = pRt.CustomerRID, SMSType = "ResendPw" });
+
+                } catch (Exception _ex) {
+                    _errCode = 999;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("resendPassword", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        #endregion
+
+        #region 代理登入密碼（代理戶口）（E城）
+        /// <summary>
+        /// 代理登入密碼（代理戶口）（E城）
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public ResetPasswordRp ResetPassword(ResetPasswordRt pRt) {
+            ResetPasswordRp _rp = new ResetPasswordRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            Random _rnd1 = new Random(Environment.TickCount + System.Diagnostics.Process.GetCurrentProcess().Id);
+
+            if (pRt == null || string.IsNullOrEmpty(pRt.UserType) || !((pRt.UserType == "AGENT" && !string.IsNullOrEmpty(pRt.AgentCodeIn)) || ((pRt.UserType == "CUST" || pRt.UserType == "FOLL") && pRt.CustomerRID > 0))) {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    if (pRt.UserType == "AGENT") {
+                        using (SCMDataContext _dc = new SCMDataContext(__csMary)) {
+                            GetAgent_ByKeyResult _agent = _dc.GetAgent_ByKey(pRt.AgentCodeIn).FirstOrDefault();
+
+                            if (_agent != null) {
+                                int _rndInt;
+                                string _wWebPassword = "";
+                                _rndInt = _rnd1.Next(100000, 999999);
+                                // Action Code
+                                _wWebPassword = _rndInt.ToString();
+                                // Encrypt
+                                SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                                _symCrpt.Salt = Lang.wSaltAgentWebPassword;
+                                _agent.wWebPassword = _symCrpt.Encrypt(_wWebPassword);
+                                _agent.wIsSysTelbPw = 'Y';
+
+                                //Update mAgent
+                                List<GetAgent_ByKeyResult> _agentLst = new List<GetAgent_ByKeyResult>();
+                                _agentLst.Add(_agent);
+
+                                XElement pXML = null;
+                                string _pXMLStr = Transform.ToXML<GetAgent_ByKeyResult>(_agentLst).InnerXml;
+                                pXML = XElement.Parse(_pXMLStr);
+
+                                _dc.SetAgentUpdate("", ref _errCode, ref _errMsg, 33, "U", pXML, true, null, null);
+
+                                InspectError(_errCode, _errMsg);
+
+
+                                //Send SMS to Agent.
+                                using (SCM_SUNERPDataContext _sunerpDc = new SCM_SUNERPDataContext(__cs)) {
+                                    _sunerpDc.CommandTimeout = 45;
+
+                                    _sunerpDc.SCM_TelbAgentWebPasswordSMS(pRt.AgentCodeIn, ref _errCode, ref _errMsg);
+                                }
+                            } else {
+                                _errCode = (int)SCMv3ErrorCode.ERR_AGENT_NOT_FOUND;
+                                _errMsg = SCMv3ErrorCode.ERR_AGENT_NOT_FOUND.ToString();
+                            }
+                        }
+                    } else if (pRt.UserType == "CUST") {
+                        using (SCMDataContext _dc = new SCMDataContext(__csMary)) {
+                            GetCustomer_ByRowID_WebApiResult _cust = _dc.GetCustomer_ByRowID_WebApi(pRt.CustomerRID).FirstOrDefault();
+                            if (_cust != null) {
+                                int _rndInt;
+                                string _actionCode = "";
+                                string _encrptActionCode = "";
+
+                                int _rndInt_shadowPw;
+                                string _shadowPw = "";
+                                string _encrptShadowPw = "";
+
+                                long? _rtnRowId = -1;
+
+                                _rndInt = _rnd1.Next(100000, 999999);
+                                _actionCode = _rndInt.ToString();
+                                SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                                _symCrpt.Salt = Lang.wSalt;
+                                _encrptActionCode = _symCrpt.Encrypt(_actionCode);
+
+                                //Set value in mcustomer
+                                _cust.wTelbPw = _encrptActionCode;
+                                _cust.wIsSysTelbPw = 'Y';
+
+                                //check shadow account
+                                if (_cust.wIsTelbet == 'Y' && string.IsNullOrEmpty(_cust.wTelbShadowLoginID)) {
+                                    _cust.wIsSetShadowPw = "Y";
+                                    //Create Shadow password.
+                                    _rndInt_shadowPw = _rnd1.Next(100000, 999999);
+                                    _shadowPw = _rndInt_shadowPw.ToString();
+                                    _encrptShadowPw = _symCrpt.Encrypt(_shadowPw);
+                                    _cust.wTelbShadowLoginPw = _encrptShadowPw;
+                                }
+
+                                List<GetCustomer_ByRowID_WebApiResult> _custLst = new List<GetCustomer_ByRowID_WebApiResult>();
+                                _custLst.Add(_cust);
+
+                                XElement pXML = null;
+                                string _pXMLStr = Transform.ToXML<GetCustomer_ByRowID_WebApiResult>(_custLst).InnerXml;
+                                pXML = XElement.Parse(_pXMLStr);
+
+                                _dc.SetCustomer(pXML, 'U', 33, "", 'N', ref _rtnRowId, ref _errCode, ref _errMsg);
+
+                                InspectError(_errCode, _errMsg);
+
+                                //Send SMS to Customer
+                                SendTelebetSMS(new SendTelebetSMSRt() { CustomerRID = _cust.RowID, SMSType = "ResetPw" });
+                                //AddSMSRequestToApiLog("ResetPw", _cust.RowID);
+                            } else {
+                                _errCode = (int)SCMv3ErrorCode.ERR_CUST_NOT_FOUND;
+                                _errMsg = SCMv3ErrorCode.ERR_CUST_NOT_FOUND.ToString();
+                            }
+
+                        }
+                    }
+
+                } catch (Exception _ex) {
+                    _errCode = 999;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("resetPassword", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
         #region Private Function
         private void InspectError(int? pErrCd, string pErrMsg) {
             if (pErrCd != (int)SCMv3ErrorCode.NoError)
@@ -1665,6 +1938,27 @@ namespace RollsMary.WebAPI.SCM.Info {
                 };
 
                 Utils.ElasticLoggingApiCall(_elasticEndpoint, _indexName, _log);
+            }
+        }
+
+        private void SendTelebetSMS(SendTelebetSMSRt pRt) {
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (pRt == null || pRt.CustomerRID <= 0 || string.IsNullOrEmpty(pRt.SMSType)) {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        _dc.SCM_SendTelebetSMS(pRt.CustomerRID, pRt.SMSType, ref _errCode, ref _errMsg);
+                    }
+                } catch (Exception _ex) {
+                    _errCode = 999;
+                    _errMsg = _ex.Message;
+                }
             }
         }
         #endregion

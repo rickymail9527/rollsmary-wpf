@@ -9,12 +9,12 @@ using RollsMary.Wcf.Helpers;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels;
 using RollsMary.Wcf.ResponseModels.Agent;
+using SwaggerWcf.Attributes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.ServiceModel;
-using SwaggerWcf.Attributes;
 using System.Net;
+using System.ServiceModel;
 
 namespace RollsMary.Wcf.Services {
 
@@ -4109,6 +4109,63 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        #region SUNERP
+        public GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
+            GetAgentProfileAppsSettingRp _rp = new GetAgentProfileAppsSettingRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentProfileAppsSetting(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        #endregion
+
+
+        public SetAgentAppsAuthAccessRp SetAgentAppsAuthAccess(SetAgentAppsAuthAccessRt pRt) {
+            SetAgentAppsAuthAccessRp _rp = new SetAgentAppsAuthAccessRp();
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wResult = _info.SetAgentAppsAuthAccess(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+
+        }
+
+        public SendTelbAgentWebPasswordSMSRp SendTelbAgentWebPasswordSMS(SendTelbAgentWebPasswordSMSRt pRt) {
+            SendTelbAgentWebPasswordSMSRp _rp = new SendTelbAgentWebPasswordSMSRp();
+
+            int? _errCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _info.SendTelbAgentWebPasswordSMS(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+
+        }
+
         public GetAgentAppsAuthAccessRp GetAgentAppsAuthAccess(GetAgentAppsAuthAccessRt pRt) {
             GetAgentAppsAuthAccessRp _rp = new GetAgentAppsAuthAccessRp();
 
@@ -4126,22 +4183,6 @@ namespace RollsMary.Wcf.Services {
             return _rp;
 
         }
-
-        public SetAgentAppsAuthAccessRp SetAgentAppsAuthAccess(SetAgentAppsAuthAccessRt pRt) {
-            SetAgentAppsAuthAccessRp _rp = new SetAgentAppsAuthAccessRp();
-
-            string _msg = String.Empty;
-
-            try {
-                AgentInfo _info = new AgentInfo();
-                _rp.wResult = _info.SetAgentAppsAuthAccess(pRt, ref _msg);
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-            }
-
-            return _rp;
-
-        }
     }
 }
+

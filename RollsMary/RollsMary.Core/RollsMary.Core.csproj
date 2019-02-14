@@ -244,7 +244,7 @@
     </Compile>
     <Compile Include="View\TraceRemarkView.xaml.cs">
       <DependentUpon>TraceRemarkView.xaml</DependentUpon>
-    </Compile>	
+    </Compile>
     <Page Include="Login.xaml">
       <SubType>Form</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -367,6 +367,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\CoreService\CoreService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CoreService\CoreService121.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\CoreService\CoreService2.xsd">
@@ -663,6 +666,12 @@
     </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>if  exist "$(TargetDir)x86" xcopy /s /y "$(TargetDir)x86\*.*" "$(TargetDir)"
+if  exist "$(TargetDir)x64" rd /s /q $(TargetDir)x64
+if  exist "$(TargetDir)x86" rd /s /q $(TargetDir)x86
+</PostBuildEvent>
+  </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

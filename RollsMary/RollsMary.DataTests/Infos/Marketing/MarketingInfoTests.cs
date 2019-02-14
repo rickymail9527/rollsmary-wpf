@@ -2745,9 +2745,11 @@ namespace RollsMary.Data.Infos.Marketing.Tests {
             }
         }
 
-
+        /*
         [Test()]
         public void GetMD_AgentDataAnalsyis_V2_Top_KPITest() {
+
+
             if (__testCaseList.Any(x => x.wFunctionName == "GetMD_AgentDataAnalsyis_V2_Top_KPI")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMD_AgentDataAnalsyis_V2_Top_KPI").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -2785,13 +2787,13 @@ namespace RollsMary.Data.Infos.Marketing.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
-        }
+        }*/
 
-
+        /*
         [Test()]
-        public void GetMD_AgentDatAanalysis_V2_Top_KPI_V2Test() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetMD_AgentDatAanalysis_V2_Top_KPI_V2")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMD_AgentDatAanalysis_V2_Top_KPI_V2").ToList();
+        public void GetMD_AgentDataAnalysis_V2_Top_KPI_V2Test() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetMD_AgentDataAnalysis_V2_Top_KPI_V2")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMD_AgentDataAnalysis_V2_Top_KPI_V2").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -2828,7 +2830,7 @@ namespace RollsMary.Data.Infos.Marketing.Tests {
                 Assert.Fail(msg);
             }
         }
-
+        */
 
         [Test()]
         public void GetMD_AgentDataAnalysis_V2_NoOfDaysTest() {

@@ -31,8 +31,16 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             if (msg == "OK" && _reqLst?.Length > 0) {
                 var _repLst = _info.GetRptDeptResponseRoom(_reqLst.Select(item => item.RowID).ToArray(), pLangCd, ref msg);
 
-                if (msg == "OK")
+                if (msg == "OK") {
+                    if (_repLst != null) {
+                        // 通過Main Record補填Sub Record的戶口身份（Sub Record不需要重複取，它們都是一樣的）
+                        foreach (var item in _repLst) {
+                            item.wAgentIdentity = _repLst.FirstOrDefault(x => x.wAgentCodeIn == item.wAgentCodeIn).wAgentIdentity;
+                        }
+                    }
+
                     return this.Export(pDate, pRptName, pCompanyName, _reqLst, _repLst, ref msg);
+                }
             }
 
             return null;
@@ -73,9 +81,14 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
                 foreach (var req in reqLst) {
                     // main record header
-                    _ws.Rows.InsertCopy(_row++, _ws.Rows[_mainHeaderRow]);
+                    //_ws.Rows.InsertCopy(_row++, _ws.Rows[_mainHeaderRow]);
+                    this.InsertCopy(_ws, _mainHeaderRow, _row, 0, 23);
+                    // 合併【狀態】單元格
+                    _ws.Cells.GetSubrangeAbsolute(_row, 17, _row, 18).Merged = true;
+
+                    _row++;
                     // main record
-                    _ws.Rows.InsertCopy(_row, _ws.Rows[_mainRow]);
+                    this.InsertCopy(_ws, _mainRow, _row, 0, 23);
 
                     // 戶口號碼
                     _ws.Cells[_row, 0].Value = req.wAgentCode_Display;
@@ -105,6 +118,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     _ws.Cells[_row, 12].Value = req.wEndDate.ToString("yyyy-MM-dd");
                     // 備註
                     _ws.Cells[_row, 13].Value = req.wRemark;
+                    _ws.Cells[_row, 13].Style.WrapText = true;
                     // 跟進部門
                     _ws.Cells[_row, 14].Value = req.wFollowedDept;
                     // 跟進人
@@ -123,17 +137,22 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     _ws.Cells[_row, 21].Value = req.wUpdDt.ToString("yyyy-MM-dd HH:mm:ss");
                     // 訂房對話
                     _ws.Cells[_row, 22].Value = req.wChatMessage;
+                    _ws.Cells[_row, 22].Style.WrapText = true;
 
                     _row++;
 
                     // sub record
                     if (repLst?.Any(rep => rep.wRequestNo == req.wRequestNo) == true) {
                         // sub record header
-                        _ws.Rows.InsertCopy(_row++, _ws.Rows[_subHeaderRow]);
+                        this.InsertCopy(_ws, _subHeaderRow, _row, 4, 22);
+                        _ws.Cells.GetSubrangeAbsolute(_row, 17, _row, 18).Merged = true;
+
+                        _row++;
 
                         foreach (var rep in repLst.Where(rep => rep.wRequestNo == req.wRequestNo)) {
                             // main record
-                            _ws.Rows.InsertCopy(_row, _ws.Rows[_subRow]);
+                            this.InsertCopy(_ws, _subRow, _row, 4, 22);
+                            _ws.Cells.GetSubrangeAbsolute(_row, 17, _row, 18).Merged = true;
 
                             // 酒店名稱
                             _ws.Cells[_row, 4].Value = rep.wHotelName;
@@ -155,6 +174,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                             _ws.Cells[_row, 12].Value = rep.wEndDate.ToString("yyyy-MM-dd");
                             // 備註
                             _ws.Cells[_row, 13].Value = rep.wRemark;
+                            _ws.Cells[_row, 13].Style.WrapText = true;
                             // 跟進部門
                             _ws.Cells[_row, 14].Value = rep.wFollowedDept;
                             // 跟進人
@@ -290,6 +310,18 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
                     _row++;
                 }
+            }
+        }
+
+        private void InsertCopy(ExcelWorksheet sheet, int copyRow, int row, int startColumn, int endColumn) {
+            var _ws = sheet;
+
+            for (int i = startColumn; i < endColumn; i++) {
+                _ws.Cells[row, i].Value = _ws.Cells[copyRow, i].Value; // 文字
+                _ws.Cells[row, i].Style.Font = _ws.Cells[copyRow, i].Style.Font; // 字體
+                _ws.Cells[row, i].Style.FillPattern = _ws.Cells[copyRow, i].Style.FillPattern; // 背景色
+                _ws.Cells[row, i].Style.HorizontalAlignment = _ws.Cells[copyRow, i].Style.HorizontalAlignment; // 水平居中
+                _ws.Cells[row, i].Style.VerticalAlignment = _ws.Cells[copyRow, i].Style.VerticalAlignment; // 垂直居中
             }
         }
     }

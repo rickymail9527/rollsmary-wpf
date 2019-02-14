@@ -33,7 +33,7 @@
                     b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                     DockPanel.Dock="Top">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="100" />
+                        <ColumnDefinition Width="120" />
                         <ColumnDefinition Width="600" />
                         <!--<ColumnDefinition Width="400" />-->
                     </Grid.ColumnDefinitions>
@@ -42,6 +42,7 @@
                         <RowDefinition Height="0" />
                         <RowDefinition MaxHeight="35" />
                         <RowDefinition Height="70" />
+                        <RowDefinition Height="35" />
                         <RowDefinition Height="35" />
                         <RowDefinition Height="35" />
                         <RowDefinition Height="35" />
@@ -66,7 +67,7 @@
                                 x:Name="lbTranTypeLst"
                                 HorizontalAlignment="Left"
                                 DisplayMemberPath="Title"
-                                IsEnabled="{Binding IsEditEnabled}"
+                                IsEnabled="{Binding IsTranTypeEnabled}"
                                 ItemsSource="{Binding TranTypeLst}"
                                 SelectedValue="{Binding TelebetWalletTranByRowID.TranType}"
                                 SelectedValuePath="Key">
@@ -227,10 +228,33 @@
                                 SelectedValuePath="Key" />
                         </Border>
                     </Border>
+                    <!--  實際金額  -->
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtAmountActual}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <TextBox
+                                Width="100"
+                                HorizontalAlignment="Left"
+                                IsEnabled="False"
+                                Style="{StaticResource TextBoxStyle}"
+                                Text="{Binding TelebetWalletTranByRowID.AmountActual, Mode=OneWay,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                        </Border>
+                    </Border>
+                    
 
                     <!--  金額  Lst和Dtl的的金額(萬) 隱藏掉.20180524  -->
                     <Border
-                        Grid.Row="7"
+                        Grid.Row="8"
                         Grid.Column="0"
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="Hidden">
@@ -239,7 +263,7 @@
                         </Border>
                     </Border>
                     <Border
-                        Grid.Row="7"
+                        Grid.Row="8"
                         Grid.Column="1"
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="Hidden">
@@ -255,7 +279,7 @@
 
 
                     <Border
-                        Grid.Row="8"
+                        Grid.Row="9"
                         Grid.Column="0"
                         Height="70"
                         Style="{StaticResource BorderStyle_LeftTop}">
@@ -264,7 +288,7 @@
                         </Border>
                     </Border>
                     <Border
-                        Grid.Row="8"
+                        Grid.Row="9"
                         Grid.Column="1"
                         Grid.ColumnSpan="2"
                         Height="70"
@@ -284,7 +308,7 @@
                         </Border>
                     </Border>
                     <Border
-                        Grid.Row="9"
+                        Grid.Row="10"
                         Grid.Column="0"
                         Style="{StaticResource BorderStyle_LeftTop}">
                         <Border Style="{StaticResource BorderStyle_Label}">
@@ -293,7 +317,7 @@
                     </Border>
 
                     <Border
-                        Grid.Row="9"
+                        Grid.Row="10"
                         Grid.Column="1"
                         Style="{StaticResource BorderStyle_LeftTop}">
                         <Border Style="{StaticResource BorderStyle_OddRow}">
@@ -365,7 +389,7 @@
                             </GridViewColumn>
 
                             <GridViewColumn DisplayMemberBinding="{Binding RemainAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRemainAmountPoint}" />
-
+                            <GridViewColumn DisplayMemberBinding="{Binding RemainAmountActual, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRemainAmountActual}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

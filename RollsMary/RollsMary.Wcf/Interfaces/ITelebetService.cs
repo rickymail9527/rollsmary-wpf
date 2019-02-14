@@ -410,5 +410,30 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetProcessTelebetAdjustRolling")]
         SetProcessTelebetAdjustRollingRp SetProcessTelebetAdjustRolling(SetProcessTelebetAdjustRollingRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SendTelebetSMS")]
+        SendTelebetSMSRp SendTelebetSMS(SendTelebetSMSRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SCMv3_ActionTelebetExchange")]
+        SCMv3_ActionTelebetExchangeRp SCMv3_ActionTelebetExchange(SCMv3_ActionTelebetExchangeRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetTranDtlTransferAllTran")]
+        GetTelebetTranDtlTransferAllTranRp GetTelebetTranDtlTransferAllTran(GetTelebetTranDtlTransferAllTranRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetGameHistByAdmissionID")]
+        GetTelebetGameHistByAdmissionIDRp GetTelebetGameHistByAdmissionID(GetTelebetGameHistByAdmissionIDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTeleBetGameRollingHistByAdmissionID")]
+        GetTeleBetGameRollingHistByAdmissionIDRp GetTeleBetGameRollingHistByAdmissionID(GetTeleBetGameRollingHistByAdmissionIDRt pRt);
     }
 }

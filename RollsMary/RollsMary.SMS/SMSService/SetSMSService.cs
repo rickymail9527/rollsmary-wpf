@@ -202,6 +202,7 @@ namespace RollsMary.SMS.ViewModel {
                 _smsRt.pShift = LoginInfo.wInputShift;
                 _smsRt.pIsVoid = _result.pIsVoid;
                 _smsRt.pTelebetWalletRowID = _result.wTelebetWalletRowID;
+                _smsRt.pFlowCd = _result.pFlowCd;
                 SetTransferSMSRp _sms = new SetTransferSMSRp();
                 _sms = __repository.SetTransferSMSCentre(_smsRt);
                 if (string.IsNullOrEmpty(_sms.msg) || _sms.msg == "OK") {
@@ -371,6 +372,7 @@ namespace RollsMary.SMS.ViewModel {
                 _smsRt.pSMSSpecialAgentCategoryModel = model.pSMSSpecialAgentCategoryModel;
                 _smsRt.pTripTableName = model.pTripTableName;
                 _smsRt.pResend = model.pResend;
+                _smsRt.pFlowCd = model.pFlowCd;
 
                 if (model.pRowIDList != null)
                     _smsRt.pRowIDList = model.pRowIDList.ToArray();

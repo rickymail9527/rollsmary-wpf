@@ -9,6 +9,7 @@ using RollsMary.TeleBet.Service;
 using RollsMary.TeleBet.TelebetService;
 using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
@@ -43,6 +44,12 @@ namespace RollsMary.TeleBet.ViewModel {
             set { Set(() => TelebetTranFundInRequestResult, ref _TelebetTranFundInRequestResult, value); }
         }
 
+        private ObservableCollection<GetTelebetTranFundInRequestResult> _EasyBetTranFundInRequestResult;
+        public ObservableCollection<GetTelebetTranFundInRequestResult> EasyBetTranFundInRequestResult {
+            get { return _EasyBetTranFundInRequestResult; }
+            set { Set(() => EasyBetTranFundInRequestResult, ref _EasyBetTranFundInRequestResult, value); }
+        }
+
         public bool VisCounterDtl {
             get { return !IsFlow; }
         }
@@ -69,6 +76,9 @@ namespace RollsMary.TeleBet.ViewModel {
         private string __pOperateType;
         private TelbOption __TelbOption;
         private string _TelbCreditType = string.Empty;
+
+        private bool _IsEasyBusy;
+        public bool IsEasyBusy { get { return _IsEasyBusy; } set { Set(() => IsEasyBusy, ref _IsEasyBusy, value); } }
         #endregion
 
         #region Command
@@ -130,6 +140,26 @@ namespace RollsMary.TeleBet.ViewModel {
                     _Call_GroupMarkerInfoCommand = new RelayCommand<GetTelebetTranFundInRequestResult>((param) => Call_GroupMarkerInfo(param));
                 }
                 return _Call_GroupMarkerInfoCommand;
+            }
+        }
+
+        private ICommand _EasyBetRejectCommand;
+        public ICommand EasyBetRejectCommand {
+            get {
+                if (_EasyBetRejectCommand == null) {
+                    _EasyBetRejectCommand = new RelayCommand<GetTelebetTranFundInRequestResult>((param) => OnEasyBetRejectData(param));
+                }
+                return _EasyBetRejectCommand;
+            }
+        }
+
+        private ICommand _EasyBetApproveCommand;
+        public ICommand EasyBetApproveCommand {
+            get {
+                if (_EasyBetApproveCommand == null) {
+                    _EasyBetApproveCommand = new RelayCommand<GetTelebetTranFundInRequestResult>((param) => OnEasyBetApproveData(param));
+                }
+                return _EasyBetApproveCommand;
             }
         }
         #endregion
@@ -202,13 +232,22 @@ namespace RollsMary.TeleBet.ViewModel {
             if (_rp.msg == "OK") {
                 await Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, (ThreadStart)delegate () {
                     if (_rp.wRecordCount > 0) {
-                        TelebetTranFundInRequestResult = new ObservableCollection<GetTelebetTranFundInRequestResult>(_rp.wLst);
-                    } else {
-                        if (TelebetTranFundInRequestResult != null) {
-                            TelebetTranFundInRequestResult.Clear();
-                        }
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
 
+                        if (_rp.wLst.Count(obj => obj.TelbTranVer == 1) > 0) {
+                            TelebetTranFundInRequestResult = new ObservableCollection<GetTelebetTranFundInRequestResult>(_rp.wLst.Where(obj => obj.TelbTranVer == 1));
+                        } else {
+                            TelebetTranFundInRequestResult?.Clear();
+                        }
+
+                        if (_rp.wLst.Count(obj => obj.TelbTranVer == 2) > 0) {
+                            EasyBetTranFundInRequestResult = new ObservableCollection<GetTelebetTranFundInRequestResult>(_rp.wLst.Where(obj => obj.TelbTranVer == 2));
+                        } else {
+                            EasyBetTranFundInRequestResult?.Clear();
+                        }
+                    } else {
+                        TelebetTranFundInRequestResult?.Clear();
+                        EasyBetTranFundInRequestResult?.Clear();
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 }
                 );
@@ -315,251 +354,98 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         public override async void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            //GetCustomerTelebetTran_TelebetResult _Result = new GetCustomerTelebetTran_TelebetResult();
-            //GetCustomerTelebetReservation_TelebetResult _reserveRollingResult = new GetCustomerTelebetReservation_TelebetResult();
-
-            //long _telebetLogRid = 0;
-            //if (pParam is Model.TelebetCustLogDtlModel) {
-            //    //Popup Telphone number
-            //    CreatePopup(typeof(View.Popup.PopupTelebetCustLogDtlView), ViewModelCode.TELEBETCUSTLOGDTL, pParam);
-            //} else {
-            //    if (pParam.bData is GetCustomerTelebetTran_TelebetResult) {
-            //        _Result = (GetCustomerTelebetTran_TelebetResult)pParam.bData;
-            //        _telebetLogRid = _Result.RowID ?? 0;
-            //    } else if (pParam.bData is GetCustomerTelebetReservation_TelebetResult) {
-            //        _reserveRollingResult = (GetCustomerTelebetReservation_TelebetResult)pParam.bData;
-            //        _telebetLogRid = _reserveRollingResult.RowID;
-            //    }
-
-
-
-            //    if (__TelbOption == TelbOption.RejectReserveRolling) {
-            //        if (_reserveRollingResult != null) {
-            //            _repository.RejectReserveRolling(
-            //                            new RejectReserveRollingRt() {
-            //                                pCustomerID = _reserveRollingResult.wTelbCustomerID,
-            //                                pRolling = _reserveRollingResult.wRolling,
-            //                                pCurrCode = _reserveRollingResult.wTelbCurrCode,
-            //                                pActivationDt = _reserveRollingResult.wActivationDt,
-            //                                pCompNo = LoginInfo.wCompNo,
-            //                                pCageCodeIn = LoginInfo.wCageCodeIn,
-            //                                pTelSMS = _reserveRollingResult.wTelSMS,
-            //                                pRowID = _reserveRollingResult.RowID,
-            //                                pRequestStatus = 'F',
-
-            //                            });
-            //            Run_ResetCommand();
-            //        }
-            //    } else if (__TelbOption == TelbOption.Reserve) {
-            //        SetCustomerTelebetLogRp _SetCustomerTelebetLogRp = new TelebetService.SetCustomerTelebetLogRp();
-            //        _SetCustomerTelebetLogRp = _repository.SetCustomerTelebetLog(new SetCustomerTelebetLogRt {
-            //            pCompNo = LoginInfo.wCompNo,
-            //            pTelebetRid = _telebetLogRid,
-            //            pUpdBy = base.UpdateUserRid ?? 0
-
-            //        });
-            //        Run_ResetCommand();
-
-            //    } else {
-            //        if (string.IsNullOrEmpty(_Result.wExtNo)) {
-            //            _repository.UpdateTelebetExtNo(
-            //                        new UpdateTelebetExtNoRt {
-            //                            pTelbCustId = _Result.wTelbCustomerID,
-            //                            pRollTranID = _Result.wRollTranID,
-            //                            pCompNo = LoginInfo.wCompNo,
-            //                            pCageCodeIn = LoginInfo.wCageCodeIn,
-            //                            pTelSMS = _Result.wTelSMS,
-            //                            pUpdBy = __TelbOption == TelbOption.Reject ? 0 : base.UpdateUserRid ?? 0
-            //                        });
-
-            //            ShowMessage(DialogType.Information, Lang.glabal_msgRetryPhoneMapping);
-            //            LoadData();
-            //        } else if (_Result.wSessionID <= 0) {
-            //            _repository.CallPreFundInRequest(
-            //                        new CallPreFundInRequestRt {
-            //                            pTelbCustId = _Result.wTelbCustomerID,
-            //                            pCompNo = LoginInfo.wCompNo,
-            //                            pCageCodeIn = LoginInfo.wCageCodeIn,
-            //                            pRequestID = _Result.RowID ?? 0,
-            //                            pRolling = _Result.wRolling ?? 0,
-            //                            pCurrCode = _Result.wTelbCurrCode,
-            //                            pExtNo = _Result.wExtNo,
-            //                            pTel = _Result.wTelSMS,
-            //                            pUpdBy = base.UpdateUserRid ?? 0,
-            //                            pReservationRid = _Result.wReservationRid,
-            //                            pIsVoiceCall = _Result.wIsVoiceCall
-            //                        });
-
-            //            ShowMessage(DialogType.Information, Lang.msgSystemBusy);
-            //            LoadData();
-            //        } else {
-            //            LockCustomerTelebetRequestRp _lockCustomerTelebetRequestRp = new LockCustomerTelebetRequestRp();
-            //            _lockCustomerTelebetRequestRp = _repository.LockCustomerTelebetRequest(new LockCustomerTelebetRequestRt {
-            //                pCompNo = LoginInfo.wCompNo,
-            //                pTelebetRid = _telebetLogRid,
-            //                pUpdBy = base.UpdateUserRid ?? 0,
-            //                pReservedBy = __TelbOption == TelbOption.Reject ? 0 : base.UpdateUserRid ?? 0
-            //            });
-            //            if (_lockCustomerTelebetRequestRp.pResult) {
-            //                if (__TelbOption == TelbOption.Reject) {
-            //                    if (_Result.wInProgress == 'N') {
-            //                        long? _SessionID = _Result.wSessionID;
-            //                        _repository.UpdateTelbStatus(
-            //                            new UpdateTelbStatusRt {
-            //                                pCompNo = LoginInfo.wCompNo,
-            //                                pCageCodeIn = LoginInfo.wCageCodeIn,
-            //                                pLogType = _Result.wType,
-            //                                pTelebetRid = _Result.RowID ?? 0,
-            //                                pOperateType = "CAGE",
-            //                                pTelbCustId = _Result.wTelbCustomerID,
-            //                                pSessionID = _Result.wSessionID,
-            //                                pRollTranID = _Result.wRollTranID,
-            //                                pRolling = _Result.wRolling,
-            //                                pRtnStatus = 'F',
-            //                                pRtnResponse = "",
-            //                                pUpdBy = base.UpdateUserRid ?? 0,
-            //                                pCurrCode = _Result.wTelbCurrCode,
-            //                                pExtNo = _Result.wExtNo,
-            //                                pTelSMS = _Result.wTelSMS,
-            //                                pIsVoiceCall = _Result.wIsVoiceCall//2018-02-22 R#44396,OP#15894 一次性買碼時間加入讓客人選擇 [語音]/[非語音]投注,默认为Y
-            //                            });
-            //                        Run_ResetCommand();
-            //                    } else {
-            //                        ShowMessage(DialogType.Error, Lang.msgRequestInProgress);
-            //                    }
-            //                } else if (__TelbOption == TelbOption.APlayBuyChip || __TelbOption == TelbOption.BPlayBuyChip || __TelbOption == TelbOption.GroupMarker) {
-            //                    CallFundInReadyFastStartRp _fastStartRp = new CallFundInReadyFastStartRp();
-
-            //                    if ((_Result.wType == "BUYCHIP" || _Result.wType == "ADDCAPITAL") && _Result.wRolling > 0) {
-            //                        _fastStartRp = _repository.CallFundInReadyFastStart(
-            //                            new CallFundInReadyFastStartRt {
-            //                                pTelbCustId = _Result.wTelbCustomerID,
-            //                                pRollTranID = _Result.wRollTranID ?? -1,
-            //                                pRtnStatus = 'S',
-            //                                pRolling = _Result.wRolling ?? 0,
-            //                                pRequestID = _Result.RowID ?? 0,
-            //                                pCurrCode = _Result.wTelbCurrCode,
-            //                                pUpdBy = base.UpdateUserRid ?? 0
-            //                            });
-            //                        if (_fastStartRp.pRtnCode != "0001") {
-            //                            ShowMessage(DialogType.Information, Lang.msgSystemBusy);
-            //                            LoadData();
-            //                            return;
-            //                        }
-
-            //                    } else if (_Result.wType == "BUYCHIPONCE" && _Result.wRolling > 0) {
-            //                        _repository.CallPreFundInFastStart(
-            //                            new CallPreFundInFastStartRt {
-            //                                pTelbCustId = _Result.wTelbCustomerID,
-            //                                pCompNo = LoginInfo.wCompNo,
-            //                                pCageCodeIn = LoginInfo.wCageCodeIn,
-            //                                pRequestID = _Result.RowID ?? 0,
-            //                                pRolling = _Result.wRolling ?? 0,
-            //                                pCurrCode = _Result.wTelbCurrCode,
-            //                                pExtNo = _Result.wExtNo,
-            //                                pTel = _Result.wTelSMS,
-            //                                pSessionID = _Result.wSessionID ?? -1
-            //                            });
-            //                    }
-
-            //                    if (__TelbOption == TelbOption.GroupMarker) {
-            //                        CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.GroupMarkerInfoView", "GROUP_MARKER_INFO", new TelebetGroupMarkerModel {
-            //                            bFlowCd = "TelbGroupMarker",
-            //                            bAgentCodeIn = _Result.wAgentCodeIn,
-            //                            pTelebetSessionID = _Result.wSessionID ?? 0,
-            //                            pTelebetRid = _Result.RowID ?? 0,
-            //                            pTelbType = _Result.wType,
-            //                            pTelbCustomerID = _Result.wCustomerID,
-            //                            pExtNo = _Result.wExtNo,
-            //                            pCreditType = _Result.wTelbCreditType,
-            //                            pAmount = _Result.wRolling ?? 0
-            //                        }, true, ActionType.NONE, false);
-            //                    } else {
-            //                        CreateFlowPopup(
-            //                        typeof(View.TelbEmptyPageView).Module.Name,
-            //                        typeof(View.TelbEmptyPageView).FullName,
-            //                        ViewModelCode.SCMV3TELBAPPROVALDTL,
-            //                        new FlowModel() {
-            //                            bFlowCd = pParam.bFlowCd,
-            //                            pTelebetRowID = _Result.RowID ?? 0,
-            //                            pTelbSessionID = (_Result.wSessionID < 0 ? "T" : "") + Math.Abs(_Result.wSessionID ?? 1).ToString() + "_" + _Result.RowID.ToString(),
-            //                            pSessionID = _Result.wSessionID ?? 0,
-            //                            bActionType = ActionType.NONE,
-            //                            pCapitalType = _Result.wCapitalType,
-            //                            pCapLimit = _Result.wCapLimit ?? 'N',
-            //                            pTelbCreditType = _Result.wTelbCreditType,
-            //                            pTelbNotifyAgent = _Result.wTelbNotifyAgent,
-            //                            pBPlayRollSource = _Result.wRollSource
-            //                        },
-            //                        new ModelBase() { }, ActionType.NONE
-            //                     );
-            //                    }
-            //                }
-            //                LoadData();
-            //            } else {
-            //                if (_Result.wUpdby != base.UpdateUserRid) {
-            //                    ShowMessage(DialogType.Error, Lang.msgDifferentUpdBy);
-            //                } else {
-            //                    ShowMessage(DialogType.Error, Lang.msgRequestInProgress);
-            //                }
-            //            }
-            //        }
-
-            //    }
-            //}
             if (pParam.bData is GetTelebetTranFundInRequestResult) {
+                GetTelebetTranFundInRequestResult _fundInRequestResult = pParam.bData as GetTelebetTranFundInRequestResult;
+                if (_fundInRequestResult.TelbTranVer == 1) {
+                    //電投確認，取消的時候要直接call api，因為要快速存入, 確認的時候，ResponseStatus為O才call api
+                    if (__TelbOption == TelbOption.Reject || ((__TelbOption == TelbOption.APlayBuyChip || __TelbOption == TelbOption.BPlayBuyChip) && _fundInRequestResult.ResponseStatus == 'O')) {
+                        CallFundInComplete(_fundInRequestResult, __TelbOption == TelbOption.Reject, __TelbOption == TelbOption.Reject);
+                    }
 
-                //if (__TelbOption == TelbOption.APlayBuyChip || __TelbOption == TelbOption.BPlayBuyChip) {
-                //    var _tel = pParam.bData as GetTelebetTranFundInRequestResult;
-                //    var _rp = await _repository.GetTelebetTranFundInRequestByRowIDAsync(new GetTelebetTranFundInRequestByRowIDRt { pTelebetTranDtlRowID = _tel.RowID });
-                //    if (_rp.msg == "OK") {
-                //        if (_rp.wLst.Length > 0) {
-                //            CreateFlowPopup(
-                //                typeof(View.SCMv3TelbApprovalInfoView).Module.Name,
-                //                typeof(View.SCMv3TelbApprovalInfoView).FullName,
-                //                ViewModelCode.SCMV3TELBAPPROVALINFO,
-                //                new FlowModel() {
-                //                    bFlowCd = __TelbOption == TelbOption.APlayBuyChip ? "SCMv3_APlay" : "SCMv3_BPlay",
-                //                    pTelebetTranDtlRowID = _tel.RowID,
-                //                    pAgentCodeIn = "",
-                //                    bCompNo = LoginInfo.wCompNo,
-                //                    bCageCodeIn = LoginInfo.wCageCodeIn,
-                //                    bActionType = (!string.IsNullOrWhiteSpace(_rp.wLst[0].ActionType)|| !string.IsNullOrWhiteSpace(_rp.wLst[0].CapitalType))? ActionType.EDIT: ActionType.INSERT,
-                //                    bData = _rp.wLst[0],
-                //                    pCapitalType = _rp.wLst[0].CapitalType,
-                //                    pCapLimit = _rp.wLst[0].CapLimit ?? Char.MinValue,
-                //                    pRateType = _rp.wLst[0].RateType ?? Char.MinValue,
-                //                    pBPlayRollSource = _rp.wLst[0].RollSource,
-                //                    pBPlayRefNo = _rp.wLst[0].RefNo,
-                //                    bType = _rp.wLst[0].ActionType
-                //                },
-                //            new Model.SCMv3TelbApprovalModel() {
-                //                wTelebetTranDtlRowID = _tel.RowID,
-                //                bFlowCd = __TelbOption == TelbOption.APlayBuyChip ? "SCMv3_APlay" : "SCMv3_BPlay",
-                //                bData = _rp.wLst[0]
-                //            }, ActionType.INSERT);
-                //        } else {
-                //            ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
-                //        }
+                    if (__TelbOption == TelbOption.APlayBuyChip || __TelbOption == TelbOption.BPlayBuyChip) {
+                        var _rp = await _repository.GetTelebetTranFundInRequestByRowIDAsync(new GetTelebetTranFundInRequestByRowIDRt { pTelebetTranDtlRowID = _fundInRequestResult.RowID });
+                        if (_rp.msg == "OK") {
+                            if (_rp.wLst.Length > 0) {
+                                GetTelebetTranFundInRequestByRowIDResult _TelebetTranFundInRequestByRowIDResult = _rp.wLst.FirstOrDefault();
+                                CreateFlowPopup(
+                                    typeof(View.SCMv3TelbApprovalInfoView).Module.Name,
+                                    typeof(View.SCMv3TelbApprovalInfoView).FullName,
+                                    ViewModelCode.SCMV3TELBAPPROVALINFO,
+                                    new FlowModel() {
+                                        bFlowCd = __TelbOption == TelbOption.APlayBuyChip ? "SCMv3_APlay" : "SCMv3_BPlay",
+                                        pTelebetTranDtlRowID = _fundInRequestResult.RowID,
+                                        pAgentCodeIn = "",
+                                        bCompNo = LoginInfo.wCompNo,
+                                        bCageCodeIn = LoginInfo.wCageCodeIn,
+                                        bActionType = (!string.IsNullOrWhiteSpace(_TelebetTranFundInRequestByRowIDResult.ActionType) || !string.IsNullOrWhiteSpace(_TelebetTranFundInRequestByRowIDResult.CapitalType)) ? ActionType.EDIT : ActionType.INSERT,
+                                        bData = _TelebetTranFundInRequestByRowIDResult,
+                                        pCapitalType = _TelebetTranFundInRequestByRowIDResult.CapitalType,
+                                        pCapLimit = _TelebetTranFundInRequestByRowIDResult.CapLimit ?? Char.MinValue,
+                                        pRateType = _TelebetTranFundInRequestByRowIDResult.RateType ?? Char.MinValue,
+                                        pBPlayRollSource = _TelebetTranFundInRequestByRowIDResult.RollSource,
+                                        pBPlayRefNo = _TelebetTranFundInRequestByRowIDResult.BPlayRefNo,
+                                        bType = _TelebetTranFundInRequestByRowIDResult.ActionType
+                                    },
+                                new Model.SCMv3TelbApprovalModel() {
+                                    wTelebetTranDtlRowID = _fundInRequestResult.RowID,
+                                    bFlowCd = __TelbOption == TelbOption.APlayBuyChip ? "SCMv3_APlay" : "SCMv3_BPlay",
+                                    bData = _TelebetTranFundInRequestByRowIDResult
+                                }, ActionType.INSERT);
+                            } else {
+                                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
+                            }
 
-                //    } else {
-                //        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
 
-                //    }
+                        }
 
-                //}
+                    }
 
-                if (__TelbOption == TelbOption.APlayBuyChip || __TelbOption == TelbOption.BPlayBuyChip || __TelbOption == TelbOption.Reject) {
-                    CallFundInComplete(pParam.bData as GetTelebetTranFundInRequestResult);
+
+                } else if (_fundInRequestResult.TelbTranVer == 2) {
+                    if (__TelbOption == TelbOption.APlayBuyChip) {
+                        var _rp = await _repository.GetTelebetTranFundInRequestByRowIDAsync(new GetTelebetTranFundInRequestByRowIDRt { pTelebetTranDtlRowID = _fundInRequestResult.RowID });
+                        if (_rp.msg == "OK") {
+                            if (_rp.wLst.Length > 0) {
+                                GetTelebetTranFundInRequestByRowIDResult _TelebetTranFundInRequestByRowIDResult = _rp.wLst.FirstOrDefault();
+                                CreateFlowPopup(
+                                typeof(View.TelebetWalletTranDtlView).Module.Name,
+                                typeof(View.TelebetWalletTranDtlView).FullName,
+                                ViewModelCode.TELEBETWALLETTRANDTL,
+                                new FlowModel() {
+                                    bFlowCd = "SCMv3_EasyBet", //2018-11-14 R#52752  SCM V3 
+                                    pTelebetTranDtlRowID = _fundInRequestResult.RowID,
+                                    pTelebetWalletRowID = _TelebetTranFundInRequestByRowIDResult.TelebetWalletTranRID ?? -1,
+                                    pAgentCodeIn = string.Empty,
+                                    bCompNo = LoginInfo.wCompNo,
+                                    bCageCodeIn = LoginInfo.wCageCodeIn,
+                                    bActionType = _TelebetTranFundInRequestByRowIDResult.TelebetWalletTranRID > 0 ? ActionType.EDIT : ActionType.INSERT
+                                },
+                                new Model.EasyBetWalletModel() { wTelebetWalletRowID = _rp.wLst[0].TelebetWalletTranRID ?? -1, bActionType = ActionType.INSERT, bRowID = -1, bData = _fundInRequestResult, bFlowCd = "SCMv3_EasyBet" },
+                                ActionType.INSERT
+                                );
+                            }
+                        }
+                    }
+
+                    //取消的時候,V1和V2可以直接call api，確認的時候需要分別流程走完之後再call api
+                    if (__TelbOption == TelbOption.Reject) {
+                        CallFundInComplete(_fundInRequestResult, true, true);
+                    }
                 }
+
+                ////這裡隻是demo,需要傳參數的
+                //if (__TelbOption == TelbOption.APlayBuyChip || __TelbOption == TelbOption.BPlayBuyChip || __TelbOption == TelbOption.Reject) {
+                //    CallFundInComplete(_fundInRequestResult);
+                //}
             }
         }
 
-        private async void CallFundInComplete(GetTelebetTranFundInRequestResult pData) {
+        private async void CallFundInComplete(GetTelebetTranFundInRequestResult pData, bool pIsUpdateSysStatus, bool pReLoad = false) {
             if (pData != null) {
                 GetTelebetTranFundInRequestResult _requestResult = pData;
 
-                //這裡隻是demo,需要傳參數的
                 try {
                     IsBusy = true;
                     CallFundInCompleteRt __fundInCompleteRt = new CallFundInCompleteRt {
@@ -568,11 +454,14 @@ namespace RollsMary.TeleBet.ViewModel {
                         pFundInOutId = _requestResult.RefRID,
                         pIsApproved = __TelbOption == TelbOption.Reject ? false : true,
                         pMmemberLogin = _requestResult.TelbCustomerID,
-                        pAmount = _requestResult.Amount
+                        pAmount = _requestResult.Amount,
+                        pIsUpdateSysStatus = pIsUpdateSysStatus
                     };
                     CallFundInCompleteRp _fundInCompleteRp = await _repository.CallFundInCompleteAsync(__fundInCompleteRt);
                     if (_fundInCompleteRp.msg == "OK") {
-                        LoadData();
+                        if (pReLoad) {
+                            LoadData();
+                        }
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _fundInCompleteRp.msg);
                     }
@@ -593,6 +482,30 @@ namespace RollsMary.TeleBet.ViewModel {
 
         private void OnUpdateCustomerTelebetLogMessage(UpdateCustomerTelebetLogMessage pMessage) {
             LoadData();
+        }
+
+        private void OnEasyBetRejectData(GetTelebetTranFundInRequestResult _Result) {
+            __TelbOption = TelbOption.Reject;
+            try {
+                Check_ActionCodeProcess("EDIT", new ModelBase() { bData = _Result }, ViewModelCode.SCMV3TELBAPPROVALDTL);
+
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private void OnEasyBetApproveData(GetTelebetTranFundInRequestResult _Result) {
+            if (_Result.CustStatus == 'A') {
+                __TelbOption = TelbOption.APlayBuyChip;
+                try {
+                    Check_ActionCodeProcess("EDIT", new ModelBase() { bData = _Result }, ViewModelCode.SCMV3TELBAPPROVALDTL);
+
+                } catch (Exception _ex) {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.txtMsgCustStatusTerminated);
+            }
         }
         #endregion
     }

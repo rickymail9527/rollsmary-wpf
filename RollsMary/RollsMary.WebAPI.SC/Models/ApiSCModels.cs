@@ -1,4 +1,5 @@
-﻿using RollsMary.Share.Helper;
+﻿using Newtonsoft.Json;
+using RollsMary.Share.Helper;
 using System;
 using System.Collections.Generic;
 
@@ -403,6 +404,16 @@ namespace RollsMary.WebAPI.SC.Models {
 
     public class SC_GetAgentInfoRt : WsMsg {
         public string AgentCodeIn { get; set; }
+    }
+
+    public class SetApiAuthLogRt : WsMsg {
+        public long RequestID { get; set; }
+        public string ProcessID { get; set; }
+        public string QueryStr { get; set; }
+    }
+
+    public class SetApiAuthLogRp : WsMsg {
+
     }
 
     /*
@@ -828,4 +839,48 @@ public class BTMInfoSuccessRt {
     public string deviceId { get; set; }
     public long requestId { get; set; }
     public string token { get; set; }
+}
+
+public class SC_GetCompanyLstV2Rp : WsMsg {
+    [JsonProperty("result")]
+    public CompanyData[] wLst { get; set; }
+}
+
+public class CompanyData {
+    [JsonProperty("wCompNo")]
+    public int wCompNo { get; set; }
+
+    [JsonProperty("wName")]
+    public string wName { get; set; }
+
+    [JsonProperty("wSortSeq")]
+    public int wSortSeq { get; set; }
+
+    [JsonProperty("wMatchIP")]
+    public char wMatchIP { get; set; }
+
+    [JsonProperty("wMatchGPS")]
+    public char wMatchGPS { get; set; }
+}
+
+public class SC_GetCustomerLstRp : WsMsg {
+    [JsonProperty("result")]
+    public CustomerData[] wLst { get; set; }
+}
+
+public class CustomerData {
+    [JsonProperty("rowid")]
+    public long RowID { get; set; }
+
+    [JsonProperty("type")]
+    public string wType { get; set; }
+
+    [JsonProperty("name")]
+    public string wName { get; set; }
+
+    [JsonProperty("nickname")]
+    public string wNickName { get; set; }
+
+    [JsonProperty("identity")]
+    public string wIdentity { get; set; }
 }

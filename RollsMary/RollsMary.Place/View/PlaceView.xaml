@@ -725,6 +725,7 @@
                                 </GridViewColumn>
                                 <GridViewColumn DisplayMemberBinding="{Binding wTableFollowByCName}" Header="{x:Static lang:Lang.txtTableFollower}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wAdmissionID}" Header="{x:Static lang:Lang.txtSession}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wIsUsedRouteMachine, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:YesNoOptLst.Options}}" Header="{x:Static lang:Lang.global_txtGunnerMachine}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.global_txtStatus}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>

@@ -579,11 +579,57 @@ namespace RollsMary.Report.CRMReportService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetEventLstRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Report")]
+    [System.SerializableAttribute()]
+    public partial class GetEventLstRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLangCdField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLangCd {
+            get {
+                return this.pLangCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLangCdField, value) != true)) {
+                    this.pLangCdField = value;
+                    this.RaisePropertyChanged("pLangCd");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="BaseRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Report.CRMReportService.GetFilterParamLstRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Report.CRMReportService.GetAccessTokenRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Report.CRMReportService.GetExcelReportRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Report.CRMReportService.GetEventLstRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Report.CRMReportService.BaseListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Report.CRMReportService.GetExpenseType_ReportRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Report.CRMReportService.GetHotel_ReportRp))]
@@ -728,6 +774,29 @@ namespace RollsMary.Report.CRMReportService {
                 if ((object.ReferenceEquals(this.pDataField, value) != true)) {
                     this.pDataField = value;
                     this.RaisePropertyChanged("pData");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetEventLstRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Report")]
+    [System.SerializableAttribute()]
+    public partial class GetEventLstRp : RollsMary.Report.CRMReportService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Report.CRMReportService.GetEventLst_ReportResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Report.CRMReportService.GetEventLst_ReportResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
                 }
             }
         }
@@ -1472,6 +1541,67 @@ namespace RollsMary.Report.CRMReportService {
                 if ((object.ReferenceEquals(this.wSourceTypeField, value) != true)) {
                     this.wSourceTypeField = value;
                     this.RaisePropertyChanged("wSourceType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetEventLst_ReportResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ReportDataContext")]
+    [System.SerializableAttribute()]
+    public partial class GetEventLst_ReportResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wNameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wName {
+            get {
+                return this.wNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wNameField, value) != true)) {
+                    this.wNameField = value;
+                    this.RaisePropertyChanged("wName");
                 }
             }
         }
@@ -3224,6 +3354,12 @@ namespace RollsMary.Report.CRMReportService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IReportService/GetServiceCounter", ReplyAction="http://tempuri.org/IReportService/GetServiceCounterResponse")]
         System.Threading.Tasks.Task<RollsMary.Report.CRMReportService.GetServiceCounter_ReportRp> GetServiceCounterAsync(RollsMary.Report.CRMReportService.GetServiceCounterRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IReportService/GetEventLst", ReplyAction="http://tempuri.org/IReportService/GetEventLstResponse")]
+        RollsMary.Report.CRMReportService.GetEventLstRp GetEventLst(RollsMary.Report.CRMReportService.GetEventLstRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IReportService/GetEventLst", ReplyAction="http://tempuri.org/IReportService/GetEventLstResponse")]
+        System.Threading.Tasks.Task<RollsMary.Report.CRMReportService.GetEventLstRp> GetEventLstAsync(RollsMary.Report.CRMReportService.GetEventLstRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -3323,6 +3459,14 @@ namespace RollsMary.Report.CRMReportService {
         
         public System.Threading.Tasks.Task<RollsMary.Report.CRMReportService.GetServiceCounter_ReportRp> GetServiceCounterAsync(RollsMary.Report.CRMReportService.GetServiceCounterRt pRt) {
             return base.Channel.GetServiceCounterAsync(pRt);
+        }
+        
+        public RollsMary.Report.CRMReportService.GetEventLstRp GetEventLst(RollsMary.Report.CRMReportService.GetEventLstRt pRt) {
+            return base.Channel.GetEventLst(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Report.CRMReportService.GetEventLstRp> GetEventLstAsync(RollsMary.Report.CRMReportService.GetEventLstRt pRt) {
+            return base.Channel.GetEventLstAsync(pRt);
         }
     }
 }

@@ -228,7 +228,7 @@ namespace RollsMary.TeleBet.ViewModel {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
 
             if (pActionType == ActionType.EDIT.ToString()) {
-                CreateTelbAgentWalletPage(pParam.bRowID, pParam.bAgentCodeIn, ActionType.EDIT);
+                CreateTelbAgentWalletPage(pParam.bRowID, pParam.bAgentCodeIn, ActionType.EDIT, pParam.bData is GetTelebetWalletTranListResult ? (pParam.bData as GetTelebetWalletTranListResult).TelebetTranDtlRID ?? 0 : 0);
             }
         }
 
@@ -319,7 +319,7 @@ namespace RollsMary.TeleBet.ViewModel {
             // _spvm.Cleanup();
         }
 
-        private void CreateTelbAgentWalletPage(long rowID, string pAgentCodeIn, ActionType actionType) {
+        private void CreateTelbAgentWalletPage(long rowID, string pAgentCodeIn, ActionType actionType, long pTelebetTranDtlRID = 0) {
             CreateFlowPopup(
               typeof(TelebetWalletTranDtlView).Module.Name,
               typeof(TelebetWalletTranDtlView).FullName,
@@ -330,7 +330,8 @@ namespace RollsMary.TeleBet.ViewModel {
                   pAgentCodeIn = pAgentCodeIn,
                   bCompNo = LoginInfo.wCompNo,
                   bCageCodeIn = LoginInfo.wCageCodeIn,
-                  bActionType = actionType
+                  bActionType = actionType,
+                  pTelebetTranDtlRowID = pTelebetTranDtlRID //用於判斷是否已經被聯盟E城出碼確認綁定了
               },
               new Model.EasyBetWalletModel() { wTelebetWalletRowID = rowID, bActionType = actionType, bRowID = rowID }, actionType
           );
@@ -352,7 +353,7 @@ namespace RollsMary.TeleBet.ViewModel {
 
         private void OnEditCommand(GetTelebetWalletTranListResult param) {
             if (param != null) {
-                ModelBase _param = new ModelBase() { bRowID = param.RowID, bAgentCodeIn = param.AgentCodeIn, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
+                ModelBase _param = new ModelBase() { bRowID = param.RowID, bAgentCodeIn = param.AgentCodeIn, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd, bData = param };
                 Check_ActionCodeProcess("EDIT", _param);
             }
         }

@@ -49,6 +49,8 @@ namespace RollsMary.Share.Global.OptionLst {
 
             //2018-08-13 OP#20985 好E投櫃數表
             __lst_org.Add(new Tuple<string, string, string, string>("philip02", "EB", "EAB", "30,34,43"));
+            //2019-01-13 SCM V3 電投碼
+            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "TB", "TAB", "30,34,43"));
 
         }
 
@@ -93,7 +95,7 @@ namespace RollsMary.Share.Global.OptionLst {
             get {
                 List<Option> __lst = new List<Option>();
 
-                foreach (var item in __lst_org.Where(q => q.Item3 == "EAB" //&& q.Item1 == LoginInfo.wCompLocationGrp 
+                foreach (var item in __lst_org.Where(q => q.Item3 == "EAB" || q.Item3 == "TAB"  //&& q.Item1 == LoginInfo.wCompLocationGrp 
                 && (q.Item4.Contains(LoginInfo.wCompNo.ToString()) || string.IsNullOrEmpty(q.Item4)))) {
                     __lst.Add(new Option() { Key = item.Item2, Title = Utils.GetLangByKey(string.Concat("type_CounterChipCode_", item.Item2)) });
                 }

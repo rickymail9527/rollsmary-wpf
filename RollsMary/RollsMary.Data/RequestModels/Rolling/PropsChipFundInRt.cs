@@ -31,5 +31,8 @@ namespace RollsMary.Data.RequestModels.Rolling {
         [DataMember]
         public long pUpdateBy { get; set; }
 
+        [DataMember]
+        public string pIsEnableSCMv3 { get; set; }
+
     }
 }

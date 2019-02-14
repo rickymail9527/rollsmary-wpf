@@ -1077,11 +1077,11 @@ namespace RollsMary.Marker.Service {
         }
 
         #region "SUNERP"
-        public async Task<GetTelebetWalletTranByRowIDRp> GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt) {
+        public GetTelebetWalletTranByRowIDRp GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt) {
             GetTelebetWalletTranByRowIDRp _rtn = new GetTelebetWalletTranByRowIDRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetTelebetWalletTranByRowIDAsync(pRt);
+                    _rtn = _client.GetTelebetWalletTranByRowID(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -1089,14 +1089,26 @@ namespace RollsMary.Marker.Service {
             return _rtn;
         }
 
-        public async Task<SetProcessTelebetWalletTranRp> SetProcessTelebetWalletTran(SetProcessTelebetWalletTranRt pRt) {
+        public SetProcessTelebetWalletTranRp SetProcessTelebetWalletTran(SetProcessTelebetWalletTranRt pRt) {
             using (var _client = CreateClient()) {
                 try {
-                    return await _client.SetProcessTelebetWalletTranAsync(pRt);
+                    return _client.SetProcessTelebetWalletTran(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }
             }
+        }
+
+        public async Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
+            GetAgentProfileAppsSettingRp _rtn = new GetAgentProfileAppsSettingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentProfileAppsSettingAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
         }
         #endregion
     }

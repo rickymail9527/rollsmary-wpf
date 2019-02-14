@@ -954,6 +954,12 @@ namespace CRM.Share.Service {
                 return client.GetPurchaseLotNoForShare(pRt);
             }
         }
+
+        public GetStockSalesRefNoForShareRp GetStockSalesRefNoForShare(GetStockSalesRefNoForShareRt pRt) {
+            using (var client = CreateClient()) {
+                return client.GetStockSalesRefNoForShare(pRt);
+            }
+        }
         #endregion
 
         #region get static AirportList

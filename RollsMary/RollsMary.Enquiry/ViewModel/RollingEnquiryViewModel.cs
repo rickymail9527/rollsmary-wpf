@@ -138,9 +138,17 @@ namespace RollsMary.Enquiry.ViewModel {
                         pUcList_ItemList = Share.Global.OptionLst.LeveSetOptLst.OptionsAll,
                         pUcList_ItemListName = Lang.global_txtLevel
                     });
+                    //__spvm.SearchPanelModel.Add(new SearchPanelModel {
+                    //    pControl = SearchControl.UcList2,
+                    //    pSeq = 6,
+                    //    pVisibility = true,
+                    //    pParentPanel = ParentPanel.NormalPanel,
+                    //    pUcList_ItemList = Share.Global.OptionLst.AgentLineGrpType.Options,
+                    //    pUcList_ItemListName = Lang.txtLineGrpType
+                    //});
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.Text1,
-                        pSeq = 6,
+                        pSeq = 7,
                         pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel,
                         pText_Text = Lang.txtRollingMoney
@@ -149,7 +157,7 @@ namespace RollsMary.Enquiry.ViewModel {
                         pControl = SearchControl.CheckBox1,
                         pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel,
-                        pSeq = 7,
+                        pSeq = 8,
                         pCheckBox_Text = Lang.txtpRtnCur
                     });
 
@@ -157,7 +165,7 @@ namespace RollsMary.Enquiry.ViewModel {
                         pControl = SearchControl.CheckBox2,
                         pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel,
-                        pSeq = 8,
+                        pSeq = 9,
                         pCheckBox_Text = Lang.wIncludeRollingAmount_Instant
                     });
 
@@ -251,7 +259,7 @@ namespace RollsMary.Enquiry.ViewModel {
                 pPlayType = __spvm.UcCompanyVM.wPlayType ?? "",
                 pShowLevel = _showLevel,//__spvm.UcList1VM.SelectedItem.Key,
                 pYearMth = __spvm.UcDateVM.wYearMth,
-                pLineGrp = LoginInfo.wLineGrp,
+                pLineGrp = LoginInfo.wLineGrp,//__spvm.UcList2VM.SelectedItem.Key,
                 pIncludeRollingInstant = __spvm.wCheckBox2
             };
             TotRollingTxt = Lang.global_txtTotalAmount + " : " + Lang.wRolling_10K;

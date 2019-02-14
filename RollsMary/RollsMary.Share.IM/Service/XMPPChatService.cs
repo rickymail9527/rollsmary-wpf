@@ -86,6 +86,7 @@ namespace RollsMary.Share.IM.Service {
             get {
                 return __isSessionConflict && __xmppClient?.XmppConnectionState == XmppConnectionState.Disconnected;
             }
+
         }
 
         private XMPPChatService() {
@@ -110,13 +111,14 @@ namespace RollsMary.Share.IM.Service {
         //    throw new NotImplementedException();
         //}
 
+        TaskCompletionSource<bool> loginResult = null;
         /// <summary>
         /// 登录XMPP service
         /// </summary>
         /// <param name="name"></param>
         /// <param name="password"></param>
-        public void Login(string name, string password) {
-
+        public Task<bool> Login(string name, string password) {
+            loginResult = new TaskCompletionSource<bool>();
             Jid jid = XMPPHelper.GetJid(name);
             __currentUser = jid;
             __xmppClient.Password = password;
@@ -135,7 +137,7 @@ namespace RollsMary.Share.IM.Service {
             __xmppClient.OnSaslStart += __xmppClient_OnSaslStart;
             __userid = name;
             __xmppClient.Open();
-
+            return loginResult.Task;
             //Console.WriteLine("XMPP hashcode: " + __xmppClient.GetHashCode());
         }
 
@@ -157,6 +159,10 @@ namespace RollsMary.Share.IM.Service {
 
         private void __xmppClient_OnReadXml(object sender, string xml) {
             Console.WriteLine("RECV: " + xml);
+        }
+
+        public void ResetSessionConflict() {
+            __isSessionConflict = false;
         }
 
 
@@ -517,7 +523,7 @@ namespace RollsMary.Share.IM.Service {
 
                 __userid = null;
             }
-
+            loginResult?.TrySetResult(false);
             ////if (OnAuthError != null) {
             ////    OnAuthError("Auth failure");
             ////}
@@ -527,6 +533,7 @@ namespace RollsMary.Share.IM.Service {
         private void __xmppClient_OnLogin(object sender) {
             __isAuth = true;
             __isSessionConflict = false;
+            loginResult?.TrySetResult(true);
         }
 
         IMChatRepository repository = new IMChatRepository();

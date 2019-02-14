@@ -70,11 +70,11 @@ namespace RollsMary.Queue.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;Use" +
-            "r ID=RollsmaryUser")]
-        public string RollsMaryConnectionString1 {
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=192.168.1.22;Initial Catalog=SUNERP;Persist Security Info=True;User I" +
+            "D=RollsmaryUser;Password=1qaz@WSX")]
+        public string SUNERPConnectionString {
             get {
-                return ((string)(this["RollsMaryConnectionString1"]));
+                return ((string)(this["SUNERPConnectionString"]));
             }
         }
     }

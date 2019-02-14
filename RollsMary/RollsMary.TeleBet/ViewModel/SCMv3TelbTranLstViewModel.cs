@@ -2,6 +2,7 @@
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -185,19 +186,24 @@ namespace RollsMary.TeleBet.ViewModel {
             }
         }
 
+        private ICommand _ShowBPlayCommand;
+        public ICommand ShowBPlayCommand {
+            get { return _ShowBPlayCommand ?? (_ShowBPlayCommand = new RelayCommand<GetTelebetTranListResult>(OnShowBPlayDtlCommand)); }
+        }
+
         private ICommand _ExchangeCommand;
         public ICommand ExchangeCommand {
             get { return _ExchangeCommand ?? (_ExchangeCommand = new RelayCommand<GetTelebetTranListResult>(OnExchangeCommand)); }
         }
 
-        private ICommand _showEasyBetGameHistCommand;
-        public ICommand ShowEasyBetGameHistCommand {
-            get { return _showEasyBetGameHistCommand ?? (_showEasyBetGameHistCommand = new RelayCommand(OnShowEasyBetGameHistCommand)); }
+        private ICommand _showSCMv3TeleBetGameHistCommand;
+        public ICommand ShowSCMv3TeleBetGameHistCommand {
+            get { return _showSCMv3TeleBetGameHistCommand ?? (_showSCMv3TeleBetGameHistCommand = new RelayCommand(OnShowSCMv3TeleBetGameHistCommand)); }
         }
 
-        private ICommand _showEasyBetGameRollingHistCommand;
-        public ICommand ShowEasyBetGameRollingHistCommand {
-            get { return _showEasyBetGameRollingHistCommand ?? (_showEasyBetGameRollingHistCommand = new RelayCommand(OnShowEasyBetGameRollingHistCommand)); }
+        private ICommand _showSCMv3TeleBetGameRollingHistCommand;
+        public ICommand ShowSCMv3TeleBetGameRollingHistCommand {
+            get { return _showSCMv3TeleBetGameRollingHistCommand ?? (_showSCMv3TeleBetGameRollingHistCommand = new RelayCommand(OnShowSCMv3TeleBetGameRollingHistCommand)); }
         }
 
         private ICommand _RetryCommand;
@@ -490,14 +496,17 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         private void OnPopDetail(object pRecord) {
-            //if (((GetTelebetTranDtlLst_ByAdmissionIDResult)pRecord).IsVoid == "Y")
-            //    CreatePopup_TransferAllTran(((GetTelebetTranDtlLst_ByAdmissionIDResult)pRecord).UUID, "");
-            //else
-            //    CreatePopup_TransferAllTran(((GetTelebetTranDtlLst_ByAdmissionIDResult)pRecord).UUID, "TELEBET");
+            if (pRecord is GetTelebetTranDtlLst_ByAdmissionIDResult) {
+                CreatePopup(typeof(View.Popup.PopupSCMv3TelebetTranDtlTransferAllTranView), typeof(View.Popup.PopupSCMv3TelebetTranDtlTransferAllTranView).Name, new ModelBase() {
+                    bRowID = ((GetTelebetTranDtlLst_ByAdmissionIDResult)pRecord).RowID ?? 0,
+                    bType = ((GetTelebetTranDtlLst_ByAdmissionIDResult)pRecord).ActionType,
+                    bFunctionCd = ViewModelCode.POPUPSCMV3TELEBETTRANDTLTRANSFERALLTRAN
+                }, true);
+            }
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            if (pFunctionCd == "TELEBETTRANLST" && pActionType == "EXCHANGE") {
+            if (pFunctionCd == "SCMV3TELBTRANLST" && pActionType == "EXCHANGE") {
                 ExchangeData((GetTelebetTranListResult)pParam.bData);
             }
             if (pActionType == ActionType.EDIT.ToString()) {
@@ -546,15 +555,73 @@ namespace RollsMary.TeleBet.ViewModel {
         private async void ExchangeData(GetTelebetTranListResult pData) {
 
             try {
-                SetTelebetExchangeRt rt = new SetTelebetExchangeRt() {
+                //2019-01-20 OP#19874 , R#55304電投記錄V3 B數單處理  
+                SCMv3_ActionTelebetExchangeRt rt = new SCMv3_ActionTelebetExchangeRt() {
                     bMainCompNo = LoginInfo.wCompMainNo,
                     bMainCageCodeIn = LoginInfo.wCageMainCodeIn,
                     bMainCounter = LoginInfo.wCounterMain,
-                    pSessionID = pData.AdmissionID,
-                    pUpdateBy = UpdateUserRid ?? 0,
+                    pAdmissionID = pData.AdmissionID,
+                    pUpdBy = UpdateUserRid ?? 0,
                     pAuthBy = __UpdateAuthRid ?? 0,
                     pTryRun = 'Y'
                 };
+
+                SCMv3_ActionTelebetExchangeRp _rp = await _repository.SCMv3_ActionTelebetExchangeAsync(rt);
+
+
+                if (_rp.ErrCode == 0) {
+                    TransferCentreModel pTCM = new TransferCentreModel();
+                    TransferModel pTM = new TransferModel() { wFuncCd = "TELEBETEXCHANGE" };
+                    pTCM.pTM = pTM;
+                    pTCM.TransferCentreResult = new System.Collections.ObjectModel.ObservableCollection<Base.BaseService.SetTransferCentreResult>();
+
+                    if (_rp.wLst != null)
+                        _rp.wLst.ToList().ForEach(e => pTCM.TransferCentreResult.Add(e.CastWithPropertyNames<Base.BaseService.SetTransferCentreResult>()));
+
+
+                    bool rtn = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupTransferCentreView), "TELEBETEXCHANGE", pTCM);
+
+                    pTCM.pTM.wAuthBy = __UpdateAuthRid;
+
+                    if (rtn) {
+                        rt.pAuthBy = __UpdateAuthRid ?? 0;
+                        rt.pTryRun = 'N';
+                        SCMv3_ActionTelebetExchangeRp _rp_Confirm = await _repository.SCMv3_ActionTelebetExchangeAsync(rt);
+                        if (_rp_Confirm.ErrCode == 0) {
+                            //2019-01-23 那個應該不用處理, 因為交易一定是白卡, 用原本的綜合SMS 去處理,所以Comment掉下面三句 (Quote From Mark)
+                            //if (TelebetTranDtlLstResult.Where(s => s.AdmissionID == pData.AdmissionID && s.ActionType == "PLAY_EXIT").Count() > 0) { //PLAY_EXIT = 客人離場
+                            //    long _DtlRowID = TelebetTranDtlLstResult.Where(s => s.AdmissionID == pData.AdmissionID && s.ActionType == "PLAY_EXIT").FirstOrDefault().RowID ?? 0;
+                            //    SendSMS(pData.AgentCodeIn, _DtlRowID);
+                            //}
+
+                            SendExchangeSMS(_rp_Confirm.pGuid);
+
+                            Run_SearchCommand();
+                            ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp_Confirm.msg);
+                        }
+
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_btnCancel);
+                    }
+
+
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
+                }
+
+
+                //SetTelebetExchangeRt rt = new SetTelebetExchangeRt() {
+                //    bMainCompNo = LoginInfo.wCompMainNo,
+                //    bMainCageCodeIn = LoginInfo.wCageMainCodeIn,
+                //    bMainCounter = LoginInfo.wCounterMain,
+                //    pSessionID = pData.AdmissionID,
+                //    pUpdateBy = UpdateUserRid ?? 0,
+                //    pAuthBy = __UpdateAuthRid ?? 0,
+                //    pTryRun = 'Y'
+                //};
+
 
                 //SetTelebetExchangeRp _rp = await _repository.SetTelebetExchangeAsync(rt);
 
@@ -621,9 +688,9 @@ namespace RollsMary.TeleBet.ViewModel {
             BaseSetSMS(smsModelList);
         }
 
-        private void OnShowEasyBetGameHistCommand() {
+        private void OnShowSCMv3TeleBetGameHistCommand() {
             if (SelectedTelbTranResult != null) {
-                CreatePopup(typeof(RollsMary.TeleBet.View.Popup.PopupEasybetGameHistView), "POPUPEASYBETGAMEHIST", new ModelBase {
+                CreatePopup(typeof(RollsMary.TeleBet.View.Popup.PopupSCMv3TelebetGameHistView), "POPUPSCMV3TELEBETGAMEHIST", new ModelBase {
                     bData = SelectedTelbTranResult.AdmissionID
                 }, true);
             } else {
@@ -631,13 +698,61 @@ namespace RollsMary.TeleBet.ViewModel {
             }
         }
 
-        private void OnShowEasyBetGameRollingHistCommand() {
+        private void OnShowSCMv3TeleBetGameRollingHistCommand() {
             if (SelectedTelbTranResult != null) {
-                CreatePopup(typeof(RollsMary.TeleBet.View.Popup.PopupEasyBetGameRollingHistView), "POPUPEASYBETGAMEROLLINGHIST", new ModelBase {
+                CreatePopup(typeof(RollsMary.TeleBet.View.Popup.PopupSCMv3TeleBetGameRollingHistView), "POPUPSCMV3TELEBETGAMEROLLINGHIST", new ModelBase {
                     bData = SelectedTelbTranResult.AdmissionID
                 }, true);
             } else {
                 ShowMessage(DialogType.Information, Lang.statusPlsSelect + Lang.txtTelbRecord);
+            }
+        }
+
+        private void OnShowBPlayDtlCommand(GetTelebetTranListResult pData) {
+            if (!string.IsNullOrEmpty(pData.BPlayRefNo)) {
+                //CreateFlowPopup(
+                //                  typeof(View.SCMv3TelbApprovalInfoView).Module.Name,
+                //                  typeof(View.SCMv3TelbApprovalInfoView).FullName,
+                //                  ViewModelCode.SCMV3TELBAPPROVALINFO,
+                //                  new FlowModel() {
+                //                      bFlowCd = "SCMv3_BPlay",
+                //                      pTelebetTranDtlRowID = pData.t,
+                //                      pAgentCodeIn = "",
+                //                      bCompNo = LoginInfo.wCompNo,
+                //                      bCageCodeIn = LoginInfo.wCageCodeIn,
+                //                      bActionType =  ActionType.EDIT ,
+                //                      bData = _TelebetTranFundInRequestByRowIDResult,
+                //                      pCapitalType = _TelebetTranFundInRequestByRowIDResult.CapitalType,
+                //                      pCapLimit = _TelebetTranFundInRequestByRowIDResult.CapLimit ?? Char.MinValue,
+                //                      pRateType = _TelebetTranFundInRequestByRowIDResult.RateType ?? Char.MinValue,
+                //                      pBPlayRollSource = _TelebetTranFundInRequestByRowIDResult.RollSource,
+                //                      pBPlayRefNo = _TelebetTranFundInRequestByRowIDResult.BPlayRefNo,
+                //                      bType = _TelebetTranFundInRequestByRowIDResult.ActionType
+                //                  },
+                //              new Model.SCMv3TelbApprovalModel() {
+                //                  wTelebetTranDtlRowID = _fundInRequestResult.RowID,
+                //                  bFlowCd = __TelbOption == TelbOption.APlayBuyChip ? "SCMv3_APlay" : "SCMv3_BPlay",
+                //                  bData = _TelebetTranFundInRequestByRowIDResult
+                //              }, ActionType.INSERT);
+
+                CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() {
+                    bFlowCd = "BPlay",
+                    pBPlayRefNo = pData.BPlayRefNo
+                    ,
+                    pCapitalType = pData.CapitalType
+                    ,
+                    pCapLimit = pData.CapLimit ?? 'N'
+                    ,
+                    pBPlayRollSource = pData.RollSource
+                    ,
+                    bActionType = ActionType.EDIT
+                }, new BPlayModel {
+                    bRowID = pData.BPlayTranDtlRid ?? 0,
+                    bRefNo = pData.BPlayRefNo,
+                    pBPlayTranRID = pData.BPlayTranRid ?? 0,
+                    wFmFunctionCd = "TELEBETTRANLST"
+                }, ActionType.EDIT);
+                // */
             }
         }
 

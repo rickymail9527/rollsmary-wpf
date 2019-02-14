@@ -117,7 +117,22 @@ namespace CRM.Data.Infos.Report {
                 }
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("ReportInfo.GetCRMReportLst", e);
+                AcsUtils.WriteEvtLog("ReportInfo.GetServiceCounter", e);
+            }
+
+            return list;
+        }
+
+        public List<GetEventLst_ReportResult> GetEventLst(GetEventLstRt pRt, ref string pMsg) {
+            List<GetEventLst_ReportResult> list = null;
+            try {
+                using (var dc = new ReportDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetEventLst_Report(pRt.pLangCd).ToList();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ReportInfo.GetEventLst", e);
             }
 
             return list;
@@ -356,6 +371,9 @@ namespace CRM.Data.Infos.Report {
                     break;
                 case "POINTSTRADING":
                     report = new PointsTrandingReport(@params);
+                    break;
+                case "DEPTREQUESTROOMSUMMARYRPT":
+                    report = new DeptRequestRoomSummaryReport(@params);
                     break;
                 default:
                     break;

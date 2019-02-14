@@ -3517,6 +3517,7 @@
       <Column Name="wMDBossNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wOpenSMSStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wAdmissionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wIsUsedRouteMachine" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
   <Function Name="spq.GetCustWinLossTranByCompV2" Method="GetCustWinLossTranByCompV2">
@@ -3621,6 +3622,7 @@
       <Column Name="wVIPCard" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
       <Column Name="wOpenSMSStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wAdmissionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wIsUsedRouteMachine" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
   <Function Name="spq.GetCustWinLoss_PLACE" Method="GetCustWinLoss_PLACE">
@@ -3730,6 +3732,7 @@
       <Column Name="wLastStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wLastPotentialSMS" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wAdmissionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wZoneCD" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

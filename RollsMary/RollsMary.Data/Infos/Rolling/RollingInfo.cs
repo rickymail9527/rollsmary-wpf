@@ -17,6 +17,7 @@ using System.Xml.Linq;
 namespace RollsMary.Data.Infos.Rolling {
     public class RollingInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         public List<GetRollTranForUpdateByCageResult> GetRollTranForUpdateByCage(GetRollTranForUpdateByCageRt pRt, ref string pMsg) {
             List<GetRollTranForUpdateByCageResult> _rtnList = new List<GetRollTranForUpdateByCageResult>();
 
@@ -1392,7 +1393,14 @@ namespace RollsMary.Data.Infos.Rolling {
 
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     //Call SCM Fundin PropsChip
-                    _scmAPIModel = CallPreFundInForZone(pRt.pCompNo, pRt.pCageCodeIn, pRt.pRollTranRid, pRt.pFundInTranRid, pRt.pTranType, pRt.pAmount, pRt.pCurrCode, pRt.pChipCode);
+                    if (pRt.pIsEnableSCMv3 == "Y" && (pRt.pChipCode == "EB" || pRt.pChipCode == "TB")) {
+                        //2019-01-30 R#55062 Fix Bug 發現AdminFundInProgZoneWallet取值是現金碼， 而實際上應該是泥碼， 所以將現金碼&泥碼調換（regularChip 是現金碼, rollingChip 是泥碼）
+                        //2019-01-31    R#55062 Fix Bug 發現AdminFundInProgZoneWallet 有重複fundInOutId, 所以改 pRollTranRid-->pFundInTranRid 
+                        _scmAPIModel = CallPreFundInForZoneSCMv3(pRt.pCompNo, pRt.pCageCodeIn, pRt.pChipCode == "EB" ? "V2" : "V1", pRt.pFundInTranRid, 0, pRt.pAmount);
+                        //_scmAPIModel = CallPreFundInForZoneSCMv3(pRt.pCompNo, pRt.pCageCodeIn, pRt.pChipCode == "EB" ? "V2" : "V1", pRt.pRollTranRid, pRt.pAmount, 0);
+                    } else {
+                        _scmAPIModel = CallPreFundInForZone(pRt.pCompNo, pRt.pCageCodeIn, pRt.pRollTranRid, pRt.pFundInTranRid, pRt.pTranType, pRt.pAmount, pRt.pCurrCode, pRt.pChipCode);
+                    }
 
                     //Update PropsChipTran Status and rollTranRid
                     List<GetPropsChipTranResult> _lst = new List<GetPropsChipTranResult>();
@@ -1668,6 +1676,44 @@ namespace RollsMary.Data.Infos.Rolling {
                 return _rtn;
             }
         }
+
+        public SCMv2APIRespModel CallPreFundInForZoneSCMv3(int pCompNo, string pCageCodeIn, string pSystemCd, long pPundInOutId, decimal pRegularChip, decimal pRollingChip) {
+            SCMv2APIRespModel _rtn = new SCMv2APIRespModel();
+            Dictionary<string, string> _dict = new Dictionary<string, string>();
+            List<DataContext.SUNERP.RollingContext.GetTelebetCompSet_RollingResult> _telebetCompSetList = new List<DataContext.SUNERP.RollingContext.GetTelebetCompSet_RollingResult>();
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+            string _zoneCd = string.Empty;
+
+            using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                _syncURL = _dc.GetSysTable().Where(w => w.wItemCode == "SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
+                using (DataContext.SUNERP.RollingContext.RollingDataContext _dcSun = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPConnectionString)) {
+                    _telebetCompSetList = _dcSun.GetTelebetCompSet_Rolling(pCompNo, pCageCodeIn, "").ToList();
+                }
+                //_telebetCompSetList = _dc.GetTelebetCompSet_Rolling(pCompNo, pCageCodeIn, "").ToList();
+                if (_telebetCompSetList.Any()) {
+                    _zoneCd = _telebetCompSetList.Select(s => s.ZoneCD).FirstOrDefault() ?? "";
+                }
+
+                //_syncURL += "/api/v3/admin/propZoneWallet/fundIn";
+                bool rp = false;
+                try {
+                    FundInRt _rt = new FundInRt() { systemCd = pSystemCd, zoneCd = _zoneCd, fundInOutId = pPundInOutId, regularChip = pRegularChip, rollingChip = pRollingChip };
+                    rp = Utils.CallApi(_syncURL, "/api/v3/admin/propZoneWallet/fundIn", _rt);
+                } catch (Exception ex) {
+                    AcsUtils.WriteEvtLog("CallPreFundInForZoneSCMv3", ex);
+                }
+                if (rp) {
+                    _rtn.errCd = 0;
+                }
+
+                int? __errorCode = 0;
+                string __errMsg = "";
+                _dc.WriteApiLog(99, "CallPreFundInForZoneSCMv3", _syncURL, Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", _res, 0, pPundInOutId, "C", DateTime.UtcNow.AddHours(8), "", ref __errorCode, ref __errMsg);
+                return _rtn;
+            }
+        }
+
 
 
         public List<GetCustomerTelbRollingResult> GetTbRolling(GetRollTranTBListRt pRt, ref int? pCode, ref string pMsg) {
@@ -2154,6 +2200,24 @@ namespace RollsMary.Data.Infos.Rolling {
             }
 
         }
+
+        #region sunerp
+        public List<DataContext.SUNERP.RollingContext.GetAgentProfileAppsSettingResult> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.RollingContext.GetAgentProfileAppsSettingResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.RollingContext.RollingDataContext _dc = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetAgentProfileAppsSetting(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentProfileAppsSetting", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        #endregion
 
     }
 }

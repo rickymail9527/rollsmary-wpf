@@ -402,7 +402,7 @@ namespace RollsMary.Data.RequestModels.Report {
         public string pAppointmentStatus { get; set; }
         public string pStoreNoInt { get; set; }
         public string pArrearage { get; set; }
-        public string pOnlyInterest { get; set; }
-
+        public string pOnlyInterest { get; set; }       
+        
     }
 }

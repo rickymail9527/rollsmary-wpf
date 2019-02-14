@@ -166,8 +166,12 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Api\RequestModels\Place\CreateLiveGameAdmissionRt.cs" />
-    <Compile Include="Api\ResponseModels\Place\CreateLiveGameAdmissionRp.cs" />
+    <Compile Include="Api\RequestModels\CreateLiveGameAdmissionRt.cs" />
+    <Compile Include="Api\RequestModels\FundInCompleteRt.cs" />
+    <Compile Include="Api\RequestModels\FundInRequestRt.cs" />
+    <Compile Include="Api\RequestModels\OperationMonitorTableRt.cs" />
+    <Compile Include="Api\ResponseModels\CreateLiveGameAdmissionRp.cs" />
+    <Compile Include="Api\ResponseModels\OperationMonitorTableRp.cs" />
     <Compile Include="Converters\AmountWordConvertor.cs" />
     <Compile Include="DataContext\AccountingContext\Accounting.designer.cs">
       <AutoGen>True</AutoGen>
@@ -365,6 +369,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Store.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\SUNERP\Agent.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Agent.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\SUNERP\Base.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -389,6 +398,14 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Place.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="DataContext\SUNERP\Rolling.cs">
+      <DependentUpon>Rolling.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="DataContext\SUNERP\Rolling.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Rolling.dbml</DependentUpon>
     </Compile>
     <Compile Include="DataContext\SUNERP\Store.designer.cs">
       <AutoGen>True</AutoGen>
@@ -741,8 +758,8 @@
     <Compile Include="Infos\OpCentralDb\OpCentralInfo.cs" />
     <Compile Include="Infos\OperateDb\OperateDbInfo.cs" />
     <Compile Include="Infos\Place\PitPadInfo.cs" />
-    <Compile Include="Infos\Report\AgentReport\ExRptAgentStatus.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentSpecialCreate.cs" />
+    <Compile Include="Infos\Report\AgentReport\ExRptAgentStatus.cs" />
     <Compile Include="Infos\Report\KPIReport\ExRptKPIMDAgentYearMthReturnLostRpt.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentInfoAccessHistory.cs" />
     <Compile Include="Infos\Report\OtherReport\ChartSeriesModel.cs" />
@@ -753,6 +770,7 @@
     <Compile Include="Infos\Report\OtherReport\ExRptMDWinLossV4.cs" />
     <Compile Include="Infos\Report\OtherReport\RptMDWinLossV4.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptCRMContactTran.cs" />
+    <Compile Include="Infos\Report\VIPReport\ExRptRollTranInTouchManagement.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptTipsTranReport.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptExtraCommissionByIOU.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptRollTranInTouch.cs" />
@@ -1761,14 +1779,17 @@
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Agent\GenAgentSpecialCreateSMSRt.cs" />
     <Compile Include="RequestModels\Agent\AgentTestModel.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentProfileAppsSettingRt.cs" />
     <Compile Include="RequestModels\Agent\GetRemittanceTranListRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAppsAuthAccessRt.cs" />
+    <Compile Include="RequestModels\Agent\SendTelbAgentWebPasswordSMSRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentAppsAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\SetApiGoogleTranslateRt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessAgentStatusChangeSMSRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentProfileOthers_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentByCategoryDocTypeRt.cs" />
     <Compile Include="RequestModels\Base\GetIVRAuthPersonRt.cs" />
+    <Compile Include="RequestModels\Base\BaseTestModel.cs" />
     <Compile Include="RequestModels\Base\SetApiGoogleTranslateRt.cs" />
     <Compile Include="RequestModels\Base\SetChipTranMappingRt.cs" />
     <Compile Include="RequestModels\Base\SetProcessTelebetTranDtlFundInRefRt.cs" />
@@ -1783,6 +1804,9 @@
     <Compile Include="RequestModels\Core\GetTelebetTranListCountRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentFollowDtl_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentFollowRt.cs" />
+    <Compile Include="RequestModels\CreditControl\GetCreditControlAgentFollowDtl_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\CreditControl\GetCreditControlAgentFollowRt.cs" />
+    <Compile Include="RequestModels\CreditControl\GetTeamMemberList_CreditControlRt.cs" />
     <Compile Include="RequestModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRt.cs" />
     <Compile Include="RequestModels\IVR\BaseIVRListRt.cs" />
     <Compile Include="RequestModels\IVR\GetApiLookUpRt.cs" />
@@ -1793,6 +1817,7 @@
     <Compile Include="RequestModels\Agent\GetAgentSummary_PermitRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpTranSummaryByAgentCageRt.cs" />
     <Compile Include="RequestModels\Marker\CheckAgentIsCanCancelCreditRt.cs" />
+    <Compile Include="RequestModels\Marker\GetAgentProfileAppsSettingRt.cs" />
     <Compile Include="RequestModels\Marker\GetIVRActionVerifyRequestDtlByRidRt.cs" />
     <Compile Include="RequestModels\Marker\GetTelebetWalletTranByRowIDRt.cs" />
     <Compile Include="RequestModels\Marker\SetIVRActionVerifyRequestDtlRt.cs" />
@@ -1882,7 +1907,9 @@
     <Compile Include="RequestModels\Place\GetOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\Place\GetPitGamingInfoTotalAmtRt.cs" />
     <Compile Include="RequestModels\Place\SetOpenTranRequestRt.cs" />
+    <Compile Include="RequestModels\Rolling\FundInRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentIsCreateQualifiedRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetAgentProfileAppsSettingRt.cs" />
     <Compile Include="RequestModels\Rolling\GetCounterBalV3_RollingAmtRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstant_ChipTranGuidRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleTranMthForOpenTranRequestRt.cs" />
@@ -1890,9 +1917,13 @@
     <Compile Include="RequestModels\SMS\SetSMSRecoveryRt.cs" />
     <Compile Include="RequestModels\Store\CheckAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Store\GetAgentIsCreateQualifiedRt.cs" />
+    <Compile Include="RequestModels\Store\GetAgentProfileAppsSettingRt.cs" />
     <Compile Include="RequestModels\Store\GetAgentProfileOthers_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRt.cs" />
     <Compile Include="RequestModels\Store\GetTelebetWalletTranByRowIDRt.cs" />
+    <Compile Include="RequestModels\Store\SCMv3EasyBetApprovalFundInCompleteRt.cs" />
+    <Compile Include="RequestModels\Store\SCMv3TeleBetApprovalFundInCompleteRt.cs" />
+    <Compile Include="RequestModels\Store\SendOpTeleBetMonitoringSMSRt.cs" />
     <Compile Include="RequestModels\Store\SetIVRActionVerifyRequestDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetIOURejectLogRt.cs" />
     <Compile Include="RequestModels\Agent\SetIOURejectLogRt.cs" />
@@ -1903,8 +1934,11 @@
     <Compile Include="RequestModels\Telebet\CallFundInRequestRt.cs" />
     <Compile Include="RequestModels\Telebet\GetDocumentByRefRidRt.cs" />
     <Compile Include="RequestModels\Telebet\GetPitLocationRt.cs" />
+    <Compile Include="RequestModels\Telebet\GetTelebetGameHistByAdmissionIDRt.cs" />
+    <Compile Include="RequestModels\Telebet\GetTeleBetGameRollingHistByAdmissionIDRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetRequestAccountLstRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetTranDtlLst_ByAdmissionIDRt.cs" />
+    <Compile Include="RequestModels\Telebet\GetTelebetTranDtlTransferAllTranRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetTranFundInRequestByRowIDRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetTranFundInRequestRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetTranListRt.cs" />
@@ -1914,8 +1948,8 @@
     <Compile Include="RequestModels\Telebet\GetTelebetWalletTranAmountInfoRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetWalletTranByRowIDRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetWalletTranListRt.cs" />
-    <Compile Include="RequestModels\Telebet\ScmApi\FundInCompleteRt.cs" />
-    <Compile Include="RequestModels\Telebet\ScmApi\FundInRequestRt.cs" />
+    <Compile Include="RequestModels\Telebet\SCMv3_ActionTelebetExchangeRt.cs" />
+    <Compile Include="RequestModels\Telebet\SendTelebetSMSRt.cs" />
     <Compile Include="RequestModels\Telebet\SetProcessTelebetAdjustRollingRt.cs" />
     <Compile Include="RequestModels\Telebet\SetProcessTelebetTranPlayTypeInfoRt.cs" />
     <Compile Include="RequestModels\Telebet\SetProcessTelebetWalletTranRt.cs" />
@@ -3902,6 +3936,14 @@
       <LastGenOutput>Store.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
+    <None Include="DataContext\SUNERP\Agent.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>Agent.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="DataContext\SUNERP\Agent.dbml.layout">
+      <DependentUpon>Agent.dbml</DependentUpon>
+    </None>
     <None Include="DataContext\SUNERP\Base.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
       <LastGenOutput>Base.designer.cs</LastGenOutput>
@@ -3941,6 +3983,14 @@
     </None>
     <None Include="DataContext\SUNERP\Place.dbml.layout">
       <DependentUpon>Place.dbml</DependentUpon>
+    </None>
+    <None Include="DataContext\SUNERP\Rolling.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>Rolling.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="DataContext\SUNERP\Rolling.dbml.layout">
+      <DependentUpon>Rolling.dbml</DependentUpon>
     </None>
     <None Include="DataContext\SUNERP\Store.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>

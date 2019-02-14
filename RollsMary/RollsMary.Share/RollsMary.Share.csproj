@@ -168,6 +168,7 @@
     <Compile Include="Global\Constants\ConstantString.cs" />
     <Compile Include="Global\ErrorCode.cs" />
     <Compile Include="Global\IconFontFamilyExtension.cs" />
+    <Compile Include="Global\OptionLst\AgentLineGrpType.cs" />
     <Compile Include="Global\OptionLst\APPSIPStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\DepositSearchTypeLst.cs" />
     <Compile Include="Global\OptionLst\InTouchIdentityOptList.cs" />
@@ -179,8 +180,11 @@
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
     <Compile Include="Global\OptionLst\RemittanceMoneyChangerLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
+    <Compile Include="Global\OptionLst\SCMv3TelbSMSTypeLst.cs" />
     <Compile Include="Global\OptionLst\TelbTranVerOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetAccountStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\TeleBetGameHistBetResultOptLst.cs" />
+    <Compile Include="Global\OptionLst\TeleBetGameHistTranTypeCdOptLst.cs" />
     <Compile Include="Global\OptionLst\TipsTranOptLst.cs" />
     <Compile Include="Global\OptionLst\ActiveStatusForMLookUpLst.cs" />
     <Compile Include="Global\OptionLst\AgentAccountTypeLstV2.cs" />
@@ -984,6 +988,7 @@
     <Compile Include="Models\SMS\SMSOperateShareTelModel.cs" />
     <Compile Include="Models\SMS\SMSRecoveryModel.cs" />
     <Compile Include="Models\SMS\SMSSpecialAgentCategoryModel.cs" />
+    <Compile Include="Models\SMS\SMSSCMv3StartTeleBettingModel.cs" />
     <Compile Include="Models\SMS\SMSTelBetStartModel.cs" />
     <Compile Include="Models\SMS\SMSSettleTranComplexModel.cs" />
     <Compile Include="Models\SMS\SMSTelbAgentDailySumModel.cs" />

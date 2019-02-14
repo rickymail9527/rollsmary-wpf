@@ -335,6 +335,20 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			pErrMsg = ((string)(result.GetParameterValue(2)));
 			return ((ISingleResult<SUNCRM_SetDeptRoomResponseResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetDeptRoomRequestChatMessageUsr")]
+		public ISingleResult<SUNCRM_GetDeptRoomRequestChatMessageUsrResult> SUNCRM_GetDeptRoomRequestChatMessageUsr([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLUsr)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXMLUsr);
+			return ((ISingleResult<SUNCRM_GetDeptRoomRequestChatMessageUsrResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeptRoomRequestChatMessage")]
+		public ISingleResult<GetDeptRoomRequestChatMessageResult> GetDeptRoomRequestChatMessage([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLDeptRoom)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXMLDeptRoom);
+			return ((ISingleResult<GetDeptRoomRequestChatMessageResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNVIP_GetTipsOptionLstResult
@@ -7396,6 +7410,130 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				if ((this._wUsrName != value))
 				{
 					this._wUsrName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_GetDeptRoomRequestChatMessageUsrResult
+	{
+		
+		private string _wSenderName;
+		
+		private string _wSenderEmpNo;
+		
+		private string _wSenderDept;
+		
+		private string _wSenderDeptName;
+		
+		public SUNCRM_GetDeptRoomRequestChatMessageUsrResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSenderName", DbType="NVarChar(30)")]
+		public string wSenderName
+		{
+			get
+			{
+				return this._wSenderName;
+			}
+			set
+			{
+				if ((this._wSenderName != value))
+				{
+					this._wSenderName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSenderEmpNo", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wSenderEmpNo
+		{
+			get
+			{
+				return this._wSenderEmpNo;
+			}
+			set
+			{
+				if ((this._wSenderEmpNo != value))
+				{
+					this._wSenderEmpNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSenderDept", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wSenderDept
+		{
+			get
+			{
+				return this._wSenderDept;
+			}
+			set
+			{
+				if ((this._wSenderDept != value))
+				{
+					this._wSenderDept = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSenderDeptName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wSenderDeptName
+		{
+			get
+			{
+				return this._wSenderDeptName;
+			}
+			set
+			{
+				if ((this._wSenderDeptName != value))
+				{
+					this._wSenderDeptName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetDeptRoomRequestChatMessageResult
+	{
+		
+		private string _wType;
+		
+		private string _wData;
+		
+		public GetDeptRoomRequestChatMessageResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wData", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string wData
+		{
+			get
+			{
+				return this._wData;
+			}
+			set
+			{
+				if ((this._wData != value))
+				{
+					this._wData = value;
 				}
 			}
 		}

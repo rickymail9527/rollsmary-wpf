@@ -215,6 +215,7 @@
     <Compile Include="Infos\Inventory\InventoryInfo.cs" />
     <Compile Include="Infos\Log\LogInfo.cs" />
     <Compile Include="Infos\Marketing\MarketingInfo.cs" />
+    <Compile Include="Infos\Report\ExcelReport\DeptRequestRoomSummaryReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\GiftReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\StockMovementReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\TaskSheetReport.cs" />
@@ -608,6 +609,7 @@
     <Compile Include="RequestModels\Other\GetRptPointsTradingRt.cs" />
     <Compile Include="RequestModels\Other\GetUsers_ByDeptRt.cs" />
     <Compile Include="RequestModels\Report\GetAccessTokenRt.cs" />
+    <Compile Include="RequestModels\Report\GetEventLstRt.cs" />
     <Compile Include="RequestModels\Report\GetRptAdditionalExpensesRt.cs" />
     <Compile Include="RequestModels\Report\GetRptBookingAirTicketRt.cs" />
     <Compile Include="RequestModels\Report\GetRptBookingCheckInServiceRt.cs" />
@@ -661,6 +663,7 @@
     <Compile Include="RequestModels\Share\GetSMSSendToSunPeopleForInventoryRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSSendToSunPeopleRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSTemplateByPrefix_ShareRt.cs" />
+    <Compile Include="RequestModels\Share\GetStockSalesRefNoForShareRt.cs" />
     <Compile Include="RequestModels\Share\GetTaskSheetType_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetTaskSheetUsrLstRt.cs" />
     <Compile Include="RequestModels\Share\GetTravelAgencyList_ShareRt.cs" />

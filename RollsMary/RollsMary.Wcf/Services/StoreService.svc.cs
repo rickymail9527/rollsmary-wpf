@@ -998,6 +998,73 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public SCMv3TeleBetApprovalFundInCompleteRp SCMv3TeleBetApprovalFundInComplete(SCMv3TeleBetApprovalFundInCompleteRt pRt) {
+            SCMv3TeleBetApprovalFundInCompleteRp _rp = new SCMv3TeleBetApprovalFundInCompleteRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _info.SCMv3TeleBetApprovalFundInComplete(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
+            GetAgentProfileAppsSettingRp _rp = new GetAgentProfileAppsSettingRp();
+
+            string _msg = String.Empty;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetAgentProfileAppsSetting(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SCMv3EasyBetApprovalFundInCompleteRp SCMv3EasyBetApprovalFundInComplete(SCMv3EasyBetApprovalFundInCompleteRt pRt) {
+            SCMv3EasyBetApprovalFundInCompleteRp _rp = new SCMv3EasyBetApprovalFundInCompleteRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _info.SCMv3EasyBetApprovalFundInComplete(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public SendOpTeleBetMonitoringSMSRp SendOpTeleBetMonitoringSMS(SendOpTeleBetMonitoringSMSRt pRt) {
+            SendOpTeleBetMonitoringSMSRp _rp = new SendOpTeleBetMonitoringSMSRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _info.SendOpTeleBetMonitoringSMS(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
         #endregion "SUNERP"
     }
 }

@@ -20,7 +20,8 @@
                     <TextBox
                         Name="tbTraceID"
                         Width="250"
-                        IsEnabled="False"
+                        IsEnabled="True"
+                        IsReadOnly="True"
                         Text="{Binding wTraceID}" />
                 </StackPanel>
                 <StackPanel Margin="0,5" Orientation="Horizontal">

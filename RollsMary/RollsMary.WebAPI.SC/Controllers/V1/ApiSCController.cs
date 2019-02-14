@@ -219,22 +219,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                 _rtn.ThrowException(ex);
             }
             return _rtn;
-        }
-
-        [HttpPost]
-        [EnableCors(origins: "*", headers: "*", methods: "*")]
-        public SC_GetAgentInfo GetAgentInfo(SC_GetAgentInfoRt pData) {
-            SC_GetAgentInfo _rtn = new SC_GetAgentInfo();
-            try {
-                SC_GetAgentIVRResult _ivr = _webApiInfo.SC_GetAgentIVR(pData.AgentCodeIn);
-                _rtn.AgentCName = _ivr.wCName;
-                _rtn.AgentCode = _ivr.wAgentCode;
-                _rtn.wSuccess = true;
-            } catch (Exception ex) {
-                _rtn.ThrowException(ex);
-            }
-            return _rtn;
-        }
+        }            
 
         /// <summary>
         /// 1.1B Set Request ID
@@ -267,6 +252,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     + "\"amount\":\"" + _r.amount + "\""
                     + "}";
                 _rtn.sctoken = _rtn.wSuccess ? Share.Helper.API_Cryptography.Encrypt(__publickey_SCService, sctokenstr) : "";
+
+                try {
+                    int? _tmpErrCode = 0;
+                    string _tmpErrMsg = "";
+                    List<SetApiAuthLogResult> _log = _webApiInfo.SetApiAuthLog(_rtn.RequestID, "SETREQUESTIDV2", JsonConvert.SerializeObject(_rtn), ref _tmpErrCode, ref _tmpErrMsg);
+                } catch (Exception) {
+                }
 
             } catch (Exception ex) {
                 _rtn.ThrowException(ex);
@@ -306,7 +298,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         string token = _rp.BTM_SubmitExpense_Data[0].token;
                         tokenParams = Func.DecryptAgentQRCode(token);
 
-                        if (Convert.ToDateTime(tokenParams[3]).AddMinutes(1000) < DateTime.UtcNow.AddHours(8)) {
+                        if (Convert.ToDateTime(tokenParams[3]).AddMinutes(5) < DateTime.UtcNow.AddHours(8)) {
                             _rtn.wMsgNo = 20000007;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "The QR code is expired.";
@@ -1555,6 +1547,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                                             _agentDtlResult.wEliteMember = "";
 
+                                            _agentDtlResultList.Add(_agentDtlResult);
+
                                             string _pXMLString = string.Empty;
                                             string _pXMLStr_UsrSMSTel = string.Empty;
                                             string _pXMLStr_UsrSMSGroupSet = string.Empty;
@@ -1625,6 +1619,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                                                 rt.pDocumentModel.Foreach(m => m.wGuid = _docGuid);
 
+                                                rt.pDocumentModel.FirstOrDefault().wSizeType = 'O';
                                                 string _pXMLStrPhoto = Transform.ToXML<GetDocumentResult>(rt.pDocumentModel).InnerXml;
                                                 if (_fileExt.Contains(rt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && rt.bActionType == 'I' && rt.pDocumentModel.All(m => m.wSizeType == 'O' || m.wSizeType == null)) {
                                                     _webApiInfo.SetDocumentWithThumbnail(_pXMLStrPhoto, rt.pByteFile, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
@@ -1991,6 +1986,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                                             _agentDtlResult.wEliteMember = "";
 
+                                            _agentDtlResultList.Add(_agentDtlResult);
+
                                             string _pXMLString = string.Empty;
                                             string _pXMLStr_UsrSMSTel = string.Empty;
                                             string _pXMLStr_UsrSMSGroupSet = string.Empty;
@@ -2215,7 +2212,19 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                 }
 
             } catch (Exception ex) {
+
+                string e_errmsg = "";
+                int? e_errCode = 0;
+                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', ex.Message + "  " + pData, ref e_errCode, ref e_errmsg);
+
+
+                _rtn.wMsgNo = 999;
+                _rtn.wSuccess = false;
+                _rtn.wMsg += ex.Message;
+
                 _rtn.ThrowException(ex);
+
+               
             }
 
             return _rtn;
@@ -3365,13 +3374,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wSuccess = false;
                         _rtn.wMsg = "Missing parameter";
                     } else {
-                        DateTime createdDateTime = DateTime.UtcNow.AddMinutes(-1000);
+                        DateTime createdDateTime = DateTime.UtcNow.AddDays(-1000);
 
                         if (!string.IsNullOrEmpty(parameters[3])) {
                             createdDateTime = Convert.ToDateTime(parameters[3]);
                         }
 
-                        if (createdDateTime.AddDays(10000) < DateTime.UtcNow.AddHours(8)) {
+                        if (createdDateTime.AddMinutes(5) < DateTime.UtcNow.AddHours(8)) {
                             _rtn.wMsgNo = 20002001;
                             _rtn.wSuccess = false;
                             _rtn.wMsg = "token expired";
@@ -3427,5 +3436,104 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             return string.Join("", (new SHA1Managed().ComputeHash(Encoding.UTF8.GetBytes(input))).Select(x => x.ToString("X2")).ToArray()).ToLower();
         }
 
+        /// <summary>
+        /// 11.1 GetCompanyListV2
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public JsonResult<SC_GetCompanyLstV2Rp> GetCompanyListV2(SC_GetCompanyLstV2Rt pRt) {
+            var _rp = new SC_GetCompanyLstV2Rp() {
+                wMsgNo = 0,
+                wSuccess = true,
+                wMsg = "OK"
+            };
+
+            try {
+                using (var _dc = new ApiSCDataContext(__cs)) {
+                    var _lst = _dc.SC_GetCompanyLstV2(pRt?.pIPAddress, pRt?.pLongitude, pRt?.pLatitude, "zh-TW").ToList();
+
+                    _rp.wLst = _lst.Select(item => new CompanyData {
+                        wCompNo = item.wCompNo,
+                        wName = item.wName,
+                        wSortSeq = item.wSortSeq,
+                        wMatchIP = item.wMatchIP,
+                        wMatchGPS = item.wMatchGPS
+                    }).ToArray();
+                }
+            } catch (Exception e) {
+                _rp.wMsgNo = 999;
+                _rp.wSuccess = false;
+                _rp.wMsg = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        [HttpPost]
+        public JsonResult<SC_GetCustomerLstRp> GetCustomerList(SC_GetCustomerLstRt pRt) {
+            var _rp = new SC_GetCustomerLstRp() {
+                wMsgNo = 0,
+                wSuccess = true,
+                wMsg = "OK"
+            };
+
+            try {
+                using (var _dc = new ApiSCDataContext(__cs)) {
+                    var _lst = _dc.SC_GetCustomerLst(pRt?.pAgentCodeIn, "zh-TW").ToList();
+
+                    _rp.wLst = _lst.Select(item => new CustomerData {
+                        RowID = item.RowID,
+                        wType = item.wType,
+                        wName = item.wName,
+                        wNickName = item.wNickName,
+                        wIdentity = item.wIdentity
+                    }).ToArray();
+                }
+            } catch (Exception e) {
+                _rp.wMsgNo = 999;
+                _rp.wSuccess = false;
+                _rp.wMsg = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        [HttpPost]
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public SC_GetAgentInfo GetAgentInfo(SC_GetAgentInfoRt pData) {
+            SC_GetAgentInfo _rtn = new SC_GetAgentInfo();
+            try {
+                SC_GetAgentIVRResult _ivr = _webApiInfo.SC_GetAgentIVR(pData.AgentCodeIn);
+                _rtn.AgentCName = _ivr.wCName;
+                _rtn.AgentCode = _ivr.wAgentCode;
+                _rtn.wSuccess = true;
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        [HttpPost]
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public SetApiAuthLogRp SetApiAuthLog(SetApiAuthLogRt pData) {
+            SetApiAuthLogRp _rp = new SetApiAuthLogRp();
+
+            int? _tmpErrCode = 0;
+            string _tmpErrMsg = "";
+
+            try {    
+                List<SetApiAuthLogResult> _log = _webApiInfo.SetApiAuthLog(pData.RequestID, pData.ProcessID, pData.QueryStr, ref _tmpErrCode, ref _tmpErrMsg);
+
+                _rp.wMsgNo = 0;
+                _rp.wSuccess = true;
+                _rp.wMsg = "SUCCESS";
+            } catch (Exception _ex) {
+                _rp.wMsgNo = _tmpErrCode ?? 999;
+                _rp.wSuccess = false;
+                _rp.wMsg = _ex.Message;
+            }
+            return _rp;
+        }
     }
 }

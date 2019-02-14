@@ -8843,7 +8843,7 @@ namespace CRM.Marketing.MarketingService {
         private long wBookingRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wBookingRoomRidField;
+        private System.Nullable<long> wBookingRoomRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRefNoField;
@@ -8872,7 +8872,7 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wBookingRoomRid {
+        public System.Nullable<long> wBookingRoomRid {
             get {
                 return this.wBookingRoomRidField;
             }

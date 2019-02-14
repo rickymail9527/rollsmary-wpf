@@ -18,6 +18,9 @@ import { getAgentInfo } from "../../actions/AgentInfoServices";
 import { pageLock, showAlert, hideAlert } from "../../actions/AlertServices";
 import { PostVerify } from "../../actions/PostVerifyServices";
 
+import { rtnFail } from "../../utils/apiUtils"
+import { PostLog } from "../../actions/LogServices";
+
 class IVR_OTPContainers extends Component {
   constructor(props) {
     super(props);
@@ -33,12 +36,20 @@ class IVR_OTPContainers extends Component {
     if (uncrypted) {
       this.setState({ sctoken: JSON.parse(uncrypted) });
 
-      console.log(JSON.parse(uncrypted));
-      console.log("=======================");
+      // console.log(JSON.parse(uncrypted));
+      // console.log("=======================");
 
       // if (JSON.parse(uncrypted).sys_function !== "IVR_RESET"){
       //   this.props.pageLock();
       // }
+      
+      let params = {
+        RequestID: JSON.parse(uncrypted).requestId,
+        ProcessID: 'CALL_SCSERVICE',
+        QueryStr: JSON.stringify(JSON.parse(uncrypted))
+      };
+
+      this.props.PostLog(params);
 
       let requestIDRemainTimeParams = {
         RequestID: JSON.parse(uncrypted).requestId,
@@ -76,8 +87,13 @@ class IVR_OTPContainers extends Component {
   }
 
   componentDidUpdate(prevProps, prevState) {
+    const { successURL, failURL } = queryString.parse(
+      this.props.location.search
+    );
+
     if (this.props.pagelock === true) {
-      this.props.showAlert("", "發生錯誤，請返回並重新輸入。");
+      this.props.showAlert("", strings.errorOccur);
+      window.location = failURL;
     }
 
     if (
@@ -104,25 +120,34 @@ class IVR_OTPContainers extends Component {
       clearInterval(this.props.counterID);
     }
 
-    const { success_url, fail_url } = queryString.parse(
-      this.props.location.search
-    );
-
     if (
       this.props.PostVerifyStore.processState === 2 &&
       this.props.PostVerifyStore.response.wSuccess &&
       this.props.showAlertFlag === false &&
       prevProps.showAlertFlag === true
     ) {
-      window.location = success_url;
+      window.location = successURL;
     }
 
     if (
       this.props.PostVerifyStore.processState === 3 &&
       this.props.showAlertFlag === false &&
-      prevProps.showAlertFlag === true
+      prevProps.showAlertFlag === true       
     ) {
-      window.location = fail_url;
+
+      // this.props.setFieldValue('ivrPassword1', '');
+      // this.props.setFieldValue('ivrPassword2', '');
+      // this.props.setFieldValue('ivrPassword3', '');
+      // this.props.setFieldValue('ivrPassword4', '');
+      // this.props.setFieldValue('wOneTimePassword', '');
+
+      if (rtnFail(this.props.PostVerifyStore.error.wMsgNo))
+      {
+        // console.log("FailURL")
+        // console.log(this.props)
+        window.location = failURL;
+      } 
+      
     }
   }
 
@@ -202,7 +227,7 @@ class IVR_OTPContainers extends Component {
 
     const { requestId, sys_source, sys_function } = this.state.sctoken;
 
-    const { notify_url } = queryString.parse(this.props.location.search);
+    const { notifyURL } = queryString.parse(this.props.location.search);
 
     const params = {
       wOneTimePassword,
@@ -213,7 +238,7 @@ class IVR_OTPContainers extends Component {
       sys_source,
       sys_function,
       requestId,
-      notify_url
+      notifyURL
     };
     this.props.PostVerify(params);
   };
@@ -337,7 +362,7 @@ function mapStateToProps(state) {
 
   const AgentInfoStore = state.AgentInfoStore;
 
-  console.log(AgentInfoStore);
+  // console.log(AgentInfoStore);
   return {
     PostVerifyStore,
 
@@ -363,6 +388,9 @@ function mapStateToProps(state) {
 
 function mapDispatchToProps(dispatch) {
   return {
+    PostLog: params => {
+      dispatch(PostLog(params));
+    },
     getRequestIDRemainTime: params => {
       dispatch(getRequestIDRemainTime(params));
     },

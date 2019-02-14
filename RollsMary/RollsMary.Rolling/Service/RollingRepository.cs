@@ -956,6 +956,19 @@ namespace RollsMary.Rolling.Service {
             }
             return _rtn;
         }
+        #region "SUNERP"
+        public async Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
+            GetAgentProfileAppsSettingRp _rtn = new GetAgentProfileAppsSettingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentProfileAppsSettingAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
     }
 }
 

@@ -5,6 +5,10 @@ import strings from "../../constants/lang";
 import AlertConfirm from "../AlertConfirm/AlertConfirm";
 import convertToWords from "../../utils/convertNumToWords";
 import Loading from "../../components/Loading";
+import trimReqID from "../../utils/trimReqID";
+import tickIcon from "../../images/tickIcon.png";
+import tickGrey from "../../images/tickGrey.png";
+import { rtnMsgTitle, rtnMsg } from "../../utils/apiUtils"
 
 export default class IVR_OTP extends Component {
   componentDidUpdate(prevProps, prevState) {
@@ -13,7 +17,7 @@ export default class IVR_OTP extends Component {
       this.props.verifyResult.response.wSuccess
     ) {
       // this.props.history.push(this.props.successurl);
-      this.props.showAlert("", "成功");
+      this.props.showAlert("", strings.success);
     }
 
     if (
@@ -85,24 +89,11 @@ export default class IVR_OTP extends Component {
   };
 
   getAlertMsgTitle = () => {
-    switch (this.props.verifyResult.error.wMsgNo) {
-      case "10000026":
-      case "10005002":
-      case "10000027":
-      case "10005003":
-      case "10016011":
-        return strings.av_title;
-      default:
-        return "";
-    }
+    return rtnMsgTitle(this.props.verifyResult.error.wMsgNo)
   };
 
   getAlertMsgBody = () => {
-    if (strings[this.props.verifyResult.error.wMsgNo] === undefined) {
-      return strings.av_title + " " + this.props.verifyResult.error.wMsgNo;
-    } else {
-      return strings[this.props.verifyResult.error.wMsgNo];
-    }
+    return rtnMsg(this.props.verifyResult.error.wMsgNo)
   };
 
   getText = (sys_function, textType) => {
@@ -120,6 +111,13 @@ export default class IVR_OTP extends Component {
                 : "+853 6666 8839"}
             </div>
           );
+        }
+        break;
+      // TODO: SET
+      case "SET_AUTH_ACCESS":
+      case "SET_AGENT_AUTH":
+        if (textType === "title") {
+          return <div className="sc-title-suntrip">{strings.veriPW_title}</div>;
         }
         break;
       default:
@@ -145,12 +143,13 @@ export default class IVR_OTP extends Component {
           <div className="sc-title-bg sc-title">
             {this.getText(this.props.sys_function, "title")}
           </div>
-
-          {this.props.sys_function !== "SYNC_EXPENSE_V2" && (
-            <div className="lwrapper col-12">
-              <div className="title">{strings.subtitle}</div>
+          <div className="lwrapper col-12">
+            <div className="title">
+              {this.props.sys_function === "SETAUTH"
+                ? strings.subtitle
+                : strings.cage_subtitle}
             </div>
-          )}
+          </div>
 
           <div className="form-group row col-12 inputDivSun">
             <table className="col-4 sunTable">
@@ -272,7 +271,11 @@ export default class IVR_OTP extends Component {
             <table className="col-4 sunTable">
               <tbody>
                 <tr>
-                  <th>{strings.activationCode}</th>
+                  <th>
+                    {this.props.sys_function === "SETAUTH"
+                      ? strings.activationCode
+                      : strings.subtitle1}
+                  </th>
                 </tr>
               </tbody>
             </table>
@@ -289,39 +292,71 @@ export default class IVR_OTP extends Component {
             />
           </div>
 
-          {/* <div className="form-group row col-12 valDiv ">
-            <div className="col-4" />
-            <div className="col-7 valClass ">
-              <span id="valText" className="remark">
-                {this.props.convertExpiredTime}
-                <br />
-                {strings.msg}
-                {this.props.requestId}
-              </span>
-            </div>
-          </div>
+          {this.props.sys_function !== "SETAUTH" && (
+            <React.Fragment>
+              <div className="form-group row col-12 valDiv ">
+                <div className="col-4" />
+                <div className="col-7 valClass ">
+                  <span id="valText" className="remark">
+                    {this.props.convertExpiredTime}
+                    <br />
+                    {strings.msg}
+                    {trimReqID(this.props.requestId)}
+                  </span>
+                </div>
+              </div>
+
+              <div className="wrapper col-12">
+                <input
+                  autoComplete="off"
+                  type="button"
+                  className="col-12 myButtonStyle"
+                  style={{ marginTop: "0px" }}
+                  id="pwbutton"
+                  disabled={this.props.expireTimeCounter > 0}
+                  value={this.props.resetButtonContent}
+                  onClick={this.props.resetOTP}
+                />
+              </div>
+            </React.Fragment>
+          )}
 
           <div className="wrapper col-12">
-            <input
-              autoComplete="off"
-              type="button"
-              className="col-12 myButtonStyle"
-              style={{ marginTop: "0px" }}
-              id="pwbutton"
-              disabled={this.props.expireTimeCounter > 0}
-              value={this.props.resetButtonContent}
-              onClick={this.props.resetOTP}
-            />
-          </div>*/}
+            {this.props.sys_function === "SETAUTH" ? (
+              <input
+                type="submit"
+                value={strings.confirm}
+                className="myButtonStyle sun-btn"
+                id="SunButton"
+                disabled={this.props.isDisableSubmit}
+              />
+            ) : (
+              <button
+                type="submit"
+                className={
+                  this.props.isDisableSubmit
+                    ? "myButtonStyle btn-disabled confirm-marg"
+                    : "myButtonStyle confirm-marg"
+                }
+                id="SunButton"
+                disabled={this.props.isDisableSubmit}
+              >
+                {this.props.isDisableSubmit ? (
+                  <img src={tickGrey} className="tick-grey" alt="tickIcon" />
+                ) : (
+                  <img src={tickIcon} className="tick" alt="tickIcon" />
+                )}
 
-          <div className="wrapper col-12">
-            <input
+                {strings.confirm2}
+              </button>
+            )}
+            {/* <input
               type="submit"
-              value={strings.confirm}
+              value={`   ${strings.confirm}`}
               className="myButtonStyle"
               id="SunButton"
               disabled={this.props.isDisableSubmit}
-            />
+            />*/}
           </div>
           <div className="clearfix" />
         </form>
@@ -335,7 +370,6 @@ export default class IVR_OTP extends Component {
         )}
 
         {this.props.verifyResult.processState === 1 && <Loading />}
-
       </div>
     );
   }

@@ -298,7 +298,7 @@
                             </Border>
                         </StackPanel>
                     </Button>
-
+                    
                     <Button
                         x:Name="btnSCMv3TelbApprovalDtl"
                         Width="Auto"
@@ -308,7 +308,7 @@
                         Command="{Binding SCMv3TelbApprovalDtlCommand}"
                         Foreground="{Binding SCMv3TelbApprovalDtlBtnForegroundColor}"
                         Style="{StaticResource ButtonStyle_CoreFooter}"
-                        Visibility="{Binding ShowTelbDet, Converter={StaticResource BoolToVisibilityConverter}}">
+                        Visibility="{Binding ShowSCMv3Telebet, Converter={StaticResource BoolToVisibilityConverter}}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{x:Static lang:Lang.txtSCMv3TelbApprovalDtl}" />
                             <Border
@@ -332,7 +332,7 @@
                         Command="{Binding SCMv3TelebTranLstCommand}"
                         Foreground="{Binding SCMv3TelebTranLstBtnForegroundColor}"
                         Style="{StaticResource ButtonStyle_CoreFooter}"
-                        Visibility="{Binding ShowTelbDet, Converter={StaticResource BoolToVisibilityConverter}}">
+                        Visibility="{Binding ShowSCMv3Telebet, Converter={StaticResource BoolToVisibilityConverter}}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{x:Static lang:Lang.txtSCMv3TelbTranLst}" />
                             <Border
@@ -347,7 +347,7 @@
                         </StackPanel>
                     </Button>
 
-                    <!--<Button
+                    <Button
                         x:Name="btnTelbV2"
                         Width="Auto"
                         MaxWidth="280"
@@ -356,7 +356,7 @@
                         Command="{Binding TelbV2Command}"
                         Foreground="{Binding TelebetV2BtnForegroundColor}"
                         Style="{StaticResource ButtonStyle_CoreFooter}"
-                        Visibility="{Binding ShowTelbDet, Converter={StaticResource BoolToVisibilityConverter}}">
+                        Visibility="{Binding ShowBtnTelbV2, Converter={StaticResource BoolToVisibilityConverter}}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{x:Static lang:Lang.txtTelbV2}" />
                             <Border
@@ -366,7 +366,7 @@
                                 VerticalAlignment="Center"
                                 Background="Transparent"
                                 CornerRadius="2">
-                                --><!--<Border.Style>
+                                <Border.Style>
                                     <Style TargetType="{x:Type Border}">
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding TelbV2Cnt, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}" Value="True">
@@ -381,11 +381,11 @@
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
-                                </Border.Style>--><!--
+                                </Border.Style>
                                 <TextBlock Text="{Binding TelbV2Cnt}" />
                             </Border>
                         </StackPanel>
-                    </Button>-->
+                    </Button>
 
                     <TextBlock
                         Margin="0,0,3,0"

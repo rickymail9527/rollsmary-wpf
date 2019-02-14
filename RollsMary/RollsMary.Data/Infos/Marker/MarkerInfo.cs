@@ -1571,6 +1571,20 @@ namespace RollsMary.Data.Infos.Marker {
             }
         }
 
+        public List<DataContext.SUNERP.MarkerContext.GetAgentProfileAppsSettingResult> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.MarkerContext.GetAgentProfileAppsSettingResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.MarkerContext.MarkerDataContext _dc = new DataContext.SUNERP.MarkerContext.MarkerDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetAgentProfileAppsSetting(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentProfileAppsSetting", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
         #endregion  "SUNERP db"
 

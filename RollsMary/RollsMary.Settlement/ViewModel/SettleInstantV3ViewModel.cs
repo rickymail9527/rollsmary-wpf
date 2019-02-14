@@ -598,6 +598,7 @@ namespace RollsMary.Settlement.ViewModel {
                     VisSeachBtn = Visibility.Collapsed
                 };
             }
+            UcMthEndFxRateVM.IsEnableEdit = false;
             UcMthEndFxRateVM.wYear = YearMonthVM.YearMth.Substring(0, 4);
             UcMthEndFxRateVM.wMonth = YearMonthVM.YearMth.Substring(4, 2);
             UcMthEndFxRateVM.SearchCmd();

@@ -405,7 +405,7 @@
                     skin:ListViewSkin.HorizontalOffset="{Binding ElementName=BirthdyLst, Path=(skin:ListViewSkin.HorizontalOffset), Mode=TwoWay}"
                     skin:ListViewSkin.ScrollableWidth="{Binding ElementName=BirthdyLst, Path=(skin:ListViewSkin.ScrollableWidth), Mode=TwoWay}"
                     skin:ListViewSkin.ViewportWidth="{Binding ElementName=BirthdyLst, Path=(skin:ListViewSkin.ViewportWidth), Mode=TwoWay}"
-                    skin:ListViewSkin.RaiseMouseWheelEvent="{Binding Source={StaticResource PopupProxy}, Path=Value, Converter={ValueSelector TrueValue='False', FalseValue='True'}, ConverterParameter='True'}">
+                    skin:ListViewSkin.RaiseMouseWheelEvent="{Binding Source={StaticResource PopupProxy}, Path=Value, Converter={Comparison}, ConverterParameter='False'}">
                     <ListView.Resources>
                         <Style x:Key="RollingDtl" TargetType="{x:Type Control}">
                             <Setter Property="Focusable" Value="False" />
@@ -497,7 +497,7 @@
                                             </i:Interaction.Triggers>
                                             <Control Style="{StaticResource RollingDtl}" />
                                             <Rectangle Width="1" Fill="{StaticResource Faded_Gray_FF8F8F8F}" />
-                                            <ListView ItemsSource="{Binding BirthdayGiftLst, Mode=OneWay, IsAsync=True}">
+                                            <ListView ItemsSource="{Binding BirthdayGiftLst, Mode=OneWay, IsAsync=True}" skin:ListViewSkin.RaiseMouseWheelEvent="{Binding Source={StaticResource PopupProxy}, Path=Value, Converter={Comparison}, ConverterParameter='False'}">
                                                 <ListView.Resources>
                                                     <!--  送禮類型  -->
                                                     <BindingProxy x:Key="GiftTypeProxy" Value="{Binding GiftType}" />
@@ -1026,7 +1026,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="110">
+                            <GridViewColumn Width="120">
                                 <GridViewColumnHeader Padding="16,0,0,0" Content="{x:Static lang:Lang.txtAgentNameTitle}" SortBehavior.SortProperty="AgentName" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -1038,7 +1038,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="110">
+                            <GridViewColumn Width="120">
                                 <GridViewColumnHeader Padding="16,0,0,0" Content="{x:Static lang:Lang.txtVIPPersonName}" SortBehavior.SortProperty="PersonName" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -1210,7 +1210,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="120">
+                            <GridViewColumn Width="130">
                                 <GridViewColumnHeader Padding="16,0,0,0" Content="{x:Static lang:Lang.txtBirthday}" SortBehavior.SortProperty="Birthday" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -1224,7 +1224,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="120">
+                            <GridViewColumn Width="130">
                                 <GridViewColumnHeader Padding="16,0,0,0" Content="{x:Static lang:Lang.txtPresetGiftDt}" SortBehavior.SortProperty="PresetGiftDt" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -1276,22 +1276,6 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="60">
-                                <GridViewColumnHeader
-                                    HorizontalContentAlignment="Center"
-                                    Content="{x:Static lang:Lang.txtPushWeChat}"
-                                    SortBehavior.SortProperty="IsPushWeChat"
-                                    skin:GridViewHeader.CanResizeColumn="False" />
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <CheckBox
-                                            Width="32"
-                                            Height="32"
-                                            Style="{StaticResource LabelCheckBoxStyle}"
-                                            IsChecked="{Binding IsPushWeChat, Mode=TwoWay}" />
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
                             <GridViewColumn Width="70">
                                 <GridViewColumnHeader Padding="16,0,0,0" Content="{x:Static lang:Lang.txtRegionTitle}" SortBehavior.SortProperty="Region" />
                                 <GridViewColumn.CellTemplate>
@@ -1326,7 +1310,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="90">
+                            <GridViewColumn Width="100">
                                 <GridViewColumnHeader Padding="16,0,0,0" Content="{x:Static lang:Lang.txtAgentFollowTeam}" SortBehavior.SortProperty="FollowTeamName" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -1340,7 +1324,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="90">
+                            <GridViewColumn Width="100">
                                 <GridViewColumnHeader Padding="16,0,0,0" Content="{x:Static lang:Lang.txtAgentFollowUsr}" SortBehavior.SortProperty="FollowUsrName" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>

@@ -2285,8 +2285,8 @@ namespace RollsMary.Data.Infos.Place.Tests {
 
         [Test()]
         public void SC_GETCustInfoTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SC_GETCustInfo")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SC_GETCustInfo").ToList();
+            if (__testCaseList.Any(x => x.wFunctionName == "SC_GetCustInfo")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SC_GetCustInfo").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -2673,8 +2673,8 @@ namespace RollsMary.Data.Infos.Place.Tests {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCustWinLoss_RelatedResult> _rtnList = null;
-                    try {
-                        _rtnList = __info.GetCustWinLossRelated(Convert.ToInt64(_t.wInputJson), ref _rtnMsg);
+                    try {                         
+                        _rtnList = __info.GetCustWinLossRelated((JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson)).RowID, ref _rtnMsg);
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
                         __testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {

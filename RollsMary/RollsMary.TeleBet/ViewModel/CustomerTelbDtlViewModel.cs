@@ -4,7 +4,6 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.TeleBet.Model.Message;
@@ -694,24 +693,44 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         private void SendTelbSMS(string pType, long pCustomerRid) {
-            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
-            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-            _smsModel.wAgentCodeIn = UcAgentCdVM.wAgentCodeIn;
-            _smsModel.MainCompNo = LoginInfo.wCompNo;
-            _smsModel.ActionType = 'I';
-            _smsModel.RowID = pCustomerRid;
-            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
+                if (pType == "CreateLogin" || pType == "ResetPw") { //重設關注戶口密碼已經取消了
+                    SCMv3SendTelebetSMS(pType, pCustomerRid);
+                }
+            } else {
+                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                _smsModel.wAgentCodeIn = UcAgentCdVM.wAgentCodeIn;
+                _smsModel.MainCompNo = LoginInfo.wCompNo;
+                _smsModel.ActionType = 'I';
+                _smsModel.RowID = pCustomerRid;
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
 
-            if (pType == "CreateLogin") {
-                _smsModel.SMSType = SMSTemplateType.SMS_TELB_NEWCUSTOMER;
-            } else if (pType == "ResetPw") {
-                _smsModel.SMSType = SMSTemplateType.SMS_TELB_RESETPW;
-            } else if (pType == "ResetShadowPw") {
-                _smsModel.SMSType = SMSTemplateType.SMS_TELB_RESET_SH_PW;
+                if (pType == "CreateLogin") {
+                    _smsModel.SMSType = SMSTemplateType.SMS_TELB_NEWCUSTOMER;
+                } else if (pType == "ResetPw") {
+                    _smsModel.SMSType = SMSTemplateType.SMS_TELB_RESETPW;
+                } else if (pType == "ResetShadowPw") {
+                    _smsModel.SMSType = SMSTemplateType.SMS_TELB_RESET_SH_PW;
+                }
+
+                smsModelList.Add(_smsModel);
+                BaseSetSMS(smsModelList);
             }
+        }
 
-            smsModelList.Add(_smsModel);
-            BaseSetSMS(smsModelList);
+        private async void SCMv3SendTelebetSMS(string pType, long pCustomerRid) {
+            try {
+                SendTelebetSMSRt _rt = new SendTelebetSMSRt() { };
+                _rt.pCustomerRID = pCustomerRid;
+                _rt.pSMSType = pType;
+                SendTelebetSMSRp _c = await _repository.SendTelebetSMSAsync(_rt);
+                if (_c.msg != "OK") {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _c.msg);
+                }
+            } catch (System.Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + ex.Message);
+            }
         }
         #endregion
 

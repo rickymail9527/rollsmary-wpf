@@ -36,7 +36,7 @@ export function PostVerify(params) {
     sys_source: params.sys_source,
     sys_function: params.sys_function,
     wRequestID: params.requestId,
-    wNotifyUrl: params.notify_url
+    wNotifyUrl: params.notifyURL
   };
 
   console.log("body", jsonBody);

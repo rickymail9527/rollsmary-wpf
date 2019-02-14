@@ -82,10 +82,17 @@
                     DisplayMember="Title"
                     ItemTemplate="{StaticResource OptionDataTemplate}"
                     SelectedItem="{Binding SelectedHotel, Mode=TwoWay}"
-                    Provider="{Binding HotelLst, Mode=OneWay, Converter={OptionSuggestionProvider}}"
+                    Provider="{Binding HotelLst, Mode=OneWay, Converter={OptionSuggestionProvider OptionType=KeyOrTitle}}"
                     IsDropDownOpen="{Binding ElementName=RoomReqSummary, Path=(PopupProxy.IsOpened), Mode=OneWayToSource}">
                     <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="LostKeyboardFocus">
+                        <i:EventTrigger EventName="LostFocus">
+                            <i:Interaction.Behaviors>
+                                <ei:ConditionBehavior>
+                                    <ei:ConditionalExpression>
+                                        <ei:ComparisonCondition LeftOperand="{Binding ElementName=HotelLst, Path=IsDropDownOpen}" RightOperand="False"/>
+                                    </ei:ConditionalExpression>
+                                </ei:ConditionBehavior>
+                            </i:Interaction.Behaviors>
                             <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=HotelLst, Path=Text}" />
                         </i:EventTrigger>
                     </i:Interaction.Triggers>
@@ -129,10 +136,17 @@
                     DisplayMember="Title"
                     ItemTemplate="{StaticResource OptionDataTemplate}"
                     SelectedItem="{Binding SelectedRegion, Mode=TwoWay}"
-                    Provider="{Binding RegionLst, Mode=OneWay, Converter={OptionSuggestionProvider}}"
+                    Provider="{Binding RegionLst, Mode=OneWay, Converter={OptionSuggestionProvider OptionType=KeyOrTitle}}"
                     IsDropDownOpen="{Binding ElementName=RoomReqSummary, Path=(PopupProxy.IsOpened), Mode=OneWayToSource}">
                     <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="LostKeyboardFocus">
+                        <i:EventTrigger EventName="LostFocus">
+                            <i:Interaction.Behaviors>
+                                <ei:ConditionBehavior>
+                                    <ei:ConditionalExpression>
+                                        <ei:ComparisonCondition LeftOperand="{Binding ElementName=RegionLst, Path=IsDropDownOpen}" RightOperand="False"/>
+                                    </ei:ConditionalExpression>
+                                </ei:ConditionBehavior>
+                            </i:Interaction.Behaviors>
                             <i:CallMethodAction MethodName="SelectedRegionChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=RegionLst, Path=Text}" />
                         </i:EventTrigger>
                     </i:Interaction.Triggers>

@@ -674,10 +674,11 @@ namespace RollsMary.Data.Infos.Base {
         public void WriteRequestLog(WriteRequestLogRt pRt) {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
-                    _dc.WriteRequestLog(pRt.pDBName, pRt.pIISName, pRt.pThreadID, pRt.pType, pRt.pModuleName, pRt.pOperateName, pRt.pParams, (Int64)pRt.pTimeSpent.TotalMilliseconds, pRt.pDataLength, pRt.pTimeSpent, pRt.pTraceID, pRt.pIP, DateTime.Parse(pRt.bClientRtDt));
+                    _dc.WriteRequestLog(pRt.pDBName, pRt.pIISName, pRt.pThreadID, pRt.pType, pRt.pModuleName, pRt.pOperateName, pRt.pParams, (Int64)pRt.pTimeSpent.TotalMilliseconds, pRt.pDataLength, pRt.pTimeSpent,
+                        pRt.pTraceID, pRt.pIP, DateTime.Parse(pRt.bClientRtDt), pRt.pTraceRemark);
                 }
-            } catch (Exception ex) {
-
+            } catch (Exception _ex) {
+                //throw new Exception(_ex.Message);
             }
         }
 
@@ -2985,6 +2986,9 @@ namespace RollsMary.Data.Infos.Base {
 
                     _dc.SetProcessTelebetTranDtlFundInRef(pXMLHdr, pRt.bMainCompNo, 0, "", 'N', ref pErrCode, ref pMsg).ToList();
 
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
                 }
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;

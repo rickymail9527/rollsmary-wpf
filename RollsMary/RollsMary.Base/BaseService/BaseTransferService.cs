@@ -51,8 +51,9 @@ namespace RollsMary.Base.ViewModel {
                     __pTCM = pTCM;
                     List<SetTransferCentreSMSModel> _SetTransferCentreSMSModel = pTCM.TransferCentreResult.Select(s => s.CastWithPropertyNames<Share.Models.SetTransferCentreSMSModel>()).ToList();
                     if (pTCM.pTME != null) {
+                        string _flowCd = pTCM.pTME.FlowCd;
                         long _wTelebetWalletRowID = pTCM.pTME.wTelebetWalletRowID;
-                        _SetTransferCentreSMSModel.ForEach(f => f.wTelebetWalletRowID = _wTelebetWalletRowID);
+                        _SetTransferCentreSMSModel.ForEach(f => { f.wTelebetWalletRowID = _wTelebetWalletRowID; f.wFlowCd = _flowCd; });
                     }
 
                     //Task task = new Task(() => { SendSMS(); });
@@ -133,7 +134,11 @@ namespace RollsMary.Base.ViewModel {
                             _IOURowIDLst.Add(_RowIDForSetSMS);
                         }
                     } else if (_result.wTransferType == TransferType.CUSTCHIP.ToString()) {
-                        _SMSType = SMSTemplateType.SMS_CUSTSTORE;
+                        if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
+                            _SMSType = SMSTemplateType.SMS_SCMV3_CUSTSTORE;
+                        } else {
+                            _SMSType = SMSTemplateType.SMS_CUSTSTORE;
+                        }
                     }
 
                     _smsModel.RowID = _RowIDForSetSMS;

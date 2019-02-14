@@ -1,6 +1,6 @@
 ﻿using AcsFabric.Data.Helper;
-using RollsMary.Data.Api.RequestModels.Place;
-using RollsMary.Data.Api.ResponseModels.Place;
+using RollsMary.Data.Api.RequestModels;
+using RollsMary.Data.Api.ResponseModels;
 using RollsMary.Data.DataContext.PitPadContext;
 using RollsMary.Data.RequestModels.PitPad;
 using RollsMary.Share;
@@ -417,15 +417,18 @@ namespace RollsMary.Data.Infos.Place {
 
                     SetWinLoss_PLACEResult _rslt = _dc.SetWinLoss_PLACE(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).FirstOrDefault();
 
+                    
                     if (_rslt != null) {
                         _rtnRowId = _rslt.wCustWinLossRowID;
+
                         if (pRt.bActionType == 'I') {//OP#24349, 海外場館現場路址機
                             try {//如果call api失敗之後不要影響原先的操作
                                 int? _apiErrCode = 0;
                                 string _apiMsg = string.Empty;
                                 string _gameAdmissionEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "CREATE_LIVE_GAME_ADMISSION_URL").Select(s => s.wValue).FirstOrDefault();
                                 GetCustWinLossTranForCreateLiveGameAdmissionResult _custWinLossTranResult = _dc.GetCustWinLossTranForCreateLiveGameAdmission(_rtnRowId).FirstOrDefault();
-                                if (_custWinLossTranResult != null && !string.IsNullOrEmpty(_gameAdmissionEndPoint)) {
+                                //SUNERP.dbo.TelebetCompSet有ZoneCd才需要獲取入場編號
+                                if (_custWinLossTranResult != null && !string.IsNullOrEmpty(_gameAdmissionEndPoint) && !string.IsNullOrEmpty(_custWinLossTranResult.wZoneCD)) {
                                     CreateLiveGameAdmissionRt _rt = new CreateLiveGameAdmissionRt();
                                     _rt.agentExternalId = _custWinLossTranResult.wAgentCodeIn;
                                     _rt.agentLogin = string.IsNullOrEmpty(_custWinLossTranResult.wAgentCode_Old) ? _custWinLossTranResult.wAgentCode : _custWinLossTranResult.wAgentCode_Old;

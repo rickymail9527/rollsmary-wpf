@@ -439,6 +439,22 @@ namespace RollsMary.Base.ViewModel {
 
                         };
                         _isCheckActionCode2nd = false;
+                        //帳房轉碼check 場面經手人
+                    } else if (pActionType == "PLACE_UPDATE") {
+                        _rf = new RoleFunctionModel() {
+                            wChkActionCode = 'N'
+                            ,
+                            wChkStaffCard = 'Y'
+                            ,
+                            wChkAuthActionCode = 'N'
+                            ,
+                            wChkAuthStaffCard = 'N'
+                            ,
+                            wChkIVR = 'N'
+                            ,
+
+                        };
+                        _isCheckActionCode2nd = false;
                     } else if (Check_RoleFunction(pActionType, pFunctionCd)) {
                         //Checking when wChkStaffCard = 'N' and wChkAuthStaffCard == 'N' then Call Function
                         if (pCheckType == Action_CheckingType.ActionCode && _rf.wChkStaffCard == 'N') {
@@ -987,7 +1003,7 @@ namespace RollsMary.Base.ViewModel {
 
                     //Check need check auth or ivr?
                     //AuthCode must be last check
-                    if (pCheckType != Action_CheckingType.AuthCode && pCheckType != Action_CheckingType.StoreOutAuthCode) {
+                    if (pCheckType != Action_CheckingType.AuthCode && pCheckType != Action_CheckingType.StoreOutAuthCode && pRt.pActionType != "PLACE_UPDATE") {
                         //Set Default first
                         if (Check_RoleFunction(pRt.pActionType, pRt.pFunctionCd)) {
 
@@ -1063,7 +1079,8 @@ namespace RollsMary.Base.ViewModel {
 
                 case 1:
                     if (__authorized == null) {
-                        ShowMessage(DialogType.Caution, pCheckType == Action_CheckingType.ActionCode ? Lang.global_msgEmptyUsr : Lang.global_msgEmptyAuth);
+                        if (pRt.pActionType != "PLACE_UPDATE")
+                            ShowMessage(DialogType.Caution, pCheckType == Action_CheckingType.ActionCode ? Lang.global_msgEmptyUsr : Lang.global_msgEmptyAuth);
                     }
                     __authorized = null;
                     if (pCheckType == Action_CheckingType.AuthCode)

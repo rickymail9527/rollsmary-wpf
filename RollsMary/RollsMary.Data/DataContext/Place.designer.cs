@@ -44010,6 +44010,8 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		
 		private System.Nullable<long> _wAdmissionID;
 		
+		private string _wIsUsedRouteMachine;
+		
 		public GetCustWinLossTranByCompResult()
 		{
 		}
@@ -45469,6 +45471,22 @@ namespace RollsMary.Data.DataContext.PlaceContext
 				}
 			}
 		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsUsedRouteMachine", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wIsUsedRouteMachine
+		{
+			get
+			{
+				return this._wIsUsedRouteMachine;
+			}
+			set
+			{
+				if ((this._wIsUsedRouteMachine != value))
+				{
+					this._wIsUsedRouteMachine = value;
+				}
+			}
+		}
 	}
 	
 	public partial class GetCustWinLossTranByCompV2Result
@@ -45653,6 +45671,8 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		private char _wOpenSMSStatus;
 		
 		private System.Nullable<long> _wAdmissionID;
+		
+		private string _wIsUsedRouteMachine;
 		
 		public GetCustWinLossTranByCompV2Result()
 		{
@@ -47097,6 +47117,22 @@ namespace RollsMary.Data.DataContext.PlaceContext
 				}
 			}
 		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsUsedRouteMachine", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wIsUsedRouteMachine
+		{
+			get
+			{
+				return this._wIsUsedRouteMachine;
+			}
+			set
+			{
+				if ((this._wIsUsedRouteMachine != value))
+				{
+					this._wIsUsedRouteMachine = value;
+				}
+			}
+		}
 	}
 	
 	public partial class GetCustWinLoss_PLACEResult
@@ -47301,6 +47337,8 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		private System.Nullable<char> _wLastPotentialSMS;
 		
 		private System.Nullable<long> _wAdmissionID;
+		
+		private string _wZoneCD;
 		
 		public GetCustWinLoss_PLACEResult()
 		{
@@ -48902,6 +48940,22 @@ namespace RollsMary.Data.DataContext.PlaceContext
 				if ((this._wAdmissionID != value))
 				{
 					this._wAdmissionID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wZoneCD", DbType="VarChar(10)")]
+		public string wZoneCD
+		{
+			get
+			{
+				return this._wZoneCD;
+			}
+			set
+			{
+				if ((this._wZoneCD != value))
+				{
+					this._wZoneCD = value;
 				}
 			}
 		}

@@ -14,6 +14,7 @@ namespace RollsMary.Wcf.Inspectors {
             public string bTraceID { get; set; }
             public string bIp { get; set; }
             public DateTime bClientRtDt { get; set; }
+            public string bTraceRemark { get; set; }
         }
 
         private class BeforeCallReturnObjectClass {
@@ -21,6 +22,7 @@ namespace RollsMary.Wcf.Inspectors {
             public string wTraceID { get; set; }
             public string wIp { get; set; }
             public DateTime wClientRtDt { get; set; }
+            public string wTraceRemark { get; set; }
         }
 
         private int __threadID = 0;
@@ -53,6 +55,7 @@ namespace RollsMary.Wcf.Inspectors {
             theEvent.Properties["ip"] = objFromBeforeCall.wIp;
             theEvent.Properties["traceID"] = objFromBeforeCall.wTraceID;
             theEvent.Properties["clientDt"] = objFromBeforeCall.wClientRtDt;
+            theEvent.Properties["traceRemark"] = objFromBeforeCall.wTraceRemark;
             _log.Log(theEvent);
 
             //--Write DB Log
@@ -70,7 +73,8 @@ namespace RollsMary.Wcf.Inspectors {
                     pTimeSpent = TimeSpan.Parse(DateTime.Today.Add(_endCall.Subtract(_startCall)).ToString("HH:mm:ss.fff")),
                     pTraceID = objFromBeforeCall.wTraceID,
                     pIP = objFromBeforeCall.wIp,
-                    pClientRtDt = objFromBeforeCall.wClientRtDt
+                    pClientRtDt = objFromBeforeCall.wClientRtDt,
+                    pTraceRemark = objFromBeforeCall.wTraceRemark
                 });
             }).Start();
         }
@@ -95,6 +99,7 @@ namespace RollsMary.Wcf.Inspectors {
                 _requestCommonObj.bClientRtDt = new DateTime(1, 1, 1);
                 _requestCommonObj.bIp = "";
                 _requestCommonObj.bTraceID = "";
+                _requestCommonObj.bTraceRemark = "";
             }
 
             //NLog
@@ -102,6 +107,7 @@ namespace RollsMary.Wcf.Inspectors {
             theEvent.Properties["ip"] = _requestCommonObj?.bIp;
             theEvent.Properties["traceID"] = _requestCommonObj?.bTraceID;
             theEvent.Properties["clientDt"] = _requestCommonObj?.bClientRtDt;
+            theEvent.Properties["traceRemark"] = _requestCommonObj?.bTraceRemark;
             _log.Log(theEvent);
 
             //--Write DB Log
@@ -113,6 +119,7 @@ namespace RollsMary.Wcf.Inspectors {
                     ((Share.Models.BaseRt)inputs[0]).bTraceID = null;
                     ((Share.Models.BaseRt)inputs[0]).bIp = null;
                     ((Share.Models.BaseRt)inputs[0]).bClientRtDt = null;
+                    ((Share.Models.BaseRt)inputs[0]).bTraceRemark = null;
                     _params = JsonConvert.SerializeObject(inputs);
                 }
             } catch (Exception) {
@@ -122,7 +129,8 @@ namespace RollsMary.Wcf.Inspectors {
             }
 
             new Task(() => {
-                WriteRequestLog(__threadID, "REQUEST", string.Empty, operationName, _params, _params.Length, new TimeSpan(), _requestCommonObj?.bTraceID, _requestCommonObj?.bIp, _requestCommonObj?.bClientRtDt ?? new DateTime(1, 1, 1));
+                WriteRequestLog(__threadID, "REQUEST", string.Empty, operationName, _params, _params.Length, new TimeSpan(), _requestCommonObj?.bTraceID, _requestCommonObj?.bIp,
+                        _requestCommonObj?.bClientRtDt ?? new DateTime(1, 1, 1), _requestCommonObj?.bTraceRemark);
             }).Start();
 
             BeforeCallReturnObjectClass objreturn = new BeforeCallReturnObjectClass();
@@ -131,12 +139,13 @@ namespace RollsMary.Wcf.Inspectors {
                 objreturn.wTraceID = _requestCommonObj.bTraceID;
                 objreturn.wIp = _requestCommonObj.bIp;
                 objreturn.wClientRtDt = _requestCommonObj.bClientRtDt;
+                objreturn.wTraceRemark = _requestCommonObj.bTraceRemark;
             }
 
             return objreturn;
         }
 
-        private static void WriteRequestLog(int pThreadID, string pType, string pModuleName, string pOperationName, string pParams, Int64 pLen, TimeSpan pTimeSpent, string pTraceID, string pIp, DateTime pClientRtDt) {
+        private static void WriteRequestLog(int pThreadID, string pType, string pModuleName, string pOperationName, string pParams, Int64 pLen, TimeSpan pTimeSpent, string pTraceID, string pIp, DateTime pClientRtDt, string pTraceRemark) {
             BaseInfo _info = new BaseInfo();
             Data.RequestModels.Base.WriteRequestLogRt _rt = new Data.RequestModels.Base.WriteRequestLogRt() {
                 pDBName = "ROLLSMARY",
@@ -150,7 +159,8 @@ namespace RollsMary.Wcf.Inspectors {
                 pTimeSpent = new TimeSpan(),
                 pTraceID = pTraceID,
                 pIP = pIp,
-                pClientRtDt = pClientRtDt
+                pClientRtDt = pClientRtDt,
+                pTraceRemark = pTraceRemark
             };
             _info.WriteRequestLog(_rt);
         }

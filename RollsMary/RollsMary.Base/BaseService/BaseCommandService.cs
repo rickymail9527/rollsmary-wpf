@@ -878,6 +878,10 @@ namespace RollsMary.Base.ViewModel {
             Messenger.Default.Send<BtnVisibleMessage>(new BtnVisibleMessage() { pbutton = "Core" + pCommand.ToString().Remove(pCommand.ToString().Length - 7, 7) + "Source" });
         }
 
+        public void ReBinding_Command(CommandLst pCommand) {
+            Messenger.Default.Send<BtnCommandMessage>(new BtnCommandMessage() { pbutton = "Core" + pCommand.ToString() });
+        }
+
         private void Run_Command(CommandLst pCommand) {
             switch (pCommand) {
                 case CommandLst.ResetCommand:

@@ -269,9 +269,6 @@ namespace RollsMary.Wcf.Services {
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.ErrCode = _ErrCode;
                 _rp.msg = _msg;
-
-
-                _info.SetTelebetTranPlayTypeInfo_Base(pRt.pBPlayModelExtend, "BPLAY", _rp.wLst.First().BPlayRefNo, pRt.bMainCompNo, ref _ErrCode, ref _msg);
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;

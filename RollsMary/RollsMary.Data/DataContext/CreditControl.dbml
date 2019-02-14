@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.CreditControlContext" ContextNamespace="RollsMary.Data.DataContext.CreditControlContext" Class="CreditControlDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString3" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetCreditControl_AgentCredit" Method="GetCreditControl_AgentCredit">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
@@ -2302,113 +2302,6 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetCreditControlAgentListV2" Method="GetCreditControlAgentListV2">
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pShowSubsidiary" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pShowType" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pTeam" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pLabel" Type="System.String" DbType="VarChar(1000)" />
-    <Parameter Name="pOnlyOverdue" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pIsBookmark" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pNotShowHoldComm" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pFailFm" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pFailTo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pDisConnectFm" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pDisConnectTo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pAppointmentFm" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pAppointmentTo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pDayPassedFm" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pDayPassedTo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pNoReturnFm" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pNoReturnTo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pOutStandingPenaltyFm" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pOutStandingPenaltyTo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pOverdueFm" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pOverdueTo" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pOverdueOrderPc" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pOverdueAmtPc" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pCreditExpDay" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pAppointmentDateFm" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pAppointmentDateTo" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pFollowDateFm" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pFollowDateTo" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pSolutionExpDateFm" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pSolutionExpDateTo" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pBadDebtOnly" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pInterestOnly" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pFreezeOnly" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pShowALL" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pCheckPlan" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pAppointmentStatus" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pHaveStoreNoInt" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pNonNotice" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pSmallAmount" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pAttention" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pGroup" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pCreditFull" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pFirstCreditMarkerExpire" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pHoldComm" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pWithoutFreezeAmt" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pContactMethordType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pResponseStatus" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pDayMissingContactFm" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pDayMissingContactTo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pSuccessFm" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pSuccessTo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pArrearage" Type="System.Char" DbType="Char(1)" />
-    <ElementType Name="GetCreditControlAgentListV2Result">
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wIntroducerCredit" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wOutsideCreditRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOverdueHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAlmostDueHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wActualOverdueAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wDayPassed" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wBookmarkTeam" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wOverdueAmtPc" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
-      <Column Name="wOverdueOrderPc" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
-      <Column Name="wLatestContactDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wLatestReminderDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wFirstFollowDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wFirstAppointmentDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wFirstSolutionExpDt" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wPenaltyHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIsFreezedAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeStoreAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeStoreAmtLineHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCreditExpDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wLastSettleDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wIOUCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wOverdueCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wAppointmentCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wFailCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wDisConnectCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wHoldCommCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wIsBlackList" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wIsBookmark" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wIsAttention" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wIsGroup" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wIsComing" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wIsAppointmentExpire" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wIsFollow" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wIsSolutionExpire" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wIsExprie" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wAppointmentStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wHasPlan" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wShowSubsidiary" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wShowType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wArrearageAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetBFTranOutstanding_ByAgentCodeIn" Method="GetBFTranOutstanding_ByAgentCodeIn">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
@@ -2536,6 +2429,168 @@
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCreditControlAgentListV2" Method="GetCreditControlAgentListV2">
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pShowSubsidiary" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pShowType" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pTeam" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pLabel" Type="System.String" DbType="VarChar(1000)" />
+    <Parameter Name="pOnlyOverdue" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pIsBookmark" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pNotShowHoldComm" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pFailFm" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pFailTo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pDisConnectFm" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pDisConnectTo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pAppointmentFm" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pAppointmentTo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pDayPassedFm" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pDayPassedTo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNoReturnFm" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNoReturnTo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pOutStandingPenaltyFm" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pOutStandingPenaltyTo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pOverdueFm" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pOverdueTo" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pOverdueOrderPc" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pOverdueAmtPc" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pCreditExpDay" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pAppointmentDateFm" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pAppointmentDateTo" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pFollowDateFm" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pFollowDateTo" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pSolutionExpDateFm" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pSolutionExpDateTo" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pBadDebtOnly" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pInterestOnly" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pFreezeOnly" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pShowALL" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pCheckPlan" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pAppointmentStatus" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pHaveStoreNoInt" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pNonNotice" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pSmallAmount" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pAttention" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pGroup" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pCreditFull" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pFirstCreditMarkerExpire" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pHoldComm" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pWithoutFreezeAmt" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pContactMethordType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pResponseStatus" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pDayMissingContactFm" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pDayMissingContactTo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pSuccessFm" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pSuccessTo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pArrearage" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pTeamRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pUsrRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetCreditControlAgentListV2Result">
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wIntroducerCredit" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wOutsideCreditRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOverdueHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAlmostDueHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wActualOverdueAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wDayPassed" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wBookmarkTeam" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wOverdueAmtPc" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wOverdueOrderPc" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wLatestContactDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wLatestReminderDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wFirstFollowDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wFirstAppointmentDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wFirstSolutionExpDt" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wPenaltyHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIsFreezedAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeStoreAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeStoreAmtLineHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCreditExpDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wLastSettleDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wIOUCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wOverdueCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAppointmentCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wFailCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDisConnectCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wHoldCommCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wIsBlackList" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsBookmark" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsAttention" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsGroup" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsComing" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsAppointmentExpire" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsFollow" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsSolutionExpire" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsExprie" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wAppointmentStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wHasPlan" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wShowSubsidiary" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wShowType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wArrearageAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCreditControlAgentFollow" Method="GetCreditControlAgentFollow">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDeptRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetCreditControlAgentFollowResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDeptRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wDepartmentCode" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCreditControlAgentFollowDtl_ByAgentCodeIn" Method="GetCreditControlAgentFollowDtl_ByAgentCodeIn">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="GetCreditControlAgentFollowDtl_ByAgentCodeInResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentFollowRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(31)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetTeamMemberList_CreditControl" Method="GetTeamMemberList_CreditControl">
+    <Parameter Name="pTeamRid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetTeamMemberList_CreditControlResult">
+      <Column Name="RowID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTeamRID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wUsrRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUsrId" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wDept" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wADAccount" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

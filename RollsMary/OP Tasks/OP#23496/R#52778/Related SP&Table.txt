@@ -1,7 +1,9 @@
 ﻿1.[SUNERP].[spq].[GetCountUpdatedTelebetTranFundInRequest]
 2.[SUNERP].[spq].[GetTelebetTranFundInRequestCount]
 3.[SUNERP].[spa].[SetQueryNotificationLatestUpdateTime] 
-4.insert data into mQueryNotification
+4.[SUNERP].[spq].[GetTelebetTranFundInRequest]
+5.[SUNERP].[spq].[GetTelebetTranFundInRequestByRowID]
+6.insert data into mQueryNotification
 IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mQueryNotification WHERE wQueryName = 'TelebetTranFundInRequest')
 BEGIN
 	INSERT INTO dbo.mQueryNotification
@@ -29,6 +31,6 @@ BEGIN
 		SYSDATETIME(), -- wLastestUpdateTime - datetime2(7)
 		-1,             -- wLastRowID - bigint
 		'',            -- wNoticeID - varchar(100)
-		'AND m.TelbTranVer = 1 AND m.ActionType = ''FUND_IN'''             -- wExtraCondition - varchar(100)
+		'AND m.TelbTranVer IN (1,2) AND m.ActionType = ''FUND_IN_REQUEST'''             -- wExtraCondition - varchar(100)
 		)
 END

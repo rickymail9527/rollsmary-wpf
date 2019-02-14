@@ -143,20 +143,28 @@
                                                     Background="{TemplateBinding Background}"
                                                     BorderBrush="{TemplateBinding BorderBrush}"
                                                     BorderThickness="{TemplateBinding BorderThickness}">
-                                                    <Grid Margin="10,10,8,5">
-                                                        <TextBlock
-                                                            x:Name="CalendarDayText"
-                                                            Width="26"
-                                                            Height="26"
-                                                            Padding="0,4"
-                                                            FontSize="14"
-                                                            FontWeight="Bold"
-                                                            TextAlignment="Center"
-                                                            HorizontalAlignment="Left"
-                                                            VerticalAlignment="Top"
-                                                            Text="{Binding Date.Day, Mode=OneTime}" />
+                                                    <Grid Margin="8,8,8,5">
+                                                        <TextBlock>
+                                                            <TextBlock
+                                                                x:Name="CalendarDayText"
+                                                                Width="24"
+                                                                Height="24"
+                                                                Padding="0,3"
+                                                                FontSize="14"
+                                                                FontWeight="Bold"
+                                                                TextAlignment="Center"
+                                                                HorizontalAlignment="Left"
+                                                                VerticalAlignment="Top"
+                                                                Text="{Binding Date.Day, Mode=OneTime}" />
+                                                            <LineBreak />
+                                                            <TextBlock
+                                                                DockPanel.Dock="Top"
+                                                                Padding="4,0"
+                                                                FontSize="10"
+                                                                Text="{Binding ChineseDate, Mode=OneTime}" />
+                                                        </TextBlock>
                                                         <DockPanel x:Name="PART_ScheduleJob" DataContext="{Binding Schedule, Mode=OneWay}">
-                                                            <Grid DockPanel.Dock="Top" Height="26">
+                                                            <Grid DockPanel.Dock="Top" Height="36">
                                                                 <Grid.ColumnDefinitions>
                                                                     <ColumnDefinition Width="26" />
                                                                     <ColumnDefinition Width="*" />
@@ -177,7 +185,7 @@
                                                                 <ToggleButton
                                                                     Grid.Column="1"
                                                                     Margin="3,0"
-                                                                    Padding="2"
+                                                                    Padding="2,2,2,4"
                                                                     FontSize="12"
                                                                     Foreground="White"
                                                                     VerticalAlignment="Center"
@@ -239,8 +247,7 @@
                                                                 Grid.ColumnSpan="4"
                                                                 Rows="1"
                                                                 Columns="3"
-                                                                Margin="0,4"
-                                                                HorizontalAlignment="Center"
+                                                                Margin="0,2"
                                                                 VerticalAlignment="Center">
                                                                 <Label
                                                                     Tag="{Binding RoomAllotmentAmt, Mode=OneWay}"
@@ -324,7 +331,7 @@
                                                             <Setter.Value>
                                                                 <VisualBrush>
                                                                     <VisualBrush.Visual>
-                                                                        <Ellipse Width="26" Height="26" Fill="#FF17B4A9" />
+                                                                        <Ellipse Width="24" Height="24" Fill="#FF17B4A9" />
                                                                     </VisualBrush.Visual>
                                                                 </VisualBrush>
                                                             </Setter.Value>

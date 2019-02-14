@@ -8,13 +8,13 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using System.Threading.Tasks;
-using System.Collections.Generic;
 
 namespace RollsMary.Base.ViewModel {
 

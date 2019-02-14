@@ -209,6 +209,7 @@
     <Compile Include="Extend\GetSMSHeliBookingResult.cs" />
     <Compile Include="Extend\GetSMSAirTicketBookingResult.cs" />
     <Compile Include="Extend\GetSMSChipResult.cs" />
+    <Compile Include="Extend\GetTelbCustomer_ByRowIDResult.cs" />
     <Compile Include="Helper\ApiUtil.cs" />
     <Compile Include="Helper\Enum.cs" />
     <Compile Include="Helper\LogUtil.cs" />

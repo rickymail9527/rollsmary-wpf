@@ -58,6 +58,7 @@
                         <Button Command="{Binding PrintQRCodeCommand}" Content="{Binding printQR}" Width="60" Margin="5,0,0,0" Style="{StaticResource ButtonStyle_Global}" Padding="0" MinHeight="23" 
                              Visibility="{Binding PrintQRCode,Converter={StaticResource BoolToVisibilityConverter}}"/>
                     </StackPanel>
+                    <TextBlock Text="{x:Static lang:Lang.txtApproveRolling}" Visibility="{Binding IsApproveRolling, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="110,10,0,0"/>
                     <StackPanel Visibility="{Binding IsNationVMVisibility}">
                         <uc:UcNationView DataContext="{Binding UcNationVM}"/>
                         <StackPanel Margin="0,0,0,5" Orientation="Horizontal">

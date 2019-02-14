@@ -380,6 +380,56 @@ namespace RollsMary.WebAPI.SCM.Controllers.V3 {
         }
         #endregion
 
+        #region 電投/好E投實時下水監察訊息
+        [ActionName("telebetMonitoringSms")]
+        [HttpPost]
+        public IHttpActionResult TelebetMonitoringSMS([FromBody] TelebetMonitoringSMSRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.TelebetMonitoringSMS(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 營運電投轉枱追蹤訊息
+        [ActionName("opTelebetMonitoringSms")]
+        [HttpPost]
+        public IHttpActionResult OpTelebetMonitoringSMS([FromBody] OpTelebetMonitoringSMSRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.OpTelebetMonitoringSMS(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 第一口電投訊息(E城)
+        [ActionName("startTeleBettingSms")]
+        [HttpPost]
+        public IHttpActionResult StartTeleBettingSMS([FromBody] StartTeleBettingSMSRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.StartTeleBettingSMS(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 重發密碼（代理戶口/電投戶口）（E城)
+        [ActionName("resendPassword")]
+        [HttpPost]
+        public IHttpActionResult ResendPassword([FromBody] ResendPasswordRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.ResendPassword(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 代理登入密碼（代理戶口）（E城）
+        [ActionName("resetPassword")]
+        [HttpPost]
+        public IHttpActionResult ResetPassword([FromBody] ResetPasswordRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.ResetPassword(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
 
         /// <summary>
         /// Provide action code plain text and get User RowId, return 0 if action code incorrect.
