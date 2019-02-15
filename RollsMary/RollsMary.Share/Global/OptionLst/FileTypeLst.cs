@@ -15,10 +15,10 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = FileType.ID.ToString(), Title = Lang.wIDType_ID });
             __lst.Add(new Option() { Key = FileType.PASSPORT.ToString(), Title = Lang.wIDType_Passport });
             __lst.Add(new Option() { Key = FileType.PHOTO.ToString(), Title = Lang.wPhoto });
-            __lst.Add(new Option() { Key = FileType.WeChat.ToString(), Title = Lang.txtWeChatQR });
+            // __lst.Add(new Option() { Key = FileType.WeChat.ToString(), Title = Lang.txtWeChatQR });
             __lst.Add(new Option() { Key = FileType.SIGNATURE.ToString(), Title = Lang.txtSignature });
             __lst.Add(new Option() { Key = FileType.OTHER.ToString(), Title = Lang.txtOther });
-            __lst.Add(new Option() { Key = FileType.RECORD.ToString(), Title = Lang.txtRecord });
+            // __lst.Add(new Option() { Key = FileType.RECORD.ToString(), Title = Lang.txtRecord });
 
             __clstAll.Add(new Option() { Key = "", Title = Lang.txtAll });
             __clstAll.AddRange(__lst);

@@ -1610,7 +1610,7 @@ namespace RollsMary.Agent.ViewModel {
         public ObservableCollection<GetDocumentByRefRidResult> AgentDocList {
             get {
                 ObservableCollection<GetDocumentByRefRidResult> _lst;
-                _lst = new ObservableCollection<GetDocumentByRefRidResult>(__agentDocList.Where(e => (String.IsNullOrEmpty(FilterDocRemark) || e.wDesc.ToLower().Contains(FilterDocRemark.ToLower())) && (String.IsNullOrEmpty(FilterDocFileType)) || e.wType == FilterDocFileType));
+                _lst = new ObservableCollection<GetDocumentByRefRidResult>(__agentDocList.Where(e => (String.IsNullOrEmpty(FilterDocRemark) || (e.wDesc != null && e.wDesc.ToLower().Contains(FilterDocRemark.ToLower()))) && (String.IsNullOrEmpty(FilterDocFileType) || e.wType == FilterDocFileType)));
                 return _lst;
             }
             private set {

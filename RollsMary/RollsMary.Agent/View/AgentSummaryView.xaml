@@ -4051,8 +4051,8 @@
                                                         Text="( "
                                                         Visibility="{Binding CI_FOREIGN.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
                                                     <!--<TextBlock Text="{Binding CI_FOREIGN.wIOUExpired_loan_p, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                        							Visibility="{Binding CI_FOREIGN.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
-                        							Foreground="{StaticResource Brush_AgentSummary_3_Text}" />-->
+                                                    Visibility="{Binding CI_FOREIGN.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                                                    Foreground="{StaticResource Brush_AgentSummary_3_Text}" />-->
                                                     <TextBlock
                                                         Foreground="{StaticResource Brush_AgentSummary_3_Text}"
                                                         Style="{StaticResource TextStyle_Path}"
@@ -4146,8 +4146,8 @@
                                                         Text="( "
                                                         Visibility="{Binding CI_OPERATE.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
                                                     <!--<TextBlock Text="{Binding CI_OPERATE.wIOUExpired_loan_p, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                        							Visibility="{Binding CI_OPERATE.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
-                        							Foreground="{StaticResource Brush_AgentSummary_3_Text}" />-->
+                                                    Visibility="{Binding CI_OPERATE.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                                                    Foreground="{StaticResource Brush_AgentSummary_3_Text}" />-->
                                                     <TextBlock
                                                         Foreground="{StaticResource Brush_AgentSummary_3_Text}"
                                                         Style="{StaticResource TextStyle_Path}"
@@ -4363,8 +4363,8 @@
                                                         Text="( "
                                                         Visibility="{Binding CI_FOREIGN.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
                                                     <!--<TextBlock Text="{Binding CI_FOREIGN.wIOU_loan_p, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                        							Visibility="{Binding CI_FOREIGN.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
-                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                                    Visibility="{Binding CI_FOREIGN.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                                                    Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
                                                     <TextBlock
                                                         Foreground="{StaticResource Brush_AgentSummary_4_Text}"
                                                         Style="{StaticResource TextStyle_Path}"
@@ -4410,9 +4410,9 @@
                                                         Text="( "
                                                         Visibility="{Binding CI_FOREIGN.wVis_IOU_Store_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
 
-                                                    <!--<TextBlock Text="{Binding CI_FOREIGN.wIOU_Store_p, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"                        							
+                                                    <!--<TextBlock Text="{Binding CI_FOREIGN.wIOU_Store_p, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                     Visibility="{Binding CI_FOREIGN.wVis_IOU_Store_p, Converter={StaticResource YesNoToVisibilityConverter}}"
-                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                                    Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
                                                     <TextBlock
                                                         Foreground="{StaticResource Brush_AgentSummary_4_Text}"
                                                         Style="{StaticResource TextStyle_Path}"
@@ -4458,8 +4458,8 @@
                                                         Visibility="{Binding CI_FOREIGN.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
 
                                                     <!--<TextBlock Text="{Binding CI_FOREIGN.wIOU_NSettle_p, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                        							Visibility="{Binding CI_FOREIGN.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}"
-                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                                    Visibility="{Binding CI_FOREIGN.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                                                    Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
                                                     <TextBlock
                                                         Foreground="{StaticResource Brush_AgentSummary_4_Text}"
                                                         Style="{StaticResource TextStyle_Path}"
@@ -4555,8 +4555,8 @@
                                                         Visibility="{Binding CI_OPERATE.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
 
                                                     <!--<TextBlock Text="{Binding CI_OPERATE.wIOU_loan_p, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                        							Visibility="{Binding CI_OPERATE.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
-                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                                    Visibility="{Binding CI_OPERATE.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                                                    Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
 
                                                     <TextBlock
                                                         Foreground="{StaticResource Brush_AgentSummary_4_Text}"
@@ -4606,8 +4606,8 @@
                                                         Visibility="{Binding CI_OPERATE.wVis_IOU_Store_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
 
                                                     <!--<TextBlock Text="{Binding CI_OPERATE.wIOU_Store_p, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                        							Visibility="{Binding CI_OPERATE.wVis_IOU_Store_p, Converter={StaticResource YesNoToVisibilityConverter}}"
-                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                                    Visibility="{Binding CI_OPERATE.wVis_IOU_Store_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                                                    Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
 
                                                     <TextBlock
                                                         Foreground="{StaticResource Brush_AgentSummary_4_Text}"
@@ -4656,8 +4656,8 @@
                                                         Visibility="{Binding CI_OPERATE.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
 
                                                     <!-- <TextBlock Text="{Binding CI_OPERATE.wIOU_NSettle_p, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                        							Visibility="{Binding CI_OPERATE.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}"
-                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                                    Visibility="{Binding CI_OPERATE.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                                                    Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
 
                                                     <TextBlock
                                                         Foreground="{StaticResource Brush_AgentSummary_4_Text}"
@@ -6021,6 +6021,8 @@
                                 Grid.ColumnSpan="2"
                                 b:GridViewSort.DataSort="True"
                                 ItemsSource="{Binding AgentDocList}"
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                ScrollViewer.VerticalScrollBarVisibility="Visible"
                                 SelectedItem="{Binding SelectedAgentDoc, Mode=TwoWay}"
                                 SelectionMode="Single">
                                 <b:ListViewEx.View>
@@ -6052,7 +6054,11 @@
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
                                         <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:FileTypeLst.Options}}" Header="{x:Static lang:Lang.global_txtTypeCode}" />
-                                        <GridViewColumn Width="200" Header="{x:Static lang:Lang.wRemark}">
+                                        <GridViewColumn
+                                            Width="200"
+                                            b:GridViewSort.PropertyName="wDesc"
+                                            Header="{x:Static lang:Lang.wRemark}">
+
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <TextBlock Text="{Binding wDesc}" TextWrapping="Wrap" />
