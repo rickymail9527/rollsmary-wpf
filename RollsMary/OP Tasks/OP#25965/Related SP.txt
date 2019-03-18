@@ -1,0 +1,38 @@
+﻿[SUNERP].[spq].[GetRptTelebetRolling]
+[SUNERP].[spq].[GetRptTelebetRollingSumByCage]
+[SUNERP].[spq].[GetRptTelebet]
+[SUNERP].[spq].GetRptTelebetDailyInfo
+[SUNERP].[spq].GetRptTelebeWalletTran
+[SUNERP].[spq].GetRtpTelebetTranTransferFund
+
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mfunction WHERE wFunctionCd = 'RETELEBTSCMV3RPT')
+BEGIN
+    INSERT dbo.mfunction (wFunctionCd,wParentCd,wNamespace,wActionType,wStatus,wDllName,wSort,wChkStaffCard,wChkActionCode,wChkAuthStaffCard,wChkAuthActionCode,wChkIVR,wIsKeepLog,wReqAgentLock,wDesc)  
+    SELECT 'RETELEBTSCMV3RPT','SCMV3RPT','RollsMary.Report.View.ReportSummaryView','EXPORT','A','RollsMary.Report.dll',4,'Y','N','N','N','N','Y','N','' UNION ALL
+    SELECT 'RETELEBTSCMV3RPT','SCMV3RPT','RollsMary.Report.View.ReportSummaryView','REPORT','A','RollsMary.Report.dll',4,'N','N','N','N','N','Y','N','' UNION ALL
+    SELECT 'RETELEBETROLLINGSUMSCMV3RPT','SCMV3RPT','RollsMary.Report.View.ReportSummaryView','EXPORT','A','RollsMary.Report.dll',5,'Y','N','N','N','N','Y','N','' UNION ALL
+    SELECT 'RETELEBETROLLINGSUMSCMV3RPT','SCMV3RPT','RollsMary.Report.View.ReportSummaryView','REPORT','A','RollsMary.Report.dll',5,'N','N','N','N','N','Y','N',''
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mParam WHERE wFunctionCd = 'RETELEBTSCMV3RPT')
+BEGIN
+	INSERT dbo.mParam (wFunctionCd,wParamName,wLabelName,wParamType,wDesc,wSourceType,wSource,wInputValidation,wIsNull,wInternalRemark,wHasAllOption,wSort)  
+	SELECT 'RETELEBTSCMV3RPT','pAgentCodeIn={0}&pAgentCode{1}','txtAgentCode','UC_AGENT','',NULL,NULL,NULL,'Y',N'戶口','N',1 UNION ALL
+	SELECT 'RETELEBTSCMV3RPT','pFDate={0}&pTDate={1}','wDate','UC_DATE_PT','',NULL,NULL,NULL,'N',N'日期範圍','N',2 UNION ALL
+	SELECT 'RETELEBTSCMV3RPT','pTelbTranVer={0}','txtTelbTranVer','LISTBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.TelbTranVerOptLst',NULL,'N',N'電投方式','N',3 UNION ALL
+	SELECT 'RETELEBTSCMV3RPT','pAlreadyExit={0}','txtStatus','LISTBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.EasyBetStatusOptLst',NULL,'N',N'結算狀態','N',4 UNION ALL
+	SELECT 'RETELEBTSCMV3RPT','pIsSystran={0}','global_txtIsSystemProcess','CHECKBOX','',NULL,NULL,NULL,'N',N'系統操作','N',5  UNION ALL
+
+        SELECT 'RETELEBETROLLINGSUMSCMV3RPT','pAgentCodeIn={0}&pAgentCode{1}','txtAgentCode','UC_AGENT','',NULL,NULL,NULL,'Y',N'戶口','N',1 UNION ALL
+	SELECT 'RETELEBETROLLINGSUMSCMV3RPT','pYearMth={0}','wYearMth','UC_DATE','',NULL,NULL,NULL,'N',N'週期','N',2  UNION ALL
+	SELECT 'RETELEBETROLLINGSUMSCMV3RPT','pTelbTranVer={0}','txtTelbTranVer','LISTBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.TelbTranVerOptLst',NULL,'N',N'電投方式','N',3 
+END
+
+UPDATE dbo.mParam SET wLabelName = 'txtTelbTranVer',wParamType = 'LISTBOX',wInternalRemark = N'電投方式' WHERE wFunctionCd = 'RETELEBTDAILYRPTSCMV3' AND wSort = 2
+IF NOT EXISTS(SELECT 1 FROM dbo.mParam WHERE wFunctionCd = 'TELEBWALLETTRAN_SCMV3_RPT' AND wLabelName = 'txtTelbTranVer')
+BEGIN
+	INSERT dbo.mParam (wFunctionCd,wParamName,wLabelName,wParamType,wDesc,wSourceType,wSource,wInputValidation,wIsNull,wInternalRemark,wHasAllOption,wSort)  
+	SELECT 'TELEBWALLETTRAN_SCMV3_RPT','pTelbTranVer={0}','txtTelbTranVer','LISTBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.TelbTranVerOptLst',NULL,'N',N'電投方式','N',4 UNION ALL
+	SELECT 'TELEBETTRANTRANSFERFUND_SCMV3_RPT','pTelbTranVer={0}','txtTelbTranVer','LISTBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.TelbTranVerOptLst',NULL,'N',N'電投方式','N',2 
+END

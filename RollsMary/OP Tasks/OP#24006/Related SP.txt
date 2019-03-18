@@ -1,0 +1,12 @@
+﻿1.[RollsMary_Operate].[apiSet].[OPDB_SetOpTeleBetMonitoringTableInfo]
+2.[RollsMary_Operate].[apiGet].[OPDB_GetValue_GetOpTeleBetMonitoringSMS]
+3.[RollsMary_Operate].[spa].[SetProcessOperateTableHisSMS]
+4.[RollsMary].[spa].[SetProcessOpTeleBetMonitoringSMS]
+5.[RollsMary].[spa].[SetQueProcs]
+6.[RollsMary].[spa].[GenOpTeleBetMonitoringSMS]
+7.[RollsMary].[telb].[SCM_OpTeleBetMonitoringSMS]
+8.update sms template data
+
+UPDATE dbo.mSMSLexL2
+SET wPreCondition = 'opstatus.wIsOpsMan == "Y"&&!string.IsNullOrEmpty(opstatus.wTableName)',wIfCondition = 'opstatus.wSeatID == null || opstatus.wSeatID <= 0',wIfTrueTemplateValue = '\r\n<wtxtSeatID>: -'
+WHERE wTemplateName = 'w2SeatID' AND wTemplateType LIKE N'%SMS_OPERATE_RM%'
