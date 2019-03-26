@@ -1,0 +1,27 @@
+﻿1.[SUNERP].[spq].[GetTelebetTranLst]
+2.[SUNERP].[spq].[GetTelebetTranDtlLst_ByAdmissionID]
+3.insert data into RollsMary.dbo.mFunction
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mFunction WHERE wFunctionCd = 'SCMV3TELBTRANLST')
+BEGIN
+	INSERT INTO RollsMary.dbo.mFunction ( wFunctionCd,
+							wParentCd,
+							wNamespace,
+							wActionType,
+							wStatus,
+							wDllName,
+							wSort,
+							wChkStaffCard,
+							wChkActionCode,
+							wChkAuthStaffCard,
+							wChkAuthActionCode,
+							wChkIVR,
+							wIsKeepLog,
+							wReqAgentLock,
+							wDesc )
+	VALUES
+	( 'SCMV3TELBTRANLST', 'TELEBET_ROOT', 'RollsMary.TeleBet.View.SCMv3TelbTranLstView', 'EDIT', 'A', 'RollsMary.TeleBet.dll', 8, 'N', 'N', 'N', 'N', 'N', 'N', 'N', N'電投記錄管理V3' ),
+	( 'SCMV3TELBTRANLST', 'TELEBET_ROOT', 'RollsMary.TeleBet.View.SCMv3TelbTranLstView', 'MENU', 'A', 'RollsMary.TeleBet.dll', 8, 'N', 'N', 'N', 'N', 'N', 'N', 'N', N'電投記錄管理V3' ),
+	( 'SCMV3TELBTRANLST', 'TELEBET_ROOT', 'RollsMary.TeleBet.View.SCMv3TelbTranLstView', 'RESET', 'A', 'RollsMary.TeleBet.dll', 8, 'N', 'N', 'N', 'N', 'N', 'N', 'N', N'電投記錄管理V3' ),
+	( 'SCMV3TELBTRANLST', 'TELEBET_ROOT', 'RollsMary.TeleBet.View.SCMv3TelbTranLstView', 'SEARCH', 'A', 'RollsMary.TeleBet.dll', 8, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', N'電投記錄管理V3' )
+
+END	

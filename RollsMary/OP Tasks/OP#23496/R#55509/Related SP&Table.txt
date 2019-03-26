@@ -1,0 +1,3 @@
+﻿1.[SUNERP].[spa].[SetProcessTelebetCustWinLossTran]
+2.[SUNERP].[spa].[SetProcessTeleBetApprovalFundInComplete] 
+3.[SUNERP].[apiSet].[SCM_ActionTelebetExit]
