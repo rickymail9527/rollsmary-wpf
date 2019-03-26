@@ -1,0 +1,628 @@
+﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel;
+using RollsMary.Rolling.RollingService;
+using RollsMary.Rolling.Service;
+using RollsMary.Rolling.View;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Windows.Controls;
+using System.Windows.Input;
+
+namespace RollsMary.Rolling.ViewModel {
+    public class PitRequestLstViewModel : RollsMary.Base.ViewModel.ViewModelBase {
+
+        public override void Cleanup() {
+            base.Cleanup();
+
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RollTranMgmLstViewModel>(TypeKey);
+        }
+
+        private RollingRepository _repository = new RollingRepository();
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = ViewModelCode.PITREQUESTLST;
+            //@@ModuleTitle = Lang.txtRollTranMgmLst;
+
+            this.TitleName = Lang.typePITREQUESTLST_Core;
+            base.Set_ViewModel();
+        }
+
+        private SearchPanelViewModel _spvm;
+        public SearchPanelViewModel SearchPanelVM {
+            get {
+                if (_spvm == null) {
+                    _spvm = new SearchPanelViewModel(this.FunctionCd);
+                    _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
+
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.Company,
+                        pSeq = 1,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pCompIsShowCurrCode = false,
+                        pCompIsShowLocation = false,
+                        pCompIsShowAllCompany = true,
+                        pCompIsShowBPlayCompany = false
+                    });
+
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.AgentCode,
+                        pSeq = 2,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel
+                    });
+
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.Text1,
+                        pSeq = 3,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pText_Text = Lang.txtTicketNumber
+                    });
+
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.DateTimePeriod,
+                        pSeq = 4,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pDatePeriod_txtDatePeriod = Lang.wDate
+                    });
+
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.UcList1,
+                        pSeq = 5,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ShowType = UcListShowType.ListBox,
+                        pUcList_ItemList = Share.Global.OptionLst.Pit.RequestStatusLst.Options,
+                        pUcList_ItemListName = Lang.global_txtStatus,
+                        pUcList_SelectionMode = SelectionMode.Multiple
+                    });
+
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.Text2,
+                        pSeq = 6,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pText_Text = Lang.global_txtRefNo
+                    });
+
+                }
+
+                _spvm.UcDateTimePeriodVM.IsShowDateShift = _spvm.UcDateTimePeriodVM.IsShowTime = false;
+                _spvm.UcDateTimePeriodVM.wFmDate = _spvm.UcDateTimePeriodVM.wToDate = null;
+                _spvm.UcCompanyVM.wCompNo = LoginInfo.wCompNo;
+                _spvm.UcCompanyVM.wCageCodeIn = LoginInfo.wCageCodeIn;
+                _spvm.UcCompanyVM.wIsEnabled = false;
+                return _spvm;
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        private void OnPropertyChanged(string propertyName) {
+            PropertyChangedEventHandler changed = PropertyChanged;
+            if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        private RelayCommand<object> __ShowSubRequestDtlCommand;
+        public RelayCommand<object> ShowSubRequestDtlCommand {
+            get {
+                if (__ShowSubRequestDtlCommand == null) {
+                    __ShowSubRequestDtlCommand = new RelayCommand<object>((param) => OnShowSubRequestDtl(param));
+                }
+                return __ShowSubRequestDtlCommand;
+            }
+        }
+
+        private RelayCommand<object> __ShowTabRequestDtlCommand;
+        public RelayCommand<object> ShowTabRequestDtlCommand {
+            get {
+                if (__ShowTabRequestDtlCommand == null) {
+                    __ShowTabRequestDtlCommand = new RelayCommand<object>((param) => OnShowTabRequestDtl(param));
+                }
+                return __ShowTabRequestDtlCommand;
+            }
+        }
+
+        private RelayCommand<string> __Base_PopPageCommand;
+        public RelayCommand<string> Base_PopPageCommand {
+            get {
+                if (__Base_PopPageCommand == null) {
+                    __Base_PopPageCommand = new RelayCommand<string>((param) => CreatePopup_AgentSummary(param));
+                }
+                return __Base_PopPageCommand;
+            }
+        }
+
+        private RelayCommand<object> __ProgressCommand;
+        public RelayCommand<object> ProgressCommand {
+            get {
+                if (__ProgressCommand == null) {
+                    __ProgressCommand = new RelayCommand<object>((param) => OnProgress(param));
+                }
+                return __ProgressCommand;
+            }
+        }
+
+        private RelayCommand<object> __RemarkCommand;
+        public RelayCommand<object> RemarkCommand {
+            get {
+                if (__RemarkCommand == null) {
+                    __RemarkCommand = new RelayCommand<object>((param) => OnRemark(param));
+                }
+                return __RemarkCommand;
+            }
+        }
+
+        private RelayCommand<object> __RejectCommand;
+        public RelayCommand<object> RejectCommand {
+            get {
+                if (__RejectCommand == null) {
+                    __RejectCommand = new RelayCommand<object>((param) => OnReject(param));
+                }
+                return __RejectCommand;
+            }
+        }
+
+        private RelayCommand<object> __ActionCommand;
+        public RelayCommand<object> ActionCommand {
+            get {
+                if (__ActionCommand == null) {
+                    __ActionCommand = new RelayCommand<object>((param) => OnAction(param));
+                }
+                return __ActionCommand;
+            }
+        }
+
+        private List<GetPitRequestListResult> _GetPitRequestLst;
+        public List<GetPitRequestListResult> GetPitRequestLst {
+            get { return _GetPitRequestLst; }
+            set {
+                _GetPitRequestLst = value;
+                OnPropertyChanged("GetPitRequestLst");
+            }
+        }
+
+        private List<PitListItem> __PitItemLst;
+        public List<PitListItem> PitItemLst {
+            get { return __PitItemLst; }
+            set {
+                Set(() => PitItemLst, ref __PitItemLst, value);
+            }
+        }
+
+        public override void Preload() {
+            Set_CommandEnable(CommandLst.SaveCommand, false);
+            Run_Base_Command(CommandLst.SearchCommand);
+
+            base.Preload();
+        }
+
+        #region ICommand
+        public override void Run_ResetCommand() {
+            _spvm.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
+            base.Run_ResetCommand();
+        }
+
+        public override bool Before_SearchCommand() {
+            SearchStr = _spvm.GetSearchStr();
+            __PageAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn;
+
+            return base.Before_SearchCommand();
+        }
+
+        public void LoadData() {
+            LoadRequest();
+        }
+
+        public override void Run_SearchCommand() {
+            LoadData();
+
+            base.Run_SearchCommand();
+        }
+        public override void Run_AddCommand() {
+            base.Run_AddCommand();
+        }
+
+        private ICommand _refGrid;
+        public ICommand refGrid {
+            get {
+                if (_refGrid == null) {
+                    _refGrid = new RelayCommand<GetRollTranForUpdateByCageResult>((param) => RefData(param));
+                }
+                return _refGrid;
+            }
+        }
+        #endregion
+
+        #region Function
+        private async void LoadRequest() {
+            IsBusy = true;
+            try {
+                string _pStatus = string.Join(",", _spvm.UcList1VM.ItemList.Where(q => q.IsSelected == true).Select(s => s.Key.ToString()).ToArray());
+
+                GetPitRequestListRt _rt = new GetPitRequestListRt() {
+                    pCompNo = LoginInfo.wCompNo,
+                    pCageCodeIn = LoginInfo.wCageCodeIn,
+                    pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn ?? "",
+                    pTicketNumber = _spvm.wText1,
+                    pStartDT = _spvm.UcDateTimePeriodVM.wFmDateTime,
+                    pEndDT = _spvm.UcDateTimePeriodVM.wToDateTime,
+                    pRecStatus = _pStatus,
+                    pReferNo = _spvm.wText2
+                };
+
+                GetPitRequestListRp _rp = await _repository.GetPitRequestList(_rt);
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst == null || _rp.wRecordCount == 0) {
+                        GetPitRequestLst = new List<GetPitRequestListResult>();
+                    } else {
+                        GetPitRequestLst = _rp.wLst.ToList();
+
+
+                        var _ticketQuery = from item in GetPitRequestLst
+                                           group item by new {
+                                               item.TicketNumber,
+                                               item.AgentCodeIn,
+                                               item.AgentCode,
+                                               item.AgentCodeInDisplay,
+                                               item.AgentCName,
+                                               item.ReferTable,
+                                               item.ReferRID,
+                                               item.CustType,
+                                               item.CustReferRID,
+                                               item.CustName,
+                                               item.CustTel,
+                                               item.TicketRecStatus,
+                                               item.FollowByStaffName,
+                                               item.IsIVR
+                                           } into x
+                                           select new PitTicketItemModel {
+                                               TicketNumber = x.Key.TicketNumber,
+                                               AgentCodeIn = x.Key.AgentCodeIn,
+                                               AgentCode = x.Key.AgentCode,
+                                               AgentCodeInDisplay = x.Key.AgentCodeInDisplay,
+                                               AgentCName = x.Key.AgentCName,
+                                               ReferTable = x.Key.ReferTable,
+                                               ReferRID = x.Key.ReferRID ?? 0,
+                                               CustType = x.Key.CustType,
+                                               CustReferRID = x.Key.CustReferRID ?? 0,
+                                               CustName = x.Key.CustName,
+                                               CustTel = x.Key.CustTel,
+                                               TicketRecStatus = x.Key.TicketRecStatus ?? 'W',
+                                               FollowByStaffName = x.Key.FollowByStaffName,
+                                               IsIVR = x.Key.IsIVR ?? 'N'
+                                           };
+
+                        List<PitListItem> _lst = new List<PitListItem>();
+                        List<PitTicketItemModel> _ticketLst = new List<PitTicketItemModel>();
+
+                        foreach (PitTicketItemModel item in _ticketQuery) {
+                            var _ticketItem = GetPitRequestLst.Where(x => x.TicketNumber == item.TicketNumber).ToList();
+                            item.GetPitRequestLst = _ticketItem.ToList();
+                            item.IsShowRequestDtl = false;
+
+                            _ticketLst.Add(item);
+                        }
+
+                        _lst.Add(new PitListItem {
+                            GetPitTicketLst = _ticketLst
+                        });
+
+                        this.PitItemLst = _lst;
+
+                        if (_spvm != null) {
+                            _spvm.ShowShortSearchPanel();
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+
+
+        private string ShowNumberInString(decimal num) {
+            return (num % 10000 == 0) ? Convert.ToInt32(Func.GetValueByBase((decimal)num)).ToString().PadLeft(8) + Lang.global_txtTenk :
+                    (Func.GetValueByBase((decimal)num) != 0) ? string.Format("{0:F4}", (Convert.ToDouble(num) / 10000.0)).ToString().TrimEnd('0').PadLeft(8) + Lang.global_txtTenk : string.Empty;
+
+        }
+
+
+        private void RefData(GetRollTranForUpdateByCageResult pRecord) {
+            CreatePopup(typeof(RollingEditRefNoView), "RollingEditRefNoView", new RollingTranModel() {
+                wAgentCodeIn = pRecord.wAgentCodeIn,
+                wTranNo = pRecord.wTranNo,
+                wAgentCardCodeDisplay = pRecord.wAgentCardCodeDisplay,
+                wAgentCode = pRecord.wAgentCode,
+                wCardCode = pRecord.wCardCode,
+                wOperateRefNo = pRecord.wRefNoOperate,
+                wForeignRefNo = pRecord.wRefNoForeign,
+                wBPlayRefNo = pRecord.wRefNoBPlay,
+
+                wCanEditTableCheckOut = true,
+                wRollingKey = pRecord.wRollingKey ?? 0,
+                wTableCheckOutAmt = pRecord.wTableCheckOutAmt ?? 0,
+                wTips = pRecord.wTips ?? 0,
+                wWinLoss = pRecord.wWinLoss ?? 0,
+
+
+            }, true);
+        }
+
+        public override void Run_SaveCommand() {
+
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            // Core View
+            SetPitRequestCageActionRt _rt = (SetPitRequestCageActionRt)pParam.bData;
+            _rt.pUpdBy = base.UpdateUserRid ?? 0;
+            Save_Data(_rt);
+        }
+
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            if (pFunctionCd == "POPUPPITREQUESTREMARK" && pRtnType == PopupResultType.Success) {
+                LoadData();
+            } else if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString() && pRtnType == PopupResultType.Success) {
+                LoadData();
+            }
+            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
+        }
+
+        private void OnShowTabRequestDtl(object pData) {
+            ((PitListItem)pData).IsShowTabRequestDtl = ((PitListItem)pData).IsShowTabRequestDtl != true ? true : false;
+
+            (from p in ((PitListItem)pData).GetPitTicketLst select p).ToList()
+                                                                           .ForEach(
+                                                                                     x => {
+                                                                                         x.IsShowRequestDtl = ((PitListItem)pData).IsShowTabRequestDtl;
+                                                                                     });
+        }
+
+        private void OnShowSubRequestDtl(object pData) {
+            ((PitTicketItemModel)pData).IsShowRequestDtl = ((PitTicketItemModel)pData).IsShowRequestDtl != true ? true : false;
+        }
+
+        private void OnProgress(object pData) {
+            if (pData != null) {
+                SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
+
+                _rt.pCompNo = LoginInfo.wCompNo;
+                _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
+                _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
+                _rt.pAction = "I";
+                _rt.pSettleUUID = "";
+                _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
+
+                Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                    bActionType = ActionType.UPDATE,
+                    bData = _rt
+                });
+            }
+        }
+
+        private void OnRemark(object pData) {
+            if (pData != null) {
+                SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
+
+                _rt.pCompNo = LoginInfo.wCompNo;
+                _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
+                _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
+                _rt.pAction = (((GetPitRequestListResult)pData).RecStatus ?? 'W').ToString();
+                _rt.pSettleUUID = ((GetPitRequestListResult)pData).SettleUUID;
+                _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
+
+                CreatePopup(typeof(View.Popup.PopupRequestRemarkView), ViewModelCode.POPUPPITREQUESTREMARK, new ModelBase() { bData = _rt }, true, ActionType.SAVE);
+            }
+        }
+
+        private void OnReject(object pData) {
+            if (pData != null) {
+                SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
+
+                _rt.pCompNo = LoginInfo.wCompNo;
+                _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
+                _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
+                _rt.pAction = "R";
+                _rt.pSettleUUID = "";
+                _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
+
+                CreatePopup(typeof(View.Popup.PopupRequestRemarkView), ViewModelCode.POPUPPITREQUESTREMARK, new ModelBase() { bData = _rt }, true, ActionType.SAVE);
+            }
+        }
+
+        private void OnAction(object pData) {
+            if (pData != null) {
+                SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
+                GetPitRequestListResult _pitReqData = new GetPitRequestListResult();
+
+                _pitReqData = (GetPitRequestListResult)pData;
+
+                switch (_pitReqData.TranType) {
+                    case "DEPOSIT":
+                    case "WITHDRAWAL":
+                    case "TRANSFER":
+                        // Call 綜合理財
+                        Call_FinancialCentre(_pitReqData);
+                        break;
+
+                    case "ADDCAPITAL":
+                        if (_pitReqData.CashFlow == "CHIPI") {
+                            Call_CounterRolling(_pitReqData.RowID ?? 0, _pitReqData.RollTranNo ?? "", _pitReqData.Amt ?? 0);
+                        } else {
+                            Call_RollingCentre(_pitReqData.RowID ?? 0);
+                        }
+                        break;
+                    case "CHECKIN":
+                        // Call 一條龍
+                        Call_RollingCentre(_pitReqData.RowID ?? 0);
+                        break;
+
+                    case "PAYCOMM":
+                        _rt.pCompNo = LoginInfo.wCompNo;
+                        _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
+                        _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
+                        _rt.pAction = "C";
+                        _rt.pSettleUUID = "";
+                        _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
+
+                        Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                            bActionType = ActionType.UPDATE,
+                            bData = _rt
+                        });
+                        break;
+                }
+            }
+        }
+
+        private async void Save_Data(SetPitRequestCageActionRt pRt) {
+            string _rtn = await _repository.SetPitRequestCageAction(pRt);
+            if (_rtn == "OK") {
+                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                LoadData();
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rtn);
+            }
+        }
+
+        private void Call_FinancialCentre(GetPitRequestListResult pitReqData) {
+
+            if (!string.IsNullOrEmpty(pitReqData.AgentCodeIn)) {
+                CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
+                    bAgentCodeIn = pitReqData.AgentCodeIn,
+                    pDisplayType = FinancialDisplayType.REQUEST,
+                    RequestDtl = new RequestModel() {
+                        TranType = pitReqData.TranType,
+                        CashFlow = pitReqData.CashFlow,
+                        Action = pitReqData.RequestAction,
+                        ToAgentCodeIn = pitReqData.ToAgentCodeIn,
+                        CurrCode = pitReqData.CurrCode,
+                        HaveIVR = pitReqData.IsIVR ?? 'N',
+                    },
+                    wCurrCode = pitReqData.CurrCode,
+                    RequestRID = pitReqData.RowID ?? 0,
+                    bFunctionCd = FunctionCd,
+                    bFlowCd = FunctionCd,
+                    wAmount = pitReqData.Amt ?? 0,
+                }, true, ActionType.NONE, false);
+            } else {
+
+                ShowMessage(DialogType.Error, Lang.global_msgInfoAgentRequired);
+            }
+        }
+
+        private async void Call_RollingCentre(long pRowID) {
+
+            GetPitRequestDtlRt _rt = new GetPitRequestDtlRt() { pPitTranRequestRID = pRowID };
+            GetPitRequestDtlRp _rp = await _repository.GetPitRequestDtl(_rt);
+            if (_rp.msg == "OK" && _rp.wRecordCount > 0) {
+                CreatePage(typeof(RollingCenterDtlView).Module.Name
+                    , typeof(RollingCenterDtlView).FullName
+                    , ViewModelCode.ROLLCENTERDTL
+                    , new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0, bFunctionCd = FunctionCd, bAgentCodeIn = _rp.wLst.FirstOrDefault().AgentCodeIn, bData = _rp }, ActionType.INSERT);
+            }
+
+        }
+
+        private async void Call_CounterRolling(long pRowID, string pRollTranNo, decimal pAmt) {
+
+            GetPitRequestDtlRt _rt = new GetPitRequestDtlRt() { pPitTranRequestRID = pRowID };
+            GetPitRequestDtlRp _rp = await _repository.GetPitRequestDtl(_rt);
+
+            if (_rp.msg == "OK" && _rp.wRecordCount > 0) {
+                CreatePage(typeof(CounterRollingView).Module.Name
+                , typeof(CounterRollingView).FullName
+                , ViewModelCode.COUNTERROLLING
+                , new ModelBase() { bRowID = -1, bActionType = ActionType.EDIT, bFunctionCd = FunctionCd, bData = _rp });
+            }
+        }
+        #endregion
+    }
+
+
+    public class PitListItem : INotifyPropertyChanged {
+
+        private bool _IsShowTabRequestDtl = false;
+        public bool IsShowTabRequestDtl {
+            get { return _IsShowTabRequestDtl; }
+            set {
+                _IsShowTabRequestDtl = value;
+                OnPropertyChanged("IsShowTabRequestDtl");
+            }
+        }
+
+        private List<PitTicketItemModel> _GetPitTicketLst;
+        public List<PitTicketItemModel> GetPitTicketLst {
+            get { return _GetPitTicketLst; }
+            set {
+                _GetPitTicketLst = value;
+                OnPropertyChanged("GetPitTicketLst");
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        private void OnPropertyChanged(string propertyName) {
+            PropertyChangedEventHandler changed = PropertyChanged;
+            if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
+        }
+    }
+
+    public class PitTicketItemModel : INotifyPropertyChanged {
+
+        private bool _IsShowRequestDtl = false;
+        public bool IsShowRequestDtl {
+            get { return _IsShowRequestDtl; }
+            set {
+                _IsShowRequestDtl = value;
+                OnPropertyChanged("IsShowRequestDtl");
+            }
+        }
+        public string TicketNumber { get; set; }
+        public string AgentCodeIn { get; set; }
+        public string AgentCode { get; set; }
+        public string AgentCodeInDisplay { get; set; }
+        public string AgentCName { get; set; }
+        public string ReferTable { get; set; }
+        public long ReferRID { get; set; }
+        public string CustType { get; set; }
+        public string CustName { get; set; }
+        public long CustReferRID { get; set; }
+        public string CustTel { get; set; }
+        public char IsIVR { get; set; }
+        public char TicketRecStatus { get; set; }
+        public string FollowByStaffName { get; set; }
+        public string UpdByStaffName { get; set; }
+        public DateTime UpdDT { get; set; }
+
+        private List<GetPitRequestListResult> _GetPitRequestLst;
+        public List<GetPitRequestListResult> GetPitRequestLst {
+            get {
+                return _GetPitRequestLst;
+            }
+            set {
+                _GetPitRequestLst = value;
+                OnPropertyChanged("GetPitRequestLst");
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        private void OnPropertyChanged(string propertyName) {
+            PropertyChangedEventHandler changed = PropertyChanged;
+            if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
+        }
+    }
+}
