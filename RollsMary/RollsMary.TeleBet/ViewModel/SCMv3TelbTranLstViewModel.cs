@@ -221,16 +221,6 @@ namespace RollsMary.TeleBet.ViewModel {
             }
         }
 
-        private ICommand _RetryFundOutCommand;
-        public ICommand RetryFundOutCommand {
-            get {
-                if (_RetryFundOutCommand == null) {
-                    _RetryFundOutCommand = new RelayCommand<GetTelebetTranDtlLst_ByAdmissionIDResult>(OnRetryFundOutCommand);
-                }
-                return _RetryFundOutCommand;
-            }
-        }
-
         private ICommand _PopDetail;
         public ICommand PopDetail {
             get {
@@ -463,26 +453,6 @@ namespace RollsMary.TeleBet.ViewModel {
             } finally {
                 IsBusy = false;
             }
-        }
-
-        private async void OnRetryFundOutCommand(GetTelebetTranDtlLst_ByAdmissionIDResult pData) {
-            SCMv2APIRespModel _v2RespModel = new SCMv2APIRespModel();
-
-            //if (pData.wVisRetryFundOutProcess == "Y") {
-
-            //    PreFundOutCompleteRt pRt = new PreFundOutCompleteRt() { pSessionID = pData.wSessionID ?? 0, pGuid = pData.wGuid };
-
-            //    _v2RespModel = await _repository.PreFundOutCompleteAsync(pRt);
-            //}
-            //if (_v2RespModel.errCd == 0) {
-            //    //SendSMS(SelectedTelbTranResult.AgentCodeIn, pData.RowID ?? 0);
-            //    //SendExchangeSMS(pData.wGuid);
-            //    LoadData();
-            //    LoadDtlData(pData.AdmissionID ?? 0);
-            //    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-            //} else {
-            //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _v2RespModel.errMsg);
-            //}
         }
 
         private void OnPopDetail(object pRecord) {
@@ -738,20 +708,16 @@ namespace RollsMary.TeleBet.ViewModel {
 
                 CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() {
                     bFlowCd = "BPlay",
-                    pBPlayRefNo = pData.BPlayRefNo
-                    ,
-                    pCapitalType = pData.CapitalType
-                    ,
-                    pCapLimit = pData.CapLimit ?? 'N'
-                    ,
-                    pBPlayRollSource = pData.RollSource
-                    ,
+                    pBPlayRefNo = pData.BPlayRefNo,
+                    pCapitalType = pData.CapitalType,
+                    pCapLimit = pData.CapLimit ?? 'N',
+                    pBPlayRollSource = pData.RollSource,
                     bActionType = ActionType.EDIT
                 }, new BPlayModel {
                     bRowID = pData.BPlayTranDtlRid ?? 0,
                     bRefNo = pData.BPlayRefNo,
                     pBPlayTranRID = pData.BPlayTranRid ?? 0,
-                    wFmFunctionCd = "TELEBETTRANLST"
+                    wFmFunctionCd = "SCMV3TELBTRANLST"
                 }, ActionType.EDIT);
                 // */
             }

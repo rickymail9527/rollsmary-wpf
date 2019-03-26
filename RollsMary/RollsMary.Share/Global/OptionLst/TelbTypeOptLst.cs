@@ -33,6 +33,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lstV3.Add(new Option() { Key = "TRANSFER_FUND_OUT", Title = Lang.txtTelbActionType_TRANSFER_FUND_OUT });
             __lstV3.Add(new Option() { Key = "EXCHANGE", Title = Lang.txtTelbActionType_EXCHANGE });
             __lstV3.Add(new Option() { Key = "ROLLBACK_EXCHANGE", Title = Lang.txtTelbActionType_ROLLBACK_EXCHANGE });
+            __lstV3.Add(new Option() { Key = "ROLLING", Title = Lang.txtTelbActionType_ROLLING });
         }
 
         public static List<Option> Options { get { return __lst; } }

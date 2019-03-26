@@ -2481,7 +2481,8 @@ namespace RollsMary.Data.Infos.Telebet {
         }
 
         public void CallFundInComplete(CallFundInCompleteRt pRt, ref int? pErrCode, ref string pMsg) {
-            bool _rtn = false;
+            string _apiMsg = string.Empty;
+            bool _apiSuccess = false;
             string _SCMEndPoint = string.Empty;
             decimal _availCredit = 0;
             try {
@@ -2504,7 +2505,16 @@ namespace RollsMary.Data.Infos.Telebet {
                     _rt.isApproved = pRt.pIsApproved;
                     _rt.availableFundInLimit = _availCredit - (pRt.pIsApproved ? pRt.pAmount : 0);//成功的時候，要扣回金額
 
-                    _rtn = Utils.CallApi(_SCMEndPoint, "/api/v3/common/fundInComplete", _rt);
+                    try {
+                        CallApiRpMsg _apiRtn = Utils.CallApi<CallApiRpMsg>(_SCMEndPoint, "/api/v3/common/fundInComplete", _rt);
+                        if (_apiRtn != null && !AcsUtils.IsOutputMessageOK(_apiRtn.message, _apiRtn.code) && _apiRtn.code != 7013) {//這個api比較特別,7013：This transaction has been done already;我們就當成功了
+                            _apiMsg = "Call Api fundInComplete Failed:" + "code:" + _apiRtn.code.ToString() + ((_apiRtn != null && !string.IsNullOrEmpty(_apiRtn.message)) ? ("Message:" + _apiRtn.message) : string.Empty);
+                        } else {
+                            _apiSuccess = true;
+                        }
+                    } catch (Exception _apiEx) {
+                        _apiMsg = "Call Api fundInComplete Failed;" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                    }
                 }
 
 
@@ -2514,11 +2524,11 @@ namespace RollsMary.Data.Infos.Telebet {
                     List<DataContext.SUNERP.TelebetContext.GetTelebetTranDtlByRowIDResult> _lst = _dcSUNERP.GetTelebetTranDtlByRowID(pRt.pExternalFundInOutId).ToList();
                     if (_lst != null && _lst.Count > 0) {
                         foreach (DataContext.SUNERP.TelebetContext.GetTelebetTranDtlByRowIDResult _tempResult in _lst) {
-                            if (_rtn && pRt.pIsUpdateSysStatus) {//api有反應才update
+                            if (_apiSuccess && pRt.pIsUpdateSysStatus) {//api有反應才update
                                 _tempResult.SysStatus = pRt.pIsApproved ? 'C' : 'F';//確認為C，不批準為F
                             }
 
-                            _tempResult.ResponseStatus = _rtn ? 'S' : 'F';
+                            _tempResult.ResponseStatus = _apiSuccess ? 'S' : 'F';
                         }
 
                         XElement pXML = null;
@@ -2531,9 +2541,12 @@ namespace RollsMary.Data.Infos.Telebet {
                 }
 
 
-
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
+                    if (_apiSuccess) {
+                        pMsg = "OK";
+                    } else {
+                        pMsg = _apiMsg;
+                    } 
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
@@ -2543,7 +2556,6 @@ namespace RollsMary.Data.Infos.Telebet {
         }
 
         public void CallFundInRequest(CallFundInRequestRt pRt, ref int? pErrCode, ref string pMsg) {
-            bool _rtn = false;
             string _SCMEndPoint = string.Empty;
             List<DataContext.SUNERP.TelebetContext.GetTelbCageBuyChipInfoResult> _lst;
             try {
@@ -2577,10 +2589,14 @@ namespace RollsMary.Data.Infos.Telebet {
                             _rt.agentExternalId = _result.AgentRID ?? 0;
                             _rt.availableFundInLimit = _result.AvailCredit ?? 0;
 
-
-                            _rtn = Utils.CallApi(_SCMEndPoint, "/api/v3/common/fundInRequest", _rt);
-                            if (!_rtn) {
-                                pMsg = "CallFundInRequest Failed";
+                            try {
+                                CallApiRpMsg _rtn = Utils.CallApi<CallApiRpMsg>(_SCMEndPoint, "/api/v3/common/fundInRequest", _rt);
+                                if (_rtn != null && !AcsUtils.IsOutputMessageOK(_rtn.message, _rtn.code)) {
+                                    pErrCode = _rtn.code;
+                                    pMsg = "Call Api CallFundInRequest Failed:" + "code:" + _rtn.code.ToString() + ((_rtn != null && !string.IsNullOrEmpty(_rtn.message)) ? ("Message:" + _rtn.message) : string.Empty);
+                                }
+                            } catch (Exception _apiEx) {
+                                pMsg = "Call Api CallFundInRequest Failed;" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
                             }
                         }
                     } else {
@@ -2644,14 +2660,13 @@ namespace RollsMary.Data.Infos.Telebet {
                                     if (_admissionID > 0) {
                                         OperationMonitorTableRt _rt = new OperationMonitorTableRt();
                                         _rt.admissionId = _admissionID;
-                                        OperationMonitorTableRp _rtn = null;
                                         try {
-                                            _rtn = Utils.CallApi<OperationMonitorTableRp>(_SCMEndPoint, "/api/v3/common/operationMonitorTable", _rt);
+                                            OperationMonitorTableRp _rtn = Utils.CallApi<OperationMonitorTableRp>(_SCMEndPoint, "/api/v3/common/operationMonitorTable", _rt);
+                                            if (_rtn != null && !string.IsNullOrEmpty(_rtn.tableName)) {
+                                                _dc.SCM_OpTeleBetMonitoringSMS("BUYCHIP", _admissionID, _rtn.tableName, 0, 0);
+                                            }
                                         } catch (Exception _apiEx) {
                                             //pMsg = "Call Api operationMonitorTable Failed";//暫時不提醒，不要影響現在的Flow
-                                        }
-                                        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && _rtn != null && !string.IsNullOrEmpty(_rtn.tableName)) {
-                                            _dc.SCM_OpTeleBetMonitoringSMS("BUYCHIP", _admissionID, _rtn.tableName, 0, 0);
                                         }
                                     }
                                 }
@@ -2780,7 +2795,7 @@ namespace RollsMary.Data.Infos.Telebet {
         }
 
         public List<DataContext.SUNERP.TelebetContext.GetTelebetGameHistByAdmissionIDResult> GetTelebetGameHistByAdmissionID(GetTelebetGameHistByAdmissionIDRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.TelebetContext.GetTelebetGameHistByAdmissionIDResult> _rtnList = null;
+            List<DataContext.SUNERP.TelebetContext.GetTelebetGameHistByAdmissionIDResult> _rtnList = new List<DataContext.SUNERP.TelebetContext.GetTelebetGameHistByAdmissionIDResult>();
             try {
                 string _SCMEndPoint = string.Empty;
                 using (TelebetDataContext _dc = new TelebetDataContext(connectionString)) {
@@ -2794,14 +2809,15 @@ namespace RollsMary.Data.Infos.Telebet {
                         _rt.pageNo = pRt.bPageNum;
                         _rt.pageSize = pRt.bPageSize;
 
-                        _rtn = Utils.CallApi<GameRecordRp>(_SCMEndPoint, "/api/v3/common/gameRecord", _rt);
-                        pMsg = "OK";
+                        _rtn = Utils.CallApi<GameRecordRp>(_SCMEndPoint, "/api/v3/common/gameRecord", _rt, 5000, Utils.CallApiMethod.GET);
+                        if (_rtn != null && !AcsUtils.IsOutputMessageOK(_rtn.message, _rtn.code)) {
+                            pMsg = "Call Api gameRecord Failed:" + "code:" + _rtn.code.ToString() + ((_rtn != null && !string.IsNullOrEmpty(_rtn.message)) ? ("Message:" + _rtn.message) : string.Empty);
+                        }
                     } catch (Exception _apiEx) {
-                        pMsg = "Call Api gameRecord Failed";
+                        pMsg = "Call Api gameRecord Failed:" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
                     }
 
-                    if (pMsg == "OK" && _rtn != null && _rtn.gameRecords != null && _rtn.gameRecords.Count > 0) {
-
+                    if (string.IsNullOrEmpty(pMsg) && _rtn != null && _rtn.gameRecords != null && _rtn.gameRecords.Count > 0) {
                         List<GetTelebetGameHistByAdmissionIDModel> _modelList = new List<GetTelebetGameHistByAdmissionIDModel>();
                         foreach (GameRecordModel _model in _rtn.gameRecords) {
                             _modelList.Add(new GetTelebetGameHistByAdmissionIDModel() {
@@ -2855,16 +2871,25 @@ namespace RollsMary.Data.Infos.Telebet {
 
                     List<DataContext.SUNERP.TelebetContext.GetTelebetTranDtlByRowIDResult> _lst = _dc.GetTelebetTranDtlByRowID(pRt.pTelebetTranDtlRID).ToList();
                     if (_lst != null && _lst.Count > 0) {
+                        bool _isDifferentUpdBy = false;
                         foreach (DataContext.SUNERP.TelebetContext.GetTelebetTranDtlByRowIDResult _tempResult in _lst) {
-                            _tempResult.UpdBy = pRt.pUpdBy;
-                            _tempResult.ReservedBy = pRt.pUpdBy;
+                            if(_tempResult.ReservedBy > 0 && _tempResult.ReservedBy != pRt.pUpdBy) {
+                                _isDifferentUpdBy = true;
+                            } else {
+                                _tempResult.UpdBy = pRt.pUpdBy;
+                                _tempResult.ReservedBy = pRt.pUpdBy;
+                            }
+                            
                         }
+                        if (_isDifferentUpdBy) {
+                            pMsg = Lang.msgDifferentUpdBy;
+                        } else {
+                            XElement pXML = null;
+                            string _pXMLStr = Transform.ToXML<DataContext.SUNERP.TelebetContext.GetTelebetTranDtlByRowIDResult>(_lst).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
 
-                        XElement pXML = null;
-                        string _pXMLStr = Transform.ToXML<DataContext.SUNERP.TelebetContext.GetTelebetTranDtlByRowIDResult>(_lst).InnerXml;
-                        pXML = XElement.Parse(_pXMLStr);
-
-                        _dc.SetTelebetTranDtl(pXML, 'U', pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg, ref _rtnRowId);
+                            _dc.SetTelebetTranDtl(pXML, 'U', pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg, ref _rtnRowId);
+                        }
                     }
                 }
 
@@ -2912,7 +2937,6 @@ namespace RollsMary.Data.Infos.Telebet {
         }
 
         public void RetryTeleBetApprovalFundInComplete(RetryTeleBetApprovalFundInCompleteRt pRt, ref int? pErrCode, ref string pMsg) {
-            bool _rtn = false;
             string _SCMEndPoint = string.Empty;
             DataContext.SUNERP.TelebetContext.GetTelebetApprovalFundInCompleteByRowIDResult _teleBetApprovalFundInCompleteResult;
             try {
@@ -2932,13 +2956,20 @@ namespace RollsMary.Data.Infos.Telebet {
                             _rt.isApproved = true;
                             _rt.availableFundInLimit = (_teleBetApprovalFundInCompleteResult.AvailCredit ?? 0);//Retry的時候SysStatus已經為C了
 
-                            _rtn = Utils.CallApi(_SCMEndPoint, "/api/v3/common/fundInComplete", _rt);
-                        }
+                            CallApiRpMsg _rtn = null;
+                            try {
+                                _rtn = Utils.CallApi<CallApiRpMsg>(_SCMEndPoint, "/api/v3/common/fundInComplete", _rt);
+                                if (_rtn != null && !AcsUtils.IsOutputMessageOK(_rtn.message, _rtn.code) && _rtn.code != 7013) {//這個api比較特別,7013：This transaction has been done already;我們就當成功了
+                                    pErrCode = _rtn.code;
+                                    pMsg = "Call Api fundInComplete Failed:" + "code:" + _rtn.code.ToString() + ((_rtn != null && !string.IsNullOrEmpty(_rtn.message)) ? ("Message:" + _rtn.message) : string.Empty);
+                                }
+                            } catch (Exception _apiEx) {
+                                pMsg = "Call Api fundInComplete Failed;" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                            }
 
-                        if (_rtn) {
-                            _dcSUNERP.RetryTeleBetApprovalFundInComplete(pRt.pTelebetTranDtlRowID, 'S', pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
-                        } else {
-                            pMsg = "Call Api fundInComplete Failed";//Retry需要提醒
+                            if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                                _dcSUNERP.RetryTeleBetApprovalFundInComplete(pRt.pTelebetTranDtlRowID, 'S', pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                            }
                         }
                     }
                 }

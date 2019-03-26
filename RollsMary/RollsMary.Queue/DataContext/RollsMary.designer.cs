@@ -871,13 +871,6 @@ namespace RollsMary.Queue.DataContext
 			return ((ISingleResult<GetUsrSMSTel_AgentAuthUpResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="telb.SCMv3_GetSMSTelbExit")]
-		public ISingleResult<SCMv3_GetSMSTelbExitResult> SCMv3_GetSMSTelbExit([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAdmissionID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAdmissionID);
-			return ((ISingleResult<SCMv3_GetSMSTelbExitResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="telb.SCMv3_GetSMSTelebetWalletAgentAssignPoint")]
 		public ISingleResult<SCMv3_GetSMSTelebetWalletAgentAssignPointResult> SCMv3_GetSMSTelebetWalletAgentAssignPoint([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
 		{
@@ -1043,6 +1036,13 @@ namespace RollsMary.Queue.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pStatus, pTableName);
 			return ((ISingleResult<SCMv3_GetSMSTelebetChangeZoneResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="telb.SCMv3_GetSMSTelbExit")]
+		public ISingleResult<SCMv3_GetSMSTelbExitResult> SCMv3_GetSMSTelbExit([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAdmissionID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAdmissionID);
+			return ((ISingleResult<SCMv3_GetSMSTelbExitResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -51526,140 +51526,6 @@ namespace RollsMary.Queue.DataContext
 		}
 	}
 	
-	public partial class SCMv3_GetSMSTelbExitResult
-	{
-		
-		private long _wAdmissionID;
-		
-		private int _wCompNo;
-		
-		private long _wCustomerRID;
-		
-		private decimal _wCapitalAmt;
-		
-		private decimal _wWinLossAmt;
-		
-		private System.Nullable<decimal> _wTableCheckOutAmt;
-		
-		private int _wRollingAmt;
-		
-		public SCMv3_GetSMSTelbExitResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAdmissionID", DbType="BigInt NOT NULL")]
-		public long wAdmissionID
-		{
-			get
-			{
-				return this._wAdmissionID;
-			}
-			set
-			{
-				if ((this._wAdmissionID != value))
-				{
-					this._wAdmissionID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
-		public int wCompNo
-		{
-			get
-			{
-				return this._wCompNo;
-			}
-			set
-			{
-				if ((this._wCompNo != value))
-				{
-					this._wCompNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustomerRID", DbType="BigInt NOT NULL")]
-		public long wCustomerRID
-		{
-			get
-			{
-				return this._wCustomerRID;
-			}
-			set
-			{
-				if ((this._wCustomerRID != value))
-				{
-					this._wCustomerRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wCapitalAmt
-		{
-			get
-			{
-				return this._wCapitalAmt;
-			}
-			set
-			{
-				if ((this._wCapitalAmt != value))
-				{
-					this._wCapitalAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLossAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wWinLossAmt
-		{
-			get
-			{
-				return this._wWinLossAmt;
-			}
-			set
-			{
-				if ((this._wWinLossAmt != value))
-				{
-					this._wWinLossAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableCheckOutAmt", DbType="Decimal(21,4)")]
-		public System.Nullable<decimal> wTableCheckOutAmt
-		{
-			get
-			{
-				return this._wTableCheckOutAmt;
-			}
-			set
-			{
-				if ((this._wTableCheckOutAmt != value))
-				{
-					this._wTableCheckOutAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt", DbType="Int NOT NULL")]
-		public int wRollingAmt
-		{
-			get
-			{
-				return this._wRollingAmt;
-			}
-			set
-			{
-				if ((this._wRollingAmt != value))
-				{
-					this._wRollingAmt = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SCMv3_GetSMSTelebetWalletAgentAssignPointResult
 	{
 		
@@ -61343,6 +61209,140 @@ namespace RollsMary.Queue.DataContext
 				if ((this._wCompNo != value))
 				{
 					this._wCompNo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SCMv3_GetSMSTelbExitResult
+	{
+		
+		private long _wAdmissionID;
+		
+		private int _wCompNo;
+		
+		private long _wCustomerRID;
+		
+		private decimal _wCapitalAmt;
+		
+		private decimal _wWinLossAmt;
+		
+		private System.Nullable<decimal> _wTableCheckOutAmt;
+		
+		private decimal _wRollingAmt;
+		
+		public SCMv3_GetSMSTelbExitResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAdmissionID", DbType="BigInt NOT NULL")]
+		public long wAdmissionID
+		{
+			get
+			{
+				return this._wAdmissionID;
+			}
+			set
+			{
+				if ((this._wAdmissionID != value))
+				{
+					this._wAdmissionID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
+		public int wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustomerRID", DbType="BigInt NOT NULL")]
+		public long wCustomerRID
+		{
+			get
+			{
+				return this._wCustomerRID;
+			}
+			set
+			{
+				if ((this._wCustomerRID != value))
+				{
+					this._wCustomerRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCapitalAmt
+		{
+			get
+			{
+				return this._wCapitalAmt;
+			}
+			set
+			{
+				if ((this._wCapitalAmt != value))
+				{
+					this._wCapitalAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLossAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wWinLossAmt
+		{
+			get
+			{
+				return this._wWinLossAmt;
+			}
+			set
+			{
+				if ((this._wWinLossAmt != value))
+				{
+					this._wWinLossAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableCheckOutAmt", DbType="Decimal(21,4)")]
+		public System.Nullable<decimal> wTableCheckOutAmt
+		{
+			get
+			{
+				return this._wTableCheckOutAmt;
+			}
+			set
+			{
+				if ((this._wTableCheckOutAmt != value))
+				{
+					this._wTableCheckOutAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRollingAmt
+		{
+			get
+			{
+				return this._wRollingAmt;
+			}
+			set
+			{
+				if ((this._wRollingAmt != value))
+				{
+					this._wRollingAmt = value;
 				}
 			}
 		}

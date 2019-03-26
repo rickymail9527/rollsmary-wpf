@@ -845,13 +845,10 @@ namespace RollsMary.Data.Infos {
                 case "TELEBWALLETTRAN_SCMV3_RPT":
                     _rpt = new ExRptTelebWalletTran_SCMv3(__valCollect);
                     break;
-                //case "TELEBWALLETTRAN_REMAINAMOUNT_SCMV3_RPT":
-                //    _rpt = new ExRtpTelebWalletTranRemainAmountSCMv3(__valCollect);
-                //    break;
 
                 //e城點數轉移 報表
                 case "TELEBETTRANTRANSFERFUND_SCMV3_RPT":
-                    _rpt = new ExRtpTelebetTranTransferFundSCMV3(__valCollect);
+                    _rpt = new ExRptTelebetTranTransferFundSCMV3(__valCollect);
                     break;
                 //E城報表
                 case "RETELEBTSCMV3RPT":

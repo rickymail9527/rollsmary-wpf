@@ -453,6 +453,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn DisplayMemberBinding="{Binding wShowType}" Header="{x:Static lang:Lang.txtChipType}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding TelbTranVer, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTranVerOptLst.OptionsAll}}" Header="{x:Static lang:Lang.txtTelbTranVer}" />
                         </GridView>
                     </sc:ListViewEx.View>
                 </sc:ListViewEx>

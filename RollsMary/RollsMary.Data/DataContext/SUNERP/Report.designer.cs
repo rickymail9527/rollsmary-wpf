@@ -84,18 +84,18 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 			return ((ISingleResult<GetRptTelebeWalletTranResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRtpTelebetTranTransferFund")]
-		public ISingleResult<GetRtpTelebetTranTransferFundResult> GetRtpTelebetTranTransferFund([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pFromDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pToDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTelbTranVer)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFromDate, pToDate, pTelbTranVer);
-			return ((ISingleResult<GetRtpTelebetTranTransferFundResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptTelebetDailyInfo")]
 		public ISingleResult<GetRptTelebetDailyInfoResult> GetRptTelebetDailyInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIncludeMonth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIncludeAll, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTelbTranVer)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDate, pIncludeMonth, pIncludeAll, pTelbTranVer);
 			return ((ISingleResult<GetRptTelebetDailyInfoResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptTelebetTranTransferFund")]
+		public ISingleResult<GetRptTelebetTranTransferFundResult> GetRptTelebetTranTransferFund([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pFromDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pToDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTelbTranVer)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFromDate, pToDate, pTelbTranVer);
+			return ((ISingleResult<GetRptTelebetTranTransferFundResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -1589,7 +1589,231 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 		}
 	}
 	
-	public partial class GetRtpTelebetTranTransferFundResult
+	public partial class GetRptTelebetDailyInfoResult
+	{
+		
+		private System.Nullable<long> _AdmissionID;
+		
+		private string _TelbCustomerID;
+		
+		private string _CurrCode;
+		
+		private string _TelbTranVerName;
+		
+		private System.Nullable<decimal> _CapitalSum;
+		
+		private System.Nullable<decimal> _RollingSum;
+		
+		private System.Nullable<decimal> _WinLossSum;
+		
+		private System.Nullable<decimal> _WithdrawalCapitalSum;
+		
+		private System.Nullable<decimal> _WithdrawalWinSum;
+		
+		private System.Nullable<decimal> _TableCheckOutAmtSum;
+		
+		private System.Nullable<decimal> _BPlayRatio;
+		
+		private string _IsExit;
+		
+		public GetRptTelebetDailyInfoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AdmissionID", DbType="BigInt")]
+		public System.Nullable<long> AdmissionID
+		{
+			get
+			{
+				return this._AdmissionID;
+			}
+			set
+			{
+				if ((this._AdmissionID != value))
+				{
+					this._AdmissionID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustomerID", DbType="VarChar(30)")]
+		public string TelbCustomerID
+		{
+			get
+			{
+				return this._TelbCustomerID;
+			}
+			set
+			{
+				if ((this._TelbCustomerID != value))
+				{
+					this._TelbCustomerID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3)")]
+		public string CurrCode
+		{
+			get
+			{
+				return this._CurrCode;
+			}
+			set
+			{
+				if ((this._CurrCode != value))
+				{
+					this._CurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbTranVerName", DbType="NVarChar(3)")]
+		public string TelbTranVerName
+		{
+			get
+			{
+				return this._TelbTranVerName;
+			}
+			set
+			{
+				if ((this._TelbTranVerName != value))
+				{
+					this._TelbTranVerName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CapitalSum", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> CapitalSum
+		{
+			get
+			{
+				return this._CapitalSum;
+			}
+			set
+			{
+				if ((this._CapitalSum != value))
+				{
+					this._CapitalSum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingSum", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> RollingSum
+		{
+			get
+			{
+				return this._RollingSum;
+			}
+			set
+			{
+				if ((this._RollingSum != value))
+				{
+					this._RollingSum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WinLossSum", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> WinLossSum
+		{
+			get
+			{
+				return this._WinLossSum;
+			}
+			set
+			{
+				if ((this._WinLossSum != value))
+				{
+					this._WinLossSum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WithdrawalCapitalSum", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> WithdrawalCapitalSum
+		{
+			get
+			{
+				return this._WithdrawalCapitalSum;
+			}
+			set
+			{
+				if ((this._WithdrawalCapitalSum != value))
+				{
+					this._WithdrawalCapitalSum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WithdrawalWinSum", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> WithdrawalWinSum
+		{
+			get
+			{
+				return this._WithdrawalWinSum;
+			}
+			set
+			{
+				if ((this._WithdrawalWinSum != value))
+				{
+					this._WithdrawalWinSum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TableCheckOutAmtSum", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> TableCheckOutAmtSum
+		{
+			get
+			{
+				return this._TableCheckOutAmtSum;
+			}
+			set
+			{
+				if ((this._TableCheckOutAmtSum != value))
+				{
+					this._TableCheckOutAmtSum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BPlayRatio", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> BPlayRatio
+		{
+			get
+			{
+				return this._BPlayRatio;
+			}
+			set
+			{
+				if ((this._BPlayRatio != value))
+				{
+					this._BPlayRatio = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsExit", DbType="VarChar(1)")]
+		public string IsExit
+		{
+			get
+			{
+				return this._IsExit;
+			}
+			set
+			{
+				if ((this._IsExit != value))
+				{
+					this._IsExit = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptTelebetTranTransferFundResult
 	{
 		
 		private long _RefRID;
@@ -1620,7 +1844,7 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 		
 		private string _UpdByCName;
 		
-		public GetRtpTelebetTranTransferFundResult()
+		public GetRptTelebetTranTransferFundResult()
 		{
 		}
 		
@@ -1844,230 +2068,6 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 				if ((this._UpdByCName != value))
 				{
 					this._UpdByCName = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetRptTelebetDailyInfoResult
-	{
-		
-		private System.Nullable<long> _AdmissionID;
-		
-		private string _TelbCustomerID;
-		
-		private string _CurrCode;
-		
-		private string _TelbTranVerName;
-		
-		private System.Nullable<decimal> _CapitalSum;
-		
-		private System.Nullable<decimal> _RollingSum;
-		
-		private System.Nullable<decimal> _WinLossSum;
-		
-		private System.Nullable<decimal> _WithdrawalCapitalSum;
-		
-		private System.Nullable<decimal> _WithdrawalWinSum;
-		
-		private System.Nullable<decimal> _TableCheckOutAmtSum;
-		
-		private System.Nullable<decimal> _BPlayRatio;
-		
-		private string _IsExit;
-		
-		public GetRptTelebetDailyInfoResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AdmissionID", DbType="BigInt")]
-		public System.Nullable<long> AdmissionID
-		{
-			get
-			{
-				return this._AdmissionID;
-			}
-			set
-			{
-				if ((this._AdmissionID != value))
-				{
-					this._AdmissionID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustomerID", DbType="VarChar(30)")]
-		public string TelbCustomerID
-		{
-			get
-			{
-				return this._TelbCustomerID;
-			}
-			set
-			{
-				if ((this._TelbCustomerID != value))
-				{
-					this._TelbCustomerID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3)")]
-		public string CurrCode
-		{
-			get
-			{
-				return this._CurrCode;
-			}
-			set
-			{
-				if ((this._CurrCode != value))
-				{
-					this._CurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbTranVerName", DbType="NVarChar(3)")]
-		public string TelbTranVerName
-		{
-			get
-			{
-				return this._TelbTranVerName;
-			}
-			set
-			{
-				if ((this._TelbTranVerName != value))
-				{
-					this._TelbTranVerName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CapitalSum", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> CapitalSum
-		{
-			get
-			{
-				return this._CapitalSum;
-			}
-			set
-			{
-				if ((this._CapitalSum != value))
-				{
-					this._CapitalSum = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingSum", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> RollingSum
-		{
-			get
-			{
-				return this._RollingSum;
-			}
-			set
-			{
-				if ((this._RollingSum != value))
-				{
-					this._RollingSum = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WinLossSum", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> WinLossSum
-		{
-			get
-			{
-				return this._WinLossSum;
-			}
-			set
-			{
-				if ((this._WinLossSum != value))
-				{
-					this._WinLossSum = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WithdrawalCapitalSum", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> WithdrawalCapitalSum
-		{
-			get
-			{
-				return this._WithdrawalCapitalSum;
-			}
-			set
-			{
-				if ((this._WithdrawalCapitalSum != value))
-				{
-					this._WithdrawalCapitalSum = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WithdrawalWinSum", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> WithdrawalWinSum
-		{
-			get
-			{
-				return this._WithdrawalWinSum;
-			}
-			set
-			{
-				if ((this._WithdrawalWinSum != value))
-				{
-					this._WithdrawalWinSum = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TableCheckOutAmtSum", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> TableCheckOutAmtSum
-		{
-			get
-			{
-				return this._TableCheckOutAmtSum;
-			}
-			set
-			{
-				if ((this._TableCheckOutAmtSum != value))
-				{
-					this._TableCheckOutAmtSum = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BPlayRatio", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> BPlayRatio
-		{
-			get
-			{
-				return this._BPlayRatio;
-			}
-			set
-			{
-				if ((this._BPlayRatio != value))
-				{
-					this._BPlayRatio = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsExit", DbType="VarChar(1)")]
-		public string IsExit
-		{
-			get
-			{
-				return this._IsExit;
-			}
-			set
-			{
-				if ((this._IsExit != value))
-				{
-					this._IsExit = value;
 				}
 			}
 		}

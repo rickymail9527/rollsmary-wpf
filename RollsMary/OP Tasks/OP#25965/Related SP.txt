@@ -3,7 +3,7 @@
 [SUNERP].[spq].[GetRptTelebet]
 [SUNERP].[spq].GetRptTelebetDailyInfo
 [SUNERP].[spq].GetRptTelebeWalletTran
-[SUNERP].[spq].GetRtpTelebetTranTransferFund
+[SUNERP].[spq].GetRptTelebetTranTransferFund
 
 
 IF NOT EXISTS(SELECT 1 FROM dbo.mfunction WHERE wFunctionCd = 'RETELEBTSCMV3RPT')

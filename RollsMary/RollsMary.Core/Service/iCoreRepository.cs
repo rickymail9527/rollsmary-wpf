@@ -102,7 +102,7 @@ namespace RollsMary.Core.Service {
 
         Task<GetDepartmentRp> GetDepartment();
 
-        Task<GetCRMLookUpRp> GetCRMLookUp(GetCRMLookUpRt pRt);
+        //Task<GetCRMLookUpRp> GetCRMLookUp(GetCRMLookUpRt pRt);
 
         GetCRMDBLookupRp GetCRMDBLookUp(GetCRMDBLookupRt pRt);
 

@@ -5,6 +5,8 @@ using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Queue.DataContext;
 using RollsMary.Queue.Helper;
 using RollsMary.Queue.Model;
+using RollsMary.Queue.Model.Api.RequestModels;
+using RollsMary.Queue.Model.Api.ResponseModels;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -5134,6 +5136,38 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
             return _rtn;
+        }
+
+        public void SetProcessZoneDayCutOff(string pZoneCd, string pSettleMonth, string pSettleDay, DateTime pCageStartTime) {
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    string _SCMEndPoint = _dc.GetSysTable_ByItemCode("SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
+                    if (!string.IsNullOrEmpty(_SCMEndPoint)) {
+                        ZoneDayCutOffRt _rt = new ZoneDayCutOffRt();
+                        _rt.zoneCd = pZoneCd;
+                        _rt.settleMonth = pSettleMonth;
+                        _rt.settleDay = pSettleDay;
+                        _rt.cageStartTime = pCageStartTime;
+
+                        string _errorMsg = string.Empty;
+                        try {
+                            CallApiRpMsg _rtn = Utils.CallApi<CallApiRpMsg>(_SCMEndPoint, "/api/v3/common/zoneDayCutOff", _rt);
+                            if (_rtn != null && !AcsUtils.IsOutputMessageOK(_rtn.message, _rtn.code)) {
+                                _errorMsg = "Call Api zoneDayCutOff Failed:" + "code:" + _rtn.code.ToString() + ((_rtn != null && !string.IsNullOrEmpty(_rtn.message)) ? ("Message:" + _rtn.message) : string.Empty);
+                            }
+                        } catch (Exception _apiEx) {
+                            _errorMsg = "Call Api zoneDayCutOff Failed:" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                        }
+                        if (!string.IsNullOrEmpty(_errorMsg)) {
+                            throw new Exception(_errorMsg);
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+               LogUtil.Log(LogType.Error, _ex);
+                Data.AcsUtils.WriteEvtLog("SetProcessZoneDayCutOff", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
     }
 }

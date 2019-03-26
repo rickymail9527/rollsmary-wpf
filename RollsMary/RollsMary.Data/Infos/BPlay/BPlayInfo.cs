@@ -300,6 +300,20 @@ namespace RollsMary.Data.Infos.BPlay {
                                         _sunerpDc.SetProcessTelebetTranPlayTypeInfo(pXML, pRt.bMainCompNo, 0, "", 'N', ref pErrCode, ref pMsg);
                                     }
                                 }
+
+                                if (_playTypeInfoList != null && _playTypeInfoList.Count > 0) {
+                                    //2019-03-18 封頂數需要call api:
+                                    try {
+                                        string _SCMEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
+                                        Api.RequestModels.MemberMaxWinLimitRt _rt = new Api.RequestModels.MemberMaxWinLimitRt();
+                                        _rt.admissionId = _playTypeInfoList[0].AdmissionID;
+                                        _rt.maxWinLimit = pRt.pBPlayTranDtl_Lst[0].wCapLimitAmt.Value;
+
+                                        Share.Utils.CallApi(_SCMEndPoint, "/api/v3/common/memberMaxWinLimit", _rt, 5000, Share.Utils.CallApiMethod.PUT);
+                                    } catch (Exception) {
+                                        //如果call api失敗之後不要影響原先的操作
+                                    }
+                                }
                             }
                         }
                     }

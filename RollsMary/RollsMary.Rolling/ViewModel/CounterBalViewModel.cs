@@ -171,6 +171,8 @@ namespace RollsMary.Rolling.ViewModel {
                         pUcList_ItemList = (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_EAB : ((base.MenuFunctionCd == ViewModelCode.COUNTERBAL_B) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_B : Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_A),
                         pUcList_ItemListName = Lang.wChipCode
                     });
+
+
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.txtLineGrp, pIsEnable = false });
 
                     _spvm.UcDateShiftVM.wDateShiftText = Lang.wShift;
@@ -1182,6 +1184,14 @@ namespace RollsMary.Rolling.ViewModel {
                     _spvm.UcCompanyVM.wCompNo = _spvm.UcCompanyVM.CompanyResult.Where(p => p.wCName == ParamIn.bAgentCodeIn).FirstOrDefault() == null ? LoginInfo.wCompNo : _spvm.UcCompanyVM.CompanyResult.Where(p => p.wCName == ParamIn.bAgentCodeIn).FirstOrDefault().wCompNo;
                     if (_spvm.UcList2VM.ItemList.Where(p => p.Key == ParamIn.bRefNo).FirstOrDefault() != null) {
                         _spvm.UcList2VM.SelectedItem = _spvm.UcList2VM.ItemList.Where(p => p.Key == ParamIn.bRefNo).FirstOrDefault();
+                    }
+
+                    //2019-03-19  Mary問題PART8.docx->1.	預設tick住e城碼
+                    if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) {
+                        var _ecItem = _spvm.UcList2VM.ItemList.Where(s => s.Key == "EC").FirstOrDefault();
+                        if (_ecItem != null) {
+                            _spvm.UcList2VM.SelectedItem = _ecItem;
+                        }
                     }
                 }
             }

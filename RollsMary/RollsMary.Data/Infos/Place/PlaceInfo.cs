@@ -411,7 +411,7 @@ namespace RollsMary.Data.Infos.Place {
                             string _isEnableSCMv3 = _dc.GetSysTable().Where(w => w.wItemCode == "IS_ENABLE_SCMV3").Select(s => s.wValue).FirstOrDefault();
                             if (_isEnableSCMv3 == "Y") {//R#56132, OP#25532，[UI]如果SCMv3 flag on了，要改成手動輸入入場編號，不自動生成
                                 string _SCMEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
-                                GetCustWinLossTranForLiveGameMemberResult _newCustWinLossTranResult = _dc.GetCustWinLossTranForLiveGameMember(pRt.pData.RowID).FirstOrDefault();
+                                GetCustWinLossTranForLiveGameMemberResult _newCustWinLossTranResult = _dc.GetCustWinLossTranForLiveGameMember(_rtnRowId).FirstOrDefault();
                                 if (_newCustWinLossTranResult != null && _newCustWinLossTranResult.wAdmissionID > 0 && (_orgCustWinLossTranResult == null || _orgCustWinLossTranResult.wAdmissionID != _newCustWinLossTranResult.wAdmissionID)) {
                                     //R#56133,OP#25532,[UI] 輸入完成後需要CALL OUT SCM API "/api/v3/common/livegameMember"
                                     LiveGameMemberRt _rt = new LiveGameMemberRt();
@@ -425,7 +425,7 @@ namespace RollsMary.Data.Infos.Place {
                                     _rt.admissionId = _newCustWinLossTranResult.wAdmissionID ?? 0;
 
 
-                                    bool _rtn = Utils.CallApi(_SCMEndPoint, "/api/v3/common/livegameMember", _rt);
+                                    bool _rtn = Utils.CallApi(_SCMEndPoint, "/api/v3/common/livegameMember", _rt, 5000, Utils.CallApiMethod.PUT);
                                 }
                             } else {
                                 if (pRt.bActionType == 'I') {//OP#24349, 海外場館現場路址機
@@ -3120,8 +3120,18 @@ namespace RollsMary.Data.Infos.Place {
                         _rt.referenceId = _custWinLossTranResult.RowID;
                         _rt.zoneCd = _custWinLossTranResult.wZoneCD;
 
-                        CreateLiveGameAdmissionRp _rtn = Utils.CallApi<CreateLiveGameAdmissionRp>(_gameAdmissionEndPoint, "/api/Rollex/CreateLiveGameAdmission", _rt);
-                        if (_rtn != null && _rtn.admissionId > 0) {
+                        CreateLiveGameAdmissionRp _rtn = null;
+                        try {
+                            _rtn = Utils.CallApi<CreateLiveGameAdmissionRp>(_gameAdmissionEndPoint, "/api/Rollex/CreateLiveGameAdmission", _rt);
+                            if (_rtn != null && !AcsUtils.IsOutputMessageOK(_rtn.message, _rtn.code)) {
+                                pErrCode = _rtn.code;
+                                pMsg = "Call Api CreateLiveGameAdmission Failed:" + "code:" + _rtn.code.ToString() + ((_rtn != null && !string.IsNullOrEmpty(_rtn.message)) ? ("Message:" + _rtn.message) : string.Empty);
+                            }
+                        } catch (Exception _apiEx) {
+                            pMsg = "Call Api CreateLiveGameAdmission Failed:" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                        }
+
+                        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && _rtn != null && _rtn.admissionId > 0) {
                             _admissionID = _rtn.admissionId;
                             _dc.SetCustWinLossTranAdmissionID(_custWinLossTranResult.RowID, _rtn.admissionId, 0, ref pErrCode, ref pMsg);
                         }

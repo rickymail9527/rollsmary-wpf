@@ -38,32 +38,6 @@
     <Parameter Name="pTelebetTranDtlRID" Type="System.Int64" DbType="BigInt" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
-  <Function Name="apiGet.SCM_ActionCageLogin" Method="SCM_ActionCageLogin">
-    <Parameter Name="pLoginID" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pLoginPW" Type="System.String" DbType="VarChar(64)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SCM_ActionCageLoginResult">
-      <Column Name="CageUserRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="CageUserID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="CageUserCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.SCM_ActionAgentLogin" Method="SCM_ActionAgentLogin">
-    <Parameter Name="pLoginID" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pLoginPW" Type="System.String" DbType="VarChar(64)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SCM_ActionAgentLoginResult">
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="AgentName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="Nationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="TelbCashType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="IsGameOP" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="IsSysTelbPW" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SCM_GetAgentCreditByAgentCodeIn" Method="SCM_GetAgentCreditByAgentCodeIn">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pAgentCreditAmt" Type="System.Decimal" DbType="Decimal(18,4)" Direction="InOut" />
@@ -127,17 +101,6 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="TelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="CustStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.SCM_ActionCustLogin" Method="SCM_ActionCustLogin">
-    <Parameter Name="pLoginID" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pLoginPW" Type="System.String" DbType="VarChar(64)" />
-    <Parameter Name="pByPassLogin" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SCM_ActionCustLoginResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="TelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiSet.SCM_ActionTelebetFundInRequest" Method="SCM_ActionTelebetFundInRequest">
@@ -588,21 +551,6 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
-  <Function Name="apiGet.SCM_ActionUpLvlCustLogin" Method="SCM_ActionUpLvlCustLogin">
-    <Parameter Name="pLoginID" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pLoginPW" Type="System.String" DbType="VarChar(64)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SCM_ActionUpLvlCustLoginResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="TelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="CustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="TelbCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentID" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SCM_GetAgentBal" Method="SCM_GetAgentBal">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="SCM_GetAgentBalResult">
@@ -628,6 +576,58 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="TelbCustomerID" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="CustStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SCM_ActionAgentLogin" Method="SCM_ActionAgentLogin">
+    <Parameter Name="pLoginID" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pLoginPW" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SCM_ActionAgentLoginResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgentName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Nationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="TelbCashType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="IsGameOP" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsSysTelbPW" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SCM_ActionCageLogin" Method="SCM_ActionCageLogin">
+    <Parameter Name="pLoginID" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pLoginPW" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SCM_ActionCageLoginResult">
+      <Column Name="CageUserRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CageUserID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="CageUserCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SCM_ActionCustLogin" Method="SCM_ActionCustLogin">
+    <Parameter Name="pLoginID" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pLoginPW" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pByPassLogin" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SCM_ActionCustLoginResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="TelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SCM_ActionUpLvlCustLogin" Method="SCM_ActionUpLvlCustLogin">
+    <Parameter Name="pLoginID" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pLoginPW" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SCM_ActionUpLvlCustLoginResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="TelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="CustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="TelbCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentID" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

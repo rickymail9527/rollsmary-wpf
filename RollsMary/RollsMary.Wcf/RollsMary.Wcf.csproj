@@ -426,7 +426,7 @@
     <Content Include="ExcelTemplate\RptTelebWalletTran_SCMv3Temp.xlsx" />
     <Content Include="ExcelTemplate\RptRETELEBTROLLINGSCMV3RPT.xlsx" />
     <Content Include="ExcelTemplate\RptRETELEBTSCMV3RPT.xlsx" />
-    <Content Include="ExcelTemplate\RtpTelebetTranTransferFundSCMV3.xlsx" />
+    <Content Include="ExcelTemplate\RptTelebetTranTransferFundSCMV3.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

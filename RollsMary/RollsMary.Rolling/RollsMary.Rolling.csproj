@@ -316,6 +316,9 @@
     <None Include="Service References\RollingService\RollingService111.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\RollingService\RollingService112.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\RollingService\RollingService2.xsd">
       <SubType>Designer</SubType>
     </None>

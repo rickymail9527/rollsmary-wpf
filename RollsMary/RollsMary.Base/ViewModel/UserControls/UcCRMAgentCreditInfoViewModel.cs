@@ -238,14 +238,14 @@ namespace RollsMary.Base.ViewModel.UserControls {
         //    }
         //}
 
-        private ObservableCollection<GetAgentIOUResult> __AgentIOUList;
-        public ObservableCollection<GetAgentIOUResult> AgentIOUList {
-            get { return __AgentIOUList; }
-            set {
-                if (AgentIOUList == value) return;
-                Set(() => AgentIOUList, ref __AgentIOUList, value);
-            }
-        }
+        //private ObservableCollection<GetAgentIOUResult> __AgentIOUList;
+        //public ObservableCollection<GetAgentIOUResult> AgentIOUList {
+        //    get { return __AgentIOUList; }
+        //    set {
+        //        if (AgentIOUList == value) return;
+        //        Set(() => AgentIOUList, ref __AgentIOUList, value);
+        //    }
+        //}
 
         //private GetAgentIOUResult __AgentIOUData = new GetAgentIOUResult();
 
@@ -287,47 +287,47 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
 
         private async void Load_AgentIOU() {
-            IsBusy = true;
-            if (!string.IsNullOrEmpty(wAgentCodeIn)) {
-                GetAgentIOURp _u = await __repository.GetAgentIOUAsync(
-                    new GetAgentIOURt() {
-                        pAgentCodeIn = wAgentCodeIn,
-                        pYearMonth = LoginInfo.wYearMth,
-                        pShowSubLevel = 'Y'
-                    });
-                if (_u.wRecordCount > 0) {
-                    AgentIOUList = new ObservableCollection<GetAgentIOUResult>(_u.wLst);
-                    //AgentIOUData = AgentIOUList.FirstOrDefault();
-                    wOutstanding = AgentIOUList.Sum(s => s.wOutstanding) ?? 0;
-                    wOverdueOutstanding = (AgentIOUList.Where(q => q.wOverdue == 'Y').Sum(s => s.wOutstanding)) ?? 0;
-                    wAvaibleCreditAmt = wCreditAmt - wOutstanding;
-                    wFreezeAmt = AgentIOUList.Sum(s => s.wFreezeAmt) ?? 0;
-                    wLastIOUDate = (DateTime)AgentIOUList.Max(s => s.wCheckOutDateTime);
-                    wLastOverdueDate = AgentIOUList.Max(s => ((DateTime)s.wCheckOutDateTime).AddDays(s.wCreditDay ?? 0));
-                    RaisePropertyChanged("wLastIOUDateStr");
-                    RaisePropertyChanged("wLastOverdueDateStr");
-                    int _countOutstanding = AgentIOUList.Count();
-                    int _countOverDue = AgentIOUList.Where(s => s.wOverdue == 'Y').Count();
-                    if (_countOutstanding > 0 && _countOverDue > 0)
-                        wOverduePercentage = (decimal)_countOverDue / (decimal)_countOutstanding;
-                    else
-                        wOverduePercentage = 0;
+            //IsBusy = true;
+            //if (!string.IsNullOrEmpty(wAgentCodeIn)) {
+            //    GetAgentIOURp _u = await __repository.GetAgentIOUAsync(
+            //        new GetAgentIOURt() {
+            //            pAgentCodeIn = wAgentCodeIn,
+            //            pYearMonth = LoginInfo.wYearMth,
+            //            pShowSubLevel = 'Y'
+            //        });
+            //    if (_u.wRecordCount > 0) {
+            //        AgentIOUList = new ObservableCollection<GetAgentIOUResult>(_u.wLst);
+            //        //AgentIOUData = AgentIOUList.FirstOrDefault();
+            //        wOutstanding = AgentIOUList.Sum(s => s.wOutstanding) ?? 0;
+            //        wOverdueOutstanding = (AgentIOUList.Where(q => q.wOverdue == 'Y').Sum(s => s.wOutstanding)) ?? 0;
+            //        wAvaibleCreditAmt = wCreditAmt - wOutstanding;
+            //        wFreezeAmt = AgentIOUList.Sum(s => s.wFreezeAmt) ?? 0;
+            //        wLastIOUDate = (DateTime)AgentIOUList.Max(s => s.wCheckOutDateTime);
+            //        wLastOverdueDate = AgentIOUList.Max(s => ((DateTime)s.wCheckOutDateTime).AddDays(s.wCreditDay ?? 0));
+            //        RaisePropertyChanged("wLastIOUDateStr");
+            //        RaisePropertyChanged("wLastOverdueDateStr");
+            //        int _countOutstanding = AgentIOUList.Count();
+            //        int _countOverDue = AgentIOUList.Where(s => s.wOverdue == 'Y').Count();
+            //        if (_countOutstanding > 0 && _countOverDue > 0)
+            //            wOverduePercentage = (decimal)_countOverDue / (decimal)_countOutstanding;
+            //        else
+            //            wOverduePercentage = 0;
 
-                    if (_countOverDue > 0)
-                        wAvgOverdueDay = (AgentIOUList.Where(s => s.wOverdue == 'Y').Sum(s => s.wDayOverDue) ?? 0) / _countOverDue;
-                    else
-                        wAvgOverdueDay = 0;
+            //        if (_countOverDue > 0)
+            //            wAvgOverdueDay = (AgentIOUList.Where(s => s.wOverdue == 'Y').Sum(s => s.wDayOverDue) ?? 0) / _countOverDue;
+            //        else
+            //            wAvgOverdueDay = 0;
 
-                    wMaxOverdueDay = AgentIOUList.Max(s => s.wDayOverDue) ?? 0;
+            //        wMaxOverdueDay = AgentIOUList.Max(s => s.wDayOverDue) ?? 0;
 
-                    CalBarChatPercentage();
-                } else {
-                    AgentIOUList = null;
-                }
-            } else {
-                AgentIOUList = null;
-            }
-            IsBusy = false;
+            //        CalBarChatPercentage();
+            //    } else {
+            //        AgentIOUList = null;
+            //    }
+            //} else {
+            //    AgentIOUList = null;
+            //}
+            //IsBusy = false;
         }
 
         private void CalBarChatPercentage() {

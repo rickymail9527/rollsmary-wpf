@@ -12657,7 +12657,10 @@ namespace RollsMary.Rolling.RollingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long RowIDField;
+        private System.Nullable<long> RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> TelbTranVerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCardCodeField;
@@ -12696,7 +12699,7 @@ namespace RollsMary.Rolling.RollingService {
         private string wChipCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wCompNoField;
+        private System.Nullable<int> wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCounterField;
@@ -12708,13 +12711,13 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<decimal> wCustWinLossField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wDateField;
+        private System.Nullable<System.DateTime> wDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wInDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wIsIOUBonusIField;
+        private System.Nullable<int> wIsIOUBonusIField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLineGrpField;
@@ -12744,7 +12747,7 @@ namespace RollsMary.Rolling.RollingService {
         private string wRollCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wRollingField;
+        private System.Nullable<decimal> wRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wRollingKeyField;
@@ -12753,13 +12756,13 @@ namespace RollsMary.Rolling.RollingService {
         private string wSettleCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wShiftField;
+        private System.Nullable<char> wShiftField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wShowTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wStatusField;
+        private System.Nullable<char> wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wStatus_PlaceField;
@@ -12768,10 +12771,10 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<char> wStatus_SMSField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wTableCheckOutAmtField;
+        private System.Nullable<decimal> wTableCheckOutAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wTipsField;
+        private System.Nullable<decimal> wTipsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTranNoField;
@@ -12786,7 +12789,7 @@ namespace RollsMary.Rolling.RollingService {
         private string wViewGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wWinLossField;
+        private System.Nullable<decimal> wWinLossField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -12799,7 +12802,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long RowID {
+        public System.Nullable<long> RowID {
             get {
                 return this.RowIDField;
             }
@@ -12807,6 +12810,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> TelbTranVer {
+            get {
+                return this.TelbTranVerField;
+            }
+            set {
+                if ((this.TelbTranVerField.Equals(value) != true)) {
+                    this.TelbTranVerField = value;
+                    this.RaisePropertyChanged("TelbTranVer");
                 }
             }
         }
@@ -12968,7 +12984,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wCompNo {
+        public System.Nullable<int> wCompNo {
             get {
                 return this.wCompNoField;
             }
@@ -13020,7 +13036,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wDate {
+        public System.Nullable<System.DateTime> wDate {
             get {
                 return this.wDateField;
             }
@@ -13046,7 +13062,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wIsIOUBonusI {
+        public System.Nullable<int> wIsIOUBonusI {
             get {
                 return this.wIsIOUBonusIField;
             }
@@ -13176,7 +13192,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wRolling {
+        public System.Nullable<decimal> wRolling {
             get {
                 return this.wRollingField;
             }
@@ -13215,7 +13231,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wShift {
+        public System.Nullable<char> wShift {
             get {
                 return this.wShiftField;
             }
@@ -13241,7 +13257,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wStatus {
+        public System.Nullable<char> wStatus {
             get {
                 return this.wStatusField;
             }
@@ -13280,7 +13296,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wTableCheckOutAmt {
+        public System.Nullable<decimal> wTableCheckOutAmt {
             get {
                 return this.wTableCheckOutAmtField;
             }
@@ -13293,7 +13309,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wTips {
+        public System.Nullable<decimal> wTips {
             get {
                 return this.wTipsField;
             }
@@ -13358,7 +13374,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wWinLoss {
+        public System.Nullable<decimal> wWinLoss {
             get {
                 return this.wWinLossField;
             }
@@ -16182,6 +16198,12 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<long> RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> TelbTranVerField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wATARefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCardCodeDisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -16198,6 +16220,9 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wBPlayRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBatchGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCNameField;
@@ -16243,6 +16268,9 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsSkipNationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsSuspendField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLineGrpField;
@@ -16349,6 +16377,32 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> TelbTranVer {
+            get {
+                return this.TelbTranVerField;
+            }
+            set {
+                if ((this.TelbTranVerField.Equals(value) != true)) {
+                    this.TelbTranVerField = value;
+                    this.RaisePropertyChanged("TelbTranVer");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wATARefNo {
+            get {
+                return this.wATARefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wATARefNoField, value) != true)) {
+                    this.wATARefNoField = value;
+                    this.RaisePropertyChanged("wATARefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wAgentCardCodeDisplay {
             get {
                 return this.wAgentCardCodeDisplayField;
@@ -16422,6 +16476,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.wBPlayRefNoField, value) != true)) {
                     this.wBPlayRefNoField = value;
                     this.RaisePropertyChanged("wBPlayRefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBatchGuid {
+            get {
+                return this.wBatchGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBatchGuidField, value) != true)) {
+                    this.wBatchGuidField = value;
+                    this.RaisePropertyChanged("wBatchGuid");
                 }
             }
         }
@@ -16617,6 +16684,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.wIsSkipNationField.Equals(value) != true)) {
                     this.wIsSkipNationField = value;
                     this.RaisePropertyChanged("wIsSkipNation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsSuspend {
+            get {
+                return this.wIsSuspendField;
+            }
+            set {
+                if ((this.wIsSuspendField.Equals(value) != true)) {
+                    this.wIsSuspendField = value;
+                    this.RaisePropertyChanged("wIsSuspend");
                 }
             }
         }

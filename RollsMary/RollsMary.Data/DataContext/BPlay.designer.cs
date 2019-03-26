@@ -291,6 +291,13 @@ namespace RollsMary.Data.DataContext.BPlayDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pAgentCodeIn, pBPlayTranRefNo, pStartDate, pEndDate, pSettleDate, pStatusBPlay, pGameSite, pRollTranYearMth, pLineGrp, pCageCodeIn, pPageSize, pPageNum);
 			return ((ISingleResult<GetBPlayTranDtlResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSysTable")]
+		public ISingleResult<GetSysTableResult> GetSysTable()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<GetSysTableResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgentBalResult
@@ -9954,6 +9961,122 @@ namespace RollsMary.Data.DataContext.BPlayDataContext
 				if ((this._wIsTelebetTranV3 != value))
 				{
 					this._wIsTelebetTranV3 = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSysTableResult
+	{
+		
+		private string _wItemCode;
+		
+		private string _wDesc;
+		
+		private string _wValue;
+		
+		private string _wType;
+		
+		private System.Nullable<int> _wCompNo;
+		
+		private string _wLocationGrp;
+		
+		public GetSysTableResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wItemCode", DbType="VarChar(50)")]
+		public string wItemCode
+		{
+			get
+			{
+				return this._wItemCode;
+			}
+			set
+			{
+				if ((this._wItemCode != value))
+				{
+					this._wItemCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDesc", DbType="NVarChar(100)")]
+		public string wDesc
+		{
+			get
+			{
+				return this._wDesc;
+			}
+			set
+			{
+				if ((this._wDesc != value))
+				{
+					this._wDesc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="NVarChar(3000)")]
+		public string wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(10)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
+		public System.Nullable<int> wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationGrp", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wLocationGrp
+		{
+			get
+			{
+				return this._wLocationGrp;
+			}
+			set
+			{
+				if ((this._wLocationGrp != value))
+				{
+					this._wLocationGrp = value;
 				}
 			}
 		}

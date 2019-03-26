@@ -651,17 +651,17 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
-        public async Task<GetCRMLookUpRp> GetCRMLookUp(GetCRMLookUpRt pRt) {
-            GetCRMLookUpRp _rtn = new GetCRMLookUpRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetCRMLookUpAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
+        //public async Task<GetCRMLookUpRp> GetCRMLookUp(GetCRMLookUpRt pRt) {
+        //    GetCRMLookUpRp _rtn = new GetCRMLookUpRp();
+        //    using (var _client = CreateClient()) {
+        //        try {
+        //            _rtn = await _client.GetCRMLookUpAsync(pRt);
+        //        } catch (Exception ex) {
+        //            throw ex;
+        //        }
+        //    }
+        //    return _rtn;
+        //}
 
         public GetServiceCounterRp GetServiceCounter() {
             GetServiceCounterRp _rtn = new GetServiceCounterRp();

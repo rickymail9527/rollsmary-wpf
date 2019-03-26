@@ -6159,6 +6159,12 @@ namespace RollsMary.Store.StoreService {
         private long pTelebetTranDtlRowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pTelebetWalletTranRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pUUIDChipBField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pUpdByField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -6180,6 +6186,32 @@ namespace RollsMary.Store.StoreService {
                 if ((this.pTelebetTranDtlRowIDField.Equals(value) != true)) {
                     this.pTelebetTranDtlRowIDField = value;
                     this.RaisePropertyChanged("pTelebetTranDtlRowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pTelebetWalletTranRID {
+            get {
+                return this.pTelebetWalletTranRIDField;
+            }
+            set {
+                if ((this.pTelebetWalletTranRIDField.Equals(value) != true)) {
+                    this.pTelebetWalletTranRIDField = value;
+                    this.RaisePropertyChanged("pTelebetWalletTranRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pUUIDChipB {
+            get {
+                return this.pUUIDChipBField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pUUIDChipBField, value) != true)) {
+                    this.pUUIDChipBField = value;
+                    this.RaisePropertyChanged("pUUIDChipB");
                 }
             }
         }
@@ -10382,6 +10414,19 @@ namespace RollsMary.Store.StoreService {
     [System.Runtime.Serialization.DataContractAttribute(Name="SCMv3EasyBetApprovalFundInCompleteRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Store")]
     [System.SerializableAttribute()]
     public partial class SCMv3EasyBetApprovalFundInCompleteRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UUIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UUID {
+            get {
+                return this.UUIDField;
+            }
+            set {
+                this.UUIDField = value;
+            }
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]

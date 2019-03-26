@@ -172,6 +172,7 @@
     <Compile Include="Api\RequestModels\FundInRequestRt.cs" />
     <Compile Include="Api\RequestModels\GameRecordRt.cs" />
     <Compile Include="Api\RequestModels\LiveGameMemberRt.cs" />
+    <Compile Include="Api\RequestModels\MemberMaxWinLimitRt.cs" />
     <Compile Include="Api\RequestModels\OperationMonitorTableRt.cs" />
     <Compile Include="Api\ResponseModels\CreateLiveGameAdmissionRp.cs" />
     <Compile Include="Api\ResponseModels\GameRecordRp.cs" />
@@ -801,8 +802,7 @@
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetRollingSumSCMv3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetSCMv3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebWalletTran_SCMv3.cs" />
-    <Compile Include="Infos\Report\SCMV3Report\ExRtpTelebetTranTransferFundSCMV3.cs" />
-    <Compile Include="Infos\Report\SCMV3Report\ExRtpTelebWalletTranRemainAmountSCMv3.cs" />
+    <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetTranTransferFundSCMV3.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptCRMContactTran.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptRollTranInTouchManagement.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptTipsTranReport.cs" />

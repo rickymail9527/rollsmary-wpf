@@ -30422,4 +30422,61 @@
   <data name="global_txtNumberOfEasyBet" xml:space="preserve">
     <value>好E投人客數</value>
   </data>
+  <data name="txtTelbActionType_ROLLING" xml:space="preserve">
+    <value>轉碼交收</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_ABC" xml:space="preserve">
+    <value>調整買碼(現金碼-&gt;泥碼)</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_AFI" xml:space="preserve">
+    <value>調整出碼</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_AFO" xml:space="preserve">
+    <value>調整提取</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_ASC" xml:space="preserve">
+    <value>調整賣碼(泥碼-&gt;現金碼)</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_AWL" xml:space="preserve">
+    <value>調整輸贏</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_B" xml:space="preserve">
+    <value>下注</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_MBC" xml:space="preserve">
+    <value>客人買碼(現金碼-&gt;泥碼)</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_MSC" xml:space="preserve">
+    <value>客人賣碼(泥碼-&gt;現金碼)</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_PBC" xml:space="preserve">
+    <value>道具碼買碼(現金碼-&gt;泥碼)</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_PFI" xml:space="preserve">
+    <value>道具碼存入</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_PFO" xml:space="preserve">
+    <value>道具碼提取</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_PSC" xml:space="preserve">
+    <value>道具碼賣碼(泥碼-&gt;現金碼)</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_TFI" xml:space="preserve">
+    <value>客人在V1 錢包存入, 錢是來自V2錢包</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_TFO" xml:space="preserve">
+    <value>客人在V2 錢包提取, 搬去V1 錢包</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_PT" xml:space="preserve">
+    <value>小費</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_SBC" xml:space="preserve">
+    <value>系統自動買碼</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_SFI" xml:space="preserve">
+    <value>主管特批存入</value>
+  </data>
+  <data name="txtTeleBetGameHistTranTypeCd_SFO" xml:space="preserve">
+    <value>主管特批提取</value>
+  </data>
 </root>

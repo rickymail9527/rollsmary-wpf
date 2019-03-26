@@ -1884,5 +1884,15 @@ namespace RollsMary.Queue {
             }
 
         }
+
+        //R#56862,OP#26103,PitShift場面截更要call api:api/v3/common/zoneDayCutOff,通知SCM
+        public void ProcessZoneDayCutOff(string pZoneCd, string pSettleMonth, string pSettleDay, DateTime pCageStartTime) {
+            try {
+                __info.SetProcessZoneDayCutOff(pZoneCd, pSettleMonth, pSettleDay, pCageStartTime);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

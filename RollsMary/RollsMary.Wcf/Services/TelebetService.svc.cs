@@ -1711,7 +1711,7 @@ namespace RollsMary.Wcf.Services {
         public RetryTeleBetApprovalFundInCompleteRp RetryTeleBetApprovalFundInComplete(RetryTeleBetApprovalFundInCompleteRt pRt) {
             RetryTeleBetApprovalFundInCompleteRp _rp = new RetryTeleBetApprovalFundInCompleteRp();
             string _msg = String.Empty;
-            int? _errCode = -1;
+            int? _errCode = 0;
 
             try {
                 TelebetInfo _info = new TelebetInfo();

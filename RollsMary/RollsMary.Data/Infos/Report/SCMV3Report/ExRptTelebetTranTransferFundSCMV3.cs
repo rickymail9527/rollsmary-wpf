@@ -8,8 +8,8 @@ using System.IO;
 using System.Linq;
 
 namespace RollsMary.Data.Infos.Report {
-    public class ExRtpTelebetTranTransferFundSCMV3 : BaseExcelReport, IExcelReport {
-        public ExRtpTelebetTranTransferFundSCMV3(NameValueCollection valCollect) {
+    public class ExRptTelebetTranTransferFundSCMV3 : BaseExcelReport, IExcelReport {
+        public ExRptTelebetTranTransferFundSCMV3(NameValueCollection valCollect) {
             __valCollect = valCollect;
             base.InitParam();
         }
@@ -22,7 +22,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
             if (__valCollect["pTelbTranVer"] is string) int.TryParse(__valCollect["pTelbTranVer"], out pTelbTranVer);
 
-            var _xlsx = "RtpTelebetTranTransferFundSCMV3.xlsx";
+            var _xlsx = "RptTelebetTranTransferFundSCMV3.xlsx";
             var _path = Path.Combine(__currDirectory + "ExcelTemplate", _xlsx);
 
             if (!File.Exists(_path))
@@ -40,7 +40,7 @@ namespace RollsMary.Data.Infos.Report {
             }
 
             var _info = new ReportInfo();
-            var _lst = _info.GetRtpTelebetTranTransferFund(pFDate, pTDate, pTelbTranVer);
+            var _lst = _info.GetRptTelebetTranTransferFund(pFDate, pTDate, pTelbTranVer);
             if (_lst?.Count > 0) {
                 using (var _tempMS = new MemoryStream(File.ReadAllBytes(pTemplatePath))) {
                     var _excel = ExcelFile.Load(_tempMS, LoadOptions.XlsxDefault);

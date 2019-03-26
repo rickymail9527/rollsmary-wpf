@@ -146,17 +146,17 @@ namespace RollsMary.Base.Service {
 
         Task<GetAgentCustomerList_ByAgentCodeInRp> GetAgentCustomerList_ByAgentCodeInAsync(GetByAgentCodeIn_Base pRt);
 
-        Task<GetAgentRollRankRp> GetAgentRollRankAsync(GetAgentRollRankRt pRt);
+        //Task<GetAgentRollRankRp> GetAgentRollRankAsync(GetAgentRollRankRt pRt);
 
-        Task<GetAgentRollingFlowRp> GetAgentRollingFlowAsync(GetAgentRollingFlowRt pRt);
+        //Task<GetAgentRollingFlowRp> GetAgentRollingFlowAsync(GetAgentRollingFlowRt pRt);
 
-        Task<GetAgentCustWLSettleInstantRp> GetAgentCustWLSettleInstantAsync(GetAgentCustWLSettleInstantRt pRt);
+        //Task<GetAgentCustWLSettleInstantRp> GetAgentCustWLSettleInstantAsync(GetAgentCustWLSettleInstantRt pRt);
 
-        Task<GetAgentIOURp> GetAgentIOUAsync(GetAgentIOURt pRt);
+        //Task<GetAgentIOURp> GetAgentIOUAsync(GetAgentIOURt pRt);
 
         //Task<GetAgentCreditRp> GetAgentCreditAsync(GetAgentCreditRt pRt);
 
-        Task<GetAgentTypeCRMDashRp> GetAgentTypeCRMDashAsync(GetAgentTypeCRMDashRt pRt);
+        //Task<GetAgentTypeCRMDashRp> GetAgentTypeCRMDashAsync(GetAgentTypeCRMDashRt pRt);
 
         Task<GetAgentSummaryCredit_UpLvl_V2Rp> GetAgentSummaryCredit_UpLvl_V2Async(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt);
 

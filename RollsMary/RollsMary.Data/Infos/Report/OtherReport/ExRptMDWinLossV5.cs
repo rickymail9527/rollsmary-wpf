@@ -7545,7 +7545,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             int _SubMainTitle_RowHeight = 500;
             int _SubTitle_RowHeight = 500;
             int _Item_RowHeight = 500;
-            int pageMaxRowHeight = 27000;
+            int pageMaxRowHeight = 26300;
 
 
             _ws.Columns[0].Width = 654;
@@ -8019,6 +8019,7 @@ false, "", true, 6, 10);
                 }
             }
 
+
             //上線戶口
             #region 上線戶口資料
             currentRowHeight += 315;
@@ -8047,9 +8048,7 @@ false, "", true, 6, 10);
                 for (int i = 0; i < LstUpLvAgentInfo.Count; i++) {
 
                     if (currentRowHeight + 7245 > pageMaxRowHeight) {
-                        /* check Row Height  
-                         * Section 博彩產品   8330
-                         */
+
                         _ws.HorizontalPageBreaks.Add(CurrRow);
                         currentRowHeight = 1575 + 7245;
 
@@ -8170,7 +8169,7 @@ false, "", true, 6, 10);
                     FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 24);
 
 
-                    CurrRow += 3;
+                    CurrRow += 2;
                 }
 
             } else {
@@ -8219,6 +8218,7 @@ false, "", true, 6, 10);
             } else {
                 currentRowHeight += 8330;
             }
+
 
 
 
@@ -8550,11 +8550,12 @@ false, "", true, 6, 10);
 
             #endregion
 
+
+
             CurrRow++;
 
 
             #endregion
-
 
 
 
@@ -8918,10 +8919,21 @@ false, "", true, 6, 10);
                 CurrRow++;
                 _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtNoRelativeData;
                 FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 51);
+                currentRowHeight += 315;
+
                 CurrRow++;
             }
 
             #endregion
+
+            if (currentRowHeight + 1575 + 1425 + 865 > pageMaxRowHeight) {
+                _ws.HorizontalPageBreaks.Add(CurrRow + 1);
+                currentRowHeight = 1575 + 1575 + 1425;
+            } else {
+                currentRowHeight = currentRowHeight + 1575 + 1425;
+
+            }
+
 
 
 
@@ -8931,7 +8943,7 @@ false, "", true, 6, 10);
 
 
             //關聯戶口
-            currentRowHeight += 315;
+
 
 
             #region 關聯戶口
@@ -8940,7 +8952,7 @@ false, "", true, 6, 10);
             // FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 0, 16, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
 
             FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor, 550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
-            currentRowHeight += 1575;
+            //currentRowHeight += 1575;
 
             CurrRow++;
             int _AgentRelationFirstRow = CurrRow;
@@ -8955,7 +8967,7 @@ false, "", true, 6, 10);
             FormatFreeStyle(_ws, "AP", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleTextColor, 550, HorizontalAlignmentStyle.Left, false, "", true, 41, 51, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
 
             _ws.Cells["A" + (CurrRow + 1)].Row.Height = _MainTitle_RowHeight;
-            currentRowHeight += _MainTitle_RowHeight;
+            //currentRowHeight += _MainTitle_RowHeight;
 
             CurrRow++;
 
@@ -9023,7 +9035,10 @@ false, "", true, 6, 10);
             #endregion
 
             //介紹人身份
+
             currentRowHeight += 315;
+
+
 
             if (currentRowHeight + _MainTitle_RowHeight + 865 + 865 > pageMaxRowHeight) {
 
@@ -9118,6 +9133,14 @@ false, "", true, 6, 10);
             #endregion
 
 
+
+
+            if (currentRowHeight + 1425 + 1425 + 315 > pageMaxRowHeight) {
+
+                _ws.HorizontalPageBreaks.Add(CurrRow);
+                currentRowHeight = 1575 + 1425 + 1425 + 315;
+            }
+
             // 投訴/需求
             #region 投訴/需求
             CurrRow++;
@@ -9142,19 +9165,19 @@ false, "", true, 6, 10);
 
 
 
-
             /*
-                        for (int i = 0; i < CurrRow; i++) {
 
-                            _ws.Cells["BA" + (i + 1)].Value = _ws.Rows[i].Height;
+            for (int i = 0; i < CurrRow; i++) {
 
-                        }
-                        if (pIncludeDecimal == "Y") {
-                            _ws.Columns[53].Delete();
-                            _ws.Columns[52].Delete();
-                        }*/
+                _ws.Cells["BA" + (i + 1)].Value = _ws.Rows[i].Height;
 
+            }
+            if (pIncludeDecimal == "Y") {
+                _ws.Columns[53].Delete();
+                _ws.Columns[52].Delete();
+            }
 
+            */
         }
 
         private void Profile_All_bak(string pPrintDate, string pYear, MemoryStream wPhoto, MemoryStream wBossPhoto, ExcelWorksheet _ws, List<GetRptMDV4WinLossInfoResult> LstMDInfo,

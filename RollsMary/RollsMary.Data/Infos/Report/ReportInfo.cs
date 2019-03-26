@@ -2332,11 +2332,11 @@ namespace RollsMary.Data.Infos {
         }
 
         //GetRtpTelebetTranTransferFund
-        public List<DataContext.SUNERP.ReportContext.GetRtpTelebetTranTransferFundResult> GetRtpTelebetTranTransferFund(DateTime? pFDate, DateTime? pTDate, int pTelbTranVer) {
-            List<DataContext.SUNERP.ReportContext.GetRtpTelebetTranTransferFundResult> _lst = null;
+        public List<DataContext.SUNERP.ReportContext.GetRptTelebetTranTransferFundResult> GetRptTelebetTranTransferFund(DateTime? pFDate, DateTime? pTDate, int pTelbTranVer) {
+            List<DataContext.SUNERP.ReportContext.GetRptTelebetTranTransferFundResult> _lst = null;
             try {
                 using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(connectionString_sunerp)) {
-                    _lst = _dc.GetRtpTelebetTranTransferFund(pFDate, pTDate, pTelbTranVer).ToList();
+                    _lst = _dc.GetRptTelebetTranTransferFund(pFDate, pTDate, pTelbTranVer).ToList();
                 }
                 return _lst;
             } catch (Exception e) {

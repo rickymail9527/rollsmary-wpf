@@ -103,92 +103,92 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
-        private ObservableCollection<GetAgentRollRankResult> __AgentRollRankDataList;
-        public ObservableCollection<GetAgentRollRankResult> AgentRollRankDataList {
-            get { return __AgentRollRankDataList; }
-            set {
-                if (AgentRollRankDataList == value) return;
-                Set(() => AgentRollRankDataList, ref __AgentRollRankDataList, value);
-            }
-        }
+        //private ObservableCollection<GetAgentRollRankResult> __AgentRollRankDataList;
+        //public ObservableCollection<GetAgentRollRankResult> AgentRollRankDataList {
+        //    get { return __AgentRollRankDataList; }
+        //    set {
+        //        if (AgentRollRankDataList == value) return;
+        //        Set(() => AgentRollRankDataList, ref __AgentRollRankDataList, value);
+        //    }
+        //}
 
-        private GetAgentRollRankResult __AgentRollRankData = new GetAgentRollRankResult();
+        //private GetAgentRollRankResult __AgentRollRankData = new GetAgentRollRankResult();
 
-        public GetAgentRollRankResult AgentRollRankData {
-            get {
-                if (__AgentRollRankData == null)
-                    __AgentRollRankData = new GetAgentRollRankResult();
+        //public GetAgentRollRankResult AgentRollRankData {
+        //    get {
+        //        if (__AgentRollRankData == null)
+        //            __AgentRollRankData = new GetAgentRollRankResult();
 
-                return __AgentRollRankData;
-            }
-            set {
-                if (AgentRollRankData == value) return;
-                Set(() => AgentRollRankData, ref __AgentRollRankData, value);
-            }
-        }
+        //        return __AgentRollRankData;
+        //    }
+        //    set {
+        //        if (AgentRollRankData == value) return;
+        //        Set(() => AgentRollRankData, ref __AgentRollRankData, value);
+        //    }
+        //}
 
-        private ObservableCollection<GetAgentRollingFlowResult> __AgentRollingFlowList;
-        public ObservableCollection<GetAgentRollingFlowResult> AgentRollingFlowList {
-            get { return __AgentRollingFlowList; }
-            set {
-                if (AgentRollingFlowList == value) return;
-                Set(() => AgentRollingFlowList, ref __AgentRollingFlowList, value);
-            }
-        }
+        //private ObservableCollection<GetAgentRollingFlowResult> __AgentRollingFlowList;
+        //public ObservableCollection<GetAgentRollingFlowResult> AgentRollingFlowList {
+        //    get { return __AgentRollingFlowList; }
+        //    set {
+        //        if (AgentRollingFlowList == value) return;
+        //        Set(() => AgentRollingFlowList, ref __AgentRollingFlowList, value);
+        //    }
+        //}
         #endregion
 
         #region Function
         private async void Load_AgentRollRankData() {
-            IsBusy = true;
-            if (!string.IsNullOrEmpty(wAgentCodeIn)) {
-                GetAgentRollRankRp _u = await __repository.GetAgentRollRankAsync(
-                    new GetAgentRollRankRt() {
-                        pAgentCodeIn = wAgentCodeIn,
-                        pEndYear = LoginInfo.wYearMth.Substring(0, 4),
-                        pEndMonth = LoginInfo.wYearMth.Substring(4, 2),
-                        pNumOfMonth = Convert.ToInt32(wNumOfMonth)
-                    });
+            //IsBusy = true;
+            //if (!string.IsNullOrEmpty(wAgentCodeIn)) {
+            //    GetAgentRollRankRp _u = await __repository.GetAgentRollRankAsync(
+            //        new GetAgentRollRankRt() {
+            //            pAgentCodeIn = wAgentCodeIn,
+            //            pEndYear = LoginInfo.wYearMth.Substring(0, 4),
+            //            pEndMonth = LoginInfo.wYearMth.Substring(4, 2),
+            //            pNumOfMonth = Convert.ToInt32(wNumOfMonth)
+            //        });
 
-                if (_u.wRecordCount > 0) {
-                    AgentRollRankDataList = new ObservableCollection<GetAgentRollRankResult>(_u.wLst);
-                    AgentRollRankData = AgentRollRankDataList.FirstOrDefault();
-                    decimal _totalRolling = (AgentRollRankData.wRollingA ?? 0) + (AgentRollRankData.wRollingB ?? 0) + (AgentRollRankData.wRollingTelB ?? 0);
-                    if (_totalRolling > 0) {
-                        wRollingAPct = ((AgentRollRankData.wRollingA ?? 0) / _totalRolling) * 100;
-                        wRollingAPctBar = wRollingAPct * __RollProportionChatValue;
-                        wRollingBPct = ((AgentRollRankData.wRollingB ?? 0) / _totalRolling) * 100;
-                        wRollingBPctBar = wRollingBPct * __RollProportionChatValue;
-                        wRollingTelBPct = ((AgentRollRankData.wRollingTelB ?? 0) / _totalRolling) * 100;
-                        wRollingTelBPctBar = wRollingTelBPct * __RollProportionChatValue;
-                    }
-                } else {
-                    AgentRollRankDataList = null;
-                }
-            } else {
-                AgentRollRankDataList = null;
-            }
-            IsBusy = false;
+            //    if (_u.wRecordCount > 0) {
+            //        AgentRollRankDataList = new ObservableCollection<GetAgentRollRankResult>(_u.wLst);
+            //        AgentRollRankData = AgentRollRankDataList.FirstOrDefault();
+            //        decimal _totalRolling = (AgentRollRankData.wRollingA ?? 0) + (AgentRollRankData.wRollingB ?? 0) + (AgentRollRankData.wRollingTelB ?? 0);
+            //        if (_totalRolling > 0) {
+            //            wRollingAPct = ((AgentRollRankData.wRollingA ?? 0) / _totalRolling) * 100;
+            //            wRollingAPctBar = wRollingAPct * __RollProportionChatValue;
+            //            wRollingBPct = ((AgentRollRankData.wRollingB ?? 0) / _totalRolling) * 100;
+            //            wRollingBPctBar = wRollingBPct * __RollProportionChatValue;
+            //            wRollingTelBPct = ((AgentRollRankData.wRollingTelB ?? 0) / _totalRolling) * 100;
+            //            wRollingTelBPctBar = wRollingTelBPct * __RollProportionChatValue;
+            //        }
+            //    } else {
+            //        AgentRollRankDataList = null;
+            //    }
+            //} else {
+            //    AgentRollRankDataList = null;
+            //}
+            //IsBusy = false;
         }
 
         private async void Load_AgentRollingFlowData() {
-            if (!string.IsNullOrEmpty(wAgentCodeIn)) {
-                GetAgentRollingFlowRp _u = await __repository.GetAgentRollingFlowAsync(
-                    new GetAgentRollingFlowRt() {
-                        pAgentCodeIn = wAgentCodeIn,
-                        pEndYear = LoginInfo.wYearMth.Substring(0, 4),
-                        pEndMonth = LoginInfo.wYearMth.Substring(4, 2),
-                        pNumOfMonth = 6
-                    });
+            //if (!string.IsNullOrEmpty(wAgentCodeIn)) {
+            //    GetAgentRollingFlowRp _u = await __repository.GetAgentRollingFlowAsync(
+            //        new GetAgentRollingFlowRt() {
+            //            pAgentCodeIn = wAgentCodeIn,
+            //            pEndYear = LoginInfo.wYearMth.Substring(0, 4),
+            //            pEndMonth = LoginInfo.wYearMth.Substring(4, 2),
+            //            pNumOfMonth = 6
+            //        });
 
-                if (_u.wRecordCount > 0) {
-                    AgentRollingFlowList = new ObservableCollection<GetAgentRollingFlowResult>(_u.wLst);
+            //    if (_u.wRecordCount > 0) {
+            //        AgentRollingFlowList = new ObservableCollection<GetAgentRollingFlowResult>(_u.wLst);
 
-                } else {
-                    AgentRollRankDataList = null;
-                }
-            } else {
-                AgentRollRankDataList = null;
-            }
+            //    } else {
+            //        AgentRollRankDataList = null;
+            //    }
+            //} else {
+            //    AgentRollRankDataList = null;
+            //}
         }
         #endregion
 

@@ -28500,6 +28500,9 @@ namespace RollsMary.TeleBet.TelebetService {
         private string RemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long ReservedByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char ResponseStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -28782,6 +28785,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((object.ReferenceEquals(this.RemarkField, value) != true)) {
                     this.RemarkField = value;
                     this.RaisePropertyChanged("Remark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long ReservedBy {
+            get {
+                return this.ReservedByField;
+            }
+            set {
+                if ((this.ReservedByField.Equals(value) != true)) {
+                    this.ReservedByField = value;
+                    this.RaisePropertyChanged("ReservedBy");
                 }
             }
         }

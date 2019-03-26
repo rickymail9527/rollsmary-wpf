@@ -376,22 +376,7 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Header="">
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Button
-                                                        Command="{Binding DataContext.RetryFundOutCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
-                                                        CommandParameter="{Binding}"
-                                                        Content="{x:Static lang:Lang.txtRetry}"
-                                                        DataContext="{Binding}"
-                                                        ToolTipService.ToolTip="{x:Static lang:Lang.txtRetry}"
-                                                        Visibility="{Binding VisRetryFundOutProcess, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}" />
-                                                </StackPanel>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-                                        <GridViewColumn DisplayMemberBinding="{Binding ActionType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTypeOptLst.Options_V3}}" Header="{x:Static lang:Lang.wType}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding ActionType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTypeOptLst.Options_V3}}" Header="{x:Static lang:Lang.wType}" />
                                     <GridViewColumn
                                         b:GridViewSort.PropertyName="CrtTimestamp"
                                         DisplayMemberBinding="{Binding CrtTimestamp, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"

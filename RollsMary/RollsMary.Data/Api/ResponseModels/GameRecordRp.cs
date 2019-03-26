@@ -1,9 +1,10 @@
 ﻿using Newtonsoft.Json;
+using RollsMary.Share.Helper;
 using System;
 using System.Collections.Generic;
 
 namespace RollsMary.Data.Api.ResponseModels {
-    public class GameRecordRp {
+    public class GameRecordRp: CallApiRpMsg {
         [JsonProperty(PropertyName = "totalCount")]
         public int totalCount { get; set; }
 

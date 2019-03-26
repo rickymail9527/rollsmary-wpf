@@ -99,6 +99,9 @@
                         </b:ListViewEx.ItemContainerStyle>
                         <b:ListViewEx.View>
                             <GridView>
+                                <!--2019-03-21 加上公司的COLUMN-->
+                                <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.wComp}" />
+                                
                                 <GridViewColumn DisplayMemberBinding="{Binding wTranAgentCode_Display}" Header="{x:Static lang:Lang.wAgentCode}" />
 
                                 <GridViewColumn DisplayMemberBinding="{Binding wTransferName}" Header="{x:Static lang:Lang.wTranName}" />

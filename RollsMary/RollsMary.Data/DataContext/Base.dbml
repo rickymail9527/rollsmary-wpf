@@ -1753,30 +1753,6 @@
       <Column Name="wLvl2CreditContractNo" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetFlowSet" Method="GetFlowSet">
-    <Parameter Name="pFlowCd" Type="System.String" DbType="VarChar(40)" />
-    <ElementType Name="GetFlowSetResult">
-      <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wFlowCd" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
-      <Column Name="wSeq" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wFunctionCd" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
-      <Column Name="wCheckField" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
-      <Column Name="wCheckValue" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wQuery" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="wDisplayModel" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
-      <Column Name="wParamField" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
-      <Column Name="wValueField" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
-      <Column Name="wCanNew" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wParamInModel" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
-      <Column Name="wParamInField" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="wParamInDllName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wQueryForNew" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
-      <Column Name="wQueryForAlert" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="wNextStep" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wNamespace" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
-      <Column Name="wDllName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgentLabel_MD" Method="GetAgentLabel_MD">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pFunctionCd" Type="System.String" DbType="VarChar(20)" />
@@ -4073,6 +4049,30 @@
       <Column Name="wAmount_Share" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wAmount_WynnShare" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wAmount_NonShare" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetFlowSet" Method="GetFlowSet">
+    <Parameter Name="pFlowCd" Type="System.String" DbType="VarChar(40)" />
+    <ElementType Name="GetFlowSetResult">
+      <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wFlowCd" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wSeq" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wFunctionCd" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wCheckField" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
+      <Column Name="wCheckValue" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wQuery" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wDisplayModel" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="wParamField" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wValueField" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wCanNew" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wParamInModel" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="wParamInField" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="wParamInDllName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wQueryForNew" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wQueryForAlert" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wNextStep" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wNamespace" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wDllName" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

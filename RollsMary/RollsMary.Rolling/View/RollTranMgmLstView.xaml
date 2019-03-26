@@ -340,6 +340,7 @@
                                 <GridViewColumn DisplayMemberBinding="{Binding wCustWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCustWinLoss}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.global_txtRefNo}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wShowType}"  Header="{x:Static lang:Lang.wRollShowType}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding TelbTranVer, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTranVerOptLst.OptionsAll}}" Header="{x:Static lang:Lang.txtTelbTranVer}" />
                             </GridView>
                         </b:ListViewEx.View>
                     </b:ListViewEx>

@@ -359,7 +359,7 @@ namespace RollsMary.BPlay.ViewModel {
                     IsEnabled_ExChangeStatus = BPlayStatusType.EXCHANGESTATUS_Off;
                 }
                 IsEnabled_ExchangeBtn = true;
-                if (value.wGameSite != LoginInfo.wCompNo && !(IsFlow && ((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay")) {//E城出碼電投部分B數確認的加彩是可以跨公司的
+                if (value.wGameSite != LoginInfo.wCompNo) { // && !(IsFlow && ((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay") //E城出碼電投部分跨館已經需要在開數場館出現，其他場館入來只能看，不能改
                     IsEnabled = BPlayStatusType.VIEW;
                     IsEnabled_ExChangeStatus = BPlayStatusType.VIEW;
                     Set_CommandEnable(CommandLst.SaveCommand, false);
@@ -367,7 +367,7 @@ namespace RollsMary.BPlay.ViewModel {
                     IsEnabled_ExchangeBtn = false;
                 }
                 //2019-02-20 如果是電投的B單 不能在B數裡按交易（直接在B數Menu->B數管理） wChipCode == "TB"
-                if (((BPlayModel)ParamIn).wFmFunctionCd == "TELEBETTRANLST" || value.wTelebetTranDtlRowID != null || value.wIsTelebetTranV3 == "Y") {
+                if (((BPlayModel)ParamIn).wFmFunctionCd == "TELEBETTRANLST" || ((BPlayModel)ParamIn).wFmFunctionCd == "SCMV3TELBTRANLST" || value.wTelebetTranDtlRowID != null || value.wIsTelebetTranV3 == "Y") {
                     IsEnabled_ExchangeBtn = false;
                 }
             }
@@ -770,7 +770,7 @@ namespace RollsMary.BPlay.ViewModel {
                     break;
                 case "wTableCheckOutAmt":
                     Cal_WinLoss();
-                    if (((BPlayModel)ParamIn).wFmFunctionCd == "TELEBETTRANLST") {
+                    if (((BPlayModel)ParamIn).wFmFunctionCd == "TELEBETTRANLST" || ((BPlayModel)ParamIn).wFmFunctionCd == "SCMV3TELBTRANLST") {
                         BPlayTranDtlData.wStoreLocal = 0;
                     } else {
                         BPlayTranDtlData.wStoreLocal = BPlayTranDtlData.wTableCheckOutAmt ?? 0;
@@ -1130,8 +1130,8 @@ namespace RollsMary.BPlay.ViewModel {
                 }
             }
 
-            if (IsFlow && FlowCd == "SCMv3_BPlay" && RollComboSource.Count > 0 && RollComboSource.Where(q => (q.wCurrCode == BPlayTranDtlData.wCurrCode || string.IsNullOrEmpty(BPlayTranDtlData.wCurrCode)) && q.wChipCode == "TB").Count() > 0) {
-                wRollCombo = RollComboSource.Where(q => (q.wCurrCode == BPlayTranDtlData.wCurrCode || string.IsNullOrEmpty(BPlayTranDtlData.wCurrCode)) && q.wChipCode == "TB").FirstOrDefault().wRollCombo;
+            if (IsFlow && FlowCd == "SCMv3_BPlay" && RollComboSource.Count > 0 && RollComboSource.Where(q => (q.wCurrCode == BPlayTranDtlData.wCurrCode || string.IsNullOrEmpty(BPlayTranDtlData.wCurrCode)) && q.wChipCode == ((BPlayModel)ParamIn).wChipCode).Count() > 0) {
+                wRollCombo = RollComboSource.Where(q => (q.wCurrCode == BPlayTranDtlData.wCurrCode || string.IsNullOrEmpty(BPlayTranDtlData.wCurrCode)) && q.wChipCode == ((BPlayModel)ParamIn).wChipCode).FirstOrDefault().wRollCombo;
             }
 
             ////set default
@@ -1451,9 +1451,9 @@ namespace RollsMary.BPlay.ViewModel {
 
             BPlayModelExtend bExt = null;
             if (IsFlow) {
-                if (((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay" && PageActionType == ActionType.INSERT) {
+                if (((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay") { //&& PageActionType == ActionType.INSERT) {   //2019-03-18 後面有判斷，update也要處理
                     bExt = new BPlayModelExtend() {
-                        pTelebetTranDtlRowID = wTelebetTranDtlRowID,
+                        pTelebetTranDtlRowID = ((BPlayModel)ParamIn).wTelebetTranDtlRowID,
                         pFlowCd = "SCMv3_BPlay"
                     };
                 }

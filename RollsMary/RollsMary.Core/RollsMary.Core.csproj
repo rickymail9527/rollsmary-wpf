@@ -408,6 +408,9 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetAgentByTelNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetALLRollComboRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetAppSIPTelInfoBySIPNumberRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -442,9 +445,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetCRMDBLookupRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetCRMLookUpRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetCurrencyRp.datasource">

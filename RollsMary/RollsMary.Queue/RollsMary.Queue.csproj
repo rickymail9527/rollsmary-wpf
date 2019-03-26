@@ -223,6 +223,8 @@
     <Compile Include="Model\ApiSunSMSResult.cs" />
     <Compile Include="Model\ApiSunPeopleResult.cs" />
     <Compile Include="Model\ApiInternalResult.cs" />
+    <Compile Include="Model\Api\RequestModels\ZoneDayCutOffRt.cs" />
+    <Compile Include="Model\Api\ResponseModels\ZoneDayCutOffRp.cs" />
     <Compile Include="Model\DailyFollowTipModel.cs" />
     <Compile Include="Model\DailyExpModel.cs" />
     <Compile Include="Model\OpsCurrencyPeriodParamModel.cs" />

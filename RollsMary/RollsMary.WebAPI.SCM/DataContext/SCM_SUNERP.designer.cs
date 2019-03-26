@@ -90,24 +90,6 @@ namespace RollsMary.WebAPI.SCM.DataContext
 			return ((int)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_ActionCageLogin")]
-		public ISingleResult<SCM_ActionCageLoginResult> SCM_ActionCageLogin([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLoginID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pLoginPW, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLoginID, pLoginPW, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
-			pErrMsg = ((string)(result.GetParameterValue(3)));
-			return ((ISingleResult<SCM_ActionCageLoginResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_ActionAgentLogin")]
-		public ISingleResult<SCM_ActionAgentLoginResult> SCM_ActionAgentLogin([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLoginID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pLoginPW, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLoginID, pLoginPW, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
-			pErrMsg = ((string)(result.GetParameterValue(3)));
-			return ((ISingleResult<SCM_ActionAgentLoginResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_GetAgentCreditByAgentCodeIn")]
 		public int SCM_GetAgentCreditByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] ref System.Nullable<decimal> pAgentCreditAmt)
 		{
@@ -163,15 +145,6 @@ namespace RollsMary.WebAPI.SCM.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUpLvlCustRID, pTotTelbCustCnt);
 			pTotTelbCustCnt = ((System.Nullable<int>)(result.GetParameterValue(1)));
 			return ((ISingleResult<SCM_GetTelebetCustomerByUpLvlCustRIDResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_ActionCustLogin")]
-		public ISingleResult<SCM_ActionCustLoginResult> SCM_ActionCustLogin([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLoginID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pLoginPW, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pByPassLogin, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLoginID, pLoginPW, pByPassLogin, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
-			pErrMsg = ((string)(result.GetParameterValue(4)));
-			return ((ISingleResult<SCM_ActionCustLoginResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SCM_ActionTelebetFundInRequest")]
@@ -416,15 +389,6 @@ namespace RollsMary.WebAPI.SCM.DataContext
 			return ((int)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_ActionUpLvlCustLogin")]
-		public ISingleResult<SCM_ActionUpLvlCustLoginResult> SCM_ActionUpLvlCustLogin([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLoginID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pLoginPW, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLoginID, pLoginPW, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
-			pErrMsg = ((string)(result.GetParameterValue(3)));
-			return ((ISingleResult<SCM_ActionUpLvlCustLoginResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_GetAgentBal")]
 		public ISingleResult<SCM_GetAgentBalResult> SCM_GetAgentBal([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
@@ -438,6 +402,42 @@ namespace RollsMary.WebAPI.SCM.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pPlatform, pTotTelbCustCnt);
 			pTotTelbCustCnt = ((System.Nullable<int>)(result.GetParameterValue(2)));
 			return ((ISingleResult<SCM_GetTelebetCustomerByAgentCodeInResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_ActionAgentLogin")]
+		public ISingleResult<SCM_ActionAgentLoginResult> SCM_ActionAgentLogin([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLoginID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pLoginPW, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLoginID, pLoginPW, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((ISingleResult<SCM_ActionAgentLoginResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_ActionCageLogin")]
+		public ISingleResult<SCM_ActionCageLoginResult> SCM_ActionCageLogin([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLoginID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pLoginPW, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLoginID, pLoginPW, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((ISingleResult<SCM_ActionCageLoginResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_ActionCustLogin")]
+		public ISingleResult<SCM_ActionCustLoginResult> SCM_ActionCustLogin([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLoginID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pLoginPW, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pByPassLogin, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLoginID, pLoginPW, pByPassLogin, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<SCM_ActionCustLoginResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_ActionUpLvlCustLogin")]
+		public ISingleResult<SCM_ActionUpLvlCustLoginResult> SCM_ActionUpLvlCustLogin([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLoginID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pLoginPW, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLoginID, pLoginPW, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((ISingleResult<SCM_ActionUpLvlCustLoginResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -462,202 +462,6 @@ namespace RollsMary.WebAPI.SCM.DataContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SCM_ActionCageLoginResult
-	{
-		
-		private System.Nullable<long> _CageUserRID;
-		
-		private string _CageUserID;
-		
-		private string _CageUserCName;
-		
-		public SCM_ActionCageLoginResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageUserRID", DbType="BigInt")]
-		public System.Nullable<long> CageUserRID
-		{
-			get
-			{
-				return this._CageUserRID;
-			}
-			set
-			{
-				if ((this._CageUserRID != value))
-				{
-					this._CageUserRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageUserID", DbType="VarChar(15)")]
-		public string CageUserID
-		{
-			get
-			{
-				return this._CageUserID;
-			}
-			set
-			{
-				if ((this._CageUserID != value))
-				{
-					this._CageUserID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageUserCName", DbType="NVarChar(30)")]
-		public string CageUserCName
-		{
-			get
-			{
-				return this._CageUserCName;
-			}
-			set
-			{
-				if ((this._CageUserCName != value))
-				{
-					this._CageUserCName = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SCM_ActionAgentLoginResult
-	{
-		
-		private string _AgentCodeIn;
-		
-		private string _AgentCode_Old;
-		
-		private string _AgentName;
-		
-		private string _Nationality;
-		
-		private string _TelbCashType;
-		
-		private string _IsGameOP;
-		
-		private string _IsSysTelbPW;
-		
-		public SCM_ActionAgentLoginResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
-		public string AgentCodeIn
-		{
-			get
-			{
-				return this._AgentCodeIn;
-			}
-			set
-			{
-				if ((this._AgentCodeIn != value))
-				{
-					this._AgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Old", DbType="NVarChar(20)")]
-		public string AgentCode_Old
-		{
-			get
-			{
-				return this._AgentCode_Old;
-			}
-			set
-			{
-				if ((this._AgentCode_Old != value))
-				{
-					this._AgentCode_Old = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentName", DbType="NVarChar(50)")]
-		public string AgentName
-		{
-			get
-			{
-				return this._AgentName;
-			}
-			set
-			{
-				if ((this._AgentName != value))
-				{
-					this._AgentName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Nationality", DbType="VarChar(3)")]
-		public string Nationality
-		{
-			get
-			{
-				return this._Nationality;
-			}
-			set
-			{
-				if ((this._Nationality != value))
-				{
-					this._Nationality = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCashType", DbType="VarChar(10)")]
-		public string TelbCashType
-		{
-			get
-			{
-				return this._TelbCashType;
-			}
-			set
-			{
-				if ((this._TelbCashType != value))
-				{
-					this._TelbCashType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsGameOP", DbType="VarChar(1)")]
-		public string IsGameOP
-		{
-			get
-			{
-				return this._IsGameOP;
-			}
-			set
-			{
-				if ((this._IsGameOP != value))
-				{
-					this._IsGameOP = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsSysTelbPW", DbType="VarChar(1)")]
-		public string IsSysTelbPW
-		{
-			get
-			{
-				return this._IsSysTelbPW;
-			}
-			set
-			{
-				if ((this._IsSysTelbPW != value))
-				{
-					this._IsSysTelbPW = value;
 				}
 			}
 		}
@@ -852,50 +656,6 @@ namespace RollsMary.WebAPI.SCM.DataContext
 				if ((this._CustStatus != value))
 				{
 					this._CustStatus = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SCM_ActionCustLoginResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		private string _TelbCustomerID;
-		
-		public SCM_ActionCustLoginResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustomerID", DbType="VarChar(30)")]
-		public string TelbCustomerID
-		{
-			get
-			{
-				return this._TelbCustomerID;
-			}
-			set
-			{
-				if ((this._TelbCustomerID != value))
-				{
-					this._TelbCustomerID = value;
 				}
 			}
 		}
@@ -4227,140 +3987,6 @@ namespace RollsMary.WebAPI.SCM.DataContext
 		}
 	}
 	
-	public partial class SCM_ActionUpLvlCustLoginResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		private string _TelbCustomerID;
-		
-		private string _CustCName;
-		
-		private string _TelbCurrCode;
-		
-		private string _AgentCodeIn;
-		
-		private string _AgentID;
-		
-		private string _AgentName;
-		
-		public SCM_ActionUpLvlCustLoginResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustomerID", DbType="VarChar(30)")]
-		public string TelbCustomerID
-		{
-			get
-			{
-				return this._TelbCustomerID;
-			}
-			set
-			{
-				if ((this._TelbCustomerID != value))
-				{
-					this._TelbCustomerID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustCName", DbType="NVarChar(30)")]
-		public string CustCName
-		{
-			get
-			{
-				return this._CustCName;
-			}
-			set
-			{
-				if ((this._CustCName != value))
-				{
-					this._CustCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCurrCode", DbType="VarChar(3)")]
-		public string TelbCurrCode
-		{
-			get
-			{
-				return this._TelbCurrCode;
-			}
-			set
-			{
-				if ((this._TelbCurrCode != value))
-				{
-					this._TelbCurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
-		public string AgentCodeIn
-		{
-			get
-			{
-				return this._AgentCodeIn;
-			}
-			set
-			{
-				if ((this._AgentCodeIn != value))
-				{
-					this._AgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentID", DbType="NVarChar(30)")]
-		public string AgentID
-		{
-			get
-			{
-				return this._AgentID;
-			}
-			set
-			{
-				if ((this._AgentID != value))
-				{
-					this._AgentID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentName", DbType="NVarChar(50)")]
-		public string AgentName
-		{
-			get
-			{
-				return this._AgentName;
-			}
-			set
-			{
-				if ((this._AgentName != value))
-				{
-					this._AgentName = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SCM_GetAgentBalResult
 	{
 		
@@ -4642,6 +4268,380 @@ namespace RollsMary.WebAPI.SCM.DataContext
 				if ((this._CustStatus != value))
 				{
 					this._CustStatus = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SCM_ActionAgentLoginResult
+	{
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentCode_Old;
+		
+		private string _AgentName;
+		
+		private string _Nationality;
+		
+		private string _TelbCashType;
+		
+		private string _IsGameOP;
+		
+		private string _IsSysTelbPW;
+		
+		public SCM_ActionAgentLoginResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Old", DbType="NVarChar(20)")]
+		public string AgentCode_Old
+		{
+			get
+			{
+				return this._AgentCode_Old;
+			}
+			set
+			{
+				if ((this._AgentCode_Old != value))
+				{
+					this._AgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentName", DbType="NVarChar(50)")]
+		public string AgentName
+		{
+			get
+			{
+				return this._AgentName;
+			}
+			set
+			{
+				if ((this._AgentName != value))
+				{
+					this._AgentName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Nationality", DbType="VarChar(3)")]
+		public string Nationality
+		{
+			get
+			{
+				return this._Nationality;
+			}
+			set
+			{
+				if ((this._Nationality != value))
+				{
+					this._Nationality = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCashType", DbType="VarChar(10)")]
+		public string TelbCashType
+		{
+			get
+			{
+				return this._TelbCashType;
+			}
+			set
+			{
+				if ((this._TelbCashType != value))
+				{
+					this._TelbCashType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsGameOP", DbType="VarChar(1)")]
+		public string IsGameOP
+		{
+			get
+			{
+				return this._IsGameOP;
+			}
+			set
+			{
+				if ((this._IsGameOP != value))
+				{
+					this._IsGameOP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsSysTelbPW", DbType="VarChar(1)")]
+		public string IsSysTelbPW
+		{
+			get
+			{
+				return this._IsSysTelbPW;
+			}
+			set
+			{
+				if ((this._IsSysTelbPW != value))
+				{
+					this._IsSysTelbPW = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SCM_ActionCageLoginResult
+	{
+		
+		private System.Nullable<long> _CageUserRID;
+		
+		private string _CageUserID;
+		
+		private string _CageUserCName;
+		
+		public SCM_ActionCageLoginResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageUserRID", DbType="BigInt")]
+		public System.Nullable<long> CageUserRID
+		{
+			get
+			{
+				return this._CageUserRID;
+			}
+			set
+			{
+				if ((this._CageUserRID != value))
+				{
+					this._CageUserRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageUserID", DbType="VarChar(15)")]
+		public string CageUserID
+		{
+			get
+			{
+				return this._CageUserID;
+			}
+			set
+			{
+				if ((this._CageUserID != value))
+				{
+					this._CageUserID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageUserCName", DbType="NVarChar(30)")]
+		public string CageUserCName
+		{
+			get
+			{
+				return this._CageUserCName;
+			}
+			set
+			{
+				if ((this._CageUserCName != value))
+				{
+					this._CageUserCName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SCM_ActionCustLoginResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private string _TelbCustomerID;
+		
+		public SCM_ActionCustLoginResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustomerID", DbType="VarChar(30)")]
+		public string TelbCustomerID
+		{
+			get
+			{
+				return this._TelbCustomerID;
+			}
+			set
+			{
+				if ((this._TelbCustomerID != value))
+				{
+					this._TelbCustomerID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SCM_ActionUpLvlCustLoginResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private string _TelbCustomerID;
+		
+		private string _CustCName;
+		
+		private string _TelbCurrCode;
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentID;
+		
+		private string _AgentName;
+		
+		public SCM_ActionUpLvlCustLoginResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustomerID", DbType="VarChar(30)")]
+		public string TelbCustomerID
+		{
+			get
+			{
+				return this._TelbCustomerID;
+			}
+			set
+			{
+				if ((this._TelbCustomerID != value))
+				{
+					this._TelbCustomerID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustCName", DbType="NVarChar(30)")]
+		public string CustCName
+		{
+			get
+			{
+				return this._CustCName;
+			}
+			set
+			{
+				if ((this._CustCName != value))
+				{
+					this._CustCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCurrCode", DbType="VarChar(3)")]
+		public string TelbCurrCode
+		{
+			get
+			{
+				return this._TelbCurrCode;
+			}
+			set
+			{
+				if ((this._TelbCurrCode != value))
+				{
+					this._TelbCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentID", DbType="NVarChar(30)")]
+		public string AgentID
+		{
+			get
+			{
+				return this._AgentID;
+			}
+			set
+			{
+				if ((this._AgentID != value))
+				{
+					this._AgentID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentName", DbType="NVarChar(50)")]
+		public string AgentName
+		{
+			get
+			{
+				return this._AgentName;
+			}
+			set
+			{
+				if ((this._AgentName != value))
+				{
+					this._AgentName = value;
 				}
 			}
 		}

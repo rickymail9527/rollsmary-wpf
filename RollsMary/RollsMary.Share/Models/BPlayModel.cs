@@ -32,5 +32,7 @@
         public string wSourceCurrCode { get; set; }
 
         public string wIsAddCapital { get; set; }
+
+        public string wChipCode { get; set; }
     }
 }

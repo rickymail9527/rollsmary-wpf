@@ -55910,6 +55910,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 轉碼交收.
+        /// </summary>
+        public static string txtTelbActionType_ROLLING {
+            get {
+                return ResourceManager.GetString("txtTelbActionType_ROLLING", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 點數轉入.
         /// </summary>
         public static string txtTelbActionType_TRANSFER_FUND_IN {
@@ -56460,11 +56469,74 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 調整買碼(現金碼-&gt;泥碼).
+        /// </summary>
+        public static string txtTeleBetGameHistTranTypeCd_ABC {
+            get {
+                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_ABC", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 調整出碼.
+        /// </summary>
+        public static string txtTeleBetGameHistTranTypeCd_AFI {
+            get {
+                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_AFI", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 調整提取.
+        /// </summary>
+        public static string txtTeleBetGameHistTranTypeCd_AFO {
+            get {
+                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_AFO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 調整賣碼(泥碼-&gt;現金碼).
+        /// </summary>
+        public static string txtTeleBetGameHistTranTypeCd_ASC {
+            get {
+                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_ASC", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 調整輸贏.
+        /// </summary>
+        public static string txtTeleBetGameHistTranTypeCd_AWL {
+            get {
+                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_AWL", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 下注.
+        /// </summary>
+        public static string txtTeleBetGameHistTranTypeCd_B {
+            get {
+                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_B", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 開牌輸贏.
         /// </summary>
         public static string txtTeleBetGameHistTranTypeCd_BH {
             get {
                 return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_BH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客人買碼(現金碼-&gt;泥碼).
+        /// </summary>
+        public static string txtTeleBetGameHistTranTypeCd_MBC {
+            get {
+                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_MBC", resourceCulture);
             }
         }
         
@@ -56492,6 +56564,105 @@ namespace RollsMary.Share.Resources {
         public static string txtTeleBetGameHistTranTypeCd_MFO {
             get {
                 return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_MFO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客人賣碼(泥碼-&gt;現金碼).
+        /// </summary>
+        public static string txtTeleBetGameHistTranTypeCd_MSC {
+            get {
+                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_MSC", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 道具碼買碼(現金碼-&gt;泥碼).
+        /// </summary>
+        public static string txtTeleBetGameHistTranTypeCd_PBC {
+            get {
+                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_PBC", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 道具碼存入.
+        /// </summary>
+        public static string txtTeleBetGameHistTranTypeCd_PFI {
+            get {
+                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_PFI", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 道具碼提取.
+        /// </summary>
+        public static string txtTeleBetGameHistTranTypeCd_PFO {
+            get {
+                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_PFO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 道具碼賣碼(泥碼-&gt;現金碼).
+        /// </summary>
+        public static string txtTeleBetGameHistTranTypeCd_PSC {
+            get {
+                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_PSC", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 小費.
+        /// </summary>
+        public static string txtTeleBetGameHistTranTypeCd_PT {
+            get {
+                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_PT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 系統自動買碼.
+        /// </summary>
+        public static string txtTeleBetGameHistTranTypeCd_SBC {
+            get {
+                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_SBC", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 主管特批存入.
+        /// </summary>
+        public static string txtTeleBetGameHistTranTypeCd_SFI {
+            get {
+                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_SFI", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 主管特批提取.
+        /// </summary>
+        public static string txtTeleBetGameHistTranTypeCd_SFO {
+            get {
+                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_SFO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客人在V1 錢包存入, 錢是來自V2錢包.
+        /// </summary>
+        public static string txtTeleBetGameHistTranTypeCd_TFI {
+            get {
+                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_TFI", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客人在V2 錢包提取, 搬去V1 錢包.
+        /// </summary>
+        public static string txtTeleBetGameHistTranTypeCd_TFO {
+            get {
+                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_TFO", resourceCulture);
             }
         }
         

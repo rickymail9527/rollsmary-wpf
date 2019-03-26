@@ -555,13 +555,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 			return ((ISingleResult<GetAgent_ByKeyResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetFlowSet")]
-		public ISingleResult<GetFlowSetResult> GetFlowSet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pFlowCd)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFlowCd);
-			return ((ISingleResult<GetFlowSetResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentLabel_MD")]
 		public ISingleResult<GetAgentLabel_MDResult> GetAgentLabel_MD([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pFunctionCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLang)
 		{
@@ -1140,6 +1133,13 @@ namespace RollsMary.Data.DataContext.BaseContext
 			pRtnCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
 			pErrMessage = ((string)(result.GetParameterValue(4)));
 			return ((ISingleResult<GetAgentPointExp_V2Result>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetFlowSet")]
+		public ISingleResult<GetFlowSetResult> GetFlowSet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pFlowCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFlowCd);
+			return ((ISingleResult<GetFlowSetResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -3616,7 +3616,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -23923,356 +23923,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 		}
 	}
 	
-	public partial class GetFlowSetResult
-	{
-		
-		private int _RowID;
-		
-		private string _wFlowCd;
-		
-		private int _wSeq;
-		
-		private string _wFunctionCd;
-		
-		private string _wCheckField;
-		
-		private string _wCheckValue;
-		
-		private string _wQuery;
-		
-		private string _wDisplayModel;
-		
-		private string _wParamField;
-		
-		private string _wValueField;
-		
-		private char _wCanNew;
-		
-		private string _wParamInModel;
-		
-		private string _wParamInField;
-		
-		private string _wParamInDllName;
-		
-		private string _wQueryForNew;
-		
-		private string _wQueryForAlert;
-		
-		private System.Nullable<int> _wNextStep;
-		
-		private string _wNamespace;
-		
-		private string _wDllName;
-		
-		public GetFlowSetResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="Int NOT NULL")]
-		public int RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFlowCd", DbType="VarChar(40) NOT NULL", CanBeNull=false)]
-		public string wFlowCd
-		{
-			get
-			{
-				return this._wFlowCd;
-			}
-			set
-			{
-				if ((this._wFlowCd != value))
-				{
-					this._wFlowCd = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeq", DbType="Int NOT NULL")]
-		public int wSeq
-		{
-			get
-			{
-				return this._wSeq;
-			}
-			set
-			{
-				if ((this._wSeq != value))
-				{
-					this._wSeq = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFunctionCd", DbType="VarChar(40) NOT NULL", CanBeNull=false)]
-		public string wFunctionCd
-		{
-			get
-			{
-				return this._wFunctionCd;
-			}
-			set
-			{
-				if ((this._wFunctionCd != value))
-				{
-					this._wFunctionCd = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCheckField", DbType="VarChar(40)")]
-		public string wCheckField
-		{
-			get
-			{
-				return this._wCheckField;
-			}
-			set
-			{
-				if ((this._wCheckField != value))
-				{
-					this._wCheckField = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCheckValue", DbType="VarChar(20)")]
-		public string wCheckValue
-		{
-			get
-			{
-				return this._wCheckValue;
-			}
-			set
-			{
-				if ((this._wCheckValue != value))
-				{
-					this._wCheckValue = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQuery", DbType="NVarChar(1000)")]
-		public string wQuery
-		{
-			get
-			{
-				return this._wQuery;
-			}
-			set
-			{
-				if ((this._wQuery != value))
-				{
-					this._wQuery = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDisplayModel", DbType="VarChar(100)")]
-		public string wDisplayModel
-		{
-			get
-			{
-				return this._wDisplayModel;
-			}
-			set
-			{
-				if ((this._wDisplayModel != value))
-				{
-					this._wDisplayModel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wParamField", DbType="VarChar(200) NOT NULL", CanBeNull=false)]
-		public string wParamField
-		{
-			get
-			{
-				return this._wParamField;
-			}
-			set
-			{
-				if ((this._wParamField != value))
-				{
-					this._wParamField = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValueField", DbType="VarChar(200) NOT NULL", CanBeNull=false)]
-		public string wValueField
-		{
-			get
-			{
-				return this._wValueField;
-			}
-			set
-			{
-				if ((this._wValueField != value))
-				{
-					this._wValueField = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCanNew", DbType="Char(1) NOT NULL")]
-		public char wCanNew
-		{
-			get
-			{
-				return this._wCanNew;
-			}
-			set
-			{
-				if ((this._wCanNew != value))
-				{
-					this._wCanNew = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wParamInModel", DbType="VarChar(100)")]
-		public string wParamInModel
-		{
-			get
-			{
-				return this._wParamInModel;
-			}
-			set
-			{
-				if ((this._wParamInModel != value))
-				{
-					this._wParamInModel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wParamInField", DbType="VarChar(500)")]
-		public string wParamInField
-		{
-			get
-			{
-				return this._wParamInField;
-			}
-			set
-			{
-				if ((this._wParamInField != value))
-				{
-					this._wParamInField = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wParamInDllName", DbType="VarChar(50)")]
-		public string wParamInDllName
-		{
-			get
-			{
-				return this._wParamInDllName;
-			}
-			set
-			{
-				if ((this._wParamInDllName != value))
-				{
-					this._wParamInDllName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQueryForNew", DbType="NVarChar(4000)")]
-		public string wQueryForNew
-		{
-			get
-			{
-				return this._wQueryForNew;
-			}
-			set
-			{
-				if ((this._wQueryForNew != value))
-				{
-					this._wQueryForNew = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQueryForAlert", DbType="NVarChar(1000)")]
-		public string wQueryForAlert
-		{
-			get
-			{
-				return this._wQueryForAlert;
-			}
-			set
-			{
-				if ((this._wQueryForAlert != value))
-				{
-					this._wQueryForAlert = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNextStep", DbType="Int")]
-		public System.Nullable<int> wNextStep
-		{
-			get
-			{
-				return this._wNextStep;
-			}
-			set
-			{
-				if ((this._wNextStep != value))
-				{
-					this._wNextStep = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNamespace", DbType="VarChar(100)")]
-		public string wNamespace
-		{
-			get
-			{
-				return this._wNamespace;
-			}
-			set
-			{
-				if ((this._wNamespace != value))
-				{
-					this._wNamespace = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDllName", DbType="VarChar(30)")]
-		public string wDllName
-		{
-			get
-			{
-				return this._wDllName;
-			}
-			set
-			{
-				if ((this._wDllName != value))
-				{
-					this._wDllName = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetAgentLabel_MDResult
 	{
 		
@@ -34166,7 +33816,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -35350,7 +35000,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -36438,7 +36088,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -37526,7 +37176,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -37780,7 +37430,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -38130,7 +37780,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -38480,7 +38130,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -38830,7 +38480,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -39180,7 +38830,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -39438,7 +39088,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -39696,7 +39346,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -51592,7 +51242,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -54286,6 +53936,356 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wAmount_NonShare != value))
 				{
 					this._wAmount_NonShare = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetFlowSetResult
+	{
+		
+		private int _RowID;
+		
+		private string _wFlowCd;
+		
+		private int _wSeq;
+		
+		private string _wFunctionCd;
+		
+		private string _wCheckField;
+		
+		private string _wCheckValue;
+		
+		private string _wQuery;
+		
+		private string _wDisplayModel;
+		
+		private string _wParamField;
+		
+		private string _wValueField;
+		
+		private char _wCanNew;
+		
+		private string _wParamInModel;
+		
+		private string _wParamInField;
+		
+		private string _wParamInDllName;
+		
+		private string _wQueryForNew;
+		
+		private string _wQueryForAlert;
+		
+		private System.Nullable<int> _wNextStep;
+		
+		private string _wNamespace;
+		
+		private string _wDllName;
+		
+		public GetFlowSetResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="Int NOT NULL")]
+		public int RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFlowCd", DbType="VarChar(40) NOT NULL", CanBeNull=false)]
+		public string wFlowCd
+		{
+			get
+			{
+				return this._wFlowCd;
+			}
+			set
+			{
+				if ((this._wFlowCd != value))
+				{
+					this._wFlowCd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeq", DbType="Int NOT NULL")]
+		public int wSeq
+		{
+			get
+			{
+				return this._wSeq;
+			}
+			set
+			{
+				if ((this._wSeq != value))
+				{
+					this._wSeq = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFunctionCd", DbType="VarChar(40) NOT NULL", CanBeNull=false)]
+		public string wFunctionCd
+		{
+			get
+			{
+				return this._wFunctionCd;
+			}
+			set
+			{
+				if ((this._wFunctionCd != value))
+				{
+					this._wFunctionCd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCheckField", DbType="VarChar(40)")]
+		public string wCheckField
+		{
+			get
+			{
+				return this._wCheckField;
+			}
+			set
+			{
+				if ((this._wCheckField != value))
+				{
+					this._wCheckField = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCheckValue", DbType="VarChar(20)")]
+		public string wCheckValue
+		{
+			get
+			{
+				return this._wCheckValue;
+			}
+			set
+			{
+				if ((this._wCheckValue != value))
+				{
+					this._wCheckValue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQuery", DbType="NVarChar(4000)")]
+		public string wQuery
+		{
+			get
+			{
+				return this._wQuery;
+			}
+			set
+			{
+				if ((this._wQuery != value))
+				{
+					this._wQuery = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDisplayModel", DbType="VarChar(100)")]
+		public string wDisplayModel
+		{
+			get
+			{
+				return this._wDisplayModel;
+			}
+			set
+			{
+				if ((this._wDisplayModel != value))
+				{
+					this._wDisplayModel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wParamField", DbType="VarChar(200) NOT NULL", CanBeNull=false)]
+		public string wParamField
+		{
+			get
+			{
+				return this._wParamField;
+			}
+			set
+			{
+				if ((this._wParamField != value))
+				{
+					this._wParamField = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValueField", DbType="VarChar(200) NOT NULL", CanBeNull=false)]
+		public string wValueField
+		{
+			get
+			{
+				return this._wValueField;
+			}
+			set
+			{
+				if ((this._wValueField != value))
+				{
+					this._wValueField = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCanNew", DbType="Char(1) NOT NULL")]
+		public char wCanNew
+		{
+			get
+			{
+				return this._wCanNew;
+			}
+			set
+			{
+				if ((this._wCanNew != value))
+				{
+					this._wCanNew = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wParamInModel", DbType="VarChar(100)")]
+		public string wParamInModel
+		{
+			get
+			{
+				return this._wParamInModel;
+			}
+			set
+			{
+				if ((this._wParamInModel != value))
+				{
+					this._wParamInModel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wParamInField", DbType="VarChar(500)")]
+		public string wParamInField
+		{
+			get
+			{
+				return this._wParamInField;
+			}
+			set
+			{
+				if ((this._wParamInField != value))
+				{
+					this._wParamInField = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wParamInDllName", DbType="VarChar(50)")]
+		public string wParamInDllName
+		{
+			get
+			{
+				return this._wParamInDllName;
+			}
+			set
+			{
+				if ((this._wParamInDllName != value))
+				{
+					this._wParamInDllName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQueryForNew", DbType="NVarChar(4000)")]
+		public string wQueryForNew
+		{
+			get
+			{
+				return this._wQueryForNew;
+			}
+			set
+			{
+				if ((this._wQueryForNew != value))
+				{
+					this._wQueryForNew = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQueryForAlert", DbType="NVarChar(1000)")]
+		public string wQueryForAlert
+		{
+			get
+			{
+				return this._wQueryForAlert;
+			}
+			set
+			{
+				if ((this._wQueryForAlert != value))
+				{
+					this._wQueryForAlert = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNextStep", DbType="Int")]
+		public System.Nullable<int> wNextStep
+		{
+			get
+			{
+				return this._wNextStep;
+			}
+			set
+			{
+				if ((this._wNextStep != value))
+				{
+					this._wNextStep = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNamespace", DbType="VarChar(100) NOT NULL", CanBeNull=false)]
+		public string wNamespace
+		{
+			get
+			{
+				return this._wNamespace;
+			}
+			set
+			{
+				if ((this._wNamespace != value))
+				{
+					this._wNamespace = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDllName", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wDllName
+		{
+			get
+			{
+				return this._wDllName;
+			}
+			set
+			{
+				if ((this._wDllName != value))
+				{
+					this._wDllName = value;
 				}
 			}
 		}

@@ -1041,7 +1041,7 @@ namespace RollsMary.Wcf.Services {
 
             try {
                 StoreInfo _info = new StoreInfo();
-                _info.SCMv3EasyBetApprovalFundInComplete(pRt, ref _errCode, ref _msg);
+                _rp.UUID = _info.SCMv3EasyBetApprovalFundInComplete(pRt, ref _errCode, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
             } catch (Exception _ex) {
