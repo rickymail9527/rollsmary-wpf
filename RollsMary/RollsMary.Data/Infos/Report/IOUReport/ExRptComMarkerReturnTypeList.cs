@@ -120,7 +120,7 @@ namespace RollsMary.Data.Infos.Report {
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptComMarkerReturnTypeList.xlsx";
                 __excel = ExcelFile.Load(_templatePath);
 
-                string[] MarkerTypeLst = new string[] { "N", "Y", "F" };
+                string[] MarkerTypeLst = new string[] { "O", "Y", "F" };
                 foreach (var pMarkerType in MarkerTypeLst) {
                     ExcelWorksheet _tempWS = __excel.Worksheets[0];
 
