@@ -120,7 +120,7 @@ namespace RollsMary.Data.Infos.Report {
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptComMarkerReturnTypeList.xlsx";
                 __excel = ExcelFile.Load(_templatePath);
 
-                string[] MarkerTypeLst = new string[] { "O", "Y", "F" };
+                string[] MarkerTypeLst = new string[] { "O", "Y", "F" };   //2019-03-26 OP#26372,將N改為O狀態,O狀態不包括營運和海外
                 foreach (var pMarkerType in MarkerTypeLst) {
                     ExcelWorksheet _tempWS = __excel.Worksheets[0];
 
