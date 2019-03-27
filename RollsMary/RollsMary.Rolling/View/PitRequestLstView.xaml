@@ -106,6 +106,13 @@
                                                     </Style.Triggers>
                                                 </Style>
                                             </DataGrid.ItemContainerStyle>-->
+                                            <!--2019-03-17 fix RowDetailsTemplate focus 導致按鈕不能直接click 生效的bug-->
+                                            <DataGrid.RowStyle>
+                                                <Style TargetType="{x:Type DataGridRow}"  BasedOn="{StaticResource {x:Type DataGridRow}}">
+                                                    <EventSetter Event="PreviewMouseLeftButtonDown" Handler="SelectRowDetails"/>
+                                                </Style>
+                                            </DataGrid.RowStyle>
+
                                             <DataGrid.CellStyle>
                                                 <Style TargetType="DataGridCell">
                                                     <Setter Property="BorderBrush" Value="#f9f9f9" />
@@ -265,6 +272,8 @@
                                                                 Style="{StaticResource ButtonStyle_ListView_SubUp_List}" />
 
                                                             <b:ListViewEx
+                                                                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                                                        ScrollViewer.VerticalScrollBarVisibility="Visible"
                                                                         x:Name="lvPaymentSolution"
                                                                         Grid.Row="0"
                                                                         Grid.Column="1"
@@ -334,6 +343,7 @@
                                                                                 </DataTemplate>
                                                                             </GridViewColumn.CellTemplate>
                                                                         </GridViewColumn>
+
                                                                         <GridViewColumn Header="" Width="80">
                                                                             <GridViewColumn.CellTemplate>
                                                                                 <DataTemplate>
