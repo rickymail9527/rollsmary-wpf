@@ -1,0 +1,157 @@
+﻿<local:BaseCore x:Class="RollsMary.Settlement.View.SettleItemSetDrinkLstView"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+            xmlns:ignore="http://www.ignore.com"
+            xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+            xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+            xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+            xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+            xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+            xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+            xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+            xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+            xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+            xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+            xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+            mc:Ignorable="d ignore">
+
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <uc:UcBusyCtrl x:Key="BusyDefCtrl" />
+            <converter:StatusSymbolConverter x:Key="StatusSymbolConverter" />
+        </DockPanel.Resources>
+        <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeSETTLEITEMSETDRINKLST_Core}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        <StackPanel DockPanel.Dock="Top">
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+        </StackPanel>
+        <Grid Margin="0,5,0,5" DockPanel.Dock="Top">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel x:Name="spAction2" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Left" Margin="20,0,0,0">
+                <TextBlock x:Name="tbPeriodSelect" Text="{Binding wPeriodSelect}" VerticalAlignment="Center" Margin="20,0,0,0" Foreground="Red" FontSize="18"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" >
+                <TextBlock Text="{x:Static lang:Lang.global_txtNumberOfRecord}" VerticalAlignment="Center"/>
+                <TextBlock x:Name="tbNoOfRecord" Margin="5,0,40,0" VerticalAlignment="Center" Text="{Binding UcPagerVM.RecordCount}"/>
+            </StackPanel>
+        </Grid>
+
+        <AdornerDecorator DockPanel.Dock="Top" Margin="30,0,0,0">
+            <b:ListViewEx x:Name="lvSettleItemSetDef" SelectionMode="Single" ItemsSource="{Binding SettleItemSetDefLst}"
+                                  ScrollViewer.HorizontalScrollBarVisibility="Auto" SelectedItem="{Binding SettleItemSetDef, Mode=TwoWay}"
+                                  ScrollViewer.VerticalScrollBarVisibility="Visible"  b:AdornerBehaviour.ShowAdorner="{Binding IsDefBusy}"
+                                  VerticalAlignment="Stretch" MinHeight="50" MaxHeight="150"
+                                b:AdornerBehaviour.Control="{StaticResource BusyDefCtrl}">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="{x:Static lang:Lang.wComp}"
+                        		DisplayMemberBinding="{Binding wCompCName}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtDrinkPeriodDef}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <b:TextBoxEx x:Name="nuDrinkPeiodDef" MinTextValue="0"
+                        						  Width="50" Text="{Binding wDrinkPeriod, Mode=TwoWay, TargetNullValue=''}">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="TextChanged">
+                                                    <i:InvokeCommandAction Command="{Binding DataContext.DrinkPeriodChange, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                                       CommandParameter="{Binding}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </b:TextBoxEx>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}"
+                        		DisplayMemberBinding="{Binding wUpdCName}"/>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
+        <DockPanel Margin="30,0,0,0">
+            <uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"/>
+            <AdornerDecorator>
+                <b:ListViewEx x:Name="lvSettleItemSet" ItemsSource="{Binding SettleItemSetLst}"
+                          SelectionMode="Single" SelectedItem="{Binding SettleItemSet,Mode=TwoWay}"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                          VerticalAlignment="Stretch"  
+                          b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                          b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                          ScrollViewer.VerticalScrollBarVisibility="Visible">
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn>
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="cbCheckAll" Content="" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="Click">
+                                                    <i:InvokeCommandAction Command="{Binding DataContext.ChkAllCommand,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding IsChecked, ElementName=cbCheckAll}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </CheckBox>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="cbCheck" VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding wConfirm, Mode=TwoWay}"
+                                          IsEnabled="{Binding wDrinkStatus, Mode=OneWay, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='O,OC,CC'}">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="Click">
+                                                    <i:InvokeCommandAction Command="{Binding DataContext.ChkCommand,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding IsChecked,ElementName=cbCheck}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </CheckBox>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.mAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.mAgentCode}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Command="{Binding Path=DataContext.AgentInfoLiteCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+Content="{Binding wAgentCode_Display}" Style="{StaticResource FlatButtonStyle}" CommandParameter="{Binding}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>-->
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtCName}"
+                                            DisplayMemberBinding="{Binding wAgentCName}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtDrinkPeriod}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <b:TextBoxEx x:Name="nuDrinkPeriod" MinTextValue="0"
+                                                            Width="50" Text="{Binding wDrinkPeriod,Mode=TwoWay, TargetNullValue=''}"
+                                                             Foreground="{Binding wDrinkStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkPeriodChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtIndividualSetting}"
+                                            DisplayMemberBinding="{Binding wDrinkStatus,Converter={StaticResource StatusSymbolConverter}}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}"
+                                            DisplayMemberBinding="{Binding wUpdCName}"/>
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </AdornerDecorator>
+        </DockPanel>
+    </DockPanel>
+</local:BaseCore>
