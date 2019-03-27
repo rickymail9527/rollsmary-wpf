@@ -20,8 +20,7 @@ namespace RollsMary.Rolling.ViewModel {
 
         public override void Cleanup() {
             base.Cleanup();
-
-            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RollTranMgmLstViewModel>(TypeKey);
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PitRequestLstViewModel>(TypeKey);
         }
 
         private RollingRepository _repository = new RollingRepository();
@@ -309,8 +308,8 @@ namespace RollsMary.Rolling.ViewModel {
                         foreach (PitTicketItemModel item in _ticketQuery) {
                             var _ticketItem = GetPitRequestLst.Where(x => x.TicketNumber == item.TicketNumber).ToList();
                             item.GetPitRequestLst = _ticketItem.ToList();
-                            item.IsShowRequestDtl = false;
-
+                            //2019-3-27 預設所有ROW 都是打開的
+                            item.IsShowRequestDtl = true;
                             _ticketLst.Add(item);
                         }
 
