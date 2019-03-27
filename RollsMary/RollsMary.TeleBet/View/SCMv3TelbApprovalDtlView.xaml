@@ -74,13 +74,22 @@
                             <GridViewColumn Header="">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <b:ListBoxEx
-                                            Width="120"
-                                            IsEnabled="{Binding IsEnableChipType}"
-                                            DisplayMemberPath="Title"
-                                            ItemsSource="{x:Static opt:RollChipTypeLst.Options}"
-                                            SelectedValue="{Binding ChipType}"
-                                            SelectedValuePath="Key" />  
+                                        <StackPanel Width="150">
+                                            <b:ListBoxEx
+                                                IsEnabled="{Binding IsEnableChipType}"
+                                                DisplayMemberPath="Title"
+                                                ItemsSource="{x:Static opt:TelebetBuyChipOptLst.OptionsNormal}"
+                                                SelectedValue="{Binding ChipType}"
+                                                SelectedValuePath="Key" 
+                                                Visibility="{Binding ChipType, Converter={converter:ComparisonConverter CompareType=Equals ,IsInverse=True}, ConverterParameter='EG'}"/>
+                                            <b:ListBoxEx
+                                                IsEnabled="{Binding IsEnableChipType}"
+                                                DisplayMemberPath="Title"
+                                                ItemsSource="{x:Static opt:TelebetBuyChipOptLst.OptionsSpecial}"
+                                                SelectedValue="{Binding ChipType}"
+                                                SelectedValuePath="Key" 
+                                                Visibility="{Binding ChipType, Converter={converter:ComparisonConverter CompareType=Equals ,IsInverse=False}, ConverterParameter='EG'}"/>
+                                        </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

@@ -340,16 +340,14 @@ namespace RollsMary.Store.ViewModel {
                             //UcCustomerVM.wCustCName = ((FinancialCentreModel)ParamIn).wTelbCustomerID;
                             UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                             UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+                            UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;//跨區要默認跟 轉賬的貨幣
+                            UcAmountVM_To.IsEnabledwCurrCode = false;//跨區不能改提取金額
+                            UcAmountVM_To.IsReadOnlywAmount = true;//跨區不能改貨幣
                             wRemark = ((FinancialCentreModel)ParamIn).wRemark;
 
                             if (FinancialServiceType == "TRANSFER") {
                                 UcAgentVM_Transfer.wAgentCodeIn = ((FinancialCentreModel)ParamIn).wPropsChipAgentCodeIn;
                             }
-
-                            if (((FinancialCentreModel)ParamIn).bFlowCd == "SCMv3_EasyBet") {
-                                UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;//跨區要默認跟 轉賬的貨幣
-                            }
-
                             break;
 
                         case "BPlay":
@@ -6745,9 +6743,7 @@ namespace RollsMary.Store.ViewModel {
             if (_rp.msg != "OK") {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             } else {
-                if (IsFlow && ((FinancialCentreModel)ParamIn).bFlowCd == "SCMv3_APlay") {//R#52772，OP#23490, [UI] V1買碼SMS，“買碼（電投戶口）” （聯盟E城）
-                    SendSCMv3BuyChipSMS(pTelebetTranDtlRowID);
-                }
+                SendSCMv3BuyChipSMS(pTelebetTranDtlRowID); //R#52772，OP#23490, [UI] V1買碼SMS，“買碼（電投戶口）” （聯盟E城）, A數和B數都需要發
                 if (IsFlow && !string.IsNullOrEmpty(((FinancialCentreModel)ParamIn).wOperateRefNo)) {
                     SendOpTeleBetMonitoringSMS(((FinancialCentreModel)ParamIn).wAdmissionID);
                 }

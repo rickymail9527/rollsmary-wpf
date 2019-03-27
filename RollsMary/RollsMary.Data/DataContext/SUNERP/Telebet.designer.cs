@@ -297,6 +297,15 @@ namespace RollsMary.Data.DataContext.SUNERP.TelebetContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn);
 			return ((ISingleResult<GetTelebetTranFundInRequestResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessTeleBetExtGroupApprovalFundInComplete")]
+		public int SetProcessTeleBetExtGroupApprovalFundInComplete([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTelebetTranDtlRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pResponseStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTelebetTranDtlRID, pResponseStatus, pMainCompNo, pTestMode, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pErrMsg = ((string)(result.GetParameterValue(6)));
+			return ((int)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetPitLocationResult
@@ -8260,6 +8269,8 @@ namespace RollsMary.Data.DataContext.SUNERP.TelebetContext
 		
 		private long _ReservedBy;
 		
+		private char _IsExtGrp;
+		
 		public GetTelebetTranFundInRequestResult()
 		{
 		}
@@ -8708,6 +8719,22 @@ namespace RollsMary.Data.DataContext.SUNERP.TelebetContext
 				if ((this._ReservedBy != value))
 				{
 					this._ReservedBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsExtGrp", DbType="Char(1) NOT NULL")]
+		public char IsExtGrp
+		{
+			get
+			{
+				return this._IsExtGrp;
+			}
+			set
+			{
+				if ((this._IsExtGrp != value))
+				{
+					this._IsExtGrp = value;
 				}
 			}
 		}

@@ -75,7 +75,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["S" + _StartRow].Value = FormatAmount(item.SettleCommission);
                         _ws.Cells["T" + _StartRow].Value = item.SettleInstantAgentCode;
 
-                        SetRowStyle(_ws, _StartRow, false, 17);
+                        SetRowStyle(_ws, _StartRow, false, 19);
 
                         _curSesstionID = item.AdmissionID;
 
@@ -83,7 +83,7 @@ namespace RollsMary.Data.Infos.Report {
 
                     }
 
-                    SetRowStyle(_ws, _StartRow - 1, true, 17);
+                    SetRowStyle(_ws, _StartRow - 1, true, 19);
                 }
 
                 _ws = __excel.Worksheets[1];

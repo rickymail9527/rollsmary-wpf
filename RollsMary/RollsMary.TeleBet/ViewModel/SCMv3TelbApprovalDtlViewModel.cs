@@ -1,6 +1,7 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -8,6 +9,7 @@ using RollsMary.Share.Resources;
 using RollsMary.TeleBet.Service;
 using RollsMary.TeleBet.TelebetService;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading;
@@ -29,6 +31,7 @@ namespace RollsMary.TeleBet.ViewModel {
         #region private properties
         private ITelebetRepository _repository;
         private bool __InLoading = false;
+        private long? __UpdateAuthRid;
         #endregion private properties
 
         #region Constructor
@@ -195,7 +198,11 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            Run_ResetCommand();
+            if (pRtnType == PopupResultType.Success && pFunctionCd == "TRANSFERCENTRE") {
+                __UpdateAuthRid = ((TransferCentreModel)pRtn).pTM.wAuthBy;
+            } else if (pRtnType == PopupResultType.Success) {
+                Run_ResetCommand();
+            }
 
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
@@ -336,6 +343,8 @@ namespace RollsMary.TeleBet.ViewModel {
                     __TelbOption = TelbOption.APlayBuyChip;
                 } else if (_Result.ChipType == "B") {
                     __TelbOption = TelbOption.BPlayBuyChip;
+                } else if (_Result.ChipType == "EG") {
+                    __TelbOption = TelbOption.GroupMarker;
                 } else {
                     ShowMessage(DialogType.Caution, Lang.global_msgErrPleaseSelectANumberOrBNumber);
                     return;
@@ -356,7 +365,7 @@ namespace RollsMary.TeleBet.ViewModel {
             if (pParam.bData is GetTelebetTranFundInRequestResult) {
                 GetTelebetTranFundInRequestResult _fundInRequestResult = pParam.bData as GetTelebetTranFundInRequestResult;
 
-                if(_fundInRequestResult.ReservedBy > 0 && _fundInRequestResult.ReservedBy != (base.UpdateUserRid ?? 0)) {
+                if (_fundInRequestResult.ReservedBy > 0 && _fundInRequestResult.ReservedBy != (base.UpdateUserRid ?? 0)) {
                     ShowMessage(DialogType.Error, Lang.msgDifferentUpdBy);
                     return;
                 }
@@ -366,7 +375,7 @@ namespace RollsMary.TeleBet.ViewModel {
                         pTelebetTranDtlRID = _fundInRequestResult.RowID,
                         pUpdBy = base.UpdateUserRid ?? 0
                     });
-                    if(_SCMv3_SetTelebetTranDtlRp.msg == "OK") {
+                    if (_SCMv3_SetTelebetTranDtlRp.msg == "OK") {
                         _fundInRequestResult.IsReserved = "Y";
                         _fundInRequestResult.ReservedBy = base.UpdateUserRid ?? 0;
                     } else {
@@ -382,10 +391,6 @@ namespace RollsMary.TeleBet.ViewModel {
                     }
 
                     if (__TelbOption == TelbOption.APlayBuyChip || __TelbOption == TelbOption.BPlayBuyChip) {
-
-
-
-
                         var _rp = await _repository.GetTelebetTranFundInRequestByRowIDAsync(new GetTelebetTranFundInRequestByRowIDRt { pTelebetTranDtlRowID = _fundInRequestResult.RowID });
                         if (_rp.msg == "OK") {
                             if (_rp.wLst.Length > 0) {
@@ -425,6 +430,55 @@ namespace RollsMary.TeleBet.ViewModel {
 
                         }
 
+                    }
+
+                    if(__TelbOption == TelbOption.GroupMarker) {//R#56964,OP#26234,團M確認
+                        SCMv3_ActionExtGrpConfirmRt rt = new SCMv3_ActionExtGrpConfirmRt() {
+                            bMainCompNo = LoginInfo.wCompMainNo,
+                            bMainCageCodeIn = LoginInfo.wCageMainCodeIn,
+                            bMainCounter = LoginInfo.wCounterMain,
+                            pTelebetTranDtlRID = _fundInRequestResult.RowID,
+                            pUpdBy = UpdateUserRid ?? 0,
+                            pAuthBy = __UpdateAuthRid ?? 0,
+                            pTryRun = 'Y'
+                        };
+
+                        SCMv3_ActionExtGrpConfirmRp _rp = await _repository.SCMv3_ActionExtGrpConfirmAsync(rt);
+
+
+                        if (_rp.msg == "OK") {
+                            TransferCentreModel pTCM = new TransferCentreModel();
+                            TransferModel pTM = new TransferModel() { wFuncCd = "SCMV3ACTIONEXTGRPCONFIRM" };
+                            pTCM.pTM = pTM;
+                            pTCM.TransferCentreResult = new System.Collections.ObjectModel.ObservableCollection<Base.BaseService.SetTransferCentreResult>();
+
+                            if (_rp.wLst != null)
+                                _rp.wLst.ToList().ForEach(e => pTCM.TransferCentreResult.Add(e.CastWithPropertyNames<Base.BaseService.SetTransferCentreResult>()));
+
+
+                            bool rtn = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupTransferCentreView), "SCMV3ACTIONEXTGRPCONFIRM", pTCM);
+
+                            pTCM.pTM.wAuthBy = __UpdateAuthRid;
+
+                            if (rtn) {
+                                rt.pAuthBy = __UpdateAuthRid ?? 0;
+                                rt.pTryRun = 'N';
+                                SCMv3_ActionExtGrpConfirmRp _rp_Confirm = await _repository.SCMv3_ActionExtGrpConfirmAsync(rt);
+                                if (_rp_Confirm.msg == "OK") {
+                                    SendSCMv3BuyChipSMS(_fundInRequestResult.RowID);//需要發送買碼的SMS
+                                    Run_ResetCommand();
+                                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                                } else {
+                                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp_Confirm.msg);
+                                }
+
+                            } else {
+                                ShowMessage(DialogType.Information, Lang.global_btnCancel);
+                            }
+
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
+                        }
                     }
 
 
@@ -541,6 +595,19 @@ namespace RollsMary.TeleBet.ViewModel {
             } else {
                 ShowMessage(DialogType.Error, Lang.txtMsgCustStatusTerminated);
             }
+        }
+
+        private void SendSCMv3BuyChipSMS(long pTelebetTranDtlRowID) {
+            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+            _smsModel.RowID = pTelebetTranDtlRowID;
+            _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP;
+            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+            _smsModel.ActionType = 'I';
+            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+            smsModelList.Add(_smsModel);
+            BaseSetSMS(smsModelList);
         }
         #endregion
     }
