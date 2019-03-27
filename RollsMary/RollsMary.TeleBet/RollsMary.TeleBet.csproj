@@ -597,6 +597,9 @@
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.RetryTeleBetApprovalFundInCompleteRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.SCMv3_ActionExtGrpConfirmRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.SCMv3_ActionTelebetExchangeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

@@ -52,7 +52,9 @@ namespace RollsMary.Data.Infos.Report {
                 if (pTDate != null) _date = _date + " " + Lang.txtTo + " " + pTDate.Value.ToString("yyyy/MM/dd");
                 _ws.Cells["C3"].Value = _date;
                 _ws.Cells["G3"].Value = sTelbTranVerName;
-                _ws.Cells["U3"].Value = Lang.global_txtIsSystemProcess;
+                _ws.Cells["R2"].Value = __compMainName;
+                _ws.Cells["R3"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                //_ws.Cells["U3"].Value = Lang.global_txtIsSystemProcess;
 
                 if (_lst.Count > 0) {
                     long? _curSesstionID = -1;
@@ -96,7 +98,7 @@ namespace RollsMary.Data.Infos.Report {
 
                             _curSesstionID = item.AdmissionID;
 
-                            SetRowStyle(_ws, _StartRow, false, 18);
+                            SetRowStyle(_ws, _StartRow, false, 20);
 
                             _StartRow = SaveCageList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count() > BetCageList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count()
                                     ? SaveCageList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count() > WithdrawList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count() ? _StartRow + SaveCageList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count() : _StartRow + WithdrawList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count()
@@ -106,7 +108,7 @@ namespace RollsMary.Data.Infos.Report {
                         }
                     }
 
-                    SetRowStyle(_ws, _StartRow - 1, true, 18);
+                    SetRowStyle(_ws, _StartRow - 1, true, 20);
 
 
                     _StartRow = 4;
@@ -118,7 +120,7 @@ namespace RollsMary.Data.Infos.Report {
                         _StartRow = _lastSaveCageSessionID == item.AdmissionID ? _StartRow + 1 : RowList.Where(x => x.wSessionID.Equals(item.AdmissionID)).Select(x => x.wStartRow).FirstOrDefault();
                         _ws.Cells["K" + _StartRow].Value = item.SavingCageCName;
                         _ws.Cells["L" + _StartRow].Value = FormatAmount(item.Capital);
-                        SetRowStyle(_ws, _StartRow, false, 18);
+                        SetRowStyle(_ws, _StartRow, false, 20);
 
                         _lastSaveCageSessionID = item.AdmissionID;
 
@@ -137,7 +139,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["N" + _StartRow].Value = FormatAmount(item.Rolling);
                         _ws.Cells["O" + _StartRow].Value = FormatAmount(item.WinLoss);
 
-                        SetRowStyle(_ws, _StartRow, false, 18);
+                        SetRowStyle(_ws, _StartRow, false, 20);
                         _curSaveBetSessionID = item.AdmissionID;
                     }
 
@@ -152,7 +154,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["Q" + _StartRow].Value = FormatAmount(item.PartialWithdraw);
                         _ws.Cells["R" + _StartRow].Value = FormatAmount(item.OutWithdraw);
 
-                        SetRowStyle(_ws, _StartRow, false, 18);
+                        SetRowStyle(_ws, _StartRow, false, 20);
                         _curWithdrawSessionID = item.AdmissionID;
                     }
                 }

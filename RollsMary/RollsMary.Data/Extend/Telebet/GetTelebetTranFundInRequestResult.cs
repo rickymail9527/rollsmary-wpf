@@ -6,9 +6,12 @@ namespace RollsMary.Data.DataContext.SUNERP.TelebetContext {
         [DataMember]
         public string ChipType {
             get {
-                if (RecType == "ADDCAPITAL") {
+                if (IsExtGrp == 'Y') {
+                    _ChipType = "EG";
+                } else if (RecType == "ADDCAPITAL") {
                     _ChipType = IsBPlay == "Y" ? "B" : "A";
                 }
+
                 return _ChipType;
             }
             set {
@@ -19,7 +22,7 @@ namespace RollsMary.Data.DataContext.SUNERP.TelebetContext {
         [DataMember]
         public bool IsEnableChipType {
             get {
-                if (RecType == "ADDCAPITAL") {
+                if (IsExtGrp == 'Y' || RecType == "ADDCAPITAL") {
                     return false;
                 } else {
                     return true;
@@ -27,5 +30,7 @@ namespace RollsMary.Data.DataContext.SUNERP.TelebetContext {
             }
             set { }
         }
+
+
     }
 }

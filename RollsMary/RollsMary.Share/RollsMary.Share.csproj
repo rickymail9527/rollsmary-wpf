@@ -208,6 +208,7 @@
     <Compile Include="Global\OptionLst\SCMv3TelbSMSTypeLst.cs" />
     <Compile Include="Global\OptionLst\TelbTranVerOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetAccountStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\TelebetBuyChipOptLst.cs" />
     <Compile Include="Global\OptionLst\TeleBetGameHistBetResultOptLst.cs" />
     <Compile Include="Global\OptionLst\TeleBetGameHistTranTypeCdOptLst.cs" />
     <Compile Include="Global\OptionLst\TipsTranOptLst.cs" />

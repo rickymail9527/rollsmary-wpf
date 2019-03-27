@@ -1741,6 +1741,7 @@
     <Compile Include="ResponseModels\Telebet\RejectReserveRollingRp.cs" />
     <Compile Include="ResponseModels\Telebet\CallFundInCompleteRp.cs" />
     <Compile Include="ResponseModels\Telebet\RetryTeleBetApprovalFundInCompleteRp.cs" />
+    <Compile Include="ResponseModels\Telebet\SCMv3_ActionExtGrpConfirmRp.cs" />
     <Compile Include="ResponseModels\Telebet\SCMv3_ActionTelebetExchangeRp.cs" />
     <Compile Include="ResponseModels\Telebet\SCMv3_SetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Telebet\SendTelebetSMSRp.cs" />

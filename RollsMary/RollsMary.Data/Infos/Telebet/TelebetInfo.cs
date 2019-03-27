@@ -2983,6 +2983,63 @@ namespace RollsMary.Data.Infos.Telebet {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<SCMv3_ActionExtGrpConfirmResult> SCMv3_ActionExtGrpConfirm(SCMv3_ActionExtGrpConfirmRt pRt, ref int? pErrCode, ref string pMsg, ref string pUUID) {
+            List<SCMv3_ActionExtGrpConfirmResult> _rtnList = null;
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext()) {
+                    _rtnList = _dc.SCMv3_ActionExtGrpConfirm(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRt.pTelebetTranDtlRID,
+                        pRt.pUpdBy, pRt.pAuthBy, pRt.pTryRun, "", ref pErrCode, ref pMsg, ref pUUID).ToList();
+
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && pRt.pTryRun != 'Y') {
+                        using (DataContext.SUNERP.TelebetContext.TelebetDataContext _dcSUNERP = new DataContext.SUNERP.TelebetContext.TelebetDataContext(SUNERPConnectionString)) {
+                            _dcSUNERP.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                            DataContext.SUNERP.TelebetContext.GetTelebetApprovalFundInCompleteByRowIDResult _teleBetApprovalFundInCompleteResult = _dcSUNERP.GetTelebetApprovalFundInCompleteByRowID(pRt.pTelebetTranDtlRID).FirstOrDefault();
+
+                            if (_teleBetApprovalFundInCompleteResult != null) {
+
+                                string _SCMEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
+
+                                FundInCompleteRt _rt = new FundInCompleteRt();
+                                _rt.admissionId = _teleBetApprovalFundInCompleteResult.AdmissionID;
+                                _rt.memberLogin = _teleBetApprovalFundInCompleteResult.TelbCustomerID;
+                                _rt.fundInOutId = _teleBetApprovalFundInCompleteResult.RefRID;
+                                _rt.externalFundInOutId = _teleBetApprovalFundInCompleteResult.RowID;
+                                _rt.isApproved = true;
+                                _rt.availableFundInLimit = (_teleBetApprovalFundInCompleteResult.AvailCredit ?? 0);//這個時候SysStatus已經為C了
+
+                                bool _apiSuccess = false;
+                                try {
+                                    CallApiRpMsg _rtn = Utils.CallApi<CallApiRpMsg>(_SCMEndPoint, "/api/v3/common/fundInComplete", _rt);
+                                    if (_rtn != null && !AcsUtils.IsOutputMessageOK(_rtn.message, _rtn.code) && _rtn.code != 7013) {//這個api比較特別,7013：This transaction has been done already;我們就當成功了
+                                        _apiSuccess = false;
+                                    }else {
+                                        _apiSuccess = true;
+                                    }
+                                } catch (Exception _apiEx) {
+                                    //call api error暫時不提醒，並且不要影響現有操作
+                                }
+
+                                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                                    _dcSUNERP.SetProcessTeleBetExtGroupApprovalFundInComplete(pRt.pTelebetTranDtlRID, _apiSuccess ? 'S' : 'F', pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                                }
+                            }
+                        }
+                    }
+                    
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
         #endregion "SUNERP"
 
 

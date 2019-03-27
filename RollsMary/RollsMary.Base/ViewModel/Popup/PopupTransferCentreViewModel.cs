@@ -766,7 +766,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         public override void Preload() {
             if (IsPopup) {
-                if (((TransferCentreModel)ParamIn).pTM.wFuncCd == "TELEBETEXCHANGE") {
+                if (((TransferCentreModel)ParamIn).pTM.wFuncCd == "TELEBETEXCHANGE" || ((TransferCentreModel)ParamIn).pTM.wFuncCd == "SCMV3ACTIONEXTGRPCONFIRM") {
                     //Special handle Telebet Exchange not Try run in TransferCentre
                     IsFlowTransferCentre = "Y";
                 }
@@ -805,6 +805,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                     case "POPROLLINGICR":
                     case "POPROLLINGEXCHANGE":
                     case "TELEBETWALLETCASHOUT":
+                    case "SCMV3ACTIONEXTGRPCONFIRM":
                         pTCM.pTM.wAuthBy = UpdateAuthRid;
                         ParamOut = pTCM;
                         Run_CloseCommand(true);
