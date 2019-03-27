@@ -352,12 +352,12 @@
 
         <DockPanel Visibility="{Binding VisCounterDtl, Converter={StaticResource BoolToVisibilityConverter}}">
 
-            <!--  轉碼場次  -->
+
             <TabControl
                 Name="tabControl"
                 DockPanel.Dock="Top"
                 SelectedIndex="{Binding TabControlSelectedIndex}">
-
+                <!--  轉碼場次  -->
                 <TabItem Name="tabItem1">
                     <TabItem.Header>
                         <StackPanel Orientation="Horizontal">
@@ -399,9 +399,9 @@
                                             <DataTrigger Binding="{Binding wShowType}" Value="BG">
                                                 <Setter Property="Background" Value="#fcc174" />
                                             </DataTrigger>
-                                            <!--<DataTrigger Binding="{Binding wIsSuspend}" Value="Y">
+                                            <DataTrigger Binding="{Binding wIsSuspend}" Value="Y">
                                                 <Setter Property="Background" Value="Yellow" />
-                                            </DataTrigger>-->
+                                            </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
                                 </sc:ListViewEx.ItemContainerStyle>
@@ -582,6 +582,8 @@
                         </DockPanel>
                     </Grid>
                 </TabItem>
+
+                <!--  未處理來源  -->
                 <TabItem Name="tabItem2">
                     <TabItem.Header>
                         <StackPanel Background="Transparent" Orientation="Horizontal">

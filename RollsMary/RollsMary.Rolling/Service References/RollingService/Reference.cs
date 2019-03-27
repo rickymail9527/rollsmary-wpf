@@ -37961,22 +37961,13 @@ namespace RollsMary.Rolling.RollingService {
         private string wAgentCode_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wAmountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wBatchGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCardCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wCardStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wICRAmountField;
@@ -37998,18 +37989,6 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wICRTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> wInDateTimeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> wOutDateTimeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wRefNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wTotSetAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTranNoField;
@@ -38077,19 +38056,6 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wAmount {
-            get {
-                return this.wAmountField;
-            }
-            set {
-                if ((this.wAmountField.Equals(value) != true)) {
-                    this.wAmountField = value;
-                    this.RaisePropertyChanged("wAmount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wBatchGuid {
             get {
                 return this.wBatchGuidField;
@@ -38116,19 +38082,6 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wCardStatus {
-            get {
-                return this.wCardStatusField;
-            }
-            set {
-                if ((this.wCardStatusField.Equals(value) != true)) {
-                    this.wCardStatusField = value;
-                    this.RaisePropertyChanged("wCardStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCurrCode {
             get {
                 return this.wCurrCodeField;
@@ -38137,19 +38090,6 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
                     this.wCurrCodeField = value;
                     this.RaisePropertyChanged("wCurrCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wGuid {
-            get {
-                return this.wGuidField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wGuidField, value) != true)) {
-                    this.wGuidField = value;
-                    this.RaisePropertyChanged("wGuid");
                 }
             }
         }
@@ -38241,58 +38181,6 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.wICRTypeField, value) != true)) {
                     this.wICRTypeField = value;
                     this.RaisePropertyChanged("wICRType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> wInDateTime {
-            get {
-                return this.wInDateTimeField;
-            }
-            set {
-                if ((this.wInDateTimeField.Equals(value) != true)) {
-                    this.wInDateTimeField = value;
-                    this.RaisePropertyChanged("wInDateTime");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> wOutDateTime {
-            get {
-                return this.wOutDateTimeField;
-            }
-            set {
-                if ((this.wOutDateTimeField.Equals(value) != true)) {
-                    this.wOutDateTimeField = value;
-                    this.RaisePropertyChanged("wOutDateTime");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wRefNo {
-            get {
-                return this.wRefNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
-                    this.wRefNoField = value;
-                    this.RaisePropertyChanged("wRefNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wTotSetAmt {
-            get {
-                return this.wTotSetAmtField;
-            }
-            set {
-                if ((this.wTotSetAmtField.Equals(value) != true)) {
-                    this.wTotSetAmtField = value;
-                    this.RaisePropertyChanged("wTotSetAmt");
                 }
             }
         }

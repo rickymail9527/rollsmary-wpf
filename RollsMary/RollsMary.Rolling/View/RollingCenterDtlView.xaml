@@ -949,17 +949,17 @@
                                                     <Button.Style>
                                                         <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button">
                                                             <Style.Triggers>
-                                                                <!--<DataTrigger Binding="{Binding wCardStatus}" Value="C">
+                                                                <DataTrigger Binding="{Binding wCardStatus}" Value="C">
                                                                     <Setter Property="Visibility" Value="Collapsed" />
-                                                                </DataTrigger>-->
+                                                                </DataTrigger>
 
-                                                                <MultiDataTrigger>
+                                                                <!--<MultiDataTrigger>
                                                                     <MultiDataTrigger.Conditions>
                                                                         <Condition Binding="{Binding wCardStatus}" Value="C" />
                                                                         <Condition Binding="{Binding IsSuspend}" Value="false" />
                                                                     </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Visibility" Value="Collapsed" />
-                                                                </MultiDataTrigger>
+                                                                </MultiDataTrigger>-->
 
                                                                 <DataTrigger Binding="{Binding IsSuspend}" Value="true">
                                                                     <Setter Property="Content" Value="{x:Static lang:Lang.txtResume}" />
@@ -989,6 +989,10 @@
                                                                 <DataTrigger Binding="{Binding wCardStatus}" Value="C">
                                                                     <Setter Property="Visibility" Value="Collapsed" />
                                                                 </DataTrigger>
+
+                                                                <DataTrigger Binding="{Binding IsSuspend}" Value="true">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
                                                             </Style.Triggers>
                                                         </Style>
                                                     </Button.Style>
@@ -1008,6 +1012,11 @@
                                                                 <DataTrigger Binding="{Binding wCardStatus}" Value="C">
                                                                     <Setter Property="Visibility" Value="Collapsed" />
                                                                 </DataTrigger>
+
+                                                                <DataTrigger Binding="{Binding IsSuspend}" Value="true">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
+
                                                             </Style.Triggers>
                                                         </Style>
                                                     </Button.Style>
@@ -1032,17 +1041,17 @@
                                                                     <Setter Property="Content" Value="{x:Static lang:Lang.action_EXCHANGE_type}" />
                                                                 </DataTrigger>
 
-                                                                <!--<DataTrigger Binding="{Binding wCardStatus}" Value="C">
+                                                                <DataTrigger Binding="{Binding wCardStatus}" Value="C">
                                                                     <Setter Property="Visibility" Value="Collapsed" />
-                                                                </DataTrigger>-->
+                                                                </DataTrigger>
 
-                                                                <MultiDataTrigger>
+                                                                <!--<MultiDataTrigger>
                                                                     <MultiDataTrigger.Conditions>
                                                                         <Condition Binding="{Binding wCardStatus}" Value="C" />
                                                                         <Condition Binding="{Binding IsSuspend}" Value="false" />
                                                                     </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Visibility" Value="Collapsed" />
-                                                                </MultiDataTrigger>
+                                                                </MultiDataTrigger>-->
                                                             </Style.Triggers>
                                                         </Style>
                                                     </Button.Style>
@@ -1101,7 +1110,15 @@
                                                     <Button.Style>
                                                         <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button">
                                                             <Style.Triggers>
+                                                                <!--<DataTrigger Binding="{Binding wCardStatus}" Value="C">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>-->
+
                                                                 <DataTrigger Binding="{Binding wCardStatus}" Value="C">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
+
+                                                                <DataTrigger Binding="{Binding IsSuspend}" Value="true">
                                                                     <Setter Property="Visibility" Value="Collapsed" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
