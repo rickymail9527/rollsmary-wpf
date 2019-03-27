@@ -58,7 +58,6 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                     wHeader = Lang.txtConfirmOutSide;
                     break;
                 case "RTNIOU":
-                    LoadICR(((RollingTranModel)ParamIn).wBatchGuid);
                     Load_IOUOutstandingByAgent(wAgentCodeIn, ((RollingTranModel)ParamIn).bCompNo, LoginInfo.wCompLocationGrp, wCurrCode, ((RollingTranModel)ParamIn).wUsedIOU);
                     wHeader = Lang.txtReturnMarker;
                     break;
@@ -74,6 +73,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             RaisePropertyChanged("VisIOU");
             RaisePropertyChanged("VisExchangeBackCurr");
             RaisePropertyChanged("VisRtnNNChip");
+            RaisePropertyChanged("VisIOU_NNCHIP");
+            RaisePropertyChanged("VisIOU_old");
 
 
             base.Preload();
@@ -351,6 +352,16 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         public bool VisIOU {
             get { return new string[] { "CHECKOUT", "RTNIOU" }.Contains(wExchangeType); }
+            set { }
+        }
+
+        public bool VisIOU_old {
+            get { return new string[] { "CHECKOUT" }.Contains(wExchangeType); }
+            set { }
+        }
+
+        public bool VisIOU_NNCHIP {
+            get { return new string[] { "RTNIOU" }.Contains(wExchangeType); }
             set { }
         }
 

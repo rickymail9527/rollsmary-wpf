@@ -399,9 +399,9 @@
                                             <DataTrigger Binding="{Binding wShowType}" Value="BG">
                                                 <Setter Property="Background" Value="#fcc174" />
                                             </DataTrigger>
-                                            <DataTrigger Binding="{Binding wIsSuspend}" Value="Y">
+                                            <!--<DataTrigger Binding="{Binding wIsSuspend}" Value="Y">
                                                 <Setter Property="Background" Value="Yellow" />
-                                            </DataTrigger>
+                                            </DataTrigger>-->
                                         </Style.Triggers>
                                     </Style>
                                 </sc:ListViewEx.ItemContainerStyle>
@@ -478,7 +478,7 @@
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
                                         <GridViewColumn DisplayMemberBinding="{Binding wShowType}" Header="{x:Static lang:Lang.txtChipType}" />
-					<GridViewColumn DisplayMemberBinding="{Binding TelbTranVer, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTranVerOptLst.OptionsAll}}" Header="{x:Static lang:Lang.txtTelbTranVer}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding TelbTranVer, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTranVerOptLst.OptionsAll}}" Header="{x:Static lang:Lang.txtTelbTranVer}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.txtATARefNo}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>

@@ -157,7 +157,7 @@
             </StackPanel>
 
             <!--  回M  -->
-            <StackPanel Margin="0,0,0,10" Visibility="{Binding VisIOU, Converter={StaticResource BoolToVisibilityConverter}}">
+            <StackPanel Margin="0,0,0,10" Visibility="{Binding VisIOU_NNCHIP, Converter={StaticResource BoolToVisibilityConverter}}">
                 <Border Style="{StaticResource BorderStyle_Header}">
 
                     <TextBlock
@@ -463,7 +463,7 @@
             </StackPanel>
 
             <!--  未還款借貸單  -->
-            <StackPanel Margin="0,0,0,10" Visibility="{Binding VisIOU, Converter={StaticResource BoolToVisibilityConverter}}">
+            <StackPanel Margin="0,0,0,10" Visibility="{Binding VisIOU_old, Converter={StaticResource BoolToVisibilityConverter}}">
                 <Border Style="{StaticResource BorderStyle_Header}">
 
                     <TextBlock
