@@ -329,6 +329,7 @@
                     </b:ListViewEx>
 
                 </StackPanel>
+
                 <StackPanel
                     Margin="5,5,5,5"
                     HorizontalAlignment="Left"
