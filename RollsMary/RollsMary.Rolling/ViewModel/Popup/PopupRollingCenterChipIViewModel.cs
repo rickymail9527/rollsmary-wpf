@@ -4,7 +4,6 @@ using RollsMary.Rolling.Service;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
@@ -75,9 +74,9 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         #region Data Binding
         private string __GuidType = "RCI"; // CRL | BRL | TRL |TBR
-        
 
-        
+
+
         private string _wTranNo;
         private string _wAgentCardCodeDisplay;
 
@@ -104,7 +103,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
         }
 
-               
+
 
         private decimal _wCheckOutCashAmt = 0;
         public decimal wCheckOutCashAmt {
@@ -260,7 +259,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         rt.pTryRun = 'N';
                         SetRollingCentreChipIRp _rp_Confirm = await _repository.SetRollingCentreChipIAsync(rt);
                         if (_rp_Confirm.ErrCode == 0) {
-
+                            SendSMSCentre(_rp_Confirm.wGUID);
                             ShowMessage(DialogType.Information, Lang.global_msgSuccess);
 
                             if (isPrint) {
@@ -301,7 +300,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 __UpdateAuthRid = ((TransferCentreModel)pRtn).pTM.wAuthBy;
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
- 
+
         #endregion
 
 

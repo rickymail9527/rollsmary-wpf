@@ -859,6 +859,7 @@
     <Compile Include="ResponseModels\Rolling\GetRollingCentreExchangeLogRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCentreRatioRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCentreSpecialRatioChcekRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetRollTranDtl_ByGuidRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreRtnCurrRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreRtnLastMthRollingRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreChipI_WithdrawRp.cs" />

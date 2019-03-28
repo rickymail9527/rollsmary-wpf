@@ -380,8 +380,8 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentIsCreateQualified")]
         GetAgentIsCreateQualifiedRp GetAgentIsCreateQualified(GetAgentIsCreateQualifiedRt pRt);
-		
-		[OperationInspectorBehavior]
+
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCenterLst")]
         GetRollingCenterLstRp GetRollingCenterLst(GetRollingCenterLstRt pRt);
@@ -495,6 +495,11 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentreInOut")]
         SetRollingCentreInOutRp SetRollingCentreInOut(SetRollingCentreInOutRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranDtl_ByGuid")]
+        GetRollTranDtl_ByGuidRp GetRollTranDtl_ByGuid(GetRollTranDtl_ByGuidRt pRt);
 
 
         #region SUNERP

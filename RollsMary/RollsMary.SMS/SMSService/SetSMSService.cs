@@ -373,6 +373,7 @@ namespace RollsMary.SMS.ViewModel {
                 _smsRt.pTripTableName = model.pTripTableName;
                 _smsRt.pResend = model.pResend;
                 _smsRt.pFlowCd = model.pFlowCd;
+                _smsRt.pRollingCentreCashAmt = model.pRollingCentreCashAmt;
 
                 if (model.pRowIDList != null)
                     _smsRt.pRowIDList = model.pRowIDList.ToArray();

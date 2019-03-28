@@ -135,8 +135,8 @@ namespace RollsMary.Rolling.Service {
         Task<GetAgentIsCreateQualifiedRp> GetAgentIsCreateQualifiedAsync(GetAgentIsCreateQualifiedRt pRt);
 
         GetAgentIsCreateQualifiedRp GetAgentIsCreateQualified(GetAgentIsCreateQualifiedRt pRt);
-		
-		Task<GetRollingCenterLstRp> GetRollingCenterLstAsync(GetRollingCenterLstRt pRt);
+
+        Task<GetRollingCenterLstRp> GetRollingCenterLstAsync(GetRollingCenterLstRt pRt);
 
         Task<GetRollingCenterDetailsLstRp> GetRollingCenterDetailsLstAsync(GetRollingCenterDetailsLstRt pRt);
 
@@ -187,5 +187,9 @@ namespace RollsMary.Rolling.Service {
         Task<GetRollingCentreInOutRp> GetRollingCentreInOutAsync(GetRollingCentreInOutRt pRt);
 
         SetRollingCentreInOutRp SetRollingCentreInOut(SetRollingCentreInOutRt pRt);
+
+        Task<GetRollTranDtl_ByGuidRp> GetRollTranDtl_ByGuidAsync(GetRollTranDtl_ByGuidRt pRt);
+
+        GetRollTranDtl_ByGuidRp GetRollTranDtl_ByGuid(GetRollTranDtl_ByGuidRt pRt);
     }
 }

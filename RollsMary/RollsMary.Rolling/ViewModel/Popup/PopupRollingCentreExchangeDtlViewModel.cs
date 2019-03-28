@@ -135,6 +135,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
                     SetRollingCentreExchangeRp _u = __repository.SetRollingCentreExchange((SetRollingCentreExchangeRt)pParam.bRt);
                     if (_u.ErrCode == 0) {
+                        SendSMSCentre(_u.wGUID);
+
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
 
                         Run_CloseCommand(PopupResultType.Success);

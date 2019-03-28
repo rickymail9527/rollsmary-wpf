@@ -5,7 +5,6 @@ using RollsMary.Rolling.Service;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -367,6 +366,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         rt.pTryRun = 'N';
                         SetRollingCentreChipI_WithdrawRp _rp_Confirm = await _repository.SetRollingCentreChipI_WithdrawAsync(rt);
                         if (_rp_Confirm.ErrCode == 0) {
+                            SendSMSCentre(_rp_Confirm.wGUID);
+
                             if (IsPrint) {
                                 if (pTCM.TransferCentreResult != null && pTCM.TransferCentreResult.Count > 0) {
                                     //方法裏有close
@@ -386,7 +387,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         ShowMessage(DialogType.Information, Lang.global_btnCancel);
                         //PopupClose(false);
                     }
-                    
+
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
                 }

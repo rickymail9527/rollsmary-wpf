@@ -1417,6 +1417,9 @@ namespace RollsMary.SMS.SMSService {
         private decimal pRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal pRollingCentreCashAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pRowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1950,6 +1953,19 @@ namespace RollsMary.SMS.SMSService {
                 if ((this.pRollingField.Equals(value) != true)) {
                     this.pRollingField = value;
                     this.RaisePropertyChanged("pRolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal pRollingCentreCashAmt {
+            get {
+                return this.pRollingCentreCashAmtField;
+            }
+            set {
+                if ((this.pRollingCentreCashAmtField.Equals(value) != true)) {
+                    this.pRollingCentreCashAmtField = value;
+                    this.RaisePropertyChanged("pRollingCentreCashAmt");
                 }
             }
         }

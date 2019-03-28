@@ -1305,6 +1305,32 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        public async Task<GetRollTranDtl_ByGuidRp> GetRollTranDtl_ByGuidAsync(GetRollTranDtl_ByGuidRt pRt) {
+            GetRollTranDtl_ByGuidRp _rtn = new GetRollTranDtl_ByGuidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetRollTranDtl_ByGuidAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetRollTranDtl_ByGuidRp GetRollTranDtl_ByGuid(GetRollTranDtl_ByGuidRt pRt) {
+            GetRollTranDtl_ByGuidRp _rtn = new GetRollTranDtl_ByGuidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.GetRollTranDtl_ByGuid(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         #region "SUNERP"
         public async Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
             GetAgentProfileAppsSettingRp _rtn = new GetAgentProfileAppsSettingRp();
@@ -1320,4 +1346,3 @@ namespace RollsMary.Rolling.Service {
         #endregion
     }
 }
-
