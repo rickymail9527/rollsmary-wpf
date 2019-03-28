@@ -27701,7 +27701,10 @@
     <value>轉碼總額(萬)</value>
   </data>
   <data name="typePOPROLLINGEXCHANGE_Core" xml:space="preserve">
-    <value>離場交易</value>
+    <value>交易</value>
+  </data>
+  <data name="typePOPROLLINGEXCHANGEDTL_Core" xml:space="preserve">
+    <value>交易授權</value>
   </data>
   <data name="txtMsgMustBeZero" xml:space="preserve">
     <value>餘額必須是</value>

@@ -393,6 +393,7 @@
         public const string POPROLLINGCHIPI = "POPROLLINGCHIPI";
         public const string POPROLLINGICR = "POPROLLINGICR";
         public const string POPROLLINGEXCHANGE = "POPROLLINGEXCHANGE";
+        public const string POPROLLINGEXCHANGEDTL = "POPROLLINGEXCHANGEDTL";
         public const string POPROLLINGRTN = "POPROLLINGRTN";
         public const string POPROLLINGTIPS = "POPROLLINGTIPS";
 

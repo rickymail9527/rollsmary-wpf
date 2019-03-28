@@ -98,7 +98,6 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
         }
 
-
         protected RelayCommand __SubmitCommand;
         public RelayCommand SubmitCommand {
             get {
@@ -168,7 +167,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         private void Check_Exchange() {
             //((SetBPlayExchangeRt)ParamIn.bRt).pRunInsert = 'Y';
-            Check_ActionCodeProcess("UPDATE", ParamIn, ViewModelCode.POPROLLINGEXCHANGE);
+            Check_ActionCodeProcess("UPDATE", ParamIn, ViewModelCode.POPROLLINGEXCHANGEDTL);
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
