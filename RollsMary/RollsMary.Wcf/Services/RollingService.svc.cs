@@ -1093,7 +1093,7 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
-        
+
         public SetRollingCentreRtnLastMthRollingRp SetRollingCentreRtnLastMthRolling(SetRollingCentreRtnLastMthRollingRt pRt) {
             int? _ErrCode = 0;
             string _msg = String.Empty;
@@ -1631,6 +1631,23 @@ namespace RollsMary.Wcf.Services {
             try {
                 RollingInfo _info = new RollingInfo();
                 _rp.wLst = _info.GetRollingCentrePreCheckOut(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetRollTranDtl_ByGuidRp GetRollTranDtl_ByGuid(GetRollTranDtl_ByGuidRt pRt) {
+            GetRollTranDtl_ByGuidRp _rp = new GetRollTranDtl_ByGuidRp();
+            string _msg = String.Empty;
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetRollTranDtl_ByGuid(pRt, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {

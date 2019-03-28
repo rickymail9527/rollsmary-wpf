@@ -101,5 +101,7 @@ namespace RollsMary.Share.Models.SMS {
         public SMSRecoveryModel pSMSRecoveryModel { get; set; }
 
         public string pFlowCd { get; set; }
+
+        public decimal pRollingCentreCashAmt { get; set; }
     }
 }

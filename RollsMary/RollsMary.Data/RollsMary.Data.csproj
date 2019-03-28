@@ -2001,6 +2001,7 @@
     <Compile Include="RequestModels\Poker\SetProcessPokerTranRt.cs" />
     <Compile Include="RequestModels\Rolling\FundInRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentIsCreateQualifiedRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetRollTranDtl_ByGuidRt.cs" />
     <Compile Include="RequestModels\Rolling\GetPitRequestDtlRt.cs" />
     <Compile Include="RequestModels\Rolling\GetPitRequestListRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentProfileAppsSettingRt.cs" />

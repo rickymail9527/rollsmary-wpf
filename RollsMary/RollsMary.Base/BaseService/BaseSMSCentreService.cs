@@ -1,5 +1,6 @@
 ﻿using RollsMary.Base.BaseService;
 using RollsMary.Base.Service;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
@@ -178,6 +179,16 @@ namespace RollsMary.Base.ViewModel {
                                 }
                             }
                         }
+
+                        if (_result.wTransferType == TransferType.CAPITAL.ToString() && _result.wType == "H") {
+                            foreach (SetTransferCentreSMSModel _tmpResult in pTransferCentreLst) {
+                                if (_result.wTranAgentCodeIn == _tmpResult.wTranAgentCodeIn
+                                    && ((_result.wTranType ?? "VOID").EndsWith("R") || _result.wTransferTranType == TransferTranType.VOID.ToString())
+                                ) {
+                                    _excludeTranIDLst.Add((long)_tmpResult.RowID);
+                                }
+                            }
+                        }
                     }
                     //if (holdCardCount < 1) {
                     if ((_result.wTransferType == TransferType.IOU.ToString() || _result.wTransferType == TransferType.SPIOU.ToString())
@@ -351,6 +362,29 @@ namespace RollsMary.Base.ViewModel {
                   }, "RollsMary.Base.dll", "RollsMary.Base.View.Popup.PopupSMSOperationView", null
                 );
             });
+        }
+
+        public async void SendSMSCentre(string wGuid) {
+            List<SetTransferCentreSMSModel> pTransferCentreLst = new List<SetTransferCentreSMSModel>();
+
+            List<GetTransferAllTranResult> transferAllTranLst = new List<GetTransferAllTranResult>();
+            GetByGUIDRt pRt = new GetByGUIDRt() { pGuid = wGuid };
+            GetTransferAllTranRp _u = await _repository.GetTransferAllTranAsync(pRt);
+
+            if (_u.wLst.Any()) {
+                transferAllTranLst = _u.wLst.ToList();
+                foreach (GetTransferAllTranResult _result in transferAllTranLst) {
+                    SetTransferCentreSMSModel _tmp = _result.CastWithPropertyNames<SetTransferCentreSMSModel>();
+
+                    _tmp.wTranAgentCodeIn = _result.wAgentCodeIn;
+                    _tmp.wTransferTranType = _result.wIsVoid == 'Y' ? TransferTranType.VOID.ToString() : "";
+                    _tmp.wIsInternalTran = char.Parse(_result.wIsInternal);
+
+                    pTransferCentreLst.Add(_tmp);
+                }
+
+                SendSMSCentre(wGuid, pTransferCentreLst);
+            }
         }
     }
 }

@@ -30201,7 +30201,7 @@
     <value>備註</value>
   </data>
   <data name="typeCefSharpTest_Core" xml:space="preserve">
-    <value>PlaceV3</value>
+    <value>場面管理V3</value>
   </data>
   <data name="txtRollingCentreExchangeDtl" xml:space="preserve">
     <value>交易詳情</value>
@@ -30711,7 +30711,7 @@
     <value>特殊設定,代理有舊M未回,現金買碼M計</value>
   </data>
   <data name="typeCefPitRegister_Core" xml:space="preserve">
-    <value>PitRegister</value>
+    <value>PitPad管理</value>
   </data>
   <data name="txtIOU_HasSettleNoReturn" xml:space="preserve">
     <value>已回M,未還原</value>

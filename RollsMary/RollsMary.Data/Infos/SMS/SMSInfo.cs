@@ -2173,6 +2173,12 @@ namespace RollsMary.Data.Infos.SMS {
                                 _smsTemplateType = SMSTemplateType.SMS_ROLLING_CASH;
                                 _smsRecipientType = RecipientType.AGENT;
                                 _SMSRollingCash.wWrittenLang = _agent.wWrittenLang;
+
+                                // 一條龍 Special Handling
+                                if (pRt.pRollingCentreCashAmt > 0) {
+                                    _SMSRollingCash.wRollingCashAmt = pRt.pRollingCentreCashAmt;
+                                }
+
                                 _smsDataObj = _SMSRollingCash;
                                 if (_SMSRollingCash.wRollingCashRtnAmt > 0) {
                                     _smsType = SMSTemplateType.SMS_ROLLING_CASH_RTN.ToString();
@@ -4030,7 +4036,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         smsCentreModel.wAuthByUsrId = _SMSCapitalTran.wAuthByUsrId;
                                         smsCentreModel.wAuthByCName = _SMSCapitalTran.wAuthByCName;
                                         smsCentreModel.wDepositor = _SMSCapitalTran.wDepositor;
-                                        smsCentreModel.wRemark = _SMSCapitalTran.wRemark;
+                                        smsCentreModel.wRemark = _SMSCapitalTran.wType.Value == 'H' ? string.Join("\r\n", _TransferAllTranLst.Where(m => m.wTransferType == TransferType.CAPITAL.ToString() && m.wType == "H").Select(s => s.wRemark).ToList()) : _SMSCapitalTran.wRemark;
                                         pRt.pRowID = transferResult.RowID;
                                     }
                                     switch (transferResult.wType) {

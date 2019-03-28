@@ -736,9 +736,9 @@ namespace RollsMary.Data.Infos.Rolling {
                     NationModel NationData = pRt.pNationModel;
                     if (NationData.wProvinceCode == "" && // 無入
                         NationData.wNationality == "CHN" && // 要係中國先check
-                        //pRt.pRollingModel.RollingDtl.FirstOrDefault().wRefNoOperate == "" && // 唔係營運數
-                        //pRt.pRollingModel.RollingDtl.FirstOrDefault().wRefNoForeign == "" && // 唔係海外數
-                        //pRt.pRollingModel.RollingDtl.FirstOrDefault().wTelbSessionID == null && // 唔係電投數
+                                                            //pRt.pRollingModel.RollingDtl.FirstOrDefault().wRefNoOperate == "" && // 唔係營運數
+                                                            //pRt.pRollingModel.RollingDtl.FirstOrDefault().wRefNoForeign == "" && // 唔係海外數
+                                                            //pRt.pRollingModel.RollingDtl.FirstOrDefault().wTelbSessionID == null && // 唔係電投數
                         pRt.pRollingModel.RollingHdr.FirstOrDefault().wIsSkipNation == 'N') {
                         pMsg = Lang.txtMissingNationErrMsg;
                     } else {
@@ -1580,7 +1580,7 @@ namespace RollsMary.Data.Infos.Rolling {
                     AcsUtils.WriteEvtLog("CallTelebet_RollingInfo", _ex);
                     throw new Exception(_ex.Message);
                     //Add_ErrorLog(GetCompMainNo(), GetCompNo(), "Telebet" + pApiName, "pSessionId: " + pSessionId + ", " + "pRollTranId: " + pRollTranId + ", " +
-                    //			 ex.InnerException.Message + ", StackTrace:" + (ex.StackTrace));
+                    //           ex.InnerException.Message + ", StackTrace:" + (ex.StackTrace));
                 }
 
                 if (!_res.StartsWith("[Err]")) {
@@ -1649,7 +1649,7 @@ namespace RollsMary.Data.Infos.Rolling {
                 } catch (Exception ex) {
                     AcsUtils.WriteEvtLog("CallPreFundInFastSuccess", ex);
                     //Add_ErrorLog(GetCompMainNo(), GetCompNo(), "TelebetPreFundIn", "pSessionId: " + pSessionId + ", " + "pRollTranId: " + pRollTranId + ", " +
-                    //			 ex.InnerException.Message + ", StackTrace:" + (ex.StackTrace));
+                    //           ex.InnerException.Message + ", StackTrace:" + (ex.StackTrace));
                 }
                 if (!_res.StartsWith("[Err]")) {
                     ApiResponseObj _resObj = JsonConvert.DeserializeObject<ApiResponseObj>(_res);
@@ -2567,7 +2567,7 @@ namespace RollsMary.Data.Infos.Rolling {
         public string SetPitRequestCageAction(SetPitRequestCageActionRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);                   
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _dc.SetPitRequestCageAction(pRt.pCompNo, pRt.pRequestRID, pRt.pResponseRemark, pRt.pAction, pRt.pSettleUUID, pRt.pUpdBy, 0, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -2643,7 +2643,7 @@ namespace RollsMary.Data.Infos.Rolling {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
-                    
+
                     XElement pTransferXML = null;
                     string _pXMLDtlStr = Transform.ToXML<RollingCentreRtnCurr_TransferModel>(pRt.pTransferXML).InnerXml;
                     pTransferXML = XElement.Parse(_pXMLDtlStr);
@@ -2760,6 +2760,23 @@ namespace RollsMary.Data.Infos.Rolling {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public List<GetRollTranDtl_ByGuidResult> GetRollTranDtl_ByGuid(GetRollTranDtl_ByGuidRt pRt, ref string pMsg) {
+            List<GetRollTranDtl_ByGuidResult> _rtnList = new List<GetRollTranDtl_ByGuidResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollTranDtl_ByGuid(pRt.pGuid).ToList();
+
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollTranDtl_ByGuid", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
         }
 
 
