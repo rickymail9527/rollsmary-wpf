@@ -20236,6 +20236,9 @@
   <data name="wSysRemark" xml:space="preserve">
     <value>內部備註</value>
   </data>
+  <data name="wPreTableCheckOutAmt" xml:space="preserve">
+    <value>前離枱數(萬)</value>
+  </data>
   <data name="wTableCheckOutAmt" xml:space="preserve">
     <value>離枱數(萬)</value>
   </data>

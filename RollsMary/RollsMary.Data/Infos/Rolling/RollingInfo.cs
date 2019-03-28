@@ -2747,6 +2747,21 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
+        public List<GetRollingCentrePreCheckOutResult> GetRollingCentrePreCheckOut(GetRollingCentrePreCheckOutRt pRt, ref string pMsg) {
+            List<GetRollingCentrePreCheckOutResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRollingCentrePreCheckOut(pRt.pBatchGuid, pRt.pTranNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
         #region sunerp
         public List<DataContext.SUNERP.RollingContext.GetAgentProfileAppsSettingResult> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt, ref string pMsg) {

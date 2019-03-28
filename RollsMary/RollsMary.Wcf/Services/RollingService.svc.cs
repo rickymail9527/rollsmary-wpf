@@ -1624,6 +1624,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetRollingCentrePreCheckOutRp GetRollingCentrePreCheckOut(GetRollingCentrePreCheckOutRt pRt) {
+            GetRollingCentrePreCheckOutRp _rp = new GetRollingCentrePreCheckOutRp();
+            string _msg = String.Empty;
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetRollingCentrePreCheckOut(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         #region SUNERP
 
         public GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {

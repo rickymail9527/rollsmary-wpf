@@ -73,6 +73,7 @@ namespace RollsMary.Rolling.RollingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Rolling.RollingService.GetPitRequestDtlRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Rolling.RollingService.GetRollingCentreSpecialRatioCheckRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Rolling.RollingService.GetRollingCentreInOutRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Rolling.RollingService.GetRollingCentrePreCheckOutRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Rolling.RollingService.GetRollTranForUpdateByCageRt))]
     public partial class BaseListRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -4361,6 +4362,45 @@ namespace RollsMary.Rolling.RollingService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetRollingCentreInOutRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Rolling")]
     [System.SerializableAttribute()]
     public partial class GetRollingCentreInOutRt : RollsMary.Rolling.RollingService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pBatchGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTranNoField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pBatchGuid {
+            get {
+                return this.pBatchGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pBatchGuidField, value) != true)) {
+                    this.pBatchGuidField = value;
+                    this.RaisePropertyChanged("pBatchGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTranNo {
+            get {
+                return this.pTranNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTranNoField, value) != true)) {
+                    this.pTranNoField = value;
+                    this.RaisePropertyChanged("pTranNo");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRollingCentrePreCheckOutRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Rolling")]
+    [System.SerializableAttribute()]
+    public partial class GetRollingCentrePreCheckOutRt : RollsMary.Rolling.RollingService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pBatchGuidField;
@@ -41752,6 +41792,104 @@ namespace RollsMary.Rolling.RollingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRollingCentrePreCheckOutRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Rolling")]
+    [System.SerializableAttribute()]
+    public partial class GetRollingCentrePreCheckOutRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Rolling.RollingService.GetRollingCentrePreCheckOutResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Rolling.RollingService.GetRollingCentrePreCheckOutResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRollingCentrePreCheckOutResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.RollingContext" +
+        "")]
+    [System.SerializableAttribute()]
+    public partial class GetRollingCentrePreCheckOutResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBatchGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAmount {
+            get {
+                return this.wAmountField;
+            }
+            set {
+                if ((this.wAmountField.Equals(value) != true)) {
+                    this.wAmountField = value;
+                    this.RaisePropertyChanged("wAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBatchGuid {
+            get {
+                return this.wBatchGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBatchGuidField, value) != true)) {
+                    this.wBatchGuidField = value;
+                    this.RaisePropertyChanged("wBatchGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
+                    this.wRefNoField = value;
+                    this.RaisePropertyChanged("wRefNo");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentProfileAppsSettingRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Rolling")]
     [System.SerializableAttribute()]
     public partial class GetAgentProfileAppsSettingRp : RollsMary.Base.BaseService.BaseListRp {
@@ -42680,6 +42818,12 @@ namespace RollsMary.Rolling.RollingService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/SetRollingCentreInOut", ReplyAction="http://tempuri.org/IRollingService/SetRollingCentreInOutResponse")]
         System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.SetRollingCentreInOutRp> SetRollingCentreInOutAsync(RollsMary.Rolling.RollingService.SetRollingCentreInOutRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetRollingCentrePreCheckOut", ReplyAction="http://tempuri.org/IRollingService/GetRollingCentrePreCheckOutResponse")]
+        RollsMary.Rolling.RollingService.GetRollingCentrePreCheckOutRp GetRollingCentrePreCheckOut(RollsMary.Rolling.RollingService.GetRollingCentrePreCheckOutRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetRollingCentrePreCheckOut", ReplyAction="http://tempuri.org/IRollingService/GetRollingCentrePreCheckOutResponse")]
+        System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetRollingCentrePreCheckOutRp> GetRollingCentrePreCheckOutAsync(RollsMary.Rolling.RollingService.GetRollingCentrePreCheckOutRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetAgentProfileAppsSetting", ReplyAction="http://tempuri.org/IRollingService/GetAgentProfileAppsSettingResponse")]
         RollsMary.Rolling.RollingService.GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(RollsMary.Rolling.RollingService.GetAgentProfileAppsSettingRt pRt);
         
@@ -43464,6 +43608,14 @@ namespace RollsMary.Rolling.RollingService {
         
         public System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.SetRollingCentreInOutRp> SetRollingCentreInOutAsync(RollsMary.Rolling.RollingService.SetRollingCentreInOutRt pRt) {
             return base.Channel.SetRollingCentreInOutAsync(pRt);
+        }
+        
+        public RollsMary.Rolling.RollingService.GetRollingCentrePreCheckOutRp GetRollingCentrePreCheckOut(RollsMary.Rolling.RollingService.GetRollingCentrePreCheckOutRt pRt) {
+            return base.Channel.GetRollingCentrePreCheckOut(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetRollingCentrePreCheckOutRp> GetRollingCentrePreCheckOutAsync(RollsMary.Rolling.RollingService.GetRollingCentrePreCheckOutRt pRt) {
+            return base.Channel.GetRollingCentrePreCheckOutAsync(pRt);
         }
         
         public RollsMary.Rolling.RollingService.GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(RollsMary.Rolling.RollingService.GetAgentProfileAppsSettingRt pRt) {

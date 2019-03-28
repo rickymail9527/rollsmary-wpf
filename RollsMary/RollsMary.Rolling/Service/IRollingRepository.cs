@@ -187,5 +187,7 @@ namespace RollsMary.Rolling.Service {
         Task<GetRollingCentreInOutRp> GetRollingCentreInOutAsync(GetRollingCentreInOutRt pRt);
 
         SetRollingCentreInOutRp SetRollingCentreInOut(SetRollingCentreInOutRt pRt);
+
+        Task<GetRollingCentrePreCheckOutRp> GetRollingCentrePreCheckOutAsync(GetRollingCentrePreCheckOutRt pRt);
     }
 }

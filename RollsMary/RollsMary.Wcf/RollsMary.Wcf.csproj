@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -853,6 +853,7 @@
     <Compile Include="ResponseModels\Core\GetUserRp.cs" />
     <Compile Include="ResponseModels\Core\GetUsr_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPitRequestDtlRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetRollingCentrePreCheckOutRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreInOutRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCentreInOutRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCentreExchangeCurrRp.cs" />

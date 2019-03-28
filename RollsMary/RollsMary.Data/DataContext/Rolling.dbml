@@ -2928,4 +2928,13 @@
       <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRollingCentrePreCheckOut" Method="GetRollingCentrePreCheckOut">
+    <Parameter Name="pBatchGuid" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pTranNo" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRollingCentrePreCheckOutResult">
+      <Column Name="wBatchGuid" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

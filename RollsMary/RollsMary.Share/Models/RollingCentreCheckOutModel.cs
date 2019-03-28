@@ -23,6 +23,7 @@ namespace RollsMary.Share.Models {
 
         public string wCurrCode { get; set; }
 
+        public decimal wPreTableCheckOutAmt { get; set; }
         public decimal wTableCheckOutAmt { get; set; }
 
         public decimal wTips { get; set; }

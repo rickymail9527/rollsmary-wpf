@@ -1305,6 +1305,18 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        public async Task<GetRollingCentrePreCheckOutRp> GetRollingCentrePreCheckOutAsync(GetRollingCentrePreCheckOutRt pRt) {
+            GetRollingCentrePreCheckOutRp _rtn = new GetRollingCentrePreCheckOutRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollingCentrePreCheckOutAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         #region "SUNERP"
         public async Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
             GetAgentProfileAppsSettingRp _rtn = new GetAgentProfileAppsSettingRp();

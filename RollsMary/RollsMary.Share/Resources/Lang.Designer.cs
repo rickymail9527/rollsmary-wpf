@@ -86957,6 +86957,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 前離枱數(萬).
+        /// </summary>
+        public static string wPreTableCheckOutAmt {
+            get {
+                return ResourceManager.GetString("wPreTableCheckOutAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 預防方案.
         /// </summary>
         public static string wPreventContent {

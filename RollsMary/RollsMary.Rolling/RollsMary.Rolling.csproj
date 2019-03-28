@@ -630,6 +630,9 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCentreInOutRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCentrePreCheckOutRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCentreRatioRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
