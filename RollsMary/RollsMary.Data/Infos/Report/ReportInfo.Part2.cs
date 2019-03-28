@@ -993,7 +993,7 @@ namespace RollsMary.Data.Infos {
         public List<GetRptMDWinLossMthDtlResult> GetRptMDWinLossMthDtl(string pAgentCodeIn, string pShowSubLevel, string pLocation) {
             try {
                 List<GetRptMDWinLossMthDtlResult> _return = null;
-                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                using (ReportDataContext _dc = new ReportDataContext(SUNERPconnectionString_rpt)) {
                     _return = _dc.GetRptMDWinLossMthDtl(pAgentCodeIn, pShowSubLevel, pLocation).ToList();
                 }
                 return _return;
@@ -2265,7 +2265,7 @@ namespace RollsMary.Data.Infos {
         public List<GetRptMDV4CheckInInfoResult> GetRptMDV4CheckInInfo(string pAgentCodeIn) {
             List<GetRptMDV4CheckInInfoResult> _rtnList = new List<GetRptMDV4CheckInInfoResult>();
             try {
-                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                using (ReportDataContext _dc = new ReportDataContext(SUNERPconnectionString_rpt)) {
                     _rtnList = _dc.GetRptMDV4CheckInInfo(pAgentCodeIn).ToList();
                 }
             } catch (Exception _ex) {

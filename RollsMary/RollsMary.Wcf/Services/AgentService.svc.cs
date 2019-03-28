@@ -3665,6 +3665,25 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetCustWinLossTranEditLogRp GetCustWinLossTranEditLog(GetCustWinLossTranEditLogRt pRt) {
+            GetCustWinLossTranEditLogRp _rp = new GetCustWinLossTranEditLogRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetCustWinLossTranEditLog(pRt);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
         public GetDocumentByIdRp GetDocumentById(long pRowID) {
             GetDocumentByIdRp _rp = new GetDocumentByIdRp();
             string _msg = String.Empty;

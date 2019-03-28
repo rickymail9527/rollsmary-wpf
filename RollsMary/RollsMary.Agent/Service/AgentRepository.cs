@@ -2805,6 +2805,17 @@ namespace RollsMary.Agent.Service {
             }
             return _rp;
         }
+        public GetCustWinLossTranEditLogRp GetCustWinLossTranEditLog(GetCustWinLossTranEditLogRt pRt) {
+            GetCustWinLossTranEditLogRp _rp = new GetCustWinLossTranEditLogRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = _client.GetCustWinLossTranEditLog(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
 
         public async Task<SetDocument_AgentRp> SetDocumentTmpAsync(SetDocument_AgentRt pSetDocumentRt, double imgSize) {
             SetDocument_AgentRp _rtn = new SetDocument_AgentRp();

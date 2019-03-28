@@ -42,6 +42,7 @@ namespace RollsMary.Agent.ViewModel {
     /// </summary>
     public class AgentSummaryViewModel : RollsMary.Base.ViewModel.ViewModelBase {
 
+
         const string GetAgentCredit_AgentSummary_type_Credit = "CREDIT";
         const string GetAgentCredit_AgentSummary_type_CREDITCAPITAL = "CREDITCAPITAL";
 
@@ -51,6 +52,7 @@ namespace RollsMary.Agent.ViewModel {
         const string GetAgentCredit_AgentSummary_type_CREDITAMTYELLOW = "CREDITAMTYELLOW";
 
         public override void Cleanup() {
+
             if (__UcTopDateVM != null) {
                 __UcTopDateVM.PropertyChanged -= __UcTopDateVM_PropertyChanged;
                 __UcTopDateVM = null;
@@ -5367,6 +5369,13 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wRefNoBPlay = new GridViewColumn { Header = Lang.global_txtBPlayRefNo2, DisplayMemberBinding = new Binding("wRefNoBPlay") };
             GridViewColumn _Col_wTopAmt = new GridViewColumn { Header = Lang.global_txtCapLimitAmt, DisplayMemberBinding = new Binding("wTopAmt") };
 
+            //PopCustWinLossChange
+            GridViewColumn _Col_PopAgentCode_Old = new GridViewColumn { Header = Lang.mAgent, DisplayMemberBinding = new Binding("wAgentCode_Old") };
+            GridViewColumn _Col_PopCName = new GridViewColumn { Header = Lang.txtCustName, DisplayMemberBinding = new Binding("wCName") };
+            GridViewColumn _Col_PopWinLossChange = new GridViewColumn { Header = Lang.global_txtShowAgentSummaryWinLoss, DisplayMemberBinding = new Binding("wWinLossChange") };
+            GridViewColumn _Col_PopUpdDt = new GridViewColumn { Header = Lang.txtLastUpdDateTimeTitle, DisplayMemberBinding = new Binding("wUpdDt") };
+            GridViewColumn _Col_PopUpdByCName = new GridViewColumn { Header = Lang.global_txtActionCode, DisplayMemberBinding = new Binding("wUpdByCName") };
+
             //GetAgentSummaryCredit_UpLvl_V3
             GridViewColumn _Col_wAmountOrg = new GridViewColumn { Header = Lang.OriginalBorrowAmount, DisplayMemberBinding = new Binding("wAmountOrg") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wOutstandingOrg = new GridViewColumn { Header = Lang.OriginalOutstanding, DisplayMemberBinding = new Binding("wOutstandingOrg") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
@@ -5621,7 +5630,16 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wBChip_NotActive);
                     //_GridView.Columns.Add(_Col_wBAmount);
                     break;
+                case "PopCustWinLossChange":
 
+                    _GridView.Columns.Add(_Col_PopAgentCode_Old);
+                    _GridView.Columns.Add(_Col_PopCName);
+                    _GridView.Columns.Add(_Col_PopWinLossChange);
+                    _GridView.Columns.Add(_Col_PopUpdDt);
+                    _GridView.Columns.Add(_Col_PopUpdByCName);
+
+
+                    break;
                 case "PopCS_CA_ChipTranI":
                     #region Old
                     //_GridView.Columns.Add(_Col_wCompCName);
@@ -6992,7 +7010,21 @@ namespace RollsMary.Agent.ViewModel {
                     #endregion PopGetAgentSummary_RollingAmtDtl
 
                     break;
+                case "PopCustWinLossChange":
+                    GetCustWinLossTranEditLogRp _GetCustWinLossTranEditLogRp = __repository.GetCustWinLossTranEditLog(new GetCustWinLossTranEditLogRt() {
 
+                        pCustWinLossTranRID = ((GetCustWinLossTranListResult)_pRecord).RowID
+                    });
+
+                    if (_GetCustWinLossTranEditLogRp.msg == "OK") {
+                        CreatePopup_List(new PopupListModel() {
+                            pView = _GridView,
+                            pDataSet = new List<object>(_GetCustWinLossTranEditLogRp.wLst.ToList()),
+                            pTitle = Lang.txtCustWinLossChangeLog
+                        });
+                    }
+
+                    break;
                 /* */
                 case "PopCS_CA_ChipTranB":
 

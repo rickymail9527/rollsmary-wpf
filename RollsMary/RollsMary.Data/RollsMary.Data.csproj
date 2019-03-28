@@ -277,6 +277,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Marker.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\Marketing.cs">
+      <DependentUpon>Marketing.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\Marketing.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -1845,6 +1848,7 @@
     <Compile Include="RequestModels\Agent\AgentTestModel.cs" />
     <Compile Include="RequestModels\Agent\GetAgentProfileAppsSettingRt.cs" />
     <Compile Include="RequestModels\Agent\GetRemittanceTranListRt.cs" />
+    <Compile Include="RequestModels\Agent\GetCustWinLossTranEditLogRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAppsAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\SendTelbAgentWebPasswordSMSRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentAppsAuthAccessRt.cs" />

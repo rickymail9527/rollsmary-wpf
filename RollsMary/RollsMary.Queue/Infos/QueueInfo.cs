@@ -6,7 +6,6 @@ using RollsMary.Queue.DataContext;
 using RollsMary.Queue.Helper;
 using RollsMary.Queue.Model;
 using RollsMary.Queue.Model.Api.RequestModels;
-using RollsMary.Queue.Model.Api.ResponseModels;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -31,11 +30,11 @@ namespace RollsMary.Queue.Infos {
             public string wUpBody { get; set; }
         }
 
+        private string SUNERPConnectionString = string.Empty;
         private string connectionString = string.Empty;
         private string syncConnectionString = string.Empty;
         private string crmConnectionString = string.Empty;
         private string operateconnectionString = string.Empty;
-        private string sunerpConnectionString = string.Empty;
 
         public QueueInfo() {
             try {
@@ -43,7 +42,7 @@ namespace RollsMary.Queue.Infos {
                 syncConnectionString = QueueUtil.RollsMarySyncConnectionString;
                 crmConnectionString = QueueUtil.CRMConnectionString;
                 operateconnectionString = QueueUtil.RollsMary_OperateConnectionString;
-                sunerpConnectionString = QueueUtil.SUNERPConnectionString;
+                SUNERPConnectionString = QueueUtil.SUNERPConnectionString;
                 if (string.IsNullOrEmpty(connectionString)) {
                     connectionString = RollsMary.Queue.Properties.Settings.Default.RollsMaryConnectionString;
                 }
@@ -56,8 +55,8 @@ namespace RollsMary.Queue.Infos {
                 if (string.IsNullOrEmpty(operateconnectionString)) {
                     operateconnectionString = RollsMary.Queue.Properties.Settings.Default.RollsMary_OperateConnectionString;
                 }
-                if (string.IsNullOrEmpty(sunerpConnectionString)) {
-                    sunerpConnectionString = RollsMary.Queue.Properties.Settings.Default.SUNERPConnectionString;
+                if (string.IsNullOrEmpty(SUNERPConnectionString)) {
+                    SUNERPConnectionString = RollsMary.Queue.Properties.Settings.Default.SUNERPConnectionString;
                 }
             } catch {
             }
@@ -2537,7 +2536,7 @@ namespace RollsMary.Queue.Infos {
                             #endregion
                             case SMSTemplateType.SMS_SCMV3_EASYBET_SUNPEOPLE_DAILY:
                                 SMSSCMv3EasyBetSunPeopleDailyModel _SCMv3EasyBetSunPeopleDaily = new SMSSCMv3EasyBetSunPeopleDailyModel();
-                                List<SMSSCMv3EasyBetSunPeopleDaily_TypeModel>  _SCMv3EasyBetSunPeopleDaily_Type = _dc.SCMv3_GetSMSEasyBetSunPeopleDailyInfo(pRt.pDate).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSSCMv3EasyBetSunPeopleDaily_TypeModel>()).ToList();
+                                List<SMSSCMv3EasyBetSunPeopleDaily_TypeModel> _SCMv3EasyBetSunPeopleDaily_Type = _dc.SCMv3_GetSMSEasyBetSunPeopleDailyInfo(pRt.pDate).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSSCMv3EasyBetSunPeopleDaily_TypeModel>()).ToList();
                                 _SCMv3EasyBetSunPeopleDaily.wDate = pRt.pDate;
                                 _SCMv3EasyBetSunPeopleDaily.wResultLst = _SCMv3EasyBetSunPeopleDaily_Type;
 
@@ -2594,7 +2593,7 @@ namespace RollsMary.Queue.Infos {
                             #endregion
                             case SMSTemplateType.SMS_SCMV3_TELEBET_CHANGE_ZONE://R#55695, OP#23490, 轉場的入場/離場SMS
                                 #region SMS_SCMV3_TELEBET_CHANGE_ZONE
-                                SMSSCMv3TelebetChangeZoneModel _SCMv3_SMSTelebetChangeZone = _dc.SCMv3_GetSMSTelebetChangeZone(pRt.pRowID,pRt.pStatus,pRt.pTableName).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSSCMv3TelebetChangeZoneModel>()).FirstOrDefault();
+                                SMSSCMv3TelebetChangeZoneModel _SCMv3_SMSTelebetChangeZone = _dc.SCMv3_GetSMSTelebetChangeZone(pRt.pRowID, pRt.pStatus, pRt.pTableName).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSSCMv3TelebetChangeZoneModel>()).FirstOrDefault();
                                 pRt.pCompNo = _SCMv3_SMSTelebetChangeZone.wCompNo;
                                 _agent = _dc.GetAgent_ByKey(_SCMv3_SMSTelebetChangeZone.wAgentCodeIn).FirstOrDefault();
                                 _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
@@ -2793,7 +2792,7 @@ namespace RollsMary.Queue.Infos {
                                 pRt.pSMSType != SMSTemplateType.SMS_AGENT_SPECIALCREATE &&
                                 _smsTemplateType != SMSTemplateType.SMS_VIP_BIRTHDAY_BOSS && _smsTemplateType != SMSTemplateType.SMS_VIP_BIRTHDAY_MANAGE &&
                                 pRt.pSMSType != SMSTemplateType.SMS_BIRTHDAY_REMINDER_FOLLOW && _smsTemplateType != SMSTemplateType.SMS_CRM_DEPTRESPROOM_CL2 &&
-                                pRt.pSMSType != SMSTemplateType.SMS_SCMV3_EASYBET_SUNPEOPLE_DAILY && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT && 
+                                pRt.pSMSType != SMSTemplateType.SMS_SCMV3_EASYBET_SUNPEOPLE_DAILY && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT &&
                                 pRt.pSMSType != SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELEBET_CHANGE_ZONE) {
                                 //  幸運星 - 電投客人不需要收AGENT 開戶SMS
                                 if (!((_agent.wAgentCode_Old == _telb_LuckyStar_AgentCode || _agent.wAgentCode_Old == _telb_Elite_AgentCode || _agent.wAgentCode_Old == _telb_JD_AgentCode) && pRt.pSMSType == SMSTemplateType.SMS_SCMV3_TELB_NEWCUSTOMER)) {
@@ -5079,7 +5078,7 @@ namespace RollsMary.Queue.Infos {
             List<GetSMSBirthdayReminderResult> _rtn = new List<GetSMSBirthdayReminderResult>();
 
             try {
-                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(SUNERPConnectionString)) {
                     _rtn = _dc.GetSMSBirthdayReminder(pDateTime, pDaysBeforeBD).ToList();
                 }
             } catch (Exception _ex) {
@@ -5164,7 +5163,7 @@ namespace RollsMary.Queue.Infos {
                     }
                 }
             } catch (Exception _ex) {
-               LogUtil.Log(LogType.Error, _ex);
+                LogUtil.Log(LogType.Error, _ex);
                 Data.AcsUtils.WriteEvtLog("SetProcessZoneDayCutOff", _ex);
                 throw new Exception(_ex.Message);
             }

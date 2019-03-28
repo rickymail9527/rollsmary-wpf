@@ -18,7 +18,9 @@ namespace RollsMary.Data.Infos {
     public partial class ReportInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
-        private string connectionString_sunerp = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+        private string SUNERPconnectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string SUNERPconnectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+
         private NameValueCollection __valCollect;
         private string __reportName;
         private byte[] __streamArr = new byte[0];
@@ -2335,7 +2337,7 @@ namespace RollsMary.Data.Infos {
         public List<DataContext.SUNERP.ReportContext.GetRptTelebetTranTransferFundResult> GetRptTelebetTranTransferFund(DateTime? pFDate, DateTime? pTDate, int pTelbTranVer) {
             List<DataContext.SUNERP.ReportContext.GetRptTelebetTranTransferFundResult> _lst = null;
             try {
-                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(connectionString_sunerp)) {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
                     _lst = _dc.GetRptTelebetTranTransferFund(pFDate, pTDate, pTelbTranVer).ToList();
                 }
                 return _lst;
@@ -2348,7 +2350,7 @@ namespace RollsMary.Data.Infos {
         public List<DataContext.SUNERP.ReportContext.GetRptTelebeWalletTranResult> GetRptTelebeWalletTran(string pAgentCodeIn, string pCurrCode, System.DateTime? pFDate, System.DateTime? pTDate, string pLineGrp, int pTelbTranVer) {
             List<DataContext.SUNERP.ReportContext.GetRptTelebeWalletTranResult> _lst = null;
             try {
-                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(connectionString_sunerp)) {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
                     _lst = _dc.GetRptTelebeWalletTran(pAgentCodeIn, pCurrCode, pFDate, pTDate, pLineGrp, pTelbTranVer).ToList();
                 }
                 return _lst;
@@ -2361,7 +2363,7 @@ namespace RollsMary.Data.Infos {
         public List<DataContext.SUNERP.ReportContext.GetRptTelebetDailyInfoResult> GetRptTelebetDailyInfo(DateTime? pDate, char pIncludeMonth, char pIncludeAll, int pTelbTranVer) {
             List<DataContext.SUNERP.ReportContext.GetRptTelebetDailyInfoResult> _lst = null;
             try {
-                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(connectionString_sunerp)) {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
                     _lst = _dc.GetRptTelebetDailyInfo(pDate, pIncludeMonth, pIncludeAll, pTelbTranVer).ToList();
                 }
                 return _lst;
@@ -2374,7 +2376,7 @@ namespace RollsMary.Data.Infos {
         public List<DataContext.SUNERP.ReportContext.GetRptTelebetResult> GetRptTelebet(string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, int? pTelbTranVe, string pAlreadyExit, string pIsSysTran) {
             List<DataContext.SUNERP.ReportContext.GetRptTelebetResult> _lst = null;
             try {
-                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(connectionString_sunerp)) {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
                     _lst = _dc.GetRptTelebet(pAgentCodeIn, pFDate, pTDate, pTelbTranVe, pAlreadyExit, pIsSysTran).ToList();
                 }
                 return _lst;
@@ -2387,7 +2389,7 @@ namespace RollsMary.Data.Infos {
         public List<DataContext.SUNERP.ReportContext.GetRptTelebetRollingResult> GetRptTelebetRolling(string pAgentCodeIn, string pYearMth, int? pTelbTranVe) {
             List<DataContext.SUNERP.ReportContext.GetRptTelebetRollingResult> _lst = null;
             try {
-                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(connectionString_sunerp)) {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
                     _lst = _dc.GetRptTelebetRolling(pAgentCodeIn, pYearMth, pTelbTranVe).ToList();
                 }
                 return _lst;
@@ -2400,7 +2402,7 @@ namespace RollsMary.Data.Infos {
         public List<DataContext.SUNERP.ReportContext.GetRptTelebetRollingSumByCageResult> GetRptTelebetRollingSumByCage(string pAgentCodeIn, string pYearMth, int? pTelbTranVe) {
             List<DataContext.SUNERP.ReportContext.GetRptTelebetRollingSumByCageResult> _lst = null;
             try {
-                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(connectionString_sunerp)) {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
                     _lst = _dc.GetRptTelebetRollingSumByCage(pAgentCodeIn, pYearMth, pTelbTranVe).ToList();
                 }
                 return _lst;

@@ -27976,6 +27976,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 輸贏數修改紀錄.
+        /// </summary>
+        public static string txtCustWinLossChangeLog {
+            get {
+                return ResourceManager.GetString("txtCustWinLossChangeLog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 截至.
         /// </summary>
         public static string txtCutoff {

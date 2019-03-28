@@ -12,6 +12,9 @@ namespace RollsMary.Data.Infos.Marketing {
     public class MarketingInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string RptconnectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private string SUNERPRptconnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
+
+
 
         public List<GetAgent_MDMonthlyReportResult> GetAgent_MDMonthlyReport(GetAgent_MDMonthlyReportRt pRt, ref string pMsg) {
             List<GetAgent_MDMonthlyReportResult> _rtnList = null;
@@ -888,7 +891,7 @@ namespace RollsMary.Data.Infos.Marketing {
         public List<GetMDTeamList_MDD_V2Result> GetMDTeamList_MDD_V2(GetMDTeamList_MDD_V2Rt rt, ref string pMsg) {
             List<GetMDTeamList_MDD_V2Result> _rtnLst = null;
             try {
-                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
+                using (MarketingDataContext _dc = new MarketingDataContext(SUNERPRptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
                     _rtnLst = _dc.GetMDTeamList_MDD_V2(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole, rt.pPageNum, rt.pPageSize).ToList();
                 }

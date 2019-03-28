@@ -24173,6 +24173,9 @@
   <data name="txtEditLog" xml:space="preserve">
     <value>修改明細</value>
   </data>
+  <data name="txtCustWinLossChangeLog" xml:space="preserve">
+    <value>輸贏數修改紀錄</value>
+  </data>
   <data name="global_txtPaymentMethodDate" xml:space="preserve">
     <value>方案日期</value>
   </data>
