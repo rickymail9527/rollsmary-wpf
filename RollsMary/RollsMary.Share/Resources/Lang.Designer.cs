@@ -64716,7 +64716,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to PitRegister.
+        ///   Looks up a localized string similar to PitPad管理.
         /// </summary>
         public static string typeCefPitRegister_Core {
             get {
@@ -64725,7 +64725,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to PlaceV3.
+        ///   Looks up a localized string similar to 場面管理V3.
         /// </summary>
         public static string typeCefSharpTest_Core {
             get {

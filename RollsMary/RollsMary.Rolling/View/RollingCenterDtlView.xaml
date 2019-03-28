@@ -1768,6 +1768,11 @@
                                                         MinWidth="50"
                                                         Style="{StaticResource TextBoxStyle}"
                                                         Text="{Binding InputCash, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCashTypeCC}" />
+                                                    <b:TextBoxEx
+                                                        MinWidth="50"
+                                                        Style="{StaticResource TextBoxStyle}"
+                                                        Text="{Binding InputCashChip, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                 </StackPanel>
 
                                                 <DockPanel LastChildFill="False">
@@ -1828,7 +1833,12 @@
                                                 <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                                     <!--  Visibility="{Binding ShowCRAmt}"  -->
                                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCashAmt}" />
-                                                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wDrawAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wDrawCashAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    <TextBlock
+                                                        Margin="0,0,0,10"
+                                                        Style="{StaticResource LabelStyle}"
+                                                        Text="{x:Static lang:Lang.wCashAmt}" />
+                                                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wDrawChipAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                 </StackPanel>
 
                                                 <!--<Button

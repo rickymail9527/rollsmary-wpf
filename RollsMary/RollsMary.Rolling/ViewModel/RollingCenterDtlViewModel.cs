@@ -201,6 +201,7 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
 
+        //現金 + 現金碼
         private decimal _wDrawAmount = 0;
         public decimal wDrawAmount {
             get { return _wDrawAmount; }
@@ -209,7 +210,28 @@ namespace RollsMary.Rolling.ViewModel {
                 SetAmount();
             }
         }
+
+        private decimal _wDrawCashAmount = 0;
+        public decimal wDrawCashAmount {
+            get { return _wDrawCashAmount; }
+            set {
+                Set(() => wDrawCashAmount, ref _wDrawCashAmount, value);
+                wDrawAmount = wDrawCashAmount + wDrawChipAmount;
+            }
+        }
+
+        private decimal _wDrawChipAmount = 0;
+        public decimal wDrawChipAmount {
+            get { return _wDrawChipAmount; }
+            set {
+                Set(() => wDrawChipAmount, ref _wDrawChipAmount, value);
+                wDrawAmount = wDrawCashAmount + wDrawChipAmount;
+            }
+        }
+
+
         //------------------------------------------------------------------------//
+
         private decimal _wTotalSourceAmt = 0;
         public decimal wTotalSourceAmt {
             get { return _wTotalSourceAmt; }
@@ -500,6 +522,18 @@ namespace RollsMary.Rolling.ViewModel {
                 Set(() => InputCash, ref _InputCash, value);
             }
         }
+
+        private decimal _InputCashChip = 0;
+        public decimal InputCashChip {
+            get { return _InputCashChip; }
+            set {
+                if (value < 0) {
+                    value = 0;
+                }
+                Set(() => InputCashChip, ref _InputCashChip, value);
+            }
+        }
+
 
         private List<Share.Models.Option> __RateTypeOptions;
         public List<Share.Models.Option> RateTypeOptions {
@@ -1873,15 +1907,8 @@ namespace RollsMary.Rolling.ViewModel {
             }
 
 
-            //if (wDrawAmount == 0 && ChipTranLst.Count == 0 && IOULst.Count == 0) {
-            //    ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissingRollSource);
-            //    return false;
-            //}
-
             //如果有資金來源..轉碼數必須相同...如沒有為普通轉碼而非加彩
-            //if (wDrawAmount > 0 || ChipTranLst.Count > 0 || IOULst.Count > 0) {
             if (wRollSourceAmt > 0) {
-                //if (CardListData.Sum(x => x.wRolling) != (wDrawAmount + ChipTranLst.Sum(x => x.wAmount) + IOULst.Sum(x => x.wAmount))) {
                 if (CardListData.Sum(x => x.wRolling) != wRollSourceAmt) {
                     ShowMessage(DialogType.Error, Lang.msgRollingNotEqualSource);
                     return false;
@@ -2119,11 +2146,13 @@ namespace RollsMary.Rolling.ViewModel {
                 SetRollingBatchRp _rtn = await _repository.SetRollingV2(rt);
 
                 if (_rtn.msg == "OK") {
-                    if (!string.IsNullOrEmpty(__Guid)) {
+					if (!string.IsNullOrEmpty(__Guid)) {
                         SendSMSRollingAsync();
                     }
 
-                    wDrawAmount = 0;
+                    wDrawChipAmount = 0;
+                    wDrawCashAmount = 0;
+
                     LoadInfo(curBatchGuid);
                     LoadData(curBatchGuid);
                     OnSwitchEditCommand();
@@ -2270,7 +2299,12 @@ namespace RollsMary.Rolling.ViewModel {
                     if (GetRollingCenterSourceHistoryRstForDetails.Where(x => x.wType == "CASH").Any()) {
 
                         TypeCR = "CASH";
-                        wDrawAmount = GetRollingCenterSourceHistoryRstForDetails.Where(x => x.wType == "CASH").Select(x => x.wAmount).FirstOrDefault();
+                        wDrawCashAmount = GetRollingCenterSourceHistoryRstForDetails.Where(x => x.wType == "CASH").Select(x => x.wAmount).FirstOrDefault();
+
+                    }else if(GetRollingCenterSourceHistoryRstForDetails.Where(x => x.wType == "CASH_CHIP").Any()) {
+
+                        TypeCR = "CASH_CHIP";
+                        wDrawChipAmount = GetRollingCenterSourceHistoryRstForDetails.Where(x => x.wType == "CASH_CHIP").Select(x => x.wAmount).FirstOrDefault();
 
                     } else if (GetRollingCenterSourceHistoryRstForDetails.Where(x => x.wType == "ECHIP_B").Any()) {
 
@@ -2690,7 +2724,10 @@ namespace RollsMary.Rolling.ViewModel {
 
 
         private void Reset() {
-            wDrawAmount = 0;
+            //wDrawAmount = 0;
+            wDrawCashAmount = 0;
+            wDrawChipAmount = 0;
+
             GetRollingCenterLst_CR = new List<GetRollingCenterSourceHistoryModel>();
             SelectedGetRollingCenterLst_CR = new GetRollingCenterSourceHistoryModel();
             GetRollingCenterLst_CHIPI = new List<GetRollingCenterSourceHistoryICR_RollingCardResult>();
@@ -3341,10 +3378,14 @@ namespace RollsMary.Rolling.ViewModel {
             }
 
             if (InputCash > 0) {
-                wDrawAmount = InputCash;
+                wDrawCashAmount = InputCash;
             }
 
-            InputCash = InputChip = InputIOU = InputHoldStore = InputHoldComm = InputHoldMAXIOU = 0;
+            if (InputCashChip > 0) {
+                wDrawChipAmount = InputCashChip;
+            }
+
+            InputCashChip = InputCash = InputChip = InputIOU = InputHoldStore = InputHoldComm = InputHoldMAXIOU = 0;
         }
 
         private void OnReturnChipCommand(object pObject) {
