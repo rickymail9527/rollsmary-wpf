@@ -134,8 +134,7 @@
                 <Border Visibility="{Binding UcAgentCdVM.isVisbrdAccountType}">
                     <Border.Background>
                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Offset="0" Color="#E51400" />
-                            <GradientStop Offset="0.5" Color="#D61300" />
+                            <GradientStop Offset="0.5" Color="{Binding UcAgentCdVM.wAccountTypeColorCode}" />
                         </LinearGradientBrush>
                     </Border.Background>
                     <TextBlock Text="{Binding UcAgentCdVM.wAccountType}" />

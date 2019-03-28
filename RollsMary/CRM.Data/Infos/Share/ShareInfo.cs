@@ -1113,6 +1113,22 @@ namespace CRM.Data.Infos.Share {
 
             return list;
         }
+
+        public List<GetStockSalesRefNoForShareResult> GetStockSalesRefNoForShare(GetStockSalesRefNoForShareRt pRt, ref string pMsg) {
+            List<GetStockSalesRefNoForShareResult> list = null;
+            try {
+                using (var dc = new ShareDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetStockSalesRefNoForShare(pRt.pStockSalesRid).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ShareInfo.GetStockSalesRefNoForShare", e);
+            }
+
+            return list;
+        }
         #endregion
 
         #region get static AirportList
@@ -1216,6 +1232,22 @@ namespace CRM.Data.Infos.Share {
                 AcsUtils.WriteEvtLog("GetServiceCounter", e);
             }
             return list;
+        }
+
+        public List<GetServiceCounterDeptTelResult> GetServiceCounterDeptTel(GetServiceCounterDeptTel_ShareRt pRt, ref string pMsg) {
+            List<GetServiceCounterDeptTelResult> _rtnList = null;
+            try {
+                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetServiceCounterDeptTel(pRt.pRowID, pRt.pDeptCd).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetServiceCounterDeptTel", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
         #endregion
     }

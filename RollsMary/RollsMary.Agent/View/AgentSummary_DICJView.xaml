@@ -1520,8 +1520,7 @@
                                         <Border Visibility="{Binding ShowAccountType, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Border.Background>
                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                    <GradientStop Offset="0" Color="#E51400" />
-                                                    <GradientStop Offset="0.5" Color="#D61300" />
+                                                    <GradientStop Offset="0.5" Color="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}" />
                                                 </LinearGradientBrush>
                                             </Border.Background>
                                             <TextBlock Text="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
@@ -2449,7 +2448,12 @@
                             </StackPanel>
                         </Border>
                         <StackPanel Visibility="{Binding IsShowCompAllStatusDtl, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <uc:UcCompanyView DataContext="{Binding UcCompAllStatusVM}" />
+                            <StackPanel Orientation="Horizontal">
+                                <uc:UcCompanyView DataContext="{Binding UcCompAllStatusVM}" />
+                                <TextBlock Text="{x:Static lang:Lang.txtCallBeforeIOU}" Visibility="{Binding IsCallBeforeIOU, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtApproveWithdrawa}" Visibility="{Binding IsApproveWithdrawa, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtApproveRolling}" Visibility="{Binding IsApproveRolling, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
+                            </StackPanel>
                             <b:ListViewEx
                                 x:Name="lvAgentSummaryComp"
                                 b:GridViewSort.DataSort="True"
@@ -4695,6 +4699,7 @@
                                         </Button.InputBindings>
                                     </Button>
                                 </StackPanel>
+                                <TextBlock Text="{x:Static lang:Lang.txtCallBeforeIOU}" Visibility="{Binding IsCallBeforeIOU, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal">
@@ -4731,7 +4736,8 @@
                                         </i:Interaction.Triggers>
                                     </TextBlock>
                                 </Border>
-
+                                <TextBlock Text="{x:Static lang:Lang.txtApproveWithdrawa}" Visibility="{Binding IsApproveWithdrawa, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtApproveRolling}" Visibility="{Binding IsApproveRolling, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
                             </StackPanel>
 
                             <dxg:GridControl

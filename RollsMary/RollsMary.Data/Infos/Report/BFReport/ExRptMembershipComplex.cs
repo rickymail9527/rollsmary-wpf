@@ -1,12 +1,9 @@
-﻿using System;
+﻿using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share.Resources;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
-using System.Drawing;
-using System.Linq;
-using GemBox.Spreadsheet;
-using RollsMary.Share.Resources;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Data.Infos.Report {
 
@@ -26,6 +23,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptMembershipComplex.xlsx";
@@ -37,7 +35,7 @@ namespace RollsMary.Data.Infos.Report {
                 List<GetRptMembershipComplexResult> _allLst = new List<GetRptMembershipComplexResult>();
                 Dictionary<string, List<GetRptMembershipComplexResult>> _dict = new Dictionary<string, List<GetRptMembershipComplexResult>>();
                 if (pYearMth != "" && pYearMth.Length == 6) {
-                    _allLst = _info.GetRptMembershipComplex(pYearMth, pAgentCodeIn, pLineGrp);
+                    _allLst = _info.GetRptMembershipComplex(pYearMth, pAgentCodeIn, pLineGrp, pIncludeInactiveAccount);
                 }
 
                 char[] _ALChars = "DEFGHI".ToCharArray();

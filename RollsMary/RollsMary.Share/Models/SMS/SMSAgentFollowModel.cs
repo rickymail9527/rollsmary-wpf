@@ -15,6 +15,8 @@
 
         public string wADAccount { get; set; }
 
+        public string wTel { get; set; }
+
         public char wIsMainInCharge { get; set; }
 
         public string wTeamSunPeopleID { get; set; }

@@ -159,6 +159,11 @@ Basic response json format
 | receivePromoSMS | string | 收公司推廣訊息(Y/N) |
 | allowChipInvoice | string | 帳房暫存(Y/N) |
 | allowWithdrawWin | string |提取贏錢(Y/N) |
+| creditAmt | decimal |貸款批額 |
+| creditDay | int |免息天期 |
+| mthEndComm | decimal |月結抽取佣金 |
+| mthEndSharePoint | decimal |月結給予共通積分 |
+| mthEndNoSharePoint | decimal |月結給予不共通積分 |
 
 ### Sample Response
 <pre>
@@ -169,7 +174,12 @@ Basic response json format
         "notifyRollingCash" : "Y",
         "receivePromoSMS" : "Y",
         "allowChipInvoice" : "N",
-        "allowWithdrawWin" : "Y"
+        "allowWithdrawWin" : "Y",
+		"creditAmt": 20000,
+        "creditDay": 35,
+        "mthEndComm": 210,
+        "mthEndSharePoint": 60,
+        "mthEndNoSharePoint": 120
     }
 }
 </pre>
@@ -191,7 +201,11 @@ Basic response json format
 | receivePromoSMS       | string | 收公司推廣訊息 | *     |
 | allowChipInvoice      | string | 帳房暫存 |  *    |
 | allowWithdrawWin      | string |提取贏錢 |  *    |
-
+| creditAmt             | decimal |貸款批額 |  *    |
+| creditDay             | int    |免息天期 |  *    |
+| mthEndComm            | decimal |月結抽取佣金 |  *    |
+| mthEndSharePoint      | decimal |月結給予共通積分 |  *    |
+| mthEndNoSharePoint    | decimal |月結給予不共通積分 |  *    |
 ### Sample Request
 
 <pre>
@@ -201,7 +215,12 @@ Basic response json format
     "notifyRollingCash" : "Y",
     "receivePromoSMS" : "Y",
     "allowChipInvoice" : "N",
-    "allowWithdrawWin" : "Y"
+    "allowWithdrawWin" : "Y",
+	"creditAmt": 20000,
+	"creditDay": 35,
+	"mthEndComm": 210,
+	"mthEndSharePoint": 60,
+	"mthEndNoSharePoint": 120
 }
 </pre>
 
@@ -620,7 +639,7 @@ Basic response json format
 |customerRID          | long       | 客人RowID                                       | *        |
 |custCreditAmount      | decimal     | 客人貸款批額度(金額)                            |
 |expiryDate            | datetime     | 批額期限(日期)                           |
-
+|isDelete            | string     |     是否刪除 Y/N (Y刪除)                      |
 
 ### Sample Request
 
@@ -631,6 +650,7 @@ Basic response json format
 	"customerRID" : 3000010001,
 	"custCreditAmount" : 20000,
 	"expiryDate"  :  "2018-12-20T00:00:00.0000000+08:00"
+	"isDelete"    : "N"
 }
 </pre>
 
@@ -809,6 +829,7 @@ Insert/Update 接收電話時段(zeplin:Taro-個人化設定-接收電話時段 
 |authAgentCodeIn          | string     | 授權人戶口                                     |
 |usrSMSTelRID              | long     | 授權人電話RowID                                      |
 |tel |  string | 電話  |
+|authCName |  string |授權人名稱  |
 
 ### Sample Response
 
@@ -818,12 +839,14 @@ Insert/Update 接收電話時段(zeplin:Taro-個人化設定-接收電話時段 
 		"agentCodeIn" : "1000010180",
 		"authAgentCodeIn" : "1000010130",
         	"usrSMSTelRID" : 100020,
-		"tel" : "+853 6666 8839"
+		"tel" : "+853 6666 8839",
+		"authCName" : "戶口名"
 		},{
 		"agentCodeIn" : "1000010180",
 		"authAgentCodeIn" : "1000010150",
 		"usrSMSTelRID" : 100021,
-		"tel" : "+853 6666 8636"
+		"tel" : "+853 6666 8636",
+		"authCName" : "戶口名"
 		}
 	]
 }

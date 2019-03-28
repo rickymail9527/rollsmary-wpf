@@ -11,6 +11,7 @@ SET NUMERIC_ROUNDABORT OFF
 SET ARITHABORT ON
 ";
         public const string CONDITION_ROW_ID_STR = @" WHERE m.RowID > ";
-        public const string CONDITION_UPDATE_DATE_STR = @" WHERE m.UpdDT > ";
+        public const string CONDITION_UPDATE_DATE_STR = @" WHERE m.wUpdDt > ";
+        public const string SUNERPCONDITION_UPDATE_DATE_STR = @" WHERE m.UpdDT > ";
     }
 }

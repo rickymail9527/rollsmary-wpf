@@ -45,6 +45,55 @@ namespace RollsMary.WebAPI.TG.Models {
         [JsonProperty(PropertyName = "AgentCodeIn")]
         public string pAgentCodeIn { get; set; }
     }
+
+    public class GetAgentLabelV2Rt {
+        [JsonProperty(PropertyName = "AgentCodeIn")]
+        public string pAgentCodeIn { get; set; }
+    }
+
+    public class SetAuthAccessRt {
+        [JsonProperty(PropertyName = "AgentCodeIn")]
+        public string pAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "AgentCodeInAuth")]
+        public string pAgentCodeInAuth { get; set; }
+
+        [JsonProperty(PropertyName = "wLst")]
+        //  public string pLst { get; set; }
+        public List<SUNTrip_GetAuthPermissionResult> pLst { get; set; }
+    }
+
+    public class SetAgentAuthRt {
+        [JsonProperty(PropertyName = "AgentCodeIn")]
+        public string pAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "Name")]
+        public string pName { get; set; }
+
+        [JsonProperty(PropertyName = "AgentType")]
+        public string pAgentType { get; set; }
+
+        [JsonProperty(PropertyName = "AuthIdentity")]
+        public string pAuthIdentity { get; set; }
+
+        [JsonProperty(PropertyName = "Tel_code")]
+        public string pTelCode { get; set; }
+
+        [JsonProperty(PropertyName = "Tel")]
+        public string pTel { get; set; }
+
+        [JsonProperty(PropertyName = "IdCardType")]
+        public string pIdCardType { get; set; }
+
+        [JsonProperty(PropertyName = "IdCardNo")]
+        public string pIdCardNo { get; set; }
+
+        [JsonProperty(PropertyName = "IdCardPhoto")]
+        public string pIdCardPhoto { get; set; }
+
+        [JsonProperty(PropertyName = "wLst")]
+        public List<SUNTrip_GetAuthPermissionResult> pLst { get; set; }
+    }
     #endregion
 
     #region Response Models 
@@ -80,6 +129,25 @@ namespace RollsMary.WebAPI.TG.Models {
 
 
     }
+
+    public class GetAgentLabelV2Rp : SunTripApiResponseBase {
+        [JsonProperty(PropertyName = "MD")]
+        public string MD { get; set; }
+
+        [JsonProperty(PropertyName = "Player")]
+        public string Player { get; set; }
+
+    }
+
+    public class SetAuthAccessRp : SunTripApiResponseBase {
+
+    }
+
+    public class SetAgentAuthRp : SunTripApiResponseBase {
+        [JsonProperty(PropertyName = "wAgentCodeInAuth ")]
+        public string wAgentCodeInAuth { get; set; }
+
+    }
     #endregion
 
     #region Data Models
@@ -97,4 +165,12 @@ namespace RollsMary.WebAPI.TG.Models {
         public DateTime wDatetime { get; set; }
     }
     #endregion
+    public class SetAuthAccessItem {
+        [JsonProperty(PropertyName = "wType")]
+        public string wType { get; set; }
+
+        [JsonProperty(PropertyName = "wValue")]
+        public char wValue { get; set; }
+    }
+
 }

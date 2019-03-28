@@ -263,6 +263,15 @@
     <None Include="Service References\MarkerService\MarkerService1.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MarkerService\MarkerService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarkerService\MarkerService101.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarkerService\MarkerService102.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MarkerService\MarkerService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -285,9 +294,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarkerService\MarkerService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarkerService\MarkerService91.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.BoolRp.datasource">
@@ -336,6 +342,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetAgentIOUContractNoListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetAgentProfileAppsSettingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetAgentSelfTotalAmtByAgentCodeInRp.datasource">
@@ -479,6 +488,9 @@
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetTelebetTranDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetTelebetWalletTranByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetVwIOUTran_ByRowIDOutStandingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -495,6 +507,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetProcessTelebetAgentWalletTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetProcessTelebetWalletTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetTelebetTranDtlRp.datasource">

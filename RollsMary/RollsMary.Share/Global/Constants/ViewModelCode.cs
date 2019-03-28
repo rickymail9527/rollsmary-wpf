@@ -34,6 +34,7 @@
         public const string AGENTEXTMEMBERSHIPDTL = "AGENTEXTMEMBERSHIPDTL";
         public const string AGENTSYSIDENTIFYLST = "AGENTSYSIDENTIFYLST";
         public const string AGENTSYSIDENTIFYDTL = "AGENTSYSIDENTIFYDTL";
+        public const string AGENTPROFILE = "AGENTPROFILE";
 
 
         public const string UCMDAGENTLIST = "UCMDAGENTLIST";
@@ -70,6 +71,10 @@
         public const string PLACE_MDCONTACTNOTES = "PLACE_MDCONTACTNOTES";
         public const string PLACEV2MEETUP = "PLACEV2MEETUP";
         public const string PLACEV2TRAVEL = "PLACEV2TRAVEL";
+        public const string CEFSHARP = "CefSharpTest";
+        public const string CEFPITREGISTER = "CefPitRegister";
+        public const string EDITROUTEMACHINEBETTING = "EDITROUTEMACHINEBETTING";
+        public const string EDITROUTEMACHINEBETTINGDTL = "EDITROUTEMACHINEBETTINGDTL";
 
         public const string AGENTCONTACTLST = "AGENTCONTACTLST";
         public const string AGENTCONTACTDTL = "AGENTCONTACTDTL";
@@ -266,6 +271,7 @@
         public const string SPECIALDISCOUNTAGENTCATEGORYDTL = "SPECIALDISCOUNTAGENTCATEGORYDTL";
         public const string COMPANY_PUBLIC_IP = "COMPANY_PUBLIC_IP";
         public const string COMPANYGPS = "COMPANYGPS";
+        public const string ROLLINGCENTRESPECIALSETLST = "ROLLINGCENTRESPECIALSETLST";
 
         //User Control
         public const string USRDTL = "USRDTL";
@@ -343,6 +349,7 @@
         public const string CREDITCONTROL_APPOINTMENT = "CREDITCONTROL_APPOINTMENT";
         public const string LYNCSONCREDITRPTLST = "LYNCSONCREDITRPTLST";
         public const string LYNCSONCREDITRPTDTL = "LYNCSONCREDITRPTDTL";
+        public const string CREDITCONTROLV3FOLLOWERMANAGEMENT = "CREDITCONTROLV3FOLLOWERMANAGEMENT";
 
         //Rolling
         public const string COUNTERBAL = "COUNTERBAL";
@@ -377,6 +384,18 @@
         public const string CUSTCHIPTRANTBSHIFT = "CUSTCHIPTRANTBSHIFT";
         public const string ROLLTRANTBLST = "ROLLTRANTBLST";
         public const string COUNTERBALROLLINGAMT = "COUNTERBALROLLINGAMT";
+        public const string ROLLCENTERLST = "ROLLCENTERLST";
+        public const string ROLLCENTERDTL = "ROLLCENTERDTL";
+        public const string PITREQUESTLST = "PITREQUESTLST";
+        public const string POPUPPITREQUESTREMARK = "POPUPPITREQUESTREMARK";
+
+        //public const string POPROLLINGOUTSIDE = "POPROLLINGOUTSIDE";
+        public const string POPROLLINGCHIPI = "POPROLLINGCHIPI";
+        public const string POPROLLINGICR = "POPROLLINGICR";
+        public const string POPROLLINGEXCHANGE = "POPROLLINGEXCHANGE";
+        public const string POPROLLINGEXCHANGEDTL = "POPROLLINGEXCHANGEDTL";
+        public const string POPROLLINGRTN = "POPROLLINGRTN";
+        public const string POPROLLINGTIPS = "POPROLLINGTIPS";
 
         //Store
         public const string CHIPTRAN_B_LST = "CHIPTRAN_B_LST";
@@ -503,6 +522,7 @@
         public const string POPUPEASYBETGAMEHIST = "POPUPEASYBETGAMEHIST";
         public const string POPUPEASYBETGAMEROLLINGHIST = "POPUPEASYBETGAMEROLLINGHIST";
         public const string POPUPTELBWALLETTRANAMOUNTINFO = "POPUPTELBWALLETTRANAMOUNTINFO";
+        public const string TELEBETREQUESTACCOUNTLST = "TELEBETREQUESTACCOUNTLST";
 
         public const string OTHERJUNKETLST = "OTHERJUNKETLST";
         public const string OTHERJUNKETDTL = "OTHERJUNKETDTL";
@@ -584,6 +604,11 @@
         public const string POPUPCUSTOMER = "POPUPCUSTOMER";
         public const string SETTLEOUTLINEITEMSETLST = "SETTLEOUTLINEITEMSETLST";
         public const string SETTLETRANCOMPLEXLST_DICJ = "SETTLETRANCOMPLEXLST_DICJ";
+
+
+        public const string AGENTWYNNPOINTSPECIALSETLST = "AGENTWYNNPOINTSPECIALSETLST";
+        public const string AGENTWYNNPOINTSPECIALSETDTL = "AGENTWYNNPOINTSPECIALSETDTL";
+
         //SMSENQUIRY
         //SMS查詢-add
         public const string SMSENQUIRY = "SMSENQUIRY";
@@ -610,6 +635,9 @@
 
         //SMS查詢(CRM)
         public const string CRMSMSENQUIRY = "CRMSMSENQUIRY";
+
+        //SMS查詢(e城)
+        public const string SCMV3SMSENQUIRY = "SCMV3SMSENQUIRY";
 
         //SMS IOU Reject Preview
         public const string POPUPIOUREJECTSMSPREVIEW = "POPUPIOUREJECTSMSPREVIEW";
@@ -1186,6 +1214,18 @@
         public const string VIPPERSONLST = "VIPPERSONLST";
         public const string VIPPERSONDTL = "VIPPERSONDTL";
 
+        //Poker
+        public const string POKERLST = "POKERLST";
+        public const string POKERDTL = "POKERDTL";
+        public const string POPUPPOKERINSURANCETRAN = "POPUPPOKERINSURANCETRAN";
+        public const string POPUPPOKERINSURANCEBETTING = "POPUPPOKERINSURANCEBETTING";
+        public const string POPUPPOKERPLAYEREND = "POPUPPOKERPLAYEREND";
+        public const string POKERAPPROVELST = "POKERAPPROVELST";
+        public const string POPUPPOKERPLAYERADDCAPITAL = "POPUPPOKERPLAYERADDCAPITAL";
+        public const string POPUPPOKERINSURANCEADDCAPITAL = "POPUPPOKERINSURANCEADDCAPITAL";
+        public const string POPUPPOKERPLAYERDTL = "POPUPPOKERPLAYERDTL";
+        public const string POKERCENTREDTL = "POKERCENTREDTL";
+        public const string POKERCENTRCONFIRM = "POKERCENTRCONFIRM";
         // KPI
         public const string KPICOMMSETLST = "KPICOMMSETLST";
         public const string KPICOMMSETDTL = "KPICOMMSETDTL";
@@ -1195,5 +1235,43 @@
 
         // SMS Recovery
         public const string SMSRECOVERYLST = "SMSRECOVERYLST";
+
+        //好E投錢包管理V3
+        public const string TELEBETWALLETTRANLST = "TELEBETWALLETTRANLST";
+        public const string TELEBETWALLETTRANDTL = "TELEBETWALLETTRANDTL";
+        public const string POPUPSCMV3TELBWALLETTRAN = "POPUPSCMV3TELBWALLETTRAN";
+
+        //電投記錄管理V3
+        public const string SCMV3TELBTRANLST = "SCMV3TELBTRANLST";
+        public const string POPUPTELEBETACCOUNTIMG = "POPUPTELEBETACCOUNTIMG";
+        public const string UCSUNERPPHOTOENLARGE = "UCSUNERPPHOTOENLARGE";
+
+        //SCMv3
+        public const string SCMV3TELBAPPROVALDTL = "SCMV3TELBAPPROVALDTL";
+        public const string SCMV3TELBAPPROVALINFO = "SCMV3TELBAPPROVALINFO";
+
+        //賬房買碼
+        public const string POPUPSCMV3TELBCAGEBUYCHIP = "POPUPSCMV3TELBCAGEBUYCHIP";
+
+        //電投玩法記錄
+        public const string POPUPSCMV3TELEBETTRANPLAYTYPEINFO = "POPUPSCMV3TELEBETTRANPLAYTYPEINFO";
+
+        //電投轉碼調整
+        public const string SCMV3TELEBETADJUSTROLLING = "SCMV3TELEBETADJUSTROLLING";
+
+        //電投轉碼調整確認
+        public const string POPUPSCMV3TELEBETADJUSTROLLINGCONFIRM = "POPUPSCMV3TELEBETADJUSTROLLINGCONFIRM";
+
+        //電投記錄管理，右手邊List的詳情button popup
+        public const string POPUPSCMV3TELEBETTRANDTLTRANSFERALLTRAN = "POPUPSCMV3TELEBETTRANDTLTRANSFERALLTRAN";
+
+        //電投記錄管理,點數Popup
+        public const string POPUPSCMV3TELEBETGAMEHIST = "POPUPSCMV3TELEBETGAMEHIST";
+
+        //電投記錄管理,轉碼數Popup
+        public const string POPUPSCMV3TELEBETGAMEROLLINGHIST = "POPUPSCMV3TELEBETGAMEROLLINGHIST";
+
+        //電投記錄管理,上下數Popup
+        public const string POPUPSCMV3TELEBETTRANCHECKOUT = "POPUPSCMV3TELEBETTRANCHECKOUT";
     }
 }

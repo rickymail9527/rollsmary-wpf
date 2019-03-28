@@ -1258,7 +1258,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        #region 存碼回贈
+        #region 回贈
 
         public GetCalcChipTranInterestRp GetCalcChipTranInterest(GetCalcChipTranInterestRt pRt) {
             var _rp = new GetCalcChipTranInterestRp();
@@ -1378,7 +1378,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        #endregion 存碼回贈
+        #endregion 回贈
 
         public GetAgentByCodeInRp GetAgentByCodeIn(GetAgentByCodeInRt pRt) {
             var _rp = new GetAgentByCodeInRp();
@@ -2148,6 +2148,63 @@ namespace RollsMary.Wcf.Services {
                 _rp.wLst = null;
             }
 
+            return _rp;
+        }
+
+        public GetAgentWynnPointSpecialSetLstRp GetAgentWynnPointSpecialSetLst(GetAgentWynnPointSpecialSetLstRt pRt)
+        {
+            GetAgentWynnPointSpecialSetLstRp _rp = new GetAgentWynnPointSpecialSetLstRp();
+
+            try
+            {
+                SettlementInfo _info = new SettlementInfo();
+
+                _rp.wAWPoint_SpecialSetLst = _info.GetAgentWynnPointSpecialSetLst(pRt);
+                _rp.wRecordCount = _rp.wAWPoint_SpecialSetLst.Count;
+                _rp.msg = "OK";
+            }
+            catch(Exception _ex)
+            {
+                _rp.msg = (_ex.Message ?? "");
+                _rp.wAWPoint_SpecialSetLst = null;
+            }
+            return _rp;
+        }
+
+
+
+        public SetProcessAgentWynnPointSpecialSetRp SetProcessAgentWynnPointSpecialSet(SetProcessAgentWynnPointSpecialSetRt pRt)
+        {
+            string _pErrMsg = String.Empty;
+            int? _pErrCode = default(int);
+            SetProcessAgentWynnPointSpecialSetRp _rp = new SetProcessAgentWynnPointSpecialSetRp();
+            try
+            {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wSetResult = _info.SetProcessAgentWynnPointSpecialSet(pRt, ref _pErrCode, ref _pErrMsg);
+                _rp.msg = string.IsNullOrEmpty(_pErrMsg) ? "OK" : _pErrMsg;
+            }
+            catch(Exception _ex)
+            {
+                _rp.msg = (_ex.Message ?? "");
+                _rp.wSetResult = null;
+            }
+            return _rp;
+        }
+
+        public GetAgentWynnPointSpecialSetByRowIDRp GetAgentWynnPointSpecialSetByRowID(GetAgentWynnPointSpecialSetByRowIDRt pRt)
+        {
+            GetAgentWynnPointSpecialSetByRowIDRp _rp = new GetAgentWynnPointSpecialSetByRowIDRp();
+            try
+            {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wAWPonitSpecialSetByRowID = _info.GetAgentWynnPointSpecialSetByRowIDRp(pRt);
+                _rp.msg = "OK";
+            }catch(Exception _ex)
+            {
+                _rp.msg = (_ex.Message ?? "");
+                _rp.wAWPonitSpecialSetByRowID = null;
+            }
             return _rp;
         }
     }

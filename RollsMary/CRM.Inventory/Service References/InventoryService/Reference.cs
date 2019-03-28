@@ -4708,6 +4708,9 @@ namespace CRM.Inventory.InventoryService {
         private System.Nullable<System.DateTime> pPickupToDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRecipientAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4805,6 +4808,16 @@ namespace CRM.Inventory.InventoryService {
             }
             set {
                 this.pPickupToDtField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRecipientAgentCodeIn {
+            get {
+                return this.pRecipientAgentCodeInField;
+            }
+            set {
+                this.pRecipientAgentCodeInField = value;
             }
         }
         

@@ -1,12 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Linq;
-using GemBox.Spreadsheet;
-using RollsMary.Share.Resources;
+﻿using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Linq;
 
 namespace RollsMary.Data.Infos.Report {
     /// <summary>
@@ -45,6 +45,8 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pInstantCardCName"] is string) pInstantCardCName = __valCollect["pInstantCardCName"].ToString();
             if (__valCollect["pSettleType"] is string) pSettleType = __valCollect["pSettleType"].ToString();
             if (__valCollect["pEliteMember"] is string) pEliteMember = __valCollect["pEliteMember"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
+
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptSettleTranInstantLst.xlsx";// Server.MapPath("~/ExcelTemplate/RptSettleTranInstantLst.xlsx");
 
@@ -52,7 +54,7 @@ namespace RollsMary.Data.Infos.Report {
                 ReportInfo rpt = new ReportInfo();
                 List<GetRptSettleInstantLstResult> _lst = new List<GetRptSettleInstantLstResult>();
                 _lst = rpt.GetRptSettleInstantLst(pCompNo, pCompanies, pAgentCodeIn, pLineGrp, pYearMth, pShiftDate, pShift, pFDate, pTDate, pInstantCardCodeIn,
-                    pSettleType, pEliteMember);
+                    pSettleType, pEliteMember, pIncludeInactiveAccount);
                 if (!__isMacauTime && _lst.Count() > 0) {
                     foreach (GetRptSettleInstantLstResult _rec in _lst) {
                         if (_rec.rCurDateTime != null) {

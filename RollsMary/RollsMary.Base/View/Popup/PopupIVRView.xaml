@@ -439,7 +439,9 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wAppSIPStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AppSIPStatusOptLst.Options}}" Header="{x:Static lang:Lang.txtAPPSStatus}" />
-
+                        <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wCName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCallPeriod}" Header="{x:Static lang:Lang.txtCallPeriod}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wWeekDayListTitle}" Header="{x:Static lang:Lang.txtDuplicate}" />
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

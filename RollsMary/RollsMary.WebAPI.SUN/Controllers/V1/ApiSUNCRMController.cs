@@ -3150,7 +3150,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 SUNCRM_GetEventCodeLstResult[] _lst = null;
 
                 using (var _dc = new SUNCRMDataContext(__cs_api)) {
-                    _lst = _dc.SUNCRM_GetEventCodeLst(pRt.pStartDate, pRt.pEndDate, string.Empty).ToArray();
+                    _lst = _dc.SUNCRM_GetEventCodeLst(pRt?.pStartDate, pRt?.pEndDate, string.Empty).ToArray();
                 }
 
                 _rp.wEventLst = _lst?.Select(item => new EventCodeModel {

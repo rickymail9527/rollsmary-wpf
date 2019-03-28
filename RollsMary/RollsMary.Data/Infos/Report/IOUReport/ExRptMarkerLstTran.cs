@@ -29,6 +29,7 @@ namespace RollsMary.Data.Infos.Report {
             string pLocation = "";
             string pLocationName = "";
             bool pShowUsrId = true;
+            string pIncludeInactiveAccount = "";
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pCompanies"] is string) pSelectedCompany = __valCollect["pCompanies"].ToString();
@@ -44,12 +45,13 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pRollSource"] is string) pRollSource = __valCollect["pRollSource"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             DateTime startTime = __localDateTimeNow;
 
             //*wcf start
             ReportInfo _info = new ReportInfo();
-            List<GetRptMarkerListTranResult> _allLst = _info.GetMakrerListTran2(pAgentCodeIn, pSelectedCompany, pCages, pFDate, pTDate, pRefNo, pShowSubLevel, pLineGrp, pType, pRollSource, pLangCode);
+            List<GetRptMarkerListTranResult> _allLst = _info.GetMakrerListTran2(pAgentCodeIn, pSelectedCompany, pCages, pFDate, pTDate, pRefNo, pShowSubLevel, pLineGrp, pType, pRollSource, pLangCode, pIncludeInactiveAccount);
 
             langDict = new Dictionary<string, string>();
             List<GetRptLangResult> _langLst = _info.GetRptLang(pLangCode, "rMarkerLstTran");

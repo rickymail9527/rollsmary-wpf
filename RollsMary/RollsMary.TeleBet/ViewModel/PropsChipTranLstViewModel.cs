@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
+
 namespace RollsMary.TeleBet.ViewModel {
     public class PropsChipTranLstViewModel : RollsMary.Base.ViewModel.ViewModelBase {
 
@@ -43,11 +44,23 @@ namespace RollsMary.TeleBet.ViewModel {
                     //上線， 中文姓名，登入戶口，狀態
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Company, pSeq = 1, pVisibility = true, pCompIsShowAllCompany = true, pParentPanel = ParentPanel.NormalPanel });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateShift, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+                    var chipLst = Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options;
+                    //這裏Filter沒所謂， 所以去掉過濾  2019-02-23 ,OP#25666 晨麗1 和 晨麗2 只顯示 E城碼
+                    //if (Share.Global.LoginInfo.wCompNo == 33 || Share.Global.LoginInfo.wCompNo == 34) {
+                    //    chipLst = chipLst.Where(w => w.Key == "EC").ToList();
+                    //}
                     _spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel,
-                        pUcList_ItemList = Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options, pUcList_ItemListName = Lang.wChipCode
+                        pControl = SearchControl.UcList1,
+                        pSeq = 3,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ItemList = chipLst,
+                        pUcList_ItemListName = Lang.wChipCode
                     });
 
+                    if ((Share.Global.LoginInfo.wCompNo == 33 || Share.Global.LoginInfo.wCompNo == 34) && Share.Global.SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
+                        _spvm.UcList1VM.SelectedValue = "EC";
+                    }
                     SetInitSearchPanel();
                 }
                 return _spvm;

@@ -1,13 +1,13 @@
 import { createStore, applyMiddleware, combineReducers, compose } from "redux";
 import thunkMiddleware from "redux-thunk";
 import { createLogger } from "redux-logger";
-import  SunFinanceStore from "../reducers/SunFinanceStore"
-import  SubmitExpenseStore from "../reducers/SubmitExpenseStore"
-import  PostVerifyStore from "../reducers/PostVerifyStore"
-import  TextStore from "../reducers/TextStore"
-import  OTPStore from "../reducers/OTPStore"
-import  AlertStore from "../reducers/AlertStore"
-import  CAPTCHAStore from "../reducers/CAPTCHAStore"
+import  BTMStore from "../reducers/BTMStore"
+import  PostVerifyStore from "../reducers/PostVerifyStore";
+import  TextStore from "../reducers/TextStore";
+import  OTPStore from "../reducers/OTPStore";
+import  AlertStore from "../reducers/AlertStore";
+import  CAPTCHAStore from "../reducers/CAPTCHAStore";
+import  AgentInfoStore from "../reducers/GetAgentInfoStore";
 
 const logger = createLogger({collapsed:true});
 const rootReducer = combineReducers({
@@ -16,8 +16,8 @@ const rootReducer = combineReducers({
   OTPStore,
   CAPTCHAStore,
   PostVerifyStore,
-  SunFinanceStore,
-  SubmitExpenseStore
+  BTMStore,
+  AgentInfoStore
 });
 
 const initialState = {};

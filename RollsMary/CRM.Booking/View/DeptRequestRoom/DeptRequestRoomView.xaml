@@ -31,7 +31,6 @@
             </ResourceDictionary.MergedDictionaries>
 
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
-            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
             <converter:InverseBoolConverter x:Key="InverseBooleanConverter" />
             <converter:CalculationConverter x:Key="MinusCalculationConverter" OperatorType="Minus" />
 
@@ -47,7 +46,7 @@
                 <Setter Property="ItemsPanel">
                     <Setter.Value>
                         <ItemsPanelTemplate>
-                            <StackPanel Orientation="Horizontal" />
+                            <VirtualizingStackPanel Orientation="Horizontal" />
                         </ItemsPanelTemplate>
                     </Setter.Value>
                 </Setter>
@@ -95,8 +94,8 @@
                             DockPanel.Dock="Right"
                             Width="90"
                             Height="26"
-                            Background="{StaticResource Faded_Blue_FF00448B}"
-                            Style="{StaticResource StandardButtonStyle}">
+                            Style="{StaticResource StandardButtonStyle}"
+                            Background="{StaticResource Faded_Blue_FF00448B}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="Click">
                                     <ei:CallMethodAction MethodName="RefreshDataButton_Click" TargetObject="{Binding}" />
@@ -111,8 +110,8 @@
                             DockPanel.Dock="Right"
                             Width="90"
                             Height="26"
-                            Background="#FF2CA2DD"
-                            Style="{StaticResource StandardButtonStyle}">
+                            Style="{StaticResource StandardButtonStyle}"
+                            Background="{StaticResource Faded_Blue_FF2CA2DD}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="Click">
                                     <crm_util:CallMethodAction MethodName="AddChildren" TargetObject="{Binding Source={x:Static crm_util:Visual.Panel}}">
@@ -130,7 +129,33 @@
                                 <TextBlock Padding="10,0,0,0" Text="{x:Static lang:Lang.txtHelpTitle}" />
                             </TextBlock>
                         </Button>
-                        <Button DockPanel.Dock="Right" Style="{StaticResource StandardButtonStyle}" Visibility="Hidden" />
+                        <!--  切換日曆Button，默認顯示WeekCalendar  -->
+                        <!--  按鍵可見條件：在權限中，同時勾選了顯示日歷、顯示酒店房數列表  -->
+                        <ToggleButton
+                            Name="CalendarSwitchButton"
+                            DockPanel.Dock="Right"
+                            Cursor="Hand"
+                            Width="90"
+                            Height="26"
+                            BorderProxy.CornerRadius="3"
+                            Toggle.TrueForeground="White"
+                            Toggle.FalseForeground="White"
+                            Toggle.TrueBackground="{StaticResource Faded_Purple_FF6B62B3}"
+                            Toggle.FalseBackground="{StaticResource Faded_Purple_FF6B62B3}"
+                            Style="{StaticResource StandardToggleButtonStyle}">
+                            <ToggleButton.Visibility>
+                                <MultiBinding Converter="{MultiBooleanToVisibility VisibleMode=VisibleOrHidden}">
+                                    <Binding Path="IsCalendarVisible" />
+                                    <Binding Path="IsWeekCalendarVisible" />
+                                </MultiBinding>
+                            </ToggleButton.Visibility>
+                            <TextBlock>
+                                <Run Text="&#xF713;" FontSize="16" FontFamily="{IconFontFamily}" />
+                                <TextBlock Padding="10,0,0,0" Text="{x:Static lang:Lang.txtSwitchCalendarTitle}" />
+                            </TextBlock>
+                        </ToggleButton>
+                        <!--  預留一個Button寬度的間隔  -->
+                        <Rectangle DockPanel.Dock="Right" Width="90" />
                         <ListBox
                             DockPanel.Dock="Right"
                             Style="{StaticResource DeptListBoxStyle}"
@@ -148,45 +173,98 @@
                 <ScrollViewer
                     Name="BodyViewer"
                     Padding="0,64,10,16"
-                    HorizontalScrollBarVisibility="Disabled"
-                    ScrollViewerProxy.CanScroll="True">
+                    ScrollViewerProxy.CanScroll="True"
+                    HorizontalScrollBarVisibility="Disabled">
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="7*" />
+                            <ColumnDefinition Width="6*" />
                             <ColumnDefinition Width="16" />
                             <ColumnDefinition Width="10*" />
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
-                            <RowDefinition>
-                                <RowDefinition.Style>
-                                    <Style TargetType="{x:Type RowDefinition}">
-                                        <Setter Property="Height" Value="16" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsCalendarVisible}" Value="False">
-                                                <Setter Property="Height" Value="0" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </RowDefinition.Style>
+                            <RowDefinition Height="Auto" />
+                            <!--  日歷、酒店房數列表任意一個可見，行高 = 16， 否則，行高 = 0  -->
+                            <RowDefinition Height="{Binding RelativeSource={RelativeSource Self}, Path=(ComparisonExtension.Result), Converter={ValueSelector TrueValue='16', FalseValue='0'}, ConverterParameter='True'}">
+                                <ComparisonExtension.Result>
+                                    <MultiBinding Converter="{MultiBooleanOperator Operation=Or}">
+                                        <Binding Path="IsCalendarVisible" />
+                                        <Binding Path="IsWeekCalendarVisible" />
+                                    </MultiBinding>
+                                </ComparisonExtension.Result>
                             </RowDefinition>
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
                         <!--  Calendar  -->
-                        <StackPanel Grid.Row="0" Grid.Column="2" Visibility="{Binding IsCalendarVisible, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <local:CalendarView x:Name="Calendar" DataContext="{Binding CalendarVM, Mode=OneWay}" IsCalendarVisible="{Binding ElementName=RoomRequestSummary, Path=IsSummaryListVisible, Mode=TwoWay}" />
+                        <!--  可見性：日曆可見 && 酒店房數列表不可見、日曆 && 酒店房數列表均可見 && CalendarSwitchButton.IsChecked=True  -->
+                        <StackPanel Name="CalendarPanel" Grid.Row="0" Grid.Column="2">
+                            <StackPanel.Style>
+                                <Style TargetType="{x:Type StackPanel}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding IsCalendarVisible}" Value="True" />
+                                                <Condition Binding="{Binding IsWeekCalendarVisible}" Value="False" />
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding IsCalendarVisible}" Value="True" />
+                                                <Condition Binding="{Binding IsWeekCalendarVisible}" Value="True" />
+                                                <Condition Binding="{Binding ElementName=CalendarSwitchButton, Path=IsChecked}" Value="True" />
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </StackPanel.Style>
+                            <local:CalendarView x:Name="Calendar" DataContext="{Binding CalendarVM, Mode=OneWay}" PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}" />
                         </StackPanel>
                         <!--  RoomRequestSummary  -->
                         <!--  DataContext Binding不能设置IsAsync=True，否则触发不到VM的Loaded事件  -->
-                        <StackPanel Grid.Row="0" Grid.Column="0" Visibility="{Binding IsCalendarVisible, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <StackPanel Grid.Row="0" Grid.Column="0" Visibility="{Binding ElementName=CalendarPanel, Path=Visibility}">
                             <local:RoomRequestSummaryView
-                                x:Name="RoomRequestSummary"
                                 DataContext="{Binding RoomRequestSummaryVM, Mode=OneWay}"
                                 Height="{Binding ElementName=Calendar, Path=ActualHeight}"
+                                IsSummaryListVisible="{Binding ElementName=Calendar, Path=IsCalendarVisible, Mode=TwoWay}"
                                 PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}" />
                         </StackPanel>
+                        <!--  WeekCalendar（酒店房數列表）  -->
+                        <!--  可見性：酒店房數列表可見 && 日曆不可見、酒店房數列表 && 日曆均可見 && CalendarSwitchButton.IsChecked=False  -->
+                        <StackPanel Grid.Row="1" Grid.ColumnSpan="3">
+                            <StackPanel.Style>
+                                <Style TargetType="{x:Type StackPanel}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding IsWeekCalendarVisible}" Value="True" />
+                                                <Condition Binding="{Binding IsCalendarVisible}" Value="False" />
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding IsWeekCalendarVisible}" Value="True" />
+                                                <Condition Binding="{Binding IsCalendarVisible}" Value="True" />
+                                                <Condition Binding="{Binding ElementName=CalendarSwitchButton, Path=IsChecked}" Value="False" />
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </StackPanel.Style>
+                            <local:WeekCalendarView
+                                DataContext="{Binding WeekCalendarVM, Mode=OneWay}"
+                                MaxHeight="588"
+                                MinHeight="{Binding RelativeSource={RelativeSource Self}, Path=IsWeekCalendarVisible, Converter={ValueSelector TrueValue='400', FalseValue='Auto'}, ConverterParameter='True'}"
+                                PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}" />
+                        </StackPanel>
+
                         <!--  RoomRequest  -->
-                        <DockPanel Grid.Row="2" Grid.ColumnSpan="3" Height="{Binding ElementName=BodyViewer, Path=ActualHeight, Converter={StaticResource MinusCalculationConverter}, ConverterParameter=64}">
+                        <DockPanel Grid.Row="3" Grid.ColumnSpan="3" Height="{Binding ElementName=BodyViewer, Path=ActualHeight, Converter={StaticResource MinusCalculationConverter}, ConverterParameter=64}">
                             <local:RoomRequestView x:Name="RoomRequest" DataContext="{Binding RoomRequestVM, Mode=OneWay}" PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}" />
                         </DockPanel>
                     </Grid>

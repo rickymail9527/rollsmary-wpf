@@ -51,6 +51,7 @@ namespace RollsMary.Data.Infos.Report.Store {
             if (__valCollect["pIsInternalUse"] is string) pIsInternalUse = __valCollect["pIsInternalUse"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
             if (__valCollect["pIsSysTran"] is string) pIsSysTran = __valCollect["pIsSysTran"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptChipTranTBTemp.xlsx";// Server.MapPath("~/ExcelTemplate/RptChipTranBTemp.xlsx");
             var _info = new ReportInfo();
@@ -96,7 +97,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                         pCompaniesStr = _companiesStr;
                     }
                 }
-                List<GetRptChipCapitalTranByTypeResult> _lstMain = _info.GetChipCapitalTranByType(pAgentCodeIn, pTranType, pType, pLineGrp, pFDate, pTDate, pCompNo, pCageCodeIn, pAgentCName, pCustName, "", "CA", pCustomerRid, pLocation, pLocationGrp, pIsInternal, "", pIsInternalUse, pIsSysTran);
+                List<GetRptChipCapitalTranByTypeResult> _lstMain = _info.GetChipCapitalTranByType(pAgentCodeIn, pTranType, pType, pLineGrp, pFDate, pTDate, pCompNo, pCageCodeIn, pAgentCName, pCustName, "", "CA", pCustomerRid, pLocation, pLocationGrp, pIsInternal, "", pIsInternalUse, pIsSysTran, pIncludeInactiveAccount);
 
                 if (!__isMacauTime && _lstMain.Count() > 0) {
                     foreach (GetRptChipCapitalTranByTypeResult _rec in _lstMain) {

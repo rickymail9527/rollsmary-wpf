@@ -1072,7 +1072,7 @@ namespace CRM.Data.Infos.Inventory {
                         _warehouseRidXML = XElement.Parse(_pXMLStr);
                     }
 
-                    _rtnList = _dc.GetStockSalesLst(pRt.pWarehouseRid, pRt.pRefNo, pRt.pSalesFromDt, pRt.pSalesToDt, pRt.pPickupFromDt, pRt.pPickupToDt, pRt.pSalesStatus, pRt.pAgentCodeIn, pRt.pDepartmentCode, _warehouseRidXML, pRt.pIsBorrowGoods, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                    _rtnList = _dc.GetStockSalesLst(pRt.pWarehouseRid, pRt.pRefNo, pRt.pSalesFromDt, pRt.pSalesToDt, pRt.pPickupFromDt, pRt.pPickupToDt, pRt.pSalesStatus, pRt.pRecipientAgentCodeIn, pRt.pAgentCodeIn, pRt.pDepartmentCode, _warehouseRidXML, pRt.pIsBorrowGoods, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

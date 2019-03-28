@@ -8,9 +8,11 @@ using System.Collections.Specialized;
 namespace RollsMary.Data.Infos.Report {
     public class KPIMDMARKERDTLRPT : BaseExcelReport, IExcelReport {
         const int _startRowNum = 2;
+        public string __pType = "";
 
-        public KPIMDMARKERDTLRPT(NameValueCollection valCollect) {
+        public KPIMDMARKERDTLRPT(NameValueCollection valCollect, string pType = "") {
             __valCollect = valCollect;
+            __pType = pType;
             InitParam();
         }
 
@@ -22,13 +24,18 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\KPIRptMarkerDtl.xlsx";
+            if (__pType == "Y")
+                _templatePath = __currDirectory + "ExcelTemplate\\KPIRptMarkerOpDtl.xlsx";
 
             __excel = ExcelFile.Load(_templatePath);
             ReportInfo _info = new ReportInfo();
 
             try {
-                List<GetRptMDKPIIOUCommResult> _Data = new List<GetRptMDKPIIOUCommResult>();
-                _Data = _info.GetRptMDKPIIOUComm(0, pYearMth);
+                List<SetProcessMDKPICommResult> _Data = new List<SetProcessMDKPICommResult>();
+                if (__pType == "Y")
+                    _Data = _info.SetProcessMDKPIComm(pYearMth, "KPIMDMARKERDTLRPT_OP");
+                else
+                    _Data = _info.SetProcessMDKPIComm(pYearMth, "KPIMDMARKERDTLRPT");
 
                 int _excelSheet = 0;
 
@@ -46,25 +53,48 @@ namespace RollsMary.Data.Infos.Report {
                 int _rowNum = _startRowNum;
                 string _rowNumStr = _rowNum.ToString();
                 //fill content
-                foreach (GetRptMDKPIIOUCommResult item in _Data) {
+                if (__pType == "Y") {
+                    foreach (SetProcessMDKPICommResult item in _Data) {
+                        _ws.Cells["A" + _rowNumStr].Value = item.wCurDateTime.Value.ToString(ConstantString.STR_DATEMINUTE);
+                        _ws.Cells["B" + _rowNumStr].Value = item.wYearMth;
+                        _ws.Cells["C" + _rowNumStr].Value = item.wAgentCode_Display;
+                        _ws.Cells["D" + _rowNumStr].Value = item.wAgentCName;
+                        _ws.Cells["E" + _rowNumStr].Value = item.wRefNo;
+                        _ws.Cells["F" + _rowNumStr].Value = FormatAmount(item.wMarkerAmtHKD);
+                        _ws.Cells["G" + _rowNumStr].Value = FormatAmount(item.wOutStandingAmtHKD);
+                        _ws.Cells["H" + _rowNumStr].Value = FormatAmount(item.wRollIOUComm);
+                        _ws.Cells["I" + _rowNumStr].Value = item.wCommM_Amt;
+                        _ws.Cells["J" + _rowNumStr].Value = FormatAmount(item.wSettleMarkerAmt);
+                        //_ws.Cells["L" + _rowNumStr].Value = item.wReturnMCommRate;
+                        _ws.Cells["K" + _rowNumStr].Value = item.wReturnIOUCommAmt;
+                        _ws.Cells["L" + _rowNumStr].Value = item.wIsMiss;
+                        _ws.Cells["M" + _rowNumStr].Value = item.wFinalRoleCommAmt;
 
-                    _ws.Cells["A" + _rowNumStr].Value = item.wTeamName;
-                    _ws.Cells["B" + _rowNumStr].Value = item.wUsrCName;
-                    _ws.Cells["C" + _rowNumStr].Value = item.wCheckOutDateTime.Value.ToString(ConstantString.STR_DATEMINUTE);
-                    _ws.Cells["D" + _rowNumStr].Value = item.wYearMth;
-                    _ws.Cells["E" + _rowNumStr].Value = item.wAgentCode_Display;
-                    _ws.Cells["F" + _rowNumStr].Value = item.wAgentCName;
-                    _ws.Cells["G" + _rowNumStr].Value = item.wRefNo;
-                    _ws.Cells["H" + _rowNumStr].Value = FormatAmount(item.wAmountHKD);
-                    _ws.Cells["I" + _rowNumStr].Value = FormatAmount(item.wOutStandingAmtHKD);
-                    _ws.Cells["J" + _rowNumStr].Value = item.wOrgCommAmt;
-                    _ws.Cells["K" + _rowNumStr].Value = FormatAmount(item.wCurMthSetAmtHKD);
-                    //_ws.Cells["L" + _rowNumStr].Value = item.wReturnMCommRate;
-                    _ws.Cells["L" + _rowNumStr].Value = item.wReturnIOUCommAmt;
+                        _rowNum++;
+                        _rowNumStr = _rowNum.ToString();
+                    }
+                } else {
+                    foreach (SetProcessMDKPICommResult item in _Data) {
+
+                        _ws.Cells["A" + _rowNumStr].Value = item.wTeamName;
+                        _ws.Cells["B" + _rowNumStr].Value = item.wUsrCName;
+                        _ws.Cells["C" + _rowNumStr].Value = item.wCurDateTime.Value.ToString(ConstantString.STR_DATEMINUTE);
+                        _ws.Cells["D" + _rowNumStr].Value = item.wYearMth;
+                        _ws.Cells["E" + _rowNumStr].Value = item.wAgentCode_Display;
+                        _ws.Cells["F" + _rowNumStr].Value = item.wAgentCName;
+                        _ws.Cells["G" + _rowNumStr].Value = item.wRefNo;
+                        _ws.Cells["H" + _rowNumStr].Value = FormatAmount(item.wMarkerAmtHKD);
+                        _ws.Cells["I" + _rowNumStr].Value = FormatAmount(item.wOutStandingAmtHKD);
+                        _ws.Cells["J" + _rowNumStr].Value = item.wCommM_Amt;
+                        _ws.Cells["K" + _rowNumStr].Value = FormatAmount(item.wSettleMarkerAmt);
+                        //_ws.Cells["L" + _rowNumStr].Value = item.wReturnMCommRate;
+                        _ws.Cells["L" + _rowNumStr].Value = item.wReturnIOUCommAmt;
+                        _ws.Cells["M" + _rowNumStr].Value = item.wIsMiss;
 
 
-                    _rowNum++;
-                    _rowNumStr = _rowNum.ToString();
+                        _rowNum++;
+                        _rowNumStr = _rowNum.ToString();
+                    }
                 }
 
                 return ExportExcelStream(__excel);

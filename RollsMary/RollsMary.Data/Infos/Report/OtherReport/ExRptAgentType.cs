@@ -24,6 +24,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             if (__valCollect["pAgentID"] is string) pAgentID = __valCollect["pAgentID"].ToString();
             if (__valCollect["pAgentCName"] is string) pAgentCName = __valCollect["pAgentCName"].ToString();
             if (__valCollect["pNumOfMonth"] is string) pNumOfMonth_Str = __valCollect["pNumOfMonth"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             if (!string.IsNullOrEmpty(pNumOfMonth_Str)) {
                 pNumOfMonth = int.Parse(pNumOfMonth_Str);
@@ -31,7 +32,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             try {
                 ReportInfo _info = new ReportInfo();
-                List<GetRptAgentTypeResult> _agentLevelInfoLst = _info.GetRptAgentType(pAgentCodeIn, pYearMth.Substring(0, 4), pYearMth.Substring(pYearMth.Length - 2), pNumOfMonth);
+                List<GetRptAgentTypeResult> _agentLevelInfoLst = _info.GetRptAgentType(pAgentCodeIn, pYearMth.Substring(0, 4), pYearMth.Substring(pYearMth.Length - 2), pNumOfMonth, pIncludeInactiveAccount);
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptAgentType.xlsx"; //  Server.MapPath("~/ExcelTemplate/RptAgentType.xlsx");
                 __excel = ExcelFile.Load(_templatePath);

@@ -48,6 +48,7 @@ namespace RollsMary.Data.Infos.Report.Store {
             if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pIsShowComp_F"] is string) pIsShowComp_F = __valCollect["pIsShowComp_F"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
             pIsShowComp_F = pIsShowComp_F == "Y" ? "N" : "Y";
 
             string _templatePath = string.Empty;
@@ -141,7 +142,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 string _mainCompanyStr = _info.GetRptFnCompaniesStrByCompNoByLang(String.Empty, String.Empty, __compMainNo, pLangCode);
 
                 List<GetRptChipTranSumResult> _lstMain = _info.GetRptChipTranSum(pCompNo, pCageCodeIn, pAgentCodeIn, pFDate, pSearchType, pLineGrp, _pDayIssueInterest, _pIsInternal,
-                    _pSubAgentChecked, _pHaveInterestAcctOnly, pCustomerRid, pLocation, pLocationGrp, Convert.ToChar(pIsShowComp_F)).ToList();
+                    _pSubAgentChecked, _pHaveInterestAcctOnly, pCustomerRid, pLocation, pLocationGrp, Convert.ToChar(pIsShowComp_F), pIncludeInactiveAccount).ToList();
 
                 foreach (GetRptChipTranSumResult _r in _lstMain) {
                     _r.wType = _r.wType == "I" ? langDict["GrpChip"] :

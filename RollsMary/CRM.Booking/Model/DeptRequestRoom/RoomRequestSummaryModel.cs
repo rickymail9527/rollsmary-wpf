@@ -47,12 +47,12 @@ namespace CRM.Booking.Model {
 
         private void HotelRoomAllotment_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
-                case nameof(this.RoomAllotmentAmt):
-                case nameof(this.RoomRequestAmt):
-                case nameof(this.RoomCompletedAmt):
+                case nameof(this.AllotmentQty):
+                case nameof(this.RequestQty):
+                case nameof(this.CompletedQty):
                     this.NotifyPropertyChanged(e.PropertyName);
-                    this.NotifyPropertyChanged(nameof(RoomRemainAmt));
-                    this.NotifyPropertyChanged(nameof(RoomUnCompletedAmt));
+                    this.NotifyPropertyChanged(nameof(BalanceQty));
+                    this.NotifyPropertyChanged(nameof(UnCompletedQty));
                     break;
                 default:
                     break;
@@ -82,37 +82,43 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __title, value); }
         }
 
-        private int __roomAllotmentAmt;
-        public int RoomAllotmentAmt {
-            get { return this.RoomRequestSummaryLst.Count > 0 ? this.RoomRequestSummaryLst.Sum(item => item.RoomAllotmentAmt) : __roomAllotmentAmt; }
+        private int __allotmentQty;
+        public int AllotmentQty {
+            get { return this.RoomRequestSummaryLst.Count > 0 ? this.RoomRequestSummaryLst.Sum(item => item.AllotmentQty) : __allotmentQty; }
             set {
-                if (this.SetValue(ref __roomAllotmentAmt, value))
-                    this.NotifyPropertyChanged(nameof(RoomRemainAmt));
+                if (this.SetValue(ref __allotmentQty, value))
+                    this.NotifyPropertyChanged(nameof(BalanceQty));
             }
         }
 
-        private int __roomRequestAmt;
-        public int RoomRequestAmt {
-            get { return __roomRequestAmt; }
+        private int __requestQty;
+        public int RequestQty {
+            get { return __requestQty; }
             set {
-                if (this.SetValue(ref __roomRequestAmt, value))
-                    this.NotifyPropertyChanged(nameof(RoomUnCompletedAmt));
+                if (this.SetValue(ref __requestQty, value))
+                    this.NotifyPropertyChanged(nameof(UnCompletedQty));
             }
         }
 
-        private int __roomCompletedAmt;
-        public int RoomCompletedAmt {
-            get { return __roomCompletedAmt; }
+        private int __completedQty;
+        public int CompletedQty {
+            get { return __completedQty; }
             set {
-                if (this.SetValue(ref __roomCompletedAmt, value)) {
-                    this.NotifyPropertyChanged(nameof(RoomRemainAmt));
-                    this.NotifyPropertyChanged(nameof(RoomUnCompletedAmt));
+                if (this.SetValue(ref __completedQty, value)) {
+                    this.NotifyPropertyChanged(nameof(BalanceQty));
+                    this.NotifyPropertyChanged(nameof(UnCompletedQty));
                 }
             }
         }
 
-        public int RoomRemainAmt => this.RoomAllotmentAmt - this.RoomCompletedAmt;
+        public int __queueQty;
+        public int QueueQty {
+            get { return __queueQty; }
+            set { this.SetValue(ref __queueQty, value); }
+        }
 
-        public int RoomUnCompletedAmt => this.RoomRequestAmt - this.RoomCompletedAmt;
+        public int BalanceQty => this.AllotmentQty - this.CompletedQty;
+
+        public int UnCompletedQty => this.RequestQty - this.CompletedQty;
     }
 }

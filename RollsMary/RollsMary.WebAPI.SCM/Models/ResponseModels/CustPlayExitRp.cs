@@ -1,8 +1,8 @@
 ﻿using Newtonsoft.Json;
-using RollsMary.Share.Helper;
+using RollsMary.Share.WebAPI.Models;
 
 namespace RollsMary.WebAPI.SCM.Models.ResponseModels {
-    public class CustPlayExitRp : WebApiRpMsg {
+    public class CustPlayExitRp : LegacyResponseBaseModel {
 
         private CustPlayExitDataModel _wData = new CustPlayExitDataModel();
         [JsonProperty(PropertyName = "data")]

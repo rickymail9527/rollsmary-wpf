@@ -1,12 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Linq;
-using GemBox.Spreadsheet;
-using RollsMary.Share.Resources;
+﻿using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Linq;
 
 namespace RollsMary.Data.Infos.Report {
 
@@ -31,14 +31,16 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pIncludeAll"] is string) ckBoxStatus = __valCollect["pIncludeAll"].ToString();
             if (__valCollect["pStoreNegative"] is string) pStoreNegative = __valCollect["pStoreNegative"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
+
 
             if (pFDate == null || pTDate == null)
                 return __streamArr; ;
-                        
+
             try {
                 ReportInfo _info = new ReportInfo();
                 // List<spqGetAgentInfoResult> _agentLst = _info.GetAgentInfo(pFDate, pTDate, pLineGrp);
-                List<GetRptAgentInfoResult> _agentLst = _info.GetAgentInfo(pFDate, pTDate, pLineGrp, pAgentCodeIn, ckBoxStatus, pStoreNegative);
+                List<GetRptAgentInfoResult> _agentLst = _info.GetAgentInfo(pFDate, pTDate, pLineGrp, pAgentCodeIn, ckBoxStatus, pStoreNegative, pIncludeInactiveAccount);
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptAgentInfo.xlsx"; //  Server.MapPath("~/ExcelTemplate/RptAgentInfo.xlsx");
                 __excel = ExcelFile.Load(_templatePath);
@@ -85,7 +87,7 @@ namespace RollsMary.Data.Infos.Report {
                         //_ws.Cells["Y" + _rowNumStr].Value = _i.wTelSMS_Exp;
                         _ws.Cells["Z" + _rowNumStr].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
                         if (_i.wStoreNegative.ToString() == "Y")
-                            _ws.Cells["Z" + _rowNumStr].Value = _i.wStoreNegativeAmt / Utils.AmtBase(); 
+                            _ws.Cells["Z" + _rowNumStr].Value = _i.wStoreNegativeAmt / Utils.AmtBase();
                         else if (_i.wStoreNegative.ToString() == "N")
                             _ws.Cells["Z" + _rowNumStr].Value = null;
                         _ws.Cells["AA" + _rowNumStr].Value = _i.wGroupRemark;
@@ -113,14 +115,12 @@ namespace RollsMary.Data.Infos.Report {
                     int _columnCount = _ws.CalculateMaxUsedColumns();
                     for (int i = 0; i < _columnCount; i++)
                         _ws.Columns[i].AutoFit(1, _ws.Rows[1], _ws.Rows[_ws.Rows.Count - 1]);
-                }
-                else {
+                } else {
                     _ws.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;
                 }
 
                 return ExportExcelStream(__excel);
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
             }
             return __streamArr;

@@ -290,6 +290,7 @@ namespace RollsMary.Agent.ViewModel {
             ShowECommunicationCommand = new RelayCommand(OnShowECommunicationCommand);
             ShowAgentFollowHistoryCommand = new RelayCommand(OnShowAgentFollowHistoryCommand);
             AddNewVIPPersonCommand = new RelayCommand(OnAddNewVIPPerson);
+			AddRollingCentreCommand = new RelayCommand(OnAddRollingCentreCommand);
 
             ShowIOURejectLogCommand = new RelayCommand(OnShowIOURejectLogCommand);
             Check_HeaderVis();
@@ -352,6 +353,8 @@ namespace RollsMary.Agent.ViewModel {
 
         public RelayCommand ShowAgentFollowHistoryCommand { get; private set; }
 
+
+        public RelayCommand AddRollingCentreCommand { get; private set; }
         public RelayCommand ShowIOURejectLogCommand { get; private set; }
 
 
@@ -496,7 +499,35 @@ namespace RollsMary.Agent.ViewModel {
         #endregion commands
 
         #region getters and setters
+        private bool __IsCallBeforeIOU = false;
+        public bool IsCallBeforeIOU {
+            get {
+                return __IsCallBeforeIOU;
+            }
+            set {
+                Set(() => IsCallBeforeIOU, ref __IsCallBeforeIOU, value);
+            }
+        }
 
+        private bool __IsApproveWithdrawa = false;
+        public bool IsApproveWithdrawa {
+            get {
+                return __IsApproveWithdrawa;
+            }
+            set {
+                Set(() => IsApproveWithdrawa, ref __IsApproveWithdrawa, value);
+            }
+        }
+
+        private bool __IsApproveRolling = false;
+        public bool IsApproveRolling {
+            get {
+                return __IsApproveRolling;
+            }
+            set {
+                Set(() => IsApproveRolling, ref __IsApproveRolling, value);
+            }
+        }
 
         private string __SelectedCurrency = "HKD";
         public string SelectedCurrency {
@@ -2227,6 +2258,36 @@ namespace RollsMary.Agent.ViewModel {
 
         #region private functions
 
+        private async void LoadAgentProfileAppsSetting(string agentCodeIn) {
+            //OP#24155 2019-01-04 根據個人化設定，顯示提示
+            IsCallBeforeIOU = false;
+            IsApproveWithdrawa = false;
+            IsApproveRolling = false;
+            if (string.IsNullOrWhiteSpace(agentCodeIn)) {
+                return;
+            }
+            var _rp = await __repository.GetAgentProfileAppsSetting(new GetAgentProfileAppsSettingRt { pAgentCodeIn = agentCodeIn });
+            if (_rp.msg == "OK") {
+                if (_rp.wLst.Count() > 0) {
+                    if (_rp.wLst[0].EnableAppsSetting == "Y") {
+                        if (_rp.wLst[0].CallBeforeIOU == "Y") {
+                            IsCallBeforeIOU = true;
+                        }
+                        if (_rp.wLst[0].ApproveWithdrawal == "Y" && _rp.wLst[0].IsOverCondition == "Y") {
+                            IsApproveWithdrawa = true;
+                        }
+                        if (_rp.wLst[0].ApproveRolling == "Y" && _rp.wLst[0].IsOverCondition == "Y") {
+                            IsApproveRolling = true;
+                        }
+
+                    }
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
+
+        }
+
         private async void Load_AgentRemark() {
             try {
                 IsAgentRemarkBusy = true;
@@ -2448,7 +2509,7 @@ namespace RollsMary.Agent.ViewModel {
 
                         if (AgentSummaryData.wType == "AGENT") {
                             VisVIPPersonButton = Visibility.Visible;
-                            VisCreateLIMO = VisNewExp = VisNewMarker = VisEditAgent = VisEditCredit = VisNewUnderAgent = VisNewAuthorize = VisWithdrawChipBook = VisLatestSalary = Visibility.Visible;
+                            VisCreateLIMO = VisNewExp = VisNewMarker = VisEditAgent = VisEditCredit = VisNewUnderAgent = VisNewAuthorize = VisWithdrawChipBook = VisLatestSalary = VisRollingCentre = Visibility.Visible;
                             VisAuthentication = Visibility.Visible;
                             //wDisplay = "N";
 
@@ -2462,7 +2523,7 @@ namespace RollsMary.Agent.ViewModel {
                             __isSHR_InterfaceOn = (SysInfo.GetLoginInfoCtrlParam("SHR_MODE") == "Y" && AgentSummaryData.wAgentLevel == 1) ? true : false;
                             if (__isSHR_InterfaceOn == true) {
                                 VisCreateLIMO = VisNewExp = VisNewMarker = VisEditCredit = VisNewAuthorize = VisWithdrawChipBook = VisLatestSalary = VisStoreCTransferTo =
-                                VisSettleTranInstant = VisNew2ndShareHolderGroup = Visibility.Collapsed;
+                                VisSettleTranInstant = VisNew2ndShareHolderGroup = VisRollingCentre = Visibility.Collapsed;
                                 VisEditCredit = VisNewUnderAgent = Visibility.Visible;
                             } else {
                                 VisSettleTranInstant = SysInfo.GetLoginInfoSysParam("IS_ENABLE_INSTANT_V2", "") == "Y" ? Visibility.Visible : Visibility.Collapsed; ;
@@ -2518,6 +2579,9 @@ namespace RollsMary.Agent.ViewModel {
                     ShowCRMTopBar = ShowCRMRightBar = ShowCRMTopBarV2 = ShowCRMRightBarV2 = false;
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _agentSummaryRp.msg);
                 }
+
+                //OP#24155, 加載個人化設定 20190106
+                LoadAgentProfileAppsSetting(GetAgentSummaryRt.pAgentCodeIn);
             } finally {
                 this.IsBusy = false;
             }
@@ -2561,6 +2625,10 @@ namespace RollsMary.Agent.ViewModel {
                     return RollsMary.Share.Resources.Lang.txtAu_Yacht;
                 case "AU_SUN_TRIP":
                     return RollsMary.Share.Resources.Lang.txtAu_Sun_Trip;
+                case "AU_WALLET":
+                    return RollsMary.Share.Resources.Lang.txtAu_Wallet;
+                case "AU_CHECK_POINT":
+                    return RollsMary.Share.Resources.Lang.txtAu_Check_Point;
                 default:
                     return code;
             }
@@ -4657,6 +4725,10 @@ namespace RollsMary.Agent.ViewModel {
             var _param = new ModelBase() { bActionType = ActionType.INSERT, bAgentCodeIn = this.AgentCodeIn };
             CreatePopup("RollsMary.VIP.dll", "RollsMary.VIP.View.PersonDtlView", "", _param, true, _param.bActionType);
         }
+		
+		private void OnAddRollingCentreCommand() {
+            CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = FunctionCd, bAgentCodeIn = AgentSummaryData.wAgentCodeIn, bRowID = 0 }, ActionType.INSERT);
+        }
         #endregion private functions
 
 
@@ -4862,6 +4934,10 @@ namespace RollsMary.Agent.ViewModel {
         // VIP客戶資料
         private Visibility __visVIPPersonButton = Visibility.Collapsed;
         public Visibility VisVIPPersonButton { get { return __visVIPPersonButton; } set { Set(() => VisVIPPersonButton, ref __visVIPPersonButton, value); } }
+
+        private Visibility _VisRollingCentre = Visibility.Collapsed;
+        public Visibility VisRollingCentre { get { return _VisRollingCentre; } set { Set(() => VisRollingCentre, ref _VisRollingCentre, value); } }
+
         #endregion Button Visibilty
 
         #region Function
@@ -5207,6 +5283,9 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wHoldChipAmt = new GridViewColumn { Header = Lang.global_txtHoldChipAmt10K, DisplayMemberBinding = new Binding("wHoldChipAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wHoldChipAmtHKD = new GridViewColumn { Header = Lang.txtToHKD, DisplayMemberBinding = new Binding("wHoldChipAmtHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
+            GridViewColumn _Col_wBChip_Active = new GridViewColumn { Header = Lang.txtBChipWin, DisplayMemberBinding = new Binding("wBChip_Win") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wBChip_NotActive = new GridViewColumn { Header = Lang.txtBChipStore, DisplayMemberBinding = new Binding("wBChip_Store") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+
             //還款方案
             GridViewColumn _Col_wIOUNonOutstandingExpire = new GridViewColumn { Header = Lang.wIOUNonOutstandingExpire, DisplayMemberBinding = new Binding("wIOUNonOutstandingExpire") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wIOUOutstandingExpire = new GridViewColumn { Header = Lang.wIOUOutstandingExpire, DisplayMemberBinding = new Binding("wIOUOutstandingExpire") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
@@ -5547,9 +5626,9 @@ namespace RollsMary.Agent.ViewModel {
                     //_GridView.Columns.Add(_Col_wCompCName);
                     _GridView.Columns.Add(_Col_wCageCName);
                     _GridView.Columns.Add(_Col_wCurrCode);
-                    _GridView.Columns.Add(_Col_wBChip_Win);
-                    _GridView.Columns.Add(_Col_wBChip_Store);
-                    _GridView.Columns.Add(_Col_wBAmount);
+                    _GridView.Columns.Add(_Col_wBChip_Active);
+                    _GridView.Columns.Add(_Col_wBChip_NotActive);
+                    //_GridView.Columns.Add(_Col_wBAmount);
                     break;
                 case "PopCustWinLossChange":
 
@@ -7680,7 +7759,20 @@ namespace RollsMary.Agent.ViewModel {
 
                     // 0 = @pPointType, 1 = @pItemGrp, 2 = @pExpGroup, 3 = @pDrinkGrp, 4 = @pCurrCode, 5 = @pLocationGrp
                     string _PointType = ValueStr[0];
-                    if (_PointType == "TELEBET") { _PointType = "TELEBET_POINT"; } else if (_PointType == "MTHINT") { _PointType = "MTHINT_POINT"; }
+                    switch (_PointType) {
+                        case "TELEBET":
+                            _PointType = "TELEBET_POINT";
+                            break;
+                        case "MTHINT":
+                            _PointType = "MTHINT_POINT";
+                            break;
+                        case "WYNN":
+                            _PointType = "WYNN_POINT";
+                            break;
+                        case "WYNNNONSHARE":
+                            _PointType = "WYNN_NONSHARE_POINT";
+                            break;
+                    }
                     string _ItemGrp = ValueStr[1];
                     string _ExpGroup = ValueStr[2];
                     int _DrinkGrp = Convert.ToInt32(ValueStr[3]);

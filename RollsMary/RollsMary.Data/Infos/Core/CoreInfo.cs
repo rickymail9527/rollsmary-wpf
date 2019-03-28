@@ -1,4 +1,5 @@
 ﻿using AcsFabric.Data.Helper;
+using RollsMary.Data.DataContext.Core_SUNERPContext;
 using RollsMary.Data.DataContext.CoreContext;
 using RollsMary.Data.DataContext.CRMDataContext;
 using RollsMary.Data.RequestModels.Core;
@@ -18,6 +19,7 @@ namespace RollsMary.Data.Infos.Core {
     public class CoreInfo {
         private string connectionString = Properties.Settings.Default.RollsMaryConnectionString;
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
+        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
 
         public string HealthCheck() {
             try {
@@ -335,50 +337,6 @@ namespace RollsMary.Data.Infos.Core {
                 throw new Exception(_ex.Message);
             }
         }
-
-        //public void SetPlaceShift(SetPlaceShiftRt pRt, ref string pMsg) {
-        //    try {
-        //        if (pRt != null) {
-        //            DateTime _endDateTime = DateTime.UtcNow.AddHours(8);
-        //            GetPlaceShiftResult _data = new GetPlaceShiftResult() {
-        //                wCageCodeIn = pRt.pCageCodeIn,
-        //                wCompNo = pRt.pCompNo,
-        //                wComplete = 0,
-        //                wDate = DateTime.UtcNow.AddHours(8).Date,
-        //                wEndDateTime = _endDateTime,
-        //                wUpdBy = pRt.pUpdBy,
-        //                wUpdDt = DateTime.UtcNow.AddHours(8)
-        //            };
-
-        //            string _msg = "";
-        //            List<GetPlaceShiftResult> _qLastShiftList = GetPlaceShiftList(new GetPlaceShiftListRt() { pCompNo = pRt.pCompNo }, ref _msg).Where(w => w.wCageCodeIn == pRt.pCageCodeIn && w.wComplete == 0).ToList();
-
-        //            if (_qLastShiftList.Count() > 0) {
-        //                GetPlaceShiftResult _lastShift = _qLastShiftList.OrderByDescending(q => q.RowID).FirstOrDefault();
-        //                _lastShift.wComplete = 1;
-        //                _data.wDate = _lastShift.wDate.AddDays(1).Date;
-        //            } else {
-        //                //eCompShift _compShift = GetPlaceShiftList(new GetPlaceShiftListRt() {
-        //                //    ObjectContext.eCompShift.Where(q => q.wCageCodeIn == pCageCodeIn && q.wComplete == 0 && q.wLineGrp == "").FirstOrDefault();
-        //                //_data.wDate = _compShift.wDate ?? DateTime.UtcNow.AddHours(8).Date;
-        //            }
-
-        //            //  InsertEPlaceShift(_data);
-
-        //            //string _xmlStr = XmlUtils.Serialize<List<GetPlaceShiftResult>>(pRt.wRoleProgLst, "RoleProg");
-        //            //XElement _xmlLst = XElement.Parse(_xmlStr);
-        //            //using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
-        //            //    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-        //            //    _rtn = _dc.SetPlaceShift(_xmlStr,);
-        //            //}
-        //        }
-        //        //return _rtn;
-        //    } catch (System.Exception _ex) {
-        //        pMsg = _ex.Message;
-        //        AcsUtils.WriteEvtLog("CoreInfo.SetPlaceShift", _ex);
-        //        throw new Exception(_ex.Message);
-        //    }
-        //}
 
         public List<GetCompShift_ByCompNoResult> GetCompShift_ByCompNoList(GetCompShift_ByCompNoRt pRt, ref string pMsg) {
             List<GetCompShift_ByCompNoResult> _rtnList = null;
@@ -903,21 +861,21 @@ namespace RollsMary.Data.Infos.Core {
             }
         }
 
-        public List<GetCRMLookUpResult> GetCRMLookUp(GetCRMLookUpRt pRt, ref string pMsg) {
-            List<GetCRMLookUpResult> _rtnList = null;
-            try {
-                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetCRMLookUp(pRt.pType, pRt.pCode, pRt.pRowID, pRt.pTitle, pRt.pActive, pRt.pLineGrp).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetCRMLookup", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //public List<GetCRMLookUpResult> GetCRMLookUp(GetCRMLookUpRt pRt, ref string pMsg) {
+        //    List<GetCRMLookUpResult> _rtnList = null;
+        //    try {
+        //        using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //            _rtnList = _dc.GetCRMLookUp(pRt.pType, pRt.pCode, pRt.pRowID, pRt.pTitle, pRt.pActive, pRt.pLineGrp).ToList();
+        //        }
+        //        pMsg = "OK";
+        //        return _rtnList;
+        //    } catch (System.Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("GetCRMLookup", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
         public List<GetCRMDBLookupResult> GetCRMDBLookUp(GetCRMDBLookupRt pRt, ref string pMsg) {
             List<GetCRMDBLookupResult> _rtncrmList = null;
@@ -1120,6 +1078,83 @@ namespace RollsMary.Data.Infos.Core {
                 throw new Exception(_ex.Message);
             }
             return _rtn;
+        }
+
+        public List<GetPitRequestCountResult> GetPitRequestCount(GetPitRequestCountRt pRt, ref string pMsg) {
+            List<GetPitRequestCountResult> _rtn = new List<GetPitRequestCountResult>();
+            try {
+                using (Core_SUNERPDataContext _dc = new Core_SUNERPDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetPitRequestCount(pRt.pCompNo, pRt.pCageCodeIn).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPitRequestCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+        public List<DataContext.SUNERP.CoreContext.GetTelebetTranFundInRequestCountResult> GetTelebetTranFundInRequestCount(GetTelebetTranFundInRequestCountRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.CoreContext.GetTelebetTranFundInRequestCountResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetTelebetTranFundInRequestCount(pRt.pCompNo, pRt.pCageCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTelebetTranFundInRequestCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.CoreContext.GetTelebetTranListCountResult> GetTelebetTranListCount(GetTelebetTranListCountRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.CoreContext.GetTelebetTranListCountResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetTelebetTranListCount(pRt.pCompNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTelebetTranListCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetALLRollComboResult> GetALLRollCombo(ref string pMsg) {
+            List<GetALLRollComboResult> _rtnList = new List<GetALLRollComboResult>();
+
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _rtnList = _dc.GetALLRollCombo().ToList();
+                }
+                pMsg = "OK";
+
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetALLRollCombo", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.CoreContext.GetPokerTranCentreCountResult> GetPokerTranCentreCount(GetPokerTranCentreCountRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.CoreContext.GetPokerTranCentreCountResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetPokerTranCentreCount(pRt.pCompNo, pRt.pCageCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPokerTranCentreCount", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
 
 

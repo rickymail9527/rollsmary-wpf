@@ -21,11 +21,12 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
             if (__valCollect["pShareGrpStr"] is string) pShareGrpStr = __valCollect["pShareGrpStr"].ToString();
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             ReportInfo _info = new ReportInfo();
             try {
 
-                List<GetRptRollingSummaryByShareGrpResult> allList = _info.GetRptRollingSummaryByShareGrp(pYearMth, pShareGrpStr);
+                List<GetRptRollingSummaryByShareGrpResult> allList = _info.GetRptRollingSummaryByShareGrp(pYearMth, pShareGrpStr, pIncludeInactiveAccount);
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\AtRptRollingOpenPlace.xlsx";
                 __excel.LoadXlsx(_templatePath, XlsxOptions.None);

@@ -140,5 +140,13 @@ namespace RollsMary.Marker.Service {
         Task<GetIVRActionVerifyRequestDtlByRidRp> GetIVRActionVerifyRequestDtlByRid(GetIVRActionVerifyRequestDtlByRidRt pRt);
 
         Task<SetIVRActionVerifyRequestDtlRp> SetIVRActionVerifyRequestDtl(SetIVRActionVerifyRequestDtlRt pRt);
+
+        #region "SUNERP"
+        GetTelebetWalletTranByRowIDRp GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt);
+
+        SetProcessTelebetWalletTranRp SetProcessTelebetWalletTran(SetProcessTelebetWalletTranRt pRt);
+
+        Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt);
+        #endregion "SUNERP"
     }
 }

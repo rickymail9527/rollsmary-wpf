@@ -1,5 +1,8 @@
-﻿using System;
+﻿using RollsMary.Data.DataContext.ReportContext;
+using System;
 using System.Xml.Linq;
+using System.Collections.Generic;
+using RollsMary.Share.Models;
 
 namespace RollsMary.Data.RequestModels.Report {
     public class ReportTestModel {
@@ -403,6 +406,25 @@ namespace RollsMary.Data.RequestModels.Report {
         public string pStoreNoInt { get; set; }
         public string pArrearage { get; set; }
         public string pOnlyInterest { get; set; }
-
+        public List<GetLookUpLangResult> pLookUplangList { get; set; }
+        public string pIncludeInactiveAccount { get; set; }
+        public char pSizeType { get; set; }
+        public string pXMLFilter { get; set; }
+        public string pIncludeMonth { get; set; }
+        public string pUsrIDStr { get; set; }
+        public DateTime pStartDateTime { get; set; }
+        public DateTime pEndDateTime { get; set; }
+        public string pShareGrpStr { get; set; }
+        public decimal? pRatio { get; set; }
+        public string pRegion { get; set; }
+        public long? pTipsTranUsrID { get; set; }
+        public long? pTipsTranAgentID {get; set;}        
+        public string pFieldName { get; set; }
+        public string pDefaultValue { get; set; }
+        public int pTeamRid { get; set; }
+        public string pIsRewards { get; set; }
+        public string pExpCategory { get; set; }
+        public List<OpTableCodeKeyModel> pTableKeyList { get; set; }
+        public string pSearchKey { get; set; }
     }
 }

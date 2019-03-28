@@ -1,13 +1,13 @@
 ﻿//using RollsMary.Data.DataContext.WebApiContext;
 //using RollsMary.Data.Infos.WebApi;
 //using RollsMary.Data.RequestModels.WebApi;
+using RollsMary.WebAPI.CRMDB.DataContext;
 using RollsMary.WebAPI.CRMDB.Models;
+using RollsMary.WebAPI.CRMDB.Service;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
-using RollsMary.WebAPI.CRMDB.DataContext;
-using RollsMary.WebAPI.CRMDB.Service;
 
 namespace RollsMary.WebAPICRMDB.Controllers.V1 {
 
@@ -34,7 +34,7 @@ namespace RollsMary.WebAPICRMDB.Controllers.V1 {
                         _isValid = false;
                     }
                 } else if (_rp == null) {
-                    _rtn.wSuccess = false;  
+                    _rtn.wSuccess = false;
                     _rtn.wMsg += "Missing All parameters;";
                     _isValid = false;
                 }
@@ -169,6 +169,7 @@ namespace RollsMary.WebAPICRMDB.Controllers.V1 {
                                     AgentName = _m.wAgentName,
                                     AccountIdentity = _m.wAccountIdentity,
                                     AccountLevel = _m.wAccountLevel,
+                                    AgentTiers = _m.wAgentTiers,
                                     AccountTypeAgentRatio = _m.wAccountTypeAgentRatio,
                                     AccountTypePlayerRatio = _m.wAccountTypePlayerRatio
                                 });

@@ -1051,8 +1051,8 @@ namespace RollsMary.Marker.Service {
                 }
             }
             return _rtn;
-          }
-		 public async Task<GetIVRActionVerifyRequestDtlByRidRp> GetIVRActionVerifyRequestDtlByRid(GetIVRActionVerifyRequestDtlByRidRt pRt) {
+        }
+        public async Task<GetIVRActionVerifyRequestDtlByRidRp> GetIVRActionVerifyRequestDtlByRid(GetIVRActionVerifyRequestDtlByRidRt pRt) {
             GetIVRActionVerifyRequestDtlByRidRp _rtn = new GetIVRActionVerifyRequestDtlByRidRp();
             using (var _client = CreateClient()) {
                 try {
@@ -1075,5 +1075,41 @@ namespace RollsMary.Marker.Service {
             }
             return _rtn;
         }
+
+        #region "SUNERP"
+        public GetTelebetWalletTranByRowIDRp GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt) {
+            GetTelebetWalletTranByRowIDRp _rtn = new GetTelebetWalletTranByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTelebetWalletTranByRowID(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetProcessTelebetWalletTranRp SetProcessTelebetWalletTran(SetProcessTelebetWalletTranRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return _client.SetProcessTelebetWalletTran(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+        }
+
+        public async Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
+            GetAgentProfileAppsSettingRp _rtn = new GetAgentProfileAppsSettingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentProfileAppsSettingAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
     }
 }

@@ -25,7 +25,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         // 部門酒店訂單回覆
         private long __deptRespRoomRid;
 
-        private IBookingRepository __repositoty;
+        private readonly IBookingRepository __repositoty = new BookingRepository();
 
         // Request
         private GetDeptRequestRoomLstResult __deptReqRoomResult;
@@ -75,17 +75,17 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         // 大單訂房數量
-        private string __reqRoomAmt;
-        public string ReqRoomAmt {
-            get { return __reqRoomAmt; }
-            set { this.SetValue(ref __reqRoomAmt, value); }
+        private string __reqRoomQty;
+        public string ReqRoomQty {
+            get { return __reqRoomQty; }
+            set { this.SetValue(ref __reqRoomQty, value); }
         }
 
         // 細單訂單數量
-        private string __respRoomAmt;
-        public string RespRoomAmt {
-            get { return __respRoomAmt; }
-            set { this.SetValue(ref __respRoomAmt, value); }
+        private string __respRoomQty;
+        public string RespRoomQty {
+            get { return __respRoomQty; }
+            set { this.SetValue(ref __respRoomQty, value); }
         }
 
         // 更改內容
@@ -99,8 +99,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public DeptRoomMsgViewModel(long pDeptReqRoomRid, long pDeptRespRoomRid) {
             this.__deptReqRoomRid = pDeptReqRoomRid;
             this.__deptRespRoomRid = pDeptRespRoomRid;
-
-            this.__repositoty = new BookingRepository();
         }
         #endregion
 
@@ -113,13 +111,43 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.IsBusy = false;
         }
 
-        public void SendChatMessage(object sender, RoutedEventArgs e) {
-            //if (string.IsNullOrWhiteSpace(this.Content)) {
-            //    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtUpdateDeptRespRoomContent));
-            //    e.Handled = true;
-            //} else {
+        public async void CloseButton_Click(object sender, RoutedEventArgs e) {
+            if (this.DeptRespRoomResult?.RowID > 0) {
+                var _rt = new SetSMSDeptResponseRoomRt {
+                    pDeptRespRoomRid = this.DeptRespRoomResult.RowID,
+                    pMessage = this.Content,
+                    bActionType = 'U',
+                    bMainCompNo = LoginInfo.wCompMainNo,
+                    bIp = LoginInfo.wCurrentIp,
+                };
 
-            //}
+                var _rp = await Task.Run(() => __repositoty.SetSMSDeptResponseRoom(_rt));
+            }
+        }
+
+        public async void SendChatMessage(object sender, RoutedEventArgs e) {
+            var _xmpp = XMPPChatService.GetSingleton();
+            var _requestNo = this.DeptReqRoomResult.wRequestNo;
+            if (_xmpp.IsSessionConflict && !string.IsNullOrWhiteSpace(this.Content)) {
+                var _result = MessageBox.Show(RollsMary.Share.IM.Resources.Lang.msgSessionConflict, "", System.Windows.MessageBoxButton.YesNo);
+                if (_result == MessageBoxResult.Yes) {
+                    _xmpp.ExitRoom(XMPPHelper.RoomId_Prefix + _requestNo);
+                    var result = await XMPPChatService.GetSingleton().Login(LoginInfo.wUserId, XMPPHelper.LoginKey);
+                    if (!result) {
+                        MessageBox.Show(RollsMary.Share.IM.Resources.Lang.msgReconnectFailure);
+                    } else {
+
+                        var _dept_crm = SysInfo.Department
+                                .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
+                                .Select(x => x.wDeptCode_CRM).FirstOrDefault();
+                        var __deptCd_CRM = _dept_crm.IsNull(LoginInfo.wDept?.ToUpper());
+                        var _nickName = __deptCd_CRM + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName;
+
+                        _xmpp.EnterRoom(_nickName, XMPPHelper.RoomId_Prefix + _requestNo);
+                        _xmpp.ResetSessionConflict();
+                    }
+                }
+            }
 
             if (this.DeptRespRoomResult?.RowID > 0) {
                 var _rt = new SetSMSDeptResponseRoomRt {
@@ -130,7 +158,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     bIp = LoginInfo.wCurrentIp,
                 };
 
-                var _rp = __repositoty.SetSMSDeptResponseRoom(_rt);
+                var _rp = await Task.Run(() => __repositoty.SetSMSDeptResponseRoom(_rt));
                 if (_rp?.msg != "OK") {
                     if (_rp != null)
                         ShowMessage(DialogType.Error, _rp.msg);
@@ -138,13 +166,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     e.Handled = true;
                 } else {
                     if (!string.IsNullOrWhiteSpace(this.Content) && this.DeptReqRoomResult != null) {
-                        var _xmpp = XMPPChatService.GetSingleton();
-
-                        if (_xmpp.IsSessionConflict) {
-                            MessageBox.Show(RollsMary.Share.IM.Resources.Lang.msgSessionConflict);
-                        } else {
-                            _xmpp.SendGroupChatMessage(this.Content, XMPPHelper.RoomId_Prefix + this.DeptReqRoomResult.wRequestNo);
-                        }
+                        _xmpp.SendGroupChatMessage(this.Content, XMPPHelper.RoomId_Prefix + this.DeptReqRoomResult.wRequestNo);
                     }
                 }
             }
@@ -190,20 +212,28 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     var _result = _rp.wLst[0];
                     this.DeptReqRoomResult = _result;
 
-                    var _amt = new List<string>();
-                    if (_result.wBigBedCount > 0) {
-                        _amt.Add($"{Lang.txtBigBedRoomAmtTitle}({_result.wBigBedCount})");
+                    var _qty = new List<string>();
+                    if (_result.wBigBedQty > 0) {
+                        _qty.Add($"{Lang.txtBigBedRoomTitle}({_result.wBigBedQty})");
                     }
 
-                    if (_result.wTwinBedCount > 0) {
-                        _amt.Add($"{Lang.txtDoubleBedRoomAmtTitle}({_result.wTwinBedCount})");
+                    if (_result.wTwinBedQty > 0) {
+                        _qty.Add($"{Lang.txtDoubleBedRoomTitle}({_result.wTwinBedQty})");
                     }
 
-                    if (_result.wSetRoomCount > 0) {
-                        _amt.Add($"{Lang.txtSuiteRoomAmtTitle}({_result.wSetRoomCount})");
+                    if (_result.wSuiteRoom1Qty > 0) {
+                        _qty.Add($"{Lang.txtSuiteRoomTitle}({_result.wSuiteRoom1Qty})");
                     }
 
-                    this.ReqRoomAmt = string.Join("，", _amt);
+                    if (_result.wSuiteRoom2Qty > 0) {
+                        _qty.Add($"{Lang.txtSuiteRoomTitle}2({_result.wSuiteRoom2Qty})");
+                    }
+
+                    if (_result.wSuiteRoom3Qty > 0) {
+                        _qty.Add($"{Lang.txtSuiteRoomTitle}3({_result.wSuiteRoom3Qty})");
+                    }
+
+                    this.ReqRoomQty = string.Join("，", _qty);
                 } else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
@@ -216,7 +246,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private GetDeptRequestRoomLstRp LoadDeptRequestRoom(int pPageNum, int pPageSize, string[] filters, string sortRule) {
             string pFilterXML = $"<Filter {string.Join(" ", filters?.Where(filter => !string.IsNullOrWhiteSpace(filter)))} />";
             var _rt = new GetDeptRequestRoomLstRt {
-                pXMLFilter = pFilterXML,
+                pFilterXML = pFilterXML,
                 bSort = sortRule,
                 bPageNum = pPageNum > 0 ? pPageNum : 1,
                 bPageSize = pPageSize > 0 ? pPageSize : 15,
@@ -246,20 +276,28 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 if (_result != null) {
                     this.DeptRespRoomResult = _result;
 
-                    var _amt = new List<string>();
-                    if (_result.wBigBedCount > 0) {
-                        _amt.Add($"{Lang.txtBigBedRoomAmtTitle}({_result.wBigBedCount})");
+                    var _qty = new List<string>();
+                    if (_result.wBigBedQty > 0) {
+                        _qty.Add($"{Lang.txtBigBedRoomTitle}({_result.wBigBedQty})");
                     }
 
-                    if (_result.wTwinBedCount > 0) {
-                        _amt.Add($"{Lang.txtDoubleBedRoomAmtTitle}({_result.wTwinBedCount})");
+                    if (_result.wTwinBedQty > 0) {
+                        _qty.Add($"{Lang.txtDoubleBedRoomTitle}({_result.wTwinBedQty})");
                     }
 
-                    if (_result.wSetRoomCount > 0) {
-                        _amt.Add($"{Lang.txtSuiteRoomAmtTitle}({_result.wSetRoomCount})");
+                    if (_result.wSuiteRoom1Qty > 0) {
+                        _qty.Add($"{Lang.txtSuiteRoomTitle}({_result.wSuiteRoom1Qty})");
                     }
 
-                    this.RespRoomAmt = string.Join("，", _amt);
+                    if (_result.wSuiteRoom2Qty > 0) {
+                        _qty.Add($"{Lang.txtSuiteRoomTitle}2({_result.wSuiteRoom2Qty})");
+                    }
+
+                    if (_result.wSuiteRoom3Qty > 0) {
+                        _qty.Add($"{Lang.txtSuiteRoomTitle}3({_result.wSuiteRoom3Qty})");
+                    }
+
+                    this.RespRoomQty = string.Join("，", _qty);
                 } else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }

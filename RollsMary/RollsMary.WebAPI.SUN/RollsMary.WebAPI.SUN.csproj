@@ -167,6 +167,7 @@
     <None Include="DataContext\SUN_SUNERP.dbml.layout">
       <DependentUpon>SUN_SUNERP.dbml</DependentUpon>
     </None>
+    <Content Include="ExcelTemplate\RptMDWinLossFormV5.xlsx" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -286,6 +287,7 @@
     <Compile Include="Models\RequestModels\SUN_GetPenaltySummaryRt.cs" />
     <Compile Include="Models\RequestModels\SUN_GetSubAgentLevelInfoRt.cs" />
     <Compile Include="Models\RequestModels\SUN_ReportMarkerRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_SetBindingSunAppTelRt.cs" />
     <Compile Include="Models\RequestModels\SUN_ShareRollingRankRt.cs" />
     <Compile Include="Models\RequestModels\V2\GetAgentProfileCallPeriodRt.cs" />
     <Compile Include="Models\RequestModels\V2\GetAgentProfileCustCreditListRt.cs" />

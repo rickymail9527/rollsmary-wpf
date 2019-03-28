@@ -52,6 +52,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             if (pDateOptType.Equals(DateOptType.ID.ToString())) {
                 pFIntDate = pFDate.GetValueOrDefault(DateTime.MinValue);

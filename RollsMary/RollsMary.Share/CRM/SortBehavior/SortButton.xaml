@@ -1,6 +1,7 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:local="clr-namespace:RollsMary.Share.Behavior">
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:RollsMary.Share.Behavior">
     <Style x:Key="{x:Type local:SortButton}" TargetType="{x:Type local:SortButton}">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="Black" />
@@ -14,16 +15,17 @@
                 <ControlTemplate TargetType="{x:Type local:SortButton}">
                     <Border Background="{TemplateBinding Background}">
                         <DockPanel
-                            Height="16" LastChildFill="False"
+                            Height="16"
                             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                            LastChildFill="False">
                             <Path
-                                DockPanel.Dock="Top"
                                 Data="M5,0 L0,7 10,7Z"
+                                DockPanel.Dock="Top"
                                 Fill="{TemplateBinding Foreground}" />
                             <Path
-                                DockPanel.Dock="Bottom"
                                 Data="M0,0 L10,0 5,7Z"
+                                DockPanel.Dock="Bottom"
                                 Fill="{TemplateBinding Foreground}" />
                         </DockPanel>
                     </Border>

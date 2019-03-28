@@ -312,6 +312,9 @@ namespace CRM.Share.ViewModel {
                     case "epurchase":
                         refItem = await this.LoadRelatedPurchase(log.wRelatedRid.Value);
                         break;
+                    case "estocksales":
+                        refItem = await this.LoadRelatedStockSales(log.wRelatedRid.Value);
+                        break;
                     default:
                         break;
                 }
@@ -431,6 +434,27 @@ namespace CRM.Share.ViewModel {
             return null;
         }
 
+        private async Task<TaskSheetRelatedModel> LoadRelatedStockSales(long pStockSalesRid) {
+            var _rt = new GetStockSalesRefNoForShareRt {
+                pStockSalesRid = pStockSalesRid,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            var _rp = await Task.Run(() => __repository.GetStockSalesRefNoForShare(_rt));
+            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
+                var item = _rp.wLst.FirstOrDefault();
+                return new TaskSheetRelatedModel {
+                    RefRowId = item.wStockSalesRid,
+                    RefNo = item.wRefNo,
+                    RefType = "estocksales"
+                };
+            } else {
+                ShowMessage(DialogType.Error, _rp.msg);
+            }
+
+            return null;
+        }
+
         private void TryShowRelatedView(long refRowId, string refNo, string refType) {
             switch (refType?.ToLower()) {
                 //其他消費 RefNo like 'D%'
@@ -504,6 +528,10 @@ namespace CRM.Share.ViewModel {
                 //採購
                 case "epurchase":
                     this.TryShowRelatedView("CRM.Inventory.dll", "CRM.Inventory.View.PurchaseDtlView", refRowId);
+                    break;
+                //銷售
+                case "estocksales":
+                    this.TryShowRelatedView("CRM.Inventory.dll", "CRM.Inventory.View.StockSalesDtlView", refRowId);
                     break;
                 default:
                     break;
@@ -614,7 +642,7 @@ namespace CRM.Share.ViewModel {
                         TaskSheetResult.wTaskSheetStatus = "P";
                         TaskSheetResult.wRelatedRid = ParamIn.bRowID;
                         TaskSheetResult.wRelatedType = ((TaskSheetModel)ParamIn).pRelatedType;
-                        if (new[] { "eBooking", "ePurchase" }.Contains(TaskSheetResult.wRelatedType)) {
+                        if (new[] { "eBooking", "ePurchase", "eStockSales" }.Contains(TaskSheetResult.wRelatedType)) {
                             UcAgentVM.wAgentCodeIn = ((TaskSheetModel)ParamIn).pRelateAgentCodeIn;
                         } else {
                             UcAgentVM.wAgentCodeIn = string.Empty;

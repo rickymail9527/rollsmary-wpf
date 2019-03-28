@@ -28519,4 +28519,7 @@
   <data name="typeMDPERIODFOLLOW_Core" xml:space="preserve">
     <value>MD period follow management</value>
   </data>
+  <data name="typeRREMITTANCETRANLISTREPORT_Report" xml:space="preserve">
+    <value>Remittance Tran List Report</value>
+  </data>
 </root>

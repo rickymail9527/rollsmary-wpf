@@ -406,7 +406,7 @@
                 AllowDrop="True"
                 ContextMenu="{StaticResource DeletePhotoMenu}"
                 FontSize="14"
-                Text="{Binding InputMessage, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                Text="{Binding InputMessage, Mode=TwoWay}"
                 TextWrapping="Wrap"
                 VerticalScrollBarVisibility="Auto">
 

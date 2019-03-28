@@ -268,24 +268,31 @@ namespace CRM.Master.ViewModel {
                     HotelRoomPricingResult.wMonBreakfastPrice = _hotelRoomPricingResult.wMonBreakfastPrice;
                     HotelRoomPricingResult.wMonRoomCost = _hotelRoomPricingResult.wMonRoomCost;
                     HotelRoomPricingResult.wMonRoomPrice = _hotelRoomPricingResult.wMonRoomPrice;
+                    HotelRoomPricingResult.wMonExtraBedPrice = _hotelRoomPricingResult.wMonExtraBedPrice;
                     HotelRoomPricingResult.wTueBreakfastPrice = _hotelRoomPricingResult.wTueBreakfastPrice;
                     HotelRoomPricingResult.wTueRoomCost = _hotelRoomPricingResult.wTueRoomCost;
                     HotelRoomPricingResult.wTueRoomPrice = _hotelRoomPricingResult.wTueRoomPrice;
+                    HotelRoomPricingResult.wTueExtraBedPrice = _hotelRoomPricingResult.wTueExtraBedPrice;
                     HotelRoomPricingResult.wWedBreakfastPrice = _hotelRoomPricingResult.wWedBreakfastPrice;
                     HotelRoomPricingResult.wWedRoomCost = _hotelRoomPricingResult.wWedRoomCost;
                     HotelRoomPricingResult.wWedRoomPrice = _hotelRoomPricingResult.wWedRoomPrice;
+                    HotelRoomPricingResult.wWedExtraBedPrice = _hotelRoomPricingResult.wWedExtraBedPrice;
                     HotelRoomPricingResult.wThuBreakfastPrice = _hotelRoomPricingResult.wThuBreakfastPrice;
                     HotelRoomPricingResult.wThuRoomCost = _hotelRoomPricingResult.wThuRoomCost;
                     HotelRoomPricingResult.wThuRoomPrice = _hotelRoomPricingResult.wThuRoomPrice;
+                    HotelRoomPricingResult.wThuExtraBedPrice = _hotelRoomPricingResult.wThuExtraBedPrice;
                     HotelRoomPricingResult.wFriBreakfastPrice = _hotelRoomPricingResult.wFriBreakfastPrice;
                     HotelRoomPricingResult.wFriRoomCost = _hotelRoomPricingResult.wFriRoomCost;
                     HotelRoomPricingResult.wFriRoomPrice = _hotelRoomPricingResult.wFriRoomPrice;
+                    HotelRoomPricingResult.wFriExtraBedPrice = _hotelRoomPricingResult.wFriExtraBedPrice;
                     HotelRoomPricingResult.wSatBreakfastPrice = _hotelRoomPricingResult.wSatBreakfastPrice;
                     HotelRoomPricingResult.wSatRoomCost = _hotelRoomPricingResult.wSatRoomCost;
                     HotelRoomPricingResult.wSatRoomPrice = _hotelRoomPricingResult.wSatRoomPrice;
+                    HotelRoomPricingResult.wSatExtraBedPrice = _hotelRoomPricingResult.wSatExtraBedPrice;
                     HotelRoomPricingResult.wSunBreakfastPrice = _hotelRoomPricingResult.wSunBreakfastPrice;
                     HotelRoomPricingResult.wSunRoomCost = _hotelRoomPricingResult.wSunRoomCost;
                     HotelRoomPricingResult.wSunRoomPrice = _hotelRoomPricingResult.wSunRoomPrice;
+                    HotelRoomPricingResult.wSunExtraBedPrice = _hotelRoomPricingResult.wSunExtraBedPrice;
                     HotelRoomPricingResult.wHotelName = _hotelRoomPricingResult.wHotelName;
                     HotelRoomPricingResult.wRecordCount = _hotelRoomPricingResult.wRecordCount;
                     HotelRoomPricingResult.wSeqNo = _hotelRoomPricingResult.wSeqNo;
@@ -445,24 +452,31 @@ namespace CRM.Master.ViewModel {
                          wMonBreakfastPrice = HotelRoomPricingResult.wMonBreakfastPrice,
                          wMonRoomCost = HotelRoomPricingResult.wMonRoomCost,
                          wMonRoomPrice = HotelRoomPricingResult.wMonRoomPrice,
+                         wMonExtraBedPrice = HotelRoomPricingResult.wMonExtraBedPrice,
                          wTueBreakfastPrice = HotelRoomPricingResult.wTueBreakfastPrice,
                          wTueRoomCost = HotelRoomPricingResult.wTueRoomCost,
                          wTueRoomPrice = HotelRoomPricingResult.wTueRoomPrice,
+                         wTueExtraBedPrice = HotelRoomPricingResult.wTueExtraBedPrice,
                          wWedBreakfastPrice = HotelRoomPricingResult.wWedBreakfastPrice,
                          wWedRoomCost = HotelRoomPricingResult.wWedRoomCost,
                          wWedRoomPrice = HotelRoomPricingResult.wWedRoomPrice,
+                         wWedExtraBedPrice = HotelRoomPricingResult.wWedExtraBedPrice,
                          wThuBreakfastPrice = HotelRoomPricingResult.wThuBreakfastPrice,
                          wThuRoomCost = HotelRoomPricingResult.wThuRoomCost,
                          wThuRoomPrice = HotelRoomPricingResult.wThuRoomPrice,
+                         wThuExtraBedPrice = HotelRoomPricingResult.wThuExtraBedPrice,
                          wFriBreakfastPrice = HotelRoomPricingResult.wFriBreakfastPrice,
                          wFriRoomCost = HotelRoomPricingResult.wFriRoomCost,
                          wFriRoomPrice = HotelRoomPricingResult.wFriRoomPrice,
+                         wFriExtraBedPrice = HotelRoomPricingResult.wFriExtraBedPrice,
                          wSatBreakfastPrice = HotelRoomPricingResult.wSatBreakfastPrice,
                          wSatRoomCost = HotelRoomPricingResult.wSatRoomCost,
                          wSatRoomPrice = HotelRoomPricingResult.wSatRoomPrice,
+                         wSatExtraBedPrice = HotelRoomPricingResult.wSatExtraBedPrice,
                          wSunBreakfastPrice = HotelRoomPricingResult.wSunBreakfastPrice,
                          wSunRoomCost = HotelRoomPricingResult.wSunRoomCost,
                          wSunRoomPrice = HotelRoomPricingResult.wSunRoomPrice,
+                         wSunExtraBedPrice = HotelRoomPricingResult.wSunExtraBedPrice,
                          wSeqNo = HotelRoomPricingResult.wSeqNo,
                          wUpdBy = base.UpdateUserRid ?? 0,
                          wUpdDt = DateTime.Now,
@@ -588,6 +602,20 @@ namespace CRM.Master.ViewModel {
             else if (HotelRoomPricingResult.wSunRoomCost != _oldHotelRoomPricingResult.wSunRoomCost)
                 return true;
             else if (HotelRoomPricingResult.wSunRoomPrice != _oldHotelRoomPricingResult.wSunRoomPrice)
+                return true;
+            else if (HotelRoomPricingResult.wMonExtraBedPrice != _oldHotelRoomPricingResult.wMonExtraBedPrice)
+                return true;
+            else if (HotelRoomPricingResult.wTueExtraBedPrice != _oldHotelRoomPricingResult.wTueExtraBedPrice)
+                return true;
+            else if (HotelRoomPricingResult.wWedExtraBedPrice != _oldHotelRoomPricingResult.wWedExtraBedPrice)
+                return true;
+            else if (HotelRoomPricingResult.wThuExtraBedPrice != _oldHotelRoomPricingResult.wThuExtraBedPrice)
+                return true;
+            else if (HotelRoomPricingResult.wFriExtraBedPrice != _oldHotelRoomPricingResult.wFriExtraBedPrice)
+                return true;
+            else if (HotelRoomPricingResult.wSatExtraBedPrice != _oldHotelRoomPricingResult.wSatExtraBedPrice)
+                return true;
+            else if (HotelRoomPricingResult.wSunExtraBedPrice != _oldHotelRoomPricingResult.wSunExtraBedPrice)
                 return true;
 
             return false;

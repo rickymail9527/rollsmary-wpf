@@ -303,6 +303,30 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentreChipI")]
+        SetRollingCentreChipIRp SetRollingCentreChipI(SetRollingCentreChipIRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentreChipI_Withdraw")]
+        SetRollingCentreChipI_WithdrawRp SetRollingCentreChipI_Withdraw(SetRollingCentreChipI_WithdrawRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentreExchange")]
+        SetRollingCentreExchangeRp SetRollingCentreExchange(SetRollingCentreExchangeRt pRt);
+
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingV2")]
+        SetRollingBatchRp SetRollingV2(SetRollingBatchRt pRt);
+
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetCounterRolling")]
         SetCounterRollingRp SetCounterRolling(SetCounterRollingRt pRt);
 
@@ -356,5 +380,137 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentIsCreateQualified")]
         GetAgentIsCreateQualifiedRp GetAgentIsCreateQualified(GetAgentIsCreateQualifiedRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCenterLst")]
+        GetRollingCenterLstRp GetRollingCenterLst(GetRollingCenterLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCenterDetailsLst")]
+        GetRollingCenterDetailsLstRp GetRollingCenterDetailsLst(GetRollingCenterDetailsLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCenterSourceHistory")]
+        GetRollingCenterSourceHistoryRp GetRollingCenterSourceHistory(GetRollingCenterSourceHistoryRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCenterSourceHistory_RollingCard")]
+        GetRollingCenterSourceHistory_RollingCardRp GetRollingCenterSourceHistory_RollingCard(GetRollingCenterSourceHistoryRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCentreAgentIOU")]
+        GetRollingCentreAgentIOURp GetRollingCentreAgentIOU(GetRollingCentreAgentIOURt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCentreInfo")]
+        GetRollingCentreInfoRp GetRollingCentreInfo(GetRollingCentreInfoRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingBatchGuidByTranNo")]
+        GetRollingBatchGuidByTranNoRp GetRollingBatchGuidByTranNo(GetRollingBatchGuidByTranNoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCenterSourceHistoryICR_RollingCard")]
+        GetRollingCenterSourceHistoryICR_RollingCardRp GetRollingCenterSourceHistoryICR_RollingCard(GetRollingCenterSourceHistoryICR_RollingCardRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIOUOutstandingByAgent")]
+        GetIOUOutstandingByAgentRp GetIOUOutstandingByAgent(GetIOUOutstandingByAgentRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCardCodeV2")]
+        GetCardCodeV2Rp GetCardCodeV2(GetCardCodeV2Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCounterRollingPrincipalDtlForRollingCentre")]
+        GetCounterRollingPrincipalDtlForRollingCentreRp GetCounterRollingPrincipalDtlForRollingCentre(GetCounterRollingPrincipalDtlForRollingCentreRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPitRequestList")]
+        GetPitRequestListRp GetPitRequestList(GetPitRequestListRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetPitRequestCageAction")]
+        string SetPitRequestCageAction(SetPitRequestCageActionRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentreRtnLastMthRolling")]
+        SetRollingCentreRtnLastMthRollingRp SetRollingCentreRtnLastMthRolling(SetRollingCentreRtnLastMthRollingRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCentreExchangeLog")]
+        GetRollingCentreExchangeLogRp GetRollingCentreExchangeLog(GetRollingCentreExchangeLogRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCentreExchangeCurr")]
+        GetRollingCentreExchangeCurrRp GetRollingCentreExchangeCurr(GetRollingCentreInfoRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentreRtnCurr")]
+        SetRollingCentreRtnCurrRp SetRollingCentreRtnCurr(SetRollingCentreRtnCurrRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPitRequestDtl")]
+        GetPitRequestDtlRp GetPitRequestDtl(GetPitRequestDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCentreSpecialRatioCheck")]
+        GetRollingCentreSpecialRatioCheckRp GetRollingCentreSpecialRatioCheck(GetRollingCentreSpecialRatioCheckRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCentreRatio")]
+        GetRollingCentreRatioRp GetRollingCentreRatio(GetRollingCentreInfoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCentreInOut")]
+        GetRollingCentreInOutRp GetRollingCentreInOut(GetRollingCentreInOutRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentreInOut")]
+        SetRollingCentreInOutRp SetRollingCentreInOut(SetRollingCentreInOutRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranDtl_ByGuid")]
+        GetRollTranDtl_ByGuidRp GetRollTranDtl_ByGuid(GetRollTranDtl_ByGuidRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCentrePreCheckOut")]
+        GetRollingCentrePreCheckOutRp GetRollingCentrePreCheckOut(GetRollingCentrePreCheckOutRt pRt);
+
+        #region SUNERP
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentProfileAppsSetting")]
+        GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt);
+        #endregion
     }
 }

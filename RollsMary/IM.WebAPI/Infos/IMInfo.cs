@@ -68,6 +68,27 @@ namespace IM.Data.Infos {
 
         }
 
+        public int GetUnreadMessageCount_User(GetUnreadMessageCountRt pRt, ref string pMsg) {
+            int _rtn;
+            try {
+                using (IM_ServerDataContext _dc = new IM_ServerDataContext()) {
+                    //_dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    var readMsgIDs = _dc.ofUserReadMessages.Where(x => x.userID == pRt.pUserRid && x.requestRID == pRt.pRequestRid).Select(x => x.messageID).Distinct();
+                    var totalMsgCount = _dc.ofMessageArchives.Where(x => x.toJID == pRt.pRoomId
+                                            && !readMsgIDs.Contains(x.messageID ?? 0)
+                                            && x.fromJID != null && x.fromJID.Substring(0, x.fromJID.IndexOf('@')) != pRt.pUserId).Count();
+                    _rtn = totalMsgCount;
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("GetUnreadMessageCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
         public void SetUserReadMessageByRoomId(SetUserReadMessageByRoomIdRt pRt, ref string pMsg) {
             try {
                 using (IM_ServerDataContext _dc = new IM_ServerDataContext()) {

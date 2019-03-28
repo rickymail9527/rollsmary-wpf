@@ -573,7 +573,7 @@ namespace CRM.Booking.ViewModel {
 
             if (ParamIn.bActionType == ActionType.INSERT) {
                 IsBookingEnable = true;
-                BookingTravelPkgResult.wBookingStatus = "P";
+                BookingTravelPkgResult.wBookingStatus = string.Empty;
                 wStartDate = DateTime.Now.Date;
                 wEndDate = DateTime.Now.Date;
                 UcStrCounterAndAccountVM.IsUser = true;
@@ -598,7 +598,6 @@ namespace CRM.Booking.ViewModel {
                 }
             } else if (ParamIn.bActionType == ActionType.COPY) {
                 IsBookingEnable = true;
-                BookingTravelPkgResult.wBookingStatus = "P";
                 BookingResult = new GetBookingResult();
                 var _copyActionBookingTravelPkgResult = (ParamIn.bData as ActionBookingTravelPkgRt);
                 if (_copyActionBookingTravelPkgResult != null) {
@@ -607,6 +606,10 @@ namespace CRM.Booking.ViewModel {
                     //Load 预订资料
                     UpdateBookingTravelPkgByCopy(_copyActionBookingTravelPkgResult.pBookingTravelPkgResult);
                 }
+
+                // Copy時不能有狀態，否則確認消費Button就會看得見（必須要保證保存一次之後才能確認）
+                BookingTravelPkgResult.wBookingStatus = string.Empty;
+
                 ParamIn.bActionType = ActionType.INSERT;
             }
 
@@ -3552,7 +3555,7 @@ namespace CRM.Booking.ViewModel {
 
             Set_CommandEnable(CommandLst.DelCommand, this.CanDelete && new[] { "P", "A", "I" }.Contains(pBookingStatus));
 
-            if (pBookingStatus == null) {
+            if (string.IsNullOrWhiteSpace(pBookingStatus)) {
                 IsReceiptShow = true;
                 return;
             }

@@ -97,6 +97,4 @@ DBConfigForAll.config
 DBConfigForAllUAT.config
 DBConfigForAllLive.config
 
-RollsMary/RollsMary.Wcf/requestLogs
-RollsMary/RollsMary.WebAPI.SUN/requestLogs
-
+**/requestLogs

@@ -15,6 +15,8 @@ namespace RollsMary.Share.IM.Service {
 
         int GetUnreadMessageCount(GetUnreadMessageCountRt pRt);
 
+        int GetUnreadMessageCount_User(GetUnreadMessageCountRt pRt);
+
         List<string> GetUserRoom(GetUserRoomRt pRt);
 
         //bool EditMessage(EditMessageRt pRt);

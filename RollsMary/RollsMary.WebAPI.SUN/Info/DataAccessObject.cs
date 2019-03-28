@@ -623,7 +623,7 @@ namespace RollsMary.WebAPI.SUN.Info {
 
                     using (SUN_SUNERPDataContext _dc = new SUN_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        _dc.SUN_SetAgentProfileCustCredit(pRt.AgentCodeIn, pRt.LocationGrp, pRt.CustomerRID, pRt.CustCreditAmount, pRt.ExpiryDate, 0, ref _errCode, ref _errMsg);
+                        _dc.SUN_SetAgentProfileCustCredit(pRt.AgentCodeIn, pRt.LocationGrp, pRt.CustomerRID, pRt.CustCreditAmount, pRt.ExpiryDate, pRt.IsDelete, 0, ref _errCode, ref _errMsg);
                     }
                     _rp.code = (_errCode ?? 0).ToString();
                     _rp.msg = _errMsg;

@@ -1,11 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Linq;
-using GemBox.Spreadsheet;
+﻿using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Linq;
 
 namespace RollsMary.Data.Infos.Report {
     public class ExRptCalAgentType : BaseExcelReport, IExcelReport {
@@ -31,6 +31,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pCageCodeIn"] is string) pCageCodeIn = __valCollect["pCageCodeIn"].ToString();
             if (__valCollect["pNumOfMonth"] is string && !string.IsNullOrEmpty(__valCollect["pNumOfMonth"])) int.TryParse(__valCollect["pNumOfMonth"].ToString(), out pNumOfMonth);
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptReCalAgentTypeTemp.xlsx"; // Server.MapPath("~/ExcelTemplate/RptReCalAgentTypeTemp.xlsx");
 
@@ -72,7 +73,7 @@ namespace RollsMary.Data.Infos.Report {
                 AddLangDict("txtAgentTimes", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAgentTimes", Lang.txtAgentTimes));             // A進場(次數)
                 AddLangDict("txtPlayerTimes", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPlayerTimes", Lang.txtPlayerTimes));             // P進場(次數)
 
-                List<GetRptCalAgentTypeResult> _lstMain = _info.GetRptCalAgentType(pAgentCodeIn, pYearMth.Substring(0, 4), pYearMth.Substring(4, 2), pNumOfMonth);
+                List<GetRptCalAgentTypeResult> _lstMain = _info.GetRptCalAgentType(pAgentCodeIn, pYearMth.Substring(0, 4), pYearMth.Substring(4, 2), pNumOfMonth, pIncludeInactiveAccount);
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];

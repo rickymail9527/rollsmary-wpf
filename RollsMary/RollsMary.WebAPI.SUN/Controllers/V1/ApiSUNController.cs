@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
 using RollsMary.Data.Infos.WebApi;
 using RollsMary.Share;
 using RollsMary.Share.Global;
@@ -20,6 +21,7 @@ using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
 using System.Web.Http.Results;
+using System.Xml.Linq;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiSUNController : ApiController {
@@ -1353,7 +1355,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         agent_cn_name = _m.wCName,
                         agent_en_name = _m.wEName,
                         sex = _m.wSex.ToString(),
-                        account_type_name = AgentAccountTypeLst.Options_All.Where(w => w.Key == _m.wAccountType).Select(s => s.Title).FirstOrDefault() ?? "",
+                        account_type_name = _m.wAccountTypeName,//AgentAccountTypeLst.Options_All.Where(w => w.Key == _m.wAccountType).Select(s => s.Title).FirstOrDefault() ?? "",
                         nationality = _m.wNationality,
                         birth_date = _m.wBirthDate,
                         id_card_no = _m.wIDNo,
@@ -1361,8 +1363,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         // R#24861 一熊戶口同步  取得tel和telCode  From  dbo.eUsrSMSTel eust WHERE eust.wSMSGrp IN('TEL_GRP_OTHERS', 'TEL_GRP_TEL')
                         tel_code = Share.Global.Func.GetStringRemoveLastStr(_m.wDialCode, ",") ?? "", //去掉Tel_cole后面的","號
                         tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? "",    //去掉Tel后面的","號
+                        bindingSunApp = Share.Global.Func.GetStringRemoveLastStr(_m.wSunBinding, ",") ?? "",
                         sms_language = Share.Global.Func.CountryCodeToLangCode(_m.wWrittenLang),
-                        status = _m.wStatus.ToString()
+                        status = _m.wStatus.ToString(),
+                        location = _m.wLocation,
+                        company_no = _m.wCompNo ?? 0,
+                        company_name = _m.wCompCName,
+                        agent_tiers = _m.wAgentTiers,
+                        is_activate_poker = _m.wIsActivatePoker ?? 'N'
 
                     }).ToList();
 
@@ -2654,6 +2662,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.sms_no = _result.wTelSMS;
                         _rtn.sms_no_rolling = _result.wTelSMS_Roll;
                         _rtn.id_no = _result.wIDNo;
+                        _rtn.agent_tiers = _result.wAgentTiers;
 
                     }
                     _rtn.wSuccess = true;
@@ -4108,22 +4117,24 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //11.1   SetBindingSunAppTel (Apps後台解綁 / 綁定電話同步到系統)
         [HttpPost]
-        public RequestRtn SetBindingSunAppTel(string agent_codein, string binding_tel) {
+        public RequestRtn SetBindingSunAppTel(string pData/*string agent_codein, List<string> Lst*/) {
             RequestRtn _rtn = new RequestRtn();
             bool _isValid = true;
             try {
-
+                SUN_SetBindingSunAppTelRt _rp = JsonConvert.DeserializeObject<SUN_SetBindingSunAppTelRt>(pData);
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(_rp.agent_codein)) {
                     _rtn.wSuccess = false;
                     _rtn.wMsg += "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
                 if (_isValid) {
-                    binding_tel = binding_tel.Replace(" ", "");
+                    string _pXMLTelStr = Transform.ToXML<SUN_SunAppTelModel>(_rp.Lst).InnerXml;
+                    XElement pXML = null;
+                    pXML = XElement.Parse(_pXMLTelStr);
 
-                    List<SUN_SetBindingSunAppTelResult> _resultLst = _dc.SUN_SetBindingSunAppTel(agent_codein, binding_tel, ref __errNo, ref __errMsg).ToList();
+                    List<SUN_SetBindingSunAppTelResult> _resultLst = _dc.SUN_SetBindingSunAppTel(_rp.agent_codein, pXML, ref __errNo, ref __errMsg).ToList();
 
 
                     if (_resultLst == null) {

@@ -27,9 +27,9 @@ namespace RollsMary.Share.IM.ViewModel {
         private string __assemblyName;
         private XMPPChatService __xmpp;
         public WeChatWindowViewModel() {
-            GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<string>(this, "WeChat_Title", false, (req) => {
-                __requestNo = req;
-                Title = string.Format("{0} - 訂房對話", __requestNo);
+            GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<Tuple<string, string>>(this, "WeChat_Title", false, (req) => {
+                __requestNo = req.Item1;
+                Title = req.Item2;
             });
 
 
@@ -218,9 +218,19 @@ namespace RollsMary.Share.IM.ViewModel {
             //IsReconnectVisible = Visibility.Collapsed;
         }
 
-        public void SendMessage(string message) {
+        public async void SendMessage(string message) {
             if (__xmpp.IsSessionConflict) {
-                MessageBox.Show(Lang.msgSessionConflict);
+                MessageBoxResult messageBoxResult = MessageBox.Show(Lang.msgSessionConflict, "", System.Windows.MessageBoxButton.YesNo);
+                if (messageBoxResult == MessageBoxResult.Yes) {
+                    __xmpp.ExitRoom(XMPPHelper.RoomId_Prefix + __requestNo);
+                    var result = await XMPPChatService.GetSingleton().Login(LoginInfo.wUserId, XMPPHelper.LoginKey);
+                    if (result) {
+                        Reconnect();
+                        __xmpp.ResetSessionConflict();
+                    } else {
+                        MessageBox.Show(Lang.msgReconnectFailure);
+                    }
+                }
                 return;
             }
             if (Photo != null) {

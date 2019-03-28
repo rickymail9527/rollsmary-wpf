@@ -91,6 +91,20 @@ namespace RollsMary.SignalR_PitPad.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
 			return ((ISingleResult<GetQueryNotification_PitPadResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSysTableValue_ByItemCode")]
+		public ISingleResult<GetSysTableValue_ByItemCodeResult> GetSysTableValue_ByItemCode([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pItemCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pItemCode);
+			return ((ISingleResult<GetSysTableValue_ByItemCodeResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCompanyList_Pit")]
+		public ISingleResult<GetCompanyList_PitResult> GetCompanyList_Pit()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<GetCompanyList_PitResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetSysTable_ByItemCodeResult
@@ -176,204 +190,508 @@ namespace RollsMary.SignalR_PitPad.DataContext
 	public partial class GetQueryNotification_PitPadResult
 	{
 		
-		private string _wDBName;
+		private string _DBName;
 		
-		private string _wTableName;
+		private string _TableName;
 		
-		private char _wStatus;
+		private char _RecStatus;
 		
-		private string _wType;
+		private string _RecType;
 		
-		private string _wQueryName;
+		private string _QueryName;
 		
-		private string _wObserveCmd;
+		private string _ObserveCmd;
 		
-		private string _wAnalyseCmd;
+		private string _AnalyseCmd;
 		
-		private System.Nullable<System.DateTime> _wLastestUpdateTime;
+		private System.Nullable<System.DateTime> _LastestUpdateTime;
 		
-		private System.Nullable<long> _wLastRowID;
+		private System.Nullable<long> _LastRowID;
 		
-		private string _wNoticeID;
+		private string _NoticeID;
 		
-		private string _wExtraCondition;
+		private string _ExtraCondition;
 		
 		public GetQueryNotification_PitPadResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDBName", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
-		public string wDBName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DBName", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string DBName
 		{
 			get
 			{
-				return this._wDBName;
+				return this._DBName;
 			}
 			set
 			{
-				if ((this._wDBName != value))
+				if ((this._DBName != value))
 				{
-					this._wDBName = value;
+					this._DBName = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableName", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
-		public string wTableName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TableName", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string TableName
 		{
 			get
 			{
-				return this._wTableName;
+				return this._TableName;
 			}
 			set
 			{
-				if ((this._wTableName != value))
+				if ((this._TableName != value))
 				{
-					this._wTableName = value;
+					this._TableName = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
-		public char wStatus
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
+		public char RecStatus
 		{
 			get
 			{
-				return this._wStatus;
+				return this._RecStatus;
 			}
 			set
 			{
-				if ((this._wStatus != value))
+				if ((this._RecStatus != value))
 				{
-					this._wStatus = value;
+					this._RecStatus = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
-		public string wType
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string RecType
 		{
 			get
 			{
-				return this._wType;
+				return this._RecType;
 			}
 			set
 			{
-				if ((this._wType != value))
+				if ((this._RecType != value))
 				{
-					this._wType = value;
+					this._RecType = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQueryName", DbType="VarChar(100) NOT NULL", CanBeNull=false)]
-		public string wQueryName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_QueryName", DbType="VarChar(100) NOT NULL", CanBeNull=false)]
+		public string QueryName
 		{
 			get
 			{
-				return this._wQueryName;
+				return this._QueryName;
 			}
 			set
 			{
-				if ((this._wQueryName != value))
+				if ((this._QueryName != value))
 				{
-					this._wQueryName = value;
+					this._QueryName = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wObserveCmd", DbType="VarChar(1000) NOT NULL", CanBeNull=false)]
-		public string wObserveCmd
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ObserveCmd", DbType="VarChar(1000) NOT NULL", CanBeNull=false)]
+		public string ObserveCmd
 		{
 			get
 			{
-				return this._wObserveCmd;
+				return this._ObserveCmd;
 			}
 			set
 			{
-				if ((this._wObserveCmd != value))
+				if ((this._ObserveCmd != value))
 				{
-					this._wObserveCmd = value;
+					this._ObserveCmd = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAnalyseCmd", DbType="VarChar(1000) NOT NULL", CanBeNull=false)]
-		public string wAnalyseCmd
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AnalyseCmd", DbType="VarChar(1000) NOT NULL", CanBeNull=false)]
+		public string AnalyseCmd
 		{
 			get
 			{
-				return this._wAnalyseCmd;
+				return this._AnalyseCmd;
 			}
 			set
 			{
-				if ((this._wAnalyseCmd != value))
+				if ((this._AnalyseCmd != value))
 				{
-					this._wAnalyseCmd = value;
+					this._AnalyseCmd = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastestUpdateTime", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wLastestUpdateTime
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LastestUpdateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> LastestUpdateTime
 		{
 			get
 			{
-				return this._wLastestUpdateTime;
+				return this._LastestUpdateTime;
 			}
 			set
 			{
-				if ((this._wLastestUpdateTime != value))
+				if ((this._LastestUpdateTime != value))
 				{
-					this._wLastestUpdateTime = value;
+					this._LastestUpdateTime = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastRowID", DbType="BigInt")]
-		public System.Nullable<long> wLastRowID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LastRowID", DbType="BigInt")]
+		public System.Nullable<long> LastRowID
 		{
 			get
 			{
-				return this._wLastRowID;
+				return this._LastRowID;
 			}
 			set
 			{
-				if ((this._wLastRowID != value))
+				if ((this._LastRowID != value))
 				{
-					this._wLastRowID = value;
+					this._LastRowID = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNoticeID", DbType="VarChar(100) NOT NULL", CanBeNull=false)]
-		public string wNoticeID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NoticeID", DbType="VarChar(100) NOT NULL", CanBeNull=false)]
+		public string NoticeID
 		{
 			get
 			{
-				return this._wNoticeID;
+				return this._NoticeID;
 			}
 			set
 			{
-				if ((this._wNoticeID != value))
+				if ((this._NoticeID != value))
 				{
-					this._wNoticeID = value;
+					this._NoticeID = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExtraCondition", DbType="VarChar(100)")]
-		public string wExtraCondition
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ExtraCondition", DbType="VarChar(100)")]
+		public string ExtraCondition
 		{
 			get
 			{
-				return this._wExtraCondition;
+				return this._ExtraCondition;
 			}
 			set
 			{
-				if ((this._wExtraCondition != value))
+				if ((this._ExtraCondition != value))
 				{
-					this._wExtraCondition = value;
+					this._ExtraCondition = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSysTableValue_ByItemCodeResult
+	{
+		
+		private long _RowID;
+		
+		private string _ItemCode;
+		
+		private string _ItemDesc;
+		
+		private string _ItemValue;
+		
+		public GetSysTableValue_ByItemCodeResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ItemCode", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string ItemCode
+		{
+			get
+			{
+				return this._ItemCode;
+			}
+			set
+			{
+				if ((this._ItemCode != value))
+				{
+					this._ItemCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ItemDesc", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
+		public string ItemDesc
+		{
+			get
+			{
+				return this._ItemDesc;
+			}
+			set
+			{
+				if ((this._ItemDesc != value))
+				{
+					this._ItemDesc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ItemValue", DbType="NVarChar(4000) NOT NULL", CanBeNull=false)]
+		public string ItemValue
+		{
+			get
+			{
+				return this._ItemValue;
+			}
+			set
+			{
+				if ((this._ItemValue != value))
+				{
+					this._ItemValue = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCompanyList_PitResult
+	{
+		
+		private long _RowID;
+		
+		private int _wCompNo;
+		
+		private string _wCName;
+		
+		private string _wEName;
+		
+		private string _wCageCodeIn;
+		
+		private string _wCageCName;
+		
+		private string _wShortName;
+		
+		private int _wSortSeq;
+		
+		private string _wCurrCode;
+		
+		private string _wLocation;
+		
+		private string _wLocationName;
+		
+		private string _wLocationGrp;
+		
+		public GetCompanyList_PitResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
+		public int wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEName", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
+		public string wEName
+		{
+			get
+			{
+				return this._wEName;
+			}
+			set
+			{
+				if ((this._wEName != value))
+				{
+					this._wEName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wCageCodeIn
+		{
+			get
+			{
+				return this._wCageCodeIn;
+			}
+			set
+			{
+				if ((this._wCageCodeIn != value))
+				{
+					this._wCageCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wCageCName
+		{
+			get
+			{
+				return this._wCageCName;
+			}
+			set
+			{
+				if ((this._wCageCName != value))
+				{
+					this._wCageCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShortName", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
+		public string wShortName
+		{
+			get
+			{
+				return this._wShortName;
+			}
+			set
+			{
+				if ((this._wShortName != value))
+				{
+					this._wShortName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSortSeq", DbType="Int NOT NULL")]
+		public int wSortSeq
+		{
+			get
+			{
+				return this._wSortSeq;
+			}
+			set
+			{
+				if ((this._wSortSeq != value))
+				{
+					this._wSortSeq = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocation", DbType="VarChar(50)")]
+		public string wLocation
+		{
+			get
+			{
+				return this._wLocation;
+			}
+			set
+			{
+				if ((this._wLocation != value))
+				{
+					this._wLocation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationName", DbType="NVarChar(50)")]
+		public string wLocationName
+		{
+			get
+			{
+				return this._wLocationName;
+			}
+			set
+			{
+				if ((this._wLocationName != value))
+				{
+					this._wLocationName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationGrp", DbType="VarChar(15)")]
+		public string wLocationGrp
+		{
+			get
+			{
+				return this._wLocationGrp;
+			}
+			set
+			{
+				if ((this._wLocationGrp != value))
+				{
+					this._wLocationGrp = value;
 				}
 			}
 		}

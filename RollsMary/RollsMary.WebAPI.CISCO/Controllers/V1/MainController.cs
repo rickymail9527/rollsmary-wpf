@@ -531,70 +531,68 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                         _isValid = false;
                     }
                     if (_isValid) {
-
-                        List<SC_GetCallerInfoResult> _resultLst = _dc.SC_GetCallerInfo(model.wDialCode, model.wTel).ToList();
-
                         //data_list
                         List<CallerInfoDataLst> rtnLst = new List<CallerInfoDataLst>();
 
-                        if (_resultLst != null && _resultLst.Count() > 0) {
+                        int? _errCode = 0;
+                        string _errMsg = "";
 
-                            SC_GetCallerInfoResult _result = _resultLst.FirstOrDefault();
-
+                        GetCallerInfo_StaffResultModel _resultStaff = GetCallerStaffInfo(new GetCallerInfo_StaffModel { pNumber = model.wDialCode + model.wTel }, ref _errCode, ref _errMsg).FirstOrDefault();
+                        if (_resultStaff != null) {
                             rtnLst.Add(new CallerInfoDataLst {
 
-                                wType = _result.wType,
-                                wTel = _result.wTel,
-                                wAgentCode = _result.wAgentCode,
-                                wCName = _result.wCName,
-                                wAgent_identity = Share.Global.OptionLst.AgentIdentifyLst.Options.Where(p => p.Key.Equals(_result.wAgent_identity)).Select(x => x.Title).FirstOrDefault().ToString(),
-                                wAgentIdentityRemark = _result.wAgentIdentityRemark,
-                                wStaffCName = "",
-                                wStaffExtNo = "",
-                                wStaffTitle = "",
-                                wStaffDept = "",
-                                wLang = _result.wLang,
-                                wSex = _result.wSex.ToString(),
+                                wType = "staff",
+                                wTel = _resultStaff.Number,
+                                wAgentCode = "",
+                                wCName = "",
+                                wAgent_identity = "",
+                                wAgentIdentityRemark = "",
+                                wStaffCName = _resultStaff.Name,
+                                //wStaffExtNo = _rp.pDialCode,
+                                wStaffTitle = _resultStaff.Title,
+                                wStaffDept = _resultStaff.Department,
+                                wLang = _resultStaff.Language,
+                                wSex = _resultStaff.Gender,
                                 wRecordCount = 1
                             });
 
-                            //result
                             _rtn.GetCallerInfoDataLst = rtnLst;
 
-
                         } else {
-                            int? _errCode = 0;
-                            string _errMsg = "";
+                            List<SC_GetCallerInfoResult> _resultLst = _dc.SC_GetCallerInfo(model.wDialCode, model.wTel).ToList();
 
-                            GetCallerInfo_StaffResultModel _result = GetCallerStaffInfo(new GetCallerInfo_StaffModel { pNumber = model.wDialCode + model.wTel }, ref _errCode, ref _errMsg).FirstOrDefault();
-                            if (_result != null) {
+                            if (_resultLst != null && _resultLst.Count() > 0) {
+
+                                SC_GetCallerInfoResult _result = _resultLst.FirstOrDefault();
+
                                 rtnLst.Add(new CallerInfoDataLst {
 
-                                    wType = "staff",
-                                    wTel = _result.Number,
-                                    wAgentCode = "",
-                                    wCName = "",
-                                    wAgent_identity = "",
-                                    wAgentIdentityRemark = "",
-                                    wStaffCName = _result.Name,
-                                    //wStaffExtNo = _rp.pDialCode,
-                                    wStaffTitle = _result.Title,
-                                    wStaffDept = _result.Department,
-                                    wLang = _result.Language,
-                                    wSex = _result.Gender,
+                                    wType = _result.wType,
+                                    wTel = _result.wTel,
+                                    wAgentCode = _result.wAgentCode,
+                                    wCName = _result.wCName,
+                                    wAgent_identity = Share.Global.OptionLst.AgentIdentifyLst.Options.Where(p => p.Key.Equals(_result.wAgent_identity)).Select(x => x.Title).FirstOrDefault().ToString(),
+                                    wAgentIdentityRemark = _result.wAgentIdentityRemark,
+                                    wStaffCName = "",
+                                    wStaffExtNo = "",
+                                    wStaffTitle = "",
+                                    wStaffDept = "",
+                                    wLang = _result.wLang,
+                                    wSex = _result.wSex.ToString(),
                                     wRecordCount = 1
                                 });
 
+                                //result
                                 _rtn.GetCallerInfoDataLst = rtnLst;
                             }
-                        }
 
-                        if (_rtn.GetCallerInfoDataLst != null) {
-                            _rtn.wCode = "0";
-                            _rtn.wMsg = "Success";
-                        } else {
-                            _rtn.wCode = "51002";
-                            _rtn.wMsg += "No record found";
+                            if (_rtn.GetCallerInfoDataLst != null) {
+                                _rtn.wCode = "0";
+                                _rtn.wMsg = "Success";
+                            } else {
+                                _rtn.wCode = "51002";
+                                _rtn.wMsg += "No record found";
+                            }
                         }
                     }
                 }

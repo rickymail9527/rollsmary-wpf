@@ -598,6 +598,49 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long wUsrID { get; set; }
 
     }
+
+    public class GetAgentMDWinLossV5Rt {
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+        [JsonProperty(PropertyName = "includeSubAgentFlag")]
+        public string wIncludeSubAgentFlag { get; set; }
+
+        [JsonProperty(PropertyName = "profileFlag")]
+        public string wProfileFlag { get; set; }
+
+        [JsonProperty(PropertyName = "requestFlag")]
+        public string wRequestFlag { get; set; }
+
+        [JsonProperty(PropertyName = "pLoyaltyRatingFlag")]
+        public string wpLoyaltyRatingFlag { get; set; }
+
+
+        [JsonProperty(PropertyName = "performanceFlag")]
+        public string wPerformanceFlag { get; set; }
+
+        [JsonProperty(PropertyName = "checkInFlag")]
+        public string wCheckInFlag { get; set; }
+
+        [JsonProperty(PropertyName = "creditFlag")]
+        public string wCreditFlag { get; set; }
+
+        [JsonProperty(PropertyName = "assetsFlag")]
+        public string wAssetsFlag { get; set; }
+
+        [JsonProperty(PropertyName = "expensesFlag")]
+        public string wExpensesFlag { get; set; }
+
+        [JsonProperty(PropertyName = "provideServiceFlag")]
+        public string wProvideServiceFlag { get; set; }
+
+        [JsonProperty(PropertyName = "preferenceFlag")]
+        public string wPreferenceFlag { get; set; }
+
+
+        [JsonProperty(PropertyName = "usrId")]
+        public long wUsrID { get; set; }
+
+    }
     #endregion
 
     #region Response Models
@@ -784,6 +827,10 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wResult { get; set; }
     }
     public class GetAgentMDWinLossV4Rp : SUNMDApiResponseBase {
+        [JsonProperty("result")]
+        public string wResult { get; set; }
+    }
+    public class GetAgentMDWinLossV5Rp : SUNMDApiResponseBase {
         [JsonProperty("result")]
         public string wResult { get; set; }
     }

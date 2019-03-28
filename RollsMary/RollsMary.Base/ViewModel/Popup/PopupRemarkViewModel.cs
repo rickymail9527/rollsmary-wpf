@@ -57,7 +57,12 @@ namespace RollsMary.Base.ViewModel.Popup {
             base.Preload();
             AgentRemarkPopupMessage _agentRemarkData = ParamIn.bData as AgentRemarkPopupMessage;
             if (_agentRemarkData != null) {
-                AgentRemarkHisLst = new ObservableCollection<GetAgentRemarkHisForAgentSummayResult>(_agentRemarkData.AgentRemarkHisLst);
+                if (_agentRemarkData.AgentRemarkHisLst != null) {
+                    AgentRemarkHisLst = new ObservableCollection<GetAgentRemarkHisForAgentSummayResult>(_agentRemarkData.AgentRemarkHisLst);
+                } else {
+                    AgentRemarkHisLst = new ObservableCollection<GetAgentRemarkHisForAgentSummayResult>();
+                }
+
             }
 
             if (_agentRemarkData.AgentLabelList != null) {

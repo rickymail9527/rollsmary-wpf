@@ -1471,4 +1471,20 @@
       <Column Name="wLangCd" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetStockSalesRefNoForShare" Method="GetStockSalesRefNoForShare">
+    <Parameter Name="pStockSalesRid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetStockSalesRefNoForShareResult">
+      <Column Name="wStockSalesRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetServiceCounterDeptTel" Method="GetServiceCounterDeptTel">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pDeptCd" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetServiceCounterDeptTelResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wServiceCounterTel" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wDepartmentCode" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

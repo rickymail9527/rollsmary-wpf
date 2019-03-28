@@ -12,5 +12,7 @@
         public const string NewDeptNotification = "NewDeptNotification";
         public const string TelebetTranDtl = "TelebetTranDtl";
         public const string QuickTranRequest = "QuickTranRequest";
+        public const string RollingCentre = "RollingCentre";
+        public const string PokerTranCentre = "PokerTranCentre";
     }
 }

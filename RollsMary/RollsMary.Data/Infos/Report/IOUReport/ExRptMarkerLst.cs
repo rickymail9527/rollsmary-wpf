@@ -28,6 +28,7 @@ namespace RollsMary.Data.Infos.Report {
             string pShowOverDueOnly = "";
             string pLocation = "";
             string pLocationName = "";
+            string pIncludeInactiveAccount = "";
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pCompanies"] is string) pSelectedCompany = __valCollect["pCompanies"].ToString();
@@ -44,6 +45,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLocationName"] is string) pLocationName = __valCollect["pLocationName"].ToString();
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pRollSource"] is string) pRollSource = __valCollect["pRollSource"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             try {
                 //*wcf start
@@ -59,7 +61,7 @@ namespace RollsMary.Data.Infos.Report {
                 ReportInfo _info = new ReportInfo();
 
                 List<GetRptMarkerListResult> _allLst = _info.GetMarkerList(pAgentCodeIn, pSelectedCompany, pCages, pRefNo, pShowSubLevel, pLineGrp, pShowOverDueOnly,
-                                                                       pSettleDate, pShowLineGrp, pIncludeOthLineGrp, pType, pRollSource, pLangCode);
+                                                                       pSettleDate, pShowLineGrp, pIncludeOthLineGrp, pType, pRollSource, pLangCode, pIncludeInactiveAccount);
 
                 langDict = new Dictionary<string, string>();
                 List<GetRptLangResult> _langLst = _info.GetRptLang(pLangCode, "rMarkerLstReport");

@@ -543,6 +543,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             SetCommand_Enable();
             SetCommand_Visible();
+            ReBindingCommand();
             //Attach Global Property
             Variable.StaticPropertyChanged += Variable_GlobalPropertyChanged;
         }
@@ -556,6 +557,13 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         private void SetCommand_Visible() {
             Messenger.Default.Register<BtnVisibleMessage>(this, m => {
+                RaisePropertyChanged(m.pbutton);
+            });
+        }
+
+        //for popup command refresh Binding
+        private void ReBindingCommand() {
+            Messenger.Default.Register<BtnCommandMessage>(this, m => {
                 RaisePropertyChanged(m.pbutton);
             });
         }

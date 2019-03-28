@@ -56,5 +56,12 @@ namespace RollsMary.VIP.ViewModel {
             this.CalendarVM.LoadData();
             this.BirthdayLstVM.LoadData();
         }
+
+        public void OnLoaded(object sender, RoutedEventArgs e) {
+        }
+
+        public void OnUnloaded(object sender, RoutedEventArgs e) {
+            this.BirthdayLstVM.Cleanup();
+        }
     }
 }

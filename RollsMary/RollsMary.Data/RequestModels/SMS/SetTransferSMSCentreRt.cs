@@ -65,5 +65,8 @@ namespace RollsMary.Data.RequestModels.SMS {
         public string pIsVoid { get; set; }
         [DataMember]
         public long pTelebetWalletRowID { get; set; }
+
+        [DataMember]
+        public string pFlowCd { get; set; }
     }
 }

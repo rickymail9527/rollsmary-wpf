@@ -215,7 +215,11 @@ namespace RollsMary.BPlay.ViewModel.Popup {
                                 _IOURowIDLst.Add(_RowIDForSetSMS);
                             }
                         } else if (_result.wTransferType == TransferType.CUSTCHIP.ToString()) {
-                            _SMSType = SMSTemplateType.SMS_CUSTSTORE;
+                            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
+                                _SMSType = SMSTemplateType.SMS_SCMV3_CUSTSTORE;//R#54739,OP#23490,電投存卡（代理戶口）（E城）
+                            } else {
+                                _SMSType = SMSTemplateType.SMS_CUSTSTORE;
+                            }
                         }
 
                         _smsModel.RowID = _RowIDForSetSMS;

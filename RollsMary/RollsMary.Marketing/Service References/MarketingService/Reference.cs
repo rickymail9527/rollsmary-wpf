@@ -21228,6 +21228,9 @@ namespace RollsMary.Marketing.MarketingService {
         private string wLineField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLoyaltyRatingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNationalityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -21629,6 +21632,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wLineField, value) != true)) {
                     this.wLineField = value;
                     this.RaisePropertyChanged("wLine");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLoyaltyRating {
+            get {
+                return this.wLoyaltyRatingField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLoyaltyRatingField, value) != true)) {
+                    this.wLoyaltyRatingField = value;
+                    this.RaisePropertyChanged("wLoyaltyRating");
                 }
             }
         }

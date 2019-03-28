@@ -126,8 +126,11 @@
   <data name="msgImageTooLarge" xml:space="preserve">
     <value>圖片太大</value>
   </data>
+  <data name="msgReconnectFailure" xml:space="preserve">
+    <value>重連失敗</value>
+  </data>
   <data name="msgSessionConflict" xml:space="preserve">
-    <value>訊息未能發送，戶口已在另一台裝置登入</value>
+    <value>訊息未能發送，戶口已在另一台裝置登入。是否需要重连？</value>
   </data>
   <data name="txtCopy" xml:space="preserve">
     <value>複製</value>

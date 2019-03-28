@@ -20,5 +20,8 @@ namespace RollsMary.WebAPI.SUN.Models.RequestModels.V2 {
 
         [JsonProperty(PropertyName = "expiryDate")]
         public DateTime ExpiryDate { get; set; }
+
+        [JsonProperty(PropertyName = "isDelete")]
+        public char IsDelete { get; set; }
     }
 }

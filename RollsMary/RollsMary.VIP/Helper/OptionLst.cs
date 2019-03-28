@@ -23,7 +23,8 @@ namespace RollsMary.VIP.Helper {
         }
 
         public static ReadOnlyCollection<Option> LoadAuthIdentity(bool pEmptyOption = false) {
-            var _lst = new List<Option>(RollsMary.Share.Global.OptionLst.AuthIdentityLst.Options);
+            // R#55422，OP#25148，[VIP生日系統] 隱藏舊身份
+            var _lst = new List<Option>(RollsMary.Share.Global.OptionLst.AuthIdentityLst.Options.Where(item => item.Key != "ASSISTANT" && item.Key != "DIRECTOR" && item.Key != "MARKETNG"));
 
             _lst.Insert(0, new Option { Key = "RM_AGENT", Title = Lang.txtRM_AgentCode });
 

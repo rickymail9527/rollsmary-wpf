@@ -34,12 +34,13 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
             if (__valCollect["pDirectCreditAcc"] is string) _pDirectCreditAcc = __valCollect["pDirectCreditAcc"].ToString();
             if (__valCollect["pChangedPromoDay"] is string) _pChangedPromoDay = __valCollect["pChangedPromoDay"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             try {
 
                 ReportInfo _info = new ReportInfo();
 
-                List<GetIOUNewCreditDayUpdateHistoryResult> _allLst = _info.GetIOUNewCreditDayUpdateHistory(pAgentCodeIn, pFDate, pTDate, _pDirectCreditAcc, _pChangedPromoDay);
+                List<GetIOUNewCreditDayUpdateHistoryResult> _allLst = _info.GetIOUNewCreditDayUpdateHistory(pAgentCodeIn, pFDate, pTDate, _pDirectCreditAcc, _pChangedPromoDay, pIncludeInactiveAccount);
 
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptDirectCreditMarkerMaxIOULoanDay.xlsx";

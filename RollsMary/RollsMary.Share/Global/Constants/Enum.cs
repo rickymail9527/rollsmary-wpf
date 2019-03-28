@@ -1298,6 +1298,9 @@ namespace RollsMary.Share.Global.Constants {
 
         GROUPM_DEPOSIT,
         GROUPM_WITHDRAWAL,
+
+        ROLLING,
+        REQUEST
     }
 
     public enum IVRType {
@@ -1341,6 +1344,8 @@ namespace RollsMary.Share.Global.Constants {
         SECOND = 1 << 1,
 
         STOREOUTAUTHCODE = 1 << 2,
+
+        PLACEUPDATE = 1 << 3,
     }
 
     //public enum CardReaderType {
@@ -1429,6 +1434,7 @@ namespace RollsMary.Share.Global.Constants {
         Marker,
         MarkerC,
         MarkerM,
+        MarkerT,
         Other
     }
 

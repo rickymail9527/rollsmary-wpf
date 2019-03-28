@@ -57,6 +57,7 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<LyncsonCreditRptDtlViewModel>();
                 SimpleIoc.Default.Register<LyncsonCreditRptLstViewModel>();
                 SimpleIoc.Default.Register<CCAgentIOUArViewModel>();
+                SimpleIoc.Default.Register<CreditControlV3FollowerManagementViewModel>();
 
             } else {
                 SimpleIoc.Default.Register<RollsMary.CreditControl.Service.ICreditControlRepository, RollsMary.CreditControl.Service.CreditControlRepository>();
@@ -89,6 +90,7 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<LyncsonCreditRptDtlViewModel>();
                 SimpleIoc.Default.Register<LyncsonCreditRptLstViewModel>();
                 SimpleIoc.Default.Register<CCAgentIOUArViewModel>();
+                SimpleIoc.Default.Register<CreditControlV3FollowerManagementViewModel>();
             }
 
         }
@@ -287,6 +289,13 @@ namespace RollsMary.CreditControl.ViewModel {
             return _vm;
         }
 
+
+        public static CreditControlV3FollowerManagementViewModel CreditControlV3FollowerManagement(string pKey) {
+            string _key = Func.Get_RealKey<CreditControlV3FollowerManagementViewModel>(pKey);
+            CreditControlV3FollowerManagementViewModel _vm = ServiceLocator.Current.GetInstance<CreditControlV3FollowerManagementViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -320,6 +329,7 @@ namespace RollsMary.CreditControl.ViewModel {
             SimpleIoc.Default.Unregister<LyncsonCreditRptDtlViewModel>();
             SimpleIoc.Default.Unregister<LyncsonCreditRptLstViewModel>();
             SimpleIoc.Default.Unregister<CCAgentIOUArViewModel>();
+            SimpleIoc.Default.Unregister<CreditControlV3FollowerManagementViewModel>();
         }
     }
 }

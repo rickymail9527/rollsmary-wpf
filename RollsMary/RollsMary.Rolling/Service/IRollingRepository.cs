@@ -135,5 +135,63 @@ namespace RollsMary.Rolling.Service {
         Task<GetAgentIsCreateQualifiedRp> GetAgentIsCreateQualifiedAsync(GetAgentIsCreateQualifiedRt pRt);
 
         GetAgentIsCreateQualifiedRp GetAgentIsCreateQualified(GetAgentIsCreateQualifiedRt pRt);
+
+        Task<GetRollingCenterLstRp> GetRollingCenterLstAsync(GetRollingCenterLstRt pRt);
+
+        Task<GetRollingCenterDetailsLstRp> GetRollingCenterDetailsLstAsync(GetRollingCenterDetailsLstRt pRt);
+
+        Task<GetRollingCenterSourceHistoryRp> GetRollingCenterSourceHistoryAsync(GetRollingCenterSourceHistoryRt pRt);
+
+        Task<GetRollingCenterSourceHistory_RollingCardRp> GetRollingCenterSourceHistory_RollingCardAsync(GetRollingCenterSourceHistoryRt pRt);
+
+        Task<GetRollingCentreAgentIOURp> GetRollingCentreAgentIOUAsync(GetRollingCentreAgentIOURt pRt);
+
+        GetRollingCentreInfoRp GetRollingCentreInfo(GetRollingCentreInfoRt pRt);
+
+        Task<SetRollingBatchRp> SetRollingV2(SetRollingBatchRt pRt);
+
+        Task<GetRollingBatchGuidByTranNoRp> GetRollingBatchGuidByTranNoAsync(GetRollingBatchGuidByTranNoRt pRt);
+
+        Task<SetRollingCentreChipIRp> SetRollingCentreChipIAsync(SetRollingCentreChipIRt pRt);
+
+        Task<GetRollingCenterSourceHistoryICR_RollingCardRp> GetRollingCenterSourceHistoryICR_RollingCardAsync(GetRollingCenterSourceHistoryICR_RollingCardRt pRt);
+
+        Task<SetRollingCentreChipI_WithdrawRp> SetRollingCentreChipI_WithdrawAsync(SetRollingCentreChipI_WithdrawRt pRt);
+        SetRollingCentreExchangeRp SetRollingCentreExchange(SetRollingCentreExchangeRt pRt);
+        Task<GetIOUOutstandingByAgentRp> GetIOUOutstandingByAgentAsync(GetIOUOutstandingByAgentRt pRt);
+
+        Task<GetCardCodeV2Rp> GetCardCodeV2Async(GetCardCodeV2Rt pRt);
+
+        GetCardCodeV2Rp GetCardCodeV2(GetCardCodeV2Rt pRt);
+
+        Task<GetCounterRollingPrincipalDtlForRollingCentreRp> GetCounterRollingPrincipalDtlForRollingCentre(GetCounterRollingPrincipalDtlForRollingCentreRt pRt);
+
+        Task<GetPitRequestListRp> GetPitRequestList(GetPitRequestListRt pRt);
+
+        Task<string> SetPitRequestCageAction(SetPitRequestCageActionRt pRt);
+        Task<SetRollingCentreRtnLastMthRollingRp> SetRollingCentreRtnLastMthRollingAsync(SetRollingCentreRtnLastMthRollingRt pRt);
+
+        GetRollingCentreExchangeLogRp GetRollingCentreExchangeLog(GetRollingCentreExchangeLogRt pRt);
+
+        Task<GetRollingCentreExchangeCurrRp> GetRollingCentreExchangeCurrAsync(GetRollingCentreInfoRt pRt);
+
+        SetRollingCentreRtnCurrRp SetRollingCentreRtnCurr(SetRollingCentreRtnCurrRt pRt);
+
+        Task<GetPitRequestDtlRp> GetPitRequestDtl(GetPitRequestDtlRt pRt);
+
+        Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt);
+        Task<GetRollingCentreSpecialRatioCheckRp> GetRollingCentreSpecialRatioCheckAsync(GetRollingCentreSpecialRatioCheckRt pRt);
+
+        Task<GetRollingCentreRatioRp> GetRollingCentreRatioAsync(GetRollingCentreInfoRt pRt);
+
+        Task<GetRollingCentreInOutRp> GetRollingCentreInOutAsync(GetRollingCentreInOutRt pRt);
+
+        SetRollingCentreInOutRp SetRollingCentreInOut(SetRollingCentreInOutRt pRt);
+
+        Task<GetRollingCentrePreCheckOutRp> GetRollingCentrePreCheckOutAsync(GetRollingCentrePreCheckOutRt pRt);
+
+        Task<GetRollTranDtl_ByGuidRp> GetRollTranDtl_ByGuidAsync(GetRollTranDtl_ByGuidRt pRt);
+
+        GetRollTranDtl_ByGuidRp GetRollTranDtl_ByGuid(GetRollTranDtl_ByGuidRt pRt);
     }
 }

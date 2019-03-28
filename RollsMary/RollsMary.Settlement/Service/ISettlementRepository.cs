@@ -273,5 +273,13 @@ namespace RollsMary.Settlement.Service {
         Task<GetSettleTranComplex_HKDRp> GetSettleTranComplexLst_HKD(GetSettleTranComplexRt pRt);
 
         Task<GetSettleInstant_ChipTranGuidRp> GetSettleInstant_ChipTranGuid(GetSettleInstant_ChipTranGuidRt pRt);
+
+
+        //#OP55920 GetAgentWynnPointSpecialSetLst
+        Task<GetAgentWynnPointSpecialSetLstRp> GetAgentWynnPointSpecialSetLst(GetAgentWynnPointSpecialSetLstRt pRt);
+
+        Task<GetAgentWynnPointSpecialSetByRowIDRp> GetAgentWynnPointSpecialSetByRowIDRp(GetAgentWynnPointSpecialSetByRowIDRt pRt);
+
+        Task<SetProcessAgentWynnPointSpecialSetRp> SetProcessAgentWynnPointSpecialSetRp(List<GetAgentWynnPointSpecialSetByRowIDResult> pDate, char pReturnResultSet);
     }
 }

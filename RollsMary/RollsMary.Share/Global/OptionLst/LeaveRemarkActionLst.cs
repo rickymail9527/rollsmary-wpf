@@ -13,6 +13,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "T", Title = Lang.btnLeaveRemarkTake });
             __lst.Add(new Option() { Key = "K", Title = Lang.txtLeaveRemarkAction_K });
             __lst.Add(new Option() { Key = "TIP", Title = Lang.txtLeaveRemarkType_Tip });
+            __lst.Add(new Option() { Key = "S", Title = Lang.txtLeaveRemarkAction_S, IsEnabled = false });
         }
 
         public static List<Option> Options { get { return __lst; } }

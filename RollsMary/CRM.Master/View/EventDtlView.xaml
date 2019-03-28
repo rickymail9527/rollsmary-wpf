@@ -126,6 +126,30 @@
                             </i:Interaction.Behaviors>
                         </TextBox>
                     </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource LabelStyle}" TextAlignment="Right" Text="{x:Static lang:Lang.txtSunCRMStartDate}"/>
+                        <TextBox
+                            Width="220"
+                            Margin="4,0,0,0"
+                            Style="{StaticResource TextBoxStyle}"
+                            Text="{Binding EventResult.wSunCRMStartDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                            <i:Interaction.Behaviors>
+                                <basebehav:ClickSelectAllBehavior />
+                            </i:Interaction.Behaviors>
+                        </TextBox>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource LabelStyle}" TextAlignment="Right" Text="{x:Static lang:Lang.txtSunCRMEndDate}"/>
+                        <TextBox
+                            Width="220"
+                            Margin="4,0,0,0"
+                            Style="{StaticResource TextBoxStyle}"
+                            Text="{Binding EventResult.wSunCRMEndDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                            <i:Interaction.Behaviors>
+                                <basebehav:ClickSelectAllBehavior />
+                            </i:Interaction.Behaviors>
+                        </TextBox>
+                    </StackPanel>
                     <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">
                             <Run Text="{x:Static lang:Lang.wStatus}" />

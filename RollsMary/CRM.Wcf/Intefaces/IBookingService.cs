@@ -786,6 +786,11 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptReqRoomSummary")]
+        GetDeptReqRoomSummaryRp GetDeptReqRoomSummary(GetDeptReqRoomSummaryRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRoomCalendarSummary")]
         GetDeptRoomCalendarSummaryRp GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt);
 
@@ -793,6 +798,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetEventCalendarSummary")]
         GetEventCalendarSummaryRp GetEventCalendarSummary(GetEventCalendarSummaryRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRoomWeekCalendarSummary")]
+        GetDeptRoomWeekCalendarSummaryRp GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

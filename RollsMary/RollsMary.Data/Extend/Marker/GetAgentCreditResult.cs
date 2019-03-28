@@ -83,6 +83,14 @@ namespace RollsMary.Data.DataContext.MarkerContext {
             set { _wExtGrpCreditAmtOrg = value; }
         }
 
+        private decimal _wPokerCreditAmtOrg;
+
+        [DataMember]
+        public decimal wPokerCreditAmtOrg {
+            get { return _wPokerCreditAmtOrg; }
+            set { _wPokerCreditAmtOrg = value; }
+        }
+
         private decimal? _wTotalAmt;
 
         [DataMember]

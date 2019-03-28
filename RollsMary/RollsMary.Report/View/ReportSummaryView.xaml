@@ -265,7 +265,7 @@
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Text="{Binding wTextBlock}" Style="{StaticResource LabelStyle}"/>
                                             <ComboBox MinWidth="100" SelectedValue="{Binding Key}" SelectedItem="{Binding wSelectOption}" ItemsSource="{Binding wComboBoxOption}"
-                                                DisplayMemberPath="Title" SelectedValuePath="Key" SelectedIndex="0" />
+                                                DisplayMemberPath="Title" SelectedValuePath="Key" SelectedIndex="{Binding wSelectIndex}"/>
                                             <TextBlock Text="{Binding wDesc}" Style="{StaticResource LabelStyle}"/>
                                         </StackPanel>
                                     </DataTemplate>
@@ -302,9 +302,9 @@
                             <ItemsControl ItemsSource="{Binding InsertMutiListBoxs}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <StackPanel Orientation="Horizontal">
+                                        <StackPanel Orientation="Horizontal" Visibility="{Binding wIsVisible, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <TextBlock Text="{Binding wTextBlock}" Style="{StaticResource LabelStyle}"/>
-                                            <b:ListBoxEx ItemsSource="{Binding wListBoxOption}" SelectionMode="Multiple" Margin="0,5" SelectedIndex="0" SelectedItem="{Binding wSelectOption}" Style="{StaticResource ListBoxStyle_Vertical}">
+                                            <b:ListBoxEx ItemsSource="{Binding wListBoxOption}" SelectionMode="Multiple" Margin="0,5" SelectedIndex="{Binding wSelectIndex}" SelectedItem="{Binding wSelectOption}" Style="{StaticResource ListBoxStyle_Vertical}">
                                                 <b:ListBoxEx.Resources>
                                                     <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#3399FF"/>
                                                 </b:ListBoxEx.Resources>

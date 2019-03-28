@@ -65,6 +65,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
             string _groupByCardCode = "N";
             if (__valCollect["pGroupByCardCode"] is string) _groupByCardCode = __valCollect["pGroupByCardCode"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             string _template4Path = __currDirectory + "ExcelTemplate\\RptRollingDaily.xlsx";
             ReportInfo _info = new ReportInfo();
@@ -131,7 +132,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 //*wcf start
                 List<GetRptRollingSumDailyResult> _allLst = _info.GetRollingSumDaily(pAgentLevel, pAgentCodeIn, pCages, pShowLineGrp, pShowSubLevel, pSelectedCompany, pDate,
                                                                                  pIncludeOthLineGrp, pLineGrp, _groupByCardCode, pShowTour, pRtnCur, pLocationGrp, pChipType,
-                                                                                 pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pAgentCodeIn_CompRelate, pLangCode, pIsIncludeSecLine).ToList();
+                                                                                 pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pAgentCodeIn_CompRelate, pLangCode, pIsIncludeSecLine, pIncludeInactiveAccount).ToList();
                 Dictionary<string, List<GetRptRollingSumDailyResult>> _dict = new Dictionary<string, List<GetRptRollingSumDailyResult>>();
 
                 if (pSelectedCompany != "0") {

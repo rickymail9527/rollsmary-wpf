@@ -101,6 +101,8 @@
     </Compile>
     <Compile Include="Service\ISettlementRepository.cs" />
     <Compile Include="Service\SettlementRepository.cs" />
+    <Compile Include="ViewModel\AWPointSpecialSetDtlViewModel.cs" />
+    <Compile Include="ViewModel\AWPointSpecialSetLstViewModel.cs" />
     <Compile Include="ViewModel\GroupMarkerSettleLstViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopCustomerLstViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAddSettleInstantCommViewModel.cs" />
@@ -148,6 +150,12 @@
     <Compile Include="ViewModel\SettleTranLstViewModel.cs" />
     <Compile Include="ViewModel\ShowErrorMsgLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\AWPointSpecialSetDtlView.xaml.cs">
+      <DependentUpon>AWPointSpecialSetDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AWPointSpecialSetLstView.xaml.cs">
+      <DependentUpon>AWPointSpecialSetLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\GroupMarkerSettleLstView.xaml.cs">
       <DependentUpon>GroupMarkerSettleLstView.xaml</DependentUpon>
     </Compile>
@@ -289,6 +297,14 @@
     <Page Include="Skins\MainSkin.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\AWPointSpecialSetDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\AWPointSpecialSetLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\BFTranTransferDtlView.xaml">
       <SubType>Designer</SubType>
@@ -527,6 +543,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetAgentSummary_IOUStatusRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetAgentWynnPointSpecialSetByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetAgentWynnPointSpecialSetLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTranLstRp.datasource">
@@ -784,6 +806,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetPenaltyCentreRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetProcessAgentWynnPointSpecialSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetProcessIOUPenaltyRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -828,6 +853,15 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SettlementService\SettlementService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService111.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService112.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SettlementService\SettlementService2.xsd">

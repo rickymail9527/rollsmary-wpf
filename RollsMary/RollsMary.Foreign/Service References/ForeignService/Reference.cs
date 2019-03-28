@@ -2191,6 +2191,9 @@ namespace RollsMary.Foreign.ForeignService {
         private char wIsTourFinishField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsTurnoverTranField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wLastSeqCapitalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2278,6 +2281,9 @@ namespace RollsMary.Foreign.ForeignService {
         private int wSeqNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSessionIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSettleCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2318,6 +2324,24 @@ namespace RollsMary.Foreign.ForeignService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTotalTourExpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTotalTurnoverBetAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTotalTurnoverWinLossAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTurnoverTranBetAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wTurnoverTranDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTurnoverTranPointField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTurnoverTranWinLossAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
@@ -3333,6 +3357,19 @@ namespace RollsMary.Foreign.ForeignService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsTurnoverTran {
+            get {
+                return this.wIsTurnoverTranField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsTurnoverTranField, value) != true)) {
+                    this.wIsTurnoverTranField = value;
+                    this.RaisePropertyChanged("wIsTurnoverTran");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wLastSeqCapital {
             get {
                 return this.wLastSeqCapitalField;
@@ -3710,6 +3747,19 @@ namespace RollsMary.Foreign.ForeignService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSessionID {
+            get {
+                return this.wSessionIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSessionIDField, value) != true)) {
+                    this.wSessionIDField = value;
+                    this.RaisePropertyChanged("wSessionID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wSettleCurrCode {
             get {
                 return this.wSettleCurrCodeField;
@@ -3887,6 +3937,84 @@ namespace RollsMary.Foreign.ForeignService {
                 if ((this.wTotalTourExpField.Equals(value) != true)) {
                     this.wTotalTourExpField = value;
                     this.RaisePropertyChanged("wTotalTourExp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTotalTurnoverBetAmt {
+            get {
+                return this.wTotalTurnoverBetAmtField;
+            }
+            set {
+                if ((this.wTotalTurnoverBetAmtField.Equals(value) != true)) {
+                    this.wTotalTurnoverBetAmtField = value;
+                    this.RaisePropertyChanged("wTotalTurnoverBetAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTotalTurnoverWinLossAmt {
+            get {
+                return this.wTotalTurnoverWinLossAmtField;
+            }
+            set {
+                if ((this.wTotalTurnoverWinLossAmtField.Equals(value) != true)) {
+                    this.wTotalTurnoverWinLossAmtField = value;
+                    this.RaisePropertyChanged("wTotalTurnoverWinLossAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTurnoverTranBetAmt {
+            get {
+                return this.wTurnoverTranBetAmtField;
+            }
+            set {
+                if ((this.wTurnoverTranBetAmtField.Equals(value) != true)) {
+                    this.wTurnoverTranBetAmtField = value;
+                    this.RaisePropertyChanged("wTurnoverTranBetAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wTurnoverTranDt {
+            get {
+                return this.wTurnoverTranDtField;
+            }
+            set {
+                if ((this.wTurnoverTranDtField.Equals(value) != true)) {
+                    this.wTurnoverTranDtField = value;
+                    this.RaisePropertyChanged("wTurnoverTranDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTurnoverTranPoint {
+            get {
+                return this.wTurnoverTranPointField;
+            }
+            set {
+                if ((this.wTurnoverTranPointField.Equals(value) != true)) {
+                    this.wTurnoverTranPointField = value;
+                    this.RaisePropertyChanged("wTurnoverTranPoint");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTurnoverTranWinLossAmt {
+            get {
+                return this.wTurnoverTranWinLossAmtField;
+            }
+            set {
+                if ((this.wTurnoverTranWinLossAmtField.Equals(value) != true)) {
+                    this.wTurnoverTranWinLossAmtField = value;
+                    this.RaisePropertyChanged("wTurnoverTranWinLossAmt");
                 }
             }
         }
@@ -11879,6 +12007,9 @@ namespace RollsMary.Foreign.ForeignService {
         private char wIsTourFinishField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsTurnoverTranField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wLastSeqCapitalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -11928,6 +12059,18 @@ namespace RollsMary.Foreign.ForeignService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTotalTourExpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTotalTurnoverBetAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTotalTurnoverWinLossAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTurnoverTranBetAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTurnoverTranWinLossAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUpdCNameField;
@@ -12170,6 +12313,19 @@ namespace RollsMary.Foreign.ForeignService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsTurnoverTran {
+            get {
+                return this.wIsTurnoverTranField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsTurnoverTranField, value) != true)) {
+                    this.wIsTurnoverTranField = value;
+                    this.RaisePropertyChanged("wIsTurnoverTran");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wLastSeqCapital {
             get {
                 return this.wLastSeqCapitalField;
@@ -12386,6 +12542,58 @@ namespace RollsMary.Foreign.ForeignService {
                 if ((this.wTotalTourExpField.Equals(value) != true)) {
                     this.wTotalTourExpField = value;
                     this.RaisePropertyChanged("wTotalTourExp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTotalTurnoverBetAmt {
+            get {
+                return this.wTotalTurnoverBetAmtField;
+            }
+            set {
+                if ((this.wTotalTurnoverBetAmtField.Equals(value) != true)) {
+                    this.wTotalTurnoverBetAmtField = value;
+                    this.RaisePropertyChanged("wTotalTurnoverBetAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTotalTurnoverWinLossAmt {
+            get {
+                return this.wTotalTurnoverWinLossAmtField;
+            }
+            set {
+                if ((this.wTotalTurnoverWinLossAmtField.Equals(value) != true)) {
+                    this.wTotalTurnoverWinLossAmtField = value;
+                    this.RaisePropertyChanged("wTotalTurnoverWinLossAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTurnoverTranBetAmt {
+            get {
+                return this.wTurnoverTranBetAmtField;
+            }
+            set {
+                if ((this.wTurnoverTranBetAmtField.Equals(value) != true)) {
+                    this.wTurnoverTranBetAmtField = value;
+                    this.RaisePropertyChanged("wTurnoverTranBetAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTurnoverTranWinLossAmt {
+            get {
+                return this.wTurnoverTranWinLossAmtField;
+            }
+            set {
+                if ((this.wTurnoverTranWinLossAmtField.Equals(value) != true)) {
+                    this.wTurnoverTranWinLossAmtField = value;
+                    this.RaisePropertyChanged("wTurnoverTranWinLossAmt");
                 }
             }
         }

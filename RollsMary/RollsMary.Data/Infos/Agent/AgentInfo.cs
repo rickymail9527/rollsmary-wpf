@@ -25,6 +25,7 @@ namespace RollsMary.Data.Infos.Agent {
     public class AgentInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private string connectionString_CreditSummary = RollsMary.Data.Properties.Settings.Default.RollsMaryCreditSummaryConnectionString;
         private string SUNERPconnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
@@ -643,8 +644,7 @@ namespace RollsMary.Data.Infos.Agent {
 
                 //Add Account Type Log
                 pRt.pAgentAccountTypeLogData[0].wAgentCodeIn = agentCodeIn;
-                //OP#12731 - 代理,玩家及股東級別
-                //20180130 - 將不會上Live因此Comment
+                //OP#12731 - 代理,玩家及股東級別                
                 //SetAgentAccountTypeTranV2Lst(pRt);
 
                 /* Cancel CRM2011 Old API 20160323
@@ -849,8 +849,7 @@ namespace RollsMary.Data.Infos.Agent {
                     //throw new DomainException("SP No Return");
                 }
 
-                //OP#12731 - 代理,玩家及股東級別
-                //20180130 - 將不會上Live因此Comment
+                //OP#12731 - 代理,玩家及股東級別                
                 //Add Account Type Log
                 //if (pRt.pAgentAccountTypeLogData[0].wAccountTypeFm != pRt.pAgentAccountTypeLogData[0].wAccountTypeTo) {
                 //    SetAgentAccountTypeTranV2Lst(pRt);
@@ -4920,5 +4919,111 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
+
+        #region SUNERP
+        public List<DataContext.SUNERP.AgentContext.GetAgentProfileAppsSettingResult> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.AgentContext.GetAgentProfileAppsSettingResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetAgentProfileAppsSetting(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentProfileAppsSetting", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
+        public string GetAgentAppsAuthAccess(GetAgentAppsAuthAccessRt pRt, ref string pMsg) {
+
+
+            string _rtn = string.Empty;
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+            int? pErrCode = 0;
+            int? __ApierrorCode = 0;
+            string __ApierrMsg = "";
+
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _syncURL = _dc.GetSysTable_ByItemCode("SUNCITYGRP_SUNAPP_URL").Select(s => s.wValue).FirstOrDefault();
+                    _syncURL += "GetPermissions";
+
+                    ActionGetAgentAppsAuthAccessRt _pRt = new ActionGetAgentAppsAuthAccessRt() { pAgentCodeIn = pRt.pAgentCodeIn };
+                    _res = Utils.PostDataToRESTSimple(_syncURL, JsonConvert.SerializeObject(_pRt), "AgentSunAppsAuthAccess", 5000, true, "PostDataToRESTSimple");
+
+                    if (!_res.StartsWith("[Err]")) {
+
+                        _rtn = _res;
+
+                    } else {
+                        pErrCode = 999;
+                        pMsg = _res;
+                    }
+                    _dc.WriteApiLog(99, "apiSunApps", _syncURL, JsonConvert.SerializeObject(pRt.pAgentCodeIn), "O", "RollsMary", _res, 0, 0, "C", DateTime.UtcNow.AddHours(8), "", ref __ApierrorCode, ref __ApierrMsg);
+
+                    return _rtn;
+                }
+            } catch (System.Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public string SetAgentAppsAuthAccess(SetAgentAppsAuthAccessRt pRt, ref string pMsg) {
+
+
+            string _rtn = string.Empty;
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+            int? pErrCode = 0;
+            int? __ApierrorCode = 0;
+            string __ApierrMsg = "";
+
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+
+                    _syncURL = _dc.GetSysTable_ByItemCode("SUNCITYGRP_SUNAPP_URL").Select(s => s.wValue).FirstOrDefault();
+                    _syncURL += "SetPermissions";
+
+                    ActionSetAgentAppsAuthAccessRt _pRt = new ActionSetAgentAppsAuthAccessRt() { pAgentCodeIn = pRt.pAgentCodeIn, pPermissionNames = pRt.pPermissionNames };
+
+                    _res = Utils.PostDataToRESTSimple(_syncURL, JsonConvert.SerializeObject(_pRt), "AgentSunAppsAuthAccess", 5000, true, "PostDataToRESTSimple");
+
+                    if (!_res.StartsWith("[Err]")) {
+
+                        _rtn = _res;
+                    } else {
+                        pErrCode = 999;
+                        pMsg = _res;
+                    }
+                    _dc.WriteApiLog(99, "apiSunApps", _syncURL, JsonConvert.SerializeObject(_pRt), "O", "RollsMary", _res, 0, 0, "C", DateTime.UtcNow.AddHours(8), "", ref __ApierrorCode, ref __ApierrMsg);
+                    return _rtn;
+                }
+            } catch (System.Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        #region "SUNERP"
+        public void SendTelbAgentWebPasswordSMS(SendTelbAgentWebPasswordSMSRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.SCM_TelbAgentWebPasswordSMS(pRt.pAgentCodeIn, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SendTelbAgentWebPasswordSMS", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+        #endregion
     }
 }

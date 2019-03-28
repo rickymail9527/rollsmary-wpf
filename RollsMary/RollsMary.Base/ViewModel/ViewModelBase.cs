@@ -77,6 +77,8 @@ namespace RollsMary.Base.ViewModel {
 
         public long? UpdateUserRid { get; private set; }
 
+        public string UpdateUserActionCd { get; private set; } //經手人明文
+
         public long? ByPassIVRUpdateUserRid { get; set; }
 
         public long? AssignUpdateUserRid { get; set; }
@@ -389,6 +391,7 @@ namespace RollsMary.Base.ViewModel {
             pFunctionCd = pFunctionCd == "" ? FunctionCd : pFunctionCd;
             if (pCheckType == Action_CheckingType.ActionCode) {
                 UpdateUserRid = null;
+                UpdateUserActionCd = null;
             }
             if (pCheckType == Action_CheckingType.AuthCode) {
                 UpdateAuthRid = null;
@@ -422,6 +425,22 @@ namespace RollsMary.Base.ViewModel {
                     //用黎加快速度
                     if (pActionType == Share.Global.Constants.ViewModelCode.PASS_SUMMARY && (pFunctionCd == "AGENT_SUMMARY" || pFunctionCd == "AGENTCRMDASHBOARD")) {
                         //if (pActionType == Share.Global.Constants.ViewModelCode.PASS_SUMMARY && pFunctionCd == "AGENT_CRMDASHBOARD") {
+                        _rf = new RoleFunctionModel() {
+                            wChkActionCode = 'N'
+                            ,
+                            wChkStaffCard = 'Y'
+                            ,
+                            wChkAuthActionCode = 'N'
+                            ,
+                            wChkAuthStaffCard = 'N'
+                            ,
+                            wChkIVR = 'N'
+                            ,
+
+                        };
+                        _isCheckActionCode2nd = false;
+                        //帳房轉碼check 場面經手人
+                    } else if (pActionType == "PLACE_UPDATE") {
                         _rf = new RoleFunctionModel() {
                             wChkActionCode = 'N'
                             ,
@@ -903,6 +922,7 @@ namespace RollsMary.Base.ViewModel {
             //Fill Rid
             if (pCheckType == Action_CheckingType.ActionCode) {
                 UpdateUserRid = _u.wLst[0].wUpdateUserRid;
+                UpdateUserActionCd = pRt.pActionCode;
             }
             if (pCheckType == Action_CheckingType.AuthCode) {
                 UpdateAuthRid = _u.wLst[0].wUpdateUserRid;
@@ -915,6 +935,7 @@ namespace RollsMary.Base.ViewModel {
 
             if (pRt.pActionCode == SysInfo.SUPERPWD) {
                 UpdateUserRid = 1000000000; // 系統操作
+                UpdateUserActionCd = pRt.pActionCode;
                 _u.wLst[0].wResult = 0;
             }
 
@@ -982,7 +1003,7 @@ namespace RollsMary.Base.ViewModel {
 
                     //Check need check auth or ivr?
                     //AuthCode must be last check
-                    if (pCheckType != Action_CheckingType.AuthCode && pCheckType != Action_CheckingType.StoreOutAuthCode) {
+                    if (pCheckType != Action_CheckingType.AuthCode && pCheckType != Action_CheckingType.StoreOutAuthCode && pRt.pActionType != "PLACE_UPDATE") {
                         //Set Default first
                         if (Check_RoleFunction(pRt.pActionType, pRt.pFunctionCd)) {
 
@@ -1058,7 +1079,8 @@ namespace RollsMary.Base.ViewModel {
 
                 case 1:
                     if (__authorized == null) {
-                        ShowMessage(DialogType.Caution, pCheckType == Action_CheckingType.ActionCode ? Lang.global_msgEmptyUsr : Lang.global_msgEmptyAuth);
+                        if (pRt.pActionType != "PLACE_UPDATE")
+                            ShowMessage(DialogType.Caution, pCheckType == Action_CheckingType.ActionCode ? Lang.global_msgEmptyUsr : Lang.global_msgEmptyAuth);
                     }
                     __authorized = null;
                     if (pCheckType == Action_CheckingType.AuthCode)

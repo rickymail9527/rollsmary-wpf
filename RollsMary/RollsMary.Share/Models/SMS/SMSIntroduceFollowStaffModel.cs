@@ -18,5 +18,7 @@
         public string wVIPFollowStaffCName { get; set; }
 
         public string wVIPFollowStaffTel { get; set; }
+
+        public string wCardTypeName { get; set; }   //OP#25439,尊悦/尊盈/尊皇卡 Infinity/Premier/Royal
     }
 }

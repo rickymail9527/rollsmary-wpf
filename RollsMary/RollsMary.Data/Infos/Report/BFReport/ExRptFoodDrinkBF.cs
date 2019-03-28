@@ -33,6 +33,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pShowFoodDrink"] is string) pShowFoodDrink = __valCollect["pShowFoodDrink"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
             if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
             string _templatePath = __currDirectory + "ExcelTemplate\\RptFoodDrinkBF.xlsx"; // Server.MapPath("~/ExcelTemplate/RptFoodDrinkBF.xlsx");
             if (pShowFoodDrink.Equals(RFOODDRINKBFType.DFRTN.ToString())) {
                 pShowReturn = ConstantString.CHECKBOXVALUE_Y;
@@ -49,7 +50,7 @@ namespace RollsMary.Data.Infos.Report {
                 if (pYearMth != "" && pYearMth.Length == 6) {
                     string _year = pYearMth.Substring(0, 4);
                     string _month = pYearMth.Substring(4, 2);
-                    _allLst = _info.GetFoodDrinkBF(pCompNo, pCardCodeIn, pAgentCodeIn, _year, _month, pExpireYearMth, pShowReturn, pShowCurrent, pLineGrp, pLocationGrp, "Y").ToList<GetRptFoodDrinkBFResult>();
+                    _allLst = _info.GetFoodDrinkBF(pCompNo, pCardCodeIn, pAgentCodeIn, _year, _month, pExpireYearMth, pShowReturn, pShowCurrent, pLineGrp, pLocationGrp, pIncludeInactiveAccount).ToList<GetRptFoodDrinkBFResult>();
                 }
 
                 if (_allLst.Count() > 0) {

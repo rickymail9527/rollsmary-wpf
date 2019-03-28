@@ -27,6 +27,7 @@
         </StackPanel>
         <StackPanel DockPanel.Dock="Top" Orientation="Vertical" >
             <TextBlock Text="{Binding TotRollingTxt}" Style="{StaticResource LabelStyle}" HorizontalAlignment="Left" />
+            <TextBlock Text="{Binding TotRollingSettleTxt}" Style="{StaticResource LabelStyle}" HorizontalAlignment="Left" />
             <TextBlock Text="{Binding TotRollingCount}" Style="{StaticResource LabelStyle}" HorizontalAlignment="Left" />
         </StackPanel>
 

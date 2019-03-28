@@ -24,6 +24,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
         //readonly db
         public string __cs_API = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
+        // im db
+        public string __cs_IM_API = ConfigurationManager.ConnectionStrings["IMApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["IMApiConnectionString"].ConnectionString;
 
         public string __cs_API_SUNERP = ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"].ConnectionString;
 
@@ -1072,7 +1074,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 return Json(_rp);
             }
 
-            int compNo = pRt.pCompNo;
+            int compNo = pRt.pCompNo ?? 0;
 
             if (compNo == 0) {
                 using (var _dc = new SUNVIPDataContext(__cs_API)) {
@@ -1948,6 +1950,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 var _msg = string.Empty;
                 SUNCRM_GetDeptRoomRequestLstResult[] _lst = null;
+                GetDeptRoomRequestChatMessageResult[] _chatLst = null;
 
                 using (var _dc = new SUNVIPDataContext(__cs_API)) {
                     _lst = _dc.SUNCRM_GetDeptRoomRequestLst(pRt.pEventRid, pRt.pFollowStaffRid, pRt.pDeptReqRoomRid, ref _msg).ToArray();
@@ -1968,9 +1971,30 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         return (DeptRoomRepModel)_repSerializer.Deserialize(new StringReader(item.wData));
                     }).ToList();
 
-                    var _msgLst = _lst?.Where(item => item.wType == "eChat").Select(item => {
+                    if (_reqLst?.Count > 0) {
+                        using (var _dc = new SUNVIPDataContext(__cs_IM_API)) {
+                            var _xml = $"<DataSet>{string.Join("", _reqLst.Select(item => new { item.RowID, item.wRequestNo }).Distinct().Select(item => $"<Record RowID=\"{item.RowID}\" wRequestNo=\"{item.wRequestNo}\"/>"))}</DataSet>";
+                            _chatLst = _dc.GetDeptRoomRequestChatMessage(XElement.Parse(_xml)).ToArray();
+                        }
+                    }
+
+                    var _msgLst = _chatLst?.Where(item => item.wType == "eChat").Select(item => {
                         return (DeptRoomMsgModel)_msgSerializer.Deserialize(new StringReader(item.wData));
                     }).ToList();
+
+                    if (_msgLst?.Count > 0) {
+                        using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                            var _xml = $"<DataSet>{string.Join("", _msgLst.Select(item => item.wSender).Distinct().Select(item => $"<Record wSender=\"{item}\"/>"))}</DataSet>";
+                            var _usrLst = _dc.SUNCRM_GetDeptRoomRequestChatMessageUsr(XElement.Parse(_xml)).ToArray();
+
+                            _msgLst.ForEach(item => {
+                                item.wSenderName = _usrLst?.FirstOrDefault(x => x.wSenderEmpNo == item.wSender)?.wSenderName;
+                                item.wSenderEmpNo = _usrLst?.FirstOrDefault(x => x.wSenderEmpNo == item.wSender)?.wSenderEmpNo;
+                                item.wSenderDept = _usrLst?.FirstOrDefault(x => x.wSenderEmpNo == item.wSender)?.wSenderDept;
+                                item.wSenderDeptName = _usrLst?.FirstOrDefault(x => x.wSenderEmpNo == item.wSender)?.wSenderDeptName;
+                            });
+                        }
+                    }
 
                     _reqLst?.ForEach(item => {
                         item.wDeptRoomRepLst = _repLst?.Where(x => x.wRequestNo == item.wRequestNo).ToArray();
@@ -2003,7 +2027,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 var _xml = $"<Record wDeptRespRoomRid=\"{pRt.pDeptRespRoomRid}\" wDeptStatus=\"{pRt.pDeptStatus}\" wRemark=\"{pRt.pRemark?.Replace("<", "&lt;").Replace(">", "&gt;")}\" wUpdBy=\"{pRt.pUpdBy}\" />";
 
-                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                using (var _dc = new SUNVIPDataContext(__cs)) {
                     var _result = _dc.SUNCRM_SetDeptRoomResponse(XElement.Parse(_xml), ref _errCode, ref _errMsg).FirstOrDefault();
 
                     _rp.wCode = _errCode.GetValueOrDefault();

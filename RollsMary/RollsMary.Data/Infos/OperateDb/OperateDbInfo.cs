@@ -2892,6 +2892,9 @@ namespace RollsMary.Data.Infos.OperateDb {
         public List<OpFaceModel> GetDetectFace(GetDetectFaceRt pRt, ref string pCode, ref string pMsg) {
             List<OpFaceModel> _rtnList = new List<OpFaceModel>();
             string _detactFaceApiAddress = __FaceProcessWebApiAdress + "/V1/detect_face";
+            if (pRt == null || pRt.pDetectFaceModel == null || pRt.pDetectFaceModel.image_byte_array == null) {
+                return _rtnList;
+            }
             try {
                 var _response = FaceProcess.Share.Func.PostRequest(
                                  _detactFaceApiAddress,
@@ -4024,6 +4027,10 @@ namespace RollsMary.Data.Infos.OperateDb {
         public List<OpPersonIdentityModel> GetIdentifyFaceList(GetIdentifyFaceListRt pRt, ref string pMsg) {
             List<OpPersonIdentityModel> _personIdentityList = new List<OpPersonIdentityModel>();
             string _identifyApiAddress = __FaceProcessWebApiAdress + "/V1/identify_face";
+
+            if (pRt == null || pRt.pFaceIdList == null) {
+                return _personIdentityList;
+            }
             try {
 
                 foreach (string pFaceId in pRt.pFaceIdList) {

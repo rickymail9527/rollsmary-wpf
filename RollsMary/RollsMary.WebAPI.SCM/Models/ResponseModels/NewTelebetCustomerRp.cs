@@ -1,8 +1,8 @@
 ﻿using Newtonsoft.Json;
-using RollsMary.Share.Helper;
+using RollsMary.Share.WebAPI.Models;
 
 namespace RollsMary.WebAPI.SCM.Models.ResponseModels {
-    public class NewTelebetCustomerRp : WebApiRpMsg {
+    public class NewTelebetCustomerRp : LegacyResponseBaseModel {
 
         private NewTelebetCustomerDataModel _wData = new NewTelebetCustomerDataModel();
         [JsonProperty(PropertyName = "data")]

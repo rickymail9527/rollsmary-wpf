@@ -109,12 +109,12 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
 
         [XmlAttribute]
         [JsonProperty("startDate")]
-        [JsonConverter(typeof(DateConverter))]
+        [JsonConverter(typeof(DateTimeConverter), "yyyy-MM-dd")]
         public DateTime wStartDate { get; set; }
 
         [XmlAttribute]
         [JsonProperty("endDate")]
-        [JsonConverter(typeof(DateConverter))]
+        [JsonConverter(typeof(DateTimeConverter), "yyyy-MM-dd")]
         public DateTime wEndDate { get; set; }
 
         [XmlAttribute]
@@ -205,12 +205,12 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
 
         [XmlAttribute]
         [JsonProperty("startDate")]
-        [JsonConverter(typeof(DateConverter))]
+        [JsonConverter(typeof(DateTimeConverter), "yyyy-MM-dd")]
         public DateTime wStartDate { get; set; }
 
         [XmlAttribute]
         [JsonProperty("endDate")]
-        [JsonConverter(typeof(DateConverter))]
+        [JsonConverter(typeof(DateTimeConverter), "yyyy-MM-dd")]
         public DateTime wEndDate { get; set; }
 
         [XmlAttribute]
@@ -259,7 +259,7 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
 
         [XmlAttribute]
         [JsonProperty("sendDatetime")]
-        [JsonConverter(typeof(DateTimeConverter))]
+        [JsonConverter(typeof(DateTimeConverter), "yyyy-MM-dd HH:mm:ss")]
         public DateTime wSendDate { get; set; }
 
         [XmlAttribute]
@@ -328,19 +328,19 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
         public string wCode { get; set; }
 
         [JsonProperty("startDate")]
-        [JsonConverter(typeof(DateConverter))]
+        [JsonConverter(typeof(DateTimeConverter), "yyyy-MM-dd")]
         public DateTime wStartDate { get; set; }
 
         [JsonProperty("endDate")]
-        [JsonConverter(typeof(DateConverter))]
+        [JsonConverter(typeof(DateTimeConverter), "yyyy-MM-dd")]
         public DateTime wEndDate { get; set; }
 
         [JsonProperty("allowRequestStartDate")]
-        [JsonConverter(typeof(DateConverter))]
+        [JsonConverter(typeof(DateTimeConverter), "yyyy-MM-dd")]
         public DateTime? wBookingStartDate { get; set; }
 
         [JsonProperty("allowRequestEndDate")]
-        [JsonConverter(typeof(DateConverter))]
+        [JsonConverter(typeof(DateTimeConverter), "yyyy-MM-dd")]
         public DateTime? wBookingEndDate { get; set; }
     }
 
@@ -368,23 +368,15 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
         public long RowID { get; set; }
     }
 
-    public class DateConverter : DateTimeConverterBase {
-        private static IsoDateTimeConverter dtConverter = new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd" };
+    public class DateTimeConverter : IsoDateTimeConverter {
+        private IsoDateTimeConverter dtConverter;
 
-        public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer) {
-            return dtConverter.ReadJson(reader, objectType, existingValue, serializer);
+        public DateTimeConverter(string pDateTimeFormat) {
+            dtConverter = new IsoDateTimeConverter { DateTimeFormat = pDateTimeFormat };
         }
 
-        public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer) {
-            dtConverter.WriteJson(writer, value, serializer);
-        }
-    }
-
-    public class DateTimeConverter : DateTimeConverterBase {
-        private static IsoDateTimeConverter dtConverter = new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd HH:mm:ss" };
-
         public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer) {
-            return dtConverter.ReadJson(reader, objectType, existingValue, serializer);
+            return base.ReadJson(reader, objectType, existingValue, serializer);
         }
 
         public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer) {

@@ -5,8 +5,7 @@ import { Switch, Route } from "react-router-dom";
 
 class App extends Component {
   
-  render() {
-    document.fonts.load("50pt myFont")
+  render() {    
     return (
       <div className="App">
         <Switch>

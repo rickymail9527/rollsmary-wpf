@@ -33,6 +33,10 @@ namespace RollsMary.Share.Global.OptionLst.Financial {
             __lst.Add(new FinancialDisplayModel() { DisplayType = FinancialDisplayType.GROUPM_DEPOSIT, wServiceType = new string[] { "DEPOSIT" }, wTranType = new string[] { "GROUPM" } });
             __lst.Add(new FinancialDisplayModel() { DisplayType = FinancialDisplayType.GROUPM_WITHDRAWAL, wServiceType = new string[] { "WITHDRAWAL" }, wTranType = new string[] { "GROUPM" } });
 
+            __lst.Add(new FinancialDisplayModel() { DisplayType = FinancialDisplayType.ROLLING, wServiceType = new string[] { "WITHDRAWAL" }, wTranType = new string[] { "CHIPB" } });
+
+            __lst.Add(new FinancialDisplayModel() { DisplayType = FinancialDisplayType.REQUEST, wServiceType = new string[] { "WITHDRAWAL", "DEPOSIT", "TRANSFER" }, wTranType = new string[] { "CHIPB", "CHIPI", "MTHINTEREST", "CAPITAL", "FREEZE", "HOLD", "IOUSTORE", "GROUPM" } });
+
         }
 
         public static List<FinancialDisplayModel> Options { get { return __lst; } }

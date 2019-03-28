@@ -912,6 +912,12 @@ namespace RollsMary.Share.IM.IMChatService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetUnreadMessageCount", ReplyAction="*")]
         System.Threading.Tasks.Task<RollsMary.Share.IM.IMChatService.GetUnreadMessageCountResponse> GetUnreadMessageCountAsync(RollsMary.Share.IM.IMChatService.GetUnreadMessageCountRequest request);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetUnreadMessageCount_User", ReplyAction="*")]
+        RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserResponse GetUnreadMessageCount_User(RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetUnreadMessageCount_User", ReplyAction="*")]
+        System.Threading.Tasks.Task<RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserResponse> GetUnreadMessageCount_UserAsync(RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserRequest request);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SetUserReadMessageByRoomId", ReplyAction="*")]
         RollsMary.Share.IM.IMChatService.SetUserReadMessageByRoomIdResponse SetUserReadMessageByRoomId(RollsMary.Share.IM.IMChatService.SetUserReadMessageByRoomIdRequest request);
         
@@ -1161,6 +1167,78 @@ namespace RollsMary.Share.IM.IMChatService {
         
         public GetUnreadMessageCountResponseBody(int GetUnreadMessageCountResult, string pMsg) {
             this.GetUnreadMessageCountResult = GetUnreadMessageCountResult;
+            this.pMsg = pMsg;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
+    public partial class GetUnreadMessageCount_UserRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="GetUnreadMessageCount_User", Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserRequestBody Body;
+        
+        public GetUnreadMessageCount_UserRequest() {
+        }
+        
+        public GetUnreadMessageCount_UserRequest(RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserRequestBody Body) {
+            this.Body = Body;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Namespace="http://tempuri.org/")]
+    public partial class GetUnreadMessageCount_UserRequestBody {
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=0)]
+        public RollsMary.Share.IM.IMChatService.GetUnreadMessageCountRt pRt;
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=1)]
+        public string pMsg;
+        
+        public GetUnreadMessageCount_UserRequestBody() {
+        }
+        
+        public GetUnreadMessageCount_UserRequestBody(RollsMary.Share.IM.IMChatService.GetUnreadMessageCountRt pRt, string pMsg) {
+            this.pRt = pRt;
+            this.pMsg = pMsg;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
+    public partial class GetUnreadMessageCount_UserResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="GetUnreadMessageCount_UserResponse", Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserResponseBody Body;
+        
+        public GetUnreadMessageCount_UserResponse() {
+        }
+        
+        public GetUnreadMessageCount_UserResponse(RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserResponseBody Body) {
+            this.Body = Body;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Namespace="http://tempuri.org/")]
+    public partial class GetUnreadMessageCount_UserResponseBody {
+        
+        [System.Runtime.Serialization.DataMemberAttribute(Order=0)]
+        public int GetUnreadMessageCount_UserResult;
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=1)]
+        public string pMsg;
+        
+        public GetUnreadMessageCount_UserResponseBody() {
+        }
+        
+        public GetUnreadMessageCount_UserResponseBody(int GetUnreadMessageCount_UserResult, string pMsg) {
+            this.GetUnreadMessageCount_UserResult = GetUnreadMessageCount_UserResult;
             this.pMsg = pMsg;
         }
     }
@@ -1694,6 +1772,34 @@ namespace RollsMary.Share.IM.IMChatService {
             inValue.Body.pRt = pRt;
             inValue.Body.pMsg = pMsg;
             return ((RollsMary.Share.IM.IMChatService.IMChatServiceSoap)(this)).GetUnreadMessageCountAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserResponse RollsMary.Share.IM.IMChatService.IMChatServiceSoap.GetUnreadMessageCount_User(RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserRequest request) {
+            return base.Channel.GetUnreadMessageCount_User(request);
+        }
+        
+        public int GetUnreadMessageCount_User(RollsMary.Share.IM.IMChatService.GetUnreadMessageCountRt pRt, ref string pMsg) {
+            RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserRequest inValue = new RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserRequest();
+            inValue.Body = new RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserRequestBody();
+            inValue.Body.pRt = pRt;
+            inValue.Body.pMsg = pMsg;
+            RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserResponse retVal = ((RollsMary.Share.IM.IMChatService.IMChatServiceSoap)(this)).GetUnreadMessageCount_User(inValue);
+            pMsg = retVal.Body.pMsg;
+            return retVal.Body.GetUnreadMessageCount_UserResult;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserResponse> RollsMary.Share.IM.IMChatService.IMChatServiceSoap.GetUnreadMessageCount_UserAsync(RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserRequest request) {
+            return base.Channel.GetUnreadMessageCount_UserAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserResponse> GetUnreadMessageCount_UserAsync(RollsMary.Share.IM.IMChatService.GetUnreadMessageCountRt pRt, string pMsg) {
+            RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserRequest inValue = new RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserRequest();
+            inValue.Body = new RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserRequestBody();
+            inValue.Body.pRt = pRt;
+            inValue.Body.pMsg = pMsg;
+            return ((RollsMary.Share.IM.IMChatService.IMChatServiceSoap)(this)).GetUnreadMessageCount_UserAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]

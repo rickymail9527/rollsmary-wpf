@@ -229,6 +229,30 @@
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
 
+                                <GridViewColumn Header="">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button
+                                                Width="Auto"
+                                                Height="24"
+                                                Command="{Binding Path=DataContext.SCMv3TelbCageBuyChipCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                DataContext="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_Data}"
+                                                ToolTipService.ToolTip="{x:Static lang:Lang.typePOPUPSCMV3TELBCAGEBUYCHIP_Core}">
+                                                <Button.ContentTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                                            <TextBlock Text="{x:Static lang:Lang.typePOPUPSCMV3TELBCAGEBUYCHIP_Core}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </Button.ContentTemplate>
+                                            </Button>
+                                        </DataTemplate>
+
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+
                                 <!--<GridViewColumn Header="" >
                                     <GridViewColumn.CellTemplate >
                                         <DataTemplate>

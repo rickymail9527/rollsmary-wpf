@@ -861,6 +861,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
+            if (this.IsBusy) return false;
+
             string _bookingStatus = BookingRoomResult.wBookingStatus.IsNull("P");
             if (_bookingStatus == "C" && __originalBookingStatus != "C"
                 && BookingResult.wDepositAmt > 0
@@ -1015,7 +1017,9 @@ namespace CRM.Booking.ViewModel {
                         __oldBookingRoomResult.wRoomExpenseState != BookingRoomResult.wRoomExpenseState ||
                         __oldBookingRoomResult.wTotalAmount != TotalAmount ||
                         __oldBookingRoomResult.wActualTotalAmount != BookingRoomResult.wActualTotalAmount ||
-                        __oldBookingRoomResult.wTotalCost != TotalCost)
+                        __oldBookingRoomResult.wTotalCost != TotalCost ||
+                        __oldBookingRoomResult.wIsSmoke != BookingRoomResult.wIsSmoke ||
+                        __oldBookingRoomResult.wIsExtraBed != BookingRoomResult.wIsExtraBed)
                         IsDirty = true;
                 }
             }
@@ -2145,6 +2149,8 @@ namespace CRM.Booking.ViewModel {
                 wWarmReminderSMS = BookingRoomResult.wWarmReminderSMS,
                 wNoteRemark = BookingRoomResult.wNoteRemark,
                 wIsConnectedRoom = BookingRoomResult.wIsConnectedRoom,
+                wIsSmoke = BookingRoomResult.wIsSmoke,
+                wIsExtraBed = BookingRoomResult.wIsExtraBed,
                 wRemark = BookingRoomResult.wRemark,
                 wCheckoutRemarks = BookingRoomResult.wCheckoutRemarks,
                 wRoomSMSSent = BookingRoomResult.wRoomSMSSent,
@@ -2258,6 +2264,8 @@ namespace CRM.Booking.ViewModel {
             BookingRoomResult.wWarmReminderSMS = BookingRoomResult.wWarmReminderSMS == 'Y' ? 'Y' : 'N';
             BookingRoomResult.wNoteRemark = BookingRoomResult.wNoteRemark == 'Y' ? 'Y' : 'N';
             BookingRoomResult.wIsConnectedRoom = BookingRoomResult.wIsConnectedRoom == 'Y' ? 'Y' : 'N';
+            BookingRoomResult.wIsSmoke = BookingRoomResult.wIsSmoke == 'Y' ? 'Y' : 'N';
+            BookingRoomResult.wIsExtraBed = BookingRoomResult.wIsExtraBed == 'Y' ? 'Y' : 'N';
             BookingRoomResult.wRoomSMSSent = BookingRoomResult.wRoomSMSSent == 'Y' ? 'Y' : 'N';
             BookingRoomResult.wOrderNo = BookingRoomResult.wOrderNo.IsNull(string.Empty);
             BookingRoomResult.wConfirmationNo = BookingRoomResult.wConfirmationNo.IsNull(string.Empty);
@@ -2389,6 +2397,8 @@ namespace CRM.Booking.ViewModel {
             BookingRoomResult.wIsCleaning = pRoomBookingResult.wIsCleaning;
             BookingRoomResult.wNoteRemark = pRoomBookingResult.wNoteRemark;
             BookingRoomResult.wIsConnectedRoom = pRoomBookingResult.wIsConnectedRoom;
+            BookingRoomResult.wIsSmoke = pRoomBookingResult.wIsSmoke;
+            BookingRoomResult.wIsExtraBed = pRoomBookingResult.wIsExtraBed;
         }
         #endregion
 

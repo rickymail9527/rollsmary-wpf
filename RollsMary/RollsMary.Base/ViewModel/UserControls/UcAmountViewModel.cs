@@ -73,7 +73,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 RaisePropertyChanged("CurrCodeResult");
             }
         }
-
         private string _MonthRateHoldCurrCode = "";
         public string MonthRateHoldCurrCode {
             get { return _MonthRateHoldCurrCode; }
@@ -82,6 +81,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 RaisePropertyChanged("CurrCodeResult");
             }
         }
+
+        private bool __IsCNameWithCurrCode = false;
+        public bool IsCNameWithCurrCode {
+            get { return __IsCNameWithCurrCode; }
+            set {
+                Set(() => IsCNameWithCurrCode, ref __IsCNameWithCurrCode, value);
+                RaisePropertyChanged("wCName");
+            }
+        }
+
 
 
         private bool _IsEnabledwCurrCode = true;
@@ -182,6 +191,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+
+
         private string _wSourceCurrCode = "HKD";
         public string wSourceCurrCode {
             get { return _wSourceCurrCode ?? "HKD"; }
@@ -221,6 +232,17 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private Visibility _VisCurrCode;
         public Visibility VisCurrCode { get { return _VisCurrCode; } set { Set(() => VisCurrCode, ref _VisCurrCode, value); } }
 
+        private Visibility _VisCName;
+        public Visibility VisCName {
+            get { return IsCNameWithCurrCode ? Visibility.Collapsed : Visibility.Visible; }
+            set { Set(() => VisCName, ref _VisCName, value); }
+        }
+
+        private Visibility _VisCNameWithCurrCode;
+        public Visibility VisCNameWithCurrCode {
+            get { return IsCNameWithCurrCode ? Visibility.Visible : Visibility.Collapsed; }
+            set { Set(() => VisCNameWithCurrCode, ref _VisCNameWithCurrCode, value); }
+        }
         private Visibility _VisSource = Visibility.Collapsed;
         public Visibility VisSource {
             get { return wCurrCode != "HKD" && IsMonthRate && IsEnable_Marker_SourceCurrCode ? Visibility.Visible : Visibility.Collapsed; }
@@ -246,6 +268,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
         private bool _IsShowTenk = true;
         public bool IsShowTenk { get { return _IsShowTenk; } set { Set(() => IsShowTenk, ref _IsShowTenk, value); } }
+
+
         public List<CurrencyModel> CurrCodeResult {
             get {
                 List<CurrencyModel> _rtn;
@@ -290,14 +314,19 @@ namespace RollsMary.Base.ViewModel.UserControls {
                         if (!_rtn.Where(q => wCurrCode.Contains(q.wCurrCode)).Any()) {
                             if (_rtn.Any()) {
                                 wCurrCode = _rtn.FirstOrDefault().wCurrCode;
+
                             }
                         }
                     }
+
                 }
+
 
                 return _rtn;
             }
         }
+
+
 
         private List<CurrencyModel> _SourceCurrCodeResult;
         public List<CurrencyModel> SourceCurrCodeResult {

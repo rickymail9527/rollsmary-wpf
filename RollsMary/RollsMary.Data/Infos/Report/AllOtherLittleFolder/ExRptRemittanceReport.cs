@@ -28,6 +28,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
             if (__valCollect["pType"] is string) pType = __valCollect["pType"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptRemittance.xlsx";// Server.MapPath("~/ExcelTemplate/RptRemittance.xlsx");
 
@@ -36,7 +37,7 @@ namespace RollsMary.Data.Infos.Report {
                 var rpt = new ReportInfo();
                 List<GetRptRemittanceTranResult> _lst = new List<GetRptRemittanceTranResult>();
 
-                _lst = rpt.GetRptRemittanceTranList(pCompNo, pAgentCodeIn, pFDate, pTDate, pType, pLineGrp);
+                _lst = rpt.GetRptRemittanceTranList(pCompNo, pAgentCodeIn, pFDate, pTDate, pType, pLineGrp, pIncludeInactiveAccount);
                 if (!__isMacauTime && _lst.Count() > 0) {
                     foreach (var _rec in _lst) {
                         if (_rec.wCurDateTime != null) {
@@ -84,33 +85,38 @@ namespace RollsMary.Data.Infos.Report {
 
                         _ws.Cells["E" + _rowNumStr].Value = item.wStore;
                         _ws.Cells["E" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
-                        _ws.Cells["F" + _rowNumStr].Value = item.wLocation;
+
+                        //OP#26121 匯款諮詢部報表上新增MC代號
+                        _ws.Cells["F" + _rowNumStr].Value = item.wMoneyChanger;
                         _ws.Cells["F" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
 
-                        _ws.Cells["G" + _rowNumStr].Value = item.wFromCurrCName;
+                        _ws.Cells["G" + _rowNumStr].Value = item.wLocation;
                         _ws.Cells["G" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
-                        _ws.Cells["H" + _rowNumStr].Value = (item.wAmount == 0) ? 0 : item.wAmount / _sBase * (item.wTranType == "CS" ? 1 : -1);
+
+                        _ws.Cells["H" + _rowNumStr].Value = item.wFromCurrCName;
                         _ws.Cells["H" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
+                        _ws.Cells["I" + _rowNumStr].Value = (item.wAmount == 0) ? 0 : item.wAmount / _sBase * (item.wTranType == "CS" ? 1 : -1);
+                        _ws.Cells["I" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
                         //_ws.Cells["F" + _rowNumStr].Style.NumberFormat = "#,##0;-#,##0";
                         //if  (item.wTranType == "CS") _ws.Cells["F" + _rowNumStr].Style.Font.Color = Color.Red;
-                        _ws.Cells["I" + _rowNumStr].Value = (item.wFromFxRate == 0) ? 0 : item.wFromFxRate;
-                        _ws.Cells["I" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
-                        //_ws.Cells["G" + _rowNumStr].Style.NumberFormat = "#,##0.####";
-                        _ws.Cells["J" + _rowNumStr].Value = (item.wFromFxRateDiv == 0) ? 0 : item.wFromFxRateDiv;
+                        _ws.Cells["J" + _rowNumStr].Value = (item.wFromFxRate == 0) ? 0 : item.wFromFxRate;
                         _ws.Cells["J" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
-                        //_ws.Cells["H" + _rowNumStr].Style.NumberFormat = "#,##0.####";
-                        _ws.Cells["K" + _rowNumStr].Value = item.wToCurrCName;
+                        //_ws.Cells["G" + _rowNumStr].Style.NumberFormat = "#,##0.####";
+                        _ws.Cells["K" + _rowNumStr].Value = (item.wFromFxRateDiv == 0) ? 0 : item.wFromFxRateDiv;
                         _ws.Cells["K" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
-                        _ws.Cells["L" + _rowNumStr].Value = (item.wHandlingAmt == 0) ? 0 : item.wHandlingAmt / _sBase;
+                        //_ws.Cells["H" + _rowNumStr].Style.NumberFormat = "#,##0.####";
+                        _ws.Cells["L" + _rowNumStr].Value = item.wToCurrCName;
                         _ws.Cells["L" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
-                        // _ws.Cells["J" + _rowNumStr].Style.NumberFormat = "#,##0;-#,##0";
-                        _ws.Cells["M" + _rowNumStr].Value = (item.wTrasferredAmt == 0) ? 0 : item.wTrasferredAmt / _sBase * (item.wTranType == "CS" ? 1 : -1);
+                        _ws.Cells["M" + _rowNumStr].Value = (item.wHandlingAmt == 0) ? 0 : item.wHandlingAmt / _sBase;
                         _ws.Cells["M" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
+                        // _ws.Cells["J" + _rowNumStr].Style.NumberFormat = "#,##0;-#,##0";
+                        _ws.Cells["N" + _rowNumStr].Value = (item.wTrasferredAmt == 0) ? 0 : item.wTrasferredAmt / _sBase * (item.wTranType == "CS" ? 1 : -1);
+                        _ws.Cells["N" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
                         // _ws.Cells["K" + _rowNumStr].Style.NumberFormat = "#,##0;-#,##0";
                         //if (item.wTranType == "CS") _ws.Cells["K" + _rowNumStr].Style.Font.Color = Color.Red;
-                        _ws.Cells["N" + _rowNumStr].Value = item.wRemark;
-                        _ws.Cells["N" + _rowNumStr].Style.WrapText = true;
-                        _ws.Cells["N" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
+                        _ws.Cells["O" + _rowNumStr].Value = item.wRemark;
+                        _ws.Cells["O" + _rowNumStr].Style.WrapText = true;
+                        _ws.Cells["O" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
 
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();

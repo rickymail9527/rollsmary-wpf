@@ -1,8 +1,8 @@
 ﻿using Newtonsoft.Json;
-using RollsMary.Share.Helper;
+using RollsMary.Share.WebAPI.Models;
 
 namespace RollsMary.WebAPI.SCM.Models.ResponseModels {
-    public class CustFundOutRp : WebApiRpMsg {
+    public class CustFundOutRp : LegacyResponseBaseModel {
 
         private CustFundOutDataModel _wData = new CustFundOutDataModel();
         [JsonProperty(PropertyName = "data")]

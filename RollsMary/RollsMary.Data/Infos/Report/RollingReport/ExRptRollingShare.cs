@@ -41,13 +41,14 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
             if (__valCollect["pDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pDate"].ToString());
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\AtRptRollingShare_CompGroupTemp.xlsx";
             ReportInfo _info = new ReportInfo();
             try {
                 List<GetRptRollingShareResult> _lst = new List<GetRptRollingShareResult>();
 
-                _lst = _info.GetRptRollingShare(pTDate, pLineGrp).ToList<GetRptRollingShareResult>();
+                _lst = _info.GetRptRollingShare(pTDate, pLineGrp, pIncludeInactiveAccount).ToList<GetRptRollingShareResult>();
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];

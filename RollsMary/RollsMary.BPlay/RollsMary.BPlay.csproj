@@ -73,6 +73,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Model\BPlaySettleModel.cs" />
+    <Compile Include="Model\Extend\GetBPlayTranDtlResult.cs" />
     <Compile Include="Model\Message\PrintPreviewConfirmSheetMessage.cs" />
     <Compile Include="Service References\BPlayService\Reference.cs">
       <AutoGen>True</AutoGen>
@@ -199,6 +200,18 @@
     <None Include="Service References\BPlayService\BPlayService8.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\BPlayService\BPlayService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BPlayService\BPlayService91.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BPlayService\BPlayService92.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.CheckCanBPlayMaxRatioRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GenAccessTokenRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -206,6 +219,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GetAgentByCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GetBPlayAgentProfileExtRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GetBPlayCommRp.datasource">

@@ -342,6 +342,8 @@ namespace RollsMary.Share.Models.SMS {
             set { __wRatioStr = value; }
         }
 
+        public string wFlowCd { get; set; }
+
         #region V2
         public string wIsIOUV2 { get; set; }
         public decimal wOutstanding_CAP { get; set; }

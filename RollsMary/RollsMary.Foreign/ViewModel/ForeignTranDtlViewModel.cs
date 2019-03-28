@@ -261,11 +261,23 @@ namespace RollsMary.Foreign.ViewModel {
         #endregion
 
         #region Data Binding
+        // 雙面轉碼
+        private bool __isTurnoverTran;
+        public bool IsTurnoverTran {
+            get { return __isTurnoverTran; }
+            set { Set(() => IsTurnoverTran, ref __isTurnoverTran, value); }
+        }
+
         private GetForeignTranDtlResult __ForeignTranDtlData;
         public GetForeignTranDtlResult ForeignTranDtlData {
             get { return __ForeignTranDtlData; }
             set {
                 Set(() => ForeignTranDtlData, ref __ForeignTranDtlData, value);
+
+                // 雙面轉碼
+                if (value != null) {
+                    this.IsTurnoverTran = value.wIsTurnoverTran == "Y";
+                }
 
                 if (ForeignTranDtlData != null) {
                     ForeignTranDtlData.PropertyChanged -= ForeignTranDtlData_PropertyChanged;
@@ -1014,6 +1026,10 @@ namespace RollsMary.Foreign.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.msgInfoInputMissing + ": " + Lang.wCustName);
                 return false;
             }
+            //else if (IsTurnoverTran && string.IsNullOrWhiteSpace(ForeignTranDtlData.wSessionID)) {
+            //    ShowMessage(DialogType.Caution, Lang.msgInfoInputMissing + ": " + Lang.txtSessionID);
+            //    return false;
+            //}
 
             //}
 
@@ -1021,6 +1037,11 @@ namespace RollsMary.Foreign.ViewModel {
         }
 
         private async void Save_Data() {
+
+            // 雙面轉碼
+            ForeignTranDtlData.wIsTurnoverTran = IsTurnoverTran ? "Y" : "N";
+            // 雙面轉碼CageDate
+            ForeignTranDtlData.wTurnoverTranDt = LoginInfo.wInputDate ?? DateTime.UtcNow.AddHours(8);
 
             ForeignTranDtlData.wIsAdminMode = _isAdminMode ? "Y" : "N";
             _isAdminMode = false;

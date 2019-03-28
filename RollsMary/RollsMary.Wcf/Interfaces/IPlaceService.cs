@@ -509,10 +509,25 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetOpenTranRequest")]
         SetOpenTranRequestRp SetOpenTranRequest(SetOpenTranRequestRt pRt);
-		
-		[OperationInspectorBehavior]
+
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetMDContactNotesAgentTypeRatio")]
         GetMDContactNotesAgentTypeRatioRp GetMDContactNotesAgentTypeRatio(GetMDContactNotesAgentTypeRatioRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPitGamingInfoTotalAmt")]
+        GetPitGamingInfoTotalAmtRp GetPitGamingInfoTotalAmt(GetPitGamingInfoTotalAmtRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CallCreateLiveGameAdmission")]
+        CallCreateLiveGameAdmissionRp CallCreateLiveGameAdmission(CallCreateLiveGameAdmissionRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetCompSet")]
+        GetTelebetCompSetRp GetTelebetCompSet(GetTelebetCompSetRt pRt);
     }
 }

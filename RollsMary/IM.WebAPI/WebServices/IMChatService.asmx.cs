@@ -55,6 +55,18 @@ namespace IM.WebAPI.WebServices {
 
         [WebMethod]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public int GetUnreadMessageCount_User(GetUnreadMessageCountRt pRt, ref string pMsg) {
+            if (TOKEN != pRt.pToken) {
+                pMsg = "Invalid Token";
+                throw new System.Exception(pMsg);
+            }
+            IMInfo _imInfo = new IMInfo();
+            var _rtn = _imInfo.GetUnreadMessageCount_User(pRt, ref pMsg);
+            return _rtn;
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public void SetUserReadMessageByRoomId(SetUserReadMessageByRoomIdRt pRt, ref string pMsg) {
             if (TOKEN != pRt.pToken) {
                 pMsg = "Invalid Token";

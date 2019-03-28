@@ -582,6 +582,20 @@ namespace CRM.Data.DataContext.ShareContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<GetSMSLangByAgentCodeInResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetStockSalesRefNoForShare")]
+		public ISingleResult<GetStockSalesRefNoForShareResult> GetStockSalesRefNoForShare([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pStockSalesRid)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pStockSalesRid);
+			return ((ISingleResult<GetStockSalesRefNoForShareResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetServiceCounterDeptTel")]
+		public ISingleResult<GetServiceCounterDeptTelResult> GetServiceCounterDeptTel([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDeptCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pDeptCd);
+			return ((ISingleResult<GetServiceCounterDeptTelResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgentAuthListsResult
@@ -17701,6 +17715,112 @@ namespace CRM.Data.DataContext.ShareContext
 				if ((this._wLangCd != value))
 				{
 					this._wLangCd = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetStockSalesRefNoForShareResult
+	{
+		
+		private long _wStockSalesRid;
+		
+		private string _wRefNo;
+		
+		public GetStockSalesRefNoForShareResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStockSalesRid", DbType="BigInt NOT NULL")]
+		public long wStockSalesRid
+		{
+			get
+			{
+				return this._wStockSalesRid;
+			}
+			set
+			{
+				if ((this._wStockSalesRid != value))
+				{
+					this._wStockSalesRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wRefNo
+		{
+			get
+			{
+				return this._wRefNo;
+			}
+			set
+			{
+				if ((this._wRefNo != value))
+				{
+					this._wRefNo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetServiceCounterDeptTelResult
+	{
+		
+		private long _RowID;
+		
+		private string _wServiceCounterTel;
+		
+		private string _wDepartmentCode;
+		
+		public GetServiceCounterDeptTelResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wServiceCounterTel", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wServiceCounterTel
+		{
+			get
+			{
+				return this._wServiceCounterTel;
+			}
+			set
+			{
+				if ((this._wServiceCounterTel != value))
+				{
+					this._wServiceCounterTel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDepartmentCode", DbType="VarChar(30)")]
+		public string wDepartmentCode
+		{
+			get
+			{
+				return this._wDepartmentCode;
+			}
+			set
+			{
+				if ((this._wDepartmentCode != value))
+				{
+					this._wDepartmentCode = value;
 				}
 			}
 		}

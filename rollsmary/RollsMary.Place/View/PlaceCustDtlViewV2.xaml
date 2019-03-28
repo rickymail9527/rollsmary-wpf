@@ -26,9 +26,9 @@
     d:DesignHeight="2000"
     d:DesignWidth="2000"
     mc:Ignorable="d ignore">
-
     <DockPanel Background="White">
         <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl2" />
             <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <converter:AmountConvertor x:Key="AmountConvertor" />
             <Style
@@ -120,10 +120,7 @@
             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                 <StackPanel Orientation="Vertical">
                     <!--  info  -->
-                    <Border
-                        Margin="10"
-                        BorderBrush="#347bcc"
-                        BorderThickness="0,0,0,1">
+                    <Border BorderThickness="0,0,0,1" BorderBrush="#347bcc" Margin="10">
                         <DockPanel LastChildFill="False">
                             <StackPanel
                                 HorizontalAlignment="Left"
@@ -154,7 +151,7 @@
                             <ColumnDefinition Width="200" />
                             <ColumnDefinition Width="310" />
                             <ColumnDefinition Width="250" />
-                            <ColumnDefinition Width="250" />
+                            <ColumnDefinition Width="430"/>
                             <ColumnDefinition Width="200" />
                             <ColumnDefinition Width="200" />
                         </Grid.ColumnDefinitions>
@@ -566,18 +563,15 @@
                                 BorderBrush="LightGray"
                                 Text="{Binding Path=CustWinLossData.wGambleTableUpAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}" />
                         </StackPanel>
-
-                        <StackPanel
-                            Grid.Row="2"
-                            Grid.Column="3"
-                            Orientation="Vertical">
-                            <StackPanel Orientation="Horizontal">
+                        <StackPanel Orientation="Horizontal" Grid.Column="3" Grid.Row="2">
+                            <StackPanel Orientation="Vertical" Grid.Column="3" Grid.Row="2">
+                                <StackPanel Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.global_txtRouteUsrID}" />
                                 <TextBlock
                                     Margin="0,0,0,0"
                                     Style="{StaticResource TextStyle_Label_V2}"
                                     Text=":" />
-                            </StackPanel>
+                                </StackPanel>
                             <TextBox
                                 Width="150"
                                 Height="25"
@@ -586,7 +580,34 @@
                                 BorderBrush="LightGray"
                                 IsEnabled="False"
                                 Text="{Binding Path=CustWinLossData.wRouteUsrID, Mode=TwoWay}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Vertical" Margin="10,0,0,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.txtSession}" Style="{StaticResource TextStyle_Label_V2}" />
+                                    <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBox Text="{Binding Path=CustWinLossData.wAdmissionID, Mode=TwoWay}" 
+                                         BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" 
+                                         IsEnabled="{Binding IsEnableAdmissionID}"/>
+                                </StackPanel>
+                                
+                            </StackPanel>
+                            <StackPanel Orientation="Vertical" Margin="10,0,0,0">
+                                <Button
+                                        Margin="0,14,0,0"
+                                        HorizontalAlignment="Left"
+                                        Width="100"
+                                        Command="{Binding CreateLiveGameAdmissionCommand}"
+                                        Content="{x:Static lang:Lang.global_btnCreateLiveGameAdmission}"
+                                        IsEnabled="{Binding IsEnableCreateLiveGameAdmission}"
+                                        Style="{StaticResource ButtonStyle_Global}" 
+                                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}" 
+                                        b:AdornerBehaviour.ShowAdorner="{Binding IsBusy2}"
+                                        Visibility="{Binding ShowCreateLiveGameAdmission, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                            </StackPanel>
                         </StackPanel>
+                        
 
                         <StackPanel
                             Grid.Row="2"

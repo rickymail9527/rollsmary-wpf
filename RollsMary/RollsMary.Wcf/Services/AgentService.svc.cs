@@ -9,9 +9,11 @@ using RollsMary.Wcf.Helpers;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels;
 using RollsMary.Wcf.ResponseModels.Agent;
+using SwaggerWcf.Attributes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.ServiceModel;
 
 namespace RollsMary.Wcf.Services {
@@ -19,8 +21,15 @@ namespace RollsMary.Wcf.Services {
     // NOTE: You can use the "Rename" command on the "Refactor" menu to change the class name "AgentService" in code, svc and config file together.
     // NOTE: In order to launch WCF Test Client for testing this service, please select AgentService.svc or AgentService.svc.cs at the Solution Explorer and start debugging.
     [ServiceBehavior(AddressFilterMode = AddressFilterMode.Any)]
+    [SwaggerWcf("/AgentService.svc")]
+    [SwaggerWcfTag("AgentService")]
+
     public class AgentService : IAgentService {
 
+        [SwaggerWcfTag("AgentService")]
+        [SwaggerWcfResponse(HttpStatusCode.OK, "Agent (戶口) Permit Data found")]
+        [SwaggerWcfResponse(HttpStatusCode.NotFound, "Service Not Found")]
+        [SwaggerWcfResponse(HttpStatusCode.InternalServerError, "Internal error (錯誤)", true)]
         public GetAgentSummary_PermitRp GetAgentSummary_Permit(GetAgentSummary_PermitRt pRt) {
             GetAgentSummary_PermitRp _rp = new GetAgentSummary_PermitRp();
 
@@ -37,6 +46,11 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        [SwaggerWcfTag("AgentService")]
+        [SwaggerWcfResponse(HttpStatusCode.OK, "Agent (戶口) found")]
+        [SwaggerWcfResponse(HttpStatusCode.NotFound, "Service Not Found")]
+        [SwaggerWcfResponse(HttpStatusCode.InternalServerError, "Internal error (錯誤)", true)]
         public GetAgentSummary_ExistRp GetAgentSummary_Exist(GetAgentSummaryRt pRt) {
             GetAgentSummary_ExistRp _rp = new GetAgentSummary_ExistRp();
 
@@ -54,6 +68,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        [SwaggerWcfTag("AgentService")]
         public GetAgentSummaryRp GetAgentSummary(GetAgentSummaryRt pRt) {
             GetAgentSummaryRp _rp = new GetAgentSummaryRp();
 
@@ -3284,6 +3299,10 @@ namespace RollsMary.Wcf.Services {
         //    return _rp;
         //}
 
+        [SwaggerWcfTag("AgentService2")]
+        [SwaggerWcfResponse(HttpStatusCode.OK, "MD Agent (戶口) Data found")]
+        [SwaggerWcfResponse(HttpStatusCode.NotFound, "Service Not Found")]
+        [SwaggerWcfResponse(HttpStatusCode.InternalServerError, "Internal error (錯誤)", true)]
         public GetMDAgentList_MDDRp GetMDAgentList_MDD(GetMDAgentSearchRt pRt) {
             GetMDAgentList_MDDRp _rp = new GetMDAgentList_MDDRp();
             string _msg = string.Empty;
@@ -4109,7 +4128,80 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        #region SUNERP
+        public GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
+            GetAgentProfileAppsSettingRp _rp = new GetAgentProfileAppsSettingRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentProfileAppsSetting(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        #endregion
+
+
+        public SetAgentAppsAuthAccessRp SetAgentAppsAuthAccess(SetAgentAppsAuthAccessRt pRt) {
+            SetAgentAppsAuthAccessRp _rp = new SetAgentAppsAuthAccessRp();
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wResult = _info.SetAgentAppsAuthAccess(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+
+        }
+
+        public SendTelbAgentWebPasswordSMSRp SendTelbAgentWebPasswordSMS(SendTelbAgentWebPasswordSMSRt pRt) {
+            SendTelbAgentWebPasswordSMSRp _rp = new SendTelbAgentWebPasswordSMSRp();
+
+            int? _errCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _info.SendTelbAgentWebPasswordSMS(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+
+        }
+
+        public GetAgentAppsAuthAccessRp GetAgentAppsAuthAccess(GetAgentAppsAuthAccessRt pRt) {
+            GetAgentAppsAuthAccessRp _rp = new GetAgentAppsAuthAccessRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wResult = _info.GetAgentAppsAuthAccess(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+
+            }
+
+            return _rp;
+
+        }
     }
 }
-
 

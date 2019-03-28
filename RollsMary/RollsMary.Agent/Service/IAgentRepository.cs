@@ -376,5 +376,15 @@ namespace RollsMary.Agent.Service {
         Task<GetRemittanceTranListRp> GetRemittanceTranList(GetRemittanceTranListRt pRt);
 
         Task<GetRemittanceLabelRp> GetRemittanceLabelAsync(GetByAgentCodeIn pRt);
+
+        #region SUNERP
+        Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt);
+        #endregion
+
+        Task<GetAgentAppsAuthAccessRp> GetAgentAppsAuthAccessAsync(GetAgentAppsAuthAccessRt pRt);
+
+        Task<SetAgentAppsAuthAccessRp> SetAgentAppsAuthAccessAsync(SetAgentAppsAuthAccessRt pRt);
+
+        Task<SendTelbAgentWebPasswordSMSRp> SendTelbAgentWebPasswordSMSAsync(SendTelbAgentWebPasswordSMSRt pRt);
     }
 }

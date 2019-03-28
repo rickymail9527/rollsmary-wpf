@@ -26,8 +26,8 @@
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
 
             <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
-            <BindingProxy x:Key="RUProxy" Value="{Binding DeptRespRoomResult.wDeptStatus, Converter={In List='CS_RU,RU'}}" />
-            <BindingProxy x:Key="CLProxy" Value="{Binding DeptRespRoomResult.wDeptStatus, Converter={In List='CL,CL2'}}" />
+            <BindingProxy x:Key="RUProxy" Value="{Binding DeptRespRoomResult.wDeptStatus, Converter={InList}, ConverterParameter='CS_RU,RU'}" />
+            <BindingProxy x:Key="CLProxy" Value="{Binding DeptRespRoomResult.wDeptStatus, Converter={InList}, ConverterParameter='CL,CL2'}" />
 
             <Style x:Key="TitleTextBlockStyle" TargetType="{x:Type TextBlock}">
                 <Setter Property="Padding" Value="16,8" />
@@ -78,7 +78,7 @@
                 <Button Margin="16,0" HorizontalAlignment="Right" Style="{StaticResource CloseButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
-                            <ei:CallMethodAction MethodName="SendChatMessage" TargetObject="{Binding}"/>
+                            <ei:CallMethodAction MethodName="CloseButton_Click" TargetObject="{Binding}"/>
                         </i:EventTrigger>
                         <i:EventTrigger EventName="Click">
                             <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:DeptRoomMsgView}}" />
@@ -147,8 +147,8 @@
                                 SelectedValuePath="KeyID"
                                 SelectedValue="{Binding wRoomRid, Mode=OneWay}"
                                 ItemsSource="{Binding Value.HotelRoomLst, Source={StaticResource DataContextProxy}}" />
-                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtRoomAmtSummaryTitle}, StringFormat={}{0}：}" />
-                            <TextBlock Style="{StaticResource ContentTextBlockStyle}" TextWrapping="Wrap" Text="{Binding Value.ReqRoomAmt, Source={StaticResource DataContextProxy}}" />
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtDeptRoomQtySummaryTitle}, StringFormat={}{0}：}" />
+                            <TextBlock Style="{StaticResource ContentTextBlockStyle}" TextWrapping="Wrap" Text="{Binding Value.ReqRoomQty, Source={StaticResource DataContextProxy}}" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtCheckInDateTitle}, StringFormat={}{0}：}" />
@@ -211,8 +211,8 @@
                                 SelectedValuePath="KeyID"
                                 SelectedValue="{Binding wRoomRid, Mode=OneWay}"
                                 ItemsSource="{Binding Value.HotelRoomLst, Source={StaticResource DataContextProxy}}" />
-                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtRoomAmtSummaryTitle}, StringFormat={}{0}：}" />
-                            <TextBlock Style="{StaticResource ContentTextBlockStyle}" TextWrapping="Wrap" Text="{Binding Value.RespRoomAmt, Source={StaticResource DataContextProxy}}" />
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtDeptRoomQtySummaryTitle}, StringFormat={}{0}：}" />
+                            <TextBlock Style="{StaticResource ContentTextBlockStyle}" TextWrapping="Wrap" Text="{Binding Value.RespRoomQty, Source={StaticResource DataContextProxy}}" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtHotelRefNo}, StringFormat={}{0}：}" />

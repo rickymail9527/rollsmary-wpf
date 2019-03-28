@@ -101,6 +101,7 @@
                                         <RowDefinition Height="30" />
                                         <RowDefinition Height="30" />
                                         <RowDefinition Height="30" />
+                                        <RowDefinition Height="30" />
                                     </Grid.RowDefinitions>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="120" />
@@ -641,6 +642,54 @@
                                         TextAlignment="Right" />
 
 
+                                    <!--  Poker額  -->
+                                    <TextBlock
+                                        Grid.Row="15"
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.wPokerCreditAmt}"
+                                        TextAlignment="Right" />
+                                    <TextBlock
+                                        Name="wPokerCreditAmtOrg"
+                                        Grid.Row="15"
+                                        Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Path=wPokerCreditAmtOrg, Mode=OneWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"
+                                        TextAlignment="Right" />
+                                    <TextBox
+                                        x:Name="numPokerCreditAmt"
+                                        Grid.Row="15"
+                                        Grid.Column="3"
+                                        IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
+                                        PreviewTextInput="NumberValidationTextBox"
+                                        Style="{StaticResource TextBoxStyle}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="TextChanged">
+                                                <vm:AddValueToPropertyAction
+                                                    TargetValue="{Binding Text, Mode=TwoWay, ElementName=wPokerCreditAmtSum}"
+                                                    Value1="{Binding Text, ElementName=wPokerCreditAmtOrg}"
+                                                    Value2="{Binding Text, ElementName=numPokerCreditAmt}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                        <TextBox.Text>
+                                            <Binding
+                                                Converter="{StaticResource Amount10kConvertor}"
+                                                Mode="TwoWay"
+                                                NotifyOnValidationError="True"
+                                                Path="wPokerCreditAmtDiff"
+                                                ValidatesOnExceptions="True" />
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <TextBlock
+                                        Name="wPokerCreditAmtSum"
+                                        Grid.Row="15"
+                                        Grid.Column="7"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Path=wPokerCreditAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"
+                                        TextAlignment="Right" />
+
+
                                     <!--  符號  -->
                                     <TextBlock
                                         Grid.Row="1"
@@ -714,6 +763,13 @@
                                         Style="{x:Null}"
                                         Text="+"
                                         TextAlignment="Center" />
+                                    <TextBlock
+                                        Grid.Row="15"
+                                        Grid.Column="2"
+                                        VerticalAlignment="Center"
+                                        Style="{x:Null}"
+                                        Text="+"
+                                        TextAlignment="Center" />
 
                                     <TextBlock
                                         Grid.Row="2"
@@ -782,10 +838,17 @@
                                         Style="{x:Null}"
                                         Text="="
                                         TextAlignment="Center" />
+                                    <TextBlock
+                                        Grid.Row="15"
+                                        Grid.Column="6"
+                                        VerticalAlignment="Center"
+                                        Style="{x:Null}"
+                                        Text="="
+                                        TextAlignment="Center" />
                                     <!--  批額到期日  -->
 
                                     <TextBlock
-                                        Grid.Row="15"
+                                        Grid.Row="16"
                                         Grid.Column="0"
                                         VerticalAlignment="Center"
                                         Style="{StaticResource LabelStyle}"
@@ -793,7 +856,7 @@
                                         TextAlignment="Right"
                                         Visibility="{Binding wIsDirectCreditAcc, Converter={StaticResource YesNoToVisibilityConverter}}" />
                                     <DatePicker
-                                        Grid.Row="15"
+                                        Grid.Row="16"
                                         Grid.Column="1"
                                         SelectedDate="{Binding wCreditExpiryDate, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"
                                         Style="{StaticResource DatePickerStyle}"

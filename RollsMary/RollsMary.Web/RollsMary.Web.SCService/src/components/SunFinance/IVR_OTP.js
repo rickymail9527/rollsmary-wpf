@@ -1,23 +1,29 @@
 import React, { Component } from "react";
 import PropTypes from "prop-types";
+import "../../scss/SunFinance.css";
 import strings from "../../constants/lang";
 import AlertConfirm from "../AlertConfirm/AlertConfirm";
+import convertToWords from "../../utils/convertNumToWords";
+import Loading from "../../components/Loading";
+import trimReqID from "../../utils/trimReqID";
+import { rtnMsgTitle, rtnMsg } from "../../utils/apiUtils"
 
 export default class IVR_OTP extends Component {
-
   componentDidUpdate(prevProps, prevState) {
     if (
+      this.props.verifyResult.processState !==
+        prevProps.verifyResult.processState &&
       this.props.verifyResult.processState === 2 &&
       this.props.verifyResult.response.wSuccess
     ) {
-      this.props.history.push(this.props.successurl);
+      this.props.showAlert("", strings.success);
     }
 
     if (
       prevProps.verifyResult !== this.props.verifyResult &&
       this.props.verifyResult.processState === 3
     ) {
-      this.props.showAlert();
+      this.props.showAlert(this.getAlertMsgTitle(), this.getAlertMsgBody());
     }
   }
 
@@ -29,9 +35,13 @@ export default class IVR_OTP extends Component {
     } else {
       switch (this.props.langCode) {
         case "zh-TW":
-          return "第" + digits[number] + "個位:";
+          return (
+            "第" + convertToWords(digits[number], this.props.langCode) + "個位:"
+          );
         case "zh-CN":
-          return "第" + digits[number] + "个位:";
+          return (
+            "第" + convertToWords(digits[number], this.props.langCode) + "个位:"
+          );
         case "en-US":
           if (digits[number] === "1") {
             return digits[number] + "st digit:";
@@ -43,15 +53,34 @@ export default class IVR_OTP extends Component {
             return digits[number] + "th digit:";
           }
         case "ja_JP":
-          return "第" + digits[number] + "ケタ目:";
+          return (
+            "第" +
+            convertToWords(digits[number], this.props.langCode) +
+            "ケタ目:"
+          );
         case "ko-KR":
-          return "第" + digits[number] + "번째 자리:";
+          return (
+            "第" +
+            convertToWords(digits[number], this.props.langCode) +
+            "번째 자리:"
+          );
         case "th-TH":
-          return "หลักที่ " + digits[number] + ":";
+          return (
+            "หลักที่ " +
+            convertToWords(digits[number], this.props.langCode) +
+            ":"
+          );
         default:
-          return "第" + digits[number] + "個位:";
+          return (
+            "第" + convertToWords(digits[number], this.props.langCode) + "個位:"
+          );
       }
     }
+  };
+
+  getPlaceholder = num => {
+    let placeholder = strings.subtitle + this.getDigit(num);
+    return placeholder.slice(0, -1);
   };
 
   handleFocus = e => {
@@ -59,23 +88,33 @@ export default class IVR_OTP extends Component {
   };
 
   getAlertMsgTitle = () => {
-    switch (this.props.verifyResult.error.wMsgNo) {
-      case "10000026":
-      case "10005002":
-      case "10000027":
-      case "10005003":
-      case "10016011":
-        return strings.av_title;
-      default:
-        return "";
-    }
+    return rtnMsgTitle(this.props.verifyResult.error.wMsgNo) 
   };
 
   getAlertMsgBody = () => {
-    if (strings[this.props.verifyResult.error.wMsgNo] === undefined) {
-      return strings.av_title + " " + this.props.verifyResult.error.wMsgNo;
-    } else {
-      return strings[this.props.verifyResult.error.wMsgNo];
+    return rtnMsg(this.props.verifyResult.error.wMsgNo)
+  };
+
+  getText = (sys_function, textType) => {
+    switch (sys_function) {
+      case "SETTRANSFERCENTRE":
+      case "IVR_PARTIAL":
+        if (textType === "title") {
+          // TODO: to be amended later
+          return this.props.agentCName && this.props.agentCode ? (
+            <span>{`${this.props.agentCode} | ${this.props.agentCName}`}</span>
+          ) : (
+            ""//"AA組 9999 | 陳一一"
+          );
+        }
+        break;
+      case "SETAUTH":
+        if (textType === "title") {
+          return strings.veriPW_title;
+        }
+        break;
+      default:
+        return "";
     }
   };
 
@@ -83,7 +122,7 @@ export default class IVR_OTP extends Component {
     strings.setLanguage(this.props.langCode);
 
     return (
-      <React.Fragment>
+      <div style={{ position: "relative" }}>
         <form noValidate onSubmit={this.props.handleSubmit}>
           {/* <div
             className="lwrapper col-xs-12"
@@ -94,9 +133,16 @@ export default class IVR_OTP extends Component {
             </div>
           </div> */}
 
+          <div className="sc-title-bg sc-title">
+            {this.getText(this.props.sys_function, "title")}
+          </div>
 
           <div className="lwrapper col-12">
-            <div className="title">{strings.subtitle}</div>
+            <div className="title">
+              {this.props.sys_function !== "IVR_PARTIAL"
+                ? strings.cage_subtitle
+                : strings.subtitle}
+            </div>
           </div>
 
           <div className="form-group row col-12 inputDivSun">
@@ -113,6 +159,7 @@ export default class IVR_OTP extends Component {
               name="ivrPassword1"
               onFocus={this.handleFocus}
               onChange={this.props.fieldChange}
+              placeholder={this.getPlaceholder(0)}
               type="password"
               maxLength="1"
               pattern="[0-9]*"
@@ -141,6 +188,7 @@ export default class IVR_OTP extends Component {
               name="ivrPassword2"
               onFocus={this.handleFocus}
               onChange={this.props.fieldChange}
+              placeholder={this.getPlaceholder(1)}
               type="password"
               maxLength="1"
               pattern="[0-9]*"
@@ -169,6 +217,7 @@ export default class IVR_OTP extends Component {
               name="ivrPassword3"
               onFocus={this.handleFocus}
               onChange={this.props.fieldChange}
+              placeholder={this.getPlaceholder(2)}
               type="password"
               maxLength="1"
               pattern="[0-9]*"
@@ -197,6 +246,7 @@ export default class IVR_OTP extends Component {
               name="ivrPassword4"
               onFocus={this.handleFocus}
               onChange={this.props.fieldChange}
+              placeholder={this.getPlaceholder(3)}
               type="password"
               maxLength="1"
               pattern="[0-9]*"
@@ -225,6 +275,7 @@ export default class IVR_OTP extends Component {
               name="wOneTimePassword"
               onFocus={this.handleFocus}
               onChange={this.props.fieldChange}
+              placeholder={strings.inputDynPW}
               type="password"
               pattern="[0-9]*"
               autoComplete="off"
@@ -238,12 +289,13 @@ export default class IVR_OTP extends Component {
                 {this.props.convertExpiredTime}
                 <br />
                 {strings.msg}
-                {this.props.requestId}
+                {/* should not be requestID, need to get sms No from API */}
+                {trimReqID(this.props.requestId)}
               </span>
             </div>
           </div>
 
-          <div className="wrapper col-12">
+          <div className="wrapper col-*">
             <input
               autoComplete="off"
               type="button"
@@ -255,8 +307,8 @@ export default class IVR_OTP extends Component {
               onClick={this.props.resetOTP}
             />
           </div>
-          
-          <div className="wrapper col-12">
+
+          <div className="wrapper col-*">
             <input
               type="submit"
               value={strings.confirm}
@@ -271,11 +323,13 @@ export default class IVR_OTP extends Component {
         {this.props.showAlertFlag && (
           <AlertConfirm
             onClickConfirm={this.props.hideAlert}
-            header={this.getAlertMsgTitle()}
-            body={this.getAlertMsgBody()}
+            header={this.props.msgheader}
+            body={this.props.msg}
           />
         )}
-      </React.Fragment>
+
+        {this.props.verifyResult.processState === 1 && <Loading />}
+      </div>
     );
   }
 }
@@ -297,8 +351,11 @@ IVR_OTP.propTypes = {
   fieldChange: PropTypes.func.isRequired,
   isDisableSubmit: PropTypes.bool.isRequired,
   handleSubmit: PropTypes.func.isRequired,
-  hideAlert:PropTypes.func.isRequired,
-  showAlert:PropTypes.func.isRequired,
-  showAlertFlag:PropTypes.bool.isRequired,
-  history:PropTypes.object.isRequired
+
+  msgheader: PropTypes.string.isRequired,
+  msg: PropTypes.string.isRequired,
+  showAlert: PropTypes.func.isRequired,
+  hideAlert: PropTypes.func.isRequired,
+  showAlertFlag: PropTypes.bool.isRequired,
+  history: PropTypes.object.isRequired
 };

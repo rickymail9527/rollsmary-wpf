@@ -10,11 +10,13 @@ namespace RollsMary.QueryNotification {
     public class Core {
         private const string RM_CONNECTION_STR = "RollsMary.Data.Properties.Settings.RollsMaryConnectionString";
         private const string CRM_CONNECTION_STR = "RollsMary.Data.Properties.Settings.CRMConnectionString";
+        private const string SUNERP_CONNECTION_STR = "RollsMary.Data.Properties.Settings.SUNERPConnectionString";
 
         private List<GetQueryNotificationResult> __observeQueryLst = new List<GetQueryNotificationResult>();
         private Dictionary<string, QueryListenerModel> __nameToQueryListener = new Dictionary<string, QueryListenerModel>();
         private string __connectionStr = ConfigurationManager.ConnectionStrings[RM_CONNECTION_STR].ConnectionString;
         private string __crmConnectionStr = ConfigurationManager.ConnectionStrings[CRM_CONNECTION_STR].ConnectionString;
+        private string __sunerpConnectionStr = ConfigurationManager.ConnectionStrings[SUNERP_CONNECTION_STR].ConnectionString;
         private bool __disposed = false;
 
         ~Core() { // finalizer
@@ -33,6 +35,7 @@ namespace RollsMary.QueryNotification {
             __disposed = true;
             SqlDependency.Stop(__connectionStr);
             SqlDependency.Stop(__crmConnectionStr);
+            SqlDependency.Stop(__sunerpConnectionStr);
 
             GC.SuppressFinalize(this);
         }
@@ -46,6 +49,9 @@ namespace RollsMary.QueryNotification {
 
             SqlDependency.Stop(__crmConnectionStr);
             SqlDependency.Start(__crmConnectionStr);
+
+            SqlDependency.Stop(__sunerpConnectionStr);
+            SqlDependency.Start(__sunerpConnectionStr);
 
             __observeQueryLst = GetQueryNotification();
 
@@ -75,7 +81,7 @@ namespace RollsMary.QueryNotification {
                             }
                         }
 
-                        __nameToQueryListener[_qn.wQueryName] = new QueryListenerModel(_dbConnStr, _qn.wQueryName, _qn.wType, _qn.wObserveCmd, _qn.wAnalyseCmd, _qn.wLastestUpdateTime ?? DateTime.Now, _qn.wTableName, _qn.wExtraCondition);
+                        __nameToQueryListener[_qn.wQueryName] = new QueryListenerModel(_dbConnStr, _qn.wQueryName, _qn.wType, _qn.wObserveCmd, _qn.wAnalyseCmd, _qn.wLastestUpdateTime ?? DateTime.Now, _qn.wTableName, _qn.wExtraCondition, _qn.wDBName);
                     }
                 }
             }

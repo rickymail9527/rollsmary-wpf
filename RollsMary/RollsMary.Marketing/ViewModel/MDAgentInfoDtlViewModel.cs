@@ -218,6 +218,15 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => ShowIDPhoto, ref _ShowIDPhoto, value); }
         }
 
+        private Visibility _ShowLoyaltyRating = Visibility.Visible;
+        public Visibility ShowLoyaltyRating {
+            get {
+
+                return _ShowLoyaltyRating;
+            }
+            set { Set(() => ShowLoyaltyRating, ref _ShowLoyaltyRating, value); }
+        }
+
 
         #region MD跟進人
         private UcDepartmentViewModel _UcDepartmentVM;
@@ -1087,8 +1096,39 @@ namespace RollsMary.Marketing.ViewModel {
 
         #endregion
 
+        #region 忠誠度評級
+        private string _SelectedLoyaltyRatingItem = "";
+        public string SelectedLoyaltyRatingItem {
+            get { return _SelectedLoyaltyRatingItem; }
+            set {
+                Set(() => SelectedLoyaltyRatingItem, ref _SelectedLoyaltyRatingItem, value);
+            }
+        }
+
+        private List<Share.Models.Option> _LoyaltyRatingLst = new List<Share.Models.Option>();
+        public List<Share.Models.Option> LoyaltyRatingLst {
+            get {
+                return _LoyaltyRatingLst;
+            }
+            set { Set(() => LoyaltyRatingLst, ref _LoyaltyRatingLst, value); }
+        }
+
+        private GetAgentTypeIdentityLstResult __AgentTypeIdentityLstResult = new GetAgentTypeIdentityLstResult();
+        public GetAgentTypeIdentityLstResult AgentTypeIdentityLstResult {
+            get {
+
+                return __AgentTypeIdentityLstResult;
+            }
+            set {
+                Set(() => AgentTypeIdentityLstResult, ref __AgentTypeIdentityLstResult, value);
+            }
+        }
+
+
+        #endregion
+
         #region 第五部分: 申請貸款所需文件
-        private string _UploadRule3 = Lang.txtPart5_CreditDoc_Rule3
+        private string _UploadRule3 = Lang.txtPart6_CreditDoc_Rule3
                                                         .Replace('x', '&')
                                                         .Replace('y', '%')
                                                         .Replace('z', '$');
@@ -1791,7 +1831,7 @@ namespace RollsMary.Marketing.ViewModel {
 
                     AgentLevel = (string)(new OptionConverter().Convert(_Lst.wAgentLevel, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options_All, null));
                     AgentType = (string)(new OptionConverter().Convert(_Lst.wAgentType, new AgentGamblersOptLst().GetType(), AgentGamblersOptLst.Options, null));
-
+                    UpdateLoyaltyRatingLst(_Lst.wAgentCodeIn);
                     UcFollowDateVM.wDate = _Lst.wFollowDt;
                     GetUsrByRowId(_Lst.wFollowBy);
                     FollowUsrId = _Lst.wUsrId;
@@ -1826,12 +1866,12 @@ namespace RollsMary.Marketing.ViewModel {
                     //  LogData();
 
                 } else {
-
                     this.Set_CommandEnable(CommandLst.ApproveCommand, false);
                     this.Set_CommandEnable(CommandLst.ExportCommand, false);
                     this.Set_CommandEnable(CommandLst.PrintCommand, false);
                     this.Set_CommandEnable(CommandLst.DelCommand, false);
                     IsEnableGetAgentMDInfo = true;
+                    ShowLoyaltyRating = Visibility.Collapsed;
                 }
             }
 
@@ -1893,6 +1933,7 @@ namespace RollsMary.Marketing.ViewModel {
                     if (curRefID == 0)
                         LoadGetEAgentLastRecord(__ucAgentVM.wAgentCodeIn, GetEAgentMDInfoRst.wIDNo);
 
+                    UpdateLoyaltyRatingLst(__ucAgentVM.wAgentCodeIn);
                     ShowAgentPhoto = Visibility.Visible;
                     ShowAgentContact = Visibility.Visible;
                     ShowIDContact = Visibility.Collapsed;
@@ -2336,6 +2377,7 @@ namespace RollsMary.Marketing.ViewModel {
                                 UcTeamMemberVM.wTeamMemberRid = GetEAgentMDInfoRst.wFollowBy ?? 0;
                             }
                             AgentType = (string)(new OptionConverter().Convert(GetEAgentMDInfoRst.wAgentType, new AgentGamblersOptLst().GetType(), AgentGamblersOptLst.Options, null));
+                            SelectedLoyaltyRatingItem = GetEAgentMDInfoRst.wLoyaltyRating == "" ? "" : GetEAgentMDInfoRst.wLoyaltyRating;
                         }
                     }
                 } catch (Exception _ex) {
@@ -3101,10 +3143,14 @@ namespace RollsMary.Marketing.ViewModel {
             }
 
             if (GetEAgentMDOtherInfoLst_Desc.Count() == 0) {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtPart7_RecommendDesc);
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtPart8_RecommendDesc);
                 return false;
             }
 
+            if (string.IsNullOrEmpty(SelectedLoyaltyRatingItem) && (AgentTypeIdentityLstResult.wAgentIdentity.ToLower().Contains("share") || AgentTypeIdentityLstResult.wAgentIdentity.ToLower().Contains("agent"))) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtPart5_LoyaltyRating);
+                return false;
+            }
 
             GetEAgentMDOtherInfoLst.AddRange(DeleteAgentMDOtherInfoLst);
 
@@ -3119,6 +3165,7 @@ namespace RollsMary.Marketing.ViewModel {
             GetEAgentMDInfoRst.wProvinceCode = UcNationFixedAddressVM.EnteredProvince.wCountryCode;
             GetEAgentMDInfoRst.wCityCode = UcNationFixedAddressVM.EnteredCity.wCountryCode;
             GetEAgentMDInfoRst.wCountyCode = UcNationFixedAddressVM.EnteredCounty.wCountryCode;
+            GetEAgentMDInfoRst.wLoyaltyRating = SelectedLoyaltyRatingItem;
 
             GetEAgentMDCompInfoRst.wCompNationality = UcNationCompVM.EnteredCountry.wCountryCode;
             GetEAgentMDCompInfoRst.wNationality = UcNationCompVM.EnteredCountry.wCountryCode;
@@ -3679,6 +3726,35 @@ namespace RollsMary.Marketing.ViewModel {
             } else {
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.msgAgentMDHasReportWithSameIDNo);
+                }
+            }
+        }
+
+        private async void UpdateLoyaltyRatingLst(string pAgentCodeIn) {
+            if (!string.IsNullOrEmpty(pAgentCodeIn)) {
+                try {
+                    List<GetAgentTypeIdentityRtModel> __tmpData = new List<GetAgentTypeIdentityRtModel>();
+                    __tmpData.Add(new GetAgentTypeIdentityRtModel() { wAgentCodeIn = pAgentCodeIn });
+                    GetAgentTypeIdentityLstRp _rp = await _repository.GetAgentTypeIdentityLstAsync(new GetAgentTypeIdentityLstRt {
+                        pData = __tmpData.ToArray()
+                    });
+                    if (_rp != null) {
+                        if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                            AgentTypeIdentityLstResult = new GetAgentTypeIdentityLstResult();
+                            AgentTypeIdentityLstResult = _rp.wLst.FirstOrDefault();
+                            if (AgentTypeIdentityLstResult.wAgentIdentity.ToLower().Contains("agent")) {
+                                LoyaltyRatingLst = Share.Global.OptionLst.LoyaltyRatingOptLst.AgentOptions;
+                                ShowLoyaltyRating = Visibility.Visible;
+                            } else if (AgentTypeIdentityLstResult.wAgentIdentity.ToLower().Contains("share")) {
+                                LoyaltyRatingLst = Share.Global.OptionLst.LoyaltyRatingOptLst.ShareOptions;
+                                ShowLoyaltyRating = Visibility.Visible;
+                            } else {
+                                ShowLoyaltyRating = Visibility.Collapsed;
+                            }
+                        }
+                    }
+                } catch (Exception _ex) {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
                 }
             }
         }

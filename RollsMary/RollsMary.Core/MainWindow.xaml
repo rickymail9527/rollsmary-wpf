@@ -260,6 +260,29 @@
                         </StackPanel>
                     </Button>-->
                     <Button
+                        x:Name="btnPitV2"
+                        Width="Auto"
+                        MaxWidth="280"
+                        Margin="0,0,3,0"
+                        Background="{Binding PitBtnBackgroundColor}"
+                        Command="{Binding PitCommand}"
+                        Foreground="{Binding PitBtnForegroundColor}"
+                        Style="{StaticResource ButtonStyle_CoreFooter}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.global_txtPlace}" />
+                            <Border
+                                x:Name="brdPitCnt"
+                                Margin="3,0,0,0"
+                                Padding="3,0"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                CornerRadius="2">
+                                <TextBlock Text="{Binding PitCnt}" />
+                            </Border>
+                        </StackPanel>
+                    </Button>
+                    
+                    <Button
                         x:Name="btnTeleB"
                         Width="Auto"
                         MaxWidth="280"
@@ -298,6 +321,54 @@
                             </Border>
                         </StackPanel>
                     </Button>
+                    
+                    <Button
+                        x:Name="btnSCMv3TelbApprovalDtl"
+                        Width="Auto"
+                        MaxWidth="300"
+                        Margin="0,0,3,0"
+                        Background="{Binding SCMv3TelbApprovalDtlBtnBackgroundColor}"
+                        Command="{Binding SCMv3TelbApprovalDtlCommand}"
+                        Foreground="{Binding SCMv3TelbApprovalDtlBtnForegroundColor}"
+                        Style="{StaticResource ButtonStyle_CoreFooter}"
+                        Visibility="{Binding ShowSCMv3Telebet, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.txtSCMv3TelbApprovalDtl}" />
+                            <Border
+                                x:Name="brdSCMv3TelbApprovalDtlCnt"
+                                Margin="3,0,0,0"
+                                Padding="3,0"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                CornerRadius="2">
+                                <TextBlock Text="{Binding SCMv3TelbApprovalDtlCnt}" />
+                            </Border>
+                        </StackPanel>
+                    </Button>
+
+                    <Button
+                        x:Name="btnSCMv3TelebTranLst"
+                        Width="Auto"
+                        MaxWidth="330"
+                        Margin="0,0,3,0"
+                        Background="{Binding SCMv3TelebTranLstBtnBackgroundColor}"
+                        Command="{Binding SCMv3TelebTranLstCommand}"
+                        Foreground="{Binding SCMv3TelebTranLstBtnForegroundColor}"
+                        Style="{StaticResource ButtonStyle_CoreFooter}"
+                        Visibility="{Binding ShowSCMv3Telebet, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.txtSCMv3TelbTranLst}" />
+                            <Border
+                                x:Name="brdSCMV3TelebTranLstCnt"
+                                Margin="3,0,0,0"
+                                Padding="3,0"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                CornerRadius="2">
+                                <TextBlock Text="{Binding SCMv3TelebTranLstCnt}" />
+                            </Border>
+                        </StackPanel>
+                    </Button>
 
                     <Button
                         x:Name="btnTelbV2"
@@ -308,7 +379,7 @@
                         Command="{Binding TelbV2Command}"
                         Foreground="{Binding TelebetV2BtnForegroundColor}"
                         Style="{StaticResource ButtonStyle_CoreFooter}"
-                        Visibility="{Binding ShowTelbDet, Converter={StaticResource BoolToVisibilityConverter}}">
+                        Visibility="{Binding ShowBtnTelbV2, Converter={StaticResource BoolToVisibilityConverter}}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{x:Static lang:Lang.txtTelbV2}" />
                             <Border
@@ -318,7 +389,7 @@
                                 VerticalAlignment="Center"
                                 Background="Transparent"
                                 CornerRadius="2">
-                                <!--<Border.Style>
+                                <Border.Style>
                                     <Style TargetType="{x:Type Border}">
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding TelbV2Cnt, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}" Value="True">
@@ -333,8 +404,32 @@
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
-                                </Border.Style>-->
+                                </Border.Style>
                                 <TextBlock Text="{Binding TelbV2Cnt}" />
+                            </Border>
+                        </StackPanel>
+                    </Button>
+
+                    <Button
+                        x:Name="btnPokerTranCentre"
+                        Width="Auto"
+                        MaxWidth="300"
+                        Margin="0,0,3,0"
+                        Background="{Binding PokerTranCentreBtnBackgroundColor}"
+                        Command="{Binding PokerTranCentreCommand}"
+                        Foreground="{Binding PokerTranCentreBtnForegroundColor}"
+                        Style="{StaticResource ButtonStyle_CoreFooter}"
+                        Visibility="{Binding ShowPokerTranCentre, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.typePoker_Core}" />
+                            <Border
+                                x:Name="brdPokerTranCentreCnt"
+                                Margin="3,0,0,0"
+                                Padding="3,0"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                CornerRadius="2">
+                                <TextBlock Text="{Binding PokerTranCentreCnt}" />
                             </Border>
                         </StackPanel>
                     </Button>

@@ -69,6 +69,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             if (__valCollect["pPlayType"] is string) pPlayType = __valCollect["pPlayType"].ToString();
             if (__valCollect["pCustType"] is string) pCustType = __valCollect["pCustType"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             ReportInfo _info = new ReportInfo();
             //pCompaniesStr = _info.GetRptFnCompaniesStr(pLocation, pLocationGrp, pCompanies);
@@ -125,11 +126,11 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
             try {
                 List<GetRptRollingLstDtlResult> _allLst = _info.GetRollingListDtl(pAgentCodeIn, pShowSubLevel, pCompanies, pCages, pShiftDate, pShift, pFDate, pTDate, pIncludeOthLineGrp, pYearMth,
-                    pLineGrp, _groupByCardCode, pShowTour, pRtnCur, pLocationGrp, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pAgentCodeIn_CompRelate, pLangCode).ToList<GetRptRollingLstDtlResult>();
-                /*@pChipCode 			AS varchar(10) = '',
-	              @pCurrCode 			AS varchar(3) = '',
-	              @pPlayType	  AS	VARCHAR(10) = '',
-	              @pCustType*/
+                    pLineGrp, _groupByCardCode, pShowTour, pRtnCur, pLocationGrp, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pAgentCodeIn_CompRelate, pLangCode, pIncludeInactiveAccount).ToList<GetRptRollingLstDtlResult>();
+                /*@pChipCode            AS varchar(10) = '',
+                  @pCurrCode            AS varchar(3) = '',
+                  @pPlayType      AS    VARCHAR(10) = '',
+                  @pCustType*/
                 Dictionary<string, List<GetRptRollingLstDtlResult>> _dict = new Dictionary<string, List<GetRptRollingLstDtlResult>>();
                 if (_allLst.Count() > 0) {
                     foreach (GetRptRollingLstDtlResult _rec in _allLst) {

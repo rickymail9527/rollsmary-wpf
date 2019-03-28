@@ -15,5 +15,12 @@ namespace RollsMary.Data.RequestModels.VIP {
 
         [DataMember]
         public long? pTeamRid { get; set; }
+
+        [DataMember]
+        public string pLocation { get; set; }
+
+        [DataMember]
+        public int? pCompNo { get; set; }
+
     }
 }

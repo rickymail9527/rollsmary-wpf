@@ -111,7 +111,6 @@
     <Compile Include="Helper\ExportExcel.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Helper\CustomQueryView.cs" />
-    <Compile Include="Helper\ValueTypeUtils.cs" />
     <Compile Include="Helper\WindowHelper.cs" />
     <Compile Include="Model\AdditionalExpensesDetails.cs" />
     <Compile Include="Model\AdditionalExpensesModel.cs" />
@@ -334,6 +333,9 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoute_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetServiceCounterDeptTel_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetServiceCounter_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -359,6 +361,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetStockSalesRefNoForShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetLst_Base_ShareRp.datasource">

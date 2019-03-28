@@ -173,7 +173,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string pServicesSubCategory { get; set; } /*category and subCategory 參考附件*/
 
         [JsonProperty(PropertyName = "compNo")]
-        public int pCompNo { get; set; }
+        public int? pCompNo { get; set; }
 
         [JsonProperty(PropertyName = "remark")]
         public string pRemark { get; set; }

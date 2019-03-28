@@ -1357,6 +1357,9 @@ namespace RollsMary.SMS.SMSService {
         private string pExtNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pFlowCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1414,6 +1417,9 @@ namespace RollsMary.SMS.SMSService {
         private decimal pRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal pRollingCentreCashAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pRowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1453,7 +1459,13 @@ namespace RollsMary.SMS.SMSService {
         private string pSettleTranNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal pStoreAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTableNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTelNoField;
@@ -1681,6 +1693,19 @@ namespace RollsMary.SMS.SMSService {
                 if ((object.ReferenceEquals(this.pExtNoField, value) != true)) {
                     this.pExtNoField = value;
                     this.RaisePropertyChanged("pExtNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pFlowCd {
+            get {
+                return this.pFlowCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pFlowCdField, value) != true)) {
+                    this.pFlowCdField = value;
+                    this.RaisePropertyChanged("pFlowCd");
                 }
             }
         }
@@ -1933,6 +1958,19 @@ namespace RollsMary.SMS.SMSService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal pRollingCentreCashAmt {
+            get {
+                return this.pRollingCentreCashAmtField;
+            }
+            set {
+                if ((this.pRollingCentreCashAmtField.Equals(value) != true)) {
+                    this.pRollingCentreCashAmtField = value;
+                    this.RaisePropertyChanged("pRollingCentreCashAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long pRowID {
             get {
                 return this.pRowIDField;
@@ -2102,6 +2140,19 @@ namespace RollsMary.SMS.SMSService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pStatusField, value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal pStoreAmt {
             get {
                 return this.pStoreAmtField;
@@ -2110,6 +2161,19 @@ namespace RollsMary.SMS.SMSService {
                 if ((this.pStoreAmtField.Equals(value) != true)) {
                     this.pStoreAmtField = value;
                     this.RaisePropertyChanged("pStoreAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTableName {
+            get {
+                return this.pTableNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTableNameField, value) != true)) {
+                    this.pTableNameField = value;
+                    this.RaisePropertyChanged("pTableName");
                 }
             }
         }
@@ -2351,6 +2415,9 @@ namespace RollsMary.SMS.SMSService {
         private string pExcludeAgentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pFlowCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2476,6 +2543,19 @@ namespace RollsMary.SMS.SMSService {
                 if ((object.ReferenceEquals(this.pExcludeAgentField, value) != true)) {
                     this.pExcludeAgentField = value;
                     this.RaisePropertyChanged("pExcludeAgent");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pFlowCd {
+            get {
+                return this.pFlowCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pFlowCdField, value) != true)) {
+                    this.pFlowCdField = value;
+                    this.RaisePropertyChanged("pFlowCd");
                 }
             }
         }

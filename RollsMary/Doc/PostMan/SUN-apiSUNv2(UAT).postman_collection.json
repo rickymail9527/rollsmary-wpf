@@ -99,7 +99,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"agentCodeIn\" : \"1000010020\",\r\n    \"callBeforeIOU\" : \"Y\",\r\n    \"notifyRollingCash\" : \"Y\",\r\n    \"receivePromoSMS\" : \"Y\",\r\n    \"allowChipInvoice\" : \"N\",\r\n    \"allowWithdrawWin\" : \"Y\"\r\n}"
+					"raw": "{\r\n    \"agentCodeIn\" : \"1000010180\",\r\n    \"callBeforeIOU\" : \"Y\",\r\n    \"notifyRollingCash\" : \"Y\",\r\n    \"receivePromoSMS\" : \"Y\",\r\n    \"allowChipInvoice\" : \"N\",\r\n    \"allowWithdrawWin\" : \"Y\",\r\n    \"creditAmt\": 20000,\r\n    \"creditDay\": 35,\r\n    \"mthEndComm\": 210,\r\n    \"mthEndSharePoint\": 60,\r\n    \"mthEndNoSharePoint\": 120\r\n}"
 				},
 				"url": "http://10.201.80.11:8911/apiSUNv2/v2/setAgentProfileDefaultSet"
 			},
@@ -279,7 +279,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n\t\"agentCodeIn\" : \"1000010020\",\r\n    \"locationGrp\" : \"mac01\",\r\n\t\"customerRID\" : 80000000010020,\r\n\t\"custCreditAmount\" : 20000,\r\n\t\"expiryDate\"  :  \"2018-12-20T00:00:00.0000000+08:00\"\r\n}"
+					"raw": "{\r\n\t\"agentCodeIn\" : \"1000010020\",\r\n    \"locationGrp\" : \"mac01\",\r\n\t\"customerRID\" : 80000000010020,\r\n\t\"custCreditAmount\" : 20000,\r\n\t\"expiryDate\"  :  \"2018-12-20T00:00:00.0000000+08:00\",\r\n\t\"isDelete\" : \"N\"  \r\n}"
 				},
 				"url": "http://10.201.80.11:8911/apiSUNv2/v2/setAgentProfileCustCredit"
 			},

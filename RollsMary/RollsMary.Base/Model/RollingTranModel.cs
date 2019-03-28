@@ -1,4 +1,6 @@
 ﻿using RollsMary.Share.Models;
+using System;
+using System.Collections.Generic;
 
 namespace RollsMary.Base.Model {
     public class RollingTranModel : ModelBase {
@@ -22,6 +24,8 @@ namespace RollsMary.Base.Model {
 
         public decimal wRollingKey { get; set; }
 
+        public decimal wRolling { get; set; }
+
         public string wShowType { get; set; }
 
         public string wCurrCode { get; set; }
@@ -29,7 +33,13 @@ namespace RollsMary.Base.Model {
         public string wCName { get; set; }
 
 
+        public string wBatchGuid { get; set; }
 
+        public string wGuid { get; set; }
+
+        public char? wRateType { get; set; }
+
+        public string[] wUsedIOU { get; set; }
 
 
         public bool wCanEditTableCheckOut { get; set; }
@@ -37,6 +47,18 @@ namespace RollsMary.Base.Model {
         public decimal wTableCheckOutAmt { get; set; }
         public decimal wTips { get; set; }
         public decimal wWinLoss { get; set; }
+        public char wSuspend { get; set; }
+        public string wAPlayRefNo { get; set; }
+
+        /// <summary>
+        /// CHECKOUT
+        /// RTNCHIP
+        /// RTNIOU
+        /// </summary>
+        public string wExchangeType { get; set; }
+
+        public string wCardStatus { get; set; }
 
     }
-}
+
+ }

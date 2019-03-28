@@ -3,6 +3,8 @@ import { apisc_root, getLicenseKey } from "../constants/config";
 import { OTP as OTPActions } from "../constants/actionTypes";
 
 export function resetOTP(params) {
+  // console.log('PostVerify',params)
+
   let url = apisc_root + "/apiSC/v1/SetResetOTP/";
   let jsonBody = {
     license_key: getLicenseKey(params.sys_source),
@@ -11,10 +13,11 @@ export function resetOTP(params) {
   };
 
   url+='?pData='+JSON.stringify(jsonBody);
-  //console.log(url);
 
   let config = getAPIConfig("POST", '');
-  //console.log("SetResetOTP");
+
+  // console.log('body',jsonBody)
+  
   return callApi(
     url,
     config,
@@ -43,7 +46,7 @@ export function getRequestIDRemainTime(params) {
     RequestID: params.RequestID,
   };
 
-  console.log(url);
+  // console.log(url);
 
   let config = getAPIConfig("POST", jsonBody);
 

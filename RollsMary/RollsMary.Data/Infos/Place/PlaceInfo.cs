@@ -1,5 +1,7 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
+using RollsMary.Data.Api.RequestModels;
+using RollsMary.Data.Api.ResponseModels;
 using RollsMary.Data.DataContext.Place_CRMContext;
 using RollsMary.Data.DataContext.PlaceContext;
 using RollsMary.Data.RequestModels.Place;
@@ -26,7 +28,6 @@ namespace RollsMary.Data.Infos.Place {
     public class PlaceInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
-        private string SUNERPconnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private string SUNERPconnectionString_rpt = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
 
         //     private string connectionString_sunerp = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
@@ -379,7 +380,7 @@ namespace RollsMary.Data.Infos.Place {
 
         public long SetCustWinLoss(SetCustWinLossRt pRt, ref int? pErrCode, ref string pMsg) {
             long? _rtnRowId = null;
-
+            GetCustWinLossTranForLiveGameMemberResult _orgCustWinLossTranResult = null;
             if (pRt == null || pRt.pData == null) {
                 throw new Exception(Share.Resources.Lang.global_msgInvalidInputData);
             }
@@ -389,6 +390,11 @@ namespace RollsMary.Data.Infos.Place {
             try {
                 using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    if (pRt.pData.RowID > 0 && pRt.pData.wAdmissionID > 0) {
+                        _orgCustWinLossTranResult = _dc.GetCustWinLossTranForLiveGameMember(pRt.pData.RowID).FirstOrDefault();
+                    }
+
                     pRt.pData.wOccupiedTable = pRt.pData.wOccupiedTable == char.MinValue ? 'N' : pRt.pData.wOccupiedTable;
                     pRt.pData.wIsCertification = pRt.pData.wIsCertification == char.MinValue ? 'N' : pRt.pData.wIsCertification;
                     List<Share.Models.CustWinLossModel> _lst = new List<Share.Models.CustWinLossModel>();
@@ -400,8 +406,57 @@ namespace RollsMary.Data.Infos.Place {
 
                     SetWinLoss_PLACEResult _rslt = _dc.SetWinLoss_PLACE(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).FirstOrDefault();
 
-                    if (_rslt != null)
+
+                    if (_rslt != null) {
                         _rtnRowId = _rslt.wCustWinLossRowID;
+                        try {//如果call api失敗之後不要影響原先的操作
+                            string _isEnableSCMv3 = _dc.GetSysTable().Where(w => w.wItemCode == "IS_ENABLE_SCMV3").Select(s => s.wValue).FirstOrDefault();
+                            if (_isEnableSCMv3 == "Y") {//R#56132, OP#25532，[UI]如果SCMv3 flag on了，要改成手動輸入入場編號，不自動生成
+                                string _SCMEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
+                                GetCustWinLossTranForLiveGameMemberResult _newCustWinLossTranResult = _dc.GetCustWinLossTranForLiveGameMember(_rtnRowId).FirstOrDefault();
+                                if (_newCustWinLossTranResult != null && _newCustWinLossTranResult.wAdmissionID > 0 && (_orgCustWinLossTranResult == null || _orgCustWinLossTranResult.wAdmissionID != _newCustWinLossTranResult.wAdmissionID)) {
+                                    //R#56133,OP#25532,[UI] 輸入完成後需要CALL OUT SCM API "/api/v3/common/livegameMember"
+                                    LiveGameMemberRt _rt = new LiveGameMemberRt();
+                                    _rt.memberLogin = _newCustWinLossTranResult.wTelbCustomerID;
+                                    _rt.memberExternalId = _newCustWinLossTranResult.wCustomerRid ?? 0;
+                                    _rt.memberName = _newCustWinLossTranResult.wCustCName;
+                                    _rt.zoneCd = _newCustWinLossTranResult.wZoneCD;
+                                    _rt.agentLogin = string.IsNullOrEmpty(_newCustWinLossTranResult.wAgentCode_Old) ? _newCustWinLossTranResult.wAgentCode : _newCustWinLossTranResult.wAgentCode_Old;
+                                    _rt.agentExternalId = _newCustWinLossTranResult.wAgentCodeIn;
+                                    _rt.agentName = _newCustWinLossTranResult.wAgentCName;
+                                    _rt.admissionId = _newCustWinLossTranResult.wAdmissionID ?? 0;
+
+
+                                    bool _rtn = Utils.CallApi(_SCMEndPoint, "/api/v3/common/livegameMember", _rt, 5000, Utils.CallApiMethod.PUT);
+                                }
+                            } else {
+                                if (pRt.bActionType == 'I') {//OP#24349, 海外場館現場路址機
+                                    int? _apiErrCode = 0;
+                                    string _apiMsg = string.Empty;
+                                    string _gameAdmissionEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "CREATE_LIVE_GAME_ADMISSION_URL").Select(s => s.wValue).FirstOrDefault();
+                                    GetCustWinLossTranForCreateLiveGameAdmissionResult _custWinLossTranResult = _dc.GetCustWinLossTranForCreateLiveGameAdmission(_rtnRowId).FirstOrDefault();
+                                    //SUNERP.dbo.TelebetCompSet有ZoneCd才需要獲取入場編號
+                                    if (_custWinLossTranResult != null && !string.IsNullOrEmpty(_gameAdmissionEndPoint) && !string.IsNullOrEmpty(_custWinLossTranResult.wZoneCD)) {
+                                        CreateLiveGameAdmissionRt _rt = new CreateLiveGameAdmissionRt();
+                                        _rt.agentExternalId = _custWinLossTranResult.wAgentCodeIn;
+                                        _rt.agentLogin = string.IsNullOrEmpty(_custWinLossTranResult.wAgentCode_Old) ? _custWinLossTranResult.wAgentCode : _custWinLossTranResult.wAgentCode_Old;
+                                        _rt.agentName = _custWinLossTranResult.wAgentCName;
+                                        _rt.memberExternalId = _custWinLossTranResult.wCustomerRid ?? 0;
+                                        _rt.memberName = _custWinLossTranResult.wCustCName;
+                                        _rt.referenceId = _custWinLossTranResult.RowID;
+                                        _rt.zoneCd = _custWinLossTranResult.wZoneCD;
+
+                                        CreateLiveGameAdmissionRp _rtn = Utils.CallApi<CreateLiveGameAdmissionRp>(_gameAdmissionEndPoint, "/api/Rollex/CreateLiveGameAdmission", _rt);
+                                        if (_rtn != null && _rtn.admissionId > 0) {
+                                            _dc.SetCustWinLossTranAdmissionID(_custWinLossTranResult.RowID, _rtn.admissionId, 0, ref _apiErrCode, ref _apiMsg);
+                                        }
+                                    }
+                                }
+                            }
+                        } catch (Exception _ex) {
+
+                        }
+                    }
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -1123,7 +1178,7 @@ namespace RollsMary.Data.Infos.Place {
         public List<SC_GetCustInfoResult> SC_GETCustInfo(GetCustInfo_PlaceRt pRt, ref string pMsg) {
             List<SC_GetCustInfoResult> _rtnList = null;
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(SUNERPconnectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(SUNERPconnectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.SC_GetCustInfo(pRt.pAgentCodeIn, pRt.pRollTranNo, pRt.pDate, pRt.pRecType, pRt.pTableCodeIn, pRt.pCompNo, pRt.pCageCodeIn).ToList();
                 }
@@ -1214,7 +1269,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetLastPlaceShiftResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(SUNERPconnectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(SUNERPconnectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
 
                     _rtnList = _dc.GetLastPlaceShift(pRt.pCompNo, pRt.pCageCodeIn).ToList();
@@ -1668,7 +1723,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetCustWinLossTableStaff_ShifCutResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(SUNERPconnectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(SUNERPconnectionString_rpt)) {
                     _rtnList = _dc.GetCustWinLossTableStaff_ShifCut(pRt.pFollowBy, pRt.pCompNo, pRt.pCageCodeIn).ToList();
                 }
 
@@ -1847,7 +1902,7 @@ namespace RollsMary.Data.Infos.Place {
                     agent.GamingProducts = _dc.SUNCRM_GetAgentGamingProducts(pAgentCodeIn).ToList();
                     agent.WinLossDtl = _dc.SUNCRM_GetAgentWinLossDtl(pAgentCodeIn).ToList();
 
-                    using (Place_CRMDataContext _dc_sunerp = new Place_CRMDataContext(SUNERPconnectionString)) {
+                    using (Place_CRMDataContext _dc_sunerp = new Place_CRMDataContext(SUNERPconnectionString_rpt)) {
 
                         agent.CheckIn_tags = _dc.SUNCRM_GetAgentCheckIn_tags(pAgentCodeIn).ToList();
                         agent.LastActivity = _dc.SUNCRM_GetAgentLastActivity(pAgentCodeIn).ToList();
@@ -1906,7 +1961,7 @@ namespace RollsMary.Data.Infos.Place {
                             _rtnList.CheckIn = _dc.SUNCRM_GetAgentCheckIn(param[0]).ToList();
                             break;
                         case "SUNCRM_GetAgentCheckIn_tags":
-                            using (Place_CRMDataContext _dc_sunerp = new Place_CRMDataContext(SUNERPconnectionString)) {
+                            using (Place_CRMDataContext _dc_sunerp = new Place_CRMDataContext(SUNERPconnectionString_rpt)) {
                                 _rtnList.CheckIn_tags = _dc_sunerp.SUNCRM_GetAgentCheckIn_tags(param[0]).ToList();
                             }
                             break;
@@ -1918,7 +1973,7 @@ namespace RollsMary.Data.Infos.Place {
                             break;
                         case "SUNCRM_GetAgentLastActivity": //right也需要
 
-                            using (Place_CRMDataContext _dc_sunerp = new Place_CRMDataContext(SUNERPconnectionString)) {
+                            using (Place_CRMDataContext _dc_sunerp = new Place_CRMDataContext(SUNERPconnectionString_rpt)) {
                                 _rtnList.LastActivity = _dc_sunerp.SUNCRM_GetAgentLastActivity(param[0]).ToList();
 
                             }
@@ -1930,7 +1985,7 @@ namespace RollsMary.Data.Infos.Place {
                             break;
                         case "SUNCRM_GetAgentCheckinActivitiesDtl":
                         case "SUNCRM_GetAgentCheckinActivities":
-                            using (Place_CRMDataContext _dc_sunerp = new Place_CRMDataContext(SUNERPconnectionString)) {
+                            using (Place_CRMDataContext _dc_sunerp = new Place_CRMDataContext(SUNERPconnectionString_rpt)) {
                                 _rtnList.CheckinActivities = _dc_sunerp.SUNCRM_GetAgentCheckinActivities(param[0]).ToList();
                                 _rtnList.CheckinActivitiesDtl = _dc_sunerp.SUNCRM_GetAgentCheckinActivitiesDtl(param[0]).ToList();
                             }
@@ -1939,7 +1994,7 @@ namespace RollsMary.Data.Infos.Place {
                             }
                             break;
                         case "SUNCRM_GetAgentSchedule":
-                            using (Place_CRMDataContext _dc_sunerp = new Place_CRMDataContext(SUNERPconnectionString)) {
+                            using (Place_CRMDataContext _dc_sunerp = new Place_CRMDataContext(SUNERPconnectionString_rpt)) {
                                 _rtnList.Schedule = _dc.SUNCRM_GetAgentScheduleByDate(param[0], DateTime.Parse(param[1]).AddDays(-3), DateTime.Parse(param[1]).AddDays(3), ref errCode, ref errMsg).ToList();
                                 _rtnList.AgentActivity = _dc_sunerp.SUNCRM_GetAgentActivityDate(param[0], DateTime.Parse(param[1]), ref errCode, ref errMsg).ToList();
                             }
@@ -2005,7 +2060,7 @@ namespace RollsMary.Data.Infos.Place {
                     agent.FavoriteVIPHotel = _dc.SUNCRM_GetAgentFavoriteVIPHotel(pAgentCodeIn).ToList();
 
                 }
-                using (Place_CRMDataContext _dc = new Place_CRMDataContext(SUNERPconnectionString)) {
+                using (Place_CRMDataContext _dc = new Place_CRMDataContext(SUNERPconnectionString_rpt)) {
                     _dc.CommandTimeout = 120;
                     //消費項目
                     // agent.Expenses = _dc.SUNCRM_GetAgentExpenses(pAgentCodeIn).ToList();
@@ -2224,7 +2279,7 @@ namespace RollsMary.Data.Infos.Place {
                 _telebetCompSetList = _dc.GetTelebetCompSet_Place(pCompNo, pCageCodeIn, "").ToList();
 
 
-                using (PlaceDataContext _dc2 = new PlaceDataContext(SUNERPconnectionString)) {
+                using (PlaceDataContext _dc2 = new PlaceDataContext(SUNERPconnectionString_rpt)) {
                     _lastPlaceShiftDate = _dc2.GetLastPlaceShift(pCompNo, pCageCodeIn).Select(s => s.wDate).FirstOrDefault();
                 }
                 _placeShiftLst = _dc.GetPlaceShift(pCompNo, pCageCodeIn, 1, 1).ToList();
@@ -2993,7 +3048,7 @@ namespace RollsMary.Data.Infos.Place {
             try {
                 using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetSMSCustWinLossTrip(pRt.pTableRid, pRt.pTableName, ref pTripRid).ToList();
+                    _rtnList = _dc.GetSMSCustWinLossTrip(pRt.pTableRid, pRt.pTableName, pRt.pSMSType, ref pTripRid).ToList();
                 }
 
                 pMsg = "";
@@ -3095,5 +3150,84 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
+        public long CallCreateLiveGameAdmission(CallCreateLiveGameAdmissionRt pRt, ref int? pErrCode, ref string pMsg) {
+            long _admissionID = 0;
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    string _gameAdmissionEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "CREATE_LIVE_GAME_ADMISSION_URL").Select(s => s.wValue).FirstOrDefault();
+                    GetCustWinLossTranForCreateLiveGameAdmissionResult _custWinLossTranResult = _dc.GetCustWinLossTranForCreateLiveGameAdmission(pRt.pCustWinLossTranRID).FirstOrDefault();
+                    //SUNERP.dbo.TelebetCompSet有ZoneCd才需要獲取入場編號
+                    if (_custWinLossTranResult != null && !string.IsNullOrEmpty(_gameAdmissionEndPoint) && !string.IsNullOrEmpty(_custWinLossTranResult.wZoneCD)) {
+                        CreateLiveGameAdmissionRt _rt = new CreateLiveGameAdmissionRt();
+                        _rt.agentExternalId = _custWinLossTranResult.wAgentCodeIn;
+                        _rt.agentLogin = string.IsNullOrEmpty(_custWinLossTranResult.wAgentCode_Old) ? _custWinLossTranResult.wAgentCode : _custWinLossTranResult.wAgentCode_Old;
+                        _rt.agentName = _custWinLossTranResult.wAgentCName;
+                        _rt.memberExternalId = _custWinLossTranResult.wCustomerRid ?? 0;
+                        _rt.memberName = _custWinLossTranResult.wCustCName;
+                        _rt.referenceId = _custWinLossTranResult.RowID;
+                        _rt.zoneCd = _custWinLossTranResult.wZoneCD;
+
+                        CreateLiveGameAdmissionRp _rtn = null;
+                        try {
+                            _rtn = Utils.CallApi<CreateLiveGameAdmissionRp>(_gameAdmissionEndPoint, "/api/Rollex/CreateLiveGameAdmission", _rt);
+                            if (_rtn != null && !AcsUtils.IsOutputMessageOK(_rtn.message, _rtn.code)) {
+                                pErrCode = _rtn.code;
+                                pMsg = "Call Api CreateLiveGameAdmission Failed:" + "code:" + _rtn.code.ToString() + ((_rtn != null && !string.IsNullOrEmpty(_rtn.message)) ? ("Message:" + _rtn.message) : string.Empty);
+                            }
+                        } catch (Exception _apiEx) {
+                            pMsg = "Call Api CreateLiveGameAdmission Failed:" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                        }
+
+                        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && _rtn != null && _rtn.admissionId > 0) {
+                            _admissionID = _rtn.admissionId;
+                            _dc.SetCustWinLossTranAdmissionID(_custWinLossTranResult.RowID, _rtn.admissionId, 0, ref pErrCode, ref pMsg);
+                        }
+                    }
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _admissionID;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("CallCreateLiveGameAdmission", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        #region "SUNERP"
+        public DataContext.SUNERP.PlaceContext.GetPitGamingInfoTotalAmtResult GetPitGamingInfoTotalAmt(GetPitGamingInfoTotalAmtRt pRt, ref string pMsg) {
+            DataContext.SUNERP.PlaceContext.GetPitGamingInfoTotalAmtResult _rtn = null;
+            try {
+                using (DataContext.SUNERP.PlaceContext.PlaceDataContext _dc = new DataContext.SUNERP.PlaceContext.PlaceDataContext(SUNERPconnectionString_rpt)) {
+                    _rtn = _dc.GetPitGamingInfoTotalAmt(pRt.pCustWinLossTranRID).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPitGamingInfoTotalAmt", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public DataContext.SUNERP.PlaceContext.GetTelebetCompSet_RollingResult GetTelebetCompSet(GetTelebetCompSetRt pRt, ref string pMsg) {
+            DataContext.SUNERP.PlaceContext.GetTelebetCompSet_RollingResult _rtn = null;
+            try {
+                using (DataContext.SUNERP.PlaceContext.PlaceDataContext _dc = new DataContext.SUNERP.PlaceContext.PlaceDataContext(SUNERPconnectionString_rpt)) {
+                    _rtn = _dc.GetTelebetCompSet_Rolling(pRt.pCompNo, pRt.pCageCodeIn, "").FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTelebetCompSet", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
     }
 }

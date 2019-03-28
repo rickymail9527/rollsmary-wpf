@@ -139,7 +139,22 @@ namespace RollsMary.Place.ViewModel {
         public DataList<GetRemark_PLACEResult> RemarkDataList {
             get { return __remarkDataList; }
             set {
+                if (value != null) {
+                    foreach (var item in value) {
+                        item.IsEnableAction = (item.wAction != "S" && IsActionEnabled);
+                    }
+                }
                 Set(() => RemarkDataList, ref __remarkDataList, value);
+            }
+        }
+
+        private RelayCommand<GetRemark_PLACEResult> __ActionChangedCommand;
+
+        public RelayCommand<GetRemark_PLACEResult> ActionChangedCommand {
+            get {
+                if (__ActionChangedCommand == null)
+                    __ActionChangedCommand = new RelayCommand<GetRemark_PLACEResult>((param) => ActionSelectionChanged(param));
+                return __ActionChangedCommand;
             }
         }
 
@@ -220,6 +235,14 @@ namespace RollsMary.Place.ViewModel {
         #endregion public functions
 
         #region private functions
+
+        private void ActionSelectionChanged(GetRemark_PLACEResult data) {
+            //OP#24352, 現場客不需要選擇得到, 只有電投使用, 但有DISPLAY 需要
+            if (data.wAction == "S") {
+                ShowMessage(DialogType.Warning, Lang.msgCanNotSelectS);
+                data.wAction = "";
+            }
+        }
 
         //private async void LoadData() {
         //    IsBusy = true;
@@ -416,7 +439,8 @@ namespace RollsMary.Place.ViewModel {
                     wInputType = "",
                     wUpdDt = DateTime.UtcNow.AddHours(8),
                     wDate = null,
-                    wIsAddCapital = this.IsAddCapital ? 'Y' : 'N'
+                    wIsAddCapital = this.IsAddCapital ? 'Y' : 'N',
+                    IsEnableAction = IsActionEnabled
                 };
                 RemarkDataList.Add(_data);
                 //DataList<GetRemark_PLACEResult> _DeleteRemarkDataList = new DataList<GetRemark_PLACEResult>(RemarkDataList.GetChange().Where(s => s.RecordState == "D").ToList());

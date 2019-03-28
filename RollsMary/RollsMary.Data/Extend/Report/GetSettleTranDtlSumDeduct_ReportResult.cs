@@ -82,6 +82,18 @@ namespace RollsMary.Data.DataContext.ReportContext {
         }
 
         [DataMember]
+        public string wMacau_HKD_WynnShareStr {
+            get {
+                if (wIsCardExp == 'Y' && wMacau_HKD_WynnShare != 0) {
+                    return (wMacau_HKD_WynnShare ?? 0).ToString(_formatString) + " *";
+                } else {
+                    return (wMacau_HKD_WynnShare ?? 0).ToString(_formatString);
+                }
+            }
+            set {; }
+        }
+
+        [DataMember]
         public string wMacau_HKD_NonShareStr {
             get {
                 if (wIsCardExp == 'Y' && wMacau_HKD_NonShare != 0) {
@@ -100,6 +112,18 @@ namespace RollsMary.Data.DataContext.ReportContext {
                     return (wMacau_CNY_Share ?? 0).ToString(_formatString) + " *";
                 } else {
                     return (wMacau_CNY_Share ?? 0).ToString(_formatString);
+                }
+            }
+            set {; }
+        }
+
+        [DataMember]
+        public string wMacau_CNY_WynnShareStr {
+            get {
+                if (wIsCardExp == 'Y' && wMacau_CNY_WynnShare != 0) {
+                    return (wMacau_CNY_WynnShare ?? 0).ToString(_formatString) + " *";
+                } else {
+                    return (wMacau_CNY_WynnShare ?? 0).ToString(_formatString);
                 }
             }
             set {; }

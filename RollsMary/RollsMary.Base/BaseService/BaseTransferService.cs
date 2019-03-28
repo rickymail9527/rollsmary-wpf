@@ -15,7 +15,7 @@ namespace RollsMary.Base.ViewModel {
 
     public partial class ViewModelBase : GalaSoft.MvvmLight.ViewModelBase, IDisposable {
         Model.TransferCentreModel __pTCM;
-        public bool Set_Transfer(ref Model.TransferCentreModel pTCM, bool TryRun) {
+        public bool Set_Transfer(ref Model.TransferCentreModel pTCM, bool TryRun, bool pIsPrint = false) {
             BaseRepository __repository = new BaseRepository();
             //string _SMSType = "";
 
@@ -41,18 +41,20 @@ namespace RollsMary.Base.ViewModel {
             SetTransferCentreRp _u = Set_TransferCentre(_rt);
             if (_u.ErrCode == 0) {
                 pTCM.TransferCentreResult = new ObservableCollection<SetTransferCentreResult>(_u.wLst);
+
                 if (TryRun) {
 
                     //Try Run then Popup                    
-                    return CreatePopup(typeof(View.Popup.PopupTransferCentreView), "TRANSFERCENTRE", pTCM);
+                    return CreatePopup(typeof(View.Popup.PopupTransferCentreView), "TRANSFERCENTRE", pTCM, pActionType: pIsPrint ? ActionType.PRINT : ActionType.SAVE);
                 } else {
                     //Real Run then SMS
                     /**/
                     __pTCM = pTCM;
                     List<SetTransferCentreSMSModel> _SetTransferCentreSMSModel = pTCM.TransferCentreResult.Select(s => s.CastWithPropertyNames<Share.Models.SetTransferCentreSMSModel>()).ToList();
                     if (pTCM.pTME != null) {
+                        string _flowCd = pTCM.pTME.FlowCd;
                         long _wTelebetWalletRowID = pTCM.pTME.wTelebetWalletRowID;
-                        _SetTransferCentreSMSModel.ForEach(f => f.wTelebetWalletRowID = _wTelebetWalletRowID);
+                        _SetTransferCentreSMSModel.ForEach(f => { f.wTelebetWalletRowID = _wTelebetWalletRowID; f.wFlowCd = _flowCd; });
                     }
 
                     //Task task = new Task(() => { SendSMS(); });
@@ -133,7 +135,11 @@ namespace RollsMary.Base.ViewModel {
                             _IOURowIDLst.Add(_RowIDForSetSMS);
                         }
                     } else if (_result.wTransferType == TransferType.CUSTCHIP.ToString()) {
-                        _SMSType = SMSTemplateType.SMS_CUSTSTORE;
+                        if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
+                            _SMSType = SMSTemplateType.SMS_SCMV3_CUSTSTORE;
+                        } else {
+                            _SMSType = SMSTemplateType.SMS_CUSTSTORE;
+                        }
                     }
 
                     _smsModel.RowID = _RowIDForSetSMS;

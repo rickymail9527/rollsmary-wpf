@@ -745,6 +745,7 @@ namespace RollsMary.Store.ViewModel {
                 }
                 #endregion
                 pTCM.pTM = pTM;
+
                 bool _RtnResult = Set_Transfer(ref pTCM, true);
                 //__CustomerRID = pTCM.TransferCentreResult.Where(x => x.wTranType == CapitalTranResult.wTranType).FirstOrDefault().wCustomerRID.ToString();
                 if (_RtnResult && this.capitalType == 'S') {
@@ -795,8 +796,8 @@ namespace RollsMary.Store.ViewModel {
             };
             GetCreditTranCapitalAmtRp _u = await __repository.GetCreditTranCapitalAmtAsync(pCreditTranCapitalAmtRt);
             GetCreditTranCapitalAmtResult capitalAmtResult = _u.wLst.FirstOrDefault();
-            if(SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_BECOMESHAREHOLDER_V2", "") == "Y") {//2018-03-13 R#45461，OP#16177,新開戶及新會籍SMS,新入股股東部分
-                if ((capitalAmtResult.wCapitalAmt - capitalAmtResult.wCapitalAmtDiff) == 0 && (capitalAmtResult.wForeignCapitalAmt - capitalAmtResult.wForeignCapitalAmtDiff) == 0 && 
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_BECOMESHAREHOLDER_V2", "") == "Y") {//2018-03-13 R#45461，OP#16177,新開戶及新會籍SMS,新入股股東部分
+                if ((capitalAmtResult.wCapitalAmt - capitalAmtResult.wCapitalAmtDiff) == 0 && (capitalAmtResult.wForeignCapitalAmt - capitalAmtResult.wForeignCapitalAmtDiff) == 0 &&
                      (capitalAmtResult.wCapitalAmtDiff + capitalAmtResult.wForeignCapitalAmtDiff) >= 5000000) {// 當股本由0增加至500萬或以上時，系統自動發出這則訊息，股本包括海外股本
                     List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
@@ -957,9 +958,13 @@ namespace RollsMary.Store.ViewModel {
                     //Input from Flow, Set default value
                     switch (((Model.CapitalModel)ParamIn).bFlowCd) {
                         case "BPlay":
+                        case "SCMv3_BPlay":
                             CapitalTranResult.wBPlayRefNo = ((Model.CapitalModel)ParamIn).wBPlayRefNo;
                             //Sql return 出怪獸...改住先..
                             CapitalTranResult.wRemark = ((Model.CapitalModel)ParamIn).wRemark.Replace("<Ratio>", Lang.txtBPlayRatio);
+                            if (((Model.CapitalModel)ParamIn).bFlowCd == "SCMv3_BPlay") {
+                                wTelebetTranDtlRowID = ((Model.CapitalModel)ParamIn).wTelebetTranDtlRowID;
+                            }
                             break;
                         case "Telebet":
                             CapitalTranResult.wTelbSessionID = ((Model.CapitalModel)ParamIn).wSessionIDStr + "_" + ((Model.CapitalModel)ParamIn).wTelebetRowID;

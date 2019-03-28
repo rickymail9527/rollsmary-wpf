@@ -77,7 +77,8 @@ namespace RollsMary.Base.BaseService {
                        && (wCiscoStatus.wStatusCode == "1000"
                            || wCiscoStatus.wStatusCode == "1190"
                        )
-                       && !wIsDialing;
+                       && !wIsDialing
+                       && wIsEnableCallPeriod == "Y";
             }
         }
 
@@ -93,7 +94,8 @@ namespace RollsMary.Base.BaseService {
                        && (
                             wCiscoStatus.wStatusCode == "1000"
                        )
-                       && !wIsDialing;
+                       && !wIsDialing
+                       && wIsEnableCallPeriod == "Y";
             }
         }
 

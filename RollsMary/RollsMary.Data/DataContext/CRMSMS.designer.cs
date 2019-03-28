@@ -197,9 +197,9 @@ namespace RollsMary.Data.DataContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSPurchase_Reminder")]
-		public ISingleResult<GetSMSPurchase_ReminderResult> GetSMSPurchase_Reminder([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pGuid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLangCd)
+		public ISingleResult<GetSMSPurchase_ReminderResult> GetSMSPurchase_Reminder([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pSendType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pGuid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLangCd)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pGuid, pLangCd);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pSendType, pGuid, pLangCd);
 			return ((ISingleResult<GetSMSPurchase_ReminderResult>)(result.ReturnValue));
 		}
 	}
@@ -22619,6 +22619,10 @@ namespace RollsMary.Data.DataContext
 		
 		private string _wStoreWarehouse_TW;
 		
+		private System.Nullable<int> _wSendType;
+		
+		private string _wStoreWarehouse_Tel;
+		
 		public GetSMSPurchase_ReminderResult()
 		{
 		}
@@ -22795,6 +22799,38 @@ namespace RollsMary.Data.DataContext
 				if ((this._wStoreWarehouse_TW != value))
 				{
 					this._wStoreWarehouse_TW = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSendType", DbType="Int")]
+		public System.Nullable<int> wSendType
+		{
+			get
+			{
+				return this._wSendType;
+			}
+			set
+			{
+				if ((this._wSendType != value))
+				{
+					this._wSendType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStoreWarehouse_Tel", DbType="NVarChar(MAX)")]
+		public string wStoreWarehouse_Tel
+		{
+			get
+			{
+				return this._wStoreWarehouse_Tel;
+			}
+			set
+			{
+				if ((this._wStoreWarehouse_Tel != value))
+				{
+					this._wStoreWarehouse_Tel = value;
 				}
 			}
 		}

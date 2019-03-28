@@ -5110,7 +5110,7 @@ namespace SMSEngine.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 確認發送此月份存碼回贈訊息嗎？.
+        ///   Looks up a localized string similar to 確認發送此月份回贈訊息嗎？.
         /// </summary>
         public static string msgAskConfirmInterestSMS {
             get {
@@ -5609,7 +5609,7 @@ namespace SMSEngine.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 存碼回贈月份不能為未結束之月份.
+        ///   Looks up a localized string similar to 回贈月份不能為未結束之月份.
         /// </summary>
         public static string msgErrInterestMonthNotCompleted {
             get {
@@ -14836,7 +14836,7 @@ namespace SMSEngine.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 存碼回贈.
+        ///   Looks up a localized string similar to 回贈.
         /// </summary>
         public static string txtMonthlyInt {
             get {

@@ -1,8 +1,7 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
-using RollsMary.Share;
-using RollsMary.Share.Helper;
-using RollsMary.Share.Resources;
+using RollsMary.Share.WebAPI.Helper;
+using RollsMary.Share.WebAPI.Resources;
 using RollsMary.WebAPI.SCM.DataContext;
 using RollsMary.WebAPI.SCM.Models.RequestModels;
 using RollsMary.WebAPI.SCM.Models.ResponseModels;

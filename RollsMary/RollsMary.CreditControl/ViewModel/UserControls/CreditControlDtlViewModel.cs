@@ -20,10 +20,12 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
+
 
 namespace RollsMary.CreditControl.ViewModel.UserControls {
     public class CreditControlDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -43,6 +45,7 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
         private int __curAgentPhotoIndex = 0;
         private Amount10kConvertor __converter_10K = new Amount10kConvertor();
         private string _SelectedAgentCodeIn = string.Empty;
+
 
         public CreditControlDtlViewModel() {
             ShowDtl_Command = new RelayCommand<object>((param) => Check_Detail(param as string));
@@ -321,6 +324,15 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
             }
         }
 
+        private CreditTabItemViewModel __UcCreditTabItemVM_MarkerT;
+        public CreditTabItemViewModel UcCreditTabItemVM_MarkerT {
+            get {
+                if (__UcCreditTabItemVM_MarkerT == null) {
+                    __UcCreditTabItemVM_MarkerT = new CreditTabItemViewModel();
+                }
+                return __UcCreditTabItemVM_MarkerT;
+            }
+        }
 
         #endregion UC Control
 
@@ -729,6 +741,38 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                 case "PageSize":
                     Load_Document(CreditControlAgent.wAgentCodeIn);
                     break;
+            }
+        }
+        private List<AgentFollowListItem> __AgentFollowVMList = new List<AgentFollowListItem>();
+        public List<AgentFollowListItem> AgentFollowVMList {
+            get { return __AgentFollowVMList; }
+            set {
+                Set(() => AgentFollowVMList, ref __AgentFollowVMList, value);
+            }
+        }
+
+        private string __CreditControlAgentFollower = "";
+        public string CreditControlAgentFollower {
+            get { return __CreditControlAgentFollower; }
+            set {
+                Set(() => CreditControlAgentFollower, ref __CreditControlAgentFollower, value);
+            }
+        }
+
+
+        private List<GetAgentFollowResult> __AgentFollowList = new List<GetAgentFollowResult>();
+        public List<GetAgentFollowResult> AgentFollowList {
+            get { return __AgentFollowList; }
+            set {
+                Set(() => AgentFollowList, ref __AgentFollowList, value);
+            }
+        }
+
+        private List<GetAgentFollowDtl_ByAgentCodeInResult> __AgentFollowDtlList = new List<GetAgentFollowDtl_ByAgentCodeInResult>();
+        public List<GetAgentFollowDtl_ByAgentCodeInResult> AgentFollowDtlList {
+            get { return __AgentFollowDtlList; }
+            set {
+                Set(() => AgentFollowDtlList, ref __AgentFollowDtlList, value);
             }
         }
         #endregion Binding
@@ -1620,13 +1664,97 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                     if (CreditControlAgent.wCreditDate != null)
                         CreditDate = Lang.wCreditDate + ": " + String.Format("{0:yyyy/MM/dd}", CreditControlAgent.wCreditDate);
 
-                    GetAgentFollowGroupDetailRp _rtn2 = await _repository.GetAgentFollowGroupDetail(pAgentCodeIn);
-                    if (_rtn2.msg == "OK" && _rtn2.wLst != null && _rtn2.wLst.Count() > 0) {
-                        MainResponseStaffLst = _rtn2.wLst.Where(x => x.wKey == "MAIN").ToList();
-                        BdGroupLst = _rtn2.wLst.Where(x => x.wKey == "BDGROUP").ToList();
-                        MarketResponseStaffLst = _rtn2.wLst.Where(x => x.wKey == "MARKET").ToList();
-                        OverseaResponseStaffLst = _rtn2.wLst.Where(x => x.wKey == "OVERSEA").ToList();
+                    //GetAgentFollowGroupDetailRp _rtn2 = await _repository.GetAgentFollowGroupDetail(pAgentCodeIn);
+                    //if (_rtn2.msg == "OK" && _rtn2.wLst != null && _rtn2.wLst.Count() > 0) {
+                    //    MainResponseStaffLst = _rtn2.wLst.Where(x => x.wKey == "MAIN").ToList();
+                    //    BdGroupLst = _rtn2.wLst.Where(x => x.wKey == "BDGROUP").ToList();
+                    //    MarketResponseStaffLst = _rtn2.wLst.Where(x => x.wKey == "MARKET").ToList();
+                    //    OverseaResponseStaffLst = _rtn2.wLst.Where(x => x.wKey == "OVERSEA").ToList();
+                    //
+                    GetAgentFollowRt _rt = new GetAgentFollowRt {
+                        pAgentCodeIn = pAgentCodeIn,
+                        pDeptRid = 0,
+                        pStatus = 'A',
+                        pLineGrp = LoginInfo.wLineGrp,
+                        bPageNum = 1,
+                        bPageSize = 999999
+                    };
+
+                    GetAgentFollowDtl_ByAgentCodeInRt _rt2 = new GetAgentFollowDtl_ByAgentCodeInRt {
+                        pAgentCodeIn = pAgentCodeIn,
+                        pStatus = 'A'
+                    };
+
+                    GetCreditControlAgentFollowDtl_ByAgentCodeInRt _rt3 = new GetCreditControlAgentFollowDtl_ByAgentCodeInRt {
+                        pAgentCodeIn = pAgentCodeIn,
+                        pStatus = 'A'
+                    };
+
+
+                    var _Task_Follow = _repository.GetAgentFollowAsync(_rt);
+
+                    var _Task_Follow_Dtl = _repository.GetAgentFollowDtl_ByAgentCodeInAsync(_rt2);
+
+                    var _Task_CreditControl_Follow_Dtl = _repository.GetCreditControlAgentFollowDtl_ByAgentCodeInAsync(_rt3);
+                    //   var _Task_Follow = _repository.GetCreditControlAgentFollowAsync(_rt);
+                    //  var _Task_Follow_Dtl = _repository.GetCreditControlAgentFollowDtl_ByAgentCodeInAsync(_rt2);
+
+                    await Task.WhenAll(_Task_Follow, _Task_Follow_Dtl, _Task_CreditControl_Follow_Dtl);
+
+
+                    CreditControlService.GetAgentFollowRp _FollowRtn = await _Task_Follow;
+                    GetAgentFollowDtl_ByAgentCodeInRp _FollowDtlRtn = await _Task_Follow_Dtl;
+                    GetCreditControlAgentFollowDtl_ByAgentCodeInRp _CreditControlFollowDtlRtn = await _Task_CreditControl_Follow_Dtl;
+
+                    CreditControlAgentFollower = "";
+                    if (_CreditControlFollowDtlRtn.msg == "OK" && _CreditControlFollowDtlRtn.wLst != null && _CreditControlFollowDtlRtn.wLst.Count() > 0) {
+                        foreach (var item in _CreditControlFollowDtlRtn.wLst) {
+                            //if (item.wIsMainInCharge == 'Y') {
+                            CreditControlAgentFollower = CreditControlAgentFollower + item.wCName + " ";
+                            //}
+                        }
                     }
+
+
+                    if (_FollowRtn.msg == "OK" && _FollowRtn.wLst != null && _FollowRtn.wLst.Count() > 0) {
+                        AgentFollowList = _FollowRtn.wLst.ToList();
+                    }
+
+                    if (_FollowDtlRtn.msg == "OK" && _FollowDtlRtn.wLst != null && _FollowDtlRtn.wLst.Count() > 0) {
+                        AgentFollowDtlList = _FollowDtlRtn.wLst.ToList();
+                    }
+
+                    List<AgentFollowListItem> _rtnlist = new List<AgentFollowListItem>();
+
+                    if (AgentFollowList != null && AgentFollowList.Count > 0) {
+                        bool _isStart = true;
+
+                        if (AgentFollowList != null) {
+                            foreach (var item in AgentFollowList) {
+
+                                if (AgentFollowDtlList != null && AgentFollowDtlList.Where(x => x.wAgentFollowRid.Equals(item.RowID)).ToList().Count > 0) {
+
+                                    UcAgentFollowViewModel _vm = new UcAgentFollowViewModel(_repository);
+                                    _vm.wTeamName = _isStart ? item.wTeamName : "|  " + item.wTeamName;
+
+                                    _vm.TeamStaffLst = AgentFollowDtlList.Where(x => x.wAgentFollowRid.Equals(item.RowID)).ToList();
+
+                                    _rtnlist.Add(new ViewModel.UserControls.AgentFollowListItem {
+
+                                        UcAgentFollowVM = _vm
+                                    });
+
+                                    _isStart = false;
+                                }
+                            }
+                        }
+
+                        this.AgentFollowVMList = _rtnlist;
+                    }
+
+
+
+
                 } else {
                     CreditControlAgent = null;
                 }
@@ -1776,7 +1904,8 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                 AgentSummaryCredit_Summary_UpLv_V3 = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result>(_u.wLst);
 
                 decimal _outstanding_OD_Sum = 0;
-                _outstanding_OD_Sum = AgentSummaryCredit_Summary_UpLv_V3.Where(x => x.wAgentCodeIn == pAgentCodeIn).FirstOrDefault().wRealOutstanding_OD_Sum;
+                if (AgentSummaryCredit_Summary_UpLv_V3.Count > 0)
+                    _outstanding_OD_Sum = AgentSummaryCredit_Summary_UpLv_V3.Where(x => x.wAgentCodeIn == pAgentCodeIn).FirstOrDefault().wRealOutstanding_OD_Sum;
                 if (_outstanding_OD_Sum == 0) {
                     ContactDtlResult.wAppointmentDate = null;
                     ContactDtlResult.wAppointmentDay = 0;
@@ -1895,6 +2024,7 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
             //UcCreditTabItemVM_Marker.Load_AgentContactDetail(pAgentCodeIn, CreditTabItemVisType.MarkerC);
             UcCreditTabItemVM_MarkerC.Load_AgentContactDetail(pAgentCodeIn, CreditTabItemVisType.MarkerC);
             UcCreditTabItemVM_MarkerM.Load_AgentContactDetail(pAgentCodeIn, CreditTabItemVisType.MarkerM);
+            UcCreditTabItemVM_MarkerT.Load_AgentContactDetail(pAgentCodeIn, CreditTabItemVisType.MarkerT);
         }
         #endregion
 
@@ -3929,5 +4059,9 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
             return ((decimal)__converter_10K.Convert(pvalue ?? 0, null, null, null)).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT);
         }
         #endregion
+    }
+
+    public class AgentFollowListItem {
+        public UcAgentFollowViewModel UcAgentFollowVM { get; set; }
     }
 }

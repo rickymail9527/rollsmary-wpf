@@ -7,6 +7,18 @@
         public EasybetDataModel wEasybetData { get; set; }
 
         public long wTelebetWalletRowID { get; set; }
+
+        public string FlowCd { get; set; }
+
+        public long TelebetTranDtlRowID { get; set; }
+
+        public string ActionType { get; set; }
+
+        public string FinancialTranType { get; set; }
+        public long BPlayRefRowID { get; set; }
+        public string BPlayRefNo { get; set; }
+        public long PokerTranCentreRowID { get; set; }
+        public string RecType { get; set; }
     }
 
     public class EasybetDataModel {

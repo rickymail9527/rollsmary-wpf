@@ -1494,6 +1494,7 @@ namespace RollsMary.Marker.ViewModel {
                                         }
                                     }
                                     break;
+                                case "EasyBetWallet_V3"://2018-11-14 R#52752  SCM V3
                                 case "EasyBetWallet":
                                     wBPlayRefNo = ((MarkerModel)ParamIn).wBPlayRefNo;
                                     wTelebetWalletRowID = ((MarkerModel)ParamIn).wTelebetWalletRowID;
@@ -1991,11 +1992,15 @@ namespace RollsMary.Marker.ViewModel {
                 }
 
                 if (IsFlow) {
-                    if ((((MarkerModel)ParamIn).bFlowCd) == "Telebet_V2" || (((MarkerModel)ParamIn).bFlowCd) == "TelebetB_V2" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBet" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet") {
+                    if ((((MarkerModel)ParamIn).bFlowCd) == "Telebet_V2" || (((MarkerModel)ParamIn).bFlowCd) == "TelebetB_V2" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBet" 
+                        || (((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet_V3") {
                         string _iouGuid = pTCM.TransferCentreResult.Any(x => x.wTransferType == "IOU") ? pTCM.pGUID : "";
                         string _HoldRefNo = pTCM.TransferCentreResult.Where(x => x.wTransferType == "CAPITAL").Select(p => p.wRefNo).FirstOrDefault() ?? "";
                         if ((((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet") {
                             UpdateTelebetAgentWalletTran(_iouGuid, _HoldRefNo);
+                        } else if ((((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet_V3") {
+                            //2018-11-14 R#52752  SCM V3  未完成
+                            UpdateTelebetWalletTran(_iouGuid, _HoldRefNo);
                         } else {
                             UpdateTelebetTranDtl(_iouGuid, _HoldRefNo);
                         }
@@ -4156,6 +4161,11 @@ namespace RollsMary.Marker.ViewModel {
                     SendTelbAgentWalletSMS(UcAgentVM.wAgentCodeIn, _rp.wLst.Select(s => s.wGuid).FirstOrDefault());
                 }
             }
+        }
+
+        //2018-11-14 R#52752  SCM V3 
+        private void UpdateTelebetWalletTran(string pIOUGuid, string pHoldRefNo) {
+            //未完成
         }
 
         private void SendTelbAgentWalletSMS(string pAgentCodeIn, string pGuid) {

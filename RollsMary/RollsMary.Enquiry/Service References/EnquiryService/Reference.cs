@@ -455,6 +455,9 @@ namespace RollsMary.Enquiry.EnquiryService {
         private System.Nullable<System.DateTime> pFromDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIncludeLineGrpTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pIncludeRollingInstantField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -471,6 +474,9 @@ namespace RollsMary.Enquiry.EnquiryService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRtnCurField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pSettleCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pShowLevelField;
@@ -599,6 +605,19 @@ namespace RollsMary.Enquiry.EnquiryService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIncludeLineGrpType {
+            get {
+                return this.pIncludeLineGrpTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pIncludeLineGrpTypeField, value) != true)) {
+                    this.pIncludeLineGrpTypeField = value;
+                    this.RaisePropertyChanged("pIncludeLineGrpType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string pIncludeRollingInstant {
             get {
                 return this.pIncludeRollingInstantField;
@@ -672,6 +691,19 @@ namespace RollsMary.Enquiry.EnquiryService {
                 if ((object.ReferenceEquals(this.pRtnCurField, value) != true)) {
                     this.pRtnCurField = value;
                     this.RaisePropertyChanged("pRtnCur");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pSettleCurrCode {
+            get {
+                return this.pSettleCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pSettleCurrCodeField, value) != true)) {
+                    this.pSettleCurrCodeField = value;
+                    this.RaisePropertyChanged("pSettleCurrCode");
                 }
             }
         }

@@ -39,10 +39,11 @@ namespace RollsMary.Data.Infos.Report {
                 if (__valCollect["pStatus"] is string) pStatus = __valCollect["pStatus"].ToString();
                 if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
                 if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
+                if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
                 _status = string.IsNullOrEmpty(pStatus) ? ' ' : Convert.ToChar(pStatus);
 
                 var _info = new ReportInfo();
-                List<GetRptAgentCreditPresetResult> _agentSummaryCreditReportLst = _info.GetRptAgentCreditPreset(pAgentCodeIn, pCurrCode, _status, pFDate, pTDate, pEndDateFm, pEndDateTo, pLineGrp);
+                List<GetRptAgentCreditPresetResult> _agentSummaryCreditReportLst = _info.GetRptAgentCreditPreset(pAgentCodeIn, pCurrCode, _status, pFDate, pTDate, pEndDateFm, pEndDateTo, pLineGrp, pIncludeInactiveAccount);
                 string _templatePath = __currDirectory + "ExcelTemplate\\ExRptAgentCreditPreset.xlsx"; //Server.MapPath("~/ExcelTemplate/RptAgentSummary_Credit.xlsx");
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _tempWS = __excel.Worksheets[0];

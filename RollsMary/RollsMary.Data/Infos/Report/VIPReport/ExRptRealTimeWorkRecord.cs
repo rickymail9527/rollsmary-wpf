@@ -26,7 +26,10 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pFromDate"] is string) pFDate = Utils.StringToDateTime(Convert.ToDateTime(__valCollect["pFromDate"]).ToString(ConstantString.STR_DATE));
             if (__valCollect["pToDate"] is string) pTDate = Utils.StringToDateTime(Convert.ToDateTime(__valCollect["pToDate"]).ToString(ConstantString.STR_DATE));
             if (__valCollect["pUsrRid"] is string) int.TryParse(__valCollect["pUsrRid"].ToString(), out pUsrRid);
-            if (__valCollect["pTeamRid"] is string) int.TryParse(__valCollect["pTeamRid"].ToString(), out pTeamRid);
+            if (__valCollect["pTeamRid"] is string) pTeamRid = Convert.ToInt64(__valCollect["pTeamRid"].ToString());
+            if (__valCollect["pLocation"] is string) pLocation = __valCollect["pLocation"].ToString();
+            if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
+
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptRealTimeWorkRecord.xlsx";
             ReportInfo _info = new ReportInfo();
@@ -35,7 +38,7 @@ namespace RollsMary.Data.Infos.Report {
                 List<GetRptVIPRealTimeWorkRecordListResult> _lst = new List<GetRptVIPRealTimeWorkRecordListResult>();
 
 
-                _lst = _info.GetRptVIPRealTimeWorkRecordList(pFDate.GetValueOrDefault(), pTDate.GetValueOrDefault(), pUsrRid, pTeamRid).ToList<GetRptVIPRealTimeWorkRecordListResult>();
+                _lst = _info.GetRptVIPRealTimeWorkRecordList(pFDate.GetValueOrDefault(), pTDate.GetValueOrDefault(), pUsrRid, pTeamRid, pLocation, pCompNo).ToList<GetRptVIPRealTimeWorkRecordListResult>();
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];

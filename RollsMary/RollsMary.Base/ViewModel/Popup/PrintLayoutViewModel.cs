@@ -1,4 +1,5 @@
 ﻿using RollsMary.Base.Helpers;
+using RollsMary.Base.Model;
 using RollsMary.Base.Model.Messages;
 using RollsMary.Base.Service;
 using System;
@@ -21,7 +22,10 @@ namespace RollsMary.Base.ViewModel.Popup {
             _repository = pRepository;
         }
 
+
+
         protected override void LoadData() {
+
             if (Msg.wTableName == "Marker" || Msg.wTableName == "SpecialMarker" || Msg.wTableName == "OperateMarkerReceipt") {
                 PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU.jpg")));
                 Width = 680;
@@ -99,5 +103,9 @@ namespace RollsMary.Base.ViewModel.Popup {
                 Set(() => BalanceVisibility, ref __BalanceVisibility, value);
             }
         }
+
+
+
+
     }
 }

@@ -2,6 +2,7 @@
 using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
@@ -167,6 +168,7 @@ namespace RollsMary.VIP.ViewModel {
                 //Load when using control
                 if (_UcTeamVM == null) {
                     _UcTeamVM = new UcDepartmentViewModel();
+                    _UcTeamVM.PropertyChanged += UcTeamVM_PropertyChanged;
 
                 }
                 return _UcTeamVM;
@@ -245,16 +247,30 @@ namespace RollsMary.VIP.ViewModel {
             get {
                 if (_UcStaffVM == null) {
                     _UcStaffVM = new UcUserViewModel();
-                    // _UcStaffVM.PropertyChanged += _UcStaffVM_PropertyChanged;
                     _UcStaffVM.wDeptFilter = "HOUSEKEEPER";
                     _UcStaffVM.VisNameLabel = Visibility.Collapsed;
-                    //_UcStaffVM.UsrDataLst = _UcStaffVM.UsrDataLst.Where(a => a.wDept == "HOUSEKEEPER").ToList();
-                    //_UcStaffVM.UsrDataFullLst = _UcStaffVM.UsrDataFullLst.Where(a => a.wDept == "HOUSEKEEPER").ToList();
                 }
                 return _UcStaffVM;
             }
             set {
                 Set(() => UcStaffVM, ref _UcStaffVM, value);
+            }
+        }
+
+        private UcCompanyViewModelV2 _UcCompanyVM;
+        public UcCompanyViewModelV2 UcCompanyVM {
+            get {
+                //Load when using control
+                if (_UcCompanyVM == null) {
+                    _UcCompanyVM = new UcCompanyViewModelV2();
+                    UcCompanyVM.IsShowComp = UcCompanyVM.IsShowCurrCode = false;
+                    UcCompanyVM.IsShowAllLocation = true;
+                    UcCompanyVM.IsShowLocation = true;
+                    UcCompanyVM.IsShowDropDownComp = true;
+                    UcCompanyVM.wCompNo = 0;
+                    _UcCompanyVM.wCurrCode = LoginInfo.wCurrCode;
+                }
+                return _UcCompanyVM;
             }
         }
 
@@ -273,6 +289,7 @@ namespace RollsMary.VIP.ViewModel {
 
             InitControl();
             //LoadData();
+            _UcTeamVM.SelectedDepartment = _UcTeamVM.DepartmentResult.Where(a => a.Key == "HOUSEKEEPER").FirstOrDefault();
             base.Preload();
         }
 
@@ -366,6 +383,17 @@ namespace RollsMary.VIP.ViewModel {
             base.Run_ResetCommand();
         }
 
+        void UcTeamVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "SelectedTeam":
+
+                    _UcStaffVM.wTeamFilter = UcTeamVM.SelectedTeam == null ? 0 : UcTeamVM.SelectedTeam.RowID;
+
+                    break;
+
+            }
+        }
+
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pRtnType == PopupResultType.Success) {
                 Run_Base_Command(CommandLst.SearchCommand);
@@ -429,7 +457,6 @@ namespace RollsMary.VIP.ViewModel {
 
 
             // 
-
             UcTeamVM.SelectedDepartment = UcTeamMemberVM.DepartmentResult.Where(x => x.Key == "HOUSEKEEPER").FirstOrDefault();
             UcTeamVM.IsShowTeamMember = false;
             UcTeamVM.IsShowDepartment = false;
@@ -473,13 +500,14 @@ namespace RollsMary.VIP.ViewModel {
 
             try {
                 IsBusy = true;
-
                 GetVIPRealTimeWorkRecordListRt _rt = new GetVIPRealTimeWorkRecordListRt() {
                     pFromDate = UcDateTimePeriodVM.wFmDate,
                     pToDate = UcDateTimePeriodVM.wToDate,
                     //pUsrRid = wStaffId ?? 0,
                     pUsrRid = UcStaffVM.wUsrRid ?? 0,
-                    pTeamRid = wTeamId ?? 0,
+                    pTeamRid = UcTeamVM.SelectedTeam == null ? 0 : UcTeamVM.SelectedTeam.RowID,
+                    pLocation = UcCompanyVM.SelectedLocation == null ? "" : UcCompanyVM.SelectedLocation.wLocation,
+                    pCompNo = UcCompanyVM.SelectedCompany == null ? 0 : UcCompanyVM.SelectedCompany.wCompNo,
 
                 };
 
@@ -747,13 +775,15 @@ namespace RollsMary.VIP.ViewModel {
 
 
         private void OnExportCommand() {
-            String strExtend = string.Format("pReport={0}&pFromDate={1}&pToDate={2}&pUsrRid={3}&pTeamRid={4}",
+            String strExtend = string.Format("pReport={0}&pFromDate={1}&pToDate={2}&pUsrRid={3}&pTeamRid={4}&pLocation={5}&pCompNo={6}",
                                              "VIPREALTIMEWORKRPT",
-                                             UcDateTimePeriodVM.wFmDate,
-                                             UcDateTimePeriodVM.wToDate,
+                                             Utils.DateTimeToString(UcDateTimePeriodVM.wFmDate, ConstantString.STR_DATE),
+                                             Utils.DateTimeToString(UcDateTimePeriodVM.wToDate, ConstantString.STR_DATE),
                                              //wStaffId ?? 0,
                                              UcStaffVM.wUsrRid ?? 0,
-                                             wTeamId ?? 0
+                                             wTeamId ?? 0,
+                                             UcCompanyVM.SelectedLocation == null ? "" : UcCompanyVM.SelectedLocation.wLocation,
+                                             UcCompanyVM.SelectedCompany == null ? 0 : UcCompanyVM.SelectedCompany.wCompNo
                                              );
 
             Call_ExcelExport(strExtend, base.FunctionCd);

@@ -109,8 +109,11 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             txtAustralia.Text = __LookUpLangList.Where(w => w.wType == "TT_LOCATION" && w.wCode == "australia").Select(s => s.wTitle).FirstOrDefault() ?? "";
             txtKorea.Text = __LookUpLangList.Where(w => w.wType == "TT_LOCATION" && w.wCode == "korea").Select(s => s.wTitle).FirstOrDefault() ?? "";
             txtVietnam.Text = __LookUpLangList.Where(w => w.wType == "TT_LOCATION" && w.wCode == "vietnam").Select(s => s.wTitle).FirstOrDefault() ?? "";
-            txtMacau_Share.Text = __LangList.Where(w => w.wFieldName == "txtShare").Select(s => s.wValue).FirstOrDefault() ?? "";
-            txtMacau_NonShare.Text = __LangList.Where(w => w.wFieldName == "txtNonShare").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //txtMacau_Share_HKD.Text = __LangList.Where(w => w.wFieldName == "txtShare").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //txtMacau_Share_CNY.Text = __LangList.Where(w => w.wFieldName == "txtShare").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //txtMacau_WynnShare_HKD.Text = __LangList.Where(w => w.wFieldName == "txtWynnShare").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //txtMacau_WynnShare_CNY.Text = __LangList.Where(w => w.wFieldName == "txtWynnShare").Select(s => s.wValue).FirstOrDefault() ?? "";            
+            //txtMacau_NonShare.Text = __LangList.Where(w => w.wFieldName == "txtNonShare").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtBFDrinkTeleBetPoint.Text = __LangList.Where(w => w.wFieldName == "txtBFDrinkTeleBetPoint").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtBFDrinkMthIntPoint.Text = __LangList.Where(w => w.wFieldName == "txtBFDrinkMthIntPoint").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtBFDrink.Text = __LangList.Where(w => w.wFieldName == "txtBFDrink").Select(s => s.wValue).FirstOrDefault() ?? "";
@@ -292,6 +295,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     if (item.wRpt_ItemCode == "BFDrinkTeleBetPoint") {
                         txtBFDrinkTeleBetPoint_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFDrinkTeleBetPoint_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
+                        txtBFDrinkTeleBetPoint_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
+                        txtBFDrinkTeleBetPoint_Macau_WynnShare_CNY.Value = item.wRpt_Macau_WynnShare_CNY;
                         txtBFDrinkTeleBetPoint_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
                         txtBFDrinkTeleBetPoint_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
                         txtBFDrinkTeleBetPoint_Philip_PHP.Value = item.wRpt_Philip_PHP;
@@ -311,6 +316,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     } else if (item.wRpt_ItemCode == "BFDrinkMthIntPoint") {
                         txtBFDrinkMthIntPoint_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFDrinkMthIntPoint_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
+                        txtBFDrinkMthIntPoint_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
+                        txtBFDrinkMthIntPoint_Macau_WynnShare_CNY.Value = item.wRpt_Macau_WynnShare_CNY;
                         txtBFDrinkMthIntPoint_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
                         txtBFDrinkMthIntPoint_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
                         txtBFDrinkMthIntPoint_Philip_PHP.Value = item.wRpt_Philip_PHP;
@@ -330,6 +337,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     } else if (item.wRpt_ItemCode == "BFDrink") {
                         txtBFDrink_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFDrink_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
+                        txtBFDrink_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
+                        txtBFDrink_Macau_WynnShare_CNY.Value = item.wRpt_Macau_WynnShare_CNY;
                         txtBFDrink_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
                         txtBFDrink_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
                         txtBFDrink_Philip_PHP.Value = item.wRpt_Philip_PHP;
@@ -349,6 +358,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     } else if (item.wRpt_ItemCode == "CurDrink") {
                         txtCurDrink_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtCurDrink_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
+                        txtCurDrink_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
+                        txtCurDrink_Macau_WynnShare_CNY.Value = item.wRpt_Macau_WynnShare_CNY;
                         txtCurDrink_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
                         txtCurDrink_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
                         txtCurDrink_Philip_PHP.Value = item.wRpt_Philip_PHP;
@@ -368,6 +379,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     } else if (item.wRpt_ItemCode == "BFExp") {
                         txtBFExp_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFExp_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
+                        txtBFExp_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
+                        txtBFExp_Macau_WynnShare_CNY.Value = item.wRpt_Macau_WynnShare_CNY;
                         txtBFExp_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
                         txtBFExp_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
                         txtBFExp_Philip_PHP.Value = item.wRpt_Philip_PHP;
@@ -387,6 +400,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     } else if (item.wRpt_ItemCode == "BFExpCard") {
                         txtBFExpCard_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFExpCard_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
+                        txtBFExpCard_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
+                        txtBFExpCard_Macau_WynnShare_CNY.Value = item.wRpt_Macau_WynnShare_CNY;
                         txtBFExpCard_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
                         txtBFExpCard_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
                         txtBFExpCard_Philip_PHP.Value = item.wRpt_Philip_PHP;
@@ -406,6 +421,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     } else if (item.wRpt_ItemCode == "Exp") {
                         txtExp_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExp_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
+                        txtExp_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
+                        txtExp_Macau_WynnShare_CNY.Value = item.wRpt_Macau_WynnShare_CNY;
                         txtExp_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
                         txtExp_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
                         txtExp_Philip_PHP.Value = item.wRpt_Philip_PHP;
@@ -429,6 +446,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     if (item.wRpt_ItemCode == "BFDrinkTeleBetPoint") {
                         txtBFDrinkTeleBetPoint_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFDrinkTeleBetPoint_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
+                        txtBFDrinkTeleBetPoint_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
+                        txtBFDrinkTeleBetPoint_Macau_WynnShare_CNY.Value = item.wRpt_Macau_WynnShare_CNY;
                         txtBFDrinkTeleBetPoint_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
                         txtBFDrinkTeleBetPoint_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
                         txtBFDrinkTeleBetPoint_Philip_PHP.Value = item.wRpt_Philip_PHP;
@@ -448,6 +467,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     } else if (item.wRpt_ItemCode == "BFDrinkMthIntPoint") {
                         txtBFDrinkMthIntPoint_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFDrinkMthIntPoint_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
+                        txtBFDrinkMthIntPoint_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
+                        txtBFDrinkMthIntPoint_Macau_WynnShare_CNY.Value = item.wRpt_Macau_WynnShare_CNY;
                         txtBFDrinkMthIntPoint_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
                         txtBFDrinkMthIntPoint_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
                         txtBFDrinkMthIntPoint_Philip_PHP.Value = item.wRpt_Philip_PHP;
@@ -467,6 +488,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     } else if (item.wRpt_ItemCode == "BFDrink") {
                         txtBFDrink_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFDrink_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
+                        txtBFDrink_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
+                        txtBFDrink_Macau_WynnShare_CNY.Value = item.wRpt_Macau_WynnShare_CNY;
                         txtBFDrink_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
                         txtBFDrink_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
                         txtBFDrink_Philip_PHP.Value = item.wRpt_Philip_PHP;
@@ -486,6 +509,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     } else if (item.wRpt_ItemCode == "CurDrink") {
                         txtCurDrink_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtCurDrink_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
+                        txtCurDrink_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
+                        txtCurDrink_Macau_WynnShare_CNY.Value = item.wRpt_Macau_WynnShare_CNY;
                         txtCurDrink_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
                         txtCurDrink_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
                         txtCurDrink_Philip_PHP.Value = item.wRpt_Philip_PHP;
@@ -505,6 +530,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     } else if (item.wRpt_ItemCode == "BFExp") {
                         txtBFExp_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFExp_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
+                        txtBFExp_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
+                        txtBFExp_Macau_WynnShare_CNY.Value = item.wRpt_Macau_WynnShare_CNY;
                         txtBFExp_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
                         txtBFExp_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
                         txtBFExp_Philip_PHP.Value = item.wRpt_Philip_PHP;
@@ -524,6 +551,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     } else if (item.wRpt_ItemCode == "BFExpCard") {
                         txtBFExpCard_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFExpCard_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
+                        txtBFExpCard_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
+                        txtBFExpCard_Macau_WynnShare_CNY.Value = item.wRpt_Macau_WynnShare_CNY;
                         txtBFExpCard_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
                         txtBFExpCard_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
                         txtBFExpCard_Philip_PHP.Value = item.wRpt_Philip_PHP;
@@ -543,6 +572,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     } else if (item.wRpt_ItemCode == "Exp") {
                         txtExp_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExp_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
+                        txtExp_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
+                        txtExp_Macau_WynnShare_CNY.Value = item.wRpt_Macau_WynnShare_CNY;
                         txtExp_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
                         txtExp_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
                         txtExp_Philip_PHP.Value = item.wRpt_Philip_PHP;
@@ -573,6 +604,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     if (item.wRpt_ItemCode == "ExpCard") {
                         txtExpCard_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExpCard_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
+                        txtExpCard_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
+                        txtExpCard_Macau_WynnShare_CNY.Value = item.wRpt_Macau_WynnShare_CNY;
                         txtExpCard_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
                         txtExpCard_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
                         txtExpCard_Philip_PHP.Value = item.wRpt_Philip_PHP;
@@ -596,6 +629,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     if (item.wRpt_ItemCode == "ExpCard") {
                         txtExpCard_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExpCard_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
+                        txtExpCard_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
+                        txtExpCard_Macau_WynnShare_CNY.Value = item.wRpt_Macau_WynnShare_CNY;
                         txtExpCard_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
                         txtExpCard_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
                         txtExpCard_Philip_PHP.Value = item.wRpt_Philip_PHP;
@@ -623,17 +658,19 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             _subReport_Comm.SetParam(__LangCode, __LangList);
 
             if (__sType == "PREVIEWV3") {
-                if (__SubDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "PointTransfer").Any()) {
+                if (__SubDataDtlListV3.Where(l => l.wTranType == "PT").Any()) {
                     List<SetSettleInstantV3Result> _ptList = new List<SetSettleInstantV3Result>();
 
-                    foreach (SetSettleInstantV3Result s in __SubDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "PointTransfer").ToList()) {
+                    foreach (SetSettleInstantV3Result s in __SubDataDtlListV3.Where(l => l.wTranType == "PT").ToList()) {
                         _ptList.Add(new SetSettleInstantV3Result {
                             wPt_CurrCode = s.wPt_CurrCode,
                             wPt_FxRateDaily = s.wPt_FxRateDaily,
                             wPt_SettleCurrCode = s.wPt_SettleCurrCode,
                             wTranType = s.wTranType,
-                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_WynnShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_WynnShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
                             wRpt_Macau_NonShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_NonShareSettleAmount : 0,
                             wRpt_Macau_NonShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_NonShareSettleAmount : 0,
                             wRpt_Philip_PHP = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "PHP" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "PHP" ? s.wPt_ShareSettleAmount : 0,
@@ -656,17 +693,19 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     this.subReport2.Report.DataSource = __SubDataDtlListV3.Where(l => l.wTranType == "RPP" && l.wRpt_ItemCode == "PointTransfer").ToList();
                 }
             } else {
-                if (__SubRptDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "PointTransfer").Any()) {
+                if (__SubRptDataDtlListV3.Where(l => l.wTranType == "PT").Any()) {
                     List<GetSettleInstantPrintOutV3Result> _ptList = new List<GetSettleInstantPrintOutV3Result>();
 
-                    foreach (GetSettleInstantPrintOutV3Result s in __SubRptDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "PointTransfer").ToList()) {
+                    foreach (GetSettleInstantPrintOutV3Result s in __SubRptDataDtlListV3.Where(l => l.wTranType == "PT").ToList()) {
                         _ptList.Add(new GetSettleInstantPrintOutV3Result {
                             wPt_CurrCode = s.wPt_CurrCode,
                             wPt_FxRateDaily = s.wPt_FxRateDaily,
                             wPt_SettleCurrCode = s.wPt_SettleCurrCode,
                             wTranType = s.wTranType,
-                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_WynnShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_WynnShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
                             wRpt_Macau_NonShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_NonShareSettleAmount : 0,
                             wRpt_Macau_NonShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_NonShareSettleAmount : 0,
                             wRpt_Philip_PHP = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "PHP" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "PHP" ? s.wPt_ShareSettleAmount : 0,
@@ -699,6 +738,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     if (item.wRpt_ItemCode == "ExpRemain") {
                         txtExpRemain_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExpRemain_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
+                        txtExpRemain_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
+                        txtExpRemain_Macau_WynnShare_CNY.Value = item.wRpt_Macau_WynnShare_CNY;
                         txtExpRemain_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
                         txtExpRemain_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
                         txtExpRemain_Philip_PHP.Value = item.wRpt_Philip_PHP;
@@ -722,6 +763,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     if (item.wRpt_ItemCode == "ExpRemain") {
                         txtExpRemain_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExpRemain_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
+                        txtExpRemain_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
+                        txtExpRemain_Macau_WynnShare_CNY.Value = item.wRpt_Macau_WynnShare_CNY;
                         txtExpRemain_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
                         txtExpRemain_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
                         txtExpRemain_Philip_PHP.Value = item.wRpt_Philip_PHP;
@@ -758,8 +801,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                             wPt_FxRateDaily = s.wPt_FxRateDaily,
                             wPt_SettleCurrCode = s.wPt_SettleCurrCode,
                             wTranType = s.wTranType,
-                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_WynnShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_WynnShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
                             wRpt_Macau_NonShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_NonShareSettleAmount : 0,
                             wRpt_Macau_NonShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_NonShareSettleAmount : 0,
                             wRpt_Philip_PHP = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "PHP" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "PHP" ? s.wPt_ShareSettleAmount : 0,
@@ -791,8 +836,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                             wPt_FxRateDaily = s.wPt_FxRateDaily,
                             wPt_SettleCurrCode = s.wPt_SettleCurrCode,
                             wTranType = s.wTranType,
-                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_WynnShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_WynnShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
                             wRpt_Macau_NonShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_NonShareSettleAmount : 0,
                             wRpt_Macau_NonShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_NonShareSettleAmount : 0,
                             wRpt_Philip_PHP = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "PHP" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "PHP" ? s.wPt_ShareSettleAmount : 0,

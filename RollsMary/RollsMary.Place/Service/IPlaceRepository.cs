@@ -181,7 +181,9 @@ namespace RollsMary.Place.Service {
         Task<GetAgentFollowMD_ByAgentCodeInRp> GetAgentFollowMD_ByAgentCodeInAsync(GetAgentFollowMD_ByAgentCodeInRt pRt);
         Task<GetSMSCustWinLossTripRp> GetSMSCustWinLossTripAsync(GetSMSCustWinLossTripRt pRt);
         Task<GetMDContactNotesAgentTypeRatioRp> GetMDContactNotesAgentTypeRatioAsync(GetMDContactNotesAgentTypeRatioRt pRt);
-
+        GetPitGamingInfoTotalAmtRp GetPitGamingInfoTotalAmt(GetPitGamingInfoTotalAmtRt pRt);
+        Task<CallCreateLiveGameAdmissionRp> CallCreateLiveGameAdmission(CallCreateLiveGameAdmissionRt pRt);
+        GetTelebetCompSetRp GetTelebetCompSet(GetTelebetCompSetRt pRt);
         void Add_ErrorLog(Add_ErrorLogRt pRt);
 
 

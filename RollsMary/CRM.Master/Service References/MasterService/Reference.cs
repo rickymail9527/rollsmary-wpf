@@ -4144,6 +4144,12 @@ namespace CRM.Master.MasterService {
         private string wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wSunCRMEndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wSunCRMStartDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4301,6 +4307,32 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wSunCRMEndDate {
+            get {
+                return this.wSunCRMEndDateField;
+            }
+            set {
+                if ((this.wSunCRMEndDateField.Equals(value) != true)) {
+                    this.wSunCRMEndDateField = value;
+                    this.RaisePropertyChanged("wSunCRMEndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wSunCRMStartDate {
+            get {
+                return this.wSunCRMStartDateField;
+            }
+            set {
+                if ((this.wSunCRMStartDateField.Equals(value) != true)) {
+                    this.wSunCRMStartDateField = value;
+                    this.RaisePropertyChanged("wSunCRMStartDate");
                 }
             }
         }
@@ -5284,6 +5316,9 @@ namespace CRM.Master.MasterService {
         private decimal wFriBreakfastPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wFriExtraBedPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wFriRoomCostField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5299,6 +5334,9 @@ namespace CRM.Master.MasterService {
         private decimal wMonBreakfastPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wMonExtraBedPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wMonRoomCostField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5306,6 +5344,9 @@ namespace CRM.Master.MasterService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wSatBreakfastPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wSatExtraBedPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wSatRoomCostField;
@@ -5326,6 +5367,9 @@ namespace CRM.Master.MasterService {
         private decimal wSunBreakfastPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wSunExtraBedPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wSunRoomCostField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5335,6 +5379,9 @@ namespace CRM.Master.MasterService {
         private decimal wThuBreakfastPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wThuExtraBedPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wThuRoomCostField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5342,6 +5389,9 @@ namespace CRM.Master.MasterService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTueBreakfastPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTueExtraBedPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTueRoomCostField;
@@ -5357,6 +5407,9 @@ namespace CRM.Master.MasterService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wWedBreakfastPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wWedExtraBedPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wWedRoomCostField;
@@ -5453,6 +5506,19 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wFriExtraBedPrice {
+            get {
+                return this.wFriExtraBedPriceField;
+            }
+            set {
+                if ((this.wFriExtraBedPriceField.Equals(value) != true)) {
+                    this.wFriExtraBedPriceField = value;
+                    this.RaisePropertyChanged("wFriExtraBedPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wFriRoomCost {
             get {
                 return this.wFriRoomCostField;
@@ -5518,6 +5584,19 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wMonExtraBedPrice {
+            get {
+                return this.wMonExtraBedPriceField;
+            }
+            set {
+                if ((this.wMonExtraBedPriceField.Equals(value) != true)) {
+                    this.wMonExtraBedPriceField = value;
+                    this.RaisePropertyChanged("wMonExtraBedPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wMonRoomCost {
             get {
                 return this.wMonRoomCostField;
@@ -5552,6 +5631,19 @@ namespace CRM.Master.MasterService {
                 if ((this.wSatBreakfastPriceField.Equals(value) != true)) {
                     this.wSatBreakfastPriceField = value;
                     this.RaisePropertyChanged("wSatBreakfastPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wSatExtraBedPrice {
+            get {
+                return this.wSatExtraBedPriceField;
+            }
+            set {
+                if ((this.wSatExtraBedPriceField.Equals(value) != true)) {
+                    this.wSatExtraBedPriceField = value;
+                    this.RaisePropertyChanged("wSatExtraBedPrice");
                 }
             }
         }
@@ -5635,6 +5727,19 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wSunExtraBedPrice {
+            get {
+                return this.wSunExtraBedPriceField;
+            }
+            set {
+                if ((this.wSunExtraBedPriceField.Equals(value) != true)) {
+                    this.wSunExtraBedPriceField = value;
+                    this.RaisePropertyChanged("wSunExtraBedPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wSunRoomCost {
             get {
                 return this.wSunRoomCostField;
@@ -5674,6 +5779,19 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wThuExtraBedPrice {
+            get {
+                return this.wThuExtraBedPriceField;
+            }
+            set {
+                if ((this.wThuExtraBedPriceField.Equals(value) != true)) {
+                    this.wThuExtraBedPriceField = value;
+                    this.RaisePropertyChanged("wThuExtraBedPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wThuRoomCost {
             get {
                 return this.wThuRoomCostField;
@@ -5708,6 +5826,19 @@ namespace CRM.Master.MasterService {
                 if ((this.wTueBreakfastPriceField.Equals(value) != true)) {
                     this.wTueBreakfastPriceField = value;
                     this.RaisePropertyChanged("wTueBreakfastPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTueExtraBedPrice {
+            get {
+                return this.wTueExtraBedPriceField;
+            }
+            set {
+                if ((this.wTueExtraBedPriceField.Equals(value) != true)) {
+                    this.wTueExtraBedPriceField = value;
+                    this.RaisePropertyChanged("wTueExtraBedPrice");
                 }
             }
         }
@@ -5773,6 +5904,19 @@ namespace CRM.Master.MasterService {
                 if ((this.wWedBreakfastPriceField.Equals(value) != true)) {
                     this.wWedBreakfastPriceField = value;
                     this.RaisePropertyChanged("wWedBreakfastPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wWedExtraBedPrice {
+            get {
+                return this.wWedExtraBedPriceField;
+            }
+            set {
+                if ((this.wWedExtraBedPriceField.Equals(value) != true)) {
+                    this.wWedExtraBedPriceField = value;
+                    this.RaisePropertyChanged("wWedExtraBedPrice");
                 }
             }
         }
@@ -16183,6 +16327,12 @@ namespace CRM.Master.MasterService {
         private string wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wSunCRMEndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wSunCRMStartDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -16374,6 +16524,32 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wSunCRMEndDate {
+            get {
+                return this.wSunCRMEndDateField;
+            }
+            set {
+                if ((this.wSunCRMEndDateField.Equals(value) != true)) {
+                    this.wSunCRMEndDateField = value;
+                    this.RaisePropertyChanged("wSunCRMEndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wSunCRMStartDate {
+            get {
+                return this.wSunCRMStartDateField;
+            }
+            set {
+                if ((this.wSunCRMStartDateField.Equals(value) != true)) {
+                    this.wSunCRMStartDateField = value;
+                    this.RaisePropertyChanged("wSunCRMStartDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wType {
             get {
                 return this.wTypeField;
@@ -16499,6 +16675,12 @@ namespace CRM.Master.MasterService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wSunCRMEndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wSunCRMStartDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTypeField;
@@ -16674,6 +16856,32 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wSunCRMEndDate {
+            get {
+                return this.wSunCRMEndDateField;
+            }
+            set {
+                if ((this.wSunCRMEndDateField.Equals(value) != true)) {
+                    this.wSunCRMEndDateField = value;
+                    this.RaisePropertyChanged("wSunCRMEndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wSunCRMStartDate {
+            get {
+                return this.wSunCRMStartDateField;
+            }
+            set {
+                if ((this.wSunCRMStartDateField.Equals(value) != true)) {
+                    this.wSunCRMStartDateField = value;
+                    this.RaisePropertyChanged("wSunCRMStartDate");
                 }
             }
         }
@@ -17422,6 +17630,9 @@ namespace CRM.Master.MasterService {
         private decimal wFriBreakfastPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wFriExtraBedPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wFriRoomCostField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -17446,6 +17657,9 @@ namespace CRM.Master.MasterService {
         private decimal wMonBreakfastPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wMonExtraBedPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wMonRoomCostField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -17456,6 +17670,9 @@ namespace CRM.Master.MasterService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wSatBreakfastPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wSatExtraBedPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wSatRoomCostField;
@@ -17476,6 +17693,9 @@ namespace CRM.Master.MasterService {
         private decimal wSunBreakfastPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wSunExtraBedPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wSunRoomCostField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -17485,6 +17705,9 @@ namespace CRM.Master.MasterService {
         private decimal wThuBreakfastPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wThuExtraBedPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wThuRoomCostField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -17492,6 +17715,9 @@ namespace CRM.Master.MasterService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTueBreakfastPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTueExtraBedPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTueRoomCostField;
@@ -17510,6 +17736,9 @@ namespace CRM.Master.MasterService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wWedBreakfastPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wWedExtraBedPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wWedRoomCostField;
@@ -17619,6 +17848,19 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wFriExtraBedPrice {
+            get {
+                return this.wFriExtraBedPriceField;
+            }
+            set {
+                if ((this.wFriExtraBedPriceField.Equals(value) != true)) {
+                    this.wFriExtraBedPriceField = value;
+                    this.RaisePropertyChanged("wFriExtraBedPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wFriRoomCost {
             get {
                 return this.wFriRoomCostField;
@@ -17723,6 +17965,19 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wMonExtraBedPrice {
+            get {
+                return this.wMonExtraBedPriceField;
+            }
+            set {
+                if ((this.wMonExtraBedPriceField.Equals(value) != true)) {
+                    this.wMonExtraBedPriceField = value;
+                    this.RaisePropertyChanged("wMonExtraBedPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wMonRoomCost {
             get {
                 return this.wMonRoomCostField;
@@ -17770,6 +18025,19 @@ namespace CRM.Master.MasterService {
                 if ((this.wSatBreakfastPriceField.Equals(value) != true)) {
                     this.wSatBreakfastPriceField = value;
                     this.RaisePropertyChanged("wSatBreakfastPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wSatExtraBedPrice {
+            get {
+                return this.wSatExtraBedPriceField;
+            }
+            set {
+                if ((this.wSatExtraBedPriceField.Equals(value) != true)) {
+                    this.wSatExtraBedPriceField = value;
+                    this.RaisePropertyChanged("wSatExtraBedPrice");
                 }
             }
         }
@@ -17853,6 +18121,19 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wSunExtraBedPrice {
+            get {
+                return this.wSunExtraBedPriceField;
+            }
+            set {
+                if ((this.wSunExtraBedPriceField.Equals(value) != true)) {
+                    this.wSunExtraBedPriceField = value;
+                    this.RaisePropertyChanged("wSunExtraBedPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wSunRoomCost {
             get {
                 return this.wSunRoomCostField;
@@ -17892,6 +18173,19 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wThuExtraBedPrice {
+            get {
+                return this.wThuExtraBedPriceField;
+            }
+            set {
+                if ((this.wThuExtraBedPriceField.Equals(value) != true)) {
+                    this.wThuExtraBedPriceField = value;
+                    this.RaisePropertyChanged("wThuExtraBedPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wThuRoomCost {
             get {
                 return this.wThuRoomCostField;
@@ -17926,6 +18220,19 @@ namespace CRM.Master.MasterService {
                 if ((this.wTueBreakfastPriceField.Equals(value) != true)) {
                     this.wTueBreakfastPriceField = value;
                     this.RaisePropertyChanged("wTueBreakfastPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTueExtraBedPrice {
+            get {
+                return this.wTueExtraBedPriceField;
+            }
+            set {
+                if ((this.wTueExtraBedPriceField.Equals(value) != true)) {
+                    this.wTueExtraBedPriceField = value;
+                    this.RaisePropertyChanged("wTueExtraBedPrice");
                 }
             }
         }
@@ -18004,6 +18311,19 @@ namespace CRM.Master.MasterService {
                 if ((this.wWedBreakfastPriceField.Equals(value) != true)) {
                     this.wWedBreakfastPriceField = value;
                     this.RaisePropertyChanged("wWedBreakfastPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wWedExtraBedPrice {
+            get {
+                return this.wWedExtraBedPriceField;
+            }
+            set {
+                if ((this.wWedExtraBedPriceField.Equals(value) != true)) {
+                    this.wWedExtraBedPriceField = value;
+                    this.RaisePropertyChanged("wWedExtraBedPrice");
                 }
             }
         }

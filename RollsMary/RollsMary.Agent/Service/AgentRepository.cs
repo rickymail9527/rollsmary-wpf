@@ -3178,5 +3178,56 @@ namespace RollsMary.Agent.Service {
             }
             return _rtn;
         }
+
+        #region SUNERP
+        public async Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
+            GetAgentProfileAppsSettingRp _rtn = new GetAgentProfileAppsSettingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentProfileAppsSettingAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
+
+
+        public async Task<GetAgentAppsAuthAccessRp> GetAgentAppsAuthAccessAsync(GetAgentAppsAuthAccessRt pRt) {
+            GetAgentAppsAuthAccessRp _rtn = new GetAgentAppsAuthAccessRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentAppsAuthAccessAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetAgentAppsAuthAccessRp> SetAgentAppsAuthAccessAsync(SetAgentAppsAuthAccessRt pRt) {
+            SetAgentAppsAuthAccessRp _rtn = new SetAgentAppsAuthAccessRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetAgentAppsAuthAccessAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SendTelbAgentWebPasswordSMSRp> SendTelbAgentWebPasswordSMSAsync(SendTelbAgentWebPasswordSMSRt pRt) {
+            SendTelbAgentWebPasswordSMSRp _rtn = new SendTelbAgentWebPasswordSMSRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SendTelbAgentWebPasswordSMSAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

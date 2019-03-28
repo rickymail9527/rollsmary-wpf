@@ -909,6 +909,7 @@ namespace RollsMary.Core.ViewModel {
                 GetCRMDBLookup();
                 GetDepartment();
                 GetRollCombo(pCompNo);
+                GetAllRollCombo();
                 GetFunctionSort();
                 GetTelSysysPrefixCode();
                 GetRegionLst();
@@ -1204,6 +1205,17 @@ namespace RollsMary.Core.ViewModel {
                 _u.wLst.ToList().ForEach(e => _converList.Add(e.CastWithPropertyNames<RollComboModel>()));
 
             SysInfo.RollCombo = _converList;
+        }
+
+        private async void GetAllRollCombo() {
+            GetALLRollComboRp _u = await __repository.GetALLRollCombo();
+
+            List<mRollComboModel> _converList = new List<mRollComboModel>();
+
+            if (_u.wLst != null)
+                _u.wLst.ToList().ForEach(e => _converList.Add(e.CastWithPropertyNames<mRollComboModel>()));
+
+            SysInfo.RollComboAll = _converList;
         }
 
         private async void GetRegionLst() {

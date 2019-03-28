@@ -1608,6 +1608,43 @@ namespace RollsMary.Place.Service {
             return _rtn;
         }
 
+        public GetPitGamingInfoTotalAmtRp GetPitGamingInfoTotalAmt(GetPitGamingInfoTotalAmtRt pRt) {
+            GetPitGamingInfoTotalAmtRp _rtn = new GetPitGamingInfoTotalAmtRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPitGamingInfoTotalAmt(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
 
+            return _rtn;
+        }
+
+        public async Task<CallCreateLiveGameAdmissionRp> CallCreateLiveGameAdmission(CallCreateLiveGameAdmissionRt pRt) {
+            CallCreateLiveGameAdmissionRp _rtn = new CallCreateLiveGameAdmissionRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.CallCreateLiveGameAdmissionAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public GetTelebetCompSetRp GetTelebetCompSet(GetTelebetCompSetRt pRt) {
+            GetTelebetCompSetRp _rtn = new GetTelebetCompSetRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTelebetCompSet(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
     }
 }

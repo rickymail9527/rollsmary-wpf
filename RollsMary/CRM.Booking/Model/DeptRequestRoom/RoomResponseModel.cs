@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.Helper.OptionLst;
 using Microstar.Navigator.MvvmSharp;
 using Newtonsoft.Json;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -38,6 +39,8 @@ namespace CRM.Booking.Model {
         }
 
         public long RowId { get; set; }
+
+        public Guid GUID { get; set; }
 
         // 部門酒店訂房（eDeptReqRoom.RowID）
         public long DeptRequestRoomRid { get; }
@@ -129,36 +132,56 @@ namespace CRM.Booking.Model {
 
         // 房間總數（值不能小於等於0）
         [JsonIgnore]
-        [Range(1, int.MaxValue, ErrorMessage = nameof(Lang.txtTotalRoomAmtTitle))]
-        public int TotalRoomAmt => this.BigBedRoomAmt + this.DoubleBedRoomAmt + this.SuiteRoomAmt;
+        [Range(1, int.MaxValue, ErrorMessage = nameof(Lang.txtTotalRoomTitle))]
+        public int TotalRoomQty => this.BigBedRoomQty + this.DoubleBedRoomQty + this.SuiteRoom1Qty + this.SuiteRoom2Qty + this.SuiteRoom3Qty;
 
         // 大床房數量
-        private int __bigBedRoomAmt;
-        public int BigBedRoomAmt {
-            get { return __bigBedRoomAmt; }
+        private int __bigBedRoomQty;
+        public int BigBedRoomQty {
+            get { return __bigBedRoomQty; }
             set {
-                if (this.SetValue(ref __bigBedRoomAmt, value))
-                    this.NotifyPropertyChanged(nameof(this.TotalRoomAmt));
+                if (this.SetValue(ref __bigBedRoomQty, value))
+                    this.NotifyPropertyChanged(nameof(this.TotalRoomQty));
             }
         }
 
         // 雙床房數量
-        private int __doubleBedRoomAmt;
-        public int DoubleBedRoomAmt {
-            get { return __doubleBedRoomAmt; }
+        private int __doubleBedRoomQty;
+        public int DoubleBedRoomQty {
+            get { return __doubleBedRoomQty; }
             set {
-                if (this.SetValue(ref __doubleBedRoomAmt, value))
-                    this.NotifyPropertyChanged(nameof(this.TotalRoomAmt));
+                if (this.SetValue(ref __doubleBedRoomQty, value))
+                    this.NotifyPropertyChanged(nameof(this.TotalRoomQty));
             }
         }
 
-        // 套房數量
-        private int __suiteRoomAmt;
-        public int SuiteRoomAmt {
-            get { return __suiteRoomAmt; }
+        // 套房1數量
+        private int __suiteRoom1Qty;
+        public int SuiteRoom1Qty {
+            get { return __suiteRoom1Qty; }
             set {
-                if (this.SetValue(ref __suiteRoomAmt, value))
-                    this.NotifyPropertyChanged(nameof(this.TotalRoomAmt));
+                if (this.SetValue(ref __suiteRoom1Qty, value))
+                    this.NotifyPropertyChanged(nameof(this.TotalRoomQty));
+            }
+        }
+
+        // 套房2數量
+        private int __suiteRoom2Qty;
+        public int SuiteRoom2Qty {
+            get { return __suiteRoom2Qty; }
+            set {
+                if (this.SetValue(ref __suiteRoom2Qty, value))
+                    this.NotifyPropertyChanged(nameof(this.TotalRoomQty));
+            }
+        }
+
+        // 套房3數量
+        private int __suiteRoom3Qty;
+        public int SuiteRoom3Qty {
+            get { return __suiteRoom3Qty; }
+            set {
+                if (this.SetValue(ref __suiteRoom3Qty, value))
+                    this.NotifyPropertyChanged(nameof(this.TotalRoomQty));
             }
         }
 
@@ -275,7 +298,7 @@ namespace CRM.Booking.Model {
         }
 
         // 完成狀態
-        private string __responseStatus = "P";
+        private string __responseStatus = "NEW";
         public string ResponseStatus {
             get { return __responseStatus; }
             set {
@@ -296,10 +319,10 @@ namespace CRM.Booking.Model {
         }
 
         // 酒店預訂編號
-        private string __HotelRefNo;
+        private string __hotelRefNo;
         public string HotelRefNo {
-            get { return __HotelRefNo.IsNull(string.Empty); }
-            set { this.SetValue(ref __HotelRefNo, value); }
+            get { return __hotelRefNo.IsNull(string.Empty); }
+            set { this.SetValue(ref __hotelRefNo, value); }
         }
 
         // eBooking.RowID

@@ -137,6 +137,11 @@ namespace RollsMary.Store.ViewModel {
 
                 LoadAuth();
 
+                //OP#24155, [UI] 新增客戶關閉下線暫存提示 及 提取贏錢提示
+                if (ChipTranResult.wType == 'I') {
+                    CheckAgentIsAllowChipInvoice(__ucAgentVM.wAgentCodeIn);
+                }
+
                 //send message to Monitor
                 if (LoginInfo.wIsCounter) {
                     if (ChipTranResult.wType == 'B' && PageActionType == ActionType.INSERT) {
@@ -227,7 +232,9 @@ namespace RollsMary.Store.ViewModel {
 
         public Visibility IsVisBtnWithdraw {
             get {
-                return Type == "B" || (ChipTranResult != null && ChipTranResult.wTranType == "CR") ? Visibility.Collapsed : Visibility.Visible;
+
+                //存卡 / 提單 / 一條龍 / B數存單 不能直接提取
+                return Type == "B" || (ChipTranResult != null && (ChipTranResult.wTranType == "CR" || ChipTranResult.wCanWithdraw == "N")) ? Visibility.Collapsed : Visibility.Visible;
             }
         }
 
@@ -689,6 +696,28 @@ namespace RollsMary.Store.ViewModel {
             //    CreatePopup("RollsMary.Base.dll", "RollsMary.Base.View.Popup.PrintLayoutView", "PrintLayout",
             //                new ModelBase() { bData = printObj });
             //}
+        }
+
+
+        //OP#24155, [UI] 新增客戶關閉下線暫存提示 及 提取贏錢提示
+        private async void CheckAgentIsAllowChipInvoice(string pAgentCodeIn) {
+            try {
+                GetAgentProfileOthers_ByAgentCodeInRt _rt = new GetAgentProfileOthers_ByAgentCodeInRt() { pAgentCodeIn = pAgentCodeIn };
+                GetAgentProfileOthers_ByAgentCodeInRp _u = await __repository.GetAgentProfileOthers_ByAgentCodeInAsync(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.wRecordCount > 0) {
+                        GetAgentProfileOthers_ByAgentCodeInResult _agentProfileOthersResult = _u.wLst.FirstOrDefault();
+                        if (_agentProfileOthersResult.AllowChipInvoice == "N") {
+                            //MessageBox.Show(Lang.global_msgInfoUpLvlNotAllowChipInvoice);
+                            ShowDialogMessage(Lang.global_msgInfoUpLvlNotAllowChipInvoice, DialogType.Warning);
+                        }
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, ex.Message);
+            }
         }
     }
 }

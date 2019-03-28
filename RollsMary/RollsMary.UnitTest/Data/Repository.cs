@@ -9,9 +9,9 @@ namespace RollsMary.UnitTest.Data {
 
     public class Repository {
         private static Dictionary<string, string> __connectionStrDict = new Dictionary<string, string>();
-        private static string __tableNameStr = "";        
+        private static string __tableNameStr = "";
 
-        static Repository() {           
+        static Repository() {
             __tableNameStr = ConfigurationManager.AppSettings["ROLLSMARY_UNIT_TEST_TABLE_NAME"];
         }
 
@@ -22,8 +22,7 @@ namespace RollsMary.UnitTest.Data {
                 if (!string.IsNullOrEmpty(_dbStrName)) {
                     try {
                         __connectionStrDict.Add(projectName, ConfigurationManager.ConnectionStrings[_dbStrName].ConnectionString);
-                    }
-                    catch (Exception ex) {
+                    } catch (Exception ex) {
                         //Due to parallel run, no need to handle
                         System.Diagnostics.Debug.WriteLine("###InitRepository: " + ex.Message);
                     }
@@ -31,7 +30,7 @@ namespace RollsMary.UnitTest.Data {
             }
         }
 
-        public static List<TestCaseModel> GetUnitTestQueryList(string version, string module, string projectName = "ROLLSMARY") {            
+        public static List<TestCaseModel> GetUnitTestQueryList(string version, string module, string projectName = "ROLLSMARY") {
             List<TestCaseModel> _rsltList = new List<TestCaseModel>();
 
             using (SqlConnection _sqlConn = new SqlConnection(__connectionStrDict[projectName])) {
@@ -42,7 +41,7 @@ namespace RollsMary.UnitTest.Data {
                         _sqlCmd.Connection.Open();
 
                     _sqlCmd.CommandType = CommandType.Text;
-                    _sqlCmd.CommandText = "SELECT * FROM " + __tableNameStr + " WHERE wModule = '" + module + "' AND wVersion = '" + version + "' AND wStatus = 'A'";
+                    _sqlCmd.CommandText = "SELECT * FROM " + __tableNameStr + " WHERE wModule = '" + module + "' AND wVersion = '" + version + "' AND wStatus = 'A' ORDER BY wSeq";
                     _sqlCmd.Notification = null;
 
                     DataTable _tbl = new DataTable();

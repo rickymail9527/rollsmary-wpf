@@ -1,6 +1,7 @@
 import { CAPTCHA as CAPTCHAActions } from "../constants/actionTypes";
 
 const initialState = {
+  validationCode: ""
 };
 
 export default (state = initialState, action) => {

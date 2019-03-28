@@ -19,7 +19,7 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNCRM {
         public long RowID { get; set; }
     }
 
-    public class DateTimeConverter : DateTimeConverterBase {
+    public class DateTimeConverter : IsoDateTimeConverter {
         private IsoDateTimeConverter dtConverter;
 
         public DateTimeConverter(string pDateTimeFormat) {
@@ -27,7 +27,7 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNCRM {
         }
 
         public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer) {
-            return dtConverter.ReadJson(reader, objectType, existingValue, serializer);
+            return base.ReadJson(reader, objectType, existingValue, serializer);
         }
 
         public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer) {

@@ -15,8 +15,7 @@ using System.Xml.Linq;
 namespace RollsMary.Data.Infos.Marker {
     public class MarkerInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
-        private string SUNERPconnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
-
+        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         public List<GetAgentCreditResult> GetAgentCredit(GetAgentCreditRt pRt, ref string pMsg) {
             List<GetAgentCreditResult> _rtnList = null;
             try {
@@ -735,7 +734,7 @@ namespace RollsMary.Data.Infos.Marker {
         public int GetCustWinLossTranOnBoard(GetCustWinLossTranOnBoardRt pRt, ref string pMsg) {
             int? _rtn = 0;
             try {
-                using (MarkerDataContext _dc = new MarkerDataContext(SUNERPconnectionString)) {
+                using (MarkerDataContext _dc = new MarkerDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtn = _dc.GetCustWinLossTranOnBoard(pRt.bCageCodeIn, pRt.pAgentCodeIn, pRt.pLineGrp, ref _rtn, ref pMsg);
                 }
@@ -800,7 +799,7 @@ namespace RollsMary.Data.Infos.Marker {
             List<GetChipTranResult> _rtnList = new List<GetChipTranResult>();
             try {
                 using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
-                    _rtnList = _dc.GetChipTran(pRt.pAgentCodeIn, pRt.pAgentCName, pRt.bUserLineGrp, pRt.pLocation, pRt.pLocationGrp, pRt.pCompNo, pRt.bCageCodeIn, pRt.pCurrCode, pRt.pFmDate, pRt.pToDate, pRt.pType, pRt.pTranType, pRt.pStatus, pRt.pDepositor, pRt.pIsInternal, pRt.pIsIncForeignGrp, pRt.pIsShowBPlay_B, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetChipTran(pRt.pAgentCodeIn, pRt.pAgentCName, pRt.bUserLineGrp, pRt.pLocation, pRt.pLocationGrp, pRt.pCompNo, pRt.bCageCodeIn, pRt.pCurrCode, pRt.pFmDate, pRt.pToDate, pRt.pType, pRt.pTranType, pRt.pStatus, pRt.pDepositor, pRt.pIsInternal, pRt.pIsIncForeignGrp, pRt.pIsShowBPlay_B, pRt.bSort, pRt.bPageNum, pRt.bPageSize, pRt.pIsSysTran).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -1519,6 +1518,75 @@ namespace RollsMary.Data.Infos.Marker {
             }
             return _rtnRid ?? 0;
         }
+
+        // "SUNERP db"
+        #region "SUNERP db"
+        public List<DataContext.SUNERP.MarkerContext.GetTelebetWalletTranByRowIDResult> GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.MarkerContext.GetTelebetWalletTranByRowIDResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.MarkerContext.MarkerDataContext _dc = new DataContext.SUNERP.MarkerContext.MarkerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTelebetWalletTranByRowID(pRt.pRowID).ToList();
+
+                }
+                pMsg = "OK";
+                return _rtnList;
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTelebetWalletTranByRowID", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public long SetProcessTelebetWalletTran(SetProcessTelebetWalletTranRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+            DataContext.SUNERP.MarkerContext.SetProcessTelebetWalletTranResult _rst = new DataContext.SUNERP.MarkerContext.SetProcessTelebetWalletTranResult();
+            if (pRt == null || pRt.pData == null) {
+                throw new Exception(Share.Resources.Lang.global_msgInvalidInputData);
+            }
+            if (pRt.pData != null && pRt.pData.Count() > 0) {
+                pRt.pData.Where(r => string.IsNullOrEmpty(r.CageCodeIn)).ToList().ForEach(r => r.CageCodeIn = pRt.bCageCodeIn);
+            }
+
+            try {
+                using (DataContext.SUNERP.MarkerContext.MarkerDataContext _dc = new DataContext.SUNERP.MarkerContext.MarkerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<DataContext.SUNERP.MarkerContext.GetTelebetWalletTranByRowIDResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rst = _dc.SetProcessTelebetWalletTran(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).FirstOrDefault();
+                    _rtnRowId = _rst == null ? 0 : _rst.RowID;
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+
+                return _rtnRowId ?? -1;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetProcessTelebetAgentWalletTran", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.MarkerContext.GetAgentProfileAppsSettingResult> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.MarkerContext.GetAgentProfileAppsSettingResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.MarkerContext.MarkerDataContext _dc = new DataContext.SUNERP.MarkerContext.MarkerDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetAgentProfileAppsSetting(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentProfileAppsSetting", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        #endregion  "SUNERP db"
 
 
         //Move to Base

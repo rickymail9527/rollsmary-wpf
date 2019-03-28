@@ -10,7 +10,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using StackExchange.Redis;
 using System;
 using System.Collections.Generic;
 using System.DirectoryServices;
@@ -1579,32 +1578,32 @@ namespace RollsMary.Data.Infos.WebApi {
         }
         public List<GetTelbCustLoginResult> GetTelbCustLogin(GetTelbCustLoginRt pRt, ref string pMsg) {
             List<GetTelbCustLoginResult> _rtnList = null;
-            string _redisChecked = "NOCACHE";
-            string _redisKey = string.Empty;
-            string _redisValue = string.Empty;
+            //string _redisChecked = "NOCACHE";
+            //string _redisKey = string.Empty;
+            //string _redisValue = string.Empty;
 
             //Redis
-            if (!string.IsNullOrEmpty(RedisConnectionString)) {
-                try {
-                    //Redis, update value
-                    using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
-                        IDatabase _redisDB = _redis.GetDatabase();
+            //if (!string.IsNullOrEmpty(RedisConnectionString)) {
+            //    try {
+            //        //Redis, update value
+            //        using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+            //            IDatabase _redisDB = _redis.GetDatabase();
 
-                        _redisKey = string.Format("TB_LOGIN_{0}", pRt.pTelbCustId);
-                        if (_redisDB.KeyExists(_redisKey)) {
-                            _redisValue = _redisDB.StringGet(_redisKey);
-                            if (pRt.pTelbPw.Equals(_redisValue)) {
-                                _redisChecked = "TRUE";
-                            } else {
-                                _redisChecked = "FALSE";
-                                // return fali, dont need to chk db
-                            }
-                        }
-                    }
-                } catch (Exception _ex) {
-                    AcsUtils.WriteEvtLog("REDIS", _ex);
-                }
-            }
+            //            _redisKey = string.Format("TB_LOGIN_{0}", pRt.pTelbCustId);
+            //            if (_redisDB.KeyExists(_redisKey)) {
+            //                _redisValue = _redisDB.StringGet(_redisKey);
+            //                if (pRt.pTelbPw.Equals(_redisValue)) {
+            //                    _redisChecked = "TRUE";
+            //                } else {
+            //                    _redisChecked = "FALSE";
+            //                    // return fali, dont need to chk db
+            //                }
+            //            }
+            //        }
+            //    } catch (Exception _ex) {
+            //        AcsUtils.WriteEvtLog("REDIS", _ex);
+            //    }
+            //}
 
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
@@ -1612,32 +1611,32 @@ namespace RollsMary.Data.Infos.WebApi {
                     _rtnList = _dc.GetTelbCustLogin(pRt.pTelbCustId, pRt.pTelbPw, pRt.pbyPassLogin[0], pRt.pPlatform).ToList();
 
                     //Redis - Mainly prevent invalid login case
-                    if (!string.IsNullOrEmpty(RedisConnectionString)) {
-                        try {
-                            using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
-                                IDatabase _redisDB = _redis.GetDatabase();
+                    //if (!string.IsNullOrEmpty(RedisConnectionString)) {
+                    //    try {
+                    //        using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+                    //            IDatabase _redisDB = _redis.GetDatabase();
 
-                                if (_rtnList.Select(q => q.wCustomerRid ?? 0).FirstOrDefault() > 0 && _redisChecked.Equals("TRUE")) {
-                                    _redisKey = "TB_LOGIN_WCF_CORRECT";
-                                } else if (_rtnList.Select(q => q.wCustomerRid ?? 0).FirstOrDefault() <= 0 && _redisChecked.Equals("FALSE")) {
-                                    _redisKey = "TB_LOGIN_WCF_CORRECT";
-                                } else if (_redisChecked.Equals("NOCACHE")) {
-                                    _redisKey = "TB_LOGIN_WCF_NOCACHE";
-                                    if (_rtnList.Select(q => q.wCustomerRid ?? 0).FirstOrDefault() > 0) {
-                                        _redisDB.StringSet(string.Format("TB_LOGIN_{0}", pRt.pTelbCustId), pRt.pTelbPw);
-                                    }
-                                } else {
-                                    _redisKey = "TB_LOGIN_WCF_INCORRECT";
-                                    AcsUtils.WriteEvtLog("REDIS", JsonConvert.SerializeObject(pRt) + Environment.NewLine + Environment.NewLine + string.Format("Redis: {0}", _redisValue));
-                                }
-                                _redisDB.StringIncrement(_redisKey, 1);
-                                _redis.Dispose();
-                            }
+                    //            if (_rtnList.Select(q => q.wCustomerRid ?? 0).FirstOrDefault() > 0 && _redisChecked.Equals("TRUE")) {
+                    //                _redisKey = "TB_LOGIN_WCF_CORRECT";
+                    //            } else if (_rtnList.Select(q => q.wCustomerRid ?? 0).FirstOrDefault() <= 0 && _redisChecked.Equals("FALSE")) {
+                    //                _redisKey = "TB_LOGIN_WCF_CORRECT";
+                    //            } else if (_redisChecked.Equals("NOCACHE")) {
+                    //                _redisKey = "TB_LOGIN_WCF_NOCACHE";
+                    //                if (_rtnList.Select(q => q.wCustomerRid ?? 0).FirstOrDefault() > 0) {
+                    //                    _redisDB.StringSet(string.Format("TB_LOGIN_{0}", pRt.pTelbCustId), pRt.pTelbPw);
+                    //                }
+                    //            } else {
+                    //                _redisKey = "TB_LOGIN_WCF_INCORRECT";
+                    //                AcsUtils.WriteEvtLog("REDIS", JsonConvert.SerializeObject(pRt) + Environment.NewLine + Environment.NewLine + string.Format("Redis: {0}", _redisValue));
+                    //            }
+                    //            _redisDB.StringIncrement(_redisKey, 1);
+                    //            _redis.Dispose();
+                    //        }
 
-                        } catch (Exception _ex) {
-                            AcsUtils.WriteEvtLog("REDIS", _ex);
-                        }
-                    }
+                    //    } catch (Exception _ex) {
+                    //        AcsUtils.WriteEvtLog("REDIS", _ex);
+                    //    }
+                    //}
 
                     pMsg = "OK";
                     return _rtnList;

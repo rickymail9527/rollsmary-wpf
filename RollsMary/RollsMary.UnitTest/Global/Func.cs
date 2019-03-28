@@ -1,6 +1,5 @@
 ﻿using RollsMary.UnitTest.Models;
 using System;
-using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
 
@@ -95,5 +94,7 @@ namespace RollsMary.UnitTest.Global {
             } catch (Exception ex) {
             }
         }
+
+        public static String TestProcessID = "";
     }
 }

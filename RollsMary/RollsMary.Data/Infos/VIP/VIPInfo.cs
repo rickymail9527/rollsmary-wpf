@@ -1231,7 +1231,7 @@ namespace RollsMary.Data.Infos.VIP {
             try {
                 using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRollTranInTouchLst(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pInDate, pRt.pStatus).ToList();
+                    _rtnList = _dc.GetRollTranInTouchLst(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pFromDate, pRt.pToDate, pRt.pStatus).ToList();
                     pMsg = "OK";
                 }
                 return _rtnList;
@@ -1265,7 +1265,7 @@ namespace RollsMary.Data.Infos.VIP {
             try {
                 using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetVIPRealTimeWorkRecordList(pRt.pFromDate, pRt.pToDate, pRt.pUsrRid, pRt.pTeamRid).ToList();
+                    _rtnList = _dc.GetVIPRealTimeWorkRecordList(pRt.pFromDate, pRt.pToDate, pRt.pUsrRid, pRt.pTeamRid, pRt.pLocation, pRt.pCompNo).ToList();
                     pMsg = "OK";
                 }
                 return _rtnList;

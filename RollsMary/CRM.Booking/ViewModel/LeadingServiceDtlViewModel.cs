@@ -14,6 +14,7 @@ using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -531,6 +532,9 @@ namespace CRM.Booking.ViewModel {
                     UcDebitDateVM.wDebitDate = DateTime.Now.Date;
                     UcDebitDateVM.wExpenseDateTime = DateTime.Now;
                     UcDebitDateVM.UcUpdatedbyVM.IsShow = false;
+
+                    // Copy時不能有狀態，否則確認消費Button就會看得見（必須要保證保存一次之後才能確認）
+                    BookingLeadingResult.wBookingStatus = string.Empty;
 
                     ParamIn.bActionType = ActionType.INSERT;
                 }

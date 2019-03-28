@@ -669,6 +669,13 @@
                     Content="{x:Static lang:Lang.txtCHIPTRANCURREXCHANGE}"
                     Style="{StaticResource ButtonStyle_Default}"
                     Visibility="{Binding VisChipTranCurrExchange, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=CHIPTRANCURREXCHANGE}" />
+
+                <Button
+                    Margin="2,0,0,0"
+                    Command="{Binding AddRollingCentreCommand}"
+                    Content="{x:Static lang:Lang.txtAddRollingCentre}"
+                    Style="{StaticResource ButtonStyle_Default}"
+                    Visibility="{Binding VisRollingCentre}" />
             </StackPanel>
             <StackPanel
                 Margin="-380,0,0,0"
@@ -1796,8 +1803,7 @@
                                         <Border Visibility="{Binding ShowAccountType, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Border.Background>
                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                    <GradientStop Offset="0" Color="#E51400" />
-                                                    <GradientStop Offset="0.5" Color="#D61300" />
+                                                    <GradientStop Offset="0.5" Color="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}" />
                                                 </LinearGradientBrush>
                                             </Border.Background>
                                             <TextBlock Text="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
@@ -2562,7 +2568,30 @@
                             </StackPanel>
                         </Border>
                         <StackPanel Visibility="{Binding IsShowCompAllStatusDtl, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <uc:UcCompanyView DataContext="{Binding UcCompAllStatusVM}" />
+                            <StackPanel Orientation="Horizontal">
+                                <uc:UcCompanyView DataContext="{Binding UcCompAllStatusVM}" />
+                                <TextBlock
+                                    Margin="30,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtCallBeforeIOU}"
+                                    Visibility="{Binding IsCallBeforeIOU, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                <TextBlock
+                                    Margin="30,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtApproveWithdrawa}"
+                                    Visibility="{Binding IsApproveWithdrawa, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                <TextBlock
+                                    Margin="30,0,0,0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtApproveRolling}"
+                                    Visibility="{Binding IsApproveRolling, Converter={StaticResource BoolToVisibilityConverter}}" />
+                            </StackPanel>
+
                             <b:ListViewEx
                                 x:Name="lvAgentSummaryComp"
                                 b:GridViewSort.DataSort="True"
@@ -4818,6 +4847,12 @@
                                         </Button.InputBindings>
                                     </Button>
                                 </StackPanel>
+                                <TextBlock
+                                    Margin="30,0,0,0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtCallBeforeIOU}"
+                                    Visibility="{Binding IsCallBeforeIOU, Converter={StaticResource BoolToVisibilityConverter}}" />
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal">
@@ -4854,7 +4889,18 @@
                                         </i:Interaction.Triggers>
                                     </TextBlock>
                                 </Border>
-
+                                <TextBlock
+                                    Margin="30,0,0,0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtApproveWithdrawa}"
+                                    Visibility="{Binding IsApproveWithdrawa, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                <TextBlock
+                                    Margin="30,0,0,0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtApproveRolling}"
+                                    Visibility="{Binding IsApproveRolling, Converter={StaticResource BoolToVisibilityConverter}}" />
                             </StackPanel>
 
                             <dxg:GridControl
@@ -5356,8 +5402,6 @@
                             <b:ListViewEx
                                 x:Name="lvUserList"
                                 VerticalAlignment="Stretch"
-                                b:AdornerBehaviour.Control="{StaticResource BusyCtrl_Remittance}"
-                                b:AdornerBehaviour.ShowAdorner="{Binding IsRemittanceBusy}"
                                 ItemsSource="{Binding RemittanceTranList}"
                                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                 ScrollViewer.VerticalScrollBarVisibility="Visible"

@@ -40,6 +40,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             if (pShowBf.Equals(ExpenseBFSettleType.BFRTN.ToString()))
                 pShowReturn = ConstantString.CHECKBOXVALUE_Y;
@@ -56,7 +57,7 @@ namespace RollsMary.Data.Infos.Report {
                 if (pYearMth != "" && pYearMth.Length == 6) {
                     string _year = pYearMth.Substring(0, 4);
                     string _month = pYearMth.Substring(4, 2);
-                    _allLst = _info.GetExpenseBF(pLocation, pLocationGrp, pCompNo, pAgentCodeIn, _year, _month, pShowReturn, pShowCurrent, pLineGrp).ToList<GetRptExpenseBFResult>();
+                    _allLst = _info.GetExpenseBF(pLocation, pLocationGrp, pCompNo, pAgentCodeIn, _year, _month, pShowReturn, pShowCurrent, pLineGrp, pIncludeInactiveAccount).ToList<GetRptExpenseBFResult>();
                 }
 
                 Dictionary<string, List<GetRptExpenseBFResult>> _dict = new Dictionary<string, List<GetRptExpenseBFResult>>();

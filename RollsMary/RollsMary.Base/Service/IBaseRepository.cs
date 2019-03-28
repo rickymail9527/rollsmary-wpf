@@ -40,7 +40,7 @@ namespace RollsMary.Base.Service {
 
         GetAgentLock_ByRowIDRp GetAgentLock_ByRowID(GetByRowIdRt_Base pRt);
 
-        GetIVRAuthPersonRp GetIVRAuthPerson(GetByAgentCodeIn_Base pRt);
+        GetIVRAuthPersonRp GetIVRAuthPerson(GetIVRAuthPersonRt pRt);
 
         SetAgentLockRp SetAgentLock(SetAgentLockRt pSetAgentLockRt);
 
@@ -146,17 +146,17 @@ namespace RollsMary.Base.Service {
 
         Task<GetAgentCustomerList_ByAgentCodeInRp> GetAgentCustomerList_ByAgentCodeInAsync(GetByAgentCodeIn_Base pRt);
 
-        Task<GetAgentRollRankRp> GetAgentRollRankAsync(GetAgentRollRankRt pRt);
+        //Task<GetAgentRollRankRp> GetAgentRollRankAsync(GetAgentRollRankRt pRt);
 
-        Task<GetAgentRollingFlowRp> GetAgentRollingFlowAsync(GetAgentRollingFlowRt pRt);
+        //Task<GetAgentRollingFlowRp> GetAgentRollingFlowAsync(GetAgentRollingFlowRt pRt);
 
-        Task<GetAgentCustWLSettleInstantRp> GetAgentCustWLSettleInstantAsync(GetAgentCustWLSettleInstantRt pRt);
+        //Task<GetAgentCustWLSettleInstantRp> GetAgentCustWLSettleInstantAsync(GetAgentCustWLSettleInstantRt pRt);
 
-        Task<GetAgentIOURp> GetAgentIOUAsync(GetAgentIOURt pRt);
+        //Task<GetAgentIOURp> GetAgentIOUAsync(GetAgentIOURt pRt);
 
-        //Task<GetAgentCreditRp> GetAgentCreditAsync(GetAgentCreditRt pRt);
+        ////Task<GetAgentCreditRp> GetAgentCreditAsync(GetAgentCreditRt pRt);
 
-        Task<GetAgentTypeCRMDashRp> GetAgentTypeCRMDashAsync(GetAgentTypeCRMDashRt pRt);
+        //Task<GetAgentTypeCRMDashRp> GetAgentTypeCRMDashAsync(GetAgentTypeCRMDashRt pRt);
 
         Task<GetAgentSummaryCredit_UpLvl_V2Rp> GetAgentSummaryCredit_UpLvl_V2Async(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt);
 
@@ -317,5 +317,14 @@ namespace RollsMary.Base.Service {
         Task<GetUsrSMSTel_ByAgentCodeInRp> GetUsrSMSTel_ByAgentCodeInAsync(GetUsrSMSRt pRt);
 
         Task<SetApiGoogleTranslateRp> SetApiGoogleTranslate(SetApiGoogleTranslateRt pRt);
+        GetPreviewPrintOutInfoRp GetPreviewPrintOutInfo(GetPreviewPrintOutInfoRt pRt);
+
+        #region "SUNERP"
+        Task<GetDocumentByCategoryDocTypeRp> GetDocumentByCategoryDocTypeAsync(GetDocumentByCategoryDocTypeRt pRt);
+
+        GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt);
+
+        GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt);
+        #endregion  "SUNERP"
     }
 }

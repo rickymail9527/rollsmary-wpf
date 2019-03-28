@@ -322,6 +322,7 @@ namespace RollsMary.Marker.ViewModel {
                 CreditTranData.wCreditExpiryDate = obj.wCreditExpiryDate;
                 CreditTranData.wIsDirectCreditAcc = obj.wIsDirectCreditAcc;
                 CreditTranData.wExtGrpCreditAmtOrg = CreditTranData.wExtGrpCreditAmt = obj.wExtGrpCreditAmt;
+                CreditTranData.wPokerCreditAmtOrg = CreditTranData.wPokerCreditAmt = obj.wPokerCreditAmt;
                 if (!IsNotCentralCredit) {
                     CreditTranData.wUpdBy = obj.wUpdBy;
                     CreditTranData.wUpdDt = obj.wUpdDt;

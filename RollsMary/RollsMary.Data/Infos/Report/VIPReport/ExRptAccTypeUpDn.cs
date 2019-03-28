@@ -33,6 +33,7 @@ namespace RollsMary.Data.Infos.Report {
                 if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString()); //DateTime.TryParse(__valCollect["pTDate"].ToString(), out pTDate);
                 if (__valCollect["pStatus"] is string) pStatus = __valCollect["pStatus"].ToString();
                 if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
+                if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
                 if (!__isMacauTime) {
                     pFDate = ((DateTime)pFDate).AddHours(-8).AddHours(__timeZoneDiff);
                     ((DateTime)pFDate).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)pFDate)) ? 1 : 0);
@@ -55,7 +56,7 @@ namespace RollsMary.Data.Infos.Report {
                 }
 
 
-                List<GetMthAccTypeUpDnResult> _AccTypeUpDnLst = _info.GetMthAccTypeUpDn(pFAgentCode, pTAgentCode, pFDate, pTDate, pStatus, pLineGrp).ToList();
+                List<GetMthAccTypeUpDnResult> _AccTypeUpDnLst = _info.GetMthAccTypeUpDn(pFAgentCode, pTAgentCode, pFDate, pTDate, pStatus, pLineGrp, pIncludeInactiveAccount).ToList();
 
                 //foreach (var result in _AccTypeUpDnLst) {
                 //    result.wStatus = __rm.GetString("AccTypeUpDn_" + result.wStatus);

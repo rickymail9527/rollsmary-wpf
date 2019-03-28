@@ -25,7 +25,8 @@ namespace RollsMary.Data.Infos.Report {
         public byte[] ExportExcelReport() {
             if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
-            if (__valCollect["pInDate"] is string) pTDate = string.IsNullOrEmpty(__valCollect["pInDate"]) ? null : Utils.StringToDateTime(Convert.ToDateTime(__valCollect["pInDate"]).ToString(ConstantString.STR_DATE));
+            if (__valCollect["pFromDate"] is string) pFDate = string.IsNullOrEmpty(__valCollect["pFromDate"]) ? null : Utils.StringToDateTime(Convert.ToDateTime(__valCollect["pFromDate"]).ToString(ConstantString.STR_DATE));
+            if (__valCollect["pToDate"] is string) pTDate = string.IsNullOrEmpty(__valCollect["pToDate"]) ? null : Utils.StringToDateTime(Convert.ToDateTime(__valCollect["pToDate"]).ToString(ConstantString.STR_DATE));
             if (__valCollect["pStatus"] is string) pStatus = __valCollect["pStatus"].ToString();
 
 
@@ -37,7 +38,7 @@ namespace RollsMary.Data.Infos.Report {
 
 
 
-                _lst = _info.GetRptVIPRollTranInTouch(pCompNo, pAgentCodeIn, pTDate, pStatus).ToList<GetRptVIPRollTranInTouchResult>();
+                _lst = _info.GetRptVIPRollTranInTouch(pCompNo, pAgentCodeIn, pFDate, pTDate, pStatus).ToList<GetRptVIPRollTranInTouchResult>();
 
                 if (pCompNo == 0)
                     pCompaniesStr = Lang.typeCompAll;

@@ -24,6 +24,8 @@ namespace RollsMary.WebAPI.SUN.Models.ResponseModels.V2 {
 
         [JsonProperty(PropertyName = "tel")]
         public string Tel { get; set; }
+        [JsonProperty(PropertyName = "authCName")]
+        public string AuthCName { get; set; }
 
     }
 }

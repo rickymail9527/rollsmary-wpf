@@ -611,6 +611,9 @@ namespace CRM.Booking.ViewModel {
                 UcDebitDateVM.wExpenseDateTime = DateTime.Now;
                 UcDebitDateVM.UcUpdatedbyVM.IsShow = false;
 
+                // Copy時不能有狀態，否則確認消費Button就會看得見（必須要保證保存一次之後才能確認）
+                BookingCheckInServiceResult.wBookingStatus = string.Empty;
+
                 ParamIn.bActionType = ActionType.INSERT;
             }
 

@@ -501,6 +501,87 @@
                                 <TextBox Style="{StaticResource TextBoxDerivedForCurrencyRate}" Text="{Binding HotelRoomPricingResult.wSunRoomCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </StackPanel>
                         </StackPanel>
+                        <StackPanel Orientation="Vertical">
+                            <TextBlock
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource LabelStyle}"
+                                TextAlignment="Right">
+                                <Run Text="{x:Static lang:Lang.txtExtraBedPrice}" />
+                            </TextBlock>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wMonday}" />
+
+                                </TextBlock>
+                                <TextBlock Style="{StaticResource LabelStyleForCurrency}">
+                                    <Run Text="{Binding HotelRoomPricingResult.wCurrCode}" />
+                                </TextBlock>
+                                <TextBox Style="{StaticResource TextBoxDerivedForCurrencyRate}" Text="{Binding HotelRoomPricingResult.wMonExtraBedPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wTuesday}" />
+
+                                </TextBlock>
+                                <TextBlock Style="{StaticResource LabelStyleForCurrency}">
+                                    <Run Text="{Binding HotelRoomPricingResult.wCurrCode}" />
+                                </TextBlock>
+                                <TextBox Style="{StaticResource TextBoxDerivedForCurrencyRate}" Text="{Binding HotelRoomPricingResult.wTueExtraBedPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wWednesday}" />
+
+                                </TextBlock>
+                                <TextBlock Style="{StaticResource LabelStyleForCurrency}">
+                                    <Run Text="{Binding HotelRoomPricingResult.wCurrCode}" />
+                                </TextBlock>
+                                <TextBox Style="{StaticResource TextBoxDerivedForCurrencyRate}" Text="{Binding HotelRoomPricingResult.wWedExtraBedPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wThursday}" />
+
+                                </TextBlock>
+                                <TextBlock Style="{StaticResource LabelStyleForCurrency}">
+                                    <Run Text="{Binding HotelRoomPricingResult.wCurrCode}" />
+                                </TextBlock>
+                                <TextBox Style="{StaticResource TextBoxDerivedForCurrencyRate}" Text="{Binding HotelRoomPricingResult.wThuExtraBedPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wFriday}" />
+
+                                </TextBlock>
+                                <TextBlock Style="{StaticResource LabelStyleForCurrency}">
+                                    <Run Text="{Binding HotelRoomPricingResult.wCurrCode}" />
+                                </TextBlock>
+                                <TextBox Style="{StaticResource TextBoxDerivedForCurrencyRate}" Text="{Binding HotelRoomPricingResult.wFriExtraBedPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wSaturday}" />
+
+                                </TextBlock>
+                                <TextBlock Style="{StaticResource LabelStyleForCurrency}">
+                                    <Run Text="{Binding HotelRoomPricingResult.wCurrCode}" />
+                                </TextBlock>
+                                <TextBox Style="{StaticResource TextBoxDerivedForCurrencyRate}" Text="{Binding HotelRoomPricingResult.wSatExtraBedPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wSunday}" />
+
+                                </TextBlock>
+                                <TextBlock Style="{StaticResource LabelStyleForCurrency}">
+                                    <Run Text="{Binding HotelRoomPricingResult.wCurrCode}" />
+                                </TextBlock>
+                                <TextBox Style="{StaticResource TextBoxDerivedForCurrencyRate}" Text="{Binding HotelRoomPricingResult.wSunExtraBedPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </StackPanel>
+                        </StackPanel>
                     </StackPanel>
                 </DockPanel>
             </DockPanel>

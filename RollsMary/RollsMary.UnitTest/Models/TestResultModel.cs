@@ -1,11 +1,10 @@
 ﻿using System;
 
-namespace RollsMary.UnitTest.Models
-{
+namespace RollsMary.UnitTest.Models {
 
-    public class TestResultDtlModel
-    {
+    public class TestResultDtlModel {
         public string wTestBatchID { get; set; }
+        public long? wTestRID { get; set; }
         public DateTime wTestStartTime { get; set; }
         public DateTime wTestEndTime { get; set; }
         public long wDuration { get; set; }
@@ -17,6 +16,6 @@ namespace RollsMary.UnitTest.Models
         public string wTestResult { get; set; }
         public string wTestResultMessage { get; set; }
 
-     
+
     }
 }

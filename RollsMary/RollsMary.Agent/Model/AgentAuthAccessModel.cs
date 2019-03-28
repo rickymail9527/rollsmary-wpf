@@ -37,7 +37,7 @@ namespace RollsMary.Agent.Model {
 
                 if (value) {
                     wAu_Free_Car = true;
-                    wAu_Charged_Car= true;
+                    wAu_Charged_Car = true;
                     wAu_Place_Expense_Cate_F = true;
                     wAu_Signthe_Bill = true;
                     wAu_Room = true;
@@ -204,6 +204,24 @@ namespace RollsMary.Agent.Model {
             set {
                 _wAu_Sun_Trip = value;
                 OnPropertyChanged("wAu_Sun_Trip");
+            }
+        }
+
+        private bool _wAu_Wallet;
+        public bool wAu_Wallet {
+            get { return _wAu_Wallet; }
+            set {
+                _wAu_Wallet = value;
+                OnPropertyChanged("wAu_Wallet");
+            }
+        }
+
+        private bool _wAu_Check_Point;
+        public bool wAu_Check_Point {
+            get { return _wAu_Check_Point; }
+            set {
+                _wAu_Check_Point = value;
+                OnPropertyChanged("wAu_Check_Point");
             }
         }
 

@@ -213,6 +213,7 @@
                                                 Width="220"
                                                 Margin="5,0,0,0"
                                                 DisplayMemberPath="Title"
+                                                IsEnabled="{Binding IsEnable}"
                                                 ItemsSource="{Binding InAgentLst}"
                                                 SelectedValue="{Binding UcInAgentVM.wAgentCodeIn, Mode=TwoWay}"
                                                 SelectedValuePath="Key"  Text="{Binding InAgentName,Mode=TwoWay}"/>

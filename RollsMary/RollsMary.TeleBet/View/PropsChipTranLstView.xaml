@@ -93,6 +93,9 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
                                                 Header="{x:Static lang:Lang.wCurrCode}" />
 
+                            <GridViewColumn DisplayMemberBinding="{Binding wEPlayType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:EPlayTypeLst.Options}}"
+                                                Header="{x:Static lang:Lang.txtEPlayType}" />
+                            
                             <GridViewColumn DisplayMemberBinding="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PropsChipTranTypeLst.Options}}"
                                                 Header="{x:Static lang:Lang.wTranType}" />
 

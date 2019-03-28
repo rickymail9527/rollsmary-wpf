@@ -23,5 +23,15 @@ namespace RollsMary.WebAPI.SUN.Models.RequestModels.V2 {
         [JsonProperty(PropertyName = "allowWithdrawWin")]
         public string AllowWithdrawWin { get; set; }
 
+        [JsonProperty(PropertyName = "creditAmt")]
+        public decimal CreditAmt { get; set; }
+        [JsonProperty(PropertyName = "creditDay")]
+        public int CreditDay { get; set; }
+        [JsonProperty(PropertyName = "mthEndComm")]
+        public decimal MthEndComm { get; set; }
+        [JsonProperty(PropertyName = "mthEndSharePoint")]
+        public decimal MthEndSharePoint { get; set; }
+        [JsonProperty(PropertyName = "mthEndNoSharePoint")]
+        public decimal MthEndNoSharePoint { get; set; }
     }
 }

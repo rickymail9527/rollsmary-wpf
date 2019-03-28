@@ -21,6 +21,7 @@ namespace CRM.Data.Infos.Booking.Tests {
         // Store test start time
         DateTime __dtTestStartTime;
         string __sGUIDForTestBatchNo = null;
+        string __testProcessID = null;
 
         #region unit test base
         [OneTimeSetUp]
@@ -37,6 +38,14 @@ namespace CRM.Data.Infos.Booking.Tests {
                 __testresultlist = new List<TestResultDtlModel>();
             if (__sGUIDForTestBatchNo == null)
                 __sGUIDForTestBatchNo = Guid.NewGuid().ToString();
+
+            if (RollsMary.UnitTest.Global.Func.TestProcessID == "") {
+                RollsMary.UnitTest.Global.Func.TestProcessID = Guid.NewGuid().ToString();
+                __testProcessID = RollsMary.UnitTest.Global.Func.TestProcessID;
+            } else {
+                __testProcessID = RollsMary.UnitTest.Global.Func.TestProcessID;
+            }
+
             __dtTestStartTime = DateTime.Now;
         }
 
@@ -59,7 +68,7 @@ namespace CRM.Data.Infos.Booking.Tests {
         [NUnit.Framework.OneTimeTearDown]
         public void AfterAllTest() {
             //Save result to DB.
-            Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, System.Configuration.ConfigurationManager.ConnectionStrings["CRM.Data.Properties.Settings.RollsMaryRptConnectionString"].ConnectionString);
+            Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, System.Configuration.ConfigurationManager.ConnectionStrings["CRM.Data.Properties.Settings.RollsMaryRptConnectionString"].ConnectionString, __testProcessID);
         }
         #endregion
 

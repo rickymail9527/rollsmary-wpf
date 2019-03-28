@@ -300,6 +300,13 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 			return ((ISingleResult<OPDB_GetValue_GetOpTeleBetMonitoringSMSResult>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.OPDB_GetValue_SetProcessTelebetTranPlayTypeInfo")]
+		public ISingleResult<OPDB_GetValue_SetProcessTelebetTranPlayTypeInfoResult> OPDB_GetValue_SetProcessTelebetTranPlayTypeInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pOperateRefNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pOperateRefNo);
+			return ((ISingleResult<OPDB_GetValue_SetProcessTelebetTranPlayTypeInfoResult>)(result.ReturnValue));
+		}
+		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.OPDB_SetOpTeleBetMonitoringTableInfo")]
 		public int OPDB_SetOpTeleBetMonitoringTableInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pOpRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pTableName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pSeatID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -4111,7 +4118,7 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -5715,6 +5722,50 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 				if ((this._wSeatID != value))
 				{
 					this._wSeatID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class OPDB_GetValue_SetProcessTelebetTranPlayTypeInfoResult
+	{
+		
+		private long _RowID;
+		
+		private string _wRefNo;
+		
+		public OPDB_GetValue_SetProcessTelebetTranPlayTypeInfoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(20)")]
+		public string wRefNo
+		{
+			get
+			{
+				return this._wRefNo;
+			}
+			set
+			{
+				if ((this._wRefNo != value))
+				{
+					this._wRefNo = value;
 				}
 			}
 		}

@@ -466,7 +466,6 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             //OP#12731 - 代理,玩家及股東級別
-            //20180130 - 將不會上Live因此Comment
             //if (string.IsNullOrEmpty(AgentSummaryData.wAccountType)) {
             //    ShowMessage(DialogType.Error, Lang.statusPlsSelect + Lang.wAccountType);
             //    return false;
@@ -619,7 +618,6 @@ namespace RollsMary.Agent.ViewModel {
 
                 if (_msg == "OK") {
                     //OP#12731 - 代理,玩家及股東級別
-                    //20180130 - 將不會上Live因此Comment
                     //GetAgentAccountTypeTranV2LstResult _AgentAccountTypeLog = new GetAgentAccountTypeTranV2LstResult() {
                     //    RowID = 0,
                     //    wDate = DateTime.UtcNow.AddHours(8),
@@ -629,10 +627,10 @@ namespace RollsMary.Agent.ViewModel {
                     //    wUpdBy = base.UpdateUserRid ?? 0,
                     //    wUpdDt = DateTime.UtcNow.AddHours(8),
                     //    wStatus = '-',
-                    //    wKeyAmt = 0,
-                    //    wCheckInCount = 0,
+                    //    wNormalCount = 0,
+                    //    wStarCount = 0,
+                    //    wKingCount = 0,
                     //    wRollingAmt = 0,
-                    //    wCapitalAmt = 0,
                     //    wIsManual = 'Y'
                     //};
 
@@ -645,8 +643,8 @@ namespace RollsMary.Agent.ViewModel {
                      new List<GetAgent_ByKeyResult>() { AgentDtlResult },
                      _usrSMSTelChangeList,
                      new List<GetUsrSMSGroupSetResult>(UsrSMSGroupSet.GetChange()),
-                     new List<GetAgentAccountTypeTranV2LstResult>() { },
                      //new List<GetAgentAccountTypeTranV2LstResult>() { _AgentAccountTypeLog },
+                     new List<GetAgentAccountTypeTranV2LstResult>() { },
                      'U');
                     if (_rtn.msg == "OK") {
 
@@ -741,7 +739,6 @@ namespace RollsMary.Agent.ViewModel {
 
         private void OnAgentType_Agent_SelectionChangedCommand() {
             //OP#12731 - 代理,玩家及股東級別
-            //20180130 - 將不會上Live因此Comment
             //if (AgentSummaryData.wCapitalAmt > 0) {
             //    AccountTypeLst = Share.Global.OptionLst.AgentAccountTypeLst.ShareOptions;
             //} else if (AgentSummaryData.wAgentType == "AGENT") {

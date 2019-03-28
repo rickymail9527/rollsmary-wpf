@@ -48,15 +48,14 @@ namespace RollsMary.SignalR_PitPad {
 
             try {
                 List<T> _rtnList = new List<T>();
-                string _cmdStr = "SELECT CAST(COALESCE(MAX([UpdDT]), GETDATE()) as DATETIME2) FROM " + pTableName;
+                string _cmdStr = "SELECT CAST(COALESCE(MAX([wUpdDt]), GETDATE()) as DATETIME2) FROM " + pTableName;
 
                 using (QueryNotificationDataContext _db = new QueryNotificationDataContext(pConnectionStr)) {
                     _rtnList = _db.ExecuteQuery(typeof(T), _cmdStr).Cast<T>().ToList();
                 }
 
                 _rtnUpdateTime = (_rtnList.Count > 0) ? _rtnList[0] : default(T);
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 Console.WriteLine(ex.ToString());
                 throw ex;
             }
@@ -64,21 +63,26 @@ namespace RollsMary.SignalR_PitPad {
             return _rtnUpdateTime;
         }
 
-        public static void SetLatestUpdateTime(string pQueryName, DateTime? pLatestUpdateTime, string pConnectionStr) {
-            try {
-                using (QueryNotificationDataContext _db = new QueryNotificationDataContext(pConnectionStr)) {
-                    string _errMsg = "";
-                    long _currRowID = _db.SetQueryNotification_PitPadLatestUpdateTime(pQueryName, pLatestUpdateTime, ref _errMsg);
+        public static T GetSUNERPLatestUpdateTime<T>(string pTableName, string pConnectionStr) {
+            T _rtnUpdateTime = default(T);
 
-                    if (_errMsg != "")
-                        throw new Exception(_errMsg);
+            try {
+                List<T> _rtnList = new List<T>();
+                string _cmdStr = "SELECT CAST(COALESCE(MAX([UpdDT]), GETDATE()) as DATETIME2) FROM " + pTableName;
+
+                using (QueryNotificationDataContext _db = new QueryNotificationDataContext(pConnectionStr)) {
+                    _rtnList = _db.ExecuteQuery(typeof(T), _cmdStr).Cast<T>().ToList();
                 }
-            }
-            catch (Exception ex) {
+
+                _rtnUpdateTime = (_rtnList.Count > 0) ? _rtnList[0] : default(T);
+            } catch (Exception ex) {
                 Console.WriteLine(ex.ToString());
                 throw ex;
             }
+
+            return _rtnUpdateTime;
         }
+        
 
         public static List<int> GetActiveCompNoList(string pConnectionStr) {
             List<int> _compNoList = new List<int>();

@@ -1,0 +1,119 @@
+﻿using RollsMary.Data.RequestModels.Poker;
+using RollsMary.Wcf.Behaviors;
+using RollsMary.Wcf.ResponseModels.Poker;
+using System.ServiceModel;
+using System.ServiceModel.Web;
+
+namespace RollsMary.Wcf.Interfaces {
+
+    // NOTE: You can use the "Rename" command on the "Refactor" menu to change the interface name "IPlaceService_NotePad" in both code and config file together.
+    [ServiceContract]
+    public interface IPokerService {
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerTranLst")]
+        GetPokerTranLstRp GetPokerTranLst(GetPokerTranLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerTranAgentLst")]
+        GetPokerTranAgentLstRp GetPokerTranAgentLst(GetPokerTranAgentLstRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerInsuranceTranDtl")]
+        GetPokerInsuranceTranDtlRp GetPokerInsuranceTranDtl(GetPokerInsuranceTranDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GenPokerInsuranceRatioLst")]
+        GenPokerInsuranceRatioLstRp GenPokerInsuranceRatioLst(GenPokerInsuranceRatioLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerInsuranceTran_ByInsTranRID")]
+        GetPokerInsuranceTran_ByInsTranRIDRp GetPokerInsuranceTran_ByInsTranRID(GetPokerInsuranceTran_ByInsTranRIDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetPokerInsuranceTran")]
+        SetPokerInsuranceTranRp SetPokerInsuranceTran(SetPokerInsuranceTranRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetPokerInsuranceRatio")]
+        SetPokerInsuranceRatioRp SetPokerInsuranceRatio(SetPokerInsuranceRatioRt pRt);
+
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerTranAgentLstbyFilter")]
+        GetPokerTranAgentLstbyFilterRp GetPokerTranAgentLstbyFilter(GetPokerTranAgentLstbyFilterRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerInsuranceRatio")]
+        GetPokerInsuranceRatioRp GetPokerInsuranceRatio(GetPokerInsuranceRatioRt pRt);
+
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerInsuranceTran")]
+        GetPokerInsuranceTranRp GetPokerInsuranceTran(GetPokerInsuranceTranRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerTran_ByRowID")]
+        GetPokerTran_ByRowIDRp GetPokerTran_ByRowID(GetPokerTran_ByRowIDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerTranCentreRequest")]
+        GetPokerTranCentreRequestRp GetPokerTranCentreRequest(GetPokerTranCentreRequestRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessPokerSettlement")]
+        SetProcessPokerSettlementRp SetProcessPokerSettlement(SetProcessPokerSettlementRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessPokerTran")]
+        SetProcessPokerTranRp SetProcessPokerTran(SetProcessPokerTranRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetPokerTran")]
+        SetPokerTranRp SetPokerTran(SetPokerTranRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerTranCentreResponse_ByRowID")]
+        GetPokerTranCentreResponse_ByRowIDRp GetPokerTranCentreResponse_ByRowID(GetPokerTranCentreResponse_ByRowIDRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerSettlementTran")]
+        GetPokerSettlementTranRp GetPokerSettlementTran(GetPokerSettlementTranRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetPokerTranCentreApproval")]
+        SetPokerTranCentreApprovalRp SetPokerTranCentreApproval(SetPokerTranCentreApprovalRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessPokerAddCapitalRequest")]
+        SetProcessPokerAddCapitalRequestRp SetProcessPokerAddCapitalRequest(SetProcessPokerAddCapitalRequestRt pRt);
+
+
+    }
+}

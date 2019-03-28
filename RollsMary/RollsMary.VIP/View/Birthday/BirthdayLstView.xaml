@@ -19,6 +19,14 @@
     skin:ListViewSkin.ScrollableWidth="0"
     skin:ListViewSkin.ViewportWidth="0"
     crm_util:Visual.AncestorName="RootGrid">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <ei:CallMethodAction MethodName="OnLoaded" TargetObject="{Binding}" />
+        </i:EventTrigger>
+        <i:EventTrigger EventName="Unloaded">
+            <ei:CallMethodAction MethodName="OnUnloaded" TargetObject="{Binding}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -397,7 +405,7 @@
                     skin:ListViewSkin.HorizontalOffset="{Binding ElementName=BirthdyLst, Path=(skin:ListViewSkin.HorizontalOffset), Mode=TwoWay}"
                     skin:ListViewSkin.ScrollableWidth="{Binding ElementName=BirthdyLst, Path=(skin:ListViewSkin.ScrollableWidth), Mode=TwoWay}"
                     skin:ListViewSkin.ViewportWidth="{Binding ElementName=BirthdyLst, Path=(skin:ListViewSkin.ViewportWidth), Mode=TwoWay}"
-                    skin:ListViewSkin.RaiseMouseWheelEvent="{Binding Source={StaticResource PopupProxy}, Path=Value, Converter={ValueSelector TrueValue='False', FalseValue='True'}, ConverterParameter='True'}">
+                    skin:ListViewSkin.RaiseMouseWheelEvent="{Binding Source={StaticResource PopupProxy}, Path=Value, Converter={Comparison}, ConverterParameter='False'}">
                     <ListView.Resources>
                         <Style x:Key="RollingDtl" TargetType="{x:Type Control}">
                             <Setter Property="Focusable" Value="False" />
@@ -489,7 +497,7 @@
                                             </i:Interaction.Triggers>
                                             <Control Style="{StaticResource RollingDtl}" />
                                             <Rectangle Width="1" Fill="{StaticResource Faded_Gray_FF8F8F8F}" />
-                                            <ListView ItemsSource="{Binding BirthdayGiftLst, Mode=OneWay, IsAsync=True}">
+                                            <ListView ItemsSource="{Binding BirthdayGiftLst, Mode=OneWay, IsAsync=True}" skin:ListViewSkin.RaiseMouseWheelEvent="{Binding Source={StaticResource PopupProxy}, Path=Value, Converter={Comparison}, ConverterParameter='False'}">
                                                 <ListView.Resources>
                                                     <!--  送禮類型  -->
                                                     <BindingProxy x:Key="GiftTypeProxy" Value="{Binding GiftType}" />
@@ -577,7 +585,7 @@
                                                                         Height="32"
                                                                         Style="{StaticResource InputTextBoxStyle}"
                                                                         Text="{Binding BudgetAmt, Mode=TwoWay, StringFormat='{}{0:#,##0.####}'}"
-                                                                        IsReadOnly="{Binding Source={StaticResource GiftTypeProxy}, Path=Value, Converter={In List='001,002'}}">
+                                                                        IsReadOnly="{Binding Source={StaticResource GiftTypeProxy}, Path=Value, Converter={InList}, ConverterParameter='001,002'}">
                                                                         <i:Interaction.Triggers>
                                                                             <i:EventTrigger EventName="LostFocus">
                                                                                 <i:Interaction.Behaviors>
@@ -607,7 +615,7 @@
                                                                                             <ei:ConditionalExpression>
                                                                                                 <ei:ComparisonCondition LeftOperand="{Binding IsEditabled}" RightOperand="True" />
                                                                                                 <ei:ComparisonCondition LeftOperand="{Binding IsEdit}" RightOperand="True" />
-                                                                                                <ei:ComparisonCondition LeftOperand="{Binding Source={StaticResource GiftTypeProxy}, Path=Value, Converter={NotIn List='001,002'}}" RightOperand="True" />
+                                                                                                <ei:ComparisonCondition LeftOperand="{Binding Source={StaticResource GiftTypeProxy}, Path=Value, Converter={NotInList}, ConverterParameter='001,002'}" RightOperand="True" />
                                                                                             </ei:ConditionalExpression>
                                                                                         </ei:ConditionBehavior>
                                                                                     </i:Interaction.Behaviors>
@@ -670,7 +678,7 @@
                                                                                         <MultiDataTrigger>
                                                                                             <MultiDataTrigger.Conditions>
                                                                                                 <Condition Binding="{Binding IsEdit}" Value="True" />
-                                                                                                <Condition Binding="{Binding Source={StaticResource GiftTypeProxy}, Path=Value, Converter={In List='001,002'}}" Value="True" />
+                                                                                                <Condition Binding="{Binding Source={StaticResource GiftTypeProxy}, Path=Value, Converter={InList}, ConverterParameter='001,002'}" Value="True" />
                                                                                             </MultiDataTrigger.Conditions>
                                                                                             <Setter Property="Cursor" Value="No" />
                                                                                         </MultiDataTrigger>
@@ -742,7 +750,7 @@
                                                                         Height="32"
                                                                         Style="{StaticResource InputTextBoxStyle}"
                                                                         Text="{Binding CostAmt, Mode=TwoWay, StringFormat='{}{0:#,##0.####}'}"
-                                                                        IsReadOnly="{Binding Source={StaticResource GiftTypeProxy}, Path=Value, Converter={In List='001,002'}}">
+                                                                        IsReadOnly="{Binding Source={StaticResource GiftTypeProxy}, Path=Value, Converter={InList}, ConverterParameter='001,002'}">
                                                                         <i:Interaction.Triggers>
                                                                             <i:EventTrigger EventName="LostFocus">
                                                                                 <i:Interaction.Behaviors>
@@ -1018,7 +1026,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="110">
+                            <GridViewColumn Width="120">
                                 <GridViewColumnHeader Padding="16,0,0,0" Content="{x:Static lang:Lang.txtAgentNameTitle}" SortBehavior.SortProperty="AgentName" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -1030,7 +1038,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="110">
+                            <GridViewColumn Width="120">
                                 <GridViewColumnHeader Padding="16,0,0,0" Content="{x:Static lang:Lang.txtVIPPersonName}" SortBehavior.SortProperty="PersonName" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -1106,18 +1114,18 @@
                                 </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Grid Width="48" Height="48">
+                                        <Grid Height="48">
                                             <ToggleButton
                                                 x:Name="WeChatButton"
-                                                DockPanel.Dock="Left"
                                                 Width="56"
+                                                Cursor="Hand"
                                                 Content="&#xF700;"
                                                 FontSize="22"
-                                                Foreground="{StaticResource Faded_Blue_FF347BCC}"
                                                 FontFamily="{IconFontFamily}"
-                                                IsChecked="{Binding IsIMChatOpened}"
-                                                IsEnabled="False"
-                                                Style="{StaticResource StandardToggleButtonStyle}">
+                                                Foreground="{StaticResource Faded_Blue_FF347BCC}"
+                                                IsChecked="{Binding ChatContext.IsOpened}"
+                                                Style="{StaticResource StandardToggleButtonStyle}"
+                                                IsEnabled="{Binding RelativeSource={RelativeSource Self}, Path=IsChecked, Converter={Comparison Operator=NotEqual}, ConverterParameter='True'}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="Click">
                                                         <i:Interaction.Behaviors>
@@ -1127,23 +1135,36 @@
                                                                 </ei:ConditionalExpression>
                                                             </ei:ConditionBehavior>
                                                         </i:Interaction.Behaviors>
-                                                        <i:CallMethodAction MethodName="WeChatButton_Click" Parameter="{Binding RelativeSource={RelativeSource AncestorType=ListViewItem}, Path=DataContext}" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
+                                                        <i:CallMethodAction MethodName="WeChatButton_Click" Parameter="{Binding}" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
                                                     </i:EventTrigger>
                                                 </i:Interaction.Triggers>
                                             </ToggleButton>
-                                            <!--<Border
-                                                Width="16"
-                                                Height="16"
-                                                CornerRadius="8"
+                                            <TextBlock
+                                                Width="20"
+                                                Height="20"
+                                                Padding="0,2"
+                                                Background="Red"
+                                                FontSize="12"
+                                                Foreground="White"
+                                                TextAlignment="Center"
                                                 HorizontalAlignment="Right"
                                                 VerticalAlignment="Top"
-                                                Background="Red">
-                                                <TextBlock
-                                                    Text="1"
-                                                    Foreground="White"
-                                                    HorizontalAlignment="Center"
-                                                    VerticalAlignment="Center" />
-                                            </Border>-->
+                                                DataContext="{Binding ChatContext}"
+                                                Visibility="{Binding UnreadMessageCount, Converter={ValueToVisibility Operator=GreaterThan}, ConverterParameter='0'}">
+                                                <TextBlock.Clip>
+                                                    <EllipseGeometry RadiusX="9" RadiusY="9" Center="10,10" />
+                                                </TextBlock.Clip>
+                                                <TextBlock.Style>
+                                                    <Style TargetType="{x:Type TextBlock}">
+                                                        <Setter Property="Text" Value="{Binding UnreadMessageCount}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding UnreadMessageCount, Converter={Comparison Operator=GreaterThan}, ConverterParameter=99}" Value="True">
+                                                                <Setter Property="Text" Value="99" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
                                         </Grid>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -1189,7 +1210,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="120">
+                            <GridViewColumn Width="130">
                                 <GridViewColumnHeader Padding="16,0,0,0" Content="{x:Static lang:Lang.txtBirthday}" SortBehavior.SortProperty="Birthday" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -1203,7 +1224,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="120">
+                            <GridViewColumn Width="130">
                                 <GridViewColumnHeader Padding="16,0,0,0" Content="{x:Static lang:Lang.txtPresetGiftDt}" SortBehavior.SortProperty="PresetGiftDt" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -1255,22 +1276,6 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="60">
-                                <GridViewColumnHeader
-                                    HorizontalContentAlignment="Center"
-                                    Content="{x:Static lang:Lang.txtPushWeChat}"
-                                    SortBehavior.SortProperty="IsPushWeChat"
-                                    skin:GridViewHeader.CanResizeColumn="False" />
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <CheckBox
-                                            Width="32"
-                                            Height="32"
-                                            Style="{StaticResource LabelCheckBoxStyle}"
-                                            IsChecked="{Binding IsPushWeChat, Mode=TwoWay}" />
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
                             <GridViewColumn Width="70">
                                 <GridViewColumnHeader Padding="16,0,0,0" Content="{x:Static lang:Lang.txtRegionTitle}" SortBehavior.SortProperty="Region" />
                                 <GridViewColumn.CellTemplate>
@@ -1305,7 +1310,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="90">
+                            <GridViewColumn Width="100">
                                 <GridViewColumnHeader Padding="16,0,0,0" Content="{x:Static lang:Lang.txtAgentFollowTeam}" SortBehavior.SortProperty="FollowTeamName" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -1319,7 +1324,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="90">
+                            <GridViewColumn Width="100">
                                 <GridViewColumnHeader Padding="16,0,0,0" Content="{x:Static lang:Lang.txtAgentFollowUsr}" SortBehavior.SortProperty="FollowUsrName" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>

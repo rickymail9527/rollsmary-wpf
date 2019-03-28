@@ -13,12 +13,13 @@ using System.Transactions;
 
 namespace CRM.Data.Infos.Agent.Tests {
     [TestFixture()]
-    public class CRM_AgentInfoTests {
+    public class AgentInfoTests {
         private List<TestCaseModel> __testCaseList = null;
         private AgentInfo __info = null;
         private List<TestResultDtlModel> __testresultlist = null;
         DateTime __dtTestStartTime;
         string __sGUIDForTestBatchNo = null;
+        string __testProcessID = null;
 
         [OneTimeSetUp]
         public void Setup() {
@@ -32,6 +33,14 @@ namespace CRM.Data.Infos.Agent.Tests {
 
             if (__testresultlist == null)
                 __testresultlist = new List<TestResultDtlModel>();
+
+            if (RollsMary.UnitTest.Global.Func.TestProcessID == "") {
+                RollsMary.UnitTest.Global.Func.TestProcessID = Guid.NewGuid().ToString();
+                __testProcessID = RollsMary.UnitTest.Global.Func.TestProcessID;
+            } else {
+                __testProcessID = RollsMary.UnitTest.Global.Func.TestProcessID;
+            }
+
             if (__sGUIDForTestBatchNo == null)
                 __sGUIDForTestBatchNo = Guid.NewGuid().ToString();
             __dtTestStartTime = DateTime.Now;
@@ -447,7 +456,7 @@ namespace CRM.Data.Infos.Agent.Tests {
         [NUnit.Framework.OneTimeTearDown]
         public void AfterAllTest() {
             //Save result to DB.
-            Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, System.Configuration.ConfigurationManager.ConnectionStrings["CRM.Data.Properties.Settings.RollsMaryRptConnectionString"].ConnectionString);
+            Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, System.Configuration.ConfigurationManager.ConnectionStrings["CRM.Data.Properties.Settings.RollsMaryRptConnectionString"].ConnectionString, __testProcessID);
 
         }
     }

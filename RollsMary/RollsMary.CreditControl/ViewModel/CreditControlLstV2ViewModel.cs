@@ -20,6 +20,8 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 
+
+
 namespace RollsMary.CreditControl.ViewModel {
     public class CreditControlLstV2ViewModel : RollsMary.Base.ViewModel.ViewModelBase {
 
@@ -67,7 +69,7 @@ namespace RollsMary.CreditControl.ViewModel {
 
         private Service.ICreditControlRepository __repository;
         private Share.Helper.Converters.Amount10kConvertor __converter_10K = new Share.Helper.Converters.Amount10kConvertor();
-
+        private List<GetTeamMemberList_CreditControlResult> __AllTeamMemberList = new List<GetTeamMemberList_CreditControlResult>();
         //private string __curSelectedType = "";
 
         public RelayCommand AgentListHidenCommand { get; private set; }
@@ -95,8 +97,10 @@ namespace RollsMary.CreditControl.ViewModel {
 
 
         public override void Preload() {
+
             HideColumns = "3,4,5,6,7";
             GetCurrListByDateRp _curList = __repository.GetCurrListByDate();
+
 
             CNYToHKDData = _curList.wLst.Where(q => q.wCurr == "CNY" && q.wToCurr == "HKD").FirstOrDefault();
             HKDToCNYData = _curList.wLst.Where(q => q.wCurr == "HKD" && q.wToCurr == "CNY").FirstOrDefault();
@@ -105,7 +109,7 @@ namespace RollsMary.CreditControl.ViewModel {
             GetCreditControlMarkerSumRp _CreditControlMarkerSum = __repository.GetCreditControlMarkerSum();
             CreditMarkerSumIOUData = new MarkerSum {
                 wCredit =
-                                                     ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "IOU").FirstOrDefault().wCreditAmt ?? 0) / 100000000).ToString("#0.###") + " " + Lang.txtHundredm
+                                                      ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "IOU").FirstOrDefault().wCreditAmt ?? 0) / 100000000).ToString("#0.###") + " " + Lang.txtHundredm
 
 
                                             ,
@@ -121,35 +125,35 @@ namespace RollsMary.CreditControl.ViewModel {
 
             CreditMarkerSumSOData = new MarkerSum {
                 wCredit =
-                                                     ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "SO").FirstOrDefault().wCreditAmt ?? 0) / 100000000).ToString("#0.###") + " " + Lang.txtHundredm
+                                                         ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "SO").FirstOrDefault().wCreditAmt ?? 0) / 100000000).ToString("#0.###") + " " + Lang.txtHundredm
 
 
-                                            ,
+                                                ,
                 wOutStanding =
-                                            ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "SO").FirstOrDefault().wOutStandingAmt ?? 0) / 100000000).ToString("#0.###") + " " + Lang.txtHundredm + " (" +
-                                            (((_CreditControlMarkerSum.wLst.Where(q => q.wType == "SO").FirstOrDefault().wOutStandingAmt ?? 0) /
-                                                     ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "SO").FirstOrDefault().wCreditAmt ?? 0) == 0 ? 1 : (_CreditControlMarkerSum.wLst.Where(q => q.wType == "SO").FirstOrDefault().wCreditAmt ?? 0)))
-                                                      * 100).ToString("#0.###") + " % )"
-                                            ,
+                                                ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "SO").FirstOrDefault().wOutStandingAmt ?? 0) / 100000000).ToString("#0.###") + " " + Lang.txtHundredm + " (" +
+                                                (((_CreditControlMarkerSum.wLst.Where(q => q.wType == "SO").FirstOrDefault().wOutStandingAmt ?? 0) /
+                                                         ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "SO").FirstOrDefault().wCreditAmt ?? 0) == 0 ? 1 : (_CreditControlMarkerSum.wLst.Where(q => q.wType == "SO").FirstOrDefault().wCreditAmt ?? 0)))
+                                                          * 100).ToString("#0.###") + " % )"
+                                                ,
                 wExpire = ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "SO").FirstOrDefault().wExpireAmt ?? 0) / 100000000).ToString("#0.###") + " " + Lang.txtHundredm + " (" + (((_CreditControlMarkerSum.wLst.Where(q => q.wType == "SO").FirstOrDefault().wExpireAmt ?? 0) /
-                                                        ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "SO").FirstOrDefault().wCreditAmt ?? 0) == 0 ? 1 : (_CreditControlMarkerSum.wLst.Where(q => q.wType == "SO").FirstOrDefault().wCreditAmt ?? 0))) * 100).ToString("#0.###") + " % )"
+                                                            ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "SO").FirstOrDefault().wCreditAmt ?? 0) == 0 ? 1 : (_CreditControlMarkerSum.wLst.Where(q => q.wType == "SO").FirstOrDefault().wCreditAmt ?? 0))) * 100).ToString("#0.###") + " % )"
             };
 
 
             CreditMarkerSumMthIntData = new MarkerSum {
                 wCredit =
-                                                     ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "MTHINT").FirstOrDefault().wCreditAmt ?? 0) / 100000000).ToString("#0.###") + " " + Lang.txtHundredm
+                                                             ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "MTHINT").FirstOrDefault().wCreditAmt ?? 0) / 100000000).ToString("#0.###") + " " + Lang.txtHundredm
 
 
-                                            ,
+                                                    ,
                 wOutStanding =
-                                            ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "MTHINT").FirstOrDefault().wOutStandingAmt ?? 0) / 100000000).ToString("#0.###") + " " + Lang.txtHundredm + " (" +
-                                            (((_CreditControlMarkerSum.wLst.Where(q => q.wType == "MTHINT").FirstOrDefault().wOutStandingAmt ?? 0) /
-                                                     ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "MTHINT").FirstOrDefault().wCreditAmt ?? 0) == 0 ? 1 : (_CreditControlMarkerSum.wLst.Where(q => q.wType == "MTHINT").FirstOrDefault().wCreditAmt ?? 0)))
-                                                      * 100).ToString("#0.###") + " % )"
-                                            ,
+                                                    ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "MTHINT").FirstOrDefault().wOutStandingAmt ?? 0) / 100000000).ToString("#0.###") + " " + Lang.txtHundredm + " (" +
+                                                    (((_CreditControlMarkerSum.wLst.Where(q => q.wType == "MTHINT").FirstOrDefault().wOutStandingAmt ?? 0) /
+                                                             ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "MTHINT").FirstOrDefault().wCreditAmt ?? 0) == 0 ? 1 : (_CreditControlMarkerSum.wLst.Where(q => q.wType == "MTHINT").FirstOrDefault().wCreditAmt ?? 0)))
+                                                              * 100).ToString("#0.###") + " % )"
+                                                    ,
                 wExpire = ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "MTHINT").FirstOrDefault().wExpireAmt ?? 0) / 100000000).ToString("#0.###") + " " + Lang.txtHundredm + " (" + (((_CreditControlMarkerSum.wLst.Where(q => q.wType == "MTHINT").FirstOrDefault().wExpireAmt ?? 0) /
-                                                        ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "MTHINT").FirstOrDefault().wCreditAmt ?? 0) == 0 ? 1 : (_CreditControlMarkerSum.wLst.Where(q => q.wType == "MTHINT").FirstOrDefault().wCreditAmt ?? 0))) * 100).ToString("#0.###") + " % )"
+                                                                ((_CreditControlMarkerSum.wLst.Where(q => q.wType == "MTHINT").FirstOrDefault().wCreditAmt ?? 0) == 0 ? 1 : (_CreditControlMarkerSum.wLst.Where(q => q.wType == "MTHINT").FirstOrDefault().wCreditAmt ?? 0))) * 100).ToString("#0.###") + " % )"
             };
 
             SelectCreditControl(new Option() { Key = "ComingTabHeader", Title = ComingTabHeader });
@@ -260,10 +264,42 @@ namespace RollsMary.CreditControl.ViewModel {
                         pUcList_ItemList = Share.Global.OptionLst.CreidtControlDtlStaus.OptionsAll
                     });
 
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                        pControl = SearchControl.UcDepartment,
+                    });
+                    List<Option> DepartmentResult = __spvm.UcDepartmentVM.DepartmentResult;
+                    long? keyid = DepartmentResult.Where(a => a.Key == "CENTRALCREDIT").Select(s => s.KeyID).FirstOrDefault();
+                    long defaultDeptRid = keyid.GetValueOrDefault();
+
+
+                    //組別
+                    //__spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                    //    pControl = SearchControl.UcList9,
+                    //    pVisibility = true,
+                    //    pSeq = 7,
+                    //    //   pUcList_ItemList = SearchControl.,
+                    //    pUcList_ItemList = LoadTeamOptionList(defaultDeptRid),// new List<Option>(),
+                    //    pUcList_ItemListName = Lang.txtTeam,
+                    //    pUcList_ShowType = UcListShowType.ComboBox,
+                    //    pParentPanel = ParentPanel.NormalPanel
+                    //});
+
+                    //跟進人
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                        pControl = SearchControl.UcList10,
+                        pVisibility = true,
+                        pSeq = 8,
+                        pUcList_ItemList = LoadAllTeamMemberList(),
+                        pUcList_ItemListName = Lang.txtFollowByTitle,
+                        pUcList_ShowType = UcListShowType.ComboBox,
+                        pParentPanel = ParentPanel.NormalPanel
+                    });
+
+
                     // 關注戶口
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox1,
-                        pSeq = 7,
+                        pSeq = 8,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pCheckBox_Text = Lang.txtBookMarkCase,
@@ -272,7 +308,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     // 群組
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox2,
-                        pSeq = 7,
+                        pSeq = 8,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pCheckBox_Text = Lang.wIsGroup,
@@ -281,7 +317,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     // 專案
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox3,
-                        pSeq = 7,
+                        pSeq = 8,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pCheckBox_Text = Lang.wIsAttention,
@@ -290,7 +326,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     // 小額
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox4,
-                        pSeq = 7,
+                        pSeq = 8,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pCheckBox_Text = Lang.wSmallAmount,
@@ -317,7 +353,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     // 有方案
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox6,
-                        pSeq = 8,
+                        pSeq = 9,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pCheckBox_Text = Lang.txtHasPlan,
@@ -326,7 +362,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     // 無方案
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox7,
-                        pSeq = 8,
+                        pSeq = 9,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pCheckBox_Text = Lang.txtNoPlan,
@@ -335,7 +371,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     // 額度屆滿
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox8,
-                        pSeq = 8,
+                        pSeq = 9,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pCheckBox_Text = Lang.txtCreditFull,
@@ -344,7 +380,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     // 首次批額簽碼過期
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox9,
-                        pSeq = 8,
+                        pSeq = 9,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pCheckBox_Text = Lang.txtFirstCreditMarkerExpire,
@@ -353,7 +389,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     // 未通報戶口
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox11,
-                        pSeq = 9,
+                        pSeq = 10,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pCheckBox_Text = Lang.txtNonNotice,
@@ -362,7 +398,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     // 顯示所有(包括壞賬及凍結)
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox12,
-                        pSeq = 9,
+                        pSeq = 10,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pCheckBox_Text = Lang.txtCreditControlShowAll,
@@ -371,7 +407,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     // 只顯示壞賬
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox13,
-                        pSeq = 9,
+                        pSeq = 10,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pCheckBox_Text = Lang.txtOnlyBadDebt,
@@ -380,7 +416,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     // 只顯示凍結
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox14,
-                        pSeq = 9,
+                        pSeq = 10,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pCheckBox_Text = Lang.txtOnlyFreeze,
@@ -389,7 +425,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     // 只有利息戶口顯示
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox16,
-                        pSeq = 10,
+                        pSeq = 11,
                         pVisibility = false,
                         pParentPanel = ParentPanel.AdvPanel,
                         pCheckBox_Text = Lang.txtOnlyInterest,
@@ -398,7 +434,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     // 停息
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox17,
-                        pSeq = 10,
+                        pSeq = 11,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pCheckBox_Text = Lang.wStoreNoInt,
@@ -407,7 +443,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     // 已過期單
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox18,
-                        pSeq = 10,
+                        pSeq = 11,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pCheckBox_Text = Lang.txtONLYOVERDUE,
@@ -416,7 +452,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     // 扣除凍結數
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox19,
-                        pSeq = 10,
+                        pSeq = 11,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pCheckBox_Text = Lang.txtAmtWithoutFreeze,
@@ -425,7 +461,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //欠消費  OP#18519, 加顯示欠消費數
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox20,
-                        pSeq = 10,
+                        pSeq = 11,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pCheckBox_Text = Lang.txtArrearage,
@@ -434,7 +470,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //HOLD佣出M & 不顯示HOLD佣
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.UcList3,
-                        pSeq = 11,
+                        pSeq = 12,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pUcList_ItemListName = Lang.txtHoldComm,
@@ -444,7 +480,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //只有利息戶口
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.UcList8,
-                        pSeq = 12,
+                        pSeq = 13,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pUcList_ItemListName = Lang.txtShowInterest,
@@ -454,7 +490,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //不達標次數
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.UcIntRange,
-                        pSeq = 13,
+                        pSeq = 14,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pUcIntRange_Text = Lang.txtFailSolutionCount
@@ -463,7 +499,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //失聯次數
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.UcIntRange2,
-                        pSeq = 14,
+                        pSeq = 15,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pUcIntRange_Text = Lang.txtDisConnectCount
@@ -472,7 +508,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //失聯天數
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.UcIntRange8,
-                        pSeq = 15,
+                        pSeq = 16,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pUcIntRange_Text = Lang.txtDisConnectDay
@@ -481,7 +517,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //約見逹標次數 USE
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.UcIntRange9,
-                        pSeq = 16,
+                        pSeq = 17,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pUcIntRange_Text = Lang.txtMeetingSuccessCount
@@ -490,7 +526,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //約見次數
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.UcIntRange3,
-                        pSeq = 17,
+                        pSeq = 18,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pUcIntRange_Text = Lang.txtAppointmentCount
@@ -499,7 +535,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //過期天數
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.UcIntRange4,
-                        pSeq = 18,
+                        pSeq = 19,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pUcIntRange_Text = Lang.txtDaysExp
@@ -508,7 +544,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //無還款天數
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.UcIntRange5,
-                        pSeq = 19,
+                        pSeq = 20,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pUcIntRange_Text = Lang.txtNoReturnDay
@@ -517,7 +553,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //過期數
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.UcIntRange6,
-                        pSeq = 20,
+                        pSeq = 21,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pUcIntRange_Text = Lang.wOverdueAmt
@@ -526,7 +562,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //罰息
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.UcIntRange7,
-                        pSeq = 21,
+                        pSeq = 22,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pUcIntRange_Text = Lang.wPenalty
@@ -535,7 +571,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //約見狀態
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.UcList7,
-                        pSeq = 22,
+                        pSeq = 23,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pUcList_ItemListName = Lang.wAppointmentStatus,
@@ -545,7 +581,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //約見日期
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.DateTimePeriod,
-                        pSeq = 23,
+                        pSeq = 24,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pDatePeriod_txtDatePeriod = Lang.wAppointmentDate,
@@ -556,7 +592,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //跟進日期
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.DateTimePeriod2,
-                        pSeq = 24,
+                        pSeq = 25,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pDatePeriod_txtDatePeriod = Lang.txtFollowDate,
@@ -567,7 +603,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //方案到期日
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.DateTimePeriod3,
-                        pSeq = 25,
+                        pSeq = 26,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pDatePeriod_txtDatePeriod = Lang.txtSolutionExpire,
@@ -578,7 +614,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //過期單比例
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.Text1,
-                        pSeq = 26,
+                        pSeq = 27,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pText_Text = Lang.txtOverdueOrderpercent
@@ -587,7 +623,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //過期數比例
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.Text2,
-                        pSeq = 27,
+                        pSeq = 28,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pText_Text = Lang.txtOverdueAmtpercent
@@ -596,7 +632,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     //批額過期日數
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.Text3,
-                        pSeq = 28,
+                        pSeq = 29,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pText_Text = Lang.txtCreditExpDay
@@ -606,6 +642,16 @@ namespace RollsMary.CreditControl.ViewModel {
                 __spvm.ConfigFuncfionCd = this.FunctionCd;
                 __spvm.CanConfig = true;
 
+                if (__spvm != null) {
+
+
+                    //__spvm.UcList9VM.PropertyChanged += UcList9VM_PropertyChanged;
+                    //__spvm.UcList9VM.PropertyChanged += UcList9VM_PropertyChanged;
+
+
+
+
+                }
                 return __spvm;
             }
         }
@@ -954,6 +1000,23 @@ namespace RollsMary.CreditControl.ViewModel {
                     break;
             }
         }
+        //private void UcList9VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    switch (e.PropertyName) {
+        //        case "SelectedItem":
+        //            if (sender != null && __spvm.UcList9VM != null && __spvm.UcList9VM.SelectedItem != null) {
+        //                long _rowID = 0;
+        //                long.TryParse(__spvm.UcList9VM.SelectedItem.Key, out _rowID);
+
+        //                __spvm.UcList10VM.ItemList = LoadTeamMemberList(_rowID);
+        //                __spvm.UcList10VM.SelectedItem = __spvm.UcList10VM.ItemList[0];
+        //            }
+        //            break;
+        //        default:
+        //            break;
+        //    }
+
+
+        //}
         #endregion
 
         #region Function
@@ -1034,7 +1097,9 @@ namespace RollsMary.CreditControl.ViewModel {
                     pSuccessFm = __spvm.UcIntRangeVM9.wFmInt ?? -1,
                     pSuccessTo = __spvm.UcIntRangeVM9.wToInt ?? -1,
                     pLineGrp = LoginInfo.wLineGrp,//2017-05-18 R#30577 加上wLineGrp處理
-                    pArrearage = (__spvm.wCheckBox20 ?? "").FirstOrDefault() //2018-07-10 OP#18519, 信用監控V2及報表加顯示消費數
+                    pArrearage = (__spvm.wCheckBox20 ?? "").FirstOrDefault(), //2018-07-10 OP#18519, 信用監控V2及報表加顯示消費數
+                    pTeamRid = 0,
+                    pUsrRID = long.Parse(string.IsNullOrEmpty(__spvm.UcList10VM.SelectedItem.Key) ? "0" : __spvm.UcList10VM.SelectedItem.Key)
                 });
 
                 if (_u.wRecordCount > 0) {
@@ -1101,7 +1166,6 @@ namespace RollsMary.CreditControl.ViewModel {
                     break;
             }
         }
-
         private async void Refresh_Agent(string pAgentCodeIn) {
             string _pLabel = string.Join(",", __spvm.UcList2VM.ItemList.Where(q => q.IsSelected == true).Select(s => s.Key.ToString()).ToArray());
             decimal _pOverdueOrderPc = 0, pOverdueAmtPc = 0;
@@ -1167,7 +1231,9 @@ namespace RollsMary.CreditControl.ViewModel {
                 pDayMissingContactTo = __spvm.UcIntRangeVM8.wToInt ?? 0,
                 pSuccessFm = __spvm.UcIntRangeVM9.wFmInt ?? -1,
                 pSuccessTo = __spvm.UcIntRangeVM9.wToInt ?? -1,
-                pLineGrp = LoginInfo.wLineGrp//2017-05-18 R#30577 加上wLineGrp處理
+                pLineGrp = LoginInfo.wLineGrp,//2017-05-18 R#30577 加上wLineGrp處理           
+                pTeamRid = 0,
+                pUsrRID = long.Parse(string.IsNullOrEmpty(__spvm.UcList10VM.SelectedItem.Key) ? "0" : __spvm.UcList10VM.SelectedItem.Key)
             });
 
             if (_u.wRecordCount > 0) {
@@ -1619,6 +1685,118 @@ namespace RollsMary.CreditControl.ViewModel {
                 CreditControlLst = new List<Option>(HorizontalDatalLst);
             }
         }
+        private List<Option> LoadTeamOptionList(long pDeptId) {
+            List<Option> _opLst = new List<Option>();
+            try {
+
+                Base.BaseService.GetTeamList_BaseRp _rp = new Base.BaseService.GetTeamList_BaseRp();
+                var _bRepository = new Base.Service.BaseRepository();
+                Base.BaseService.GetTeamList_BaseRt _Rt = new Base.BaseService.GetTeamList_BaseRt() { pTeamName = "", pLineGrp = LoginInfo.wLineGrp, pDeptCode = "", pStatus = "A", pDeptRID = pDeptId };
+                _rp = _bRepository.GetTeamList_Base(_Rt);
+                Base.BaseService.GetTeamList_BaseResult[] teamLst = _rp.wLst;
+
+                //     List<Option> _opLst = new List<Option>();
+                //     GetTeamList_MarketingRt _rt = new GetTeamList_MarketingRt() { pLineGrp = LoginInfo.wLineGrp, pStatus = "A", pDeptRID = pDeptId };
+                //    GetTeamList_MarketingRp _rp = _repository.GetTeamList_Marketing(_rt);
+                if (_rp.msg == "OK") {
+                    if (_rp.wRecordCount > 0) {
+                        _opLst = (from o in _rp.wLst
+                                  select new Option {
+                                      Key = o.RowID.ToString(),
+                                      Title = o.wName
+                                  }).ToList();
+                        _opLst.Insert(0, new Option() { Key = "", Title = Lang.All });
+                    }
+
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
+                }
+
+                return _opLst;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
+                return _opLst;
+            }
+        }
+
+        private List<Option> LoadTeamMemberList(long teamRid) {
+            List<Option> _opLst = new List<Option>();
+
+            if (teamRid == 0) {
+                _opLst = (from o in __AllTeamMemberList
+                          select new Option {
+                              Key = o.wUsrRID.ToString(),
+                              Title = o.wCName
+                          }).ToList();
+                _opLst.Insert(0, new Option() { Key = "", Title = Lang.All });
+                return _opLst;
+            } else {
+                List<GetTeamMemberList_CreditControlResult> TeamMemberList = __AllTeamMemberList.Where(a => a.wTeamRID == teamRid).ToList();
+
+
+                _opLst = (from o in TeamMemberList
+                          select new Option {
+                              Key = o.wUsrRID.ToString(),
+                              Title = o.wCName
+                          }).ToList();
+
+                _opLst.Insert(0, new Option() { Key = "", Title = Lang.All });
+
+
+            }
+            return _opLst;
+
+        }
+
+        private List<Option> LoadAllTeamMemberList() {
+            List<Option> _opLst = new List<Option>();
+            try {
+
+                GetTeamMemberList_CreditControlRp _rp = new GetTeamMemberList_CreditControlRp();
+
+                GetTeamMemberList_CreditControlRt _Rt = new GetTeamMemberList_CreditControlRt() { pTeamRid = 0 };
+                _rp = __repository.GetTeamMemberList_CreditControl(_Rt);
+
+                //     List<Option> _opLst = new List<Option>();
+                //     GetTeamList_MarketingRt _rt = new GetTeamList_MarketingRt() { pLineGrp = LoginInfo.wLineGrp, pStatus = "A", pDeptRID = pDeptId };
+                //    GetTeamList_MarketingRp _rp = _repository.GetTeamList_Marketing(_rt); 
+                if (_rp.msg == "OK") {
+                    if (_rp.wRecordCount > 0) {
+                        __AllTeamMemberList = _rp.wLst.Where(s => s.wDept == "CENTRALCREDIT").ToList();
+
+                        _opLst = (from o in __AllTeamMemberList
+                                  select new Option {
+                                      Key = o.wUsrRID.ToString(),
+                                      Title = o.wCName
+                                  }).ToList();
+                        _opLst.Insert(0, new Option() { Key = "1", Title = Lang.txtNoFollower });
+                        _opLst.Insert(0, new Option() { Key = "", Title = Lang.All });
+
+                    } else {
+                        _opLst.Insert(0, new Option() { Key = "1", Title = Lang.txtNoFollower });
+                        _opLst.Insert(0, new Option() { Key = "", Title = Lang.All });
+                        if (__AllTeamMemberList != null) {
+                            __AllTeamMemberList.Clear();
+                        }
+                    }
+
+
+
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
+                }
+
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
+
+            }
+
+            return _opLst;
+
+        }
+
+
+
         #endregion
 
         private void ClearData() {

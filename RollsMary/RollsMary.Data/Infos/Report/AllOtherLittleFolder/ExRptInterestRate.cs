@@ -12,7 +12,7 @@ using RollsMary.Share.Global.Constants;
 namespace RollsMary.Data.Infos.Report {
 
     /// <summary>
-    /// 7.月結派息總報表 （月結-存碼回贈）
+    /// 7.月結派息總報表 （月結-回贈）
     /// Export7RptInterestRate
     /// </summary>
     public class ExRptInterestRate : BaseExcelReport, IExcelReport {

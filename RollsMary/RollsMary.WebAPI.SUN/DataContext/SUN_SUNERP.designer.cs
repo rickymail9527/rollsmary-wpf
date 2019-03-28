@@ -69,13 +69,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 			return ((ISingleResult<SUN_GetAgentProfileResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetAgentProfileCallPeriod")]
-		public ISingleResult<SUN_GetAgentProfileCallPeriodResult> SUN_GetAgentProfileCallPeriod([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
-			return ((ISingleResult<SUN_GetAgentProfileCallPeriodResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetAgentProfileCustCreditList")]
 		public ISingleResult<SUN_GetAgentProfileCustCreditListResult> SUN_GetAgentProfileCustCreditList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustomerRID)
 		{
@@ -136,24 +129,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 			return ((int)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUN_SetAgentProfileCustCredit")]
-		public int SUN_SetAgentProfileCustCredit([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustomerRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCustCreditAmount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pExpiryDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pLocationGrp, pCustomerRID, pCustCreditAmount, pExpiryDate, pTestMode, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
-			pErrMsg = ((string)(result.GetParameterValue(7)));
-			return ((int)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUN_SetAgentProfileDefaultSet")]
-		public int SUN_SetAgentProfileDefaultSet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pMainCompNo, pTestMode, pReturnResultSet, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
-			pErrMsg = ((string)(result.GetParameterValue(5)));
-			return ((int)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUN_SetAgentProfileOverdueApproval")]
 		public int SUN_SetAgentProfileOverdueApproval([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -172,11 +147,20 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 			return ((int)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetAgentProfileDefaultSet")]
-		public ISingleResult<SUN_GetAgentProfileDefaultSetResult> SUN_GetAgentProfileDefaultSet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUN_SetAgentProfileCustCredit")]
+		public ISingleResult<SUN_SetAgentProfileCustCreditResult> SUN_SetAgentProfileCustCredit([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustomerRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCustCreditAmount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pExpiryDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsDelete, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pLocationGrp, pCustomerRID, pCustCreditAmount, pExpiryDate, pIsDelete, pTestMode, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(7)));
+			pErrMsg = ((string)(result.GetParameterValue(8)));
+			return ((ISingleResult<SUN_SetAgentProfileCustCreditResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetAgentProfileCallPeriod")]
+		public ISingleResult<SUN_GetAgentProfileCallPeriodResult> SUN_GetAgentProfileCallPeriod([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
-			return ((ISingleResult<SUN_GetAgentProfileDefaultSetResult>)(result.ReturnValue));
+			return ((ISingleResult<SUN_GetAgentProfileCallPeriodResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetAuthAgentTelList")]
@@ -184,6 +168,22 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<SUN_GetAuthAgentTelListResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetAgentProfileDefaultSet")]
+		public ISingleResult<SUN_GetAgentProfileDefaultSetResult> SUN_GetAgentProfileDefaultSet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<SUN_GetAgentProfileDefaultSetResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUN_SetAgentProfileDefaultSet")]
+		public ISingleResult<SUN_SetAgentProfileDefaultSetResult> SUN_SetAgentProfileDefaultSet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pMainCompNo, pTestMode, pReturnResultSet, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
+			pErrMsg = ((string)(result.GetParameterValue(5)));
+			return ((ISingleResult<SUN_SetAgentProfileDefaultSetResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -280,176 +280,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 				if ((this._CallPeriodCount != value))
 				{
 					this._CallPeriodCount = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SUN_GetAgentProfileCallPeriodResult
-	{
-		
-		private string _AgentCodeIn;
-		
-		private string _AuthAgentCodeIn;
-		
-		private string _AuthAgentName;
-		
-		private long _UsrSMSTelRID;
-		
-		private string _Tel;
-		
-		private string _WeekDayList;
-		
-		private System.TimeSpan _StartTime;
-		
-		private System.TimeSpan _EndTime;
-		
-		private char _TelStatus;
-		
-		public SUN_GetAgentProfileCallPeriodResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string AgentCodeIn
-		{
-			get
-			{
-				return this._AgentCodeIn;
-			}
-			set
-			{
-				if ((this._AgentCodeIn != value))
-				{
-					this._AgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AuthAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string AuthAgentCodeIn
-		{
-			get
-			{
-				return this._AuthAgentCodeIn;
-			}
-			set
-			{
-				if ((this._AuthAgentCodeIn != value))
-				{
-					this._AuthAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AuthAgentName", DbType="NVarChar(50)")]
-		public string AuthAgentName
-		{
-			get
-			{
-				return this._AuthAgentName;
-			}
-			set
-			{
-				if ((this._AuthAgentName != value))
-				{
-					this._AuthAgentName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UsrSMSTelRID", DbType="BigInt NOT NULL")]
-		public long UsrSMSTelRID
-		{
-			get
-			{
-				return this._UsrSMSTelRID;
-			}
-			set
-			{
-				if ((this._UsrSMSTelRID != value))
-				{
-					this._UsrSMSTelRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Tel", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string Tel
-		{
-			get
-			{
-				return this._Tel;
-			}
-			set
-			{
-				if ((this._Tel != value))
-				{
-					this._Tel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WeekDayList", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
-		public string WeekDayList
-		{
-			get
-			{
-				return this._WeekDayList;
-			}
-			set
-			{
-				if ((this._WeekDayList != value))
-				{
-					this._WeekDayList = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StartTime", DbType="Time NOT NULL")]
-		public System.TimeSpan StartTime
-		{
-			get
-			{
-				return this._StartTime;
-			}
-			set
-			{
-				if ((this._StartTime != value))
-				{
-					this._StartTime = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EndTime", DbType="Time NOT NULL")]
-		public System.TimeSpan EndTime
-		{
-			get
-			{
-				return this._EndTime;
-			}
-			set
-			{
-				if ((this._EndTime != value))
-				{
-					this._EndTime = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelStatus", DbType="Char(1) NOT NULL")]
-		public char TelStatus
-		{
-			get
-			{
-				return this._TelStatus;
-			}
-			set
-			{
-				if ((this._TelStatus != value))
-				{
-					this._TelStatus = value;
 				}
 			}
 		}
@@ -1097,6 +927,318 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 		}
 	}
 	
+	public partial class SUN_SetAgentProfileCustCreditResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SUN_SetAgentProfileCustCreditResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_GetAgentProfileCallPeriodResult
+	{
+		
+		private long _AgentProfileCallPeriodRID;
+		
+		private string _AgentCodeIn;
+		
+		private string _AuthAgentCodeIn;
+		
+		private string _AuthAgentName;
+		
+		private long _UsrSMSTelRID;
+		
+		private string _Tel;
+		
+		private string _WeekDayList;
+		
+		private System.TimeSpan _StartTime;
+		
+		private System.TimeSpan _EndTime;
+		
+		private char _TelStatus;
+		
+		public SUN_GetAgentProfileCallPeriodResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentProfileCallPeriodRID", DbType="BigInt NOT NULL")]
+		public long AgentProfileCallPeriodRID
+		{
+			get
+			{
+				return this._AgentProfileCallPeriodRID;
+			}
+			set
+			{
+				if ((this._AgentProfileCallPeriodRID != value))
+				{
+					this._AgentProfileCallPeriodRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AuthAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AuthAgentCodeIn
+		{
+			get
+			{
+				return this._AuthAgentCodeIn;
+			}
+			set
+			{
+				if ((this._AuthAgentCodeIn != value))
+				{
+					this._AuthAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AuthAgentName", DbType="NVarChar(50)")]
+		public string AuthAgentName
+		{
+			get
+			{
+				return this._AuthAgentName;
+			}
+			set
+			{
+				if ((this._AuthAgentName != value))
+				{
+					this._AuthAgentName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UsrSMSTelRID", DbType="BigInt NOT NULL")]
+		public long UsrSMSTelRID
+		{
+			get
+			{
+				return this._UsrSMSTelRID;
+			}
+			set
+			{
+				if ((this._UsrSMSTelRID != value))
+				{
+					this._UsrSMSTelRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Tel", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string Tel
+		{
+			get
+			{
+				return this._Tel;
+			}
+			set
+			{
+				if ((this._Tel != value))
+				{
+					this._Tel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WeekDayList", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string WeekDayList
+		{
+			get
+			{
+				return this._WeekDayList;
+			}
+			set
+			{
+				if ((this._WeekDayList != value))
+				{
+					this._WeekDayList = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StartTime", DbType="Time NOT NULL")]
+		public System.TimeSpan StartTime
+		{
+			get
+			{
+				return this._StartTime;
+			}
+			set
+			{
+				if ((this._StartTime != value))
+				{
+					this._StartTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EndTime", DbType="Time NOT NULL")]
+		public System.TimeSpan EndTime
+		{
+			get
+			{
+				return this._EndTime;
+			}
+			set
+			{
+				if ((this._EndTime != value))
+				{
+					this._EndTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelStatus", DbType="Char(1) NOT NULL")]
+		public char TelStatus
+		{
+			get
+			{
+				return this._TelStatus;
+			}
+			set
+			{
+				if ((this._TelStatus != value))
+				{
+					this._TelStatus = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_GetAuthAgentTelListResult
+	{
+		
+		private string _AgentCodeIn;
+		
+		private string _AuthAgentCodeIn;
+		
+		private long _UsrSMSTelRID;
+		
+		private string _Tel;
+		
+		private string _AuthCName;
+		
+		public SUN_GetAuthAgentTelListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AuthAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AuthAgentCodeIn
+		{
+			get
+			{
+				return this._AuthAgentCodeIn;
+			}
+			set
+			{
+				if ((this._AuthAgentCodeIn != value))
+				{
+					this._AuthAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UsrSMSTelRID", DbType="BigInt NOT NULL")]
+		public long UsrSMSTelRID
+		{
+			get
+			{
+				return this._UsrSMSTelRID;
+			}
+			set
+			{
+				if ((this._UsrSMSTelRID != value))
+				{
+					this._UsrSMSTelRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Tel", DbType="VarChar(26) NOT NULL", CanBeNull=false)]
+		public string Tel
+		{
+			get
+			{
+				return this._Tel;
+			}
+			set
+			{
+				if ((this._Tel != value))
+				{
+					this._Tel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AuthCName", DbType="NVarChar(50)")]
+		public string AuthCName
+		{
+			get
+			{
+				return this._AuthCName;
+			}
+			set
+			{
+				if ((this._AuthCName != value))
+				{
+					this._AuthCName = value;
+				}
+			}
+		}
+	}
+	
 	public partial class SUN_GetAgentProfileDefaultSetResult
 	{
 		
@@ -1111,6 +1253,16 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 		private string _AllowChipInvoice;
 		
 		private string _AllowWithdrawWin;
+		
+		private decimal _CreditAmt;
+		
+		private int _CreditDay;
+		
+		private decimal _MthEndComm;
+		
+		private decimal _MthEndSharePoint;
+		
+		private decimal _MthEndNoSharePoint;
 		
 		public SUN_GetAgentProfileDefaultSetResult()
 		{
@@ -1211,83 +1363,109 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 				}
 			}
 		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreditAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal CreditAmt
+		{
+			get
+			{
+				return this._CreditAmt;
+			}
+			set
+			{
+				if ((this._CreditAmt != value))
+				{
+					this._CreditAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreditDay", DbType="Int NOT NULL")]
+		public int CreditDay
+		{
+			get
+			{
+				return this._CreditDay;
+			}
+			set
+			{
+				if ((this._CreditDay != value))
+				{
+					this._CreditDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MthEndComm", DbType="Decimal(18,4) NOT NULL")]
+		public decimal MthEndComm
+		{
+			get
+			{
+				return this._MthEndComm;
+			}
+			set
+			{
+				if ((this._MthEndComm != value))
+				{
+					this._MthEndComm = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MthEndSharePoint", DbType="Decimal(18,4) NOT NULL")]
+		public decimal MthEndSharePoint
+		{
+			get
+			{
+				return this._MthEndSharePoint;
+			}
+			set
+			{
+				if ((this._MthEndSharePoint != value))
+				{
+					this._MthEndSharePoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MthEndNoSharePoint", DbType="Decimal(18,4) NOT NULL")]
+		public decimal MthEndNoSharePoint
+		{
+			get
+			{
+				return this._MthEndNoSharePoint;
+			}
+			set
+			{
+				if ((this._MthEndNoSharePoint != value))
+				{
+					this._MthEndNoSharePoint = value;
+				}
+			}
+		}
 	}
 	
-	public partial class SUN_GetAuthAgentTelListResult
+	public partial class SUN_SetAgentProfileDefaultSetResult
 	{
 		
-		private string _AgentCodeIn;
+		private System.Nullable<long> _RowID;
 		
-		private string _AuthAgentCodeIn;
-		
-		private long _UsrSMSTelRID;
-		
-		private string _Tel;
-		
-		public SUN_GetAuthAgentTelListResult()
+		public SUN_SetAgentProfileDefaultSetResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
-		public string AgentCodeIn
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
 		{
 			get
 			{
-				return this._AgentCodeIn;
+				return this._RowID;
 			}
 			set
 			{
-				if ((this._AgentCodeIn != value))
+				if ((this._RowID != value))
 				{
-					this._AgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AuthAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string AuthAgentCodeIn
-		{
-			get
-			{
-				return this._AuthAgentCodeIn;
-			}
-			set
-			{
-				if ((this._AuthAgentCodeIn != value))
-				{
-					this._AuthAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UsrSMSTelRID", DbType="BigInt NOT NULL")]
-		public long UsrSMSTelRID
-		{
-			get
-			{
-				return this._UsrSMSTelRID;
-			}
-			set
-			{
-				if ((this._UsrSMSTelRID != value))
-				{
-					this._UsrSMSTelRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Tel", DbType="VarChar(26) NOT NULL", CanBeNull=false)]
-		public string Tel
-		{
-			get
-			{
-				return this._Tel;
-			}
-			set
-			{
-				if ((this._Tel != value))
-				{
-					this._Tel = value;
+					this._RowID = value;
 				}
 			}
 		}

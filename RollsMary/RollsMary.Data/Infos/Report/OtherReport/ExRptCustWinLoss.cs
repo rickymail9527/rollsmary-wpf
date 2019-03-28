@@ -46,6 +46,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pIsSummary"] is string) pIsSummary = __valCollect["pIsSummary"].ToString();
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pCageCodeIn"] is string) pCageCodeIn = __valCollect["pCageCodeIn"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             string _templatePath = "";
             if (pIsSummary == "Y")
@@ -114,7 +115,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 string _mainCompanyStr = _info.GetRptFnCompaniesStrByCompNoByLang(String.Empty, String.Empty, __compMainNo, pLangCode);
 
-                List<GetRptCustWinLossResult> _lstMain = _info.GetWinLoss(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentData_AgentCode, pFDate, pTDate, pAmt, pLineGrp, pIncludeOthLineGrp);
+                List<GetRptCustWinLossResult> _lstMain = _info.GetWinLoss(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentData_AgentCode, pFDate, pTDate, pAmt, pLineGrp, pIncludeOthLineGrp, pIncludeInactiveAccount);
                 if (!__isMacauTime && _lstMain.Count() > 0) {
                     foreach (GetRptCustWinLossResult _rec in _lstMain) {
                         if (_rec.rStartTime != null) {

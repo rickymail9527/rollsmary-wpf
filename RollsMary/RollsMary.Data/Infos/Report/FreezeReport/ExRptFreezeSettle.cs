@@ -25,6 +25,8 @@ namespace RollsMary.Data.Infos.Report {
             string pAgentName = "";
             string pLocation = "";
             string pLocationName = "";
+            string pIncludeInactiveAccount = "";
+
             if (__valCollect["pCompanies"] is string) int.TryParse(__valCollect["pCompanies"].ToString(), out pCompNo);
             if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());
             if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
@@ -35,13 +37,14 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLocationName"] is string) pLocationName = __valCollect["pLocationName"].ToString();
             if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptFreezeSettle.xlsx"; //Server.MapPath("~/ExcelTemplate/RptIOUPenaltySettle.xlsx");
 
             try {
                 //wcf start
                 var rpt = new ReportInfo();
-                List<GetRptFreezePenaltySettleResult> _allLst = rpt.GetRptFreezePenaltySettle(pLocation, pLocationGrp, pCompNo, pFDate, pTDate, pAgentCodeIn, pLineGrp, pMType);
+                List<GetRptFreezePenaltySettleResult> _allLst = rpt.GetRptFreezePenaltySettle(pLocation, pLocationGrp, pCompNo, pFDate, pTDate, pAgentCodeIn, pLineGrp, pMType, pIncludeInactiveAccount);
                 Dictionary<string, List<GetRptFreezePenaltySettleResult>> _dict = new Dictionary<string, List<GetRptFreezePenaltySettleResult>>();
                 if (_allLst.Count() > 0) {
                     foreach (GetRptFreezePenaltySettleResult _rec in _allLst) {

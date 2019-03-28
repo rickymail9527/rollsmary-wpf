@@ -72,5 +72,7 @@
         public string wType { get; set; }
 
         public long wTelebetWalletRowID { get; set; }
+
+        public string wFlowCd { get; set; }
     }
 }

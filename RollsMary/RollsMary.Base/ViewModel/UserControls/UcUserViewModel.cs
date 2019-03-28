@@ -202,6 +202,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 RaisePropertyChanged("UsrDataFullLst");
             }
         }
+        private long _TeamFilter;
+        public long wTeamFilter {
+            get { return _TeamFilter; }
+            set {
+                Set(() => wTeamFilter, ref _TeamFilter, value);
+
+                RaisePropertyChanged("UsrDataLst");
+                RaisePropertyChanged("UsrDataFullLst");
+            }
+        }
 
         private List<GetUser_UserControlResult> __UsrDataFullLst;
         public List<GetUser_UserControlResult> UsrDataFullLst {
@@ -214,7 +224,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 if (UsrDataFullLst == null) {
                     UsrDataLst = null;
                 } else {
-                    UsrDataLst = new ObservableCollection<GetUser_UserControlResult>(UsrDataFullLst.Where(m => m.wDept == wDeptFilter || string.IsNullOrEmpty(wDeptFilter)).ToList());
+                    UsrDataLst = new ObservableCollection<GetUser_UserControlResult>(UsrDataFullLst.Where(m => (m.wDept == wDeptFilter && m.wTeamRID == wTeamFilter) || string.IsNullOrEmpty(wDeptFilter)).ToList());
+                    UsrDataLst = new ObservableCollection<GetUser_UserControlResult>(UsrDataLst.GroupBy(i => i.wUsrId).Select(g => g.First()).ToList());
+
                 }
 
                 RaisePropertyChanged("UsrDataLst");
@@ -255,7 +267,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private void TextChanged(string pText) {
             pText = pText ?? "";
             if (UsrDataFullLst != null) {
-                UsrDataLst = new ObservableCollection<GetUser_UserControlResult>(UsrDataFullLst.Where(q => (q.wDisplayTitle + q.wUsrCName).ToLower().Contains(pText.ToLower()) && (q.wDept == wDeptFilter || string.IsNullOrEmpty(wDeptFilter))).ToList());
+                UsrDataLst = new ObservableCollection<GetUser_UserControlResult>(UsrDataFullLst.Where(q => (q.wDisplayTitle + q.wUsrCName).ToLower().Contains(pText.ToLower()) && ((q.wDept == wDeptFilter && q.wTeamRID == wTeamFilter) || string.IsNullOrEmpty(wDeptFilter))).ToList());
+                UsrDataLst = new ObservableCollection<GetUser_UserControlResult>(UsrDataLst.GroupBy(i => i.wUsrId).Select(g => g.First()).ToList());
                 if (UsrDataLst.Count > 0 && !__isLockPopup && IsPopupList) {
                     UsrDataIndex = 0;
                     //IsFocusLst = true;

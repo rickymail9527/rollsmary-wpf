@@ -3073,7 +3073,8 @@ namespace CRM.Data.Infos.Booking {
                 _xml = XElement.Parse(Transform.ToXML(pRt.pSetDeptReqRoomModel).InnerXml);
 
             var _lst = this.CRM_Invoke(_dc => _dc.SetDeptRequsetRoom(
-                _xml, pRt.bActionType,
+                _xml,
+                pRt.bActionType,
                 pRt.bMainCompNo,
                 ref _errCode,
                 ref _msg
@@ -3111,7 +3112,7 @@ namespace CRM.Data.Infos.Booking {
 
         public List<GetDeptRequestRoomLstResult> GetDeptRequestRoomLst(GetDeptRequestRoomLstRt pRt, ref string pMsg) {
             var _lst = this.CRM_Invoke(_dc => _dc.GetDeptRequestRoomLst(
-                XElement.Parse(pRt.pXMLFilter),
+                XElement.Parse(pRt.pFilterXML),
                 pRt.bSort,
                 pRt.bLangCd,
                 pRt.bPageSize,
@@ -3124,6 +3125,14 @@ namespace CRM.Data.Infos.Booking {
         public List<GetDeptResponseRoomLstResult> GetDeptResponseRoomLst(GetDeptResponseRoomLstRt pRt, ref string pMsg) {
             var _lst = this.CRM_Invoke(_dc => _dc.GetDeptResponseRoomLst(
                 pRt.pDeptReqRoomRid
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetDeptReqRoomSummaryResult> GetDeptReqRoomSummary(GetDeptReqRoomSummaryRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Invoke(_dc => _dc.GetDeptReqRoomSummary(
+                XElement.Parse(pRt.pFilterXML)
             ), pRt, ref pMsg);
 
             return _lst;
@@ -3145,6 +3154,15 @@ namespace CRM.Data.Infos.Booking {
                 pRt.pEndDate,
                 pRt.pType
             ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetDeptRoomWeekCalendarSummaryResult> GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Invoke(_dc => _dc.GetDeptRoomWeekCalendarSummary(
+                XElement.Parse(pRt.pFilterXML),
+                pRt.pLangCd
+           ), pRt, ref pMsg);
 
             return _lst;
         }

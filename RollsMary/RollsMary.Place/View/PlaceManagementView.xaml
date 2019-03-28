@@ -1344,6 +1344,9 @@
                                                                                         </GridViewColumn.CellTemplate>
                                                                                     </GridViewColumn>
 
+                                                                                    <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtSession}" DisplayMemberBinding="{Binding wAdmissionID}"/>
+                                                                                    <GridViewColumn Width="auto" Header="{x:Static lang:Lang.global_txtGunnerMachine}" DisplayMemberBinding="{Binding wIsUsedRouteMachine, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:YesNoOptLst.Options}}" />
+
                                                                                     <GridViewColumn Width="auto" Header="{x:Static lang:Lang.global_txtStatus}" DisplayMemberBinding="{Binding Path= wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options}}"/>
 
                                                                                     <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtTravelStatus}" DisplayMemberBinding="{Binding wTravelStatusStr}"/>

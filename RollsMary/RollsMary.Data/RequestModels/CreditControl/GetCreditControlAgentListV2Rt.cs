@@ -170,5 +170,11 @@ namespace RollsMary.Data.RequestModels.CreditControl {
 
         [DataMember]
         public char pArrearage { get; set; }
+
+        [DataMember]
+        public long pTeamRid { get; set; }
+
+        [DataMember]
+        public long pUsrRID { get; set; }
     }
 }

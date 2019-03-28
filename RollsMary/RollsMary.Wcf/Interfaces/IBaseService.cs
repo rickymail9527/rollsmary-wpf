@@ -86,7 +86,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetIVRAuthPerson")]
-        GetIVRAuthPersonRp GetIVRAuthPerson(GetByAgentCodeIn_Base pRt);
+        GetIVRAuthPersonRp GetIVRAuthPerson(GetIVRAuthPersonRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -307,35 +307,35 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCustomerList_ByAgentCodeIn")]
         GetAgentCustomerList_ByAgentCodeInRp GetAgentCustomerList_ByAgentCodeIn(GetByAgentCodeIn_Base pRt);
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentRollRank")]
-        GetAgentRollRankRp GetAgentRollRank(GetAgentRollRankRt pRt);
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/GetAgentRollRank")]
+        //GetAgentRollRankRp GetAgentRollRank(GetAgentRollRankRt pRt);
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentIOU")]
-        GetAgentIOURp GetAgentIOU(GetAgentIOURt pRt);
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/GetAgentIOU")]
+        //GetAgentIOURp GetAgentIOU(GetAgentIOURt pRt);
 
         //[OperationInspectorBehavior]
         //[OperationContract]
         //[WebInvoke(Method = "POST", UriTemplate = "/GetAgentCredit")]
         //GetAgentCreditRp GetAgentCredit(GetAgentCreditRt pRt);
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentRollingFlow")]
-        GetAgentRollingFlowRp GetAgentRollingFlow(GetAgentRollingFlowRt pRt);
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/GetAgentRollingFlow")]
+        //GetAgentRollingFlowRp GetAgentRollingFlow(GetAgentRollingFlowRt pRt);
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentTypeCRMDash")]
-        GetAgentTypeCRMDashRp GetAgentTypeCRMDash(GetAgentTypeCRMDashRt pRt);
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/GetAgentTypeCRMDash")]
+        //GetAgentTypeCRMDashRp GetAgentTypeCRMDash(GetAgentTypeCRMDashRt pRt);
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCustWLSettleInstant")]
-        GetAgentCustWLSettleInstantRp GetAgentCustWLSettleInstant(GetAgentCustWLSettleInstantRt pRt);
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/GetAgentCustWLSettleInstant")]
+        //GetAgentCustWLSettleInstantRp GetAgentCustWLSettleInstant(GetAgentCustWLSettleInstantRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -844,5 +844,22 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetApiGoogleTranslate")]
         SetApiGoogleTranslateRp SetApiGoogleTranslate(SetApiGoogleTranslateRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPreviewPrintOutInfo")]
+        GetPreviewPrintOutInfoRp GetPreviewPrintOutInfo(GetPreviewPrintOutInfoRt rt);
+
+        #region "SUNERP"
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByCategoryDocType")]
+        GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentProfileOthers_ByAgentCodeIn")]
+        GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt);
+        #endregion
     }
 }

@@ -53,6 +53,10 @@ namespace RollsMary.Rolling.Model {
         public long? wPropsChipRowID { get; set; }
 
         public string wCardCode { get; set; }
+
+        //2019-02-19 OP#25666 Feature [SCM] 因聯盟E城後晨麗只有一隻籌碼(E城碼)玩好E投及電投所以要在道具碼管理中加入(遊戲類)方便分開2個不同的遊戲 ePropsChipTran add wEPlayType
+        //要Call阿fung的API， 傳過去
+        public string wEPlayType { get; set; }
     }
 }
 

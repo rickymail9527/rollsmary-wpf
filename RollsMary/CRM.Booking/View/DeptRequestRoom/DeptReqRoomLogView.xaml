@@ -280,10 +280,10 @@
                                         Content="{x:Static lang:Lang.txtRoomTypeTitle}" />
                                 </GridViewColumn>
                                 <GridViewColumn>
-                                    <GridViewColumnHeader Content="{x:Static lang:Lang.txtTotalRoomAmtTitle}" />
+                                    <GridViewColumnHeader Content="{x:Static lang:Lang.txtTotalRoomTitle}" />
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock TextAlignment="Center" Text="{Binding wRoomCount, Mode=OneWay}" />
+                                            <TextBlock TextAlignment="Center" Text="{Binding wRoomQty, Mode=OneWay}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -367,7 +367,7 @@
                                         HorizontalContentAlignment="Left"
                                         SortBehavior.SortMethod="Manual"
                                         SortBehavior.SortCommand="{Binding Value.ReqRoomFollowSortCommand, Source={StaticResource DataContextProxy}}"
-                                        Content="{x:Static lang:Lang.txtFollowByTitle}" />
+                                        Content="{x:Static lang:Lang.txtFollowStaffTitle}" />
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <DockPanel>

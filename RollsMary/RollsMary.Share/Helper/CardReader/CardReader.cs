@@ -1,6 +1,4 @@
-﻿using Microsoft.Win32;
-using RollsMary.Share.Global.Constants;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -24,6 +22,10 @@ namespace RollsMary.Share.Helpers.CardReader {
         public static string[] CardReaderNameList = null;
         public static string CardReaderName = "";
         public static string StaffCardReaderName = "";
+
+        public string GetCardReaderName {
+            get { return CardReaderName; }
+        }
 
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
         internal struct SCARD_READERSTATE {
@@ -226,8 +228,7 @@ namespace RollsMary.Share.Helpers.CardReader {
                 __lResult = SCardEstablishContext((UInt32)SCARD_SCOPE_USER, 0, 0, ref __hContext);
                 if (__lResult != SCARD_S_SUCCESS) {
                     _functionReturnValue = false;
-                }
-                else {
+                } else {
                     __nReaderCount = 255;
 
                     __lResult = SCardListReaders(__hContext, __mszGroups, __mszReaders, ref __nReaderCount);
@@ -253,8 +254,7 @@ namespace RollsMary.Share.Helpers.CardReader {
                             StaffCardReaderName = _zTmp;
 
                         __sDeviceNo = pDeviceNo;
-                    }
-                    else {
+                    } else {
                         _functionReturnValue = false;
                     }
 
@@ -263,8 +263,7 @@ namespace RollsMary.Share.Helpers.CardReader {
                 }
 
                 return _functionReturnValue;
-            }
-            catch (Exception) {
+            } catch (Exception) {
                 return false;
             }
         }
@@ -285,8 +284,7 @@ namespace RollsMary.Share.Helpers.CardReader {
 
             if (__lResult != SCARD_S_SUCCESS) {
                 functionReturnValue = "";
-            }
-            else {
+            } else {
                 zTmp = DecimalToString(__byReadBuffer, leng, true);
                 if (zTmp.IndexOf("9000") >= 0) {
                     functionReturnValue = zTmp.Replace("9000", "");
@@ -309,8 +307,7 @@ namespace RollsMary.Share.Helpers.CardReader {
 
                 if (__lResult != SCARD_S_SUCCESS) {
                     functionReturnValue = "";
-                }
-                else {
+                } else {
                     zTmp = DecimalToString(__byReadBuffer, leng, true);
                     if (zTmp.IndexOf("9000") >= 0) {
                         functionReturnValue = zTmp.Replace("9000", "");
@@ -531,8 +528,7 @@ namespace RollsMary.Share.Helpers.CardReader {
                 if (_functionReturnValue != "") {
                     _functionReturnValue += "[CARD]" + SendReadData(sDEFAULT_KEY, "A", CardReader.ENUM_CODE_TYPE.CARD_ACTION_CODE, ref pErrMsg).Replace("~", "");
                 }
-            }
-            else {
+            } else {
                 _functionReturnValue = SendReadData(sDEFAULT_KEY, "A", pCodeType, ref pErrMsg).Replace("~", "");
             }
 
@@ -597,8 +593,7 @@ namespace RollsMary.Share.Helpers.CardReader {
                                 }
                             }
                         }
-                    }
-                    else {
+                    } else {
                         pErrMsg = _zRtn;
                     }
                 }
@@ -685,8 +680,7 @@ namespace RollsMary.Share.Helpers.CardReader {
                             }
                         }
                     }
-                }
-                else {
+                } else {
                     pErrMsg = _zRtn;
                 }
             }
@@ -765,8 +759,7 @@ namespace RollsMary.Share.Helpers.CardReader {
                                 }
                             }
                         }
-                    }
-                    else {
+                    } else {
                         pErrMsg = _zRtn;
                     }
                 }
@@ -854,8 +847,7 @@ namespace RollsMary.Share.Helpers.CardReader {
                                 }
                             }
                         }
-                    }
-                    else {
+                    } else {
                         pErrMsg = _zRtn;
                     }
                 }
@@ -980,12 +972,10 @@ namespace RollsMary.Share.Helpers.CardReader {
                     if (__lResult == SCARD_S_SUCCESS) {
                         StaffCardReaderName = _cardReaderName;
                         break;
-                    }
-                    else {
+                    } else {
                         CardReaderName = _cardReaderName;
                     }
-                }
-                else {
+                } else {
                     //card reader no found
                 }
             }
@@ -1024,8 +1014,7 @@ namespace RollsMary.Share.Helpers.CardReader {
                     __sDeviceNo = "0";
 
                     return true;
-                }
-                else if (__nReaderCount > 1) {
+                } else if (__nReaderCount > 1) {
                     bool _isStaffCardReaderSet = false;
                     foreach (string _name in CardReaderNameList.ToList()) {
                         string _errMsg = "";
@@ -1054,15 +1043,12 @@ namespace RollsMary.Share.Helpers.CardReader {
                         pAgentCardRederName = CardReaderName;
                         __sDeviceNo = "0";
                         return true;
-                    }
-                    else
+                    } else
                         return false;
-                }
-                else {
+                } else {
                     return false;
                 }
-            }
-            catch (Exception) {
+            } catch (Exception) {
                 return false;
             }
         }
@@ -1089,8 +1075,7 @@ namespace RollsMary.Share.Helpers.CardReader {
 
                     __nReaderCount = Convert.ToUInt32(CardReaderNameList.Count());
                 }
-            }
-            catch (Exception) {
+            } catch (Exception) {
                 return _cardList;
             }
 
@@ -1128,8 +1113,7 @@ namespace RollsMary.Share.Helpers.CardReader {
                 if (__sDeviceNo == "1") {
                     __lMode = SCARD_SHARE_DIRECT;
                     __lResult = SCardConnect(__hContext, _readerName, __lMode, 0, ref __hCard, ref _lActiveProtocol);
-                }
-                else {
+                } else {
                     __lMode = SCARD_SHARE_SHARED;
                     __lResult = SCardConnect(__hContext, _readerName, __lMode, __lProtocol, ref __hCard, ref _lActiveProtocol);
                 }
@@ -1142,8 +1126,7 @@ namespace RollsMary.Share.Helpers.CardReader {
 
                 if (__lResult != SCARD_S_SUCCESS) {
                     __connActive = false;
-                }
-                else {
+                } else {
                     __connActive = true;
 
                     if (pIsOnChangeOnly) {
@@ -1155,8 +1138,7 @@ namespace RollsMary.Share.Helpers.CardReader {
                         }
                     }
                 }
-            }
-            else {
+            } else {
                 __connActive = false;
             }
 
@@ -1180,8 +1162,7 @@ namespace RollsMary.Share.Helpers.CardReader {
 
             if (__lResult != SCARD_S_SUCCESS) {
                 _functionReturnValue = "";
-            }
-            else {
+            } else {
                 _zTmp = DecimalToString(__byReadBuffer, _leng, true);
                 if (_zTmp.IndexOf("9000") >= 0) {
                     _functionReturnValue = _zTmp.Replace("9000", "");
@@ -1257,8 +1238,7 @@ namespace RollsMary.Share.Helpers.CardReader {
 
             if (int.TryParse(pNum, out _num)) {
                 pNum = Convert.ToDouble(pNum).ToString().TrimEnd().TrimStart();
-            }
-            else {
+            } else {
                 pNum = pNum.TrimEnd().TrimStart();
             }
 
@@ -1323,8 +1303,7 @@ namespace RollsMary.Share.Helpers.CardReader {
 
             if (Double.TryParse(pNum is string ? pNum.ToString() : "", out _myNum)) {
                 pNum = (Double.Parse(pNum.ToString(), System.Globalization.NumberStyles.Any)).ToString().TrimEnd().TrimStart();
-            }
-            else {
+            } else {
                 pNum = pNum.ToString().TrimEnd().TrimStart();
             }
             return pNum.ToString().PadLeft(pLength, '0');

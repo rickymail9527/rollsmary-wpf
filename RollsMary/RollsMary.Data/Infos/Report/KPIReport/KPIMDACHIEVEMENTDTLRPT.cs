@@ -59,6 +59,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["I" + _rowNumStr].Value = item.wSourceTypeStr;
                     _ws.Cells["J" + _rowNumStr].Value = FormatAmount(item.wRollAmtHKD);
                     _ws.Cells["K" + _rowNumStr].Value = item.wRollComm;
+                    _ws.Cells["L" + _rowNumStr].Value = item.wIsMiss;
 
                     _rowNum++;
                     _rowNumStr = _rowNum.ToString();

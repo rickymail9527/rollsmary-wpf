@@ -47,9 +47,26 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_org.Add(new Tuple<string, string, string, string>("camb01", "HKDCNYT", "A", ""));
             __lst_org.Add(new Tuple<string, string, string, string>("camb01", "HKDCNYT", "B", ""));
 
+
             //2018-08-13 OP#20985 好E投櫃數表
             __lst_org.Add(new Tuple<string, string, string, string>("philip02", "EB", "EAB", "30,34,43"));
 
+            //Poker
+            __lst_org.Add(new Tuple<string, string, string, string>("mac01", "POKER", "A", "10,90"));
+
+            if (Share.Global.SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
+                //2019-01-13 SCM V3 電投碼
+                __lst_org.Add(new Tuple<string, string, string, string>("philip02", "TB", "EAB", "30,36,43"));
+                __lst_org.Add(new Tuple<string, string, string, string>("philip02", "EC", "EAB", "33"));
+                __lst_org.Add(new Tuple<string, string, string, string>("viet01", "TB", "EAB", "51"));
+                __lst_org.Add(new Tuple<string, string, string, string>("camb01", "TB", "EAB", "52"));
+                //2019-02-21   E城碼，新好E投碼
+                //2019-03-17 新好E投碼只有30,34,43
+                __lst_org.Add(new Tuple<string, string, string, string>("philip02", "EC", "EAB", "34"));
+                __lst_org.Add(new Tuple<string, string, string, string>("philip02", "NEB", "EAB", "30,43"));
+
+
+            }
         }
 
         public static List<Option> Options {
@@ -93,7 +110,7 @@ namespace RollsMary.Share.Global.OptionLst {
             get {
                 List<Option> __lst = new List<Option>();
 
-                foreach (var item in __lst_org.Where(q => q.Item3 == "EAB" //&& q.Item1 == LoginInfo.wCompLocationGrp 
+                foreach (var item in __lst_org.Where(q => (q.Item3 == "EAB" || q.Item3 == "TAB")  //&& q.Item1 == LoginInfo.wCompLocationGrp 
                 && (q.Item4.Contains(LoginInfo.wCompNo.ToString()) || string.IsNullOrEmpty(q.Item4)))) {
                     __lst.Add(new Option() { Key = item.Item2, Title = Utils.GetLangByKey(string.Concat("type_CounterChipCode_", item.Item2)) });
                 }

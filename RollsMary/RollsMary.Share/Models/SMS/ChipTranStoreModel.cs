@@ -247,5 +247,7 @@ namespace RollsMary.Share.Models.SMS {
         public decimal wCustCommission { get; set; }
 
         public decimal? wRatio { get; set; }
+
+        public decimal wCashAmount { get; set; }
     }
 }

@@ -4239,7 +4239,7 @@ MGM33: {7}萬
     <value>什支表</value>
   </data>
   <data name="msgAskConfirmInterestSMS" xml:space="preserve">
-    <value>確認發送此月份存碼回贈訊息嗎？</value>
+    <value>確認發送此月份回贈訊息嗎？</value>
   </data>
   <data name="aBalanceSheet" xml:space="preserve">
     <value>資產負債表</value>
@@ -4464,7 +4464,7 @@ MGM33: {7}萬
     <value>M息類型</value>
   </data>
   <data name="txtMonthlyInt" xml:space="preserve">
-    <value>存碼回贈</value>
+    <value>回贈</value>
   </data>
   <data name="IOUBonusStatusP" xml:space="preserve">
     <value>待處理</value>
@@ -5046,7 +5046,7 @@ MGM33: {7}萬
     <value>即出消費咭戶口</value>
   </data>
   <data name="msgErrInterestMonthNotCompleted" xml:space="preserve">
-    <value>存碼回贈月份不能為未結束之月份</value>
+    <value>回贈月份不能為未結束之月份</value>
   </data>
   <data name="msgNotAllowToUseThisFunction" xml:space="preserve">
     <value>此場不能用有關能力</value>
