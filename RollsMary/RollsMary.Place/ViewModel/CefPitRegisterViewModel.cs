@@ -5,6 +5,7 @@ using RollsMary.Place.Helper;
 using RollsMary.Place.Service;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
 using System;
 using System.Linq;
 using System.Windows;
@@ -23,6 +24,8 @@ namespace RollsMary.Place.ViewModel {
 
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.CEFSHARP;
+            ModuleTitle = Lang.typeCefPitRegister_Core;
+            TitleName = Lang.typeCefPitRegister_Core;
             //this.PropertyChanged += VMPropertyChanged;
             base.Set_ViewModel();
         }
