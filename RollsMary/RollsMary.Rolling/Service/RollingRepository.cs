@@ -1305,6 +1305,18 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        public async Task<GetRollingCentrePreCheckOutRp> GetRollingCentrePreCheckOutAsync(GetRollingCentrePreCheckOutRt pRt) {
+            GetRollingCentrePreCheckOutRp _rtn = new GetRollingCentrePreCheckOutRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollingCentrePreCheckOutAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetRollTranDtl_ByGuidRp> GetRollTranDtl_ByGuidAsync(GetRollTranDtl_ByGuidRt pRt) {
             GetRollTranDtl_ByGuidRp _rtn = new GetRollTranDtl_ByGuidRp();
             using (var _client = CreateClient()) {

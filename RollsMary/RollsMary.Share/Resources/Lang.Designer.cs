@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -70620,11 +70620,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 離場交易.
+        ///   Looks up a localized string similar to 交易.
         /// </summary>
         public static string typePOPROLLINGEXCHANGE_Core {
             get {
                 return ResourceManager.GetString("typePOPROLLINGEXCHANGE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 交易授權.
+        /// </summary>
+        public static string typePOPROLLINGEXCHANGEDTL_Core {
+            get {
+                return ResourceManager.GetString("typePOPROLLINGEXCHANGEDTL_Core", resourceCulture);
             }
         }
         
@@ -86944,6 +86953,15 @@ namespace RollsMary.Share.Resources {
         public static string wPreferenceType {
             get {
                 return ResourceManager.GetString("wPreferenceType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 前離枱數(萬).
+        /// </summary>
+        public static string wPreTableCheckOutAmt {
+            get {
+                return ResourceManager.GetString("wPreTableCheckOutAmt", resourceCulture);
             }
         }
         

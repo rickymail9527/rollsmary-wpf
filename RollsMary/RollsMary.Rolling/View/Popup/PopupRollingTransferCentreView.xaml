@@ -257,7 +257,7 @@
                         <b:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.wComp}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wCounter}" Header="{x:Static lang:Lang.wCounter}" />
+                                <!--<GridViewColumn DisplayMemberBinding="{Binding wCounter}" Header="{x:Static lang:Lang.wCounter}" />-->
                                 <GridViewColumn DisplayMemberBinding="{Binding wTransferName}" Header="{x:Static lang:Lang.wTranName}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.wTranType}">
                                     <GridViewColumn.CellTemplate>
@@ -329,6 +329,7 @@
                     </b:ListViewEx>
 
                 </StackPanel>
+
                 <StackPanel
                     Margin="5,5,5,5"
                     HorizontalAlignment="Left"

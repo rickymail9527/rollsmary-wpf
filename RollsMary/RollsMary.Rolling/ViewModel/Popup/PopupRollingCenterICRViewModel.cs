@@ -305,7 +305,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         wCompNo = LoginInfo.wCompNo,
                         wCageCodeIn = LoginInfo.wCageCodeIn,
                         wCounter = LoginInfo.wCounter,
-                        wRollTranNo = ICRRst.wRefNo,
+                        wRollTranNo = ICRRst.wTranNo,
                         wAgentCodeIn = ICRRst.wAgentCodeIn,
                         wUpdBy = base.UpdateUserRid ?? 0,
                         wAuthBy = base.UpdateAuthRid ?? 0,

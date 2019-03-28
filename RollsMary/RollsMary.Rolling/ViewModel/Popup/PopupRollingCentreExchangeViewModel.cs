@@ -55,6 +55,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 case "CHECKOUT":
                     LoadICR(((RollingTranModel)ParamIn).wBatchGuid);
                     Load_IOUOutstandingByAgent(wAgentCodeIn, ((RollingTranModel)ParamIn).bCompNo, LoginInfo.wCompLocationGrp, wCurrCode, ((RollingTranModel)ParamIn).wUsedIOU);
+                    LoadRollingCentreInOut(((RollingTranModel)ParamIn).wBatchGuid, ((RollingTranModel)ParamIn).wTranNo);
+                    LoadRollingCentrePreCheckOut(((RollingTranModel)ParamIn).wBatchGuid, ((RollingTranModel)ParamIn).wTranNo);
                     wHeader = Lang.txtConfirmOutSide;
                     break;
                 case "RTNIOU":
@@ -112,6 +114,16 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                     ShowMessage(DialogType.Caution, Lang.global_msgInfoNotEqualRollSource);
                     return false;
                 }
+            }
+
+            if (wCheckOutCashAmt == null || wCheckOutChipAmt == null) {
+                ShowMessage(DialogType.Caution, Lang.global_msgInputAmountError);
+                return false;
+            }
+
+            if (wCheckOutCashAmt < 0 || wCheckOutChipAmt < 0 || wChipCardAmt < 0 || wDrawCashAmt < 0 ) {
+                ShowMessage(DialogType.Caution, Lang.global_msgInputAmountError);
+                return false;
             }
 
             return base.Before_SaveCommand();
@@ -227,6 +239,19 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
         }
 
+        private decimal? _wPreTableCheckOutAmt = 0;
+        public decimal? wPreTableCheckOutAmt {
+            get { return _wPreTableCheckOutAmt; }
+            set {
+                if (value < 0 || value == null) {
+                    value = 0;
+                }
+                Set(() => wPreTableCheckOutAmt, ref _wPreTableCheckOutAmt, value);
+                SetBalance();
+                RaisePropertyChanged("wWinLoss");
+            }
+        }
+
         private decimal? _wTips = 0;
         public decimal? wTips {
             get { return _wTips; }
@@ -252,7 +277,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         }
 
         public decimal? wWinLoss {
-            get { return wTableCheckOutAmt - wRollingKey + wTips + wCashOut; }
+            get { return wPreTableCheckOutAmt + wTableCheckOutAmt - wRollingKey + wTips + wCashOut; }
             set { }
         }
 
@@ -264,8 +289,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
         }
 
-        private decimal _wCheckOutCashAmt;
-        public decimal wCheckOutCashAmt {
+        private decimal? _wCheckOutCashAmt = null;
+        public decimal? wCheckOutCashAmt {
             get { return _wCheckOutCashAmt; }
             set {
                 Set(() => wCheckOutCashAmt, ref _wCheckOutCashAmt, value);
@@ -274,8 +299,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
         }
 
-        private decimal _wCheckOutChipAmt;
-        public decimal wCheckOutChipAmt {
+        private decimal? _wCheckOutChipAmt = null;
+        public decimal? wCheckOutChipAmt {
             get { return _wCheckOutChipAmt; }
             set {
                 Set(() => wCheckOutChipAmt, ref _wCheckOutChipAmt, value);
@@ -454,12 +479,13 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         wUpdBy = base.UpdateUserRid ?? 0,
                         wAuthBy = 0,
                         wOutDateTime = DateTime.UtcNow.AddHours(8),
+                        wPreTableCheckOutAmt = wPreTableCheckOutAmt ?? 0,
                         wTableCheckOutAmt = GetTableCheckOutAmt(),
                         wTips = wTips??0,
-                        wCashOut = wCashOut??0,
-                        wWinLoss = wWinLoss??0,
-                        wChip = wCheckOutChipAmt,
-                        wCashChip = wCheckOutCashAmt,
+                        wCashOut = wCashOut ?? 0,
+                        wWinLoss = wWinLoss ?? 0,
+                        wChip = wCheckOutChipAmt ?? 0,
+                        wCashChip = wCheckOutCashAmt ?? 0,
                         wCurrCode = wCurrCode,
                         wRtnType = GetRtnType()
                     }
@@ -670,6 +696,41 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         }
 
+        private async void LoadRollingCentreInOut(string pBatchGuid, string pTranNo) {
+
+            try {
+                GetRollingCentreInOutRp _u = await _repository.GetRollingCentreInOutAsync(new GetRollingCentreInOutRt() { pBatchGuid = pBatchGuid, pTranNo = pTranNo });
+
+                if (_u.wRecordCount > 0) {
+                    wTips = _u.wLst.Where(q => q.wInOutType == "TIPS").Sum(s => s.wAmount);
+                    wCashOut = _u.wLst.Where(q => q.wInOutType == "CASH").Sum(s => s.wAmount);
+                } else {
+                    wTips = 0;
+                    wCashOut = 0;
+                }
+
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, ex.Message);
+            } 
+        }
+
+        private async void LoadRollingCentrePreCheckOut(string pBatchGuid, string pTranNo) {
+
+            try {
+                GetRollingCentrePreCheckOutRp _u = await _repository.GetRollingCentrePreCheckOutAsync(new GetRollingCentrePreCheckOutRt() { pBatchGuid = pBatchGuid, pTranNo = pTranNo });
+
+                if (_u.wRecordCount > 0) {
+                    wPreTableCheckOutAmt = _u.wLst.Select(s => s.wAmount).FirstOrDefault();
+                } else {
+                    wPreTableCheckOutAmt = 0;
+                }
+
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, ex.Message);
+            }
+        }
+
+
         private void Repayment_Full_Data_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e) {
             if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Remove) {
                 foreach (GetIOUOutstandingByAgentResult item in e.OldItems) {
@@ -748,7 +809,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                     _rtniou = _rtniou + OtherIOULst.Sum(s => s.wInputIOURtnAmt + s.wInputPenaltyRtnAmt);
                     return _rtniou ?? 0;
                 case "RTNCHIP":
-                    return wCheckOutCashAmt + wCheckOutChipAmt;
+                    return (wCheckOutCashAmt ?? 0) + (wCheckOutChipAmt ?? 0);
                 default:
                     return 0;
             }

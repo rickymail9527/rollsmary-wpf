@@ -1,5 +1,6 @@
 ﻿
 using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.BaseService;
 using RollsMary.Rolling.RollingService;
 using RollsMary.Rolling.Service;
 using RollsMary.Share.Global;
@@ -7,7 +8,10 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
+using System.Windows;
+using System.Xml.Linq;
 
 namespace RollsMary.Rolling.ViewModel.Popup {
     public class PopupRollingCentreExchangeDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -25,15 +29,43 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             base.Set_ViewModel();
         }
 
+       
         public override void Preload() {
 
             if (ParamIn.bType == "CHECKOUT") {
                 SetRollingCentreExchangeRp _u = __repository.SetRollingCentreExchange((SetRollingCentreExchangeRt)ParamIn.bRt);
 
                 if (_u.ErrCode == 0) {
+
                     CanDel = false;
                     CanExchange = true;
-                    RollingCentreCheckOutData = new ObservableCollection<SetRollingCentreExchangeResult>(_u.wLst);
+
+                    if (_u.wLst.Any(q => q.wTranType == "RR")) {
+
+                        string xmlstr = _u.wLst.Where(q => q.wTranType == "RR").Select(s => s.wRemark).FirstOrDefault();
+
+                        if (!string.IsNullOrEmpty(xmlstr)) {
+
+                            var xml = XDocument.Parse(xmlstr);
+                            SetTransferCentreResult _r = new SetTransferCentreResult();
+
+
+                            foreach (var item in xml.Descendants("Record").FirstOrDefault().Attributes()) {
+
+                                var property = TypeDescriptor.GetProperties(_r)[item.Name.LocalName.ToString()];
+                                var convertedValue = property.Converter.ConvertFrom(item.Value);
+                                property.SetValue(_r, convertedValue);
+
+                            }
+
+                            KeyRollingTransferResult = new ObservableCollection<SetTransferCentreResult>() { _r };
+                            wTranAgentCode_Display = KeyRollingTransferResult.FirstOrDefault().wTranAgentCode_Display;
+                            wCName = KeyRollingTransferResult.FirstOrDefault().wCName;
+                            ShowRollingList = Visibility.Visible;
+                        }
+                    }
+
+                    RollingCentreCheckOutData = new ObservableCollection<SetRollingCentreExchangeResult>(_u.wLst.Where(q => q.wTranType != "RR"));
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + _u.msg);
@@ -66,7 +98,6 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
         }
 
-
         protected RelayCommand __SubmitCommand;
         public RelayCommand SubmitCommand {
             get {
@@ -91,6 +122,15 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         #region Data Binding
 
+        private Visibility __showRollingList = Visibility.Collapsed;
+        public Visibility ShowRollingList { get { return __showRollingList; } set { Set(() => ShowRollingList, ref __showRollingList, value); } }
+
+        private string __wTranAgentCode_Display;
+        public string wTranAgentCode_Display { get { return __wTranAgentCode_Display; } set { Set(() => wTranAgentCode_Display, ref __wTranAgentCode_Display, value); } }
+
+        private string __wCName;
+        public string wCName { get { return __wCName; } set { Set(() => wCName, ref __wCName, value); } }
+
         private bool __VisCheckOut = true;
         public bool VisCheckOut { get { return ParamIn == null ? false : ParamIn.bType == "CHECKOUT"; } }
 
@@ -108,6 +148,12 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         private ObservableCollection<GetRollingCentreExchangeLogResult> __RollingCentreExchangeLogData = new ObservableCollection<GetRollingCentreExchangeLogResult>();
         public ObservableCollection<GetRollingCentreExchangeLogResult> RollingCentreExchangeLogData { get { return __RollingCentreExchangeLogData; } set { Set(() => RollingCentreExchangeLogData, ref __RollingCentreExchangeLogData, value); } }
 
+        private ObservableCollection<SetTransferCentreResult> _KeyRollingTransferResult;
+        public ObservableCollection<SetTransferCentreResult> KeyRollingTransferResult {
+            get { return _KeyRollingTransferResult == null ? _KeyRollingTransferResult : new ObservableCollection<SetTransferCentreResult>(_KeyRollingTransferResult.Where(q => q.wTransferTranType != "CHECK").ToList()); }
+            set { Set(() => KeyRollingTransferResult, ref _KeyRollingTransferResult, value); }
+        }
+
 
         private string __wRollBackRemark = "";
         public string wRollBackRemark { get { return __wRollBackRemark; } set { Set(() => wRollBackRemark, ref __wRollBackRemark, value); } }
@@ -121,7 +167,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         private void Check_Exchange() {
             //((SetBPlayExchangeRt)ParamIn.bRt).pRunInsert = 'Y';
-            Check_ActionCodeProcess("UPDATE", ParamIn, ViewModelCode.POPROLLINGEXCHANGE);
+            Check_ActionCodeProcess("UPDATE", ParamIn, ViewModelCode.POPROLLINGEXCHANGEDTL);
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
