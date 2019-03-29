@@ -57,8 +57,13 @@
                         </TextBox.Text>
                     </TextBox>
 
-                </StackPanel>
+                    <TextBlock
+                        Margin="30,0,0,0"
+                        Style="{StaticResource TextStyle_Data}"
+                        Text="{x:Static lang:Lang.txtCustCName}" />
+                    <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" />
 
+                </StackPanel>
                 <CheckBox
                     Margin="30,0,0,0"
                     VerticalAlignment="Center"

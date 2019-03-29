@@ -28,7 +28,13 @@ namespace RollsMary.Share.Models {
         public string wRefNo { get; set; }
 
         public char wSuspend { get; set; }
+
         public string wRemark { get; set; }
+
+        public string wDepositor { get; set; }
+
+        public long wCustomerRid { get; set; }
+
 
 
     }

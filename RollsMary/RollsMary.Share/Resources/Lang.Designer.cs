@@ -22735,6 +22735,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 可轉碼數(萬).
+        /// </summary>
+        public static string txtCanRollingAmt10K {
+            get {
+                return ResourceManager.GetString("txtCanRollingAmt10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 可動用銀頭.
         /// </summary>
         public static string txtCanUsedCompCapital {
@@ -29682,6 +29691,15 @@ namespace RollsMary.Share.Resources {
         public static string txtDrag {
             get {
                 return ResourceManager.GetString("txtDrag", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 提單金額(萬).
+        /// </summary>
+        public static string txtDrawChipIAmt10K {
+            get {
+                return ResourceManager.GetString("txtDrawChipIAmt10K", resourceCulture);
             }
         }
         

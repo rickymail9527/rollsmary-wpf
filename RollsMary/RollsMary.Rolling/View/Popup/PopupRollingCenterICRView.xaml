@@ -21,66 +21,136 @@
             <converter:AmountConvertor x:Key="AmountConvertor" />
         </ResourceDictionary>
     </local:BaseCore.Resources>
-    <AdornerDecorator Margin="0,0,0,30">
+    <AdornerDecorator Margin="0,0,0,0">
         <StackPanel b:AdornerBehaviour.Control="{StaticResource UcBusy}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
             <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.type_ICR}" />
-            <StackPanel Margin="0,5" Orientation="Horizontal">
-                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtRefNo}" />
 
-                <TextBox
-                    IsReadOnly="True"
-                    Style="{StaticResource TextBoxStyle}"
-                    Text="{Binding wRefNo, Mode=TwoWay}" />
-
-                <TextBlock
-                    Margin="30,0,0,0"
-                    Style="{StaticResource LabelStyle}"
-                    Text="{x:Static lang:Lang.txtAgentCName}" />
-
-                <TextBox
-                    IsReadOnly="True"
-                    Style="{StaticResource TextBoxStyle}"
-                    Text="{Binding wAgentCName, Mode=TwoWay}" />
-
-                <TextBlock
-                    Margin="30,0,0,0"
-                    Style="{StaticResource LabelStyle}"
-                    Text="{x:Static lang:Lang.wCurrCode}" />
-
-                <TextBox
-                    IsReadOnly="True"
-                    Style="{StaticResource TextBoxStyle}"
-                    Text="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300" />
+                    <ColumnDefinition Width="300" />
+                    <ColumnDefinition Width="300" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
 
 
+                <StackPanel
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtRefNo}" />
 
-                <TextBlock
-                    Margin="10,0,0,0"
-                    Style="{StaticResource LabelStyle}"
-                    Text="{x:Static lang:Lang.global_txtAmount10k}" />
-                <b:TextBoxEx
-                    MinWidth="100"
-                    IsEnabled="False"
-                    PreviewTextInput="NumberValidationTextBox"
-                    Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                    <TextBox
+                        IsReadOnly="True"
+                        Style="{StaticResource TextBoxStyle}"
+                        Text="{Binding wRefNo, Mode=TwoWay}" />
+                </StackPanel>
 
-                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTelbCreditAvaliable}" />
-                <b:TextBoxEx
-                    MinWidth="100"
-                    IsEnabled="False"
-                    Text="{Binding wBalance, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                <StackPanel
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtAgentCName}" />
 
-            </StackPanel>
+                    <TextBox
+                        IsReadOnly="True"
+                        Style="{StaticResource TextBoxStyle}"
+                        Text="{Binding wAgentCName, Mode=TwoWay}" />
+                </StackPanel>
 
-            <StackPanel Margin="0,5" Orientation="Horizontal">
-                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />
+                <StackPanel
+                    Grid.Row="0"
+                    Grid.Column="2"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtCustCName}" />
+                    <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" />
+                </StackPanel>
 
-                <TextBox
-                    MinWidth="400"
-                    Style="{StaticResource TextBoxStyle}"
-                    Text="{Binding wRemark}" />
+                <StackPanel
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Margin="0,5"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCurrCode}" />
 
-            </StackPanel>
+                    <TextBox
+                        IsReadOnly="True"
+                        Style="{StaticResource TextBoxStyle}"
+                        Text="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtAmount10k}" />
+                    <b:TextBoxEx
+                        MinWidth="100"
+                        IsEnabled="False"
+                        PreviewTextInput="NumberValidationTextBox"
+                        Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Row="1"
+                    Grid.Column="2"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtDrawChipIAmt10K}" />
+                    <b:TextBoxEx
+                        MinWidth="100"
+                        PreviewTextInput="NumberValidationTextBox"
+                        Text="{Binding wDrawAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Margin="0,5"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCanRollingAmt10K}" />
+                    <b:TextBoxEx
+                        MinWidth="100"
+                        IsEnabled="False"
+                        Text="{Binding wTTLRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtOutstandAmt}" />
+                    <b:TextBoxEx
+                        MinWidth="100"
+                        IsEnabled="False"
+                        Text="{Binding wRollBalance, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Row="3"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="3"
+                    Margin="0,5"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />
+
+                    <TextBox
+                        MinWidth="400"
+                        Style="{StaticResource TextBoxStyle}"
+                        Text="{Binding wRemark}" />
+
+                </StackPanel>
+
+
+
+            </Grid>
+
+
 
             <StackPanel Margin="0,0,0,10">
                 <Border Style="{StaticResource BorderStyle_Header}">

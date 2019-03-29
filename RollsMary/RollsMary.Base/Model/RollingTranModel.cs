@@ -30,6 +30,8 @@ namespace RollsMary.Base.Model {
 
         public string wCurrCode { get; set; }
 
+        public string wChipCode { get; set; }
+
         public string wCName { get; set; }
 
 

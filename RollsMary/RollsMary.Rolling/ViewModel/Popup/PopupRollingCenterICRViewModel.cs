@@ -1,5 +1,6 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Rolling.RollingService;
 using RollsMary.Rolling.Service;
 using RollsMary.Share;
@@ -17,6 +18,10 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
+
+            if (UcCustomerVM != null) {
+                UcCustomerVM.Cleanup();
+            }
 
             base.Cleanup();
 
@@ -39,29 +44,34 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         public override void Preload() {
 
 
-            if (ParamIn is RollingTranModel) {
+            if (((ModelBase)ParamIn).bData == null) {
 
                 LoadICR(((RollingTranModel)ParamIn).wBatchGuid, ((RollingTranModel)ParamIn).bRefNo, "ROLLING");
                 LoadRollingCard(((RollingTranModel)ParamIn).wBatchGuid);
                 wCardCode = ((RollingTranModel)ParamIn).wCardCode;
+                wChipCode = ((RollingTranModel)ParamIn).wChipCode;
             } else {
 
-                //LoadICR(((RollingTranModel)ParamIn).wBatchGuid, ((RollingTranModel)ParamIn).bRefNo, "ICR");
                 GetRollingCenterSourceHistoryICR_RollingCardResult _rst = (GetRollingCenterSourceHistoryICR_RollingCardResult)((ModelBase)ParamIn).bData;
+             
+
                 wRefNo = _rst.wICRRefNo;
                 wAgentCName = _rst.wAgentCode_Display;
                 wAmount = _rst.wICRAmount;
-                wBalance = _rst.wICRAmount;
                 wCardCode = _rst.wCardCode;
                 wCurrCode = _rst.wCurrCode;
-                wRolling = 0;
-                LoadRollingCard(_rst.wBatchGuid);
+                wChipCode = ((RollingTranModel)ParamIn).wChipCode;
 
+                wDrawAmount = _rst.wICRAmount;
+
+
+                LoadRollingCard(_rst.wBatchGuid);
+                
                 ICRRst = _rst;
 
             }
 
-
+            UcCustomerVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
 
             base.Preload();
         }
@@ -73,17 +83,29 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 return false;
             }
 
-
-            if (GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum() <= 0) {
+            if (wDrawAmount <= 0) {
                 ShowMessage(DialogType.Warning, Lang.txtMsgLessThanZero);
                 return false;
             }
 
-            if (GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum() > wAmount) {
+            if (GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum() > wTTLRolling) {
 
                 ShowMessage(DialogType.Warning, Lang.txtMsgMoreThanICRAmount);
                 return false;
             }
+
+            if (wTTLRolling > 0) {
+                if (GetRollingCenterSourceHistory_RollingCardLst.Where(s => s.wICRAmount < 0).Count() > 0) {
+                    ShowMessage(DialogType.Warning, Lang.txtMsgLessThanZero);
+                    return false;
+                }
+            }
+
+            if (UcCustomerVM == null || string.IsNullOrEmpty(UcCustomerVM.wCustCName)) {
+                ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wBorrower));
+                return false;
+            }
+
 
 
             return base.Before_SaveCommand();
@@ -124,6 +146,16 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         #region Data Binding
 
 
+        private UcCustomerViewModel __ucCustomerVM;
+        public UcCustomerViewModel UcCustomerVM {
+            get {
+                if (__ucCustomerVM == null) {
+                    __ucCustomerVM = new UcCustomerViewModel() { ShowUpload = false, IsPopImage = false, IsDisplayImageRight = false };
+                }
+                return __ucCustomerVM;
+            }
+        }
+
 
         private string _wAgentCName = "";
         public string wAgentCName {
@@ -158,26 +190,43 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
 
         }
-
-        private decimal _wBalance = 0;
-        public decimal wBalance {
+        
+        private decimal _wDrawAmount = 0;
+        public decimal wDrawAmount {
             get {
-                return _wBalance;
+                return _wDrawAmount;
             }
             set {
-                Set(() => wBalance, ref _wBalance, value);
+
+                if (value > wAmount) {
+                    value = wAmount;
+                }
+                Set(() => wDrawAmount, ref _wDrawAmount, value);
+
+                CalTtlRolling(wDrawAmount);
+
             }
 
         }
 
-        private decimal _wRolling = 0;
-        public decimal wRolling {
+        private decimal _wRollBalance = 0;
+        public decimal wRollBalance {
             get {
-                return _wRolling;
+                return _wRollBalance;
             }
             set {
-                Set(() => wRolling, ref _wRolling, value);
-                wBalance = wAmount - wRolling;
+                Set(() => wRollBalance, ref _wRollBalance, value);
+            }
+
+        }
+
+        private decimal _wTTLRolling = 0;
+        public decimal wTTLRolling {
+            get {
+                return _wTTLRolling;
+            }
+            set {
+                Set(() => wTTLRolling, ref _wTTLRolling, value);
             }
 
         }
@@ -195,11 +244,18 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         }
 
         private string __wCurrCode = "";
-
         public string wCurrCode {
             get { return __wCurrCode; }
             set {
                 Set(() => wCurrCode, ref __wCurrCode, value);
+            }
+        }
+
+        private string __wChipCode = "";
+        public string wChipCode {
+            get { return __wChipCode; }
+            set {
+                Set(() => wChipCode, ref __wChipCode, value);
             }
         }
 
@@ -310,11 +366,14 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         wUpdBy = base.UpdateUserRid ?? 0,
                         wAuthBy = base.UpdateAuthRid ?? 0,
                         wCurrCode = ICRRst.wCurrCode,
-                        wChip = (wAmount - wBalance),
+                        wChip = wDrawAmount,
                         wRefNo = ICRRst.wICRRefNo,
                         wCashChip = 0,
                         wSuspend = 'N',
-                        wRemark=wRemark
+                        wRemark=wRemark,
+                        wCustomerRid = UcCustomerVM.wCustomerRID ?? 0,
+                        wDepositor = UcCustomerVM.wCustCName
+
                     }
                 };
 
@@ -415,8 +474,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
                     foreach (var rst in GetRollingCenterSourceHistory_RollingCardLst) {
                         if (wCardCode == rst.wCardCode) {
-                            rst.wICRAmount = wAmount;
-                            wBalance = 0;
+                            rst.wICRAmount = wTTLRolling;
                             break;
                         }
                     }
@@ -451,11 +509,11 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                     wAgentCName = _rst.wAgentCode_Display;
                     wCurrCode = _rst.wCurrCode;
                     wAmount = _rst.wICRAmount;
-                    wBalance = _rst.wICRAmount;
                     wCardCode = _rst.wCardCode;
-                    wRolling = 0;
 
                     ICRRst = _rst;
+
+                    wDrawAmount = _rst.wICRAmount;
 
                 }
 
@@ -538,6 +596,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
             RaisePropertyChanged("GetRollingCenterSourceHistory_RollingCardLst");
 
+            wRollBalance = wTTLRolling - GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum();
+
         }
 
         private void selectedRollCard_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -546,13 +606,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
             switch (e.PropertyName) {
                 case "wICRAmount":
-
-                    //if (wAmount - GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum() < 0) {
-                    //    SelectData.wICRAmount = 0;
-                    //    ShowMessage(DialogType.Warning, Lang.msgNotEnoughBalance);
-                    //} else {
-                    wBalance = wAmount - GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum();
-                    //}
+              
+                    wRollBalance = wTTLRolling - GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum();
 
                     break;
 
@@ -563,6 +618,15 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                     }
                     break;
             }
+        }
+
+        private void CalTtlRolling(decimal pAmount) {
+            decimal _rounding = SysInfo.ChipList.Where(s => s.wCompNo == LoginInfo.wCompNo && s.wChipCode == wChipCode).Select(x => x.wRollingRounding).FirstOrDefault();
+
+            wTTLRolling = _rounding != 0 ? Math.Floor(pAmount / _rounding) * _rounding : pAmount;
+
+            wRollBalance = wTTLRolling - GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum();
+
         }
         #endregion
 

@@ -21,7 +21,7 @@
             <converter:AmountConvertor x:Key="AmountConvertor" />
         </ResourceDictionary>
     </local:BaseCore.Resources>
-    <AdornerDecorator Margin="0,0,0,30">
+    <AdornerDecorator Margin="0,0,0,0">
         <StackPanel b:AdornerBehaviour.Control="{StaticResource UcBusy}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
             <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeChipTran_CHIPI}" />
 
@@ -55,7 +55,11 @@
                     Style="{StaticResource TextBoxStyle}"
                     Text="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
 
-
+                <TextBlock
+                    Margin="30,0,0,0"
+                    Style="{StaticResource TextStyle_Data}"
+                    Text="{x:Static lang:Lang.txtCustCName}" />
+                <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" />
 
 
             </StackPanel>

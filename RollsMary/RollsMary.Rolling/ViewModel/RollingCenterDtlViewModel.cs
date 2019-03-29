@@ -69,6 +69,7 @@ namespace RollsMary.Rolling.ViewModel {
         #region getter & setting
         private UcAgentViewModel _UcAgentVM;
         public UcAgentViewModel UcAgentVM {
+
             get {
                 //Load when using control
                 if (_UcAgentVM == null) {
@@ -2807,7 +2808,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
 
             //ROUNDING 不同貨幣需要調整致整數
-            //食數叫順序對扣 I > CI > C > S > MI
+            //食數要順序對扣 I > CI > C > S > MI
             decimal _rounding = SysInfo.ChipList.Where(s => s.wCompNo == LoginInfo.wCompNo && s.wChipCode == wChipCode).Select(x => x.wRollingRounding).FirstOrDefault();
 
             decimal _NewwSourceAmt = _rounding != 0 ? Math.Floor(wRollSourceAmt / _rounding) * _rounding : wRollSourceAmt;
@@ -3227,6 +3228,7 @@ namespace RollsMary.Rolling.ViewModel {
                 GetRollingCenterSourceHistoryModel pRecord = (GetRollingCenterSourceHistoryModel)pObject;
 
                 CreatePopup(typeof(PopupRollingCenterICRView), pRtnToken, new RollingTranModel() {
+                    bAgentCodeIn = pRecord.wAgentCodeIn,
                     wBatchGuid = curBatchGuid,
                     wGuid = pRecord.wGuid,
                     wAgentCodeIn = pRecord.wAgentCodeIn,
@@ -3240,16 +3242,18 @@ namespace RollsMary.Rolling.ViewModel {
                     wCName = pRecord.wAgentCName,
                     wRateType = Convert.ToChar(RateType),
                     wCardCode = pRecord.wCardCode,
-                    wShowType = pRecord.wType
+                    wShowType = pRecord.wType,
+                    wChipCode = wChipCode
+                    
 
                 }, true);
             } else {
 
                 GetRollingCenterSourceHistoryICR_RollingCardResult pRecord = (GetRollingCenterSourceHistoryICR_RollingCardResult)pObject;
-                CreatePopup(typeof(PopupRollingCenterICRView), pRtnToken, new ModelBase() {
+                CreatePopup(typeof(PopupRollingCenterICRView), pRtnToken, new RollingTranModel() {
+                    bAgentCodeIn = pRecord.wAgentCodeIn,
                     bData = pRecord,
-
-
+                    wChipCode = wChipCode
                 }, true);
             }
         }

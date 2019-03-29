@@ -31091,4 +31091,10 @@
   <data name="txtInsuranceSeq" xml:space="preserve">
     <value>次序</value>
   </data>
+  <data name="txtDrawChipIAmt10K" xml:space="preserve">
+    <value>提單金額(萬)</value>
+  </data>
+  <data name="txtCanRollingAmt10K" xml:space="preserve">
+    <value>可轉碼數(萬)</value>
+  </data>
 </root>

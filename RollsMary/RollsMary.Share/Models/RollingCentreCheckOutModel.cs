@@ -35,6 +35,10 @@ namespace RollsMary.Share.Models {
 
         public decimal wCashChip { get; set; }
 
+        public string wDepositor { get; set; }
+
+        public long wCustomerRid { get; set; }
+
         /// <summary>
         /// --RTN_ALL = 還原全部  
         /// --RTN_LOCATION = 還原地區  
@@ -43,6 +47,8 @@ namespace RollsMary.Share.Models {
         /// --RTN_R_LOCATION = 還原地區(取消過的交易) 
         /// </summary>
         public string wRtnType { get; set; }
+
+
 
 
     }

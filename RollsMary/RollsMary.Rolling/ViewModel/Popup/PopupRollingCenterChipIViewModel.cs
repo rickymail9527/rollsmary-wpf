@@ -1,4 +1,5 @@
 ﻿using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Rolling.RollingService;
 using RollsMary.Rolling.Service;
 using RollsMary.Share;
@@ -14,6 +15,9 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
+            if (UcCustomerVM != null) {
+                UcCustomerVM.Cleanup();
+            }
 
             base.Cleanup();
 
@@ -22,6 +26,17 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         private RollingRepository _repository = new RollingRepository();
         private long? __UpdateAuthRid;
+
+        
+        private UcCustomerViewModel __ucCustomerVM;
+        public UcCustomerViewModel UcCustomerVM {
+            get {
+                if (__ucCustomerVM == null) {
+                    __ucCustomerVM = new UcCustomerViewModel() { ShowUpload = false, IsPopImage = false, IsDisplayImageRight = false };
+                }
+                return __ucCustomerVM;
+            }
+        }
 
 
         public override void Set_ViewModel() {
@@ -45,14 +60,26 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             wBatchGuid = (((RollingTranModel)ParamIn).wBatchGuid);
             wRemark = (((RollingTranModel)ParamIn).wAPlayRefNo);
 
+            UcCustomerVM.wAgentCodeIn = (((RollingTranModel)ParamIn).wAgentCodeIn);
+
             base.Preload();
         }
 
         public override bool Before_SaveCommand() {
 
 
+            if ((wCheckOutCashAmt == null || wCheckOutChipAmt == null)) {
+                ShowMessage(DialogType.Warning, Lang.txtMsgLessThanZero);
+                return false;
+            }
+
             if ((wCheckOutCashAmt + wCheckOutChipAmt) <= 0) {
                 ShowMessage(DialogType.Warning, Lang.txtMsgLessThanZero);
+                return false;
+            }
+
+            if (UcCustomerVM == null || string.IsNullOrEmpty(UcCustomerVM.wCustCName)) {
+                ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wBorrower));
                 return false;
             }
 
@@ -105,14 +132,14 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
 
 
-        private decimal _wCheckOutCashAmt = 0;
-        public decimal wCheckOutCashAmt {
+        private decimal? _wCheckOutCashAmt = null;
+        public decimal? wCheckOutCashAmt {
             get { return _wCheckOutCashAmt; }
             set { Set(() => wCheckOutCashAmt, ref _wCheckOutCashAmt, value); }
         }
 
-        private decimal _wCheckOutChipAmt = 0;
-        public decimal wCheckOutChipAmt {
+        private decimal? _wCheckOutChipAmt = null;
+        public decimal? wCheckOutChipAmt {
             get { return _wCheckOutChipAmt; }
             set { Set(() => wCheckOutChipAmt, ref _wCheckOutChipAmt, value); }
         }
@@ -203,10 +230,12 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         wAgentCodeIn = wAgentCodeIn,
                         wUpdBy = base.UpdateUserRid ?? 0,
                         wAuthBy = base.UpdateAuthRid ?? 0,
-                        wChip = wCheckOutChipAmt ,
-                        wCashChip = wCheckOutCashAmt,
+                        wChip = wCheckOutChipAmt ?? 0 ,
+                        wCashChip = wCheckOutCashAmt ?? 0,
                         wSuspend = wSuspend,
-                        wRemark=wRemark
+                        wRemark=wRemark,
+                        wCustomerRid = UcCustomerVM.wCustomerRID ?? 0,
+                        wDepositor = UcCustomerVM.wCustCName
                     }
                 };
 
