@@ -395,5 +395,12 @@
         public const string SMS_CRM_DEPTRESPROOM_CSAHC = "SMS_CRM_DEPTRESPROOM_CSAHC";
 
         public const string SMS_AGENT_TIERS = "SMS_AGENT_TIERS";
+
+        //SUNERP SMS
+        public const string MD_TRIP = "MD_TRIP";
+        public const string PITTRAN_CHECKOUT = "PITTRAN_CHECKOUT";
+        public const string PITTRAN_CHECKIN = "PITTRAN_CHECKIN";
+        public const string PITTRAN_TRIP = "PITTRAN_TRIP";
+        public const string TABLEROLL = "TABLEROLL";
     }
 }
