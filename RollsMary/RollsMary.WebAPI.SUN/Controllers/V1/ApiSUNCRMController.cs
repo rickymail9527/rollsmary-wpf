@@ -1,7 +1,6 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
 using RollsMary.Data.Infos.WebApi;
-using RollsMary.Data.RequestModels.WebApi;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
@@ -38,9 +37,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         private string __logStringFormat = "Result:{0} {1}, Parameters: token: {2}, user_id: {3}, agent_codein: {4}";
         public static string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
         public static string __cs_api = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
+        public static string __cs_api_sunerp = ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"].ConnectionString;
         public SUNCRMDataContext _dc = new SUNCRMDataContext(__cs);
         public SUNCRMDataContext _dc_api = new SUNCRMDataContext(__cs_api);
-
+        public SUNCRMDataContext _dc_api_sunerp = new SUNCRMDataContext(__cs_api_sunerp);
 
         [HttpPost]
         public string GetVersion() {
@@ -673,7 +673,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<checkin_status_tags> lst = new List<checkin_status_tags>();
             List<SUNCRM_GetAgentCheckIn_tagsResult> rst = new List<SUNCRM_GetAgentCheckIn_tagsResult>();
 
-            rst = _dc_api.SUNCRM_GetAgentCheckIn_tags(pAgentCodeIn).ToList();
+            rst = _dc_api_sunerp.SUNCRM_GetAgentCheckIn_tags(pAgentCodeIn).ToList();
 
 
             foreach (SUNCRM_GetAgentCheckIn_tagsResult _m in rst) {
@@ -866,7 +866,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 if (_isValid) {
 
-                    _list = _dc_api.SUNCRM_GetAgentLastActivity(agent_codein).ToList();
+                    _list = _dc_api_sunerp.SUNCRM_GetAgentLastActivity(agent_codein).ToList();
 
 
                     if (_list == null || _list.Count() == 0) {
@@ -920,7 +920,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         public List<SUNCRM_GetAgentCheckinActivitiesResult> SUNCRM_GetAgentCheckinActivities(string pAgentCodeIn) {
             List<SUNCRM_GetAgentCheckinActivitiesResult> task_SUNCRM_GetAgentCheckinActivities = null;
-            using (SUNCRMDataContext _dc = new SUNCRMDataContext(__cs_api)) {
+            using (SUNCRMDataContext _dc = new SUNCRMDataContext(__cs_api_sunerp)) {
                 task_SUNCRM_GetAgentCheckinActivities = _dc.SUNCRM_GetAgentCheckinActivities(pAgentCodeIn).ToList();
             }
             return task_SUNCRM_GetAgentCheckinActivities;
@@ -928,7 +928,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         public List<SUNCRM_GetAgentCheckinActivitiesDtlResult> SUNCRM_GetAgentCheckinActivitiesDtl(string pAgentCodeIn) {
             List<SUNCRM_GetAgentCheckinActivitiesDtlResult> task_SUNCRM_GetAgentCheckinActivitiesDtl = null;
-            using (SUNCRMDataContext _dc = new SUNCRMDataContext(__cs_api)) {
+            using (SUNCRMDataContext _dc = new SUNCRMDataContext(__cs_api_sunerp)) {
                 task_SUNCRM_GetAgentCheckinActivitiesDtl = _dc.SUNCRM_GetAgentCheckinActivitiesDtl(pAgentCodeIn).ToList();
             }
             return task_SUNCRM_GetAgentCheckinActivitiesDtl;
@@ -1910,7 +1910,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 if (_isValid) {
 
-                    _list = _dc_api.SUNCRM_GetAgentScheduleByDate(agent_codein, from_date, to_date, ref pErrCode, ref __errMsg).ToList();
+                    _list = _dc_api_sunerp.SUNCRM_GetAgentScheduleByDate(agent_codein, from_date, to_date, ref pErrCode, ref __errMsg).ToList();
 
 
                     if (_list == null || _list.Count() == 0) {
@@ -2148,7 +2148,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 if (_isValid) {
 
-                    _data = _dc_api.SUNCRM_GetAgentActivityDate(agent_codein, date, ref pErrCode, ref __errMsg).FirstOrDefault();
+                    _data = _dc_api_sunerp.SUNCRM_GetAgentActivityDate(agent_codein, date, ref pErrCode, ref __errMsg).FirstOrDefault();
 
 
                     if (_data == null) {
@@ -2996,7 +2996,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
 
                 if (_isValid) {
-                    SUNCRMDataContext _dc = new SUNCRMDataContext(__cs_api);
+                    SUNCRMDataContext _dc = new SUNCRMDataContext(__cs_api_sunerp);
                     List<SUNCRM_GetAgentComplexSMSResult> _rtnList = _dc.SUNCRM_GetAgentComplexSMS(agent_codein, daterange).ToList();
                     foreach (SUNCRM_GetAgentComplexSMSResult _rec in _rtnList) {
                         _rtn.agentListProfile.Add(new AgentComplexSMSLst() {
@@ -3015,7 +3015,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGETNCOMPLEXSMS", "VIEW", string.Format("Result:{0} {1}, Parameters: token: {2}, agent_codein: {3}, daterange: {4} ",
                                                 _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein, string.IsNullOrEmpty(daterange) ? "--" : daterange));
-            
+
             return _rtn;
         }
         #endregion

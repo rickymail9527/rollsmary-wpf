@@ -118,13 +118,13 @@ namespace RollsMary.Place.ViewModel {
 
             if (ParamIn.bData is GetRollTranInForPlaceByCageResult) {
                 RollTranData = ParamIn.bData as GetRollTranInForPlaceByCageResult;
-                GetCustTotalWinLossByRollTranNo(RollTranData.wTranNo);
+                // GetCustTotalWinLossByRollTranNo(RollTranData.wTranNo);
             }
             //GetCustTotalWinLossByRollTranNo(RollTranData.wTranNo);
 
             if (ParamIn.bData is GetRollTranInForPlaceByCageV2Result) {
                 RollTranDataV2 = ParamIn.bData as GetRollTranInForPlaceByCageV2Result;
-                GetCustTotalWinLossByRollTranNo(RollTranDataV2.wTranNo);
+                //   GetCustTotalWinLossByRollTranNo(RollTranDataV2.wTranNo);
             }
 
             base.Preload();

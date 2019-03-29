@@ -1310,7 +1310,7 @@ namespace RollsMary.Marker.ViewModel {
 
         public override void Preload() {
             GenTransferGuid();
-                       
+
             if (ParamIn is MarkerModel) {
                 PageMarkerType = ((MarkerModel)ParamIn).wMarkerType;
             } else if (ParamIn is IVRActionVerifyRequestModel || ParamIn is FinancialCentreModel) {
@@ -1519,6 +1519,9 @@ namespace RollsMary.Marker.ViewModel {
                                     wBPlayRefNo = ((MarkerModel)ParamIn).wBPlayRefNo;
                                     wRateType = Convert.ToChar(((MarkerModel)ParamIn).wRateType);
                                     wRollingCentrePlayType = "B";
+                                    if (((MarkerModel)ParamIn).bFlowCd == "SCMv3_BPlay") {
+                                        wRollingCentrePlayType = "BE";//2019-03-28  電投用ShowType:A/B數/M 團 =  E / BE / BG
+                                    }
 
                                     if (((MarkerModel)ParamIn).wHoldAmt > 0) {
                                         if (!string.IsNullOrEmpty(((MarkerModel)ParamIn).wRollSource)) {
@@ -1615,12 +1618,14 @@ namespace RollsMary.Marker.ViewModel {
                                     break;
                                 case "SCMv3_APlay":
                                     wTelebetTranDtlRowID = ((MarkerModel)ParamIn).wTelebetTranDtlRowID;
+                                    wRollingCentrePlayType = "E";//2019-03-28  電投用ShowType:A/B數/M 團 =  E / BE / BG
+
                                     break;
                             }
 
                             UcAmountVM.wAmount = ((MarkerModel)ParamIn).wAmount;
                             UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
-                                                                                   
+
                             UcCustomerVM.wCustomerRID = ((MarkerModel)ParamIn).wCustomerRID;
 
                             if (!string.IsNullOrEmpty(((MarkerModel)ParamIn).wRollingBatchGuid)) {
@@ -1628,7 +1633,7 @@ namespace RollsMary.Marker.ViewModel {
 
                                 wRollingCentreRefNo = ((MarkerModel)ParamIn).wRollingCentreRefNo;
                             }
-                            
+
                             Cal_wHoldStoreRate();
 
                             if ((((MarkerModel)ParamIn).bFlowCd == "Telebet_V2" || ((MarkerModel)ParamIn).bFlowCd == "EasyBet") && ((MarkerModel)ParamIn).wHoldAmt > 0) {

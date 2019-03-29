@@ -22,7 +22,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="SUNERP")]
 	public partial class PlaceDataContext : System.Data.Linq.DataContext
 	{
 		

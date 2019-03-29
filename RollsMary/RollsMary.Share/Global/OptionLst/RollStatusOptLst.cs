@@ -14,7 +14,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lst_Roll_ATA_All = new List<Option>();
         private static List<Option> __lst_Roll_ATA_Hdr = new List<Option>();
         private static List<Option> __lst_Roll_ATA_Hdr_All = new List<Option>();
-
+        private static List<Option> __lst_Status_Pit = new List<Option>();
         static RollStatusOptLst() {
             __lst.Add(new Option() { Key = "O", Title = Lang.txtRollStatusOptO, Color = (SolidColorBrush)new BrushConverter().ConvertFrom("#04B431") });
             __lst.Add(new Option() { Key = "C", Title = Lang.txtRollStatusOptC, Color = (SolidColorBrush)new BrushConverter().ConvertFrom("#FF0000") });
@@ -29,6 +29,8 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_Roll.Add(new Option() { Key = "O", Title = Lang.txtCheckIn });
             __lst_Roll.Add(new Option() { Key = "C", Title = Lang.RollStatusOptC });
 
+            __lst_Status_Pit.Add(new Option() { Key = "A", Title = Lang.txtRollStatusOptO, Color = (SolidColorBrush)new BrushConverter().ConvertFrom("#04B431") });
+            __lst_Status_Pit.Add(new Option() { Key = "T", Title = Lang.txtRollStatusOptC, Color = (SolidColorBrush)new BrushConverter().ConvertFrom("#FF0000") });
             __lst_Roll_ATA.Add(new Option() { Key = "O", Title = Lang.RollStatusOptO, Color = (SolidColorBrush)new BrushConverter().ConvertFrom("#04B431") });
             __lst_Roll_ATA.Add(new Option() { Key = "OR", Title = Lang.txtOnHold, Color = (SolidColorBrush)new BrushConverter().ConvertFrom("#FF0000") });
             __lst_Roll_ATA.Add(new Option() { Key = "C", Title = Lang.RollStatusOptC, Color = (SolidColorBrush)new BrushConverter().ConvertFrom("#FF0000") });
@@ -52,7 +54,7 @@ namespace RollsMary.Share.Global.OptionLst {
         public static List<Option> Options_Roll { get { return __lst_Roll; } }
 
         public static List<Option> Options_Roll_ATA { get { return __lst_Roll_ATA; } }
-
+        public static List<Option> OptionsStatusPit { get { return __lst_Status_Pit; } }
         public static List<Option> Options_Roll_ATA_All { get { return __lst_Roll_ATA_All; } }
 
         public static List<Option> Options_Roll_ATA_Hdr { get { return __lst_Roll_ATA_Hdr; } }

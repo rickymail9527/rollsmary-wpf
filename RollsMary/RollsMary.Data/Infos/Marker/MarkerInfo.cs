@@ -734,7 +734,7 @@ namespace RollsMary.Data.Infos.Marker {
         public int GetCustWinLossTranOnBoard(GetCustWinLossTranOnBoardRt pRt, ref string pMsg) {
             int? _rtn = 0;
             try {
-                using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
+                using (MarkerDataContext _dc = new MarkerDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtn = _dc.GetCustWinLossTranOnBoard(pRt.bCageCodeIn, pRt.pAgentCodeIn, pRt.pLineGrp, ref _rtn, ref pMsg);
                 }

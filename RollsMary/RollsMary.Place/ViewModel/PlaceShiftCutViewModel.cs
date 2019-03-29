@@ -160,7 +160,7 @@ namespace RollsMary.Place.ViewModel {
             //base.Run_Ext1Command();
         }
 
-        public override bool Before_Ext1Command() {
+        /*public override bool Before_Ext1Command() {
             CheckPlaceShiftRt _rt = new CheckPlaceShiftRt() { pCompNo = LoginInfo.wCompNo, pCageCodeIn = LoginInfo.wCageCodeIn };
             CheckPlaceShiftRp _rp = __repository.CheckPlaceShift(_rt);
             if (LoginInfo.wUserId == "admin10")
@@ -168,7 +168,7 @@ namespace RollsMary.Place.ViewModel {
             if (_rp.wIsCheck == false)
                 ShowMessage(DialogType.Caution, Lang.global_msgPlaceShiftTwentyHourOnce);
             return _rp.wIsCheck;
-        }
+        }*/
 
         public override bool Before_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();

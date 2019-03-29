@@ -150,7 +150,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentCheckIn_tagsResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_sunerp)) {
                     _rtn = _dc.SUNCRM_GetAgentCheckIn_tags(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -212,7 +212,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentLastActivityResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_sunerp)) {
                     _rtn = _dc.SUNCRM_GetAgentLastActivity(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -227,7 +227,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentCheckinActivitiesResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_sunerp)) {
                     _rtn = _dc.SUNCRM_GetAgentCheckinActivities(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -242,7 +242,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentCheckinActivitiesDtlResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_sunerp)) {
                     _rtn = _dc.SUNCRM_GetAgentCheckinActivitiesDtl(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -393,7 +393,7 @@ namespace RollsMary.Data.Infos.Base {
             int? pErrCode = 0;
             string pErrMsg = "";
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_sunerp)) {
                     _rtn = _dc.SUNCRM_GetAgentScheduleByDate(pRt.AgentCodeIn, pRt.pFmDate, pRt.pToDate, ref pErrCode, ref pErrMsg).ToList();
                 }
                 return _rtn;
@@ -409,7 +409,7 @@ namespace RollsMary.Data.Infos.Base {
             int? pErrCode = 0;
             string pErrMsg = "";
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_sunerp)) {
                     _rtn = _dc.SUNCRM_GetAgentActivityDate(pRt.AgentCodeIn, pRt.pDate, ref pErrCode, ref pErrMsg).ToList();
                 }
                 return _rtn;

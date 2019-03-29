@@ -34,6 +34,8 @@ namespace RollsMary.Data.Infos.WebApi {
         private string CRMConnectionString = RollsMary.Data.Properties.Settings.Default.CRMConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
 
+        private string connectionString_sunerp_api = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+
         private string UOApiAddress() {
 
             //    = AcsUtils.GetWebConfigValue("UOProtocol") + "://" + AcsUtils.GetWebConfigValue("UOAddress");
@@ -1942,7 +1944,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<GetTableResult> GetTable(GetTableRt pRt, ref string pMsg) {
             var _rtnList = new List<GetTableResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetTable(pRt.pCompNo, string.Empty, pRt.pTableCName, pRt.pRoomCName, pRt.pStatus, pRt.pPageSize, pRt.pPageNumber).ToList();
                     pMsg = "OK";
@@ -2123,7 +2125,7 @@ namespace RollsMary.Data.Infos.WebApi {
                         }
                     }
                     _responseCode = "1";
-                addresult:
+                    addresult:
                     _rtn.wResponseCode = _responseCode;
                     _rtn.wErrorCode = _errorCode;
                     _rtn.wMessage = _message;
@@ -4738,7 +4740,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<UO_GetAgentSummaryResult> UO_GetAgentSummary(UO_AgentSummaryRt pRt, ref string pMsg) {
             List<UO_GetAgentSummaryResult> _rtnList = new List<UO_GetAgentSummaryResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     int? ErrCode = 0;
                     //string _yearMth = "";
                     if (string.IsNullOrEmpty(pRt.yearmth)) {
@@ -4769,7 +4771,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<UO_GetAgentSummaryDetailResult> UO_GetAgentSummaryDetail(UO_AgentSummaryDetailRt pRt, ref string pMsg) {
             List<UO_GetAgentSummaryDetailResult> _rtnList = new List<UO_GetAgentSummaryDetailResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _rtnList = _dc.UO_GetAgentSummaryDetail(pRt.agent_codein, pRt.currency_code, pRt.show_type, pRt.show_sub, pRt.yearmth).ToList();
                     pMsg = "OK";
                 }
@@ -4977,7 +4979,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<UO_GetAgentWinLossRankResult> UO_GetAgentWinLossRank(UO_AgentWinLossRankRt pRt, ref string pMsg) {
             List<UO_GetAgentWinLossRankResult> _rtnList = new List<UO_GetAgentWinLossRankResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _rtnList = _dc.UO_GetAgentWinLossRank(pRt.agent_codein, pRt.period, pRt.show_type, pRt.recordNo).ToList();
                     pMsg = "OK";
                 }
@@ -5009,7 +5011,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<UO_GetAgentInHouseSummaryResult> UO_GetAgentInHouseSummary(UO_AgentInHouseSummaryRt pRt, ref string pMsg) {
             List<UO_GetAgentInHouseSummaryResult> _rtnList = new List<UO_GetAgentInHouseSummaryResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _rtnList = _dc.UO_GetAgentInHouseSummary(pRt.agent_codein, pRt.date, pRt.company_no, pRt.cage_codein, 0, 10000).ToList();
                     pMsg = "OK";
                 }
@@ -5024,7 +5026,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<UO_GetAgentInHouseSummaryRemarkResult> UO_GetAgentInHouseSummaryRemark(long? pRowID, DateTime? pDate, ref string pMsg) {
             List<UO_GetAgentInHouseSummaryRemarkResult> _rtnList = new List<UO_GetAgentInHouseSummaryRemarkResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _rtnList = _dc.UO_GetAgentInHouseSummaryRemark(pRowID, pDate).ToList();
                     pMsg = "OK";
                 }
@@ -5332,7 +5334,7 @@ namespace RollsMary.Data.Infos.WebApi {
             }
             return _rtn;
         }
-        // 	8.3.1   Get Sub Agent Level Info (上線列表)
+        //  8.3.1   Get Sub Agent Level Info (上線列表)
         public List<UO_GetAgentLevelInfoResult> UO_GetAgentLevelInfo(UO_AgentLevelInfoRt pRt, ref string pMsg) {
             List<UO_GetAgentLevelInfoResult> _rtnList = new List<UO_GetAgentLevelInfoResult>();
             try {
@@ -5446,7 +5448,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<UO_GetSubAgentRollingResult> UO_GetSubAgentRolling(UO_AgentRollingRt pRt, ref string pMsg) {
             List<UO_GetSubAgentRollingResult> _rtnList = new List<UO_GetSubAgentRollingResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _rtnList = _dc.UO_GetSubAgentRolling(pRt.agent_codein, pRt.currency_code, pRt.include_under).ToList();
                     pMsg = "OK";
                 }
@@ -6543,7 +6545,7 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
-        // LIMO 2.1	Get Agent Summary
+        // LIMO 2.1 Get Agent Summary
         public LIMO_GetAgentInfoResult LIMO_GetAgentInfo(LIMO_GetAgentRt pRt, ref string pMsg) {
             LIMO_GetAgentInfoResult _rtn = new LIMO_GetAgentInfoResult();
             try {
@@ -6734,7 +6736,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<SUN_GetAgentSummaryDetailResult> SUN_GetAgentSummaryDetail(SUN_AgentSummaryDetailRt pRt, ref string pMsg) {
             List<SUN_GetAgentSummaryDetailResult> _rtnList = new List<SUN_GetAgentSummaryDetailResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _rtnList = _dc.SUN_GetAgentSummaryDetail(pRt.agent_codein, pRt.currency_code, pRt.show_type, pRt.show_sub, pRt.yearmth).ToList();
                     pMsg = "OK";
                 }
@@ -7058,7 +7060,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<SUN_GetAgentWinLossRankResult> SUN_GetAgentWinLossRank(SUN_AgentWinLossRankRt pRt, ref string pMsg) {
             List<SUN_GetAgentWinLossRankResult> _rtnList = new List<SUN_GetAgentWinLossRankResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _rtnList = _dc.SUN_GetAgentWinLossRank(pRt.agent_codein, pRt.period, pRt.show_type, pRt.recordNo).ToList();
                     pMsg = "OK";
                 }
@@ -7090,7 +7092,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<SUN_GetAgentInHouseSummaryResult> SUN_GetAgentInHouseSummary(SUN_AgentInHouseSummaryRt pRt, ref string pMsg) {
             List<SUN_GetAgentInHouseSummaryResult> _rtnList = new List<SUN_GetAgentInHouseSummaryResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _rtnList = _dc.SUN_GetAgentInHouseSummary(pRt.agent_codein, pRt.date, pRt.company_no, pRt.cage_codein, 0, 10000).ToList();
                     pMsg = "OK";
                 }
@@ -7105,7 +7107,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<SUN_GetAgentInHouseSummaryRemarkResult> SUN_GetAgentInHouseSummaryRemark(long? pRowID, DateTime? pDate, ref string pMsg) {
             List<SUN_GetAgentInHouseSummaryRemarkResult> _rtnList = new List<SUN_GetAgentInHouseSummaryRemarkResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _rtnList = _dc.SUN_GetAgentInHouseSummaryRemark(pRowID, pDate).ToList();
                     pMsg = "OK";
                 }
@@ -7433,7 +7435,7 @@ namespace RollsMary.Data.Infos.WebApi {
             }
             return _rtn;
         }
-        // 	8.3.1   Get Sub Agent Level Info (上線列表)
+        //  8.3.1   Get Sub Agent Level Info (上線列表)
         public List<SUN_GetAgentLevelInfoResult> SUN_GetAgentLevelInfo(SUN_AgentLevelInfoRt pRt, ref string pMsg) {
             List<SUN_GetAgentLevelInfoResult> _rtnList = new List<SUN_GetAgentLevelInfoResult>();
             try {
@@ -7533,7 +7535,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<SUN_GetSubAgentRollingResult> SUN_GetSubAgentRolling(SUN_AgentRollingRt pRt, ref string pMsg) {
             List<SUN_GetSubAgentRollingResult> _rtnList = new List<SUN_GetSubAgentRollingResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _rtnList = _dc.SUN_GetSubAgentRolling(pRt.agent_codein, pRt.currency_code, pRt.include_under).ToList();
                     pMsg = "OK";
                 }
@@ -7998,7 +8000,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<CRMDB_GetAgentInHouseSummaryResult> CRMDB_GetAgentInHouseSummary(CRMDB_GetAgentInHouseSummaryRt pRt, ref string pMsg) {
             List<CRMDB_GetAgentInHouseSummaryResult> _rtn = new List<CRMDB_GetAgentInHouseSummaryResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _rtn = _dc.CRMDB_GetAgentInHouseSummary(pRt.AgentCodeIn, pRt.LastCheckInTran).ToList();
                     pMsg = "OK";
                 }
@@ -8012,7 +8014,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<CRMDB_GetAgentLastTranResult> CRMDB_GetAgentLastTran(CRMDB_GetAgentLastTranRt pRt, ref string pMsg) {
             List<CRMDB_GetAgentLastTranResult> _rtn = new List<CRMDB_GetAgentLastTranResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _rtn = _dc.CRMDB_GetAgentLastTran(pRt.AgentCodeIn).ToList();
                     pMsg = "OK";
                 }
@@ -9023,7 +9025,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<GetVLineAgentSceneResult> GetVLineAgentScene(GetVLineAgentSceneRt pRt, ref string pMsg) {
             List<GetVLineAgentSceneResult> _rtnList = new List<GetVLineAgentSceneResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetVLineAgentScene(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pAgentName, pRt.pFromDate, pRt.pToDate, pRt.pYearMonth, pRt.pCompNo).ToList();
                     pMsg = "OK";

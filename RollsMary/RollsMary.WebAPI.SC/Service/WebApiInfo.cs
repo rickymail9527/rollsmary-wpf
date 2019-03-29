@@ -1151,8 +1151,8 @@ namespace RollsMary.WebAPI.SC.Service {
                 throw new Exception(_ex.Message);
             }
         }
-		
-		public List<GetCompany_ByCompNoResult> GetCompany_ByCompNo(int pCompNo, ref string pMsg) {
+
+        public List<GetCompany_ByCompNoResult> GetCompany_ByCompNo(int pCompNo, ref string pMsg) {
             List<GetCompany_ByCompNoResult> _rtnList = null;
             try {
                 using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString_api)) {
@@ -1189,7 +1189,7 @@ namespace RollsMary.WebAPI.SC.Service {
         }
 
         public void SetNotifyUrlLog(string pQueryStr, string pPostData, string pResponse, long pReferRID) {
-            try {                
+            try {
                 WriteApiLog(99, "NotifyUrl", pQueryStr, pPostData, "I", "SC", pResponse, pReferRID, "C");
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("SetNotifyUrlLog", _ex);

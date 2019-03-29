@@ -50,5 +50,8 @@ namespace RollsMary.Data.RequestModels.Enquiry {
 
         [DataMember]
         public string pStatus { get; set; }
+
+        [DataMember]
+        public string pSource { get; set; }
     }
 }

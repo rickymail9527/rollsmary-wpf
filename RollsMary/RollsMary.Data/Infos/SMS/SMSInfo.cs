@@ -26,7 +26,7 @@ namespace RollsMary.Data.Infos.SMS {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string opDbConnectionString = RollsMary.Data.Properties.Settings.Default.RollsMary_OperateConnectionString;
         private string crmDbConnectionString = RollsMary.Data.Properties.Settings.Default.CRMConnectionString;
-
+        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private int? __roomId;
         private struct __SMSUserType {
             public const string Agent = "AGENT";
@@ -517,14 +517,17 @@ namespace RollsMary.Data.Infos.SMS {
                                 List<GetCustWinLossRemarkResult> _cwlRemarkList = new List<GetCustWinLossRemarkResult>();
                                 _agent = _dc.GetAgent_ByKey(_SMSTableRoll.wAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                using (SMSDataContext _dc2 = new SMSDataContext(SUNERPConnectionString)) {
+                                    foreach (long _rollRID in _rollRIDList) {
 
-                                foreach (long _rollRID in _rollRIDList) {
-                                    List<GetCustWinLossRemarkResult> _list = _dc.GetCustWinLossRemark(_rollRID, 99999, 1).ToList();
-                                    if (_list != null && _list.Count() > 0) {
-                                        _cwlRemarkList.AddRange(_list);
+                                        List<GetCustWinLossRemarkResult> _list = _dc2.GetCustWinLossRemark(_rollRID, 99999, 1).ToList();
+
+                                        if (_list != null && _list.Count() > 0) {
+                                            _cwlRemarkList.AddRange(_list);
+                                        }
+
                                     }
                                 }
-
                                 foreach (long iouRtnRowID in pRt.pRowIDList) {
                                     _SMSIOUList.Add(_dc.GetSMSIOU(iouRtnRowID, "").Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSIOUModel>()).FirstOrDefault());
                                 }

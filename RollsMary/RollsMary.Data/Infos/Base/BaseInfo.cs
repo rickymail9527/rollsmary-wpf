@@ -31,7 +31,7 @@ namespace RollsMary.Data.Infos.Base {
         private string connectionString_CreditSummary = RollsMary.Data.Properties.Settings.Default.RollsMaryCreditSummaryConnectionString;
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
-        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+        private string connectionString_sunerp = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
 
         public List<GetCheckActionAuthorityResult> GetCheckActionAuthority(GetCheckActionAuthorityRt pRt, ref string pMsg) {
             List<GetCheckActionAuthorityResult> _rtnList = null;
@@ -1412,8 +1412,8 @@ namespace RollsMary.Data.Infos.Base {
 
                     _dc.SetMthEndInfo(10, pRt.pYearMth, pRt.pAgentCodeIn, "", "H", "N", "N", "1", "", 0, 0, null, 1000000000, ref ErrCode, ref pMsg);
                     //_dc.SetMthEndInfo(pRt.pCompNo, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pTranType,
-                    //					pRt.pIsSummary, pRt.pCreateRec, pRt.pTryRunMode, pRt.pLocationGrp, pRt.pGlobalPointFxRate,
-                    //					pRt.pFxRate_ForeignToHKD, null, pRt.pUpdBy, ref ErrCode, ref pMsg);
+                    //                  pRt.pIsSummary, pRt.pCreateRec, pRt.pTryRunMode, pRt.pLocationGrp, pRt.pGlobalPointFxRate,
+                    //                  pRt.pFxRate_ForeignToHKD, null, pRt.pUpdBy, ref ErrCode, ref pMsg);
                     using (BaseDataContext _dc_rpt = new BaseDataContext(connectionString_rpt)) {
                         _dc_rpt.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                         _rtn = _dc_rpt.GetAgentPointAndCommByYearMth(pRt.pAgentCodeIn, pRt.pYearMth).ToList();
@@ -2979,7 +2979,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<DataContext.SUNERP.BaseContext.GetDocumentByCategoryDocTypeResult> GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt, ref string pMsg) {
             List<DataContext.SUNERP.BaseContext.GetDocumentByCategoryDocTypeResult> _rtnList = null;
             try {
-                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(SUNERPConnectionString)) {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
                     _rtnList = _dc.GetDocumentByCategoryDocType(pRt.pRefRID, pRt.pCategory, pRt.pDocType, pRt.pSizeType, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
@@ -2993,7 +2993,7 @@ namespace RollsMary.Data.Infos.Base {
 
         public void SetProcessTelebetTranDtlFundInRef(SetProcessTelebetTranDtlFundInRefRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
-                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(SUNERPConnectionString)) {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
                     XElement pXMLHdr = null;
                     string _pXMLHdrStr = Transform.ToXML<TelebetTranDtlFundInRef>(pRt.pLst).InnerXml;
                     pXMLHdr = XElement.Parse(_pXMLHdrStr);
@@ -3016,7 +3016,7 @@ namespace RollsMary.Data.Infos.Base {
 
             List<DataContext.SUNERP.BaseContext.GetTelebetTranDtlByRowIDResult> _rtnList = null;
             try {
-                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(SUNERPConnectionString)) {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
                     _rtnList = _dc.GetTelebetTranDtlByRowID(pTelebetTranRowID).ToList();
                     pMsg = "OK";
                 }
@@ -3056,7 +3056,7 @@ namespace RollsMary.Data.Infos.Base {
 
             List<DataContext.SUNERP.BaseContext.GetAgentProfileOthers_ByAgentCodeInResult> _rtnList = null;
             try {
-                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(SUNERPConnectionString)) {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
                     _rtnList = _dc.GetAgentProfileOthers_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
                     pMsg = "OK";
                 }
@@ -3071,7 +3071,7 @@ namespace RollsMary.Data.Infos.Base {
 
         public void SetPokerTranCentreResponse(SetPokerTranCentreResponseRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
-                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(SUNERPConnectionString)) {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
                     _dc.SetPokerTranCentreResponse(pRt.pRowID, pRt.pUUID, pRt.pRecType, pRt.bMainCompNo, 0, "", ref pErrCode, ref pMsg);
 
                     if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {

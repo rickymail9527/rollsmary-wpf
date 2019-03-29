@@ -166,7 +166,7 @@ namespace RollsMary.Store.ViewModel {
 
                 FinancialServiceType = __DisplayModel.wServiceType.FirstOrDefault();
                 FinancialTranType = __DisplayModel.wTranType.FirstOrDefault();
-                
+
                 if (__DisplayType == FinancialDisplayType.ALL) {
                     FinancialServiceType = null;
                     AreaType = null;
@@ -386,6 +386,7 @@ namespace RollsMary.Store.ViewModel {
                             wTelebetTranDtlRowID = ((FinancialCentreModel)ParamIn).wTelebetTranDtlRowID;
 
                             if (((FinancialCentreModel)ParamIn).bFlowCd == "SCMv3_BPlay") {
+                                wRollingCentrePlayType = "BE";//2019-03-28  電投用ShowType:A/B數/M 團 =  E / BE / BG
                                 UcAmountVM.IsEnabledwCurrCode = true;//E城出碼的B數部分不能改貨幣
                                 UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;//跨區要默認跟 轉賬的貨幣
                                 UcAmountVM_To.IsEnabledwCurrCode = false;//跨區不能改提取金額
@@ -393,6 +394,7 @@ namespace RollsMary.Store.ViewModel {
                             }
                             break;
                         case "SCMv3_APlay":
+                            wRollingCentrePlayType = "E";//2019-03-28  電投用ShowType: A/B數/M 團 =  E / BE / BG
                             FinancialServiceType = ((FinancialCentreModel)ParamIn).wFinancialServiceType;
                             wTelebetTranDtlRowID = ((FinancialCentreModel)ParamIn).wTelebetTranDtlRowID;
                             UcCustomerVM.wCustomerRID = ((FinancialCentreModel)ParamIn).wCustomerRID;
@@ -843,7 +845,7 @@ namespace RollsMary.Store.ViewModel {
         public UcAmountViewModel UcAmountVM {
             get {
                 if (__UcAmountVM == null) {
-                    __UcAmountVM = new UcAmountViewModel() { IsShowWin = true , IsCNameWithCurrCode = true};
+                    __UcAmountVM = new UcAmountViewModel() { IsShowWin = true, IsCNameWithCurrCode = true };
                     __UcAmountVM.PropertyChanged += __UcAmountVM_PropertyChanged;
                 }
                 return __UcAmountVM;
@@ -1365,7 +1367,7 @@ namespace RollsMary.Store.ViewModel {
 
                 //if rolling call Transfer centre lock Currcode
                 if (((FinancialCentreModel)ParamIn).bFunctionCd == ViewModelCode.ROLLCENTERDTL || ((FinancialCentreModel)ParamIn).bFunctionCd == ViewModelCode.PITREQUESTLST
-                    || new string[]{ "BPlay", "SCMv3_BPlay", "TelebetB" }.Contains(((FinancialCentreModel)ParamIn).bFlowCd)){
+                    || new string[] { "BPlay", "SCMv3_BPlay", "TelebetB" }.Contains(((FinancialCentreModel)ParamIn).bFlowCd)) {
                     if (AreaType == "L") {
                         UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode ?? "";
                         UcAmountVM.IsEnabledwCurrCode = false;
@@ -4752,7 +4754,7 @@ namespace RollsMary.Store.ViewModel {
                             UpdateTelebetWalletTran(pTCM.pGUID);
                             break;
                         case "SCMv3_EasyBet":
-                            SCMv3EasyBetApprovalFundInComplete(((FinancialCentreModel)ParamIn).wTelebetTranDtlRowID,pTCM.pGUID, wTelebetWalletRowID, UcAgentVM.wAgentCodeIn);
+                            SCMv3EasyBetApprovalFundInComplete(((FinancialCentreModel)ParamIn).wTelebetTranDtlRowID, pTCM.pGUID, wTelebetWalletRowID, UcAgentVM.wAgentCodeIn);
                             break;
                         //2018-07-31 OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wGuid)
                         /*IVR_Chip_WithDrawal
@@ -6755,7 +6757,7 @@ namespace RollsMary.Store.ViewModel {
         /// 2018-11-14 R#54917  SCM V3 
         /// </summary>
         /// <param name="pTelebetTranDtlRowID"></param>
-        private async void SCMv3EasyBetApprovalFundInComplete(long pTelebetTranDtlRowID,string pUUIDChipB, long pTelebetWalletTranRID,string pAgentCodeIn) {
+        private async void SCMv3EasyBetApprovalFundInComplete(long pTelebetTranDtlRowID, string pUUIDChipB, long pTelebetWalletTranRID, string pAgentCodeIn) {
             SCMv3EasyBetApprovalFundInCompleteRt _rt = new SCMv3EasyBetApprovalFundInCompleteRt() {
                 pTelebetTranDtlRowID = pTelebetTranDtlRowID,
                 pUUIDChipB = pUUIDChipB,

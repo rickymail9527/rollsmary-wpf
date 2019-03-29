@@ -27,6 +27,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         // im db
         public string __cs_IM_API = ConfigurationManager.ConnectionStrings["IMApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["IMApiConnectionString"].ConnectionString;
 
+        public string __cs_API_SUNERP = ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"].ConnectionString;
+
         [HttpPost]
         public string GetVersion() {
             return "V1";
@@ -421,7 +423,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public List<SUNMD_GetVIPLiveOnSiteRollTranListResult> SUNMD_GetVIPLiveOnSiteRollTranList(int? pCompNo, long? pUsrId, string pRollTranNo) {
             List<SUNMD_GetVIPLiveOnSiteRollTranListResult> result = null;
 
-            using (SUNVIPDataContext _dc = new SUNVIPDataContext(__cs)) {
+            using (SUNVIPDataContext _dc = new SUNVIPDataContext(__cs_API_SUNERP)) {
                 _dc.CommandTimeout = 1200;
                 result = _dc.SUNMD_GetVIPLiveOnSiteRollTranList(pCompNo, pUsrId ?? 0, pRollTranNo).ToList();
             }

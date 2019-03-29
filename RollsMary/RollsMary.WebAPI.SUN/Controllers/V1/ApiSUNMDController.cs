@@ -24,6 +24,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         //readonly db
         public string __cs_API = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
 
+        public string __cs_API_SUNERP = ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"].ConnectionString;
+
         [HttpPost]
         public string GetVersion() {
 
@@ -341,7 +343,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 pXMLAgentCodeIn = XElement.Parse(_pXMLAgentCodeInStr);
 
                 //Get Data
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API_SUNERP)) {
                     _lstOrg = _dc.SUNMD_GetAgentActivityByDate(pXMLAgentCodeIn, pRt.pFromDate, pRt.pToDate).ToList();
 
                     _agentInfoLst = _dc.SUNMD_GetAgentActivityInfoByAgent(pXMLAgentCodeIn).ToList();
@@ -581,7 +583,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rp.wLst = new List<GetCurActiveRollTranDataModel>();
                 List<SUNMD_GetCurActiveRollTranResult> _lst = new List<SUNMD_GetCurActiveRollTranResult>();
 
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API_SUNERP)) {
                     _lst = _dc.SUNMD_GetCurActiveRollTran(pRt.pAgentCodeIn).ToList();
                 }
                 if (_lst.Any()) {
@@ -646,8 +648,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     List<SUNMD_GetMDContactNotesDtlByRowIDResult> _rtndtl = new List<SUNMD_GetMDContactNotesDtlByRowIDResult>();
 
                     using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
-                        _rtn = _dc.SUNMD_GetMDContactNotesByRowID(pRt.pRollTranNo, pRt.pRowID).FirstOrDefault();
                         _rtndtl = _dc.SUNMD_GetMDContactNotesDtlByRowID(pRt.pRollTranNo, pRt.pRowID).ToList();
+                    }
+
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API_SUNERP)) {
+                        _rtn = _dc.SUNMD_GetMDContactNotesByRowID(pRt.pRollTranNo, pRt.pRowID).FirstOrDefault();
                     }
                     if (_rtn != null) {
                         _rp.result = _rtn.CastWithPropertyNames<MDContactNoteDataModel>();
@@ -1249,7 +1254,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 List<SUNMD_GetHasActivityAgentCountByDateResult> _result = new List<SUNMD_GetHasActivityAgentCountByDateResult>();
 
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API_SUNERP)) {
                     XElement pXML = null;
                     if (pRt.wAgentCodeInLst != null) {
                         string _pXMLStr = Transform.ToXML<AgentCodeInModel>(pRt.wAgentCodeInLst).InnerXml;
@@ -1520,7 +1525,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public List<SUNMD_GetCurActiveRollTranV2Result> SUNMD_GetCurActiveRollTranV2(string pType, int? pCompNo, string pRollTranNo, string pAgentCodeIn, string pIpAddress, decimal? pLatitude, decimal? pLongitude) {
             List<SUNMD_GetCurActiveRollTranV2Result> result = null;
 
-            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API_SUNERP)) {
                 result = _dc.SUNMD_GetCurActiveRollTranV2(pType, pCompNo, pRollTranNo, pAgentCodeIn, pIpAddress, pLatitude ?? 0, pLongitude ?? 0).ToList();
             }
 
@@ -1775,7 +1780,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public SUNMD_GetMDContactNotesByRowIDResult SUNMD_GetMDContactNotesByRowID(string pTranNo) {
             SUNMD_GetMDContactNotesByRowIDResult result = null;
 
-            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API_SUNERP)) {
                 result = _dc.SUNMD_GetMDContactNotesByRowID(pTranNo, 0).FirstOrDefault();
             }
 
