@@ -1554,7 +1554,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             string _pXMLStr_UsrSMSTel = string.Empty;
                                             string _pXMLStr_UsrSMSGroupSet = string.Empty;
                                             string _pXMLStrAuthAccess = string.Empty;
-                                            
+
                                             _pXMLString = Transform.ToXML<GetAgent_ByKeyResult>(_agentDtlResultList).InnerXml;
                                             _pXMLStr_UsrSMSTel = Transform.ToXML<GetUsrSMSTel_ByUserModel>(_usrSMSTelChangeList).InnerXml;
                                             _pXMLStr_UsrSMSGroupSet = Transform.ToXML<GetUsrSMSGroupSetModel>(UsrSMSGroupSet).InnerXml;
@@ -1981,6 +1981,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             _agentDtlResult.wAgentLevel = UpLvAgent.wAgentLevel;
                                             _agentDtlResult.wStoreLock = 'N';
                                             _agentDtlResult.wStoreNegative = 'N';
+                                            //2019-3-28 一熊戶口同步的問題
+                                            _agentDtlResult.wFromPage = "SC_SET_AGENT_AUTH";
+
                                             if (UpLvAgent.wAgentLevel.Equals("1")) {
                                                 _agentDtlResult.wIsShareGrp = 'Y';
                                             }
@@ -1998,7 +2001,15 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             _pXMLStr_UsrSMSTel = Transform.ToXML<GetUsrSMSTel_ByUserModel>(_usrSMSTelChangeList).InnerXml;
                                             _pXMLStr_UsrSMSGroupSet = Transform.ToXML<GetUsrSMSGroupSetModel>(UsrSMSGroupSet).InnerXml;
 
+
                                             _newAgentCodeIn = _webApiInfo.SetAgentInsert(_pXMLString, _pXMLStr_UsrSMSTel, _pXMLStr_UsrSMSGroupSet, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            //call 原來的API 不寫入隊列 這裡不確認sp返回的類型
+                                            _webApiInfo.SynRecToOthLineGrp(_agentDtlResult.wCompNo, _agentDtlResult.RowID, "I", _agentDtlResult.wLineGrp, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                            //call 不成功
+                                            if (_apiDone_ErrMsg != "OK") {
+                                                _webApiInfo.SynRecToOtherParties(_agentDtlResult.RowID, _pXMLString, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                            }
 
                                             if (!string.IsNullOrWhiteSpace(_newAgentCodeIn)) {
                                                 List<GetAgentAuthAccessLstResult> _tempAgentAuthAccessLstResult = new List<GetAgentAuthAccessLstResult>();
@@ -2214,7 +2225,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     _dict.Add("wSuccess", _rtn.wSuccess.ToString());
                     string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
                     string _postData = Utils.CreateFormattedPostRequest(_dict);
-                    _webApiInfo.SetNotifyUrlLog(_url,_postData, _res, _rp.wRequestID);
+                    _webApiInfo.SetNotifyUrlLog(_url, _postData, _res, _rp.wRequestID);
                 }
 
             } catch (Exception ex) {

@@ -117,6 +117,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>CRMApiSC.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\Extend\GetAgent_ByKeyResult.cs" />
     <Compile Include="DataContext\SUNERPApiSC.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

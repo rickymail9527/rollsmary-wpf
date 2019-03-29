@@ -974,4 +974,25 @@
       <Column Name="" Member="Column1" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spa.SynRecToOthLineGrp" Method="SynRecToOthLineGrp" IsComposable="true">
+    <Parameter Name="pCompMainNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTableName" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pRowId" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pActionType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pAgentLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pSyncType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pIsPostNow" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="object" />
+  </Function>
+  <Function Name="spa.SynRecToOtherParties" Method="SynRecToOtherParties">
+    <Parameter Name="pCompMainNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pActionName" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pSyncRefRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pSyncData" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pActionType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+  </Function>
 </Database>
