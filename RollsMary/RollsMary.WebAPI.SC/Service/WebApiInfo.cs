@@ -1196,39 +1196,5 @@ namespace RollsMary.WebAPI.SC.Service {
                 throw new Exception(_ex.Message);
             }
         }
-
-        public void SynRecToOthLineGrp(int pCompMainNo, long pRowId, string pActionType, string pAgentLineGrp, ref int? pErrCode, ref string pMsg) {
-            try {
-                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString)) {
-                    _dc.SynRecToOthLineGrp(pCompMainNo, "mAgent", pRowId, pActionType, pAgentLineGrp, "AGENTONLY", false, ref pErrCode, ref pMsg);
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SynRecToOthLineGrp", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
-        public void SynRecToOtherParties(long pRowId, string pXMLString, ref int? pErrCode, ref string pMsg) {
-            try {
-                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString)) {
-                    _dc.SynRecToOtherParties(95, "AGENT", pRowId, XElement.Parse(pXMLString), "I", ref pErrCode, ref pMsg);
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SynRecToOtherParties", _ex);
-                throw new Exception(_ex.Message);
-
-            }
-        }
-
-
     }
 }
