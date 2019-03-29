@@ -654,6 +654,9 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollTranDtlRatioRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollTranDtl_ByGuidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollTranForUpdateByCageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

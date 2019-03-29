@@ -358,6 +358,7 @@ namespace RollsMary.Share.Models {
         public Char wRateType { get; set; }
         public Char wIsSkipNation { get; set; }
         public string wSettleCurrCode { get; set; }
+        public decimal wMthRate { get; set; }
     }
 
     public class RequestModel {

@@ -1272,11 +1272,17 @@ namespace RollsMary.Marker.ViewModel {
         //public bool IsRateTypeEnable { get { return IsEnabled && (!new string[] { "macau", "philippines", "manila" }.Contains(LoginInfo.wLocation)); } }
         public bool IsRateTypeEnable {
             get {
+                if (IsLockRateType) {
+                    return false;
+                }
+
                 bool IsContain = SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault().Contains(LoginInfo.wLocation);
 
                 return IsEnabled && !IsContain;
             }
         }
+
+        private bool IsLockRateType = false;
 
 
         private bool __IsEnableCreditDayRate = false;
@@ -1481,9 +1487,20 @@ namespace RollsMary.Marker.ViewModel {
                     wRollingAgentCodeIn = ((FinancialCentreModel)ParamIn).wRollingAgentCodeIn;
                     RollingDtl = ((FinancialCentreModel)ParamIn).RollingDtl;
                     wRateType = ((FinancialCentreModel)ParamIn).wRateType;
+
                     UcAmountVM.wSourceCurrCode = ((FinancialCentreModel)ParamIn).wSettleCurrCode;
                     UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
-                    UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;                  
+                    UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+
+                    IsLockRateType = true;
+                    
+
+                    if (wRateType == 'M') {
+                        UcAmountVM.IsReadOnlywFxRate = true;
+                        UcAmountVM.IsEnabledwCurrCode = false;
+                        UcAmountVM.wSourceFxRate = ((FinancialCentreModel)ParamIn).RollingDtl.wMthRate;                        
+                        RaisePropertyChanged("IsRateTypeEnable");
+                    }
 
                 }
 

@@ -113,7 +113,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 if (_TransferResult.Count() >  0) {
                     var result = from tg in _TransferResult.Where(w => (w.wIsInternalTran == 'N' || IsShowInternalTran) && w.wAction == 'Y')
                                  group tg by new { tg.wCageCodeIn, tg.wTranAgentCodeIn, tg.wTranAgentCode, tg.wTranAgentCode_Display, tg.wCompCName, tg.wCageCName ,
-                                     tg.wCurrCode , tg.wFxRate, tg.wFxRateToHKD, tg.wTransferName, tg.wTranType, tg.wIsInternalTran} into g
+                                     tg.wCurrCode , tg.wTransferName, tg.wTranType, tg.wIsInternalTran} into g
                                  select new {
                                    wCageCodeIn = g.Key.wCageCodeIn
                                    ,wTranAgentCodeIn = g.Key.wTranAgentCodeIn
@@ -122,8 +122,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                                    ,wCompCName = g.Key.wCompCName
                                    ,wCageCName = g.Key.wCageCName
                                    ,wCurrCode = g.Key.wCurrCode
-                                   ,wFxRate = g.Key.wFxRate
-                                   ,wFxRateToHKD = g.Key.wFxRateToHKD
+                                   //,wFxRate = g.Key.wFxRate
+                                   //,wFxRateToHKD = g.Key.wFxRateToHKD
                                    ,wTransferName = g.Key.wTransferName
                                    ,wTranType = g.Key.wTranType
                                    ,wIsInternalTran = g.Key.wIsInternalTran
@@ -147,8 +147,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                             , wCompCName = item.wCompCName
                             , wCageCName = item.wCageCName
                             , wCurrCode = item.wCurrCode
-                            , wFxRate = item.wFxRate
-                            , wFxRateToHKD = item.wFxRateToHKD
+                            //, wFxRate = item.wFxRate
+                            //, wFxRateToHKD = item.wFxRateToHKD
                             , wTransferName = item.wTransferName
                             , wTranType = item.wTranType
                             , wIsInternalTran = item.wCageCodeIn == LoginInfo.wCageCodeIn && item.wIsInternalTran == 'N' ? 'N' : item.wIsInternalTran 
