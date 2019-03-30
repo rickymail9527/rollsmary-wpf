@@ -55,6 +55,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         public override void Preload() {
 
+            Set_CommandEnable(CommandLst.DelCommand, false);
+
             __PageAgentCodeIn = (((RollingTranModel)ParamIn).wAgentCodeIn);
 
             wRollingKey = (((RollingTranModel)ParamIn).wRollingKey);
@@ -67,6 +69,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             VisRtnNNChip = (((RollingTranModel)ParamIn).wCardStatus) == "O";
             wRateType = (((RollingTranModel)ParamIn).wRateType) ?? 'D';
 
+            
 
             switch (wExchangeType) {
                 case "CHECKOUT":

@@ -1847,7 +1847,7 @@
                                                     <TextBlock
                                                         Margin="0,0,0,10"
                                                         Style="{StaticResource LabelStyle}"
-                                                        Text="{x:Static lang:Lang.wCashAmt}" />
+                                                        Text="{x:Static lang:Lang.txtCashTypeCC}" />
                                                     <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wDrawChipAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                 </StackPanel>
 

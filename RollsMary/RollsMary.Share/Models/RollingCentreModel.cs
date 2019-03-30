@@ -38,6 +38,7 @@ namespace RollsMary.Share.Models {
         public decimal wFxRateChip { get; set; }
         public string wIsRealCash { get; set; }
         public decimal wRealCashAmt { get; set; }
+        public decimal wRealChipAmt { get; set; }
         public decimal wCashAmt { get; set; }
         public decimal wCapitalAmt { get; set; }
         public decimal wIOUAmt { get; set; }

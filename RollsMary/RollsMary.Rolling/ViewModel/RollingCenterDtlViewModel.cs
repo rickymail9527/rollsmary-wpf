@@ -119,7 +119,7 @@ namespace RollsMary.Rolling.ViewModel {
                     }
 
                     if (UcAgentVM.AgentData != null) {
-                        GetRollingCentreSpecialRatioCheck(UcAgentVM.wAgentCodeIn);
+                        GetRollingCentreSpecialRatioCheck(UcAgentVM.AgentData.wAgentCodeIn);
                     }
 
                 } else {
@@ -2049,8 +2049,9 @@ namespace RollsMary.Rolling.ViewModel {
                     wIsLocalCapital = 'N',
                     wIsSkipNation = wIsSkipNation,
                     wPeriodCodeIn = LoginInfo.wPeriodCodeIn,
-                    wIsRealCash = wDrawAmount != 0 ? "Y" : "N",
-                    wRealCashAmt = wDrawAmount,
+                    wIsRealCash = wDrawCashAmount != 0 ? "Y" : "N",
+                    wRealCashAmt = wDrawCashAmount,
+                    wRealChipAmt = wDrawChipAmount,
                     wCashAmt = wRollCashAmt,
                     wCapitalAmt = wRollCapitalAmt,
                     wIOUAmt = wRollIOUAmt,
@@ -2271,7 +2272,7 @@ namespace RollsMary.Rolling.ViewModel {
                     //左手邊LIST
                     //------------------------------------------------------------------------------------------------------------------
                     List<GetRollingCenterSourceHistoryModel> chipmodelLst = new List<GetRollingCenterSourceHistoryModel>();
-                    var _Rst = GetRollingCenterSourceHistoryRst.Where(x => x.wStatus != 'V' && (x.wType == "CASH" || x.wType == "ECHIP_B"))
+                    var _Rst = GetRollingCenterSourceHistoryRst.Where(x => x.wStatus != 'V' && (x.wType == "CASH" || x.wType == "CASH_CHIP" || x.wType == "ECHIP_B"))
                             .GroupBy(l => new { l.wGuid, l.wStatus })
                             .Select(cl => new {
 
@@ -2605,7 +2606,7 @@ namespace RollsMary.Rolling.ViewModel {
             if (string.IsNullOrEmpty(pGuid))
                 rtn = Lang.txtCash;
             else {
-                var res = from rs in GetRollingCenterSourceHistoryRst.Where(x => (x.wType == "CASH" || x.wType == "ECHIP_B") && x.wGuid == pGuid)
+                var res = from rs in GetRollingCenterSourceHistoryRst.Where(x => (x.wType == "CASH" || x.wType == "CASH_CHIP" || x.wType == "ECHIP_B") && x.wGuid == pGuid)
                           group rs by new { rs.wSourceType } into g
                           select new { wSourceType = g.Key.wSourceType };
 
@@ -2624,7 +2625,7 @@ namespace RollsMary.Rolling.ViewModel {
             string rtn = "";
 
             foreach (var item in pRst
-                    .Where(x => (x.wType == "CASH" || x.wType == "ECHIP_B"))) {
+                    .Where(x => (x.wType == "CASH" || x.wType == "CASH_CHIP" || x.wType == "ECHIP_B"))) {
                 if (rtn != "")
                     rtn = rtn + "/";
 
@@ -2939,7 +2940,7 @@ namespace RollsMary.Rolling.ViewModel {
                     if (GetRollingCenterLst_CR.Count() > 0 && _CashRecord == null) _CashRecord = GetRollingCenterLst_CR.FirstOrDefault();
                     wHistoryTitle = Lang.txtTransferCentre + Lang.txtAgentSummaryDetail;
                     if (_CashRecord != null) {
-                        this.HistoryDtlLst = this.GetRollingCenterSourceHistoryRst.Where(x => x.wGuid == _CashRecord.wGuid && (x.wType == "CASH" || x.wType == "ECHIP_B")).ToList();
+                        this.HistoryDtlLst = this.GetRollingCenterSourceHistoryRst.Where(x => x.wGuid == _CashRecord.wGuid && (x.wType == "CASH" || x.wType == "CASH_CHIP" || x.wType == "ECHIP_B")).ToList();
                     } else {
                         this.HistoryDtlLst = new List<GetRollingCenterSourceHistoryResult>();
                     }
