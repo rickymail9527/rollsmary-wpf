@@ -855,6 +855,7 @@
     <Compile Include="ResponseModels\Core\GetUsr_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPitRequestDtlRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCentrePreCheckOutRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetRollingSummaryByTranNoRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreInOutRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCentreInOutRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCentreExchangeCurrRp.cs" />

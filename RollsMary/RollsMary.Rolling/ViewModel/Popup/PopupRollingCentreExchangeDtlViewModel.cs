@@ -62,6 +62,17 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                             wTranAgentCode_Display = KeyRollingTransferResult.FirstOrDefault().wTranAgentCode_Display;
                             wCName = KeyRollingTransferResult.FirstOrDefault().wCName;
                             ShowRollingList = Visibility.Visible;
+
+                            //取得轉碼總數
+                            var _rt = __repository.GetRollingSummaryByTranNo(new GetRollingSummaryByTranNoRt {
+                                pTranNo = ((SetRollingCentreExchangeRt)ParamIn.bRt).pRollingXML[0].wRollTranNo,
+                                pBatchGuid = ((SetRollingCentreExchangeRt)ParamIn.bRt).pRollingXML[0].wBatchGuid
+                            });
+                            if (_rt.msg == "OK") {
+                                _GetRollingSummaryByTranNoResult = _rt.mRollingSummary;
+                            } else {
+                                ShowMessage(DialogType.Error, _rt.msg);
+                            }
                         }
                     }
 
@@ -122,6 +133,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         #region Data Binding
 
+        private bool __continueSave = true;
         private Visibility __showRollingList = Visibility.Collapsed;
         public Visibility ShowRollingList { get { return __showRollingList; } set { Set(() => ShowRollingList, ref __showRollingList, value); } }
 
@@ -141,6 +153,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         private bool __CanDel = false;
         public bool CanDel { get { return __CanDel; } set { Set(() => CanDel, ref __CanDel, value); } }
 
+
+        private GetRollingSummaryByTranNoResult _GetRollingSummaryByTranNoResult;
 
         private ObservableCollection<SetRollingCentreExchangeResult> __RollingCentreCheckOutData = new ObservableCollection<SetRollingCentreExchangeResult>();
         public ObservableCollection<SetRollingCentreExchangeResult> RollingCentreCheckOutData { get { return __RollingCentreCheckOutData; } set { Set(() => RollingCentreCheckOutData, ref __RollingCentreCheckOutData, value); } }
@@ -166,6 +180,15 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         }
 
         private void Check_Exchange() {
+            //2019-03-30 一條龍 ,如果 離台泥碼(退碼數) > 轉碼數, 出一個負數提示
+            if (KeyRollingTransferResult != null && _GetRollingSummaryByTranNoResult != null
+                && ((KeyRollingTransferResult.Sum(s => s.wRolling) + _GetRollingSummaryByTranNoResult.wCageDailyBal) < 0 || (KeyRollingTransferResult.Sum(s => s.wRolling) + _GetRollingSummaryByTranNoResult.wCageMthBal) < 0)) {
+                ShowDialogMessage(Lang.global_msgNegativeAmtAfterRolling, DialogType.WarningConfirm);
+                if (!__continueSave) {
+                    __continueSave = true;
+                    return;
+                }
+            }
             //((SetBPlayExchangeRt)ParamIn.bRt).pRunInsert = 'Y';
             Check_ActionCodeProcess("UPDATE", ParamIn, ViewModelCode.POPROLLINGEXCHANGEDTL);
         }
@@ -217,7 +240,18 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
         }
 
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
 
+            if (pFunctionCd == "Pop_Dialog_Message") {
+                if (pRtnType == PopupResultType.Success) {
+                    __continueSave = true;
+                } else {
+                    __continueSave = false;
+                }
+            }
+
+            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
+        }
         #endregion
 
         //Cleanup Action
