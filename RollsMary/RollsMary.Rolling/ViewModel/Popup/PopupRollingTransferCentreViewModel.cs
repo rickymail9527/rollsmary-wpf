@@ -56,15 +56,18 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
 
                     //取得轉碼總數
-                    var _rt = __repository.GetRollingSummaryByTranNo(new GetRollingSummaryByTranNoRt {
-                        pTranNo = ((RollingCentreChipIModel)ParamIn.bData).wRollTranNo,
-                        pBatchGuid = ((RollingCentreChipIModel)ParamIn.bData).wBatchGuid
-                    });
-                    if (_rt.msg == "OK") {
-                        _GetRollingSummaryByTranNoResult = _rt.mRollingSummary;
-                    } else {
-                        ShowMessage(DialogType.Error, _rt.msg);
+                    if (ParamIn.bData != null) {
+                        var _rt = __repository.GetRollingSummaryByTranNo(new GetRollingSummaryByTranNoRt {
+                            pTranNo = ((RollingCentreChipIModel)ParamIn.bData).wRollTranNo,
+                            pBatchGuid = ((RollingCentreChipIModel)ParamIn.bData).wBatchGuid
+                        });
+                        if (_rt.msg == "OK") {
+                            _GetRollingSummaryByTranNoResult = _rt.mRollingSummary;
+                        } else {
+                            ShowMessage(DialogType.Error, _rt.msg);
+                        }
                     }
+
                 }
 
                 if (TransferResult.Any()) {
