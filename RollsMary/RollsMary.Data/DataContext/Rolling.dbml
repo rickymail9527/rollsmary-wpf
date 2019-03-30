@@ -2984,4 +2984,16 @@
       <Column Name="wFxRate" Type="System.Decimal" DbType="Decimal(12,6) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRollingSummaryByTranNo" Method="GetRollingSummaryByTranNo">
+    <Parameter Name="pTranNo" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pBatchGuid" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetRollingSummaryByTranNoResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wShowType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCageDailyBal" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wCageMthBal" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

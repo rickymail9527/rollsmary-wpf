@@ -1343,6 +1343,19 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        public GetRollingSummaryByTranNoRp GetRollingSummaryByTranNo(GetRollingSummaryByTranNoRt pRt) {
+            GetRollingSummaryByTranNoRp _rtn = new GetRollingSummaryByTranNoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.GetRollingSummaryByTranNo(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         #region "SUNERP"
         public async Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
             GetAgentProfileAppsSettingRp _rtn = new GetAgentProfileAppsSettingRp();

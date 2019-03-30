@@ -278,7 +278,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                             pTCM.TransferCentreResult.Add(_castedResult);
                         });
 
-
+                    pTCM.bData = _RollingXML[0];
                     bool rtn = CreatePopup(typeof(RollsMary.Rolling.View.Popup.PopupRollingTransferCentreView), "COUNTERROLLINGCHECKOUT", pTCM);
 
                     pTCM.pTM.wAuthBy = __UpdateAuthRid;

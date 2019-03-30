@@ -2,7 +2,10 @@
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
+using RollsMary.Rolling.RollingService;
+using RollsMary.Rolling.Service;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -24,10 +27,13 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopupRollingTransferCentreViewModel>(TypeKey);
         }
 
+        private bool __continueSave = true;
+        private IRollingRepository __repository;
         /// <summary>
         /// Initializes a new instance of the PopupTransferCentreViewModel class.
         /// </summary>
-        public PopupRollingTransferCentreViewModel() {
+        public PopupRollingTransferCentreViewModel(IRollingRepository pRepository) {
+            __repository = pRepository;
             //Set ViewModel Setting
             FunctionCd = Share.Global.Constants.ViewModelCode.TRANSFERCENTRE;
             ModuleTitle = Lang.txtTransferCentre;
@@ -47,6 +53,18 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                     wTranAgentCode_Display = KeyRollingTransferResult.FirstOrDefault().wTranAgentCode_Display;
                     wCName = KeyRollingTransferResult.FirstOrDefault().wCName;
                     ShowRollingList = Visibility.Visible;
+
+
+                    //取得轉碼總數
+                    var _rt = __repository.GetRollingSummaryByTranNo(new GetRollingSummaryByTranNoRt {
+                        pTranNo = ((RollingCentreChipIModel)ParamIn.bData).wRollTranNo,
+                        pBatchGuid = ((RollingCentreChipIModel)ParamIn.bData).wBatchGuid
+                    });
+                    if (_rt.msg == "OK") {
+                        _GetRollingSummaryByTranNoResult = _rt.mRollingSummary;
+                    } else {
+                        ShowMessage(DialogType.Error, _rt.msg);
+                    }
                 }
 
                 if (TransferResult.Any()) {
@@ -59,6 +77,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
             base.Preload();
         }
+
+        private GetRollingSummaryByTranNoResult _GetRollingSummaryByTranNoResult;
 
         private bool __isBusy1;
         public bool IsBusy1 { get { return __isBusy1; } set { Set(() => IsBusy1, ref __isBusy1, value); } }
@@ -153,6 +173,15 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         public Visibility VisShowInternalTran { get { return _VisShowInternalTran; } set { Set(() => VisShowInternalTran, ref _VisShowInternalTran, value); } }
 
         public override bool Before_SaveCommand() {
+            //2019-03-30 一條龍 ,如果 離台泥碼(退碼數) > 轉碼數, 出一個負數提示
+            if (KeyRollingTransferResult != null && _GetRollingSummaryByTranNoResult != null
+               && ((KeyRollingTransferResult.Sum(s => s.wRolling) + _GetRollingSummaryByTranNoResult.wCageDailyBal) < 0 || (KeyRollingTransferResult.Sum(s => s.wRolling) + _GetRollingSummaryByTranNoResult.wCageMthBal) < 0)) {
+                ShowDialogMessage(Lang.global_msgNegativeAmtAfterRolling, DialogType.WarningConfirm);
+                if (!__continueSave) {
+                    __continueSave = true;
+                    return false;
+                }
+            }
 
             Set_FunctionEvent("CRM_SKIP_IVR", ((TransferCentreModel)ParamIn).pTM.wCRMSkipIVR, typeof(string));
 
@@ -188,6 +217,19 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
 
             return base.Before_SaveCommand();
+        }
+
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+
+            if (pFunctionCd == "Pop_Dialog_Message") {
+                if (pRtnType == PopupResultType.Success) {
+                    __continueSave = true;
+                } else {
+                    __continueSave = false;
+                }
+            }
+
+            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
 
         public override void Run_SaveCommand() {

@@ -2779,6 +2779,23 @@ namespace RollsMary.Data.Infos.Rolling {
             return _rtnList;
         }
 
+        public GetRollingSummaryByTranNoResult GetRollingSummaryByTranNo(GetRollingSummaryByTranNoRt pRt, ref string pMsg) {
+            GetRollingSummaryByTranNoResult _rtnList = new GetRollingSummaryByTranNoResult();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollingSummaryByTranNo(pRt.pTranNo, pRt.pBatchGuid).FirstOrDefault();
+
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollingSummaryByTranNo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
 
         #region sunerp
         public List<DataContext.SUNERP.RollingContext.GetAgentProfileAppsSettingResult> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt, ref string pMsg) {

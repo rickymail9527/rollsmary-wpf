@@ -2159,7 +2159,7 @@ namespace RollsMary.Rolling.ViewModel {
                 SetRollingBatchRp _rtn = await _repository.SetRollingV2(rt);
 
                 if (_rtn.msg == "OK") {
-					if (!string.IsNullOrEmpty(__Guid)) {
+                    if (!string.IsNullOrEmpty(__Guid)) {
                         SendSMSRollingAsync();
                     }
 
@@ -2315,7 +2315,7 @@ namespace RollsMary.Rolling.ViewModel {
                         TypeCR = "CASH";
                         wDrawCashAmount = GetRollingCenterSourceHistoryRstForDetails.Where(x => x.wType == "CASH").Select(x => x.wAmount).FirstOrDefault();
 
-                    }else if(GetRollingCenterSourceHistoryRstForDetails.Where(x => x.wType == "CASH_CHIP").Any()) {
+                    } else if (GetRollingCenterSourceHistoryRstForDetails.Where(x => x.wType == "CASH_CHIP").Any()) {
 
                         TypeCR = "CASH_CHIP";
                         wDrawChipAmount = GetRollingCenterSourceHistoryRstForDetails.Where(x => x.wType == "CASH_CHIP").Select(x => x.wAmount).FirstOrDefault();
@@ -2654,7 +2654,8 @@ namespace RollsMary.Rolling.ViewModel {
                     break;
                 case "wTranType":
                     if (SelectData.wTranType == "OPERATE" && string.IsNullOrEmpty(SelectData.wTranNo)) {
-                        SelectData.wCardCode = String.Concat("Y", SelectData.wCardCode);
+                        //SelectData.wCardCode = String.Concat("Y", SelectData.wCardCode);
+                        SelectData.wCardCode = GetCardCode(SelectData.wTranType);
                     }
                     break;
             }
@@ -3245,7 +3246,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wCardCode = pRecord.wCardCode,
                     wShowType = pRecord.wType,
                     wChipCode = wChipCode
-                    
+
 
                 }, true);
             } else {
@@ -3268,8 +3269,43 @@ namespace RollsMary.Rolling.ViewModel {
 
         }
         private async void OnAddCard() {
+            int _SeqNo = 0;
 
+            if (CardListData.Count > 0) {
+                /*Disabled. Should allow blank card code
+                if (CardListData.Where(x => x.wCardCode == "" && x.wIsKeyType == false).Any()) {
+                    ShowMessage(DialogType.Warning, Lang.msgFillCardNo);
+                    return;
+                }
+                */
+                _SeqNo = CardListData.Max(x => x.wSeqNo) + 1;
+            }
+            GetRollTranDtlByTranNoResult NewRst = new GetRollTranDtlByTranNoResult() {
+                RowID = 0,
+                wCompNo = LoginInfo.wCompNo,
+                wAgentCodeIn = UcAgentVM.wAgentCodeIn,
+                wCardCode = GetCardCode(""),
+                wCashAmt = 0,
+                wCapitalAmt = 0,
+                wIOUAmt = 0,
+                wCIOUAmt = 0,
+                wMIOUAmt = 0,
+                wSetType = "KEY",
+                wIsKeyType = false,
+                wSeqNo = _SeqNo,
+                wRefTranNo = ""
 
+            };
+
+            if (CardListData.Where(q => q.wCardCode.Contains(NewRst.wCardCode)).Count() == 0) {
+                CardListData.Add(NewRst);
+            }
+
+            RaisePropertyChanged("CardListData");
+        }
+
+        private string GetCardCode(string pTranType) {
+            string _cardCode = "";
             int _SeqNo = 0;
 
             if (CardListData.Count > 0) {
@@ -3292,43 +3328,29 @@ namespace RollsMary.Rolling.ViewModel {
                 });
             }
 
+            string _pCardType = "";
 
+            if (pTranType == "OPERATE") {
+                _pCardType = "OPERATE";
+            } else if (wCurrCode == "CNY") {
+                _pCardType = "APLAY_CNY";
+            }
 
             GetCardCodeV2Rt _rt = new GetCardCodeV2Rt {
                 pAgentCodeIn = UcAgentVM.wAgentCodeIn,
                 pCompNo = LoginInfo.wCompNo,
                 pCardCodeXML = _cardLst.ToArray(),
-                pType = wCurrCode == "CNY" ? "APLAY_CNY" : wCurrCode
+                pType = _pCardType
             };
 
-            GetCardCodeV2Rp _a = await _repository.GetCardCodeV2Async(_rt);
+            GetCardCodeV2Rp _a = _repository.GetCardCodeV2(_rt);
             if (_a.msg == "OK" && _a.wRecordCount > 0) {
                 GetCardCodeV2Result _rec = _a.wLst.FirstOrDefault();
-
-                GetRollTranDtlByTranNoResult NewRst = new GetRollTranDtlByTranNoResult() {
-                    RowID = 0,
-                    wCompNo = LoginInfo.wCompNo,
-                    wAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                    wCardCode = _rec.wCardCode,
-                    wCashAmt = 0,
-                    wCapitalAmt = 0,
-                    wIOUAmt = 0,
-                    wCIOUAmt = 0,
-                    wMIOUAmt = 0,
-                    wSetType = "KEY",
-                    wIsKeyType = false,
-                    wSeqNo = _SeqNo,
-                    wRefTranNo = ""
-
-                };
-
-                if (CardListData.Where(q => q.wCardCode.Contains(NewRst.wCardCode)).Count() == 0) {
-                    CardListData.Add(NewRst);
-                }
-
-                RaisePropertyChanged("CardListData");
+                _cardCode = _rec.wCardCode;
             }
+            return _cardCode;
         }
+
         private void OnSwitchEditCommand() {
             VisCardDtl = Visibility.Collapsed;
             VisEditForm = Visibility.Visible;
