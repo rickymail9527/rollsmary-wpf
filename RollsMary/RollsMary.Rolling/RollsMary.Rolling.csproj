@@ -729,6 +729,9 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingCentreInOutRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingCentreResumeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingCentreRtnCurrRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

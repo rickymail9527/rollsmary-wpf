@@ -1864,17 +1864,41 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString() && pRtnType == PopupResultType.Success) {
+            if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString()
+                && pRtnType == PopupResultType.Success) {
                 LoadInfo(curBatchGuid);
                 LoadData(curBatchGuid);
                 OnSwitchEditCommand();
-
-
             }
+
+  
 
 
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+
+            if (pFunctionCd == ViewModelCode.POPROLLINGICR.ToString()) {
+
+                SetRollingCentreResumeRt _rt = new SetRollingCentreResumeRt() {
+                    pBatchGuid = curBatchGuid,
+                    pTranNo = pParam.bRefNo,
+                    pCompNo = LoginInfo.wCompNo,
+                    pCageCodeIn = LoginInfo.wCageCodeIn,
+                    pCounter = LoginInfo.wCounter,
+                    pUpdBy = UpdateUserRid ?? 0
+                };
+                SetRollingCentreResumeRp _a = _repository.SetRollingCentreResume(_rt);
+
+                LoadInfo(curBatchGuid);
+                LoadData(curBatchGuid);
+                OnSwitchEditCommand();
+            }
+
+            base.px_ProcessAction(pFunctionCd, pActionType, pParam);
+        }
+
 
         #endregion
 
@@ -3222,33 +3246,49 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void OnPopICR(object pObject) {
-            //CreatePopup_TransferAllTran(((GetRollingCenterSourceHistoryResult)pRecord).wGuid);
+            
             string pRtnToken = "RollICenterICR";
-
-
+            
             if (pObject is GetRollingCenterSourceHistoryModel) {
+
+
+
+
                 GetRollingCenterSourceHistoryModel pRecord = (GetRollingCenterSourceHistoryModel)pObject;
 
-                CreatePopup(typeof(PopupRollingCenterICRView), pRtnToken, new RollingTranModel() {
-                    bAgentCodeIn = pRecord.wAgentCodeIn,
-                    wBatchGuid = curBatchGuid,
-                    wGuid = pRecord.wGuid,
-                    wAgentCodeIn = pRecord.wAgentCodeIn,
-                    bRefNo = pRecord.wTranNo,
-                    wAgentCardCodeDisplay = pRecord.wCardCode,
-                    wAgentCode_Display = pRecord.wAgentCode_Display,
-                    wAgentCode = pRecord.wAgentCode,
-                    wRollingKey = pRecord.wRollingKey,
-                    wRolling = pRecord.wRolling,
-                    wCurrCode = pRecord.wCurrCode,
-                    wCName = pRecord.wAgentCName,
-                    wRateType = Convert.ToChar(RateType),
-                    wCardCode = pRecord.wCardCode,
-                    wShowType = pRecord.wType,
-                    wChipCode = wChipCode
+                GetRollingCenterSourceHistoryICR_RollingCardRt _rt = new GetRollingCenterSourceHistoryICR_RollingCardRt() {
+                    pBatchGuid = curBatchGuid,
+                    pRefNo = pRecord.wTranNo,
+                    pSourceType = "ROLLING"
+
+                };
+                GetRollingCenterSourceHistoryICR_RollingCardRp _a = _repository.GetRollingCenterSourceHistoryICR_RollingCard(_rt);
+
+                if (_a.msg == "OK" && _a.wRecordCount == 0 && pRecord.IsSuspend) {
+                    Check_ActionCodeProcess("UPDATE", new ModelBase() { bFunctionCd = "SUSPEND", bRefNo = pRecord.wTranNo }, ViewModelCode.POPROLLINGICR);
+                } else {
+                    CreatePopup(typeof(PopupRollingCenterICRView), pRtnToken, new RollingTranModel() {
+                        bAgentCodeIn = pRecord.wAgentCodeIn,
+                        wBatchGuid = curBatchGuid,
+                        wGuid = pRecord.wGuid,
+                        wAgentCodeIn = pRecord.wAgentCodeIn,
+                        bRefNo = pRecord.wTranNo,
+                        wAgentCardCodeDisplay = pRecord.wCardCode,
+                        wAgentCode_Display = pRecord.wAgentCode_Display,
+                        wAgentCode = pRecord.wAgentCode,
+                        wRollingKey = pRecord.wRollingKey,
+                        wRolling = pRecord.wRolling,
+                        wCurrCode = pRecord.wCurrCode,
+                        wCName = pRecord.wAgentCName,
+                        wRateType = Convert.ToChar(RateType),
+                        wCardCode = pRecord.wCardCode,
+                        wShowType = pRecord.wType,
+                        wChipCode = wChipCode
+
+                    }, true);
+                }
 
 
-                }, true);
             } else {
 
                 GetRollingCenterSourceHistoryICR_RollingCardResult pRecord = (GetRollingCenterSourceHistoryICR_RollingCardResult)pObject;

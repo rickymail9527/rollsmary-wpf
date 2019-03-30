@@ -1673,6 +1673,25 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public SetRollingCentreResumeRp SetRollingCentreResume(SetRollingCentreResumeRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            string _guid = "";
+
+            SetRollingCentreResumeRp _rp = new SetRollingCentreResumeRp();
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.SetRollingCentreResume(pRt, ref _guid, ref _ErrCode, ref _msg);
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
         #region SUNERP
 
         public GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {

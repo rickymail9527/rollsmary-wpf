@@ -157,6 +157,18 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         }
 
 
+        private char _IsSuspend = 'N';
+        public char IsSuspend {
+            get {
+                return _IsSuspend;
+            }
+            set {
+                Set(() => IsSuspend, ref _IsSuspend, value);
+            }
+
+        }
+
+
         private string _wAgentCName = "";
         public string wAgentCName {
             get {
@@ -514,7 +526,6 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                     ICRRst = _rst;
 
                     wDrawAmount = _rst.wICRAmount;
-
                 }
 
 

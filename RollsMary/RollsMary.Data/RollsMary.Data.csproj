@@ -2019,6 +2019,7 @@
     <Compile Include="RequestModels\Rolling\SetPitRequestCageActionRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreRtnCurrRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreRtnLastMthRollingRt.cs" />
+    <Compile Include="RequestModels\Rolling\SetRollingCentreResumeRt.cs" />
     <Compile Include="RequestModels\Settlement\GetAgentWynnPointSpecialSetByRowIDRt.cs" />
     <Compile Include="RequestModels\Settlement\GetAgentWynnPointSpecialSetLstRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstant_ChipTranGuidRt.cs" />

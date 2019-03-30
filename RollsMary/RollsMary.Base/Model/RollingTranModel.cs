@@ -61,6 +61,9 @@ namespace RollsMary.Base.Model {
 
         public string wCardStatus { get; set; }
 
+
+
+
     }
 
  }

@@ -2747,6 +2747,29 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
+        public List<SetRollingCentreResumeResult> SetRollingCentreResume(SetRollingCentreResumeRt pRt, ref string pGUID, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingCentreResumeResult> _rtnList = new List<SetRollingCentreResumeResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    
+                    _rtnList = _dc.SetRollingCentreResume(pRt.bMainCompNo, pRt.bMainCageCodeIn,  pRt.bMainCounter
+                        ,pRt.pCompNo,pRt.pCageCodeIn, pRt.pCounter 
+                        ,pRt.pBatchGuid,pRt.pTranNo, pRt.pUpdBy, "", ref pGUID, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreResume", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetRollingCentrePreCheckOutResult> GetRollingCentrePreCheckOut(GetRollingCentrePreCheckOutRt pRt, ref string pMsg) {
             List<GetRollingCentrePreCheckOutResult> _rtnList = null;
             try {

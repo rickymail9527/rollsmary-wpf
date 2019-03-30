@@ -73,7 +73,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 return false;
             }
 
-            if ((wCheckOutCashAmt + wCheckOutChipAmt) <= 0) {
+            if ((wCheckOutCashAmt + wCheckOutChipAmt) <= 0 && wSuspend == 'N') {
                 ShowMessage(DialogType.Warning, Lang.txtMsgLessThanZero);
                 return false;
             }
@@ -241,7 +241,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
                 char _TryRun = 'Y';
 
-                if ((wCheckOutCashAmt + wCheckOutChipAmt) == 0) {
+                if ((wCheckOutCashAmt + wCheckOutChipAmt) == 0 && wSuspend == 'N') {
                     ShowMessage(DialogType.Warning, Lang.global_msgInputAmountError);
                     return;
 

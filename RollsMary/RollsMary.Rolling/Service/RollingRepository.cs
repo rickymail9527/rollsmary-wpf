@@ -1081,6 +1081,18 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        public GetRollingCenterSourceHistoryICR_RollingCardRp GetRollingCenterSourceHistoryICR_RollingCard(GetRollingCenterSourceHistoryICR_RollingCardRt pRt) {
+            GetRollingCenterSourceHistoryICR_RollingCardRp _rtn = new GetRollingCenterSourceHistoryICR_RollingCardRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetRollingCenterSourceHistoryICR_RollingCard(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<SetRollingCentreChipI_WithdrawRp> SetRollingCentreChipI_WithdrawAsync(SetRollingCentreChipI_WithdrawRt pRt) {
             SetRollingCentreChipI_WithdrawRp _rtn = new SetRollingCentreChipI_WithdrawRp();
             using (var _client = CreateClient()) {
@@ -1349,6 +1361,21 @@ namespace RollsMary.Rolling.Service {
                 try {
                     pRt.bMainCompNo = LoginInfo.wCompMainNo;
                     _rtn = _client.GetRollingSummaryByTranNo(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetRollingCentreResumeRp SetRollingCentreResume(SetRollingCentreResumeRt pRt) {
+            SetRollingCentreResumeRp _rtn = new SetRollingCentreResumeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    pRt.bMainCageCodeIn = LoginInfo.wCageMainCodeIn;
+                    pRt.bMainCounter = LoginInfo.wCounterMain;
+                    _rtn = _client.SetRollingCentreResume(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

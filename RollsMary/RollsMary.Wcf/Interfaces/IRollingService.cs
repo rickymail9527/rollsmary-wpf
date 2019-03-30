@@ -511,6 +511,11 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetRollingSummaryByTranNo")]
         GetRollingSummaryByTranNoRp GetRollingSummaryByTranNo(GetRollingSummaryByTranNoRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentreResume")]
+        SetRollingCentreResumeRp SetRollingCentreResume(SetRollingCentreResumeRt pRt);
+
         #region SUNERP
         [OperationInspectorBehavior]
         [OperationContract]
