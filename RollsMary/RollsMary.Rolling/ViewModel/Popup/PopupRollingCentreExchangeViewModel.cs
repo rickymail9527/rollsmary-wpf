@@ -303,7 +303,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         }
 
         public decimal? wWinLoss {
-            get { return wPreTableCheckOutAmt + wTableCheckOutAmt - wRollingKey + wTips + wCashOut; }
+            get { return GetRollingCenterLst_CHIPI.Sum(s => s.wICRAmount) + wPreTableCheckOutAmt + wTableCheckOutAmt - wRollingKey + wTips + wCashOut; }
             set { }
         }
 

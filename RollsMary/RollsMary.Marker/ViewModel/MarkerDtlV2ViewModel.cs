@@ -1493,11 +1493,11 @@ namespace RollsMary.Marker.ViewModel {
                     UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
 
                     IsLockRateType = true;
-                    
+                    UcAmountVM.IsReadOnlywFxRate = true;
+                    UcAmountVM.IsEnabledwCurrCode = false;
 
                     if (wRateType == 'M') {
-                        UcAmountVM.IsReadOnlywFxRate = true;
-                        UcAmountVM.IsEnabledwCurrCode = false;
+                        
                         UcAmountVM.wSourceFxRate = ((FinancialCentreModel)ParamIn).RollingDtl.wMthRate;                        
                         RaisePropertyChanged("IsRateTypeEnable");
                     }
