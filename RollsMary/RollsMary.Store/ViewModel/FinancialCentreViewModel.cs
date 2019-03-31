@@ -345,10 +345,10 @@ namespace RollsMary.Store.ViewModel {
                             UcAmountVM_To.IsReadOnlywAmount = true;//跨區不能改貨幣
                             wRemark = ((FinancialCentreModel)ParamIn).wRemark;
 
-
+                            UcAmount_DepositTypeVM.wAmount_CashChip = ((FinancialCentreModel)ParamIn).wAmount;
                             UcAmount_DepositTypeVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
                             UcAmount_DepositTypeVM.IsEnabledwCurrCode = false;//跨區不能改提取金額
-                            UcAmount_DepositTypeVM.IsReadOnlywAmount = true;//跨區不能改貨幣
+                            //UcAmount_DepositTypeVM.IsReadOnlywAmount = true;//跨區不能改貨幣
 
                             if (FinancialServiceType == "TRANSFER") {
                                 UcAgentVM_Transfer.wAgentCodeIn = ((FinancialCentreModel)ParamIn).wPropsChipAgentCodeIn;
@@ -397,9 +397,10 @@ namespace RollsMary.Store.ViewModel {
                                 UcAmountVM_To.IsEnabledwCurrCode = false;//跨區不能改提取金額
                                 UcAmountVM_To.IsReadOnlywAmount = true;//跨區不能改貨幣
 
+                                UcAmount_DepositTypeVM.wAmount_CashChip = ((FinancialCentreModel)ParamIn).wAmount;
                                 UcAmount_DepositTypeVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
                                 UcAmount_DepositTypeVM.IsEnabledwCurrCode = false;//跨區不能改提取金額
-                                UcAmount_DepositTypeVM.IsReadOnlywAmount = true;//跨區不能改貨幣
+                                //UcAmount_DepositTypeVM.IsReadOnlywAmount = true;//跨區不能改貨幣
                             }
                             break;
                         case "SCMv3_APlay":
@@ -414,9 +415,10 @@ namespace RollsMary.Store.ViewModel {
                             UcAmountVM_To.IsReadOnlywAmount = true;//跨區不能改貨幣
 
 
+                            UcAmount_DepositTypeVM.wAmount_CashChip = ((FinancialCentreModel)ParamIn).wAmount;
                             UcAmount_DepositTypeVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
                             UcAmount_DepositTypeVM.IsEnabledwCurrCode = false;//跨區不能改提取金額
-                            UcAmount_DepositTypeVM.IsReadOnlywAmount = true;//跨區不能改貨幣
+                            //UcAmount_DepositTypeVM.IsReadOnlywAmount = true;//跨區不能改貨幣
 
                             wRemark = ((FinancialCentreModel)ParamIn).wRemark;
                             if (FinancialServiceType == "TRANSFER") {
