@@ -882,6 +882,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetTransferAllTran_PrintRp GetTransferAllTran_Print(GetByGUIDRt pRt) {
+            GetTransferAllTran_PrintRp _rp = new GetTransferAllTran_PrintRp();
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetTransferAllTran_Print(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         public GetIOUTran_Base_GroupIOURp GetIOUTran_Base_GroupIOU(GetIOUTran_Base_GroupIOURt pRt) {
             GetIOUTran_Base_GroupIOURp _rp = new GetIOUTran_Base_GroupIOURp();
             string _msg = String.Empty;

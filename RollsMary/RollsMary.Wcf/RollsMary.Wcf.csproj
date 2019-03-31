@@ -535,6 +535,7 @@
     <Compile Include="ResponseModels\Agent\SetApiGoogleTranslateRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentProfileOthers_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentByCategoryDocTypeRp.cs" />
+    <Compile Include="ResponseModels\Base\GetTransferAllTran_PrintRp.cs" />
     <Compile Include="ResponseModels\Base\SetApiGoogleTranslateRp.cs" />
     <Compile Include="ResponseModels\BPlay\CheckCanBPlayMaxRatioRp.cs" />
     <Compile Include="ResponseModels\BPlay\GetBPlayAgentProfileExtRp.cs" />

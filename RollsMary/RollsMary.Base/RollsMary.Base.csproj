@@ -2308,6 +2308,9 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetTransferAllTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetTransferAllTran_PrintRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetUserRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

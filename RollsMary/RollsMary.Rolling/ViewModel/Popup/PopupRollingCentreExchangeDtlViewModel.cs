@@ -206,9 +206,18 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                     if (_u.ErrCode == 0) {
                         SendSMSCentre(_u.wGUID);
 
+              
+
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
 
-                        Run_CloseCommand(PopupResultType.Success);
+                        if (ParamIn.bIsPrint) {
+                            BasePrint(_u.wGUID);
+                        } else {
+                            Run_CloseCommand(PopupResultType.Success);
+                        }
+
+
+                        
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgFail + _u.msg);
                     }

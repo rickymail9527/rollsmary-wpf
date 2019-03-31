@@ -850,6 +850,11 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetPreviewPrintOutInfo")]
         GetPreviewPrintOutInfoRp GetPreviewPrintOutInfo(GetPreviewPrintOutInfoRt rt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTransferAllTran_Print")]
+        GetTransferAllTran_PrintRp GetTransferAllTran_Print(GetByGUIDRt pRt);
+
         #region "SUNERP"
         [OperationInspectorBehavior]
         [OperationContract]

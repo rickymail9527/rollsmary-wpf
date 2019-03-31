@@ -710,6 +710,73 @@ namespace RollsMary.Base.ViewModel {
 
         }
 
+        protected async void BasePrint(string pGuid) {
+            try {
+
+                GetTransferAllTran_PrintRp _p = await _repository.GetTransferAllTran_PrintAsync(new GetByGUIDRt() { pGuid = pGuid });
+                List<GetTransferAllTran_PrintResult> list = new List<GetTransferAllTran_PrintResult>() { };
+                list = _p.wLst.ToList();
+
+                if (list == null || list.Count() == 0) {
+                    return;
+                }
+
+                //For Task #14060  合併 存錢 & 贏錢 Printout (OP#1325)
+                List<long> _chipRowIdLst = new List<long>();
+                if (list.Where(s => s.wTransferType == "CHIP" && s.wType != "I" && s.wIsInternal == "N" && s.wPrtPage == 1).Count() >= 2) {
+                    //要做grouping 1, agentcodein, 2, wTranType, 3, currcode
+                    var _groupList =
+                        (from t in
+                        list.Where(s => s.wTransferType == "CHIP" && s.wType != "I" && s.wIsInternal == "N" && s.wPrtPage == 1)
+                         group t by new { t.wAgentCodeIn, t.wTranType, t.wCurrCode }
+                        into grp
+                         select new {
+                             grp.Key.wAgentCodeIn,
+                             grp.Key.wTranType,
+                             grp.Key.wCurrCode,
+                             wCount = grp.Count()
+                         });
+
+                    //大于=2才合併
+                    var _groupListPrint = _groupList.Where(s => s.wCount >= 2).ToList();
+                    if (_groupListPrint != null && _groupListPrint.Count() > 0) {
+                        foreach (var item in _groupListPrint) {
+                            List<long> _tempRowIdLst = list.Where(s => s.wTransferType == "CHIP" && s.wType != "I" && s.wIsInternal == "N" && s.wPrtPage == 1 && s.wAgentCodeIn == item.wAgentCodeIn && s.wTranType == item.wTranType && s.wCurrCode == item.wCurrCode).Select(s => s.RowID).ToList();
+                            _chipRowIdLst.AddRange(_tempRowIdLst);
+                            await BaseChipsPrint(_tempRowIdLst);
+                        }
+                    }
+                }
+
+                //For Task #19999 多M單 group Print Out (OP#1337)
+                List<long> _IOURowIdLst = new List<long>();
+                if (list.Where(s => new string[] { "IOU", "SPIOU" }.Contains(s.wTransferType) && s.wIsInternal == "N" && s.wPrtPage == 1).Count() >= 2) {
+                    GetIOUTran_Base_GroupIOURp _u = _repository.GetIOUTran_Base_GroupIOU(new GetIOUTran_Base_GroupIOURt() { pRowIDCSV = string.Join(",", list.Where(s => new string[] { "IOU", "SPIOU" }.Contains(s.wTransferType) && s.wIsInternal == "N" && s.wPrtPage == 1).Select(s => s.RowID)) });
+
+                    foreach (var item in _u.wLst) {
+                        if (_u.wLst.Where(q => q.wGuid == item.wGuid).Count() > 1 && !_IOURowIdLst.Contains(item.RowID ?? 0)) {
+                            foreach (var groupitem in _u.wLst.Where(q => q.wGuid == item.wGuid).ToList()) {
+                                _IOURowIdLst.Add(groupitem.RowID ?? 0);
+                            }
+                            string _wTransferType = list.Where(x => x.wIsInternal == "N" && x.wPrtPage == 1 && x.RowID == item.RowID).FirstOrDefault().wTransferType;
+                            await BaseSinglePrint(item.RowID ?? 0, _wTransferType);
+                        }
+                    }
+                }
+
+                foreach (var item in list.Where(x => x.wIsInternal == "N" && x.wPrtPage == 1)) {
+                    if (!_chipRowIdLst.Contains(item.RowID) && !_IOURowIdLst.Contains(item.RowID)) {
+                        await BaseSinglePrint(item.RowID, item.wTransferType);
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            } finally {
+                Run_CloseCommand(true);
+            }
+
+        }
+
         public void GenTransferGuid() {
             TransferGuid = string.Concat(DateTime.UtcNow.AddHours(8).ToString("yyyyMMddHHmmssfff"), "_", LoginInfo.wCompMainNo.ToString().PadRight(4, '0'), "_", "STC");
         }

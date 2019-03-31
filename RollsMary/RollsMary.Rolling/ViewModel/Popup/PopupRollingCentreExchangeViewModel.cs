@@ -103,8 +103,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             base.Preload();
         }
 
-        public override bool Before_SaveCommand() {
-
+        private bool SaveCheck() {
             if (VisTableCheckOut) {
                 if (wTableCheckOutAmt == null) {
                     ShowMessage(DialogType.Warning, Lang.global_msgMissData);
@@ -142,7 +141,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 return false;
             }
 
-            if (wCheckOutCashAmt < 0 || wCheckOutChipAmt < 0 || wChipCardAmt < 0 || wDrawCashAmt < 0 ) {
+            if (wCheckOutCashAmt < 0 || wCheckOutChipAmt < 0 || wChipCardAmt < 0 || wDrawCashAmt < 0) {
                 ShowMessage(DialogType.Warning, Lang.global_msgInputAmountError);
                 return false;
             }
@@ -152,13 +151,27 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 return false;
             }
 
-            return base.Before_SaveCommand();
+            return true;
+
         }
+
+        public override bool Before_SaveCommand() {
+            return SaveCheck() && base.Before_SaveCommand();
+        }
+        public override bool Before_SavePrintCommand() {
+            return SaveCheck() && base.Before_SavePrintCommand();
+        }
+
         public override void Run_SaveCommand() {
 
-            SaveData();
+            SaveData(false);
             base.Run_SaveCommand();
 
+        }
+
+        public override void Run_SavePrintCommand() {
+            SaveData(true);
+            base.Run_SavePrintCommand();
         }
 
         #region Data Binding
@@ -488,7 +501,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         #region Function
 
 
-        private void SaveData() {
+        private void SaveData(bool pPrint) {
             IsBusy = true;
             try {
                 List<Share.Models.RollingCentreExchangeModel> _RollingXML;
@@ -611,7 +624,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
                 CreatePopup(typeof(View.Popup.PopupRollingCentreExchangeDtlView), "PopRollingCentreExchange", new ModelBase() {
                     bType = "CHECKOUT",
-                    bRt = rt
+                    bRt = rt,
+                    bIsPrint = pPrint
                 }, false);
 
 

@@ -359,6 +359,21 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public List<GetTransferAllTran_PrintResult> GetTransferAllTran_Print(GetByGUIDRt pRt, ref string pMsg) {
+            List<GetTransferAllTran_PrintResult> _rtnList = new List<GetTransferAllTran_PrintResult>();
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _rtnList = _dc.GetTransferAllTran_Print(pRt.pGuid).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTransferAllTran_Print", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetIOUTran_Base_GroupIOUResult> GetIOUTran_Base_GroupIOU(GetIOUTran_Base_GroupIOURt pRt, ref string pMsg) {
             List<GetIOUTran_Base_GroupIOUResult> _rtnList = new List<GetIOUTran_Base_GroupIOUResult>();
             try {
