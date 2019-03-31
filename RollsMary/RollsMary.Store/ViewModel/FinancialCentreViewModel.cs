@@ -3732,9 +3732,9 @@ namespace RollsMary.Store.ViewModel {
                                         UcAmount_DepositTypeVM.wAmount + UcAmount_DepositTypeVM.wAmount_Win + UcAmount_DepositTypeVM.wAmount_CashChip
                                         + UcAmount_DepositTypeVM.wAmount_Cheque + UcAmount_DepositTypeVM.wAmount_Commission + UcAmount_DepositTypeVM.wAmount_RemittanceTran
                                         : UcAmountVM.wAmount + UcAmountVM.wAmount_Win,
-                            wCurrCode = UcAmount_DepositTypeVM.wCurrCode,
-                            wFxRate = UcAmount_DepositTypeVM.wFxRate,
-                            wFxRateToHKD = UcAmount_DepositTypeVM.wFxRate,
+                            wCurrCode = IsShowUCAmtDepositType ?  UcAmount_DepositTypeVM.wCurrCode : UcAmountVM.wCurrCode,
+                            wFxRate = IsShowUCAmtDepositType ? UcAmount_DepositTypeVM.wFxRate : UcAmountVM.wFxRate,
+                            wFxRateToHKD = IsShowUCAmtDepositType ? UcAmount_DepositTypeVM.wFxRate : UcAmountVM.wFxRate,
                             wRefNo = "",
                             wRemark = _Final_Remark,
                             wSysRemark = wSysRemark_Org,
