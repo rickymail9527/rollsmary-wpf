@@ -1,0 +1,203 @@
+﻿using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using RollsMary.TeleBet.Service;
+using RollsMary.TeleBet.TelebetService;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace RollsMary.TeleBet.ViewModel {
+    public class SCMv3TelbApprovalInfoViewModel : RollsMary.Base.ViewModel.ViewModelBase {
+        public override void Cleanup() {
+            if (__ucAgentCdVM != null) {
+                __ucAgentCdVM.Cleanup();
+            }
+            base.Cleanup();
+
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<SCMv3TelbApprovalInfoViewModel>(TypeKey);
+        }
+        #region private properties
+        private ITelebetRepository _repository;
+        private bool __InLoading = false;
+        #endregion private properties
+
+        #region Constructor
+        public SCMv3TelbApprovalInfoViewModel(ITelebetRepository pRepository) {
+            _repository = pRepository;
+        }
+
+
+        #endregion
+
+        #region getters and setters
+        private GetTelebetTranFundInRequestByRowIDResult __TelebetTranFundInRequestByRowID;
+        public GetTelebetTranFundInRequestByRowIDResult TelebetTranFundInRequestByRowID {
+            get { return __TelebetTranFundInRequestByRowID; }
+            set {
+                Set(() => TelebetTranFundInRequestByRowID, ref __TelebetTranFundInRequestByRowID, value);
+                if (TelebetTranFundInRequestByRowID != null) {
+                }
+            }
+        }
+
+        private UcAgentViewModel __ucAgentCdVM;
+        public UcAgentViewModel UcAgentCdVM {
+            get {
+                if (__ucAgentCdVM == null) {
+                    __ucAgentCdVM = new UcAgentViewModel() { wIsEnabled = false };
+                }
+                return __ucAgentCdVM;
+            }
+            set { Set(() => UcAgentCdVM, ref __ucAgentCdVM, value); }
+        }
+
+        public List<Option> CapitalTypeLst {
+            get {
+                return Share.Global.OptionLst.TelbAgentWalletCapitalTypeLst.Options;
+            }
+        }
+
+
+        private long _RowID;
+        public long RowID {
+            get {
+                return _RowID;
+            }
+            set { Set(() => RowID, ref _RowID, value); }
+        }
+
+
+        private string _CapitalType;
+        public string CapitalType {
+            get {
+                return _CapitalType;
+            }
+            set { Set(() => CapitalType, ref _CapitalType, value); }
+        }
+
+        private bool _IsShowCapitalType;
+        public bool IsShowCapitalType {
+            get {
+                return _IsShowCapitalType;
+            }
+            set { Set(() => IsShowCapitalType, ref _IsShowCapitalType, value); }
+        }
+
+        private bool _IsCapitalTypeEnabled;
+        public bool IsCapitalTypeEnabled {
+            get {
+                return _IsCapitalTypeEnabled;
+            }
+            set { Set(() => IsCapitalTypeEnabled, ref _IsCapitalTypeEnabled, value); }
+        }
+        #endregion
+
+        #region public functions
+        public override void Set_ViewModel() {
+            FunctionCd = ViewModelCode.SCMV3TELBAPPROVALINFO;
+            ModuleTitle = Lang.typeSCMV3TELBAPPROVALINFO_Core;
+            TitleName = ModuleTitle;
+            //SetDtlTitleName(Lang.typeSCMV3TELBAPPROVALINFO_Core);
+            base.Set_ViewModel();
+        }
+
+        public override void Preload() {
+
+            if (ParamIn != null) {
+                if (ParamIn is Model.SCMv3TelbApprovalModel) {
+                    RowID = ((Model.SCMv3TelbApprovalModel)ParamIn).wTelebetTranDtlRowID;
+                    IsShowCapitalType = ((Model.SCMv3TelbApprovalModel)ParamIn).bFlowCd == "SCMv3_APlay" ? true : false;
+                    TelebetTranFundInRequestByRowID = (GetTelebetTranFundInRequestByRowIDResult)ParamIn.bData;
+                    UcAgentCdVM.wAgentCodeIn = TelebetTranFundInRequestByRowID.AgentCodeIn;
+                    CapitalType = TelebetTranFundInRequestByRowID.ActionType;
+                    IsCapitalTypeEnabled = string.IsNullOrWhiteSpace(CapitalType);
+                    if (((Model.SCMv3TelbApprovalModel)ParamIn).bFlowCd == "SCMv3_APlay") {
+                        Set_CommandEnable(CommandLst.SaveCommand, string.IsNullOrWhiteSpace(CapitalType));
+                    } else {
+                        Set_CommandEnable(CommandLst.SaveCommand, string.IsNullOrWhiteSpace(TelebetTranFundInRequestByRowID.RefNo));
+                    }
+                    ReBinding_Command(CommandLst.SaveCommand);
+                } else {
+                    RowID = ParamIn.bRowID;
+                }
+                UcAgentCdVM.wIsEnabled = false;
+            }
+            //LoadData();
+            base.Preload();
+        }
+
+        public override bool Before_SaveCommand() {
+            if (ParamIn.bFlowCd == "SCMv3_APlay" && string.IsNullOrEmpty(CapitalType)) {
+                ShowMessage(DialogType.Warning, Lang.txtChooseAction);
+                return false;
+            }
+
+            return base.Before_SaveCommand();
+        }
+
+        public override void Run_SaveCommand() {
+            Run_CloseCommand(PopupResultType.Success);
+            base.Run_SaveCommand();
+        }
+
+
+        public override void Run_CloseCommand(PopupResultType pResult) {
+            CallFlow();
+            base.Run_CloseCommand(pResult);
+        }
+        #endregion
+
+        #region private
+        private async void LoadData() {
+            GetTelebetTranFundInRequestByRowIDRt _rt = new GetTelebetTranFundInRequestByRowIDRt() {
+                pTelebetTranDtlRowID = RowID
+            };
+            try {
+                IsBusy = true;
+                GetTelebetTranFundInRequestByRowIDRp _rp = await _repository.GetTelebetTranFundInRequestByRowIDAsync(_rt);
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst.Count() > 0) {
+                        TelebetTranFundInRequestByRowID = _rp.wLst.FirstOrDefault();
+                        UcAgentCdVM.wAgentCodeIn = TelebetTranFundInRequestByRowID.AgentCodeIn;
+
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
+                    }
+
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+
+                }
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private void CallFlow(bool pIsClosed = false) {
+            //int _SpNextSeq = 2;
+            //if (CapitalType == "CHIPB") {
+            //    _SpNextSeq = 3;
+            //}
+            //if (pIsClosed) {
+            //    _SpNextSeq = 999;
+            //}
+
+            if (IsFlow) {
+                Set_FlowPage(new FlowModel() {
+                    bFunctionCd = FunctionCd,
+                    bFlowCd = FlowCd,
+                    bActionType = ActionType.EDIT,
+                    pAgentCodeIn = __ucAgentCdVM.wAgentCodeIn,
+                    pTelebetTranDtlRowID = RowID,
+                    bType = CapitalType
+                }, false);
+                //,_SpNextSeq);
+            }
+        }
+
+        #endregion
+
+    }
+}

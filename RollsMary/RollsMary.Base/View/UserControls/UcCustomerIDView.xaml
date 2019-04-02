@@ -1,0 +1,23 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcCustomerIDView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:RollsMary.Base.View"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity">
+    <StackPanel Orientation="Horizontal" >
+        <TextBlock x:Name="txtCustomerCode" Text="{Binding wCustomerText,Mode=TwoWay}" Style="{StaticResource LabelStyle}"/>
+        <TextBox x:Name="tbCustomerCode" MaxLength="30" Text="{Binding wCustomerCode,Mode=TwoWay}" IsReadOnly="{Binding IsReadOnlyCustomer}" Style="{StaticResource TextBoxStyle}">
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="LostFocus">
+                    <i:InvokeCommandAction Command="{Binding CustomerCode_LostFocusCommand}" />
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+            <TextBox.InputBindings>
+                <KeyBinding Key="Enter" Command="{Binding CustomerCode_LostFocusCommand}" CommandParameter="{Binding ElementName=tbCustomerCode, Path=Text}" />
+            </TextBox.InputBindings>
+        </TextBox>
+        <Button x:Name="btnLookupCustomer" Margin="5,0,0,0" Padding="2" Command="{Binding LookupCustomerCommand}" MinWidth="24" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Image Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" Width="18" />
+        </Button>
+        <TextBox x:Name="tbCustomerCName" IsReadOnly="True" Text="{Binding wCustomerCName,Mode=TwoWay}" Margin="5,0,0,0" Style="{StaticResource TextBoxStyle}" />
+    </StackPanel>
+</local:BaseCore>

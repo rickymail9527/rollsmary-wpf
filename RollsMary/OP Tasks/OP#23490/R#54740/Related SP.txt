@@ -1,0 +1,109 @@
+﻿1.[RollsMary].[telb].[SCMv3_GetSMSTelebetWallet]
+
+2.[RollsMary].[telb].[SCMv3_GetTelebetWalletTranByRowID]
+
+3.[RollsMary].[spq].[GetSMSIOU]
+
+4.Insert and update data:
+
+--SMS_SCMV3_TELB_WALLET
+IF NOT EXISTS(SELECT 1 FROM mSMSLexL1 WHERE wTemplateType = 'SMS_SCMV3_TELB_WALLET')
+BEGIN
+--mSMSLexL1
+INSERT mSMSLexL1 (wSMSLex1Id,wTemplateType,wLang,wRecipientType,wTemplateDesc,wTemplateValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,N'好E投錢包SMS - 繁體中文','<w2TranTypeTemplate>')
+
+--mSMSLexL2
+INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'wLineGrpCompCName',NULL,NULL,NULL,NULL,'TelbWallet.wLineGrpCompCName',NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'wAgentCode_Display',NULL,NULL,NULL,NULL,'TelbWallet.wAgentCode_Display',NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'wAgentCName',NULL,NULL,NULL,NULL,'TelbWallet.wAgentCName',NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'w2TranType',NULL,'TelbWallet.wTranType == "CS"','<wtxtTranTypeCS>','<wtxtTranTypeCR>',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'wAmount',NULL,NULL,NULL,NULL,'formatHKGAmtWithString(TelbWallet.wAmount)',NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'wCurrCode',NULL,NULL,NULL,NULL,'TelbWallet.wCurrCode',NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'wRemark',NULL,NULL,NULL,NULL,'TelbWallet.wRemark',NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'wWalletBalStr',NULL,NULL,NULL,NULL,'TelbWallet.wWalletBalStr',NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'wUpdByCName',NULL,NULL,NULL,NULL,'TelbWallet.wUpdByCName',NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'wAuthByCName',NULL,NULL,NULL,NULL,'TelbWallet.wAuthByCName',NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'wUpdDt',NULL,NULL,NULL,NULL,'ConvertDateFormat(TelbWallet.wUpdDt,"yyyy-MM-dd HH:mm","Y")',NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'w2InquiryCall',NULL,'TelbWallet.wTranType == "CS"','<wtxtInquiryCallCS>','<wtxtInquiryCallCR>',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'w2TranTypeTemplate',NULL,'TelbWallet.wTranType == "CS"'
+,'<wtxtELeague>
+<wtxtEasyBetCR>
+<wLineGrpCompCName>
+<wAgentCode_Display> <wAgentCName>
+<wtxtRatio>: <wAgentCode_Display><wRatioStr>  
+<wtxtReceivableAmt>:<wRealAmount> <wCurrCode>
+<wtxtTotalCRAmount>:<wAmount><wtxtEasyBet>
+
+<wtxtWalletBal>
+<wWalletTotalBalStr>
+
+<wtxtUpdBy>: <wUpdByUsrId> 
+<wtxtAuthBy>: <wAuthByUsrId>
+<wtxtUpdDt>: <wUpdDt>
+<w2InquiryCall>','<wtxtELeague>
+<wtxtEasyBet>
+<wLineGrpCompCName>
+<wAgentCode_Display> <wAgentCName>
+<wtxtRatio>: <wAgentCode_Display><wRatioStr> 
+<wtxtThisTimeWallet>: <w2TranType> <wAmount> <wtxtPoint> <wCurrCode>
+<wtxtRemark>: <wRemark>
+
+<wtxtWalletBal>
+<wWalletBalStr>
+
+<wtxtUpdBy>: <wUpdByUsrId> 
+<wtxtAuthBy>: <wAuthByUsrId>
+<wtxtUpdDt>: <wUpdDt>
+<w2InquiryCall>',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'wRealAmount',NULL,NULL,NULL,NULL,'formatHKGAmtWithString(TelbWallet.wRealAmount)',NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'wWalletTotalBalStr',NULL,NULL,NULL,NULL,'TelbWallet.wWalletTotalBalStr',NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'wUpdByUsrId',NULL,NULL,NULL,NULL,'TelbWallet.wUpdByUsrId',NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'wAuthByUsrId',NULL,NULL,NULL,NULL,'TelbWallet.wAuthByUsrId',NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'wRatioStr',NULL,NULL,NULL,NULL,'TelbWallet.wRatioStr',NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+
+--mSMSLexL3
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',1,'txtEasyBet',N'好E投 - 繁體中文',N'好E投')
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',1,'txtThisTimeWallet',N'本次錢包- 繁體中文',N'本次錢包')
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',1,'txtTranTypeCS',N'存入- 繁體中文',N'存入')
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',1,'txtTranTypeCR',N'提取- 繁體中文',N'提取')
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',1,'txtRemark',N'備註- 繁體中文',N'備註')
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',1,'txtWalletBal',N'錢包結存- 繁體中文',N'錢包結存')
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',1,'txtUpdBy',N'跟單員工- 繁體中文',N'跟單員工')
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',1,'txtAuthBy',N'授權主管- 繁體中文',N'授權主管')
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',1,'txtUpdDt',N'入數日期- 繁體中文',N'入數日期')
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',1,'txtInquiryCallCS',N'存入的查詢信息- 繁體中文',N'(如有任何查詢,請致電聯絡我們,查詢電話: +63-2299-1989)')
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',1,'txtInquiryCallCR',N'提取的查詢信息- 繁體中文',N'(如有任何查詢,請致電聯絡我們,查詢電話: +63-2299-1988)')
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',1,'txtPoint',N'點- 繁體中文',N'點')
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',1,'txtEasyBetCR',N'好E投賣點 - 繁體中文',N'好E投賣點')
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',1,'txtReceivableAmt',N'應收金額 - 繁體中文',N'應收金額')
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',1,'txtTotalCRAmount',N'賣點總額 - 繁體中文',N'賣點總額')
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',1,'txtWalletTotalBal',N'累計點數額 - 繁體中文',N'累計點數額')
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',1,'txtRatio',N'佔成 - 繁體中文',N'佔成')
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',1,'txtELeague',N'聯盟E城 - 繁體中文',N'聯盟E城')
+
+END
+
+
+--SMS_IOU
+UPDATE [dbo].[mSMSLexL2] SET wIfFalseTemplateValue = N'\r\n備註: <w2txtELeague><w2RollBackRemark><wRatioStr>' WHERE wTemplateType = 'SMS_IOU' AND wTemplateName = 'w2Remark' AND wLang = 'zh-TW' AND wRecipientType = 6
+UPDATE [dbo].[mSMSLexL2] SET wIfFalseTemplateValue = N'\r\nNotes: <w2txtELeague><w2RollBackRemark><wRatioStr>' WHERE wTemplateType = 'SMS_IOU' AND wTemplateName = 'w2Remark' AND wLang = 'en-US' AND wRecipientType = 6
+UPDATE [dbo].[mSMSLexL2] SET wIfFalseTemplateValue = N'\r\n備考: <w2txtELeague><w2RollBackRemark><wRatioStr>' WHERE wTemplateType = 'SMS_IOU' AND wTemplateName = 'w2Remark' AND wLang = 'jp-JP' AND wRecipientType = 6
+UPDATE [dbo].[mSMSLexL2] SET wIfFalseTemplateValue = N'\r\n비고: <w2txtELeague><w2RollBackRemark><wRatioStr>' WHERE wTemplateType = 'SMS_IOU' AND wTemplateName = 'w2Remark' AND wLang = 'ko-KO' AND wRecipientType = 6
+UPDATE [dbo].[mSMSLexL2] SET wIfFalseTemplateValue = N'\r\nบันทึก: <w2txtELeague><w2RollBackRemark><wRatioStr>' WHERE wTemplateType = 'SMS_IOU' AND wTemplateName = 'w2Remark' AND wLang = 'th-TH' AND wRecipientType = 6
+
+IF NOT EXISTS(SELECT 1 FROM [dbo].[mSMSLexL2] WHERE wTemplateType = 'SMS_IOU' AND wTemplateName= 'w2txtELeague')
+BEGIN
+INSERT INTO [dbo].[mSMSLexL2](wSMSLex2Id, wTemplateType, wLang, wRecipientType, wTemplateName, wPreCondition, wIfCondition, wIfTrueTemplateValue, wIfFalseTemplateValue, wL2FunctionCall, wL3FormatCode, wPostPrependText, wPostAppendText, wRemarks, wIfTrueTemplateFunctionCall, wIfFalseTemplateFunctionCall, wFinalTemplateFunctionCall) 
+SELECT NULL,'SMS_IOU','zh-TW',6,'w2txtELeague',NULL,'iou.wFlowCd == "EasyBetWallet_V3"','<wtxtELeague>','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+SELECT NULL,'SMS_IOU','en-US',6,'w2txtELeague',NULL,'iou.wFlowCd == "EasyBetWallet_V3"','<wtxtELeague>','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+SELECT NULL,'SMS_IOU','jp-JP',6,'w2txtELeague',NULL,'iou.wFlowCd == "EasyBetWallet_V3"','<wtxtELeague>','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+SELECT NULL,'SMS_IOU','ko-KO',6,'w2txtELeague',NULL,'iou.wFlowCd == "EasyBetWallet_V3"','<wtxtELeague>','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+SELECT NULL,'SMS_IOU','th-TH',6,'w2txtELeague',NULL,'iou.wFlowCd == "EasyBetWallet_V3"','<wtxtELeague>','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL  
+
+INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)
+SELECT NULL,'SMS_IOU','zh-TW',1,'txtELeague','',N'聯盟E城' UNION ALL
+SELECT NULL,'SMS_IOU','en-US',1,'txtELeague','',N'聯盟E城' UNION ALL
+SELECT NULL,'SMS_IOU','jp-JP',1,'txtELeague','',N'聯盟E城' UNION ALL
+SELECT NULL,'SMS_IOU','ko-KO',1,'txtELeague','',N'聯盟E城' UNION ALL
+SELECT NULL,'SMS_IOU','th-TH',1,'txtELeague','',N'聯盟E城'
+END
