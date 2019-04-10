@@ -1,0 +1,16 @@
+--insert Data to mRollCombo :
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mRollCombo WHERE wChipCode = 'HKDCNYB' AND wLocationGrp = 'viet01' AND wPlayType = 'TEL' AND wShowType = 'BE')
+BEGIN
+	INSERT INTO mRollCombo (wLocationGrp,wPlayType,wChipCode,wCurrCode,wShowType,wCounterChipCode,wIOUCurrCode,wRollComboCName,wRollComboEName,wRollCombo,wCompNoAvailable,wSettleCurrCode)
+	SELECT 'viet01','TEL','HKDCNYB','CNY','BE','HKDCNYB','CNY',N'港/人B賭人民幣',N'HKD/CNY B Chip Play RMB','HKDCNYB|CNY','51','CNY' UNION ALL
+	SELECT 'viet01','TEL','HKDCNYB','HKD','BE','HKDCNYB','HKD',N'港/人B賭港幣',N'HKD/CNY B Chip Play Hong Kong Dollar','HKDCNYB|HKD','51','HKD' 
+END
+IF NOT EXISTS(SELECT 1 FROM dbo.mRollCombo WHERE wChipCode = 'TB' AND wLocationGrp = 'philip02' AND wPlayType = 'LIVE' AND wShowType = '')
+BEGIN
+	INSERT INTO mRollCombo (wLocationGrp,wPlayType,wChipCode,wCurrCode,wShowType,wCounterChipCode,wIOUCurrCode,wRollComboCName,wRollComboEName,wRollCombo,wCompNoAvailable,wSettleCurrCode)
+	SELECT 'philip02','LIVE','TB','CNY','','TB','CNY',N'電投碼賭人民幣',N'TeleBet Chip Play RMB','TB|CNY','30','CNY' UNION ALL
+	SELECT 'philip02','LIVE','NEB','CNY','','NEB','CNY',N'新好E投碼賭人民幣',N'New EasyBet Chip Play RMB','NEB|CNY','30','CNY'  UNION ALL
+	SELECT 'philip02','TEL','TB','CNY','','TB','CNY',N'電投碼賭人民幣',N'TeleBet Chip Play RMB','TB|CNY','30','CNY' UNION ALL
+	SELECT 'philip02','TEL','NEB','CNY','','NEB','CNY',N'新好E投碼賭人民幣',N'New EasyBet Chip Play RMB','NEB|CNY','30','CNY' 
+END

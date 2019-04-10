@@ -1,0 +1,3 @@
+[spq].[GetEasyBetGameRollingHistBySessionID]
+[spq].[GetTelebetTranLst_Telebet]
+[spq].[GetEasyBetGameHistBySessionID]
