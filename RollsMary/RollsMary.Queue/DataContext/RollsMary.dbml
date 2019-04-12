@@ -3450,44 +3450,6 @@
       <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="telb.SCMv3_GetSMSTelebetWalletAgentAssignPoint" Method="SCMv3_GetSMSTelebetWalletAgentAssignPoint">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="SCMv3_GetSMSTelebetWalletAgentAssignPointResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wLineGrpCompCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wTelbCust_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wTelbCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCRAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCRCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wWalletTotalBalStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAuthByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="telb.SCMv3_GetSMSTelebetWalletCustFundOut" Method="SCMv3_GetSMSTelebetWalletCustFundOut">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="SCMv3_GetSMSTelebetWalletCustFundOutResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wLineGrpCompCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wTelbCust_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wTelbCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wFundOutAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFundOutCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wWalletTotalBalStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAuthByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="telb.SCMv3_GetSMSTelebetFundInFromEasyBet" Method="SCMv3_GetSMSTelebetFundInFromEasyBet">
     <Parameter Name="pTelebetTranDtlRID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="SCMv3_GetSMSTelebetFundInFromEasyBetResult">
@@ -4130,6 +4092,46 @@
       <Column Name="wWinLossAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="wTableCheckOutAmt" Type="System.Decimal" DbType="Decimal(21,4)" CanBeNull="true" />
       <Column Name="wRollingAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="telb.SCMv3_GetSMSTelebetWalletAgentAssignPoint" Method="SCMv3_GetSMSTelebetWalletAgentAssignPoint">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SCMv3_GetSMSTelebetWalletAgentAssignPointResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wLineGrpCompCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTelbCust_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTelbCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCRAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCRCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWalletTotalBalStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAuthByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wRatioStr" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="telb.SCMv3_GetSMSTelebetWalletCustFundOut" Method="SCMv3_GetSMSTelebetWalletCustFundOut">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SCMv3_GetSMSTelebetWalletCustFundOutResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wLineGrpCompCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTelbCust_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTelbCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wFundOutAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFundOutCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWalletTotalBalStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAuthByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wRatioStr" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

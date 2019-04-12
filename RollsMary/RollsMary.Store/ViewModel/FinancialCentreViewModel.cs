@@ -342,10 +342,10 @@ namespace RollsMary.Store.ViewModel {
                             //UcCustomerVM.wCustCName = ((FinancialCentreModel)ParamIn).wTelbCustomerID;
                             UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                             UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
-                            
+
                             wRemark = ((FinancialCentreModel)ParamIn).wRemark;
 
-                            UcAmount_DepositTypeVM.wAmount_CashChip = ((FinancialCentreModel)ParamIn).wAmount;
+                            UcAmount_DepositTypeVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                             UcAmount_DepositTypeVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
                             UcAmount_DepositTypeVM.IsEnabledwCurrCode = false;//跨區不能改提取金額
                             //UcAmount_DepositTypeVM.IsReadOnlywAmount = true;//跨區不能改貨幣
@@ -398,14 +398,16 @@ namespace RollsMary.Store.ViewModel {
                             if (((FinancialCentreModel)ParamIn).bFlowCd == "SCMv3_BPlay") {
                                 wRollingCentrePlayType = "BE";//2019-03-28  電投用ShowType:A/B數/M 團 =  E / BE / BG
                                 UcAmountVM.IsEnabledwCurrCode = true;//E城出碼的B數部分不能改貨幣
-                                UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;//跨區要默認跟 轉賬的貨幣
-                                UcAmountVM_To.IsEnabledwCurrCode = false;//跨區不能改提取金額
-                                UcAmountVM_To.IsReadOnlywAmount = true;//跨區不能改貨幣
 
-                                UcAmount_DepositTypeVM.wAmount_CashChip = ((FinancialCentreModel)ParamIn).wAmount;
+
+                                UcAmount_DepositTypeVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                                 UcAmount_DepositTypeVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
                                 UcAmount_DepositTypeVM.IsEnabledwCurrCode = false;//跨區不能改提取金額
                                 //UcAmount_DepositTypeVM.IsReadOnlywAmount = true;//跨區不能改貨幣
+
+                                UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;//跨區要默認跟 轉賬的貨幣
+                                UcAmountVM_To.IsEnabledwCurrCode = false;//跨區不能改提取金額
+                                UcAmountVM_To.IsReadOnlywAmount = true;//跨區不能改貨幣
                             }
                             break;
                         case "SCMv3_APlay":
@@ -415,10 +417,12 @@ namespace RollsMary.Store.ViewModel {
                             UcCustomerVM.wCustomerRID = ((FinancialCentreModel)ParamIn).wCustomerRID;
                             UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                             UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
-							UcAmount_DepositTypeVM.wAmount_CashChip = ((FinancialCentreModel)ParamIn).wAmount;
+
+                            UcAmount_DepositTypeVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                             UcAmount_DepositTypeVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
                             UcAmount_DepositTypeVM.IsEnabledwCurrCode = false;//跨區不能改提取金額
                             //UcAmount_DepositTypeVM.IsReadOnlywAmount = true;//跨區不能改貨幣
+
                             wRemark = ((FinancialCentreModel)ParamIn).wRemark;
                             if (FinancialServiceType == "TRANSFER") {
                                 UcAgentVM_Transfer.wAgentCodeIn = ((FinancialCentreModel)ParamIn).wPropsChipAgentCodeIn;
@@ -3736,9 +3740,9 @@ namespace RollsMary.Store.ViewModel {
                                         UcAmount_DepositTypeVM.wAmount + UcAmount_DepositTypeVM.wAmount_Win + UcAmount_DepositTypeVM.wAmount_CashChip
                                         + UcAmount_DepositTypeVM.wAmount_Cheque + UcAmount_DepositTypeVM.wAmount_Commission + UcAmount_DepositTypeVM.wAmount_RemittanceTran
                                         : UcAmountVM.wAmount + UcAmountVM.wAmount_Win,
-                            wCurrCode = UcAmount_DepositTypeVM.wCurrCode,
-                            wFxRate = UcAmount_DepositTypeVM.wFxRate,
-                            wFxRateToHKD = UcAmount_DepositTypeVM.wFxRate,
+                            wCurrCode = IsShowUCAmtDepositType ?  UcAmount_DepositTypeVM.wCurrCode : UcAmountVM.wCurrCode,
+                            wFxRate = IsShowUCAmtDepositType ? UcAmount_DepositTypeVM.wFxRate : UcAmountVM.wFxRate,
+                            wFxRateToHKD = IsShowUCAmtDepositType ? UcAmount_DepositTypeVM.wFxRate : UcAmountVM.wFxRate,
                             wRefNo = "",
                             wRemark = _Final_Remark,
                             wSysRemark = wSysRemark_Org,
@@ -6767,6 +6771,7 @@ namespace RollsMary.Store.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             } else {
                 SendSCMv3BuyChipSMS(pTelebetTranDtlRowID); //R#52772，OP#23490, [UI] V1買碼SMS，“買碼（電投戶口）” （聯盟E城）, A數和B數都需要發
+                SendSCMv3TelebetAgentBuyPointSMS(pTelebetTranDtlRowID);
                 if (IsFlow && !string.IsNullOrEmpty(((FinancialCentreModel)ParamIn).wOperateRefNo)) {
                     SendOpTeleBetMonitoringSMS(((FinancialCentreModel)ParamIn).wAdmissionID);
                 }
@@ -6825,6 +6830,19 @@ namespace RollsMary.Store.ViewModel {
             Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
             _smsModel.RowID = pTelebetTranDtlRowID;
             _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET;
+            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+            _smsModel.ActionType = 'I';
+            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+            smsModelList.Add(_smsModel);
+            BaseSetSMS(smsModelList);
+        }
+
+        private void SendSCMv3TelebetAgentBuyPointSMS(long pTelebetTranDtlRowID) {
+            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+            _smsModel.RowID = pTelebetTranDtlRowID;
+            _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT;
             _smsModel.MainCompNo = LoginInfo.wCompMainNo;
             _smsModel.ActionType = 'I';
             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;

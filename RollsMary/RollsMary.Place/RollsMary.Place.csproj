@@ -439,6 +439,9 @@
     <None Include="Service References\PlaceService\PlaceService211.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\PlaceService\PlaceService212.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\PlaceService\PlaceService3.xsd">
       <SubType>Designer</SubType>
     </None>

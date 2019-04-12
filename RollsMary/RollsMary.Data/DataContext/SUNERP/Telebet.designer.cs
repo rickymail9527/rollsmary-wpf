@@ -306,6 +306,15 @@ namespace RollsMary.Data.DataContext.SUNERP.TelebetContext
 			pErrMsg = ((string)(result.GetParameterValue(6)));
 			return ((int)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetTeleBetApprovalAfterCallApiFundInComplete")]
+		public int SetTeleBetApprovalAfterCallApiFundInComplete([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTelebetTranDtlRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIsApproval, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIsApiSuccess, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIsUpdateSysStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTelebetTranDtlRID, pIsApproval, pIsApiSuccess, pIsUpdateSysStatus, pUpdBy, pMainCompNo, pTestMode, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(8)));
+			pErrMsg = ((string)(result.GetParameterValue(9)));
+			return ((int)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetPitLocationResult
@@ -1129,7 +1138,7 @@ namespace RollsMary.Data.DataContext.SUNERP.TelebetContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary FileData
 		{
 			get

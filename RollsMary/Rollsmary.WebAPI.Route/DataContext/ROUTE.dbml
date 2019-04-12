@@ -1,9 +1,9 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" Class="SUNERPDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Function Name="apiSet.SUNERP_SetTurnoverTranBetHist" Method="SUNERP_SetTurnoverTranBetHist">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" Class="ROUTEDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Function Name="apiSet.ROUTE_SetTurnoverTranBetHist" Method="ROUTE_SetTurnoverTranBetHist">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SUNERP_SetTurnoverTranBetHistResult">
+    <ElementType Name="ROUTE_SetTurnoverTranBetHistResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>

@@ -117,7 +117,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>CRMApiSC.dbml</DependentUpon>
     </Compile>
-    <Compile Include="DataContext\Extend\GetAgent_ByKeyResult.cs" />
     <Compile Include="DataContext\SUNERPApiSC.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -223,6 +222,8 @@
     <None Include="DataContext\SUNERPApiSC.dbml.layout">
       <DependentUpon>SUNERPApiSC.dbml</DependentUpon>
     </None>
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Properties\PublishProfiles\RollsMary.WebAPI.SC.pubxml" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

@@ -39,6 +39,8 @@ namespace RollsMary.Share.Models {
 
         public long wCustomerRid { get; set; }
 
+        public string wIDNo { get; set; }
+
         /// <summary>
         /// --RTN_ALL = 還原全部  
         /// --RTN_LOCATION = 還原地區  

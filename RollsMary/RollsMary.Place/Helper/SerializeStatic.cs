@@ -18,7 +18,8 @@ namespace RollsMary.Place.Helper {
                         field.Name == "wExternalIPSite2" || 
                         field.Name == "wPrinterExp" ||
                         field.Name == "wCompEName" ||
-                        field.Name == "wLineGrpCompEName"
+                        field.Name == "wLineGrpCompEName" ||
+                        field.Name == "wImgUrl"
                         )
                         continue;
 

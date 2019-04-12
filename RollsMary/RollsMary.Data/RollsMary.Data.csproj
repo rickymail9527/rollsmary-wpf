@@ -3264,6 +3264,7 @@
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetOperateRollingForCounterRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetOperateTranDtlRowID_GetCardCodeRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetShiftRollingAmt_GetOperationCounterBalAuditRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetValue_BindingOperateRefNoRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetValue_ByCodeKeyListRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetValue_ByTableCodeKeyListRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetValue_CheckBindingOperateRefNoRt.cs" />
@@ -4312,6 +4313,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_GetShiftRollingAmt_GetOperationCounterBalAuditResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_GetValue_BindingOperateRefNoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_GetValue_BindingOperateRefNoResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_GetValue_CheckBindingOperateRefNoResponse.datasource">

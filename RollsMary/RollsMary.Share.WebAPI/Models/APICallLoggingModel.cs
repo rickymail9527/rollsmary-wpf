@@ -16,9 +16,9 @@ namespace RollsMary.Share.WebAPI.Models {
 
         public DateTime ResponseTimeUTC { get; set; }
 
-        public int DurationMS {
+        public double DurationMS {
             get {
-                return (ResponseTimeUTC - RequestTimeUTC).Milliseconds;
+                return (ResponseTimeUTC - RequestTimeUTC).TotalMilliseconds;
             }
         }
 
@@ -29,6 +29,9 @@ namespace RollsMary.Share.WebAPI.Models {
         public string ResponseBody { get; set; }
 
         public long UserRID { get; set; }
+
+        // 視乎情況要用既 key field, SCM => AdmissionID
+        public string AdditionalKey { get; set; }
     }
 
     public enum LoggingDirection {

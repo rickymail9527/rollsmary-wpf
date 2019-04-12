@@ -27,6 +27,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT.ToString(), Title = Lang.txtSMSSCMv3SunPeopleEasyBetAssignPoint });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT.ToString(), Title = Lang.txtSMSSCMv3SunPeopleEasyBetFundOut });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELEBET_CHANGE_ZONE.ToString(), Title = Lang.txtSMSSCMv3TelebetChangeZone });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT.ToString(), Title = Lang.txtSMSSCMv3TelebetAgentBuyPoint });
         }
 
         public static List<Option> Options {

@@ -643,6 +643,61 @@ namespace RollsMary.Base.ViewModel {
 
             CreatePopup(typeof(PrintLayoutView), "PrintLayout", new ModelBase() { bData = printObj });
         }
+        /// <summary>
+        /// For Task #14060  合併 存錢 & 贏錢 Printout (OP#1325)
+        /// 在綜合理財中, 提/存 存卡時, 有可能有兩條record, 但係係同一筆交易, 列印時, internal唔印外, 要做grouping 1, agentcodein, 2, wTranType, 3, currcode, 做合併列印, Sum(wCashChip), Max(wRemark)
+        /// 需要計算TRAN
+        /// </summary>
+        /// <param name="rowIdList"></param>
+        /// <returns></returns>
+        protected async Task BaseChipsPrint_TranType(List<long> rowIdList) {
+            PrintMessageBase printObj = null;
+            GetChipTran_Base_ByRowIDResultRp _u = await _repository.GetChipTran_Base_ByRowID(rowIdList[0]);
+            GetChipTran_Base_ByRowIDResult _printObjData = null;
+            if (_u.msg == "OK" && _u.wResult != null) {
+                _printObjData = _u.wResult;
+            } else {
+                return;
+            }
+            for (int i = 1; i < rowIdList.Count(); i++) {
+                GetChipTran_Base_ByRowIDResultRp _p = await _repository.GetChipTran_Base_ByRowID(rowIdList[i]);
+                GetChipTran_Base_ByRowIDResult _tempObjData = null;
+                if (_p.msg == "OK" && _p.wResult != null) {
+                    _tempObjData = _p.wResult;
+                    //合併
+
+                    if (_tempObjData.wTranType == "CR") {
+                        _printObjData.wCashChip -= _tempObjData.wCashChip;
+                    } else {
+                        _printObjData.wCashChip += _tempObjData.wCashChip;
+                    }
+                    
+
+                    if (i == rowIdList.Count() - 1) {
+                        _printObjData.wGrpTotAmt_Cash = _p.wResult.wGrpTotAmt_Cash;
+                        _printObjData.wTxtGrpTotAmt_Cash = _p.wResult.wTxtGrpTotAmt_Cash;
+                    }
+                } else {
+                    return;
+                }
+            }
+
+            if (_printObjData.wCashChip > 0) {
+
+                printObj = new PrintMessageBase() {
+                    RowID = -1,
+                    wCompGroupID = LoginInfo.wCompGroupID,
+                    wCompNo = LoginInfo.wCompNo,
+                    wCageCodeIn = LoginInfo.wCageCodeIn,
+                    wLineGrp = LoginInfo.wLineGrp,
+                    wTableName = "ChipTranReceipt",
+                    wSource = _printObjData,
+                    wPrinterName = LoginInfo.wPrinterIOU
+                };
+
+                CreatePopup(typeof(PrintLayoutView), "PrintLayout", new ModelBase() { bData = printObj });
+            }
+        }
 
         /// <summary>
         /// 最後會Close 當前Window
@@ -728,11 +783,10 @@ namespace RollsMary.Base.ViewModel {
                     var _groupList =
                         (from t in
                         list.Where(s => s.wTransferType == "CHIP" && s.wType != "I" && s.wIsInternal == "N" && s.wPrtPage == 1)
-                         group t by new { t.wAgentCodeIn, t.wTranType, t.wCurrCode }
+                         group t by new { t.wAgentCodeIn,  t.wCurrCode }
                         into grp
                          select new {
                              grp.Key.wAgentCodeIn,
-                             grp.Key.wTranType,
                              grp.Key.wCurrCode,
                              wCount = grp.Count()
                          });
@@ -741,9 +795,9 @@ namespace RollsMary.Base.ViewModel {
                     var _groupListPrint = _groupList.Where(s => s.wCount >= 2).ToList();
                     if (_groupListPrint != null && _groupListPrint.Count() > 0) {
                         foreach (var item in _groupListPrint) {
-                            List<long> _tempRowIdLst = list.Where(s => s.wTransferType == "CHIP" && s.wType != "I" && s.wIsInternal == "N" && s.wPrtPage == 1 && s.wAgentCodeIn == item.wAgentCodeIn && s.wTranType == item.wTranType && s.wCurrCode == item.wCurrCode).Select(s => s.RowID).ToList();
+                            List<long> _tempRowIdLst = list.Where(s => s.wTransferType == "CHIP" && s.wType != "I" && s.wIsInternal == "N" && s.wPrtPage == 1 && s.wAgentCodeIn == item.wAgentCodeIn && s.wCurrCode == item.wCurrCode).Select(s => s.RowID).ToList();
                             _chipRowIdLst.AddRange(_tempRowIdLst);
-                            await BaseChipsPrint(_tempRowIdLst);
+                            await BaseChipsPrint_TranType(_tempRowIdLst);
                         }
                     }
                 }

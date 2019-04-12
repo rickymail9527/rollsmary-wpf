@@ -53,7 +53,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             } else {
 
                 GetRollingCenterSourceHistoryICR_RollingCardResult _rst = (GetRollingCenterSourceHistoryICR_RollingCardResult)((ModelBase)ParamIn).bData;
-             
+
 
                 wRefNo = _rst.wICRRefNo;
                 wAgentCName = _rst.wAgentCode_Display;
@@ -66,7 +66,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
 
                 LoadRollingCard(_rst.wBatchGuid);
-                
+
                 ICRRst = _rst;
 
             }
@@ -150,12 +150,27 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         public UcCustomerViewModel UcCustomerVM {
             get {
                 if (__ucCustomerVM == null) {
-                    __ucCustomerVM = new UcCustomerViewModel() { ShowUpload = false, IsPopImage = false, IsDisplayImageRight = false };
+                    __ucCustomerVM = new UcCustomerViewModel() { ShowUpload = true, IsPopImage = false, IsDisplayImageRight = true };
+                    __ucCustomerVM.PropertyChanged += __ucCustomerVM_PropertyChanged;
                 }
                 return __ucCustomerVM;
             }
         }
 
+        private void __ucCustomerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "wRefRID":
+                    wIDNo = UcCustomerVM.wIDNo;
+                    break;
+
+                case "CustomerData":
+
+                    break;
+            }
+        }
+
+        private string __wIDNo;
+        public string wIDNo { get { return __wIDNo; } set { Set(() => wIDNo, ref __wIDNo, value); } }
 
         private char _IsSuspend = 'N';
         public char IsSuspend {
@@ -202,7 +217,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
 
         }
-        
+
         private decimal _wDrawAmount = 0;
         public decimal wDrawAmount {
             get {
@@ -384,7 +399,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         wSuspend = 'N',
                         wRemark=wRemark,
                         wCustomerRid = UcCustomerVM.wCustomerRID ?? 0,
-                        wDepositor = UcCustomerVM.wCustCName
+                        wDepositor = UcCustomerVM.wCustCName,
+                        wIDNo = wIDNo
 
                     }
                 };
@@ -433,11 +449,29 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
                     pTCM.pTM.wAuthBy = __UpdateAuthRid;
 
+                    foreach (var item in _RollingXML) {
+                        item.wAuthBy = __UpdateAuthRid ?? 0;
+                    }
+                    rt.pRollingXML = _RollingXML.ToArray();
+
                     if (rtn) {
                         rt.pTryRun = 'N';
                         SetRollingCentreChipI_WithdrawRp _rp_Confirm = await _repository.SetRollingCentreChipI_WithdrawAsync(rt);
                         if (_rp_Confirm.ErrCode == 0) {
                             SendSMSCentre(_rp_Confirm.wGUID);
+
+                            if (_rp_Confirm.wLst.Count() > 0) {
+                                if (_rp_Confirm.wLst.FirstOrDefault().wCustomerRID != null
+                                    && (UcCustomerVM.UcPhotoVM.wPhoto != null)) {
+                                    UcCustomerVM.UcPhotoVM.SaveFile(_rp_Confirm.wLst.FirstOrDefault().wCustomerRID.ToString());
+                                }
+                            }
+
+                            decimal _RollingAmt = pTCM.TransferCentreResult.Sum(s => s.wRolling) ?? 0;
+                            if (_RollingAmt < 0) {
+                                SendSMSRollingAsync(_rp_Confirm.wGUID, _RollingAmt);
+                            }                           
+                                
 
                             if (IsPrint) {
                                 if (pTCM.TransferCentreResult != null && pTCM.TransferCentreResult.Count > 0) {
@@ -617,7 +651,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
             switch (e.PropertyName) {
                 case "wICRAmount":
-              
+
                     wRollBalance = wTTLRolling - GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum();
 
                     break;
@@ -638,6 +672,35 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
             wRollBalance = wTTLRolling - GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum();
 
+        }
+
+        private async void SendSMSRollingAsync(string pGUID, decimal pRolling) {
+            GetRollTranDtl_ByGuidRp _rp = await _repository.GetRollTranDtl_ByGuidAsync(new GetRollTranDtl_ByGuidRt {
+                pGuid = pGUID
+            });
+
+            if (_rp.msg == "OK") {
+                if (_rp.wLst.Any()) {
+                    decimal _cashRollAmt = pRolling;
+
+                    List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                    if (_cashRollAmt != 0) {
+                        Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel {
+                            wAgentCodeIn = _rp.wLst.Select(s => s.wAgentCodeIn).FirstOrDefault(),
+                            SMSType = SMSTemplateType.SMS_ROLLING_CASH,
+                            MainCompNo = LoginInfo.wCompMainNo,
+                            ActionType = 'I',
+                            RowID = _rp.wLst.Select(s => s.RowID).FirstOrDefault(),
+                            pRollingCentreCashAmt = _cashRollAmt,
+                            pUpdBy = (base.UpdateUserRid ?? AssignUpdateUserRid) ?? 0
+                        };
+                        smsModelList.Add(_smsModel);
+
+                        BaseSetSMS(smsModelList);
+                    }
+                }
+            }
         }
         #endregion
 

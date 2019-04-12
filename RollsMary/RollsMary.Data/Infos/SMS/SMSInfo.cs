@@ -2848,7 +2848,19 @@ namespace RollsMary.Data.Infos.SMS {
                                 _smsRecipientType = RecipientType.AGENT;
                                 _smsDataObj = _SMSAgentTiers;
                                 break;
-                                #endregion
+                            #endregion
+                            case SMSTemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT://電投買點（E城）
+                                #region SMS_SCMV3_TELB_AGENT_BUYPOINT
+                                SCMv3_GetSMSTelebeAgentBuyPointResult _SCMv3_GetSMSTelebeAgentBuyPointResult = _dc.SCMv3_GetSMSTelebeAgentBuyPoint(pRt.pRowID).FirstOrDefault();
+                                _agent = _dc.GetAgent_ByKey(_SCMv3_GetSMSTelebeAgentBuyPointResult.wAgentCodeIn).FirstOrDefault();
+                                _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+                                _smsEbolaKey = "TelbAgentBuyChip";
+                                _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT;
+                                _smsDataObj = _SCMv3_GetSMSTelebeAgentBuyPointResult;
+                                break;
+                            #endregion
                         }
                         #region set sms ebola
                         GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)_smsRecipientType, _lang, ref _l1List, ref _l2List, ref _l3List);
@@ -2896,7 +2908,7 @@ namespace RollsMary.Data.Infos.SMS {
                             pRt.pSMSType != SMSTemplateType.SMS_TELB_AGENT_WALLET && pRt.pSMSType != SMSTemplateType.SMS_CHANGEPWD &&
                             pRt.pSMSType != SMSTemplateType.SMS_SCMV3_CUSTSTORE && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELB_WALLET &&
                             pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET &&
-                            pRt.pSMSType != SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN)
+                            pRt.pSMSType != SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT)
                             ManageSMSTypeList.Add(_smsType);
 
                         _SMSEbola = new SMSEbola() {

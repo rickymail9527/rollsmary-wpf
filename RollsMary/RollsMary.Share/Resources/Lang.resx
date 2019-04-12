@@ -30939,7 +30939,7 @@
     <value>枱面數(萬)</value>
   </data>
   <data name="wPokerWinLossAmt" xml:space="preserve">
-    <value>輸贏數(萬)</value>
+    <value>保險池殺數(萬)</value>
   </data>
   <data name="typePOKERPLAYEREND_Core" xml:space="preserve">
     <value>玩家離場</value>
@@ -31136,9 +31136,6 @@
   <data name="wPokerRatio" xml:space="preserve">
     <value>佔成(%)</value>
   </data>
-  <data name="wPokerWinLossAmt" xml:space="preserve">
-    <value>保險池殺數(萬)</value>
-  </data>
   <data name="typePOPUPPOKERINSURANCEBETTING_Core" xml:space="preserve">
     <value>德州撲克保險投注</value>
   </data>
@@ -31162,5 +31159,11 @@
   </data>
   <data name="txtCanRollingAmt10K" xml:space="preserve">
     <value>可轉碼數(萬)</value>
+  </data>
+  <data name="txtPitnotcheckout" xml:space="preserve">
+    <value>(提示)場面尚有客人未離場,請與場面聯絡</value>
+  </data>
+  <data name="txtSMSSCMv3TelebetAgentBuyPoint" xml:space="preserve">
+    <value>電投買點</value>
   </data>
 </root>

@@ -10,6 +10,7 @@ using RollsMary.Wcf.ResponseModels.Rolling;
 using System;
 using System.Linq;
 using System.ServiceModel;
+using System.Xml.Linq;
 
 namespace RollsMary.Wcf.Services {
 
@@ -483,6 +484,23 @@ namespace RollsMary.Wcf.Services {
             try {
                 RollingInfo _info = new RollingInfo();
                 _rp.wLst = _info.GetRollTranDtlByTranNo(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetRollTranDtlByTranNo_CheckOutRp GetRollTranDtlByTranNo_CheckOut(GetRollingTranDtlByTranNoRt pRt) {
+            GetRollTranDtlByTranNo_CheckOutRp _rp = new GetRollTranDtlByTranNo_CheckOutRp();
+            string _msg = String.Empty;
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetRollTranDtlByTranNo_CheckOut(pRt, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
@@ -1078,15 +1096,17 @@ namespace RollsMary.Wcf.Services {
             int? _ErrCode = 0;
             string _msg = String.Empty;
             string _GUID = pRt.pGUID;
+            XElement _TansferCentreXML  = null;
 
             SetRollingCentreExchangeRp _rp = new SetRollingCentreExchangeRp();
 
             try {
                 RollingInfo _info = new RollingInfo();
-                _rp.wLst = _info.SetRollingCentreExchange(pRt, ref _GUID, ref _ErrCode, ref _msg);
+                _rp.wLst = _info.SetRollingCentreExchange(pRt, ref _TansferCentreXML, ref _GUID, ref _ErrCode, ref _msg);
                 _rp.ErrCode = _ErrCode;
                 _rp.msg = _msg;
                 _rp.wGUID = _GUID;
+                _rp.wTransferCentreXML = _TansferCentreXML;
 
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");

@@ -35,6 +35,10 @@ namespace RollsMary.Share.Models {
 
         public long wCustomerRid { get; set; }
 
+        public string wIDNo { get; set; }
+
+        public string wStoreType { get; set; }
+
 
 
     }

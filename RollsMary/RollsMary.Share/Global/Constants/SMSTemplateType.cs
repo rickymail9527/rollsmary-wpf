@@ -389,6 +389,9 @@
         //--R#55695, OP#23490, 轉場的入場/離場（E城）
         public const string SMS_SCMV3_TELEBET_CHANGE_ZONE = "SMS_SCMV3_TELEBET_CHANGE_ZONE";
 
+        //電投買點（E城）
+        public const string SMS_SCMV3_TELB_AGENT_BUYPOINT = "SMS_SCMV3_TELB_AGENT_BUYPOINT";
+
 
         public const string SMS_CRM_DEPTRESPROOM_CL2 = "SMS_CRM_DEPTRESPROOM_CL2";
         public const string SMS_CRM_DEPTRESPROOM_CL3 = "SMS_CRM_DEPTRESPROOM_CL3";

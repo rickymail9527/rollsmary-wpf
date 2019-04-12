@@ -6033,10 +6033,21 @@ namespace RollsMary.Data.Infos.Agent.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    GetCustBlackList_ByRowIDResult _rtnList = null;
+                    GetCustBlackList_ByRowIDResult _result = null;
+                    List<GetCustBlackList_ByRowIDResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) // when wType = [STRUCTURE] skip this
-                            _rtnList = __info.GetCustBlackList_ByRowID(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this
+                            _result = __info.GetCustBlackList_ByRowID(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                            if (_result != null) {
+                                _rtnList = new List<GetCustBlackList_ByRowIDResult>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetCustBlackList_ByRowIDResult();
+                                _rtnList = new List<GetCustBlackList_ByRowIDResult>();
+                                _rtnList.Add(_result);
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCustBlackList_ByRowIDResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -9153,7 +9164,7 @@ namespace RollsMary.Data.Infos.Agent.Tests {
 
 
         }
-        
+
         // No Use
         [Test()]
         public void GetMDAgentList_MDDTest() {
@@ -9442,6 +9453,8 @@ namespace RollsMary.Data.Infos.Agent.Tests {
 
         [Test()]
         public void GetAgentAppsAuthAccessTest() {
+            // skip, call url of other parties
+            /*
             if (__testCaseList.Any(x => x.wFunctionName == "GetAgentAppsAuthAccess")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentAppsAuthAccess").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -9490,8 +9503,7 @@ namespace RollsMary.Data.Infos.Agent.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
-
-
+            */
         }
 
         [Test()]

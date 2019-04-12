@@ -23,7 +23,7 @@ namespace Rollsmary.WebAPI.Route.DataContext
 	
 	
 	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="SUNERP")]
-	public partial class SUNERPDataContext : System.Data.Linq.DataContext
+	public partial class ROUTEDataContext : System.Data.Linq.DataContext
 	{
 		
 		private static System.Data.Linq.Mapping.MappingSource mappingSource = new AttributeMappingSource();
@@ -32,46 +32,46 @@ namespace Rollsmary.WebAPI.Route.DataContext
     partial void OnCreated();
     #endregion
 		
-		public SUNERPDataContext(string connection) : 
+		public ROUTEDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public SUNERPDataContext(System.Data.IDbConnection connection) : 
+		public ROUTEDataContext(System.Data.IDbConnection connection) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public SUNERPDataContext(string connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
+		public ROUTEDataContext(string connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public SUNERPDataContext(System.Data.IDbConnection connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
+		public ROUTEDataContext(System.Data.IDbConnection connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUNERP_SetTurnoverTranBetHist")]
-		public ISingleResult<SUNERP_SetTurnoverTranBetHistResult> SUNERP_SetTurnoverTranBetHist([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.ROUTE_SetTurnoverTranBetHist")]
+		public ISingleResult<ROUTE_SetTurnoverTranBetHistResult> ROUTE_SetTurnoverTranBetHist([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pErrCode, pErrMsg);
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
 			pErrMsg = ((string)(result.GetParameterValue(2)));
-			return ((ISingleResult<SUNERP_SetTurnoverTranBetHistResult>)(result.ReturnValue));
+			return ((ISingleResult<ROUTE_SetTurnoverTranBetHistResult>)(result.ReturnValue));
 		}
 	}
 	
-	public partial class SUNERP_SetTurnoverTranBetHistResult
+	public partial class ROUTE_SetTurnoverTranBetHistResult
 	{
 		
 		private long _RowID;
 		
-		public SUNERP_SetTurnoverTranBetHistResult()
+		public ROUTE_SetTurnoverTranBetHistResult()
 		{
 		}
 		

@@ -45135,6 +45135,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to (提示)場面尚有客人未離場,請與場面聯絡.
+        /// </summary>
+        public static string txtPitnotcheckout {
+            get {
+                return ResourceManager.GetString("txtPitnotcheckout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 地區省份.
         /// </summary>
         public static string txtPlace {
@@ -54835,6 +54844,15 @@ namespace RollsMary.Share.Resources {
         public static string txtSMSSCMv3TelbWalletCustFundOut {
             get {
                 return ResourceManager.GetString("txtSMSSCMv3TelbWalletCustFundOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 電投買點.
+        /// </summary>
+        public static string txtSMSSCMv3TelebetAgentBuyPoint {
+            get {
+                return ResourceManager.GetString("txtSMSSCMv3TelebetAgentBuyPoint", resourceCulture);
             }
         }
         

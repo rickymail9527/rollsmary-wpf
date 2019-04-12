@@ -551,12 +551,15 @@ namespace RollsMary.TeleBet.ViewModel {
                         pIsApproved = __TelbOption == TelbOption.Reject ? false : true,
                         pMmemberLogin = _requestResult.TelbCustomerID,
                         pAmount = _requestResult.Amount,
-                        pIsUpdateSysStatus = pIsUpdateSysStatus
+                        pIsUpdateSysStatus = pIsUpdateSysStatus,
+                        pUpdBy = base.UpdateUserRid ?? 0
                     };
                     CallFundInCompleteRp _fundInCompleteRp = await _repository.CallFundInCompleteAsync(__fundInCompleteRt);
                     if (_fundInCompleteRp.msg == "OK") {
                         if (pReLoad) {
                             LoadData();
+                        }else {
+                            _requestResult.ResponseStatus = 'S';//call api 成功之後不可以再選擇不批准
                         }
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _fundInCompleteRp.msg);

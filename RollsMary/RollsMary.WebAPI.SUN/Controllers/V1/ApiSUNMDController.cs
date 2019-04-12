@@ -8,11 +8,13 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Web.Http;
 using System.Web.Http.Results;
 using System.Xml.Linq;
+using System.Xml.Serialization;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiSUNMDController : ApiController {
@@ -1665,7 +1667,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 wAgentCodeIn = item.wAgentCodeIn,
                                 wAgentCodeDisplay = item.wAgentCode_Display,
                                 wAgentCName = item.wAgentCName,
-                                wAgentLevel = Share.Global.OptionLst.AgentAccountTypeLst.Options.Where(x => x.Key == item.wAgentLevel.ToString()).Select(x => x.Title).FirstOrDefault(),
+                                wAgentLevel = Share.Global.OptionLst.AgentAccountTypeLst.Options_All.Where(x => x.Key == item.wAgentLevel.ToString()).Select(x => x.Title).FirstOrDefault(),
                                 wagentLevelBgColor = item.wAgentLevelBgColor,
                                 wAgentLevelFontColor = item.wAgentLevelTxtColor,
                                 wAgentType = Share.Global.OptionLst.AgentIdentityDtlLst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.Title).FirstOrDefault(),
@@ -2256,6 +2258,89 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        [HttpPost]
+        public JsonResult<GetComplaintRequestListRp> GetComplaintRequestList([FromBody]GetComplaintRequestListRt pRt) {
+            var _rp = new GetComplaintRequestListRp();
 
+            try {
+
+                var _errCode = default(int?);
+                var _errMsg = string.Empty;
+                SUNMD_GetComplaintRequestListResult[] _lst = null;
+
+                using (var _dc = new SUNMDDataContext(__cs_API)) {
+                    _lst = _dc.SUNMD_GetComplaintRequestList(pRt.pADAccount, ref _errCode, ref _errMsg).ToArray();
+                }
+
+                if (_lst?.Length > 0) {
+                    var _result = $"<{nameof(GetComplaintRequestListRp)}>{_lst[0].wValue.ToString()}</{nameof(GetComplaintRequestListRp)}>";
+
+                    var _serializer = new XmlSerializer(typeof(GetComplaintRequestListRp));
+                    _rp.wResult = ((GetComplaintRequestListRp)_serializer.Deserialize(new StringReader(_result))).wResult;
+                }
+
+                _rp.wCode = _errCode.GetValueOrDefault();
+                _rp.wSuccess = _errCode == 0;
+                _rp.wMessage = _errMsg;
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        [HttpPost]
+        public JsonResult<GetAssistantMonitorSummaryRp> GetAssistantMonitorSummary([FromBody]GetAssistantMonitorSummaryRt pRt) {
+            var _rp = new GetAssistantMonitorSummaryRp();
+
+            try {
+
+                var _errCode = default(int?);
+                var _errMsg = string.Empty;
+                SUNMD_GetAssistantMonitorSummaryResult[] _lst = null;
+
+                using (var _dc = new SUNMDDataContext(__cs_API)) {
+                    if (pRt?.pRequestFigureLst?.Length > 0) {
+                        var _str = string.Join("", pRt.pRequestFigureLst.Select(item => {
+                            using (var _ms = new MemoryStream()) {
+                                var _ns = new XmlSerializerNamespaces() { };
+                                _ns.Add("", ""); // 刪掉命名
+                                var _xml = new XmlSerializer(typeof(RequestFigureModel));
+                                //序列化对象  
+                                _xml.Serialize(_ms, item, _ns);
+                                _ms.Position = 0;
+                                using (var _sr = new StreamReader(_ms)) {
+                                    // 不要xml的頭
+                                    return XElement.Parse(_sr.ReadToEnd()).ToString();
+                                }
+                            }
+                        }));
+
+                        _str = $"<DataSet>{_str}</DataSet>";
+
+                        _lst = _dc.SUNMD_GetAssistantMonitorSummary(pRt.pADAccount, XElement.Parse(_str), ref _errCode, ref _errMsg).ToArray();
+                    }
+                }
+
+                if (_lst?.Length > 0) {
+                    _rp.wResult = _lst?.Select(item => new GetAssistantMonitorSummaryModel {
+                        wFunction = item.wFunction,
+                        wCount = item.wCount
+                    }).ToArray();
+                }
+
+                _rp.wCode = _errCode.GetValueOrDefault();
+                _rp.wSuccess = _errCode == 0;
+                _rp.wMessage = _errMsg;
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
     }
 }

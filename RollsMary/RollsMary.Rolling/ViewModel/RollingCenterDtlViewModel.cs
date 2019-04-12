@@ -1873,7 +1873,7 @@ namespace RollsMary.Rolling.ViewModel {
                 OnSwitchEditCommand();
             }
 
-  
+
 
 
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
@@ -2680,10 +2680,14 @@ namespace RollsMary.Rolling.ViewModel {
                     }
                     break;
                 case "wTranType":
-                    if (SelectData.wTranType == "OPERATE" && string.IsNullOrEmpty(SelectData.wTranNo)) {
-                        //SelectData.wCardCode = String.Concat("Y", SelectData.wCardCode);
-                        SelectData.wCardCode = GetCardCode(SelectData.wTranType);
+
+                    if (!SelectData.wIsKeyType) {
+                        SelectData.wCardCode = GetCardCode(SelectData.wTranType, SelectData.wCardCode);
                     }
+                    //if (SelectData.wTranType == "OPERATE" && string.IsNullOrEmpty(SelectData.wTranNo)) {
+                    //    //SelectData.wCardCode = String.Concat("Y", SelectData.wCardCode);
+                    //    SelectData.wCardCode = GetCardCode(SelectData.wTranType);
+                    //}
                     break;
             }
         }
@@ -3107,6 +3111,7 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void OnOutsideCommand(object pObject) {
+
             string pRtnToken = "CounterRollOutSide";
             GetRollingCenterSourceHistoryModel pRecord = (GetRollingCenterSourceHistoryModel)pObject;
 
@@ -3125,7 +3130,8 @@ namespace RollsMary.Rolling.ViewModel {
                 wRateType = Convert.ToChar(RateType),
                 wUsedIOU = RefNoLst,
                 wBatchGuid = curBatchGuid,
-                wExchangeType = "CHECKOUT"
+                wExchangeType = "CHECKOUT",
+                wChipCode = wChipCode
 
             }, true);
         }
@@ -3171,6 +3177,8 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void OnExchangeLogCommand(object pObject) {
+
+            
             string pRtnToken = "RollingCentreExchangeLog";
 
             GetRollingCenterSourceHistoryModel pRecord = (GetRollingCenterSourceHistoryModel)pObject;
@@ -3179,8 +3187,7 @@ namespace RollsMary.Rolling.ViewModel {
                 bType = "EXCHANGELOG",
                 bGuid = pRecord.wExchangeGuid
             }, false);
-
-
+            
         }
 
         private void OnReExchangeCommand(object pObject) {
@@ -3203,8 +3210,8 @@ namespace RollsMary.Rolling.ViewModel {
                 wRateType = Convert.ToChar(RateType),
                 wUsedIOU = RefNoLst,
                 wBatchGuid = curBatchGuid,
-                wExchangeType = "CHECKOUT"
-
+                wExchangeType = "CHECKOUT",
+                wChipCode = wChipCode
             }, true);
 
         }
@@ -3249,9 +3256,9 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void OnPopICR(object pObject) {
-            
+
             string pRtnToken = "RollICenterICR";
-            
+
             if (pObject is GetRollingCenterSourceHistoryModel) {
 
 
@@ -3340,14 +3347,14 @@ namespace RollsMary.Rolling.ViewModel {
 
             };
 
-            if (CardListData.Where(q => q.wCardCode.Contains(NewRst.wCardCode)).Count() == 0) {
+            if (CardListData.Where(q => q.wCardCode == NewRst.wCardCode).Count() == 0) {
                 CardListData.Add(NewRst);
             }
 
             RaisePropertyChanged("CardListData");
         }
 
-        private string GetCardCode(string pTranType) {
+        private string GetCardCode(string pTranType, string pPassCardCode = "") {
             string _cardCode = "";
             int _SeqNo = 0;
 
@@ -3363,7 +3370,7 @@ namespace RollsMary.Rolling.ViewModel {
 
             List<RollingCardCodeModel> _cardLst = new List<RollingCardCodeModel>();
 
-            foreach (var item in CardListData) {
+            foreach (var item in CardListData.Where(q => q.wCardCode != pPassCardCode)) {
                 _cardLst.Add(new RollingCardCodeModel {
                     RowID = item.RowID,
                     wCardCode = item.wCardCode,
@@ -3412,6 +3419,7 @@ namespace RollsMary.Rolling.ViewModel {
 
             CardListData.Remove(CardListData.Where(w => w.wSeqNo == _rst.wSeqNo).FirstOrDefault());
 
+            SetRollingAmount();
             RaisePropertyChanged("CardListData");
 
         }
@@ -3515,7 +3523,8 @@ namespace RollsMary.Rolling.ViewModel {
                 wExchangeType = "RTNIOU",
                 wCardStatus = pRecord.wCardStatus,
                 wTranNo = pRecord.wTranNo,
-                wAgentCardCodeDisplay = pRecord.wCardCode,
+                wAgentCardCodeDisplay = pRecord.wCardCode
+
             }, true);
 
         }

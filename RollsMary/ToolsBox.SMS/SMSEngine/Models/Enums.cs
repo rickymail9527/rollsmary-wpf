@@ -379,6 +379,9 @@
         //R#55695, OP#23490, 轉場的入場/離場SMS（E城）
         SMS_SCMV3_TELEBET_CHANGE_ZONE,
 
+        //電投買點（E城）
+        SMS_SCMV3_TELB_AGENT_BUYPOINT,
+
         //酒店訂房--SunPeople群組
         SMS_CRM_DEPTRESPROOM_CL2,
         //酒店訂房--跟進人

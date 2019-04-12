@@ -8592,7 +8592,7 @@ namespace RollsMary.Data.Infos.Tests {
             }
         }
 
-        
+
         [Test()]
         public void Get20ERollTranDtl_reportTest() {
             // SP Not found
@@ -12078,7 +12078,8 @@ namespace RollsMary.Data.Infos.Tests {
                     try {
                         ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetRptBPlayWinLossCust(rt.pCompNo, rt.pAgentCodeIn, rt.pFDate, rt.pTDate, rt.pShowCompWinLoss, rt.pShowType, rt.pIntroduceMode, rt.pBPlayCompRID, rt.pShowCustWinLoss, rt.pIsCompSummary, rt.pRollTranYearMth, rt.pLineGrp, rt.pShowEasyBetBOnly).ToList();
+                            _rtnList = __info.GetRptBPlayWinLossCust(rt.pCompNo, rt.pAgentCodeIn, rt.pFDate, rt.pTDate, rt.pShowCompWinLoss, rt.pShowType, rt.pIntroduceMode, rt.pBPlayCompRID, 
+                                                rt.pShowCustWinLoss, rt.pIsCompSummary, rt.pRollTranYearMth, rt.pLineGrp, rt.pShowEasyBetBOnly, rt.pShowSCMv3BOnly).ToList();
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptBPlayWinLossCustResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -13822,7 +13823,7 @@ namespace RollsMary.Data.Infos.Tests {
             }
         }
 
-       
+
         [Test()]
         public void GetRptUsrByIdTest() {
             //DateTime dtStart = DateTime.Now;
@@ -13878,7 +13879,7 @@ namespace RollsMary.Data.Infos.Tests {
             //    Assert.Fail(msg);
             //}
         }
-       
+
 
         [Test()]
         public void GetMthEndRptComplexTest() {
@@ -18833,7 +18834,7 @@ namespace RollsMary.Data.Infos.Tests {
                     try {
                         ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetRptTelebet(rt.pAgentCodeIn, rt.pFDate, rt.pTDate, rt.pTelbTranVe, rt.pAlreadyExit, rt.pIsSysTran);
+                            _rtnList = __info.GetRptTelebet(rt.pAgentCodeIn, rt.pFDate, rt.pTDate, rt.pTelbTranVe, rt.pAlreadyExit);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(DataContext.SUNERP.ReportContext.GetRptTelebetResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -19038,7 +19039,7 @@ namespace RollsMary.Data.Infos.Tests {
             }
         }
 
-        
+
         [Test()]
         public void GetActiveReportTest() {
             // System use
@@ -19056,7 +19057,7 @@ namespace RollsMary.Data.Infos.Tests {
             //rtnMsg = _testResultDtlModel.wTestResultMessage;
         }
 
-        
+
         [Test()]
         public void GetExcelReportTest() {
             // For System Use
@@ -19074,7 +19075,7 @@ namespace RollsMary.Data.Infos.Tests {
             //rtnMsg = _testResultDtlModel.wTestResultMessage;
         }
 
-      
+
         [Test()]
         public void GetRptAccountingLineGrpRollingByRatioTest() {
             //DateTime dtStart = DateTime.Now;
@@ -19091,7 +19092,7 @@ namespace RollsMary.Data.Infos.Tests {
             //rtnMsg = _testResultDtlModel.wTestResultMessage;
         }
 
-        
+
         [Test()]
         public void GetRptBusinessRollingHeaderTest() {
             //DateTime dtStart = DateTime.Now;
@@ -19125,8 +19126,8 @@ namespace RollsMary.Data.Infos.Tests {
         }
 
 
-      
-         [Test()]
+
+        [Test()]
         public void GetRptVwAgentRoveTranTest() {
             //DateTime dtStart = DateTime.Now;
             //int iTestCaseSeqNo = 1;
@@ -19142,7 +19143,7 @@ namespace RollsMary.Data.Infos.Tests {
             //rtnMsg = _testResultDtlModel.wTestResultMessage;
         }
 
-        
+
         [Test()]
         public void GetSettleInstantRptDetailTest() {
             //DateTime dtStart = DateTime.Now;
@@ -19159,7 +19160,7 @@ namespace RollsMary.Data.Infos.Tests {
             //rtnMsg = _testResultDtlModel.wTestResultMessage;
         }
 
-       
+
         [Test()]
         public void GetSettleInstantRptHeaderTest() {
             //DateTime dtStart = DateTime.Now;
@@ -19176,7 +19177,7 @@ namespace RollsMary.Data.Infos.Tests {
             //rtnMsg = _testResultDtlModel.wTestResultMessage;
         }
 
-        
+
         [Test()]
         public void GetRptAccountingCompRollingAHKDTest() {
             //DateTime dtStart = DateTime.Now;

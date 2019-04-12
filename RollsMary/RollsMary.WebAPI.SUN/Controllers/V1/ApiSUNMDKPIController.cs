@@ -180,13 +180,19 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             int _errorCode = 0;
             string _errorMsg = "";
 
-            KPIRequestContent _token_data = GetTokenInfomation(pRt.pToken, ref _errorCode, ref _errorMsg);
+            KPIRequestContent _token_data = new KPIRequestContent();
 
-            if (_errorCode != 0) {
-                _rp.wCode = _errorCode;
-                _rp.wSuccess = false;
-                _rp.wMessage = _errorMsg;
-                return Json(_rp);
+            if (pRt.pUsrID != null) {
+                _token_data = new KPIRequestContent() { pUsrID = pRt.pUsrID ?? 0, pYearMth = pRt.pYearMth, pRequestDt = DateTime.Now };
+            } else {
+                _token_data = GetTokenInfomation(pRt.pToken, ref _errorCode, ref _errorMsg);
+
+                if (_errorCode != 0) {
+                    _rp.wCode = _errorCode;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = _errorMsg;
+                    return Json(_rp);
+                }
             }
 
             try {
@@ -206,6 +212,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     List<SetProcessMDKPICommResult> _DetailData_Location = _data.Where(a => a.wRecordType == 'D' && a.wApiDetailType == "Location").OrderBy(o => o.wLocation).ToList();
                     List<SetProcessMDKPICommResult> _DetailData_Marker = _data.Where(a => a.wRecordType == 'D' && a.wApiDetailType == "Marker").OrderBy(o => o.wLocation).ToList();
                     List<SetProcessMDKPICommResult> _DetailData_DataMiss = _data.Where(a => a.wRecordType == 'D' && a.wApiDetailType == "DataMiss").OrderBy(o => o.wLocation).ToList();
+                    List<SetProcessMDKPICommResult> _DetailData_ReturnMRatio = _data.Where(a => a.wRecordType == 'D' && a.wApiDetailType == "MRatio").ToList();
 
 
                     List<CommByDataModel> _CommM = new List<CommByDataModel>();
@@ -216,15 +223,18 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     List<GetAgentMarkerDataModel> _MarkerHdrLst = new List<GetAgentMarkerDataModel>();
                     List<GetAgentMarkerDataModel> _MarkerDtlLst = new List<GetAgentMarkerDataModel>();
                     List<DataMissAgentModel> _DataMissAgentLst = new List<DataMissAgentModel>();
+                    List<DataReturnMRatioModel> _DataReturnMRatioModel = new List<DataReturnMRatioModel>();
 
                     foreach (SetProcessMDKPICommResult rollType in _DetailData_RollType) {
                         CommByDataModel RollTypeData = new CommByDataModel() {
                             wHeader = rollType.wDetailTitle,
-                            wColor = rollType.wColor,
+                            wColor = rgbStringToHex(rollType.wColor),
                             wRate = rollType.wDetailRate.GetValueOrDefault(),
                             wCommAmt = (rollType.wRollCashComm + rollType.wRollIOUComm).GetValueOrDefault(),
                             wCommWinAmt = (rollType.wRollCashWinComm + rollType.wRollIOUWinComm).GetValueOrDefault(),
                             wCommLossAmt = (rollType.wRollCashLossComm + rollType.wRollIOULossComm).GetValueOrDefault(),
+                            wCommAmt_CNY = (rollType.wRollCNYComm).GetValueOrDefault(),
+                            wCommAmt_HKD = (rollType.wRollHKDComm).GetValueOrDefault()
                         };
                         _CommByType.Add(RollTypeData);
                     }
@@ -232,18 +242,18 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     foreach (SetProcessMDKPICommResult Location in _DetailData_Location) {
                         CommByDataModel LocationData = new CommByDataModel() {
                             wHeader = Location.wDetailTitle,
-                            wColor = Location.wColor,
+                            wColor = rgbStringToHex(Location.wColor),
                             wRate = Location.wDetailRate.GetValueOrDefault(),
                             wCommAmt = (Location.wRollCashComm + Location.wRollIOUComm).GetValueOrDefault(),
                             wCommWinAmt = (Location.wRollCashWinComm + Location.wRollIOUWinComm).GetValueOrDefault(),
                             wCommLossAmt = (Location.wRollCashLossComm + Location.wRollIOULossComm).GetValueOrDefault(),
+                            wCommAmt_CNY = (Location.wRollCNYComm).GetValueOrDefault(),
+                            wCommAmt_HKD = (Location.wRollHKDComm).GetValueOrDefault()
                         };
                         _CommByLocation.Add(LocationData);
                     }
 
                     foreach (SetProcessMDKPICommResult _markerData in _DetailData_Marker) {
-
-
                         GetAgentMarkerDataModel Data = new GetAgentMarkerDataModel() {
                             wRecordType = "D",
                             wCommAmt = 0,
@@ -260,9 +270,31 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             wCheckOutDateTime = _markerData.wCurDateTime ?? null,
                             wLatestReturnDateTime = _markerData.wUpdDt ?? null,
                             wStatus = _markerData.wStatus.ToString(),
-                            wOutStandingComm = _markerData.wOutStandingComm ?? 0
+                            wOutStandingComm = _markerData.wOutStandingComm ?? 0,
+                            wIsCurMthIOU = "N",
+                            wIsCurMthRTN = "N"
                         };
                         _MarkerDtlLst.Add(Data);
+
+                        if (Data.wLatestReturnDateTime != null) {
+                            Data.wYear = Data.wLatestReturnDateTime?.Year.ToString();
+                        }
+                    }
+
+
+                    foreach (SetProcessMDKPICommResult ReturnMData in _DetailData_ReturnMRatio) {
+                        DataReturnMRatioModel ReturnMRatioData = new DataReturnMRatioModel() {
+                            wStart = (ReturnMData.wStartDate ?? DateTime.UtcNow.AddHours(8)).Year.ToString(),
+                            wEnd = (ReturnMData.wEndDate ?? DateTime.UtcNow.AddHours(8)).Year.ToString(),
+                            wCurrReturnMAmt = 0,
+                            wRate_CurrReturnM = 0,
+                            wTtlReturnMAmt = ReturnMData.wSettleMarkerAmt.GetValueOrDefault(),
+                            wRate_TtlReturnM = ReturnMData.wSettleMarkerAmt.GetValueOrDefault() / ReturnMData.wMarkerAmtHKD.GetValueOrDefault() * 100,
+                            wOutstadingM = ReturnMData.wOutStandingAmt.GetValueOrDefault(),
+                            wRate_OutsadingM = ReturnMData.wOutStandingAmt.GetValueOrDefault() / ReturnMData.wMarkerAmtHKD.GetValueOrDefault() * 100,
+                            wTotalMAmt = ReturnMData.wMarkerAmtHKD.GetValueOrDefault(),
+                        };
+                        _DataReturnMRatioModel.Add(ReturnMRatioData);
                     }
 
                     foreach (string _agentCodeIn in _MarkerDtlLst.Select(s => s.wAgentCodeIn).Distinct()) {
@@ -283,8 +315,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             wOutStandingComm = (_MarkerDtlLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wOutStandingComm)),
                             wCheckOutDateTime = null,
                             wLatestReturnDateTime = _MarkerDtlLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Max(d => d.wLatestReturnDateTime) ?? null,
-                            wStatus = ""
+                            wStatus = "",
+                            wIsCurMthIOU = "N",
+                            wIsCurMthRTN = "N"
                         };
+
+                        if (Data.wLatestReturnDateTime != null) {
+                            Data.wYear = Data.wLatestReturnDateTime?.Year.ToString();
+                        }
+
                         _MarkerHdrLst.Add(Data);
                     }
 
@@ -309,7 +348,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     _CommM.Add(new CommByDataModel() {
                         wHeader = Lang.global_txtRollTypeCodeCash,
-                        wColor = _headerData.wCommC_RateColor,
+                        wColor = rgbStringToHex(_headerData.wCommC_RateColor),
                         wRate = _headerData.wCommC_Rate.GetValueOrDefault(),
                         wCommAmt = _headerData.wCommC_Amt.GetValueOrDefault(),
                         wCommWinAmt = _headerData.wCommC_Win_Amt.GetValueOrDefault(),
@@ -318,37 +357,64 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     _CommM.Add(new CommByDataModel() {
                         wHeader = Lang.global_txtIOUTraceIncl_IOU,
-                        wColor = _headerData.wCommM_RateColor,
+                        wColor = rgbStringToHex(_headerData.wCommM_RateColor),
                         wRate = _headerData.wCommM_Rate.GetValueOrDefault(),
                         wCommAmt = _headerData.wCommM_Amt.GetValueOrDefault(),
                         wCommWinAmt = _headerData.wCommM_Win_Amt.GetValueOrDefault(),
                         wCommLossAmt = _headerData.wCommM_Loss_Amt.GetValueOrDefault(),
                     });
 
+                    // 本月有入場
                     _ActiveLst.Add(new CommByDataModel() {
-                        wHeader = Lang.txtWorkingAgentRatio,
-                        wColor = _headerData.wActiveRateColor,
+                        wHeader = Lang.txtCheckInThisMonth,
+                        wColor = "7266BA",//rgbStringToHex(_headerData.wActiveRateColor),
                         wRate = _headerData.wActiveRate.GetValueOrDefault(),
                         wCommAmt = _headerData.wActiveCount.GetValueOrDefault(),
                     });
 
+                    // 本月有入場而且轉碼達標 (incomplete)
                     _ActiveLst.Add(new CommByDataModel() {
-                        wHeader = Lang.txtLossRatio,
-                        wColor = _headerData.wLossRateColor,
-                        wRate = _headerData.wLossRate.GetValueOrDefault(),
-                        wCommAmt = _headerData.wLossCount.GetValueOrDefault(),
+                        wHeader = Lang.txtCreditRollingRatioStd,
+                        wColor = "322584",//rgbStringToHex(_headerData.wCreditRatioTargetRateColor),
+                        wRate = ((_headerData.wActiveCount.GetValueOrDefault() - _headerData.wCreditRatioTargetCount.GetValueOrDefault()) / _headerData.wActiveCount.GetValueOrDefault()) * 100,
+                        wCommAmt = _headerData.wActiveCount.GetValueOrDefault() - _headerData.wCreditRatioTargetCount.GetValueOrDefault(),
                     });
 
+                    // 本月有入場, 轉碼不達標
                     _ActiveLst.Add(new CommByDataModel() {
                         wHeader = Lang.txtCreditRollingRatioNonStd,
-                        wColor = _headerData.wCreditRatioTargetRateColor,
-                        wRate = _headerData.wCreditRatioTargetRate.GetValueOrDefault(),
+                        wColor = "AFABC7",//rgbStringToHex(_headerData.wCreditRatioTargetRateColor),
+                        wRate = (_headerData.wCreditRatioTargetRate.GetValueOrDefault() / _headerData.wActiveCount.GetValueOrDefault()) * 100,
                         wCommAmt = _headerData.wCreditRatioTargetCount.GetValueOrDefault(),
                     });
 
+                    // 本月無入場
+                    _ActiveLst.Add(new CommByDataModel() {
+                        wHeader = Lang.txtNoCheckInThisMonth,
+                        wColor = "17B498",//rgbStringToHex(_headerData.wLossRateColor),
+                        wRate = 100 - _headerData.wActiveRate.GetValueOrDefault(),
+                        wCommAmt = _headerData.wAgentCount.GetValueOrDefault() - _headerData.wActiveCount.GetValueOrDefault(),
+                    });
+                    // 準流失[90日內有來過] (incomplete)
+                    _ActiveLst.Add(new CommByDataModel() {
+                        wHeader = Lang.txtAgentLossing,
+                        wColor = "0A594B",//rgbStringToHex(_headerData.wLossRateColor),
+                        wRate = (((_headerData.wAgentCount.GetValueOrDefault() - _headerData.wActiveCount.GetValueOrDefault()) - _headerData.wLossCount.GetValueOrDefault()) / (_headerData.wAgentCount.GetValueOrDefault() - _headerData.wActiveCount.GetValueOrDefault())) * 100,
+                        wCommAmt = (_headerData.wAgentCount.GetValueOrDefault() - _headerData.wActiveCount.GetValueOrDefault()) - _headerData.wLossCount.GetValueOrDefault(),
+                    });
+
+                    //90日流失[90日內無入場] (incomplete)
+                    _ActiveLst.Add(new CommByDataModel() {
+                        wHeader = Lang.txtAgentLost,
+                        wColor = "73B29F",//rgbStringToHex(_headerData.wLossRateColor),
+                        wRate = (_headerData.wLossCount.GetValueOrDefault() / (_headerData.wAgentCount.GetValueOrDefault() - _headerData.wActiveCount.GetValueOrDefault())) * 100,//_headerData.wLossRate.GetValueOrDefault(),
+                        wCommAmt = _headerData.wLossCount.GetValueOrDefault() / (_headerData.wAgentCount.GetValueOrDefault() - _headerData.wActiveCount.GetValueOrDefault()),
+                    });
+
+
                     _AgentMiss.Add(new AgentMissDataModel() {
                         wHeader = Lang.txtMissAgentData,
-                        wColor = _headerData.wMissAgentRateColor,
+                        wColor = rgbStringToHex(_headerData.wMissAgentRateColor),
                         wRate = _headerData.wMissAgentRate.GetValueOrDefault(),
                         wCount = _headerData.wMissAgentCount.GetValueOrDefault(),
                         wRollAmt = _headerData.wMissAgentRollHKD.GetValueOrDefault()
@@ -356,7 +422,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     _AgentMiss.Add(new AgentMissDataModel() {
                         wHeader = Lang.txtNonMissAgentData,
-                        wColor = _headerData.wNonMissAgentRateColor,
+                        wColor = rgbStringToHex(_headerData.wNonMissAgentRateColor),
                         wRate = _headerData.wNonMissAgentRate.GetValueOrDefault(),
                         wCount = _headerData.wNonMissAgentCount.GetValueOrDefault(),
                         wRollAmt = _headerData.wNonMissAgentRollHKD.GetValueOrDefault()
@@ -366,7 +432,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         wTotalCommAmt = _headerData.wTotalCommAmt.GetValueOrDefault(),
                         wTotalCommAmtRate = _headerData.wTotalCommAmtRate.GetValueOrDefault(),
                         wCommM_Rate = _headerData.wCommM_Rate.GetValueOrDefault(),
-                        wCommM_RateColor = _headerData.wCommM_RateColor,
+                        wCommM_RateColor = rgbStringToHex(_headerData.wCommM_RateColor),
                         wCommM_Amt = _headerData.wCommM_Amt.GetValueOrDefault(),
                         wCommM_Win_Amt = _headerData.wCommM_Win_Amt.GetValueOrDefault(),
                         wCommM_Loss_Amt = _headerData.wCommM_Loss_Amt.GetValueOrDefault(),
@@ -375,21 +441,21 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         wCommC_Win_Amt = _headerData.wCommC_Win_Amt.GetValueOrDefault(),
                         wCommC_Loss_Amt = _headerData.wCommC_Loss_Amt.GetValueOrDefault(),
                         wTotalSettleMRate = _headerData.wTotalSettleMRate.GetValueOrDefault(),
-                        wCommC_RateColor = _headerData.wCommC_RateColor,
+                        wCommC_RateColor = rgbStringToHex(_headerData.wCommC_RateColor),
                         wOutStandingAmt = _headerData.wOutStandingAmt.GetValueOrDefault(),
                         wOutStandingComm = _headerData.wOutStandingComm.GetValueOrDefault(),
                         wMarkerAmt = _headerData.wMarkerAmt.GetValueOrDefault(),
                         wSettleMarkerAmt = _headerData.wSettleMarkerAmt.GetValueOrDefault(),
                         wTotalActiveRate = _headerData.wTotalActiveRate.GetValueOrDefault(),
                         wActiveRate = _headerData.wActiveRate.GetValueOrDefault(),
-                        wActiveRateColor = _headerData.wActiveRateColor,
+                        wActiveRateColor = rgbStringToHex(_headerData.wActiveRateColor),
                         wActiveCount = _headerData.wActiveCount.GetValueOrDefault(),
                         wLossRate = _headerData.wLossRate.GetValueOrDefault(),
-                        wLossRateColor = _headerData.wLossRateColor,
+                        wLossRateColor = rgbStringToHex(_headerData.wLossRateColor),
                         wLossCount = _headerData.wLossCount.GetValueOrDefault(),
                         wAgentCount = _headerData.wAgentCount.GetValueOrDefault(),
                         wCreditRatioTargetCount = _headerData.wCreditRatioTargetCount.GetValueOrDefault(),
-                        wCreditRatioTargetRateColor = _headerData.wCreditRatioTargetRateColor,
+                        wCreditRatioTargetRateColor = rgbStringToHex(_headerData.wCreditRatioTargetRateColor),
                         wCreditRatioTargetRate = _headerData.wCreditRatioTargetRate.GetValueOrDefault(),
                         //目標
                         wFinalRoleCommAmt = _headerData.wFinalRoleCommAmt.GetValueOrDefault(),
@@ -405,7 +471,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         wActiveList = _ActiveLst,
                         wMarkerDtlLst = _MarkerDtlLst,
                         wMarkerHdrLst = _MarkerHdrLst,
-                        wDataMissAgentLst = _DataMissAgentLst
+                        wDataMissAgentLst = _DataMissAgentLst,
+
+                        wCashRoleCommAmt = _headerData.wOrgCashRoleCommAmt.GetValueOrDefault(),
+                        wRate_CashRoleCommAmt = _headerData.wOrgCashRoleCommAmt.GetValueOrDefault() / (_headerData.wOrgCashRoleCommAmt.GetValueOrDefault() + _headerData.wCommM_Amt_Cur.GetValueOrDefault() + _headerData.wCommM_Amt_Old.GetValueOrDefault()) * 100,
+                        wCommM_Amt_Cur = _headerData.wCommM_Amt_Cur.GetValueOrDefault(),
+                        wRate_CommM_Amt_Cur = _headerData.wCommM_Amt_Cur.GetValueOrDefault() / (_headerData.wOrgCashRoleCommAmt.GetValueOrDefault() + _headerData.wCommM_Amt_Cur.GetValueOrDefault() + _headerData.wCommM_Amt_Old.GetValueOrDefault()) * 100,
+                        wCommM_Amt_Old = _headerData.wCommM_Amt_Old.GetValueOrDefault(),
+                        wRate_CommM_Amt_Old = _headerData.wCommM_Amt_Old.GetValueOrDefault() / (_headerData.wOrgCashRoleCommAmt.GetValueOrDefault() + _headerData.wCommM_Amt_Cur.GetValueOrDefault() + _headerData.wCommM_Amt_Old.GetValueOrDefault()) * 100,
 
                     };
                     _rp_wLst.Add(data);
@@ -617,7 +690,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     foreach (SetProcessMDKPICommResult rollType in _DetailData_RollType) {
                         CommByDataModel RollTypeData = new CommByDataModel() {
                             wHeader = rollType.wDetailTitle,
-                            wColor = rollType.wColor,
+                            wColor = rgbStringToHex(rollType.wColor),
                             wRate = rollType.wDetailRate.GetValueOrDefault(),
                             wCommAmt = (rollType.wRollCashComm + rollType.wRollIOUComm).GetValueOrDefault(),
                             wCommWinAmt = (rollType.wRollCashWinComm + rollType.wRollIOUWinComm).GetValueOrDefault(),
@@ -629,7 +702,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     foreach (SetProcessMDKPICommResult Location in _DetailData_Location) {
                         CommByDataModel LocationData = new CommByDataModel() {
                             wHeader = Location.wDetailTitle,
-                            wColor = Location.wColor,
+                            wColor = rgbStringToHex(Location.wColor),
                             wRate = Location.wDetailRate.GetValueOrDefault(),
                             wCommAmt = (Location.wRollCashComm + Location.wRollIOUComm).GetValueOrDefault(),
                             wCommWinAmt = (Location.wRollCashWinComm + Location.wRollIOUWinComm).GetValueOrDefault(),
@@ -706,7 +779,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     _CommM.Add(new CommByDataModel() {
                         wHeader = Lang.global_txtRollTypeCodeCash,
-                        wColor = _headerData.wCommC_RateColor,
+                        wColor = rgbStringToHex(_headerData.wCommC_RateColor),
                         wRate = _headerData.wCommC_Rate.GetValueOrDefault(),
                         wCommAmt = _headerData.wCommC_Amt.GetValueOrDefault(),
                         wCommWinAmt = _headerData.wCommC_Win_Amt.GetValueOrDefault(),
@@ -715,7 +788,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     _CommM.Add(new CommByDataModel() {
                         wHeader = Lang.global_txtIOUTraceIncl_IOU,
-                        wColor = _headerData.wCommM_RateColor,
+                        wColor = rgbStringToHex(_headerData.wCommM_RateColor),
                         wRate = _headerData.wCommM_Rate.GetValueOrDefault(),
                         wCommAmt = _headerData.wCommM_Amt.GetValueOrDefault(),
                         wCommWinAmt = _headerData.wCommM_Win_Amt.GetValueOrDefault(),
@@ -724,28 +797,28 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     _ActiveLst.Add(new CommByDataModel() {
                         wHeader = Lang.txtWorkingAgentRatio,
-                        wColor = _headerData.wActiveRateColor,
+                        wColor = rgbStringToHex(_headerData.wActiveRateColor),
                         wRate = _headerData.wActiveRate.GetValueOrDefault(),
                         wCommAmt = _headerData.wActiveCount.GetValueOrDefault(),
                     });
 
                     _ActiveLst.Add(new CommByDataModel() {
                         wHeader = Lang.txtLossRatio,
-                        wColor = _headerData.wLossRateColor,
+                        wColor = rgbStringToHex(_headerData.wLossRateColor),
                         wRate = _headerData.wLossRate.GetValueOrDefault(),
                         wCommAmt = _headerData.wLossCount.GetValueOrDefault(),
                     });
 
                     _ActiveLst.Add(new CommByDataModel() {
                         wHeader = Lang.txtCreditRollingRatioNonStd,
-                        wColor = _headerData.wCreditRatioTargetRateColor,
+                        wColor = rgbStringToHex(_headerData.wCreditRatioTargetRateColor),
                         wRate = _headerData.wCreditRatioTargetRate.GetValueOrDefault(),
                         wCommAmt = _headerData.wCreditRatioTargetCount.GetValueOrDefault(),
                     });
 
                     _AgentMiss.Add(new AgentMissDataModel() {
                         wHeader = Lang.txtMissAgentData,
-                        wColor = _headerData.wMissAgentRateColor,
+                        wColor = rgbStringToHex(_headerData.wMissAgentRateColor),
                         wRate = _headerData.wMissAgentRate.GetValueOrDefault(),
                         wCount = _headerData.wMissAgentCount.GetValueOrDefault(),
                         wRollAmt = _headerData.wMissAgentRollHKD.GetValueOrDefault()
@@ -753,7 +826,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     _AgentMiss.Add(new AgentMissDataModel() {
                         wHeader = Lang.txtNonMissAgentData,
-                        wColor = _headerData.wNonMissAgentRateColor,
+                        wColor = rgbStringToHex(_headerData.wNonMissAgentRateColor),
                         wRate = _headerData.wNonMissAgentRate.GetValueOrDefault(),
                         wCount = _headerData.wNonMissAgentCount.GetValueOrDefault(),
                         wRollAmt = _headerData.wNonMissAgentRollHKD.GetValueOrDefault()
@@ -843,6 +916,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             try {
                 using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
+                    _dc.CommandTimeout = 300;
                     //string pYearMth = DateTime.Now.Year.ToString() + DateTime.Now.Month.ToString("00");
                     List<SUNKPI_GetAgentInLostLstResult> _dataLst = _dc.SUNKPI_GetAgentInLostLst(_token_data.pUsrID, _token_data.pYearMth, "", "", 1, 50).ToList();
                     //List<SUNKPI_GetAgentInLostLstResult> _dataLst = _dc.SUNKPI_GetAgentInLostLst(_token_data.pUsrID, _token_data.pYearMth, pRt.pShowType, pRt.pSearchKey, pRt.pPageNum, pRt.pPageSize).ToList();
@@ -874,6 +948,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rp.wMessage = e.Message;
             }
             return Json(_rp);
+        }
+
+        private string rgbStringToHex(string pRGBString) {
+            try {
+                if (pRGBString.IndexOf("rgb(") >= 0) {
+                    pRGBString = pRGBString.Replace("rgb(", "").Replace(")", "").Replace(" ", "");
+                    string[] _rgbAry = pRGBString.Split(",".ToCharArray());
+
+                    return string.Format("{0:X2}{1:X2}{2:X2}", int.Parse(_rgbAry[0]), int.Parse(_rgbAry[1]), int.Parse(_rgbAry[2]));
+                } else
+                    return string.Empty;
+            } catch {
+                return string.Empty;
+            }
         }
 
     }

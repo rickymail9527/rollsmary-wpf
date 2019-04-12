@@ -21,7 +21,7 @@
         <TextBox
             x:Name="InputText"
             MinWidth="120"
-            VerticalAlignment="Top"
+            VerticalAlignment="Center"
             IsEnabled="{Binding wIsEnabled}"
             Style="{StaticResource TextBoxStyle}"
             Text="{Binding wCustCName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -55,7 +55,7 @@
         <Button
             x:Name="BtnShowList"
             Margin="0,8,0,0"
-            VerticalAlignment="Top"
+            VerticalAlignment="Center"
             Command="{Binding KeyCommand}"
             CommandParameter="ShowList"
             IsEnabled="{Binding wIsEnabled}"

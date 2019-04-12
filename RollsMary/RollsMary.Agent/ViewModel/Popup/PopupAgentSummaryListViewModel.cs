@@ -93,6 +93,10 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     wLocation = _result.pLocation;
                     RecordCount = DataSet.Count;
                 }
+
+                if (DataSet.Count() > 0) {
+                    selectedDataSet = DataSet.FirstOrDefault();
+                }
             }
             Set_CommandEnable(CommandLst.ExportCommand, false);//應為PUPUPLIST這funcitonCd已經有地方用到，而這個界面不需要匯出
             if (string.IsNullOrEmpty(wCurrCode))
@@ -508,6 +512,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     if (__PopChipTranRp.msg == "OK") {
                         if (__PopChipTranRp.wRecordCount > 0) {
                             DataSet_Detail = new List<object>(__PopChipTranRp.wLst);
+                            selectedDataSet = DataSet_Detail.FirstOrDefault();
                             __UcPagerVM.RecordCount = __PopChipTranRp.wLst.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                             VisIsSysTran = Visibility.Visible;
                             DetailRecordCount = __UcPagerVM.RecordCount;
@@ -668,7 +673,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
                             pIsIncForeignGrp = "Y",
                             pIsSysTran = "Y",//2019-03-31 Fix 有Case 存單在集團概況->存單 可以看到金額，但Poup出來時的右邊Details沒有(e.g.AA9477)，發現Record是wIsSysTran = 'Y'，所以加上這個Param
                             bPageNum = __UcPagerVM.PageNum,
-                            bPageSize = __UcPagerVM.PageSize
+                            bPageSize = __UcPagerVM.PageSize,
+                            pIsShowBPlay_B = "A"
                         });
                     if (_PopChipTranRp.msg == "OK") {
                         if (_PopChipTranRp.wRecordCount > 0) {

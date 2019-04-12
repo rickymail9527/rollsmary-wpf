@@ -61,6 +61,7 @@ namespace RollsMary.Share.Models {
         public decimal wMIOUAmt { get; set; }
         public string wSettleInstantTranNo { get; set; }
         public string wRefNoOperate { get; set; }
+        public string wRefNoOperateRid { get; set; }
         public string wRefNoForeign { get; set; }
         public string wRefNoBPlay { get; set; }
         public string wIOURefNo { get; set; }

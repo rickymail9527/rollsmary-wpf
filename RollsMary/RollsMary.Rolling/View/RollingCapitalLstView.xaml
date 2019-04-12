@@ -19,6 +19,7 @@
         <DockPanel.Resources>
             <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
+            <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
             <uc:UcBusyCtrl x:Key="UcBusy" />
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top">
@@ -37,7 +38,8 @@
                 <b:ListViewEx
                     VerticalAlignment="Stretch"
                     ItemsSource="{Binding RollingCapitalData}"
-                    ScrollViewer.CanContentScroll="True">
+                    ScrollViewer.CanContentScroll="True"
+                    Visibility="{Binding IsShowPrinciple, Converter={StaticResource BoolToVisibilityConverter}}">
                     <b:ListViewEx.View>
                         <GridView>
                             <GridViewColumn DisplayMemberBinding="{Binding wAgentCardCodeDisplay}" Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}" />

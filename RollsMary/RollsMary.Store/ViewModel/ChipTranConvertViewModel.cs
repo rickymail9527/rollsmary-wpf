@@ -105,24 +105,49 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
-        private string _ConvertType = "C_TO_W";
         public string ConvertType {
-            get { return _ConvertType; }
-            set {
-                Set(() => ConvertType, ref _ConvertType, value);
+            get { return _ConvertTypeFm + "_TO_" + _ConvertTypeTo; }
 
-                foreach (GetAgentChipsByCageResult item in AgentChipsByCage_Full_Data) {
+        }
+
+        private string _ConvertTypeFm = "C";
+        public string ConvertTypeFm {
+            get { return _ConvertTypeFm; }
+            set {
+                Set(() => ConvertTypeFm, ref _ConvertTypeFm, value);
+                foreach (GetAgentChipsByCageResult item in AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt > 0)) {
                     item.wWithdrawAmt = 0;
                 }
             }
         }
 
+        private string _ConvertTypeTo = "C";
+        public string ConvertTypeTo {
+            get { return _ConvertTypeTo; }
+            set {
+                Set(() => ConvertTypeTo, ref _ConvertTypeTo, value);
+                foreach (GetAgentChipsByCageResult item in AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt > 0)) {
+                    item.wWithdrawAmt = 0;
+                }
+            }
+        }
+
+
         public List<Option> ConvertTypeList {
             get {
                 List<Option> _Rtn = new List<Option>();
 
-                _Rtn.Add(new Option() { Key = "C_TO_W", Title = Lang.type_C_TO_W });
-                _Rtn.Add(new Option() { Key = "W_TO_C", Title = Lang.type_W_TO_C });
+                //_Rtn.Add(new Option() { Key = "C_TO_W", Title = Lang.type_C_TO_W });
+                //_Rtn.Add(new Option() { Key = "W_TO_C", Title = Lang.type_W_TO_C });
+
+                _Rtn.Add(new Option() { Key = "C", Title = Lang.txtCash , wDescr = "STORE_C" });
+                _Rtn.Add(new Option() { Key = "CC", Title = Lang.txtCashTypeCC, wDescr = "STORE_CC" });
+                _Rtn.Add(new Option() { Key = "CH", Title = Lang.txtCashierCheck, wDescr = "STORE_CH" });
+                _Rtn.Add(new Option() { Key = "R", Title = Lang.txtRemittanceTran, wDescr = "WIN_R" });
+                _Rtn.Add(new Option() { Key = "CO", Title = Lang.txtCommission, wDescr = "WIN_C" });
+                _Rtn.Add(new Option() { Key = "W", Title = Lang.typeChip_Win, wDescr = "WIN" });
+
+
 
                 return _Rtn;
             }
@@ -227,10 +252,34 @@ namespace RollsMary.Store.ViewModel {
             GetAgentChipsByCageResult _data = (GetAgentChipsByCageResult)sender;
 
             if (e.PropertyName == "wWithdrawAmt") {
-                if ((ConvertType == "C_TO_W" ? _data.wBAmount_Store : _data.wBAmount_Win) < 0) {
+                decimal _tmpDrawAmt = 0;
+                switch (ConvertTypeFm) {
+                     case "C" :
+                        _tmpDrawAmt = _data.wBAmount_S_Cash;
+                        break;
+                    case "CC" :
+                        _tmpDrawAmt = _data.wBAmount_S_CashChip;
+                        break;
+                    case "CH" :
+                        _tmpDrawAmt = _data.wBAmount_S_Cheque;
+                        break;
+                    case "R" :
+                        _tmpDrawAmt = _data.wBAmount_W_Remittance;
+                        break;
+                    case "CO" :
+                        _tmpDrawAmt = _data.wBAmount_W_Comm;
+                        break;
+                    case "W" :
+                        _tmpDrawAmt = _data.wBAmount_W_Win;
+                        break;
+
+                }
+                
+
+                if (_tmpDrawAmt < 0) {
                     _data.wWithdrawAmt = 0;
-                } else if (_data.wWithdrawAmt > (ConvertType == "C_TO_W" ? _data.wBAmount_Store : _data.wBAmount_Win)) {
-                    _data.wWithdrawAmt = (ConvertType == "C_TO_W" ? _data.wBAmount_Store : _data.wBAmount_Win);
+                } else if (_data.wWithdrawAmt > _tmpDrawAmt) {
+                    _data.wWithdrawAmt = _tmpDrawAmt;
                 }
             }
 
@@ -239,7 +288,7 @@ namespace RollsMary.Store.ViewModel {
 
         private void Save() {
 
-            wSysRemark = string.Concat(wCurrCode, " ", (wTotalWithDraw / 10000).ToString(), Lang.tenk, " ", ConvertTypeList.Where(q => q.Key == ConvertType).FirstOrDefault().Title);
+            wSysRemark = string.Concat(wCurrCode, " ", (wTotalWithDraw / 10000).ToString(), Lang.tenk, " ", ConvertTypeList.Where(q => q.Key == ConvertTypeFm).FirstOrDefault().Title , " 轉換成  " , ConvertTypeList.Where(q => q.Key == ConvertTypeTo).FirstOrDefault().Title);
 
             TransferCentreModel pTCM = new Base.Model.TransferCentreModel();
             pTCM.pGUID = TransferGuid;
@@ -281,7 +330,7 @@ namespace RollsMary.Store.ViewModel {
                     wRefNo = "",
                     wRemark = wRemark,
                     wSysRemark = wSysRemark,
-                    ChipDtl = new ChipTranDtl() { DtlID = _tmpTran, wStoreType = (ConvertType == "C_TO_W" ? "STORE_C" : "WIN") }
+                    ChipDtl = new ChipTranDtl() { DtlID = _tmpTran, wStoreType = ConvertTypeList.Where(q => q.Key == ConvertTypeFm).FirstOrDefault().wDescr }
                 });
 
                 _tmpTran++;
@@ -306,7 +355,7 @@ namespace RollsMary.Store.ViewModel {
                     wRefNo = "",
                     wRemark = wRemark,
                     wSysRemark = wSysRemark,
-                    ChipDtl = new ChipTranDtl() { DtlID = _tmpTran, wStoreType = (ConvertType == "C_TO_W" ? "WIN" : "STORE_C") }
+                    ChipDtl = new ChipTranDtl() { DtlID = _tmpTran, wStoreType = ConvertTypeList.Where(q => q.Key == ConvertTypeTo).FirstOrDefault().wDescr }
                 });
                 _tmpTran++;
             }
@@ -323,13 +372,22 @@ namespace RollsMary.Store.ViewModel {
         private bool Before_Save() {
             /*
              Check List
-             //* 99. 沒有存款人 - 自動填上AGENT
              */
 
 
             //* 99. 沒有存款人 - 自動填上AGENT
             if (string.IsNullOrEmpty(UcCustomerVM.wCustCName)) {
                 UcCustomerVM.wCustCName = UcAgentVM.wAgentCName;
+            }
+
+            if (ConvertTypeFm == ConvertTypeTo) {
+                ShowMessage(DialogType.Warning, string.Concat(Lang.global_txtTypeCode , Lang.txtError));
+                return false;
+            }
+
+            if (AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt > 0).Count() == 0 ) {
+                ShowMessage(DialogType.Warning, string.Concat(Lang.txtMsgInfoPlsInput, Lang.Amount));
+                return false;
             }
 
             return true;

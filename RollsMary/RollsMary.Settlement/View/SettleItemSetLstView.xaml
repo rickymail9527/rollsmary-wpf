@@ -98,7 +98,8 @@
                 <b:ListViewEx x:Name="lvSettleItemSetDef" SelectionMode="Single" ItemsSource="{Binding SettleItemSetDefLst}"
                               ScrollViewer.HorizontalScrollBarVisibility="Auto" SelectedItem="{Binding SettleItemSetDef,Mode=TwoWay}"
                               ScrollViewer.VerticalScrollBarVisibility="Visible"                             
-                                base:ListViewBehavior.HideColumns="{Binding HideColumnsDef}"
+                              base:ListViewBehavior.HideColumns="{Binding HideColumnsDef}"
+                              MaxHeight="300"
                           >
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Loaded">

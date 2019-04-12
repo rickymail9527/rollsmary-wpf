@@ -10817,6 +10817,9 @@ namespace RollsMary.TeleBet.TelebetService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pMmemberLoginField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -10914,6 +10917,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((object.ReferenceEquals(this.pMmemberLoginField, value) != true)) {
                     this.pMmemberLoginField = value;
                     this.RaisePropertyChanged("pMmemberLogin");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
                 }
             }
         }

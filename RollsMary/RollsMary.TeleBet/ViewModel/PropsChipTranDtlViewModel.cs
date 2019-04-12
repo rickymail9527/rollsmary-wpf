@@ -225,8 +225,8 @@ namespace RollsMary.TeleBet.ViewModel {
                 wRollCombo = wIsInsert ? "" : PropsChipTranResult.wChipCode + "|" + PropsChipTranResult.wCurrCode;
                 //wChipCode = wIsInsert ? LoginInfo.wChipCodeAvailable.Split(',')[0] : PropsChipTranResult.wChipCode;
                 //wCurrCode = wIsInsert ? LoginInfo.wCurrCode : PropsChipTranResult.wCurrCode;
-                wDate = wIsInsert ? DateTime.Now : PropsChipTranResult.wDate;
-                wShift = wIsInsert ? '1' : PropsChipTranResult.wShift;
+                wDate = wIsInsert ? (LoginInfo.wInputDate ?? DateTime.Now) : PropsChipTranResult.wDate;
+                wShift = wIsInsert ? LoginInfo.wInputShift[0] : PropsChipTranResult.wShift;
                 wType = wIsInsert ? "TELEBET_CHIP" : PropsChipTranResult.wType;
                 wAmount = wIsInsert ? 0 : PropsChipTranResult.wAmount;
                 wRemark = wIsInsert ? string.Empty : PropsChipTranResult.wRemark;

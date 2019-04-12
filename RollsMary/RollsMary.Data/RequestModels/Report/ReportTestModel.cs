@@ -432,5 +432,7 @@ namespace RollsMary.Data.RequestModels.Report {
         public char pIncludeMonth_char { get; set; }
         public char pIncludeAll_char { get; set; }
         public char pStatus_char { get; set; }
+        public string pShowSCMv3BOnly { get; set; }
+
     }
 }

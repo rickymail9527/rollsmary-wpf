@@ -1060,9 +1060,9 @@ namespace RollsMary.Queue.Infos {
                         string _magWebSite = "www.mag818.com";
                         string _JDWebSite = "www.jianda88.com";
                         string _ELTWebSite = "www.jyvip666.com";
-                        string _SCMWebSite = "www.scm888.com";
-                        string _SCDNWebSite = "www.scdn888.com";
-                        string _SCPPWebSite = "www.scpp888.com";
+                        string _SCMv3WebSite = "https://scm888.com";
+                        string _SCDNv3WebSite = "https://scdn888.com";
+                        string _SCPPv3WebSite = "https://scpp888.com";
 
                         string _isEnable_SMS_Welcome_V2 = "N";
                         string _upLvCustWrittenLang = "";
@@ -1118,6 +1118,7 @@ namespace RollsMary.Queue.Infos {
                         switch (pRt.pSMSType) {
                             case SMSTemplateType.SMS_SCMV3_TELB_NEWCUSTOMER:
                             case SMSTemplateType.SMS_SCMV3_TELB_RESENDPW:
+                            case SMSTemplateType.SMS_SCMV3_TELB_RESETPW:
                             case SMSTemplateType.SMS_SCMV3_TELB_EXIT:
                                 _telb_LuckyStar_AgentCode = _dc.GetSysTable_ByItemCode_SMS("TELEBET_LUCKYSTAR_AGENTCODE").Select(s => s.wValue).FirstOrDefault() ?? "ELS888";
                                 _telb_Elite_AgentCode = _dc.GetSysTable_ByItemCode_SMS("TELEBET_ELITE_AGENTCODE").Select(s => s.wValue).FirstOrDefault() ?? "EO388888";
@@ -1126,9 +1127,9 @@ namespace RollsMary.Queue.Infos {
                                 _magWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_MAG_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.mag818.com";
                                 _JDWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_JD_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.jianda88.com";
                                 _ELTWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_ELT_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.jyvip666.com";
-                                _SCMWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCM_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scm888.com";
-                                _SCDNWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCDN_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scdn888.com";
-                                _SCPPWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCPP_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scpp888.com";
+                                _SCMv3WebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCMV3_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "https://scm888.com";
+                                _SCDNv3WebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCDNV3_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "https://scdn888.com";
+                                _SCPPv3WebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCPPV3_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "https://scpp888.com";
                                 break;
                         }
 
@@ -1950,16 +1951,16 @@ namespace RollsMary.Queue.Infos {
 
                                 switch (_telbCust.wPlatform) {
                                     case "SCM":
-                                        _telbCust.wWebsite = _SCMWebSite;
+                                        _telbCust.wWebsite = _SCMv3WebSite;
                                         break;
                                     case "SCDN":
-                                        _telbCust.wWebsite = _SCDNWebSite;
+                                        _telbCust.wWebsite = _SCDNv3WebSite;
                                         break;
                                     case "SCPP":
-                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wWebsite = _SCPPv3WebSite;
                                         break;
                                     default:
-                                        _telbCust.wWebsite = _SCMWebSite;
+                                        _telbCust.wWebsite = _SCMv3WebSite;
                                         break;
                                 }
 
@@ -1995,16 +1996,16 @@ namespace RollsMary.Queue.Infos {
                                 _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
                                 switch (_telbCust.wPlatform) {
                                     case "SCM":
-                                        _telbCust.wWebsite = _SCMWebSite;
+                                        _telbCust.wWebsite = _SCMv3WebSite;
                                         break;
                                     case "SCDN":
-                                        _telbCust.wWebsite = _SCDNWebSite;
+                                        _telbCust.wWebsite = _SCDNv3WebSite;
                                         break;
                                     case "SCPP":
-                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wWebsite = _SCPPv3WebSite;
                                         break;
                                     default:
-                                        _telbCust.wWebsite = _SCMWebSite;
+                                        _telbCust.wWebsite = _SCMv3WebSite;
                                         break;
                                 }
 
@@ -2034,16 +2035,16 @@ namespace RollsMary.Queue.Infos {
 
                                 switch (_telbCust.wPlatform) {
                                     case "SCM":
-                                        _telbCust.wWebsite = _SCMWebSite;
+                                        _telbCust.wWebsite = _SCMv3WebSite;
                                         break;
                                     case "SCDN":
-                                        _telbCust.wWebsite = _SCDNWebSite;
+                                        _telbCust.wWebsite = _SCDNv3WebSite;
                                         break;
                                     case "SCPP":
-                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wWebsite = _SCPPv3WebSite;
                                         break;
                                     default:
-                                        _telbCust.wWebsite = _SCMWebSite;
+                                        _telbCust.wWebsite = _SCMv3WebSite;
                                         break;
                                 }
 

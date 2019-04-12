@@ -46,6 +46,9 @@ namespace RollsMary.SysRetryProcess {
             } else if (pData.wProcessName.Replace("RollsMary_to_OP_", "") == ENUM_API_NAME.SetRollingTranDtl.ToString()) {
                 pIsFind = true;
                 SetRollingTranDtl(pData);
+            } else if (pData.wProcessName.Replace("RollsMary_to_OP_", "") == ENUM_API_NAME.BindingOperateRefNo.ToString()) {
+                pIsFind = true;
+                BindingOperateRefNo(pData);
             }
         }
 
