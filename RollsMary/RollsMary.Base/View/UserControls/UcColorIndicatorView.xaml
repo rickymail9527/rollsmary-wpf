@@ -1,0 +1,23 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcColorIndicatorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:RollsMary.Base.View"
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share">
+    <StackPanel>
+        <Border BorderThickness="1" BorderBrush="LightGray" CornerRadius="3">
+            <ItemsControl ItemsSource="{Binding ColorDataList}" Margin="8">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel>
+                            <TextBlock Text="{Binding Title}" DockPanel.Dock="Left"  Style="{StaticResource TextStyle_Data}" 
+                                       FontWeight="{Binding Color, 
+Converter={converter:ComparisonToValueConverter CompareType=ColorEquals, TrueValue={x:Static FontWeights.Bold}, FalseValue={x:Static FontWeights.Normal}}, ConverterParameter={x:Static Colors.Transparent}}"/>
+                            <Rectangle Width="12" Height="12" Fill="{Binding Color}" Margin="5,0,0,0" HorizontalAlignment="Right" DockPanel.Dock="Right" Stroke="Gray" StrokeThickness="1" 
+                                       Visibility="{Binding Color, Converter={converter:ComparisonConverter CompareType=Equals,IsInverse=True}, ConverterParameter={x:Static Colors.Transparent}}"/>
+                        </DockPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+    </StackPanel>
+</local:BaseCore>

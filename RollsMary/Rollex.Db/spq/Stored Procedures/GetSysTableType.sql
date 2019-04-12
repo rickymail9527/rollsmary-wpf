@@ -1,0 +1,6 @@
+﻿CREATE PROCEDURE [spq].[GetSysTableType]
+AS
+	SET NOCOUNT ON;
+	SELECT DISTINCT wType 
+	FROM mSysTable
+RETURN 0
