@@ -30642,10 +30642,10 @@
     <value>好E投人客數</value>
   </data>
   <data name="txtAgentLossing" xml:space="preserve">
-    <value>準流失</value>
+    <value>準備流失</value>
   </data>
   <data name="txtAgentLost" xml:space="preserve">
-    <value>90日流失</value>
+    <value>90日以上流失</value>
   </data>
   <data name="txtCheckInThisMonth" xml:space="preserve">
     <value>本月有入場</value>
@@ -31165,5 +31165,14 @@
   </data>
   <data name="txtSMSSCMv3TelebetAgentBuyPoint" xml:space="preserve">
     <value>電投買點</value>
+  </data>
+  <data name="txtCreditRollingRatioStdNonStd" xml:space="preserve">
+    <value>轉碼倍數已達標 / 轉碼倍數不達標</value>
+  </data>
+  <data name="txt30To59DaysLoss" xml:space="preserve">
+    <value>30 - 59日流失</value>
+  </data>
+  <data name="txt60To89DaysLoss" xml:space="preserve">
+    <value>60 - 89日流失</value>
   </data>
 </root>
