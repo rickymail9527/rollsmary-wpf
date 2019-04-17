@@ -70,14 +70,20 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         [JsonProperty(PropertyName = "InLost_In")]
         public List<GetAgentInLostDataModel> wLst_In { get; set; } //本月入場
 
-        [JsonProperty(PropertyName = "InLost_NotIn")]
-        public List<GetAgentInLostDataModel> wLst_NotIn { get; set; } //本月無入場
-
-        [JsonProperty(PropertyName = "InLost_Lost")]
-        public List<GetAgentInLostDataModel> wLst_Lost { get; set; } //本月流失
-
         [JsonProperty(PropertyName = "InLost_CreditRollNonStd")]
         public List<GetAgentInLostDataModel> wLst_CreditRollNonStd { get; set; } //本月轉碼不達標
+
+        [JsonProperty(PropertyName = "InLost_NotIn")]
+        public List<GetAgentInLostDataModel> wLst_NotIn { get; set; } //本月無入場 - 準備流失 (今個月無入場 + < 30日冇入場 + 特批戶口)
+
+        [JsonProperty(PropertyName = "InLost_PreLost1")]
+        public List<GetAgentInLostDataModel> wLst_PreLost1 { get; set; } //本月無入場-30 - 59日流失
+
+        [JsonProperty(PropertyName = "InLost_PreLost2")]
+        public List<GetAgentInLostDataModel> wLst_PreLost2 { get; set; } //本月無入場-60 - 89日流失
+
+        [JsonProperty(PropertyName = "InLost_Lost")]
+        public List<GetAgentInLostDataModel> wLst_Lost { get; set; } //本月無入場-90日以上流失
     }
 
     public class GetAgentMarkerRp : SUNKPIApiResponseBase {
@@ -415,7 +421,7 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         public List<CommByDataModel> wCommM { get; set; }
 
         [JsonProperty(PropertyName = "wActiveList")] //開發比例
-        public List<CommByDataModel> wActiveList { get; set; }
+        public List<ActiveDataModel> wActiveList { get; set; }
 
         [JsonProperty(PropertyName = "wCreditRatioTargetRate")]
         public decimal wCreditRatioTargetRate { get; set; } //批額倍數不達標%
@@ -495,6 +501,20 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
         [JsonProperty(PropertyName = "wCommAmt_CNY")]
         public decimal wCommAmt_CNY { get; set; }
+    }
+
+    public class ActiveDataModel {
+        [JsonProperty(PropertyName = "wHeader")]
+        public string wHeader { get; set; }
+
+        [JsonProperty(PropertyName = "wRate")]
+        public decimal wRate { get; set; }
+
+        [JsonProperty(PropertyName = "wCommAmt")]
+        public decimal wCommAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wColor")]
+        public string wColor { get; set; }
     }
 
     public class AgentMissDataModel {

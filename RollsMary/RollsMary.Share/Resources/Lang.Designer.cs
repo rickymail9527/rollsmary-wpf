@@ -16909,6 +16909,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 30 - 59日流失.
+        /// </summary>
+        public static string txt30To59DaysLoss {
+            get {
+                return ResourceManager.GetString("txt30To59DaysLoss", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 60日或以上沒有還款記錄.
         /// </summary>
         public static string txt60DaysWithoutRtn {
@@ -16932,6 +16941,15 @@ namespace RollsMary.Share.Resources {
         public static string txt60Return {
             get {
                 return ResourceManager.GetString("txt60Return", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 60 - 89日流失.
+        /// </summary>
+        public static string txt60To89DaysLoss {
+            get {
+                return ResourceManager.GetString("txt60To89DaysLoss", resourceCulture);
             }
         }
         
@@ -18907,7 +18925,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 準流失.
+        ///   Looks up a localized string similar to 準備流失.
         /// </summary>
         public static string txtAgentLossing {
             get {
@@ -18934,7 +18952,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 90日流失.
+        ///   Looks up a localized string similar to 90日以上流失.
         /// </summary>
         public static string txtAgentLost {
             get {
@@ -26045,6 +26063,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCreditRollingRatioStd {
             get {
                 return ResourceManager.GetString("txtCreditRollingRatioStd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼倍數已達標 / 轉碼倍數不達標.
+        /// </summary>
+        public static string txtCreditRollingRatioStdNonStd {
+            get {
+                return ResourceManager.GetString("txtCreditRollingRatioStdNonStd", resourceCulture);
             }
         }
         
