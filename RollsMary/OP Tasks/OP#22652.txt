@@ -1,0 +1,2 @@
+spq.SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollow
+spq.SUNMD_GetVIPRollTranInTouchList_Staff
