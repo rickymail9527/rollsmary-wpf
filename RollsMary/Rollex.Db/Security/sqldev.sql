@@ -1,0 +1,3 @@
+﻿CREATE LOGIN [sqldev]
+    WITH PASSWORD = N'{fxtt~NO|tvhdxuWpi#shrfnmsFT7_&#$!~<UqRjjs_suTgi', SID = 0xC215D48EE099E9478BA4B7AC56814756, DEFAULT_LANGUAGE = [us_english], CHECK_POLICY = OFF;
+

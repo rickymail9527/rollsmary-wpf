@@ -1,0 +1,137 @@
+﻿1.[telb].[GetSMSTelebetAgentWallet]
+
+2.[spq].[GetSMSIOU]
+
+3.Update and insert data:
+
+--好E投錢包SMS
+IF NOT EXISTS(SELECT 1 FROM [dbo].[mSMSLexL2] WHERE wTemplateType = 'SMS_TELB_AGENT_WALLET' AND wTemplateName= 'wRatioStr')
+BEGIN
+INSERT INTO [dbo].[mSMSLexL2](wSMSLex2Id, wTemplateType, wLang, wRecipientType, wTemplateName, wPreCondition, wIfCondition, wIfTrueTemplateValue, wIfFalseTemplateValue, wL2FunctionCall, wL3FormatCode, wPostPrependText, wPostAppendText, wRemarks, wIfTrueTemplateFunctionCall, wIfFalseTemplateFunctionCall, wFinalTemplateFunctionCall) 
+VALUES(NULL,'SMS_TELB_AGENT_WALLET','zh-TW',6,'wRatioStr',NULL,NULL,NULL,NULL,'AgentWallet.wRatioStr',NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+END
+IF NOT EXISTS(SELECT 1 FROM [dbo].[mSMSLexL3] WHERE wTemplateType = 'SMS_TELB_AGENT_WALLET' AND wTemplateName= 'txtRatio')
+BEGIN
+INSERT INTO [dbo].[mSMSLexL3](wSMSLex3Id, wTemplateType, wLang, wRecipientType, wTemplateName, wTemplateDesc, wValue)
+VALUES(NULL,'SMS_TELB_AGENT_WALLET','zh-TW',1,'txtRatio',N'佔成 - 繁體中文',N'佔成')
+END
+UPDATE [dbo].[mSMSLexL2] SET wIfFalseTemplateValue = 
+N'<wtxtEasyBet>
+<wLineGrpCompCName>
+<wAgentCode_Display> <wAgentCName>
+<wtxtRatio>: <wAgentCode_Display><wRatioStr> 
+<wtxtThisTimeWallet>: <w2TranType> <wAmount> <wtxtPoint> <wCurrCode>
+<wtxtRemark>: <wRemark>
+
+<wtxtWalletBal>
+<wWalletBalStr>
+
+<wtxtUpdBy>: <wUpdByUsrId> 
+<wtxtAuthBy>: <wAuthByUsrId>
+<wtxtUpdDt>: <wUpdDt>
+<w2InquiryCall>', 
+wIfTrueTemplateValue = 
+N'<wtxtEasyBetCR>
+<wLineGrpCompCName>
+<wAgentCode_Display> <wAgentCName>
+<wtxtRatio>: <wAgentCode_Display><wRatioStr>  
+<wtxtReceivableAmt>:<wRealAmount> <wCurrCode>
+<wtxtTotalCRAmount>:<wAmount><wtxtEasyBet>
+
+<wtxtWalletBal>
+<wWalletTotalBalStr>
+
+<wtxtUpdBy>: <wUpdByUsrId> 
+<wtxtAuthBy>: <wAuthByUsrId>
+<wtxtUpdDt>: <wUpdDt>
+<w2InquiryCall>' 
+WHERE wTemplateType = 'SMS_TELB_AGENT_WALLET' AND  wTemplateName = 'w2TranTypeTemplate'
+
+--綜合理財SMS
+UPDATE [dbo].[mSMSLexL1]  SET wTemplateValue = 
+N'<wCageName>
+<w2Header><w2ChipBTran><w2ChipITran><w2CapitalFTran><w2CapitalMTran><w2CapitalSTran><w2CapitalCTran><w2CapitalOTran><w2CapitalHTran><w2CapitalGTran><w2IOUTran>
+<wtxtCustomer>: <wDepositor>
+備註: <w2RollBackRemark><wRemark><wRatioStr>
+<w2ChipBBalance><w2CapitalFBalance><w2CapitalMBalance><w2CapitalSBalance><w2CapitalCBalance><w2CapitalOBalance><w2CapitalHBalance><w2CapitalGBalance><w2IOUBalance>
+跟單員工: <wGlobalUpdBy>
+<wGlobalAuthBy>
+入數日期: <wCurDateTime>
+(如有錯漏,以帳房數據為準,查詢電話:<wEnquiryTel>)
+<w2BTMPromotionTransfer>' 
+WHERE wTemplateType = 'SMS_TRANSFER_CENTRE' AND wLang = 'zh-TW' AND wRecipientType = 6
+UPDATE [dbo].[mSMSLexL1]  SET wTemplateValue = 
+N'<wCageName>
+<w2Header><w2ChipBTran><w2ChipITran><w2CapitalFTran><w2CapitalMTran><w2CapitalSTran><w2CapitalCTran><w2CapitalOTran><w2CapitalHTran><w2CapitalGTran><w2IOUTran>
+<wtxtCustomer>: <wDepositor>
+Notes: <w2RollBackRemark><wRemark><wRatioStr>
+<w2ChipBBalance><w2CapitalFBalance><w2CapitalMBalance><w2CapitalSBalance><w2CapitalCBalance><w2CapitalOBalance><w2CapitalHBalance><w2CapitalGBalance><w2IOUBalance>
+Handled by: <wGlobalUpdBy>
+<wGlobalAuthBy>
+Input Date: <wCurDateTime>
+(Cage data takes precedence in case of any errors or omissions,Enquiry:<wEnquiryTel>)
+<w2BTMPromotionTransfer>' 
+WHERE wTemplateType = 'SMS_TRANSFER_CENTRE' AND wLang = 'en-US' AND wRecipientType = 6
+UPDATE [dbo].[mSMSLexL1]  SET wTemplateValue = 
+N'<wCageName>
+<w2Header><w2ChipBTran><w2ChipITran><w2CapitalFTran><w2CapitalMTran><w2CapitalSTran><w2CapitalCTran><w2CapitalOTran><w2CapitalHTran><w2CapitalGTran><w2IOUTran>
+<wtxtCustomer>: <wDepositor>
+備考: <w2RollBackRemark><wRemark><wRatioStr>
+<w2ChipBBalance><w2CapitalFBalance><w2CapitalMBalance><w2CapitalSBalance><w2CapitalCBalance><w2CapitalOBalance><w2CapitalHBalance><w2CapitalGBalance><w2IOUBalance>
+オーダーフォロー担当者: <wGlobalUpdBy>
+<wGlobalAuthBy>
+入金日: <wCurDateTime>
+（誤算や漏れの場合、帳簿データに準拠する,<wEnquiryTel>）
+<w2BTMPromotionTransfer>' 
+WHERE wTemplateType = 'SMS_TRANSFER_CENTRE' AND wLang = 'jp-JP' AND wRecipientType = 6
+UPDATE [dbo].[mSMSLexL1]  SET wTemplateValue = 
+N'<wCageName>
+<w2Header><w2ChipBTran><w2ChipITran><w2CapitalFTran><w2CapitalMTran><w2CapitalSTran><w2CapitalCTran><w2CapitalOTran><w2CapitalHTran><w2CapitalGTran><w2IOUTran>
+<wtxtCustomer>: <wDepositor>
+비고: <w2RollBackRemark><wRemark><wRatioStr>
+<w2ChipBBalance><w2CapitalFBalance><w2CapitalMBalance><w2CapitalSBalance><w2CapitalCBalance><w2CapitalOBalance><w2CapitalHBalance><w2CapitalGBalance><w2IOUBalance>
+폴로어 업 직원: <wGlobalUpdBy>
+<wGlobalAuthBy>
+입금 날짜: <wCurDateTime>
+(오류나 누락이 있을 경우 회계부서의 데이터를 기준으로 합니다.<wEnquiryTel>)
+<w2BTMPromotionTransfer>' 
+WHERE wTemplateType = 'SMS_TRANSFER_CENTRE' AND wLang = 'ko-KO' AND wRecipientType = 6
+UPDATE [dbo].[mSMSLexL1]  SET wTemplateValue = 
+N'<wCageName>
+<w2Header><w2ChipBTran><w2ChipITran><w2CapitalFTran><w2CapitalMTran><w2CapitalSTran><w2CapitalCTran><w2CapitalOTran><w2CapitalHTran><w2CapitalGTran><w2IOUTran>
+<wtxtCustomer>: <wDepositor>
+หมายเหตุ: <w2RollBackRemark><wRemark><wRatioStr>
+<w2ChipBBalance><w2CapitalFBalance><w2CapitalMBalance><w2CapitalSBalance><w2CapitalCBalance><w2CapitalOBalance><w2CapitalHBalance><w2CapitalGBalance><w2IOUBalance>
+พนักงานเอกสาร: <wGlobalUpdBy>
+<wGlobalAuthBy>
+จำนวนวันที่เข้า: <wCurDateTime>
+(หากมีข้อผิดพลาด,จะอ้างตามข้อมูลที่ส่งไปยังบัญชีเป็นสำคัญ,<wEnquiryTel>)
+<w2BTMPromotionTransfer>' 
+WHERE wTemplateType = 'SMS_TRANSFER_CENTRE' AND wLang = 'th-TH' AND wRecipientType = 6
+
+IF NOT EXISTS(SELECT 1 FROM [dbo].[mSMSLexL2] WHERE wTemplateType = 'SMS_TRANSFER_CENTRE' AND wTemplateName= 'wRatioStr')
+BEGIN
+INSERT INTO [dbo].[mSMSLexL2](wSMSLex2Id, wTemplateType, wLang, wRecipientType, wTemplateName, wPreCondition, wIfCondition, wIfTrueTemplateValue, wIfFalseTemplateValue, wL2FunctionCall, wL3FormatCode, wPostPrependText, wPostAppendText, wRemarks, wIfTrueTemplateFunctionCall, wIfFalseTemplateFunctionCall, wFinalTemplateFunctionCall) 
+SELECT NULL,'SMS_TRANSFER_CENTRE','zh-TW',6,'wRatioStr',NULL,NULL,NULL,NULL,'centre.wRatioStr',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+SELECT NULL,'SMS_TRANSFER_CENTRE','en-US',6,'wRatioStr',NULL,NULL,NULL,NULL,'centre.wRatioStr',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+SELECT NULL,'SMS_TRANSFER_CENTRE','jp-JP',6,'wRatioStr',NULL,NULL,NULL,NULL,'centre.wRatioStr',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+SELECT NULL,'SMS_TRANSFER_CENTRE','ko-KO',6,'wRatioStr',NULL,NULL,NULL,NULL,'centre.wRatioStr',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+SELECT NULL,'SMS_TRANSFER_CENTRE','th-TH',6,'wRatioStr',NULL,NULL,NULL,NULL,'centre.wRatioStr',NULL,NULL,NULL,NULL,NULL,NULL,NULL  
+END
+
+--貸款SMS
+UPDATE [dbo].[mSMSLexL2] SET wIfFalseTemplateValue = N'\r\n備註: <w2RollBackRemark><wRatioStr>' WHERE wTemplateType = 'SMS_IOU' AND wTemplateName = 'w2Remark' AND wLang = 'zh-TW' AND wRecipientType = 6
+UPDATE [dbo].[mSMSLexL2] SET wIfFalseTemplateValue = N'\r\nNotes: <w2RollBackRemark><wRatioStr>' WHERE wTemplateType = 'SMS_IOU' AND wTemplateName = 'w2Remark' AND wLang = 'en-US' AND wRecipientType = 6
+UPDATE [dbo].[mSMSLexL2] SET wIfFalseTemplateValue = N'\r\n備考: <w2RollBackRemark><wRatioStr>' WHERE wTemplateType = 'SMS_IOU' AND wTemplateName = 'w2Remark' AND wLang = 'jp-JP' AND wRecipientType = 6
+UPDATE [dbo].[mSMSLexL2] SET wIfFalseTemplateValue = N'\r\n비고: <w2RollBackRemark><wRatioStr>' WHERE wTemplateType = 'SMS_IOU' AND wTemplateName = 'w2Remark' AND wLang = 'ko-KO' AND wRecipientType = 6
+UPDATE [dbo].[mSMSLexL2] SET wIfFalseTemplateValue = N'\r\nบันทึก: <w2RollBackRemark><wRatioStr>' WHERE wTemplateType = 'SMS_IOU' AND wTemplateName = 'w2Remark' AND wLang = 'th-TH' AND wRecipientType = 6
+
+IF NOT EXISTS(SELECT 1 FROM [dbo].[mSMSLexL2] WHERE wTemplateType = 'SMS_IOU' AND wTemplateName= 'wRatioStr')
+BEGIN
+INSERT INTO [dbo].[mSMSLexL2](wSMSLex2Id, wTemplateType, wLang, wRecipientType, wTemplateName, wPreCondition, wIfCondition, wIfTrueTemplateValue, wIfFalseTemplateValue, wL2FunctionCall, wL3FormatCode, wPostPrependText, wPostAppendText, wRemarks, wIfTrueTemplateFunctionCall, wIfFalseTemplateFunctionCall, wFinalTemplateFunctionCall) 
+SELECT NULL,'SMS_IOU','zh-TW',6,'wRatioStr',NULL,NULL,NULL,NULL,'iou.wRatioStr',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+SELECT NULL,'SMS_IOU','en-US',6,'wRatioStr',NULL,NULL,NULL,NULL,'iou.wRatioStr',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+SELECT NULL,'SMS_IOU','jp-JP',6,'wRatioStr',NULL,NULL,NULL,NULL,'iou.wRatioStr',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+SELECT NULL,'SMS_IOU','ko-KO',6,'wRatioStr',NULL,NULL,NULL,NULL,'iou.wRatioStr',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+SELECT NULL,'SMS_IOU','th-TH',6,'wRatioStr',NULL,NULL,NULL,NULL,'iou.wRatioStr',NULL,NULL,NULL,NULL,NULL,NULL,NULL  
+END

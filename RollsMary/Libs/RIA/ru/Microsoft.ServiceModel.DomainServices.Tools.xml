@@ -1,0 +1,366 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+	<assembly>
+		<name>Microsoft.ServiceModel.DomainServices.Tools</name>
+	</assembly>
+	<members>
+		<member name="N:Microsoft.ServiceModel.DomainServices.Tools">
+			<summary>Обеспечивает функциональность для управления созданием клиентского кода WCF RIA Services.</summary>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.CleanRiaClientFilesTask">
+			<summary>Обеспечивает функциональность для удаления клиентских файлов WCF RIA Services, а также других метафайлов создания кода, созданных классом <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask"></see>.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.CleanRiaClientFilesTask.#ctor">
+			<summary>Создает экземпляр класса <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CleanRiaClientFilesTask"></see>.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.CleanRiaClientFilesTask.ExecuteInternal">
+			<summary>Удаляет клиентские метафайлы и метафайлы создания кода, созданные классом <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask"></see>.</summary>
+			<returns>Значение true, если задача удаления клиентских файлов была успешно завершена. В противном случае — значение false.</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions">
+			<summary>Содержит параметры, используемые для формирования клиентского кода <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.#ctor">
+			<summary>Создает экземпляр класса <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions"></see>.</summary>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.ClientFrameworkPath">
+			<summary>Возвращает или задает полный путь к целевой платформе для клиента.</summary>
+			<returns>Возвращает полный путь к целевой платформе для клиента.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.ClientProjectPath">
+			<summary>Возвращает или задает полный путь к файлу клиентского проекта.</summary>
+			<returns>Значение, содержащее полный путь к файлу клиентского проекта.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.ClientRootNamespace">
+			<summary>Возвращает или задает корневое пространство имен для целевого проекта.</summary>
+			<returns>Значение, содержащее корневое пространство имен целевого проекта.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.IsApplicationContextGenerationEnabled">
+			<summary>Возвращает или задает значение, указывающее на необходимость создания кода на уровне приложения.</summary>
+			<returns>Значение true, если создание кода на уровне приложения разрешено. В противном случае — значение false.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.Language">
+			<summary>Возвращает или задает язык создания кода.</summary>
+			<returns>Значение, содержащее язык создания кода. В настоящее время поддерживаются значения «C#» и «VB».</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.ServerProjectPath">
+			<summary>Возвращает или задает полный путь к файлу серверного проекта.</summary>
+			<returns>Значение, содержащее полный путь к файлу серверного проекта.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.ServerRootNamespace">
+			<summary>Возвращает или задает корневое пространство имен для серверного проекта.</summary>
+			<returns>Значение, содержащее корневое пространство имен серверного проекта.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.UseFullTypeNames">
+			<summary>Возвращает или задает значение, указывающее, должны ли полные имена типов использоваться при создании кода.</summary>
+			<returns>Значение true, если полные имена типов должны использоваться при создании кода. В противном случае — значение false.</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind">
+			<summary>Перечисление, описывающее совместное использование элементов кода в клиентском и серверном проектах.</summary>
+		</member>
+		<member name="F:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind.NotShared">
+			<summary>Указывает на то, что элемент кода не используется несколькими проектами.</summary>
+		</member>
+		<member name="F:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind.Shared">
+			<summary>Указывает на то, что элемент кода используется несколькими проектами.</summary>
+		</member>
+		<member name="F:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind.SharedByReference">
+			<summary>Указывает на то, что элемент кода используется обоими проектами за счет наличия аналогичных типов в сборках, на которые ссылаются оба проекта.</summary>
+		</member>
+		<member name="F:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind.SharedBySource">
+			<summary>Указывает на то, что элемент кода используется несколькими проектами за счет наличия общих исходных файлов. </summary>
+		</member>
+		<member name="F:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind.Unknown">
+			<summary>Указывает на отсутствие достаточных сведений, необходимых для определения того, является элемент кода общим для нескольких проектов или нет.</summary>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask">
+			<summary>Пользовательская задача MSBuild для создания клиентских прокси-классов с помощью сущностей и бизнес-объектов на сервере</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.#ctor">
+			<summary>Создает экземпляр класса <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask"></see>.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ExecuteInternal">
+			<summary>Вызов для выполнения этой задачи осуществляет MSBuild</summary>
+			<returns>значение true в случае успешного выполнения задачи</returns>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.NormalizeProjectPaths">
+			<summary>Вспомогательный метод для преобразования входных путей проекта в полные имена путей.</summary>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ClientAssemblySearchPaths">
+			<summary>Возвращает или задает значение, содержащее пути для поиска клиентских сборок, если необходимо найти сборки, на которые имеются ссылки.</summary>
+			<returns>Возвращает объект <see cref="T:Microsoft.Build.Framework.ITaskItem"></see>, содержащий пути, используемые для поиска клиентских сборок.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ClientFrameworkPath">
+			<summary>Возвращает или задает полный путь к целевой платформе для клиента.</summary>
+			<returns>Возвращает полный путь к целевой платформе для клиента.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ClientProjectRootNamespace">
+			<summary>Возвращает или задает корневое пространство имен для клиентского проекта.</summary>
+			<returns>Возвращает объект <see cref="T:System.String"></see>, содержащий корневое пространство имен клиентского проекта.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ClientReferenceAssemblies">
+			<summary>Возвращает или задает список сборок, на которые имеются ссылки и которые используются для создания серверных сборок.</summary>
+			<returns>Возвращает объект <see cref="T:Microsoft.Build.Framework.ITaskItem"></see>, содержащий список сборок, на которые имеются ссылки и которые используются для создания серверных сборок.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ClientSourceFiles">
+			<summary>Возвращает или задает список исходных файлов, используемых в клиентском проекте (т. е. коллекцию элементов @(Compile)).</summary>
+			<returns>Возвращает объект <see cref="T:Microsoft.Build.Framework.ITaskItem"></see>, содержащий список исходных файлов, используемых в клиентском проекте.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.CodeGeneratorName">
+			<summary>Возвращает или задает имя используемого генератора.</summary>
+			<returns>Возвращает объект <see cref="T:System.String"></see>, содержащий имя генератора кода, который следует использовать.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.CopiedFiles">
+			<summary>Возвращает список общих файлов, скопированных в клиентский проект.</summary>
+			<returns>Возвращает объект <see cref="T:Microsoft.Build.Framework.ITaskItem"></see>, содержащий список общих файлов, скопированных в клиентский проект.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.GeneratedFiles">
+			<summary>Возвращает список файлов кода, которые созданы этой задачей.</summary>
+			<returns>Возвращает объект <see cref="T:Microsoft.Build.Framework.ITaskItem"></see>, содержащий список файлов кода, которые созданы этой задачей.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.IsClientApplication">
+			<summary>Возвращает строковую форму логического значения, указывающего, является ли клиентский проект приложением.</summary>
+			<returns>Возвращает объект <see cref="T:System.String"></see>, содержащий логическое значение, указывающее, является ли клиентский проект приложением.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.Language">
+			<summary>Возвращает или задает язык, на котором создаются прокси клиентов.</summary>
+			<returns>Возвращает объект <see cref="T:System.String"></see>, содержащий язык, на котором будут созданы прокси клиентов.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.LinkedFiles">
+			<summary>Возвращает список файлов, совместно используемых с серверными проектами с помощью ссылок на файлы.</summary>
+			<returns>Возвращает объект <see cref="T:Microsoft.Build.Framework.ITaskItem"></see>, содержащий список файлов, совместно используемых с серверными проектами с помощью ссылок на файлы.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ServerAssemblies">
+			<summary>Возвращает или задает список ключевых серверных сборок, которые анализируются для извлечения бизнес-объектов.</summary>
+			<returns>Возвращает объект <see cref="T:Microsoft.Build.Framework.ITaskItem"></see>, содержащий список ключевых серверных сборок, которые анализируются для извлечения бизнес-объектов.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ServerProjectPath">
+			<summary>Возвращает или задает путь к файлу серверного проекта.</summary>
+			<returns>Возвращает объект <see cref="T:System.String"></see>, содержащий путь к файлу серверного проекта.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ServerReferenceAssemblies">
+			<summary>Возвращает или задает список сборок, на которые имеются ссылки и которые используются для создания серверных сборок.</summary>
+			<returns>Возвращает объект <see cref="T:Microsoft.Build.Framework.ITaskItem"></see>, содержащий список сборок, на которые имеются ссылки и которые используются для создания серверных сборок.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.SharedFiles">
+			<summary>Возвращает список файлов, скопированных при выполнении этой задачи из серверных проектов.</summary>
+			<returns>Возвращает объект <see cref="T:Microsoft.Build.Framework.ITaskItem"></see>, содержащий список файлов, скопированных при выполнении этой задачи из серверных проектов.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.UseFullTypeNames">
+			<summary>Возвращает или задает значение, указывающее, должен ли генератор кода формировать полные имена типов.</summary>
+			<returns>Возвращает объект <see cref="T:System.String"></see>, содержащий значение, указывающее, должен ли генератор кода формировать полные имена типов.</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute">
+			<summary>Атрибут, используемый для всех генераторов кода, поддерживающих <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.IDomainServiceClientCodeGenerator"></see>.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute.#ctor(System.String,System.String)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute"></see> для генератора с именем generatorName, который поддерживает указанный language.</summary>
+			<param name="language">Язык, поддерживаемый этим генератором.</param>
+			<param name="generatorName">Имя этого генератора.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute.#ctor(System.Type,System.String)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute"></see> для генератора с именем, указанным generatorType, который поддерживает указанный language.</summary>
+			<param name="language">Язык, поддерживаемый этим генератором.</param>
+			<param name="generatorType">Тип генератора.</param>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute.GeneratorName">
+			<summary>Возвращает имя генератора.</summary>
+			<returns>Имя генератора.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute.Language">
+			<summary>Возвращает язык, поддерживаемый этим генератором кода.</summary>
+			<returns>Язык, поддерживаемый этим генератором кода.</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost">
+			<summary>Определяет интерфейс объекта узла для создания кода.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost.GetMethodShareKind(System.String,System.String,System.Collections.Generic.IEnumerable{System.String})">
+			<summary>Возвращает значение, указывающее, является ли метод с именем methodName, предоставляемый типом, указанным typeName из исходного проекта, видимым для целевого проекта.</summary>
+			<returns>Экземпляр <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind"></see>, указывающий, является ли метод общим, и, если да, описывающий его совместное использование.</returns>
+			<param name="methodName">Имя метода.</param>
+			<param name="parameterTypeNames">Имена <see cref="P:System.Type.AssemblyQualifiedName"></see> параметров метода в порядке, в котором они должны быть объявлены.</param>
+			<param name="typeName"><see cref="P:System.Type.AssemblyQualifiedName"></see> из исходного проекта.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost.GetPropertyShareKind(System.String,System.String)">
+			<summary>Возвращает значение, указывающее, является ли свойство с именем propertyName, предоставляемое типом, указанным typeName из исходного проекта, видимым для целевого проекта.</summary>
+			<returns>Экземпляр <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind"></see>, указывающий, является ли свойство общим, и, если да, описывающий его совместное использование.</returns>
+			<param name="propertyName">Имя свойства.</param>
+			<param name="typeName"><see cref="P:System.Type.AssemblyQualifiedName"></see> из исходного проекта.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost.GetTypeShareKind(System.String)">
+			<summary>Возвращает значение, указывающее, является ли тип, указанный typeName из исходного проекта, видимым для целевого проекта.</summary>
+			<returns>Экземпляр <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind"></see>, указывающий, является ли тип общим, и, если да, описывающий его совместное использование.</returns>
+			<param name="typeName"><see cref="P:System.Type.AssemblyQualifiedName"></see> из исходного проекта.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost.LogError(System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.Int32,System.Int32)">
+			<summary>Регистрирует данное сообщение как ошибку вместе со сведениями о местоположении источника.</summary>
+			<param name="file">Дополнительный путь к файлу, содержащему ошибку.</param>
+			<param name="subcategory">Необязательное описание типа ошибки.</param>
+			<param name="message">Сообщение, регистрируемое как ошибка.</param>
+			<param name="helpKeyword">Дополнительное слово справки.</param>
+			<param name="errorCode">Дополнительный код ошибки.</param>
+			<param name="endLineNumber">Отсчитываемый с нуля номер строки file, в котором ошибка заканчивается.</param>
+			<param name="endColumnNumber">Отсчитываемый с нуля номер столбца в file, в котором ошибка заканчивается.</param>
+			<param name="lineNumber">Отсчитываемый с нуля номер строки в file, в котором начинается ошибка.</param>
+			<param name="columnNumber">Отсчитываемый с нуля номер столбца в file, в котором начинается ошибка.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost.LogWarning(System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.Int32,System.Int32)">
+			<summary>Регистрирует данное сообщение как предупреждение вместе со сведениями о местоположении источника.</summary>
+			<param name="file">Дополнительный путь к файлу, содержащему ошибку.</param>
+			<param name="errorCode">Дополнительный код ошибки.</param>
+			<param name="subcategory">Необязательное описание типа ошибки.</param>
+			<param name="message">Сообщение, регистрируемое как ошибка.</param>
+			<param name="helpKeyword">Дополнительное слово справки.</param>
+			<param name="columnNumber">Отсчитываемый с нуля номер столбца в file, в котором начинается ошибка.</param>
+			<param name="endLineNumber">Отсчитываемый с нуля номер строки file, в котором ошибка заканчивается.</param>
+			<param name="endColumnNumber">Отсчитываемый с нуля номер столбца в file, в котором ошибка заканчивается.</param>
+			<param name="lineNumber">Отсчитываемый с нуля номер строки в file, в котором начинается ошибка.</param>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.ICodeGeneratorMetadata">
+			<summary>Определяет интерфейс метаданных для генераторов кода.</summary>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ICodeGeneratorMetadata.GeneratorName">
+			<summary>Возвращает имя генератора кода.</summary>
+			<returns>Имя генератора кода.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ICodeGeneratorMetadata.Language">
+			<summary>Возвращает язык, поддерживаемый генератором кода.</summary>
+			<returns>Язык, поддерживаемый генератором кода.</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.IDomainServiceClientCodeGenerator">
+			<summary>Определяет общий интерфейс для генераторов кода, формирующих клиентский код с использованием интерфейсов <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.IDomainServiceClientCodeGenerator.GenerateCode(Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost,System.Collections.Generic.IEnumerable{System.ServiceModel.DomainServices.Server.DomainServiceDescription},Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions)">
+			<summary>Создает исходный код для клиентских классов для указанного domainServiceDescriptions.</summary>
+			<returns>Сформированный код.  При возникновении ошибок или отсутствии задач для выполнения значение может быть пустым или равным null.</returns>
+			<param name="codeGenerationHost">Объект <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost"></see>, используемый для создания кода.</param>
+			<param name="options"><see cref="Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions"></see>, используемый для создания кода.</param>
+			<param name="domainServiceDescriptions">Коллекция экземпляров <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>, для которых требуется создание кода.</param>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.ILogger">
+			<summary>Определяет интерфейс, используемый задачами формирования кода для создания отчета об ошибках.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ILogger.LogError(System.String)">
+			<summary>Регистрирует указанное сообщение в журнале как ошибку.</summary>
+			<param name="message">Сообщение для записи в журнал.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ILogger.LogMessage(System.String)">
+			<summary>Регистрирует указанное сообщение в журнале как информационное.</summary>
+			<param name="message">Сообщение для записи в журнал.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ILogger.LogWarning(System.String)">
+			<summary>Регистрирует в журнале сообщение как предупреждение.</summary>
+			<param name="message">Сообщение для записи в журнал.</param>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ILogger.HasLoggedErrors">
+			<summary>Возвращает значение, указывающее, были ли зарегистрированы в журнале ошибки.</summary>
+			<returns>Значение true, если ошибки были зарегистрированы. В противном случае — значение false.</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask">
+			<summary>Абстрактный базовый класс для общих задач, используемых для управления созданием клиентского кода WCF RIA Services.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.#ctor">
+			<summary>Создает экземпляр класса <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask"></see>.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.DeleteCodeGenMetafileLists">
+			<summary>Удаляет файлы навигации, созданные для отслеживания файлов, записанных на предыдущем этапе.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.DeleteFolderIfEmpty(System.String)">
+			<summary>Удаляет указанную папку, если она пуста.</summary>
+			<param name="folderPath">Полный путь к удаляемой папке.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.Execute">
+			<summary>Реализует метод точки входа для выполнения нормальных задач, используемый инфраструктурой продукта.</summary>
+			<returns>Значение true, если выполнено успешно; в противном случае значение false, которое указывает на регистрацию в журнале предупреждений или ошибок.</returns>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.ExecuteInternal">
+			<summary>Реализация метода <see cref="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.Execute"></see>, вызываемого из этого базового класса.</summary>
+			<returns>Значение true, если выполнено успешно; в противном случае значение false, которое указывает на регистрацию в журнале предупреждений или ошибок.</returns>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.FilesPreviouslyWritten">
+			<summary>Возвращает коллекцию полных имен файлов, записанных ранее на этапе создания кода.</summary>
+			<returns>Коллекция полных имен файлов.</returns>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.GetFullPathRelativeToDirectory(System.String,System.String)">
+			<summary>Получает полный путь для пути, который может быть относительным, и корневого каталога.</summary>
+			<returns>Полный путь к файлу.</returns>
+			<param name="fileName">Имя файла, которое может быть относительным или полным.</param>
+			<param name="directory">Имя каталога, которое используется как корневой, если имя файла является относительным.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.GetPathRelativeToProjectDirectory(System.String,System.String)">
+			<summary>Возвращает относительный путь каталога проекта, если каталог проекта входит в путь к файлу, и исходный путь к файлу в противном случае.</summary>
+			<returns>Относительный путь каталога проекта.</returns>
+			<param name="fileName">Полное имя пути к файлу.</param>
+			<param name="projectDirectoryPath">Путь к каталогу проекта.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.LogError(System.String)">
+			<summary>Регистрирует указанное сообщение об ошибке в регистраторе, связанном с этой задачей.</summary>
+			<param name="message">Сообщение для записи в журнал.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.LogError(System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.Int32,System.Int32)">
+			<summary>Регистрирует указанное сообщение как предупреждение вместе со сведениями о местоположении источника.</summary>
+			<param name="file">Дополнительный путь к файлу, содержащему ошибку.</param>
+			<param name="errorCode">Дополнительный код ошибки.</param>
+			<param name="subcategory">Необязательное описание типа ошибки.</param>
+			<param name="message">Сообщение для записи в журнал.</param>
+			<param name="helpKeyword">Дополнительное слово справки.</param>
+			<param name="columnNumber">Отсчитываемый с нуля номер столбца file, в котором начинается ошибка.</param>
+			<param name="endLineNumber">Отсчитываемый с нуля номер строки file, в котором ошибка заканчивается.</param>
+			<param name="endColumnNumber">Отсчитываемый с нуля номер столбца в file, в котором ошибка заканчивается.</param>
+			<param name="lineNumber">Отсчитываемый с нуля номер строки в file, в котором начинается ошибка.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.LogMessage(System.String)">
+			<summary>Регистрирует указанное информационное сообщение об ошибке в регистраторе, связанном с этой задачей.</summary>
+			<param name="message">Сообщение для записи в журнал.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.LogWarning(System.String)">
+			<summary>Регистрирует в журнале сообщение как предупреждение.</summary>
+			<param name="message">Сообщение, регистрируемое как ошибка.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.LogWarning(System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.Int32,System.Int32)">
+			<summary>Регистрирует данное сообщение как предупреждение вместе со сведениями о местоположении источника.</summary>
+			<param name="file">Дополнительный путь к файлу, содержащему ошибку.</param>
+			<param name="errorCode">Дополнительный код ошибки.</param>
+			<param name="subcategory">Необязательное описание типа ошибки.</param>
+			<param name="message">Сообщение, регистрируемое как ошибка.</param>
+			<param name="helpKeyword">Дополнительное слово справки.</param>
+			<param name="columnNumber">Отсчитываемый с нуля номер столбца file, в котором начинается ошибка.</param>
+			<param name="endLineNumber">Отсчитываемый с нуля номер строки file, в котором ошибка заканчивается.</param>
+			<param name="endColumnNumber">Отсчитываемый с нуля номер столбца в file, в котором ошибка заканчивается.</param>
+			<param name="lineNumber">Отсчитываемый с нуля номер строки в file, в котором начинается ошибка.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.NormalizeProjectPaths">
+			<summary>Преобразует входные пути проекта в имена полных путей.</summary>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.ClientProjectDirectory">
+			<summary>Возвращает абсолютный путь к проекту, в котором выполняется эта задача.</summary>
+			<returns>Абсолютный путь к проекту, в котором выполняется эта задача.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.ClientProjectPath">
+			<summary>Возвращает или задает путь к клиентскому проекту, в котором в данный момент выполняется эта задача.</summary>
+			<returns>Путь к клиентскому проекту, в котором в данный момент выполняется эта задача.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.HasLoggedErrors">
+			<summary>Возвращает значение, указывающее, были ли зарегистрированы в журнале ошибки.</summary>
+			<returns>Значение true, если ошибки были зарегистрированы. В противном случае — false.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.LiveIntellisense">
+			<summary>Возвращает или задает значение, показывающее, предназначена ли данная версия для работы исключительно с Live Intellisense (и не должна влиять на артефакты, задействованные в рабочей версии).</summary>
+			<returns>Значение true, если предназначено для рабочей сборки Intellisense; в противном случае — значение false.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.OutputDirectory">
+			<summary>Возвращает абсолютный путь выходного каталога.</summary>
+			<returns>Абсолютный путь выходного каталога.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.OutputPath">
+			<summary>Возвращает или задает путь, по которому должны передаваться дополнительные временные файлы.</summary>
+			<returns>Путь, по которому должны передаваться дополнительные временные файлы.</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.Pdb.SymStore.IMetadataImportPrivateComVisible">
+			<summary>Этот интерфейс является открытым в силу требований инфраструктуры.  Не следует использовать данный интерфейс.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.Pdb.SymStore.IMetadataImportPrivateComVisible.Placeholder">
+			<summary>Этот метод является открытым в силу требований инфраструктуры.  Не используйте его.</summary>
+		</member>
+	</members>
+</doc>

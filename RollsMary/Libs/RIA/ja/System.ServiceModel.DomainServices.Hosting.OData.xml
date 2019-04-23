@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+	<assembly>
+		<name>System.ServiceModel.DomainServices.Hosting.OData</name>
+	</assembly>
+	<members>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> インスタンスのドメイン データ サービスのエンドポイント ファクトリを表します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory"></see> クラスの新しいインスタンスを初期化します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory.CreateEndpoints(System.ServiceModel.DomainServices.Server.DomainServiceDescription,System.ServiceModel.DomainServices.Hosting.DomainServiceHost)">
+			<summary>指定された説明に基づいて、エンドポイントを作成します。</summary>
+			<returns>作成したエンドポイント。</returns>
+			<param name="description">エンドポイントの作成対象となるドメイン サービスの <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>。</param>
+			<param name="serviceHost">エンドポイントの作成対象となるサービス ホスト。</param>
+		</member>
+		<member name="N:System.ServiceModel.DomainServices.Hosting.OData">
+			<summary>データ サービスを使用するクラスを指定します。</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.OData.DomainDataService">
+			<summary>ドメイン サービスに加えてデータ サービスを提供します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.OData.DomainDataService.GetService(System.Type)">
+			<summary>指定した型のデータ サービス オブジェクトを取得します。</summary>
+			<returns>serviceType で指定した型のデータ サービス オブジェクト。</returns>
+			<param name="serviceType">取得対象となるデータ サービスの型を指定するオブジェクト。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.OData.DomainDataService.InitializeService(System.Data.Services.DataServiceConfiguration)">
+			<summary>サービス インスタンスの構成を初期化します。</summary>
+			<param name="config">サービスの構成設定。</param>
+		</member>
+	</members>
+</doc>
