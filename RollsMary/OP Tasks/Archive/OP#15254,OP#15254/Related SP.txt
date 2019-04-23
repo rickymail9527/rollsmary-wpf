@@ -1,0 +1,10 @@
+SP:
+[apiGet].[SUNMD_GetAgentContactByRowID]
+[apiGet].[SUNMD_GetAgentDatingByRowID]
+[apiGet].[SUNMD_GetAgentDatingOptionList]
+[apiGet].[SUNMD_GetAgentDatingParticipantLst]
+[apiGet].[SUNMD_GetAgentDatingTaskSheetLst]
+[apiGet].[SUNMD_GetAgentDatingTaskSheetUsrLst]
+[apiGet].[SUNMD_GetAgentDatingUsrLst]
+[apiSet].[SUNMD_SetAgentDatingProcess]
+[apiSet].[SUNMD_SetAgentContact]
