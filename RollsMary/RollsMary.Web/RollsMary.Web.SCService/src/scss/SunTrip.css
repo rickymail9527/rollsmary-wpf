@@ -1,0 +1,420 @@
+@font-face {
+  font-family: myFont;
+  src: url("../fonts/myfont.ttf");
+}
+@font-face {
+  font-family: "PingFangHK-Regular";
+  src: url("../fonts/PingFangHK-Regular.ttf");
+}
+
+@font-face {
+  font-family: "PingFangHK-Light";
+  src: url("../fonts/PingFangHK-Light.ttf");
+}
+
+body {
+  background-image: url(../images/sunTripBgSuncity_mediun.png);
+  background-color: white;
+  background-size: cover;
+  background-repeat: repeat;
+  background-position: center center;
+  font-family: "PingFangHK-Regular", sans-serif;
+  font-weight: 600;
+}
+.span-color {
+  color: red;
+}
+
+.sc-header {
+  color: white;
+  padding-top: 2%;
+  height: 3rem;
+  margin: 0px;
+  font-weight: 900;
+  font-size: 115%;
+  color: rgb(175, 160, 119);
+}
+.sc-title-suntrip {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-weight: bold;
+  color: rgb(74, 74, 74);
+}
+.sc-title {
+  color: black;
+  border-style: solid;
+  border-width: 1px 0px 1px 0px;
+  border-color: rgba(175, 160, 119, 0.6);
+  padding: 10px 0 10px 0;
+  height: 100%;
+  font-size: 16pt;
+  font-weight: 400;
+  margin: 0px 0px 30px 0px;
+}
+.st-title table {
+  height: 50px;
+}
+.sunTable {
+  height: 45px;
+}
+
+.remark {
+  font-family: "PingFangHK-Light";
+  color: rgb(177, 43, 43);
+  display: block;
+  font-size: 70%;
+}
+
+.title {
+  color: rgb(134, 117, 77);
+  padding: 0px;
+  height: 100%;
+  margin: 0px;
+  font-size: 1.15%;
+  margin-bottom: 7%;
+}
+
+.custom-span {
+  font-size: 15px;
+}
+.small-text-span {
+  display: block;
+  font-size: 12px;
+}
+.custom-line-height {
+  line-height: 0.7;
+}
+
+.title_margin {
+  margin-bottom: 3%;
+}
+
+table > tbody > tr > th {
+  text-align: center;
+  vertical-align: middle;
+  font-size: 105%;
+  color: rgb(134, 117, 77);
+  text-align: center;
+  padding: 0px;
+  height: 100%;
+  font-weight: 600;
+  padding-left: 15px;
+  margin: 0px;
+}
+
+table > tbody > tr > th.pw-left {
+  text-align: left;
+  padding-left: 34px;
+}
+
+canvas {
+  background-color: dimgray;
+  height: 50px;
+}
+
+.iconStyle {
+  color: #ffffff;
+  font-size: 115%;
+}
+
+#Refresh {
+  height: 50px;
+  padding: 0px;
+  margin: 0px;
+  background-color: #444444;
+  border: 0;
+}
+
+button:focus {
+  outline: 0;
+}
+
+#textCanvas {
+  display: none;
+  width: 0px;
+  height: 0px;
+}
+
+#image {
+  height: 50px;
+  padding: 0px;
+  margin: 0px;
+  border-right: solid rgba(255, 255, 255, 0.3);
+  border-right-width: 1px;
+
+  border-left: solid rgba(0, 0, 0, 0);
+  border-left-width: 2px;
+}
+
+.firstDiv {
+  display: table;
+  margin: 0 auto;
+}
+
+.mainDiv {
+  text-align: center;
+  /* vertical-align: middle; */
+  height: 100vh;
+  width: 100vh;
+  display: table-cell;
+  max-width: 500px;
+}
+.inputDiv {
+  height: 50px;
+  padding: 0px;
+  margin-bottom: 0px;
+}
+
+.inputDiv.suntrip-captcha-input {
+  margin-top: 40%;
+}
+
+.inputDivSun {
+  height: 40px;
+  padding: 0px;
+  margin-bottom: 0px;
+}
+
+.resultDiv {
+  height: 25px;
+  padding: 0px;
+  margin: 15px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.valDiv {
+  height: auto; /*30px*/
+  padding: 0px;
+  margin: 0px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  pointer-events: none;
+}
+
+.valDivSun {
+  height: 10px; /*10px*/
+  padding: 0px;
+  margin: 0px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  pointer-events: none;
+}
+
+.valClass {
+  height: auto;
+  padding: 0px;
+  text-align: left;
+  color: rgb(134, 117, 77);
+  font-size: 125%;
+
+  padding-top: 5px;
+}
+
+label {
+  color: rgb(134, 117, 77);
+  text-align: right;
+  padding: 0px;
+  height: 100%;
+  padding-left: 15px;
+  margin: 0px;
+}
+
+/*.textFont{
+       font-size:120%;
+       line-height:250%;
+  }*/
+
+.myButtonStyle[disabled] {
+  opacity: 0.6;
+}
+
+/*input[type=submit]*/
+.myButtonStyle {
+  width: 100%;
+  /*background-color: #A48F68;*/
+  color: white;
+  height: 40px;
+  padding: 2px 0px 2px 0px;
+  margin: 20px 0;
+  border: none;
+  cursor: pointer;
+  font-size: 110%;
+
+  background: #a48f68;
+  width: 100%;
+  /*background-color: #A48F68;*/
+  color: white;
+  height: 50px;
+  padding: 2px 0px 2px 0px;
+  margin: 20px 0;
+  border: none;
+  cursor: pointer;
+  font-size: 110%;
+
+  background: rgb(134, 117, 77);
+  background-size: auto;
+  background-repeat: repeat;
+  background-position: center center;
+  opacity: 1;
+}
+
+.mButtonStyle#SunButton {
+  background-size: auto;
+  background-repeat: repeat;
+  background-position: center center;
+  opacity: 1;
+}
+
+/*input[type=submit]:hover*/
+.myButtonStyle:hover[disabled] {
+  opacity: 0.6;
+}
+/* 
+  .myButtonStyle:hover {
+    background-color: #847350;
+    background: -webkit-linear-gradient(left, #4c4537, #c6b38f);
+    background: -o-linear-gradient(right, #4c4537, #c6b38f);
+    background: -moz-linear-gradient(right, #4c4537, #c6b38f);
+    background: linear-gradient(to right, #4c4537, #c6b38f);
+  } */
+
+.sunButton {
+  margin: 20px 0;
+}
+
+.sunButton:disabled {
+  opacity: 1;
+}
+
+.wrapper {
+  text-align: center;
+}
+
+.lwrapper {
+  text-align: left;
+  padding-left: 5%;
+}
+
+input[type="text"] {
+  -webkit-text-security: disc;
+}
+
+input[type="tel"] {
+  -webkit-text-security: disc;
+}
+
+.myButtonStyle.sun-btn#SunButton {
+  background-color: #847350;
+  background: -webkit-linear-gradient(
+    -45deg,
+    rgb(134, 117, 77),
+    rgb(179, 168, 139),
+    rgb(144, 128, 91),
+    rgb(148, 133, 96),
+    rgb(207, 199, 177),
+    rgb(134, 117, 77)
+  );
+  background: -o-linear-gradient(
+    -45deg,
+    rgb(134, 117, 77),
+    rgb(179, 168, 139),
+    rgb(144, 128, 91),
+    rgb(148, 133, 96),
+    rgb(207, 199, 177),
+    rgb(134, 117, 77)
+  );
+  background: -moz-linear-gradient(
+    -45deg,
+    rgb(134, 117, 77),
+    rgb(179, 168, 139),
+    rgb(144, 128, 91),
+    rgb(148, 133, 96),
+    rgb(207, 199, 177),
+    rgb(134, 117, 77)
+  );
+  background: linear-gradient(
+    -45deg,
+    rgb(134, 117, 77),
+    rgb(179, 168, 139),
+    rgb(144, 128, 91),
+    rgb(148, 133, 96),
+    rgb(207, 199, 177),
+    rgb(134, 117, 77)
+  );
+}
+.myButtonStyle.btn-disabled {
+  /* background: rgb(218, 214, 203); */
+  background: rgb(238, 236, 229);
+
+  /* color: rgb(160, 158, 150); */
+  color: rgb(226, 223, 213);
+  text-shadow: 0 1px rgb(196, 194, 186);
+  border: 1px;
+  border-color: rgb(196, 194, 186, 0.5);
+  border-style: solid;
+}
+
+img.tick,
+img.tick-grey {
+  height: 15px;
+  padding-right: 30px;
+  padding-bottom: 3px;
+}
+
+.inputClass {
+  border-width: 0px;
+  border: 1px;
+  border-color: rgba(134, 117, 77, 0.3);
+  border-style: solid;
+  padding: 0px;
+  height: 110%;
+  font-size: 100%;
+  color: rgb(134, 117, 77);
+  /* background-color: rgba(21, 7, 26, 0.6); */
+}
+.inputClass.captcha,
+.inputClass.st-input {
+  height: 100%;
+}
+.inputClass::placeholder {
+  font-family: "PingFangHK-Light";
+
+  padding-left: 6px;
+  color: rgb(182, 168, 127);
+}
+
+.confirm-marg {
+  margin-top: 0px;
+}
+
+/* ----------- iPhone 5 and 5S ----------- */
+@media screen and (min-width: 320px) {
+  table > tbody > tr > th {
+    font-size: 87.5%;
+  }
+
+  .title {
+    font-size: 85%;
+  }
+}
+/* ----------- iPhone 6,7 ----------- */
+@media screen and (min-width: 375px) {
+  table > tbody > tr > th {
+    font-size: 100%;
+  }
+
+  .title {
+    font-size: 100%;
+  }
+}
+/* ----------- iPhone 6+,7+ ----------- */
+@media screen and (min-width: 414px) {
+  table > tbody > tr > th {
+    font-size: 115%;
+  }
+
+  .title {
+    font-size: 115%;
+  }
+}

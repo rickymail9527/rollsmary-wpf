@@ -1,0 +1,229 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Poker.View.Popup.PopupPokerEndView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:optPoker="clr-namespace:RollsMary.Share.Global.OptionLst.Poker;assembly=RollsMary.Share"
+    xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d ignore">
+    <DockPanel>
+
+        <AdornerDecorator>
+
+            <StackPanel Orientation="Horizontal">
+                <StackPanel x:Name="spData" Margin="0,10,5,0">
+                    <StackPanel x:Name="spNewEdit">
+                        <StackPanel
+                            Margin="0,5,0,5"
+                            Orientation="Horizontal"
+                            Visibility="{Binding BalChipAmtVisiable}">
+                            <TextBlock
+                                FontWeight="Bold"
+                                Style="{StaticResource LabelStyle}"
+                                Text="{x:Static lang:Lang.typePOKEENDGAME_core}"
+                                TextAlignment="Left" />
+                        </StackPanel>
+                        <StackPanel
+                            Margin="0,5,0,5"
+                            Orientation="Horizontal"
+                            Visibility="{Binding IsShowPlayerEndGameType}">
+                            <TextBlock
+                                Width="130"
+                                Style="{StaticResource LabelStyle}"
+                                TextAlignment="Right">
+                                <Run Text="{x:Static lang:Lang.txtPokerPlayerEndGameType}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <ComboBox
+                                Width="100"
+                                Margin="10,0,0,0"
+                                HorizontalAlignment="Right"
+                                DisplayMemberPath="Title"
+                                ItemsSource="{x:Static optPoker:PokerPlayerEndGameTypeLst.Options}"
+                                SelectedValue="{Binding wPokerPlayerEndGameType}"
+                                SelectedValuePath="Key"
+                                Style="{StaticResource CRM_Combobox}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                            <TextBlock
+                                Width="130"
+                                Style="{StaticResource LabelStyle}"
+                                TextAlignment="Right">
+                                <Run Text="{x:Static lang:Lang.wCapitalChipAmt}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <sc:TextBoxEx
+                                Width="100"
+                                Margin="10,0,0,0"
+                                Background="LightGray"
+                                IsReadOnly="true"
+                                Text="{Binding wCapitalChipAmt, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            <Image
+                                Width="30"
+                                Height="30"
+                                Margin="0"
+                                Source="/RollsMary.Share;Component/Resources/images/lock_icon.png"
+                                Stretch="Fill" />
+                        </StackPanel>
+                        <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                            <TextBlock
+                                Width="130"
+                                Style="{StaticResource LabelStyle}"
+                                TextAlignment="Right">
+                                <Run Text="{x:Static lang:Lang.wBalChipAmt}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <sc:TextBoxEx
+                                Width="100"
+                                Margin="10,0,0,0"
+                                AcceptsReturn="True"
+                                Text="{Binding wBalChipAmt, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="TextChanged">
+                                        <i:InvokeCommandAction Command="{Binding BalChipAmtChgCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </sc:TextBoxEx>
+                        </StackPanel>
+                        <!--  Text="{Binding PokerInsuranceTranDtlResult.BalChipAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  -->
+                        <!--  <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                            <TextBlock
+                                Width="120"
+                                Style="{StaticResource LabelStyle}"
+                                Text="{x:Static lang:Lang.wSysBalChipAmt}"
+                                TextAlignment="Right" />
+                            <TextBox
+                                Width="100"
+                                Margin="10,0,0,0"
+                                IsReadOnly="True"
+                                Text="{Binding PokerInsuranceTranDtlResult.SysBalChipAmt}" />
+                        </StackPanel>-->
+                        <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                            <TextBlock
+                                Width="130"
+                                Style="{StaticResource LabelStyle}"
+                                TextAlignment="Right">
+                                <Run Text="{x:Static lang:Lang.wPokerWinLossAmt}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <sc:TextBoxEx
+                                Width="100"
+                                Margin="10,0,0,0"
+                                IsReadOnly="True"
+                                Text="{Binding wWinLossAmt, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            <Image
+                                Width="30"
+                                Height="30"
+                                Margin="0"
+                                Source="/RollsMary.Share;Component/Resources/images/lock_icon.png"
+                                Stretch="Fill" />
+                            <!--  Text="{Binding PokerInsuranceTranDtlResult.WinLossAmt}" />  -->
+                        </StackPanel>
+                        <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                            <TextBlock
+                                FontWeight="Bold"
+                                Style="{StaticResource LabelStyle}"
+                                Text="{x:Static lang:Lang.txtPokerInsuranceRatio}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                            <sc:ListViewEx
+                                x:Name="dgOperateRollTran"
+                                Width="270"
+                                MinHeight="50"
+                                ItemsSource="{Binding PokerInsuranceRatioLst}"
+                                ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                Visibility="Visible">
+                                <sc:ListViewEx.View>
+                                    <GridView>
+                                        <GridViewColumn
+                                            Width="150"
+                                            DisplayMemberBinding="{Binding AgentCode_Display}"
+                                            Header="{x:Static lang:Lang.wAgentCode_Display}" />
+                                        <GridViewColumn
+                                            Width="120"
+                                            DisplayMemberBinding="{Binding Ratio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                            Header="{x:Static lang:Lang.wPokerRatio}" />
+                                    </GridView>
+                                </sc:ListViewEx.View>
+                            </sc:ListViewEx>
+                        </StackPanel>
+                        <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                            <TextBlock
+                                FontWeight="Bold"
+                                Style="{StaticResource LabelStyle}"
+                                Text="{x:Static lang:Lang.txtPokerDeparturedPlayer_Info}"
+                                TextAlignment="Right" />
+                        </StackPanel>
+                        <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                            <sc:ListViewEx
+                                x:Name="pokerAgentTran"
+                                Width="795"
+                                MinHeight="50"
+                                ItemsSource="{Binding PokerTranAgentLst}"
+                                ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                Visibility="Visible">
+                                <sc:ListViewEx.View>
+                                    <GridView>
+                                        <GridViewColumn
+                                            Width="150"
+                                            DisplayMemberBinding="{Binding AgentCode_Display}"
+                                            Header="{x:Static lang:Lang.wAgentCode_Display}" />
+                                        <GridViewColumn
+                                            Width="150"
+                                            DisplayMemberBinding="{Binding Agent_CName}"
+                                            Header="{x:Static lang:Lang.wPokerPlayer_Name}" />
+                                        <GridViewColumn
+                                            Width="120"
+                                            DisplayMemberBinding="{Binding CapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                            Header="{x:Static lang:Lang.wPokerCapitalAmt}" />
+                                        <GridViewColumn
+                                            Width="120"
+                                            DisplayMemberBinding="{Binding ChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                            Header="{x:Static lang:Lang.wPokerChipAmt}" />
+                                        <GridViewColumn Width="120" Header="{x:Static lang:Lang.wPokerTableChipAmt}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <sc:TextBoxEx
+                                                            AcceptsReturn="True"
+                                                            Text="{Binding TableChipAmt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                            TextWrapping="Wrap"
+                                                            VerticalScrollBarVisibility="Visible">
+                                                            <i:Interaction.Triggers>
+                                                                <i:EventTrigger EventName="LostFocus">
+                                                                    <i:InvokeCommandAction Command="{Binding DataContext.PokerTableChipAmtChgCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" />
+                                                                </i:EventTrigger>
+                                                            </i:Interaction.Triggers>
+                                                        </sc:TextBoxEx>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn
+                                            Width="120"
+                                            DisplayMemberBinding="{Binding WinLossAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                            Header="{x:Static lang:Lang.wPokerWinLossAmt}" />
+                                    </GridView>
+                                </sc:ListViewEx.View>
+                            </sc:ListViewEx>
+                        </StackPanel>
+
+
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>
