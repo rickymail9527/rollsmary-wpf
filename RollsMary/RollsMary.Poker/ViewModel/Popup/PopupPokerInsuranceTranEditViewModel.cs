@@ -340,7 +340,9 @@ namespace RollsMary.Poker.ViewModel.Popup {
 
         private void Del_Data(GenPokerInsuranceRatioResult pItem) {
             PokerInsuranceRatioLst.Remove(pItem);
-            DelPokerInsuranceRatioLst.Add(pItem);
+            if (pItem.RecordState != "I") {
+                DelPokerInsuranceRatioLst.Add(pItem);
+            }
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
