@@ -31199,4 +31199,7 @@
   <data name="txtSMSSCMv3MoreThanEightMillionDaily" xml:space="preserve">
     <value>聯盟E城客上大於800萬日結</value>
   </data>
+  <data name="typeCefPitSupport_Core" xml:space="preserve">
+    <value>Pit Support管理</value>
+  </data>
 </root>

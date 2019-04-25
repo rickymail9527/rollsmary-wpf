@@ -23,7 +23,7 @@ namespace RollsMary.Place.ViewModel {
         private PlaceRepository _repository = new PlaceRepository();
 
         public override void Set_ViewModel() {
-            FunctionCd = ViewModelCode.CEFSHARP;
+            FunctionCd = ViewModelCode.CEFPITREGISTER;
             ModuleTitle = Lang.typeCefPitRegister_Core;
             TitleName = Lang.typeCefPitRegister_Core;
             //this.PropertyChanged += VMPropertyChanged;

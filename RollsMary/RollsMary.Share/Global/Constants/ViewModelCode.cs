@@ -73,6 +73,7 @@
         public const string PLACEV2TRAVEL = "PLACEV2TRAVEL";
         public const string CEFSHARP = "CefSharpTest";
         public const string CEFPITREGISTER = "CefPitRegister";
+        public const string CEFPITSUPPORT = "CEFPITSUPPORT";
         public const string EDITROUTEMACHINEBETTING = "EDITROUTEMACHINEBETTING";
         public const string EDITROUTEMACHINEBETTINGDTL = "EDITROUTEMACHINEBETTINGDTL";
 

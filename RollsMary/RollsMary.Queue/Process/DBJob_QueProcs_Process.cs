@@ -1904,5 +1904,186 @@ namespace RollsMary.Queue {
                 throw new Exception(_ex.Message);
             }
         }
+
+        /// <summary>
+        /// OP#27076, 營運SMS
+        /// </summary>
+        private void ProcessOperateRmSMS(int pCompNo, long rowID, string pAgentCodeIn, int pSeqNo, string pIntroducer, int pLastSectionNo, string pStatusOperate, string pSetStatusPlace) {
+
+            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+            string _reqSendSMS = "Y";// RollsMary直接用"Y",不用看那一支FLAG 了...可能ROLLEX 還有用...改了有錯 // SysInfo.GetLoginInfoCtrlParam("IS_OPERATESMS_SEND_BY_PLACE", LoginInfo.wLineGrp);//
+                                     // Utils.GetLoginInfoCtrlParam("IS_OPERATESMS_SEND_BY_PLACE", LoginInfo.wLineGrp);
+                                     // Send SMS for 確認開場, 確認加彩, 確認離場
+            string[] _statusOperateSendSMS = { "2", "5", "6", "7" };
+            //string _setStatusPlace = pSetStatusPlace;
+            if (_reqSendSMS == "Y" && pSetStatusPlace == "2" && _statusOperateSendSMS.Contains(pStatusOperate)) {
+                //if (Utils.GetLoginInfoCtrlParam("IS_ENABLE_SMS_MULTLANG") == "Y") {
+                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                if (pStatusOperate == "2") {
+                    if (pSeqNo == 1) //第一場用SMS_OPERATE_RM_OPEN，因為場內開局是不會在這裡確認的
+                        _smsModel.SMSType = SMSTemplateType.SMS_OPERATE_RM_OPEN;
+                    else if (pSeqNo > 1) //第二場開始的開場用SMS_OPERATE_RM_OPENCONT，因為場內開局是不會在這裡確認的
+                        _smsModel.SMSType = SMSTemplateType.SMS_OPERATE_RM_OPENCONT;
+                } else if (pStatusOperate == "5") {
+                    _smsModel.SMSType = SMSTemplateType.SMS_OPERATE_RM_ADDCAPITAL;
+                } else if (pStatusOperate == "6") {
+                    if (pSeqNo == 1) //第一場用SMS_OPERATE_RM_CLOSE，因為場內離場是不會在這裡確認的
+                        _smsModel.SMSType = SMSTemplateType.SMS_OPERATE_RM_CLOSE;
+                    else if (pSeqNo > 1) //第二場開始的離場用SMS_OPERATE_RM_OPENCONT，因為場內離場是不會在這裡確認的
+                        _smsModel.SMSType = SMSTemplateType.SMS_OPERATE_RM_CLOSECONT;
+                }
+                if (pStatusOperate != "7") {
+                    _smsModel.wAgentCodeIn = pAgentCodeIn;
+                    _smsModel.RowID = rowID;
+                    //wSeqNo還沒設置    pData.wSeqNo
+                    _smsModel.MainCompNo = pCompNo;
+                    _smsModel.pTelNo = pIntroducer;
+                    //_smsModel.pData = pData;
+                    _smsModel.ActionType = 'I';
+                    _smsModel.pUpdBy = 0;
+                    _smsModel.pSectionNo = pLastSectionNo;
+                    smsModelList.Add(_smsModel);
+                    // BaseSetSMS(smsModelList);
+                    //SendSMSOperateDb(smsModelList, false, null, null);
+                    SetTransferSMSOperate(smsModelList, null, null);
+                } else {
+                    ProcessUpdateRatioSMS(pCompNo, rowID, pAgentCodeIn, pLastSectionNo);
+
+                }
+            }
+
+        }
+
+        private void ProcessUpdateRatioSMS(int pCompNo, long rowID, string pAgentCodeIn, int pLastSectionNo) {
+            GetOperateTranSectionTempResult _tempLst = new GetOperateTranSectionTempResult();
+            _tempLst = __info.GetOperateTranSectionTemp(rowID).FirstOrDefault();
+            if (_tempLst != null) {
+                // 1 設定中, 2 要求開場, 
+                // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+                // 9 已取消, 10 已離場, 11 己結算
+                string _smsType = "";
+                List<Share.Models.SMS.SetSMSModel> _smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                ////修改佔成局數會有變化, 所以需要發離場SMS.
+                ////注意：從第一場的第二局開始離場SMS的template是SMS_OPERATE_CLOSECONT
+                //if (wSeqNo > 1 || (wSeqNo == 1 && wLastSectionNo > 1)) {
+                //    _smsType = SMSTemplateType.SMS_OPERATE_RM_CLOSECONT;
+                //} else {
+                //    _smsType = SMSTemplateType.SMS_OPERATE_RM_CLOSE;
+                //}
+
+                //如果是修改佔成的l離場，直接用開場的template
+                _smsType = SMSTemplateType.SMS_OPERATE_RM_CLOSE;
+
+                if (!string.IsNullOrEmpty(_smsType)) {
+                    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                    _smsModel.wAgentCodeIn = pAgentCodeIn;
+                    _smsModel.SMSType = _smsType;
+                    _smsModel.MainCompNo = pCompNo;
+                    _smsModel.ActionType = 'I';
+                    _smsModel.RowID = rowID;
+                    _smsModel.pUpdBy = 0;
+                    _smsModel.pSectionNo = pLastSectionNo;
+                    _smsModel.pIsUpdateRatio = true;
+                    _smsModelList.Add(_smsModel);
+                }
+
+                //加彩SMS
+                if (_tempLst.wNextCapitalTemp > 0) {
+                    _smsType = SMSTemplateType.SMS_OPERATE_RM_ADDCAPITAL;
+                    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                    _smsModel.wAgentCodeIn = pAgentCodeIn;
+                    _smsModel.SMSType = _smsType;
+                    _smsModel.MainCompNo = pCompNo;
+                    _smsModel.ActionType = 'I';
+                    _smsModel.RowID = rowID;
+                    _smsModel.pUpdBy = 0;
+                    _smsModel.pSectionNo = _tempLst.wLastSectionNo;
+                    _smsModel.pIsUpdateRatio = true;
+                    _smsModelList.Add(_smsModel);
+                }
+
+                //如果是修改佔成的開場，直接用開場的template
+                _smsType = SMSTemplateType.SMS_OPERATE_RM_OPEN;
+
+                if (!string.IsNullOrEmpty(_smsType)) {
+                    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                    _smsModel.wAgentCodeIn = pAgentCodeIn;
+                    _smsModel.SMSType = _smsType;
+                    _smsModel.MainCompNo = pCompNo;
+                    _smsModel.ActionType = 'I';
+                    _smsModel.RowID = rowID;
+                    _smsModel.pUpdBy = 0;
+                    _smsModel.pSectionNo = _tempLst.wLastSectionNo;
+                    _smsModel.pIsUpdateRatio = true;
+                    _smsModelList.Add(_smsModel);
+                }
+
+                if (_smsModelList != null && _smsModelList.Count > 0) {
+                    List<string> _compStrLst = System.Text.RegularExpressions.Regex.Split(_tempLst.wOperateTranCompChgLst, ",").ToList();
+                    List<long> _compChgLst = _compStrLst.Select(long.Parse).ToList();
+                    //SendSMSOperateDb(_smsModelList, false, _compChgLst, null);
+                    SetTransferSMSOperate(_smsModelList, _compChgLst, null);
+                }
+            }
+        }
+
+        public List<object> SetTransferSMSOperate(List<Share.Models.SMS.SetSMSModel> setSMSList, List<long> ratioChgCompIDLst = null, List<long> delCompRIDLst = null, bool pIsResend = false, bool pIsSMSPreview = false) {
+            List<object> _smsList = new List<object>();
+            WS_OP.OP_GetLineGrpCompanyNameResult linegrp = null;
+            foreach (Share.Models.SMS.SetSMSModel _result in setSMSList) {
+                linegrp = __info.OP_GetLineGrpCompanyName(_result.MainCompNo, "").FirstOrDefault();
+                string _SMSType = _result.SMSType;
+                long _RowIDForSetSMS = (long)_result.RowID;
+                RollsMary.Data.RequestModels.SMSOperateDb.SetTransferSMSRt _smsRt = new RollsMary.Data.RequestModels.SMSOperateDb.SetTransferSMSRt();
+                _smsRt.pRowID = _RowIDForSetSMS;
+                _smsRt.pSMSType = _result.SMSType;
+                _smsRt.pSMSDb = _result.pSMSDb;
+                _smsRt.bMainCompNo = _result.MainCompNo;
+                _smsRt.bActionType = 'I';
+                _smsRt.pAgentCodeIn = _result.wAgentCodeIn;
+                _smsRt.pDate = _result.pDate;
+                _smsRt.pTelNo = _result.pTelNo;
+                _smsRt.pCurrCode = _result.wCurrCode;
+                _smsRt.pData = _result.pData;
+                _smsRt.pAgentUpdateModel = _result.pAgnetUpdateModel;
+                _smsRt.pOperateCustStatusModel = _result.pOperateCustStatusModel;
+                _smsRt.pCompNo = _result.MainCompNo;
+                _smsRt.pCageCodeIn = linegrp?.wCageCodeIn;
+                _smsRt.pCageCName = linegrp?.wLineGrpCompCName;
+                _smsRt.pCageEName = linegrp?.wLineGrpCompEName;
+                _smsRt.pLineGrp = "";
+                _smsRt.pUpdBy = _result.pUpdBy;
+                _smsRt.pSettleTranNo = _result.pSettleTranNo;
+                _smsRt.pSendUpAgent = _result.pSendUpAgent;
+                _smsRt.pRollTranID = _result.pRollTranID;
+                _smsRt.pRefNoBPlay = _result.pRefNoBPlay;
+                _smsRt.pIOUCompNo = _result.pIOUCompNo;
+                _smsRt.pGuid = _result.pGuid;
+                _smsRt.pRolling = _result.pRolling;
+                _smsRt.pExtNo = _result.pExtNo;
+                _smsRt.pPreviewMode = _result.pPreviewMode;
+                _smsRt.pNotSendMode = _result.pNotSendSMS;
+                _smsRt.wShift = linegrp?.wShift?.ToString();
+                _smsRt.wIsVoid = _result.pIsVoid ?? "N";
+                _smsRt.pRatioChgCompIDLst = ratioChgCompIDLst == null ? null : ratioChgCompIDLst;
+                _smsRt.pDelCompRIDLst = delCompRIDLst == null ? null : delCompRIDLst;
+                _smsRt.pSectionNo = _result.pSectionNo;
+                _smsRt.pIsUpdateRatio = _result.pIsUpdateRatio;
+                if (_result.pRowIDList != null)
+                    _smsRt.pRowIDList = _result.pRowIDList;
+
+                string retMsg = "";
+                var _sms = __info.SetTransferSMS_Operate(_smsRt, ref retMsg, pIsResend, pIsSMSPreview);
+                if (string.IsNullOrEmpty(retMsg) || retMsg == "OK") {
+                    _smsList.AddRange(_sms);
+                } else {
+                    throw new Exception(retMsg);
+                }
+            }
+
+            return _smsList;
+        }
     }
 }

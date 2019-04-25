@@ -4153,6 +4153,13 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			pErrMessage = ((string)(result.GetParameterValue(4)));
 			return ((ISingleResult<GetAgentPointExp_V2Result>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.OP_GetLineGrpCompanyName")]
+		public ISingleResult<OP_GetLineGrpCompanyNameResult> OP_GetLineGrpCompanyName([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pLineGrp);
+			return ((ISingleResult<OP_GetLineGrpCompanyNameResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetForeignTourDtlResult
@@ -157966,6 +157973,374 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._wAmount_NonShare != value))
 				{
 					this._wAmount_NonShare = value;
+				}
+			}
+		}
+	}
+	
+	public partial class OP_GetLineGrpCompanyNameResult
+	{
+		
+		private int _RowID;
+		
+		private int _wCompNo;
+		
+		private string _wCageCodeIn;
+		
+		private string _wLineGrp;
+		
+		private string _wEffectYearMth;
+		
+		private string _wExpireYearMth;
+		
+		private string _wSettleExcludeLineGrp;
+		
+		private string _wSettleSetCopyTo;
+		
+		private System.Nullable<decimal> _wInstantComm;
+		
+		private System.Nullable<short> _wHaveCounter;
+		
+		private string _wCounterExcludeLineGrp;
+		
+		private string _wSwitchSiteTo;
+		
+		private string _wLineGrpCompCName;
+		
+		private string _wPlaceExcludeLineGrp;
+		
+		private string _wLineGrpCompEName;
+		
+		private char _wIsTelbSite;
+		
+		private string _wCompCName_IOU;
+		
+		private string _wCompCName_Agent;
+		
+		private char _wIsExternalLineGrp;
+		
+		private System.Nullable<char> _wShift;
+		
+		public OP_GetLineGrpCompanyNameResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="Int NOT NULL")]
+		public int RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
+		public int wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wCageCodeIn
+		{
+			get
+			{
+				return this._wCageCodeIn;
+			}
+			set
+			{
+				if ((this._wCageCodeIn != value))
+				{
+					this._wCageCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLineGrp", DbType="NVarChar(10)")]
+		public string wLineGrp
+		{
+			get
+			{
+				return this._wLineGrp;
+			}
+			set
+			{
+				if ((this._wLineGrp != value))
+				{
+					this._wLineGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEffectYearMth", DbType="VarChar(6)")]
+		public string wEffectYearMth
+		{
+			get
+			{
+				return this._wEffectYearMth;
+			}
+			set
+			{
+				if ((this._wEffectYearMth != value))
+				{
+					this._wEffectYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpireYearMth", DbType="VarChar(6)")]
+		public string wExpireYearMth
+		{
+			get
+			{
+				return this._wExpireYearMth;
+			}
+			set
+			{
+				if ((this._wExpireYearMth != value))
+				{
+					this._wExpireYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSettleExcludeLineGrp", DbType="NVarChar(40)")]
+		public string wSettleExcludeLineGrp
+		{
+			get
+			{
+				return this._wSettleExcludeLineGrp;
+			}
+			set
+			{
+				if ((this._wSettleExcludeLineGrp != value))
+				{
+					this._wSettleExcludeLineGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSettleSetCopyTo", DbType="VarChar(100)")]
+		public string wSettleSetCopyTo
+		{
+			get
+			{
+				return this._wSettleSetCopyTo;
+			}
+			set
+			{
+				if ((this._wSettleSetCopyTo != value))
+				{
+					this._wSettleSetCopyTo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInstantComm", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wInstantComm
+		{
+			get
+			{
+				return this._wInstantComm;
+			}
+			set
+			{
+				if ((this._wInstantComm != value))
+				{
+					this._wInstantComm = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHaveCounter", DbType="SmallInt")]
+		public System.Nullable<short> wHaveCounter
+		{
+			get
+			{
+				return this._wHaveCounter;
+			}
+			set
+			{
+				if ((this._wHaveCounter != value))
+				{
+					this._wHaveCounter = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCounterExcludeLineGrp", DbType="NVarChar(20)")]
+		public string wCounterExcludeLineGrp
+		{
+			get
+			{
+				return this._wCounterExcludeLineGrp;
+			}
+			set
+			{
+				if ((this._wCounterExcludeLineGrp != value))
+				{
+					this._wCounterExcludeLineGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSwitchSiteTo", DbType="VarChar(40)")]
+		public string wSwitchSiteTo
+		{
+			get
+			{
+				return this._wSwitchSiteTo;
+			}
+			set
+			{
+				if ((this._wSwitchSiteTo != value))
+				{
+					this._wSwitchSiteTo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLineGrpCompCName", DbType="NVarChar(40)")]
+		public string wLineGrpCompCName
+		{
+			get
+			{
+				return this._wLineGrpCompCName;
+			}
+			set
+			{
+				if ((this._wLineGrpCompCName != value))
+				{
+					this._wLineGrpCompCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPlaceExcludeLineGrp", DbType="NVarChar(20)")]
+		public string wPlaceExcludeLineGrp
+		{
+			get
+			{
+				return this._wPlaceExcludeLineGrp;
+			}
+			set
+			{
+				if ((this._wPlaceExcludeLineGrp != value))
+				{
+					this._wPlaceExcludeLineGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLineGrpCompEName", DbType="NVarChar(50)")]
+		public string wLineGrpCompEName
+		{
+			get
+			{
+				return this._wLineGrpCompEName;
+			}
+			set
+			{
+				if ((this._wLineGrpCompEName != value))
+				{
+					this._wLineGrpCompEName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsTelbSite", DbType="Char(1) NOT NULL")]
+		public char wIsTelbSite
+		{
+			get
+			{
+				return this._wIsTelbSite;
+			}
+			set
+			{
+				if ((this._wIsTelbSite != value))
+				{
+					this._wIsTelbSite = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName_IOU", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
+		public string wCompCName_IOU
+		{
+			get
+			{
+				return this._wCompCName_IOU;
+			}
+			set
+			{
+				if ((this._wCompCName_IOU != value))
+				{
+					this._wCompCName_IOU = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName_Agent", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
+		public string wCompCName_Agent
+		{
+			get
+			{
+				return this._wCompCName_Agent;
+			}
+			set
+			{
+				if ((this._wCompCName_Agent != value))
+				{
+					this._wCompCName_Agent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsExternalLineGrp", DbType="Char(1) NOT NULL")]
+		public char wIsExternalLineGrp
+		{
+			get
+			{
+				return this._wIsExternalLineGrp;
+			}
+			set
+			{
+				if ((this._wIsExternalLineGrp != value))
+				{
+					this._wIsExternalLineGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShift", DbType="Char(1)")]
+		public System.Nullable<char> wShift
+		{
+			get
+			{
+				return this._wShift;
+			}
+			set
+			{
+				if ((this._wShift != value))
+				{
+					this._wShift = value;
 				}
 			}
 		}

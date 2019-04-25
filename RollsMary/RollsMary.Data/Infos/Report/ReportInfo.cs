@@ -849,7 +849,7 @@ namespace RollsMary.Data.Infos {
         //GetRptBusinessRollingSum
         public List<GetRptBusinessRollingSumResult> GetRptBusinessRollingSum(string pAgentCodeIn, string pLocationGrp, string pCurrCode, string pCompanies, string pCages,
                                                                              int pMthAddition, string pYearMth, int pVIP, int pGolden, int pNormal, int pHolder,
-                                                                             int pRollingOperate, int pRollingForeign, string pMarketLevelType, string pRtnCur) {
+                                                                             int pRollingOperate, int pRollingForeign, string pMarketLevelType, string pRtnCur, string pAccountType) {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompanies.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCages.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
@@ -860,7 +860,7 @@ namespace RollsMary.Data.Infos {
 
                     _db.CommandTimeout = 20 * 60;
                     _return = _db.GetRptBusinessRollingSum(pAgentCodeIn, pLocationGrp, pCurrCode, _XMLCompNo, _XMLCageCodeIn, pMthAddition, pYearMth, pVIP, pGolden,
-                                                            pNormal, pHolder, pRollingOperate, pRollingForeign, pMarketLevelType, pRtnCur).ToList();
+                                                            pNormal, pHolder, pRollingOperate, pRollingForeign, pMarketLevelType, pRtnCur, pAccountType).ToList();
                     _db.CommandTimeout = _timeout;
                 }
                 return _return;
