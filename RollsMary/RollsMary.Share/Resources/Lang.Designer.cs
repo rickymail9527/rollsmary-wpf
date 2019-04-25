@@ -14416,6 +14416,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 沒有保險本金資料.
+        /// </summary>
+        public static string poker_missingInsCapital {
+            get {
+                return ResourceManager.GetString("poker_missingInsCapital", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 佣金率不可以超過2%.
         /// </summary>
         public static string poker_msgCommRateCanNotMoreThan2_ {

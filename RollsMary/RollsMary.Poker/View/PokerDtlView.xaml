@@ -525,20 +525,18 @@
                                         ItemsSource="{x:Static opt:PokerGameStageOptLst.Options}"
                                         SelectedValue="{Binding Path=PokerTranData.RecStage, Mode=TwoWay}"
                                         SelectedValuePath="Key">
-                                        <!--   <ComboBox.Style>
 
-                                            <Style BasedOn="{StaticResource NewStyle_Combobox}" TargetType="ComboBox">
+                                        <ComboBox.Style>
+
+                                            <Style BasedOn="{StaticResource {x:Type ComboBox}}" TargetType="ComboBox">
                                                 <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding PokerTranData_org.RecStage}" Value="FINISHED">
+                                                    <DataTrigger Binding="{Binding orgPokerTranData.RecStage}" Value="FINISHED">
                                                         <Setter Property="IsEnabled" Value="False" />
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
-                                        </ComboBox.Style>-->
+                                        </ComboBox.Style>
                                     </ComboBox>
-
-                                    <!--<TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding PokerTranData.RecStage, Mode=TwoWay, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PokerGameStageOptLst.Options}}" />
-                                    -->
                                 </StackPanel>
 
                                 <!--  備注  -->
@@ -592,8 +590,19 @@
                                 Margin="0,0,15,0"
                                 Command="{Binding Call_AddPokerPlayerCommand}"
                                 CommandParameter="{Binding}"
-                                Content="{x:Static lang:Lang.action_INSERT_type}"
-                                Style="{StaticResource ButtonStyle_Global}" />
+                                Content="{x:Static lang:Lang.action_INSERT_type}">
+                                <Button.Style>
+
+                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding orgPokerTranData.RecStage}" Value="FINISHED">
+                                                <Setter Property="IsEnabled" Value="False" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+
+                            </Button>
 
                         </StackPanel>
                     </DockPanel>
@@ -760,8 +769,19 @@
                                 Margin="0,0,15,0"
                                 Command="{Binding Call_PokerInsuranceSettlementCommand}"
                                 CommandParameter="{Binding}"
-                                Content="{x:Static lang:Lang.txtEditOrSettlement}"
-                                Style="{StaticResource ButtonStyle_Global}" />
+                                Content="{x:Static lang:Lang.txtEditOrSettlement}">
+
+                                <Button.Style>
+
+                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding orgPokerTranData.RecStage}" Value="FINISHED">
+                                                <Setter Property="IsEnabled" Value="False" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
 
                         </DockPanel>
                         <DockPanel DockPanel.Dock="Right">
@@ -771,8 +791,19 @@
                                 Margin="0,0,15,0"
                                 Command="{Binding Call_PokerInsuranceAddCapitalCommand}"
                                 CommandParameter="{Binding}"
-                                Content="{x:Static lang:Lang.txtInsuranceAddCapital}"
-                                Style="{StaticResource ButtonStyle_Global}" />
+                                Content="{x:Static lang:Lang.txtInsuranceAddCapital}">
+
+                                <Button.Style>
+
+                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding orgPokerTranData.RecStage}" Value="FINISHED">
+                                                <Setter Property="IsEnabled" Value="False" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
 
                         </DockPanel>
                         <StackPanel DockPanel.Dock="Top">

@@ -6638,6 +6638,9 @@ namespace RollsMary.Poker.PokerService {
         private string IOURefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> IsVoidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RecTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6645,6 +6648,9 @@ namespace RollsMary.Poker.PokerService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TranTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UUIDField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -6722,6 +6728,19 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> IsVoid {
+            get {
+                return this.IsVoidField;
+            }
+            set {
+                if ((this.IsVoidField.Equals(value) != true)) {
+                    this.IsVoidField = value;
+                    this.RaisePropertyChanged("IsVoid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string RecType {
             get {
                 return this.RecTypeField;
@@ -6756,6 +6775,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((object.ReferenceEquals(this.TranTypeField, value) != true)) {
                     this.TranTypeField = value;
                     this.RaisePropertyChanged("TranType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UUID {
+            get {
+                return this.UUIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UUIDField, value) != true)) {
+                    this.UUIDField = value;
+                    this.RaisePropertyChanged("UUID");
                 }
             }
         }

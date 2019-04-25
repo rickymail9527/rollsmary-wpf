@@ -30,7 +30,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
         #endregion
 
         #region properties
-        private GetPokerInsuranceTran_ByInsTranRIDResult __PokerInsuranceTranDtlResult;
+        private GetPokerInsuranceTran_ByInsTranRIDResult __PokerInsuranceTranDtlResult = new GetPokerInsuranceTran_ByInsTranRIDResult();
         public GetPokerInsuranceTran_ByInsTranRIDResult PokerInsuranceTranDtlResult { get { return __PokerInsuranceTranDtlResult; } set { Set(() => PokerInsuranceTranDtlResult, ref __PokerInsuranceTranDtlResult, value); } }
 
         private DataList<GenPokerInsuranceRatioResult> __PokerInsuranceRatioLst;
@@ -148,6 +148,12 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
             }
+            if (PokerInsuranceTranDtlResult.RowID == 0) {
+                ShowMessage(DialogType.Caution, Lang.poker_missingInsCapital);
+                return false;
+            }
+
+
             if (PokerInsuranceRatioLst.Count() > 0) {
                 decimal __TotalRatio = 0;
                 foreach (GenPokerInsuranceRatioResult item in PokerInsuranceRatioLst) {

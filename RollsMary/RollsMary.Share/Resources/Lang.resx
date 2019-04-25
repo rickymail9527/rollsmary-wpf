@@ -30863,4 +30863,7 @@
   <data name="poker_msgTotalInsRatioRateCanNotMoreThan100%" xml:space="preserve">
     <value>不可以超過100%</value>
   </data>
+  <data name="poker_missingInsCapital" xml:space="preserve">
+    <value>沒有保險本金資料</value>
+  </data>
 </root>

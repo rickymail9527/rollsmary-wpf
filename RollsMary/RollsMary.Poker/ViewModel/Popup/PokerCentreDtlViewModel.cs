@@ -55,13 +55,13 @@ namespace RollsMary.Poker.ViewModel.Popup {
         public override bool Before_SaveCommand() {
             decimal? checkAmt = 0;
             if (IsFoundIn) {
-                checkAmt = PokerTranCentreResponseECHIPResult?.Where(w => w.TranType == "CR").Sum(s => s.Amount.Value) - PokerTranCentreResponseECHIPResult?.Where(w => w.TranType == "CS").Sum(s => s.Amount.Value) + PokerTranCentreResponseAllResult?.Where(w => w.RecType == "EIOU" && w.TranType.EndsWith("O")).Sum(s => s.Amount.Value);
+                checkAmt = PokerTranCentreResponseECHIPResult?.Where(w => w.TranType == "CR" && w.IsVoid != 'Y').Sum(s => s.Amount.Value) - PokerTranCentreResponseECHIPResult?.Where(w => w.TranType == "CS" && w.IsVoid != 'Y').Sum(s => s.Amount.Value) + PokerTranCentreResponseAllResult?.Where(w => w.RecType == "EIOU" && w.TranType.EndsWith("O") && w.IsVoid != 'Y').Sum(s => s.Amount.Value);
                 if ((PokerTranCentreRequestResult.ReqChipBAmt + PokerTranCentreRequestResult.ReqIOUAmt) != (checkAmt ?? 0)) {
                     ShowMessage(DialogType.Warning, Lang.msgPokerFoundInAmtErr);
                     return false;
                 }
             } else {
-                checkAmt = PokerTranCentreResponseECHIPResult?.Where(w => w.TranType == "CS").Sum(s => s.Amount.Value) - PokerTranCentreResponseECHIPResult?.Where(w => w.TranType == "CR").Sum(s => s.Amount.Value) + PokerTranCentreResponseAllResult?.Where(w => w.RecType == "EIOU" && w.TranType.EndsWith("R")).Sum(s => s.Amount.Value);
+                checkAmt = PokerTranCentreResponseECHIPResult?.Where(w => w.TranType == "CS" && w.IsVoid != 'Y').Sum(s => s.Amount.Value) - PokerTranCentreResponseECHIPResult?.Where(w => w.TranType == "CR" && w.IsVoid != 'Y').Sum(s => s.Amount.Value) + PokerTranCentreResponseAllResult?.Where(w => w.RecType == "EIOU" && w.TranType.EndsWith("R") && w.IsVoid != 'Y').Sum(s => s.Amount.Value);
                 if ((PokerTranCentreRequestResult.Amount) != (checkAmt ?? 0)) {
                     ShowMessage(DialogType.Warning, Lang.msgPokerFoundOutAmtErr);
                     return false;
@@ -195,9 +195,23 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 return _ReturnGrid;
             }
         }
+
+        private ICommand _PopDetail;
+        public ICommand PopDetail {
+            get {
+                if (_PopDetail == null) {
+                    _PopDetail = new RelayCommand<object>((param) => OnPopDetail(param));
+                }
+                return _PopDetail;
+            }
+        }
         #endregion
 
         #region private function
+        private void OnPopDetail(object pRecord) {
+            CreatePopup_TransferAllTran(((GetPokerTranCentreResponse_ByRowIDResult)pRecord).UUID);
+        }
+
         private void OnAddMarker(object param) {
             ModelBase _param = new ModelBase() {
                 bFunctionCd = ViewModelCode.POKERCENTREDTL,
