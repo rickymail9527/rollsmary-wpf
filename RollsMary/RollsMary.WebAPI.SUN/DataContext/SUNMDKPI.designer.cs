@@ -82,6 +82,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrRid, pYearMth, pTryRun, pOutputType);
 			return ((ISingleResult<SetProcessMDKPICommResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNKPI_GetHistoricalMarkerSumbyAgentnYear")]
+		public ISingleResult<SUNKPI_GetHistoricalMarkerSumbyAgentnYearResult> SUNKPI_GetHistoricalMarkerSumbyAgentnYear([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4)")] string pYear)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrRid, pYear);
+			return ((ISingleResult<SUNKPI_GetHistoricalMarkerSumbyAgentnYearResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNKPI_GetMarkerListResult
@@ -448,6 +455,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 		private System.Nullable<decimal> _wLatestWinLoss;
 		
 		private string _wIsBossSpecial;
+		
+		private System.Nullable<decimal> _wDaysNoRoll;
 		
 		public SUNKPI_GetAgentInLostLstResult()
 		{
@@ -836,6 +845,22 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 				}
 			}
 		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDaysNoRoll", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wDaysNoRoll
+		{
+			get
+			{
+				return this._wDaysNoRoll;
+			}
+			set
+			{
+				if ((this._wDaysNoRoll != value))
+				{
+					this._wDaysNoRoll = value;
+				}
+			}
+		}
 	}
 	
 	public partial class SetProcessMDKPICommResult
@@ -1007,6 +1032,38 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 		
 		private string _wAccountType;
 		
+		private string _wStayArea;
+		
+		private string _wLanguage;
+		
+		private string _wFollowTeam;
+		
+		private string _wFollowMember;
+		
+		private System.Nullable<int> _wActivePeriodInDays;
+		
+		private string _wLatestCompCName;
+		
+		private System.Nullable<System.DateTime> _wLatestInDateTime;
+		
+		private string _wIsBossSpecial;
+		
+		private System.Nullable<decimal> _wCNYRollingAmt;
+		
+		private System.Nullable<decimal> _wNonCNYRollingAmt;
+		
+		private System.Nullable<decimal> _wCNYRollingRatio;
+		
+		private System.Nullable<char> _wIsCNYRolling;
+		
+		private System.Nullable<decimal> _wYTARollingAmt;
+		
+		private System.Nullable<decimal> _wNonYTARollingAmt;
+		
+		private System.Nullable<decimal> _wYTARollingRatio;
+		
+		private System.Nullable<char> _wIsYTARolling;
+		
 		private string _wDetailRemark;
 		
 		private System.Nullable<System.DateTime> _wCurDateTime;
@@ -1036,6 +1093,18 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 		private System.Nullable<decimal> _wCommM_Amt_Cur;
 		
 		private System.Nullable<decimal> _wCommM_Amt_Old;
+		
+		private System.Nullable<int> _wPreLost1Count;
+		
+		private System.Nullable<int> _wPreLost2Count;
+		
+		private System.Nullable<int> _wYTAAgentCnt;
+		
+		private System.Nullable<int> _wNonYTAAgentCnt;
+		
+		private System.Nullable<int> _wCNYAgentCnt;
+		
+		private System.Nullable<int> _wNonCNYAgentCnt;
 		
 		public SetProcessMDKPICommResult()
 		{
@@ -1409,7 +1478,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalSettleMRate", DbType="Decimal(12,6)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalSettleMRate", DbType="Decimal(22,6)")]
 		public System.Nullable<decimal> wTotalSettleMRate
 		{
 			get
@@ -1873,7 +1942,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wActiveCommRate", DbType="Decimal(22,4)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wActiveCommRate", DbType="Decimal(12,6)")]
 		public System.Nullable<decimal> wActiveCommRate
 		{
 			get
@@ -2369,6 +2438,262 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStayArea", DbType="NVarChar(460)")]
+		public string wStayArea
+		{
+			get
+			{
+				return this._wStayArea;
+			}
+			set
+			{
+				if ((this._wStayArea != value))
+				{
+					this._wStayArea = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLanguage", DbType="NVarChar(20)")]
+		public string wLanguage
+		{
+			get
+			{
+				return this._wLanguage;
+			}
+			set
+			{
+				if ((this._wLanguage != value))
+				{
+					this._wLanguage = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowTeam", DbType="NVarChar(40)")]
+		public string wFollowTeam
+		{
+			get
+			{
+				return this._wFollowTeam;
+			}
+			set
+			{
+				if ((this._wFollowTeam != value))
+				{
+					this._wFollowTeam = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowMember", DbType="NVarChar(30)")]
+		public string wFollowMember
+		{
+			get
+			{
+				return this._wFollowMember;
+			}
+			set
+			{
+				if ((this._wFollowMember != value))
+				{
+					this._wFollowMember = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wActivePeriodInDays", DbType="Int")]
+		public System.Nullable<int> wActivePeriodInDays
+		{
+			get
+			{
+				return this._wActivePeriodInDays;
+			}
+			set
+			{
+				if ((this._wActivePeriodInDays != value))
+				{
+					this._wActivePeriodInDays = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLatestCompCName", DbType="NVarChar(30)")]
+		public string wLatestCompCName
+		{
+			get
+			{
+				return this._wLatestCompCName;
+			}
+			set
+			{
+				if ((this._wLatestCompCName != value))
+				{
+					this._wLatestCompCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLatestInDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wLatestInDateTime
+		{
+			get
+			{
+				return this._wLatestInDateTime;
+			}
+			set
+			{
+				if ((this._wLatestInDateTime != value))
+				{
+					this._wLatestInDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsBossSpecial", DbType="VarChar(1)")]
+		public string wIsBossSpecial
+		{
+			get
+			{
+				return this._wIsBossSpecial;
+			}
+			set
+			{
+				if ((this._wIsBossSpecial != value))
+				{
+					this._wIsBossSpecial = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCNYRollingAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCNYRollingAmt
+		{
+			get
+			{
+				return this._wCNYRollingAmt;
+			}
+			set
+			{
+				if ((this._wCNYRollingAmt != value))
+				{
+					this._wCNYRollingAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNonCNYRollingAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wNonCNYRollingAmt
+		{
+			get
+			{
+				return this._wNonCNYRollingAmt;
+			}
+			set
+			{
+				if ((this._wNonCNYRollingAmt != value))
+				{
+					this._wNonCNYRollingAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCNYRollingRatio", DbType="Decimal(12,6)")]
+		public System.Nullable<decimal> wCNYRollingRatio
+		{
+			get
+			{
+				return this._wCNYRollingRatio;
+			}
+			set
+			{
+				if ((this._wCNYRollingRatio != value))
+				{
+					this._wCNYRollingRatio = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsCNYRolling", DbType="Char(1)")]
+		public System.Nullable<char> wIsCNYRolling
+		{
+			get
+			{
+				return this._wIsCNYRolling;
+			}
+			set
+			{
+				if ((this._wIsCNYRolling != value))
+				{
+					this._wIsCNYRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYTARollingAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wYTARollingAmt
+		{
+			get
+			{
+				return this._wYTARollingAmt;
+			}
+			set
+			{
+				if ((this._wYTARollingAmt != value))
+				{
+					this._wYTARollingAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNonYTARollingAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wNonYTARollingAmt
+		{
+			get
+			{
+				return this._wNonYTARollingAmt;
+			}
+			set
+			{
+				if ((this._wNonYTARollingAmt != value))
+				{
+					this._wNonYTARollingAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYTARollingRatio", DbType="Decimal(12,6)")]
+		public System.Nullable<decimal> wYTARollingRatio
+		{
+			get
+			{
+				return this._wYTARollingRatio;
+			}
+			set
+			{
+				if ((this._wYTARollingRatio != value))
+				{
+					this._wYTARollingRatio = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsYTARolling", DbType="Char(1)")]
+		public System.Nullable<char> wIsYTARolling
+		{
+			get
+			{
+				return this._wIsYTARolling;
+			}
+			set
+			{
+				if ((this._wIsYTARolling != value))
+				{
+					this._wIsYTARolling = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDetailRemark", DbType="NVarChar(100)")]
 		public string wDetailRemark
 		{
@@ -2605,6 +2930,236 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 				if ((this._wCommM_Amt_Old != value))
 				{
 					this._wCommM_Amt_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPreLost1Count", DbType="Int")]
+		public System.Nullable<int> wPreLost1Count
+		{
+			get
+			{
+				return this._wPreLost1Count;
+			}
+			set
+			{
+				if ((this._wPreLost1Count != value))
+				{
+					this._wPreLost1Count = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPreLost2Count", DbType="Int")]
+		public System.Nullable<int> wPreLost2Count
+		{
+			get
+			{
+				return this._wPreLost2Count;
+			}
+			set
+			{
+				if ((this._wPreLost2Count != value))
+				{
+					this._wPreLost2Count = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYTAAgentCnt", DbType="Int")]
+		public System.Nullable<int> wYTAAgentCnt
+		{
+			get
+			{
+				return this._wYTAAgentCnt;
+			}
+			set
+			{
+				if ((this._wYTAAgentCnt != value))
+				{
+					this._wYTAAgentCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNonYTAAgentCnt", DbType="Int")]
+		public System.Nullable<int> wNonYTAAgentCnt
+		{
+			get
+			{
+				return this._wNonYTAAgentCnt;
+			}
+			set
+			{
+				if ((this._wNonYTAAgentCnt != value))
+				{
+					this._wNonYTAAgentCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCNYAgentCnt", DbType="Int")]
+		public System.Nullable<int> wCNYAgentCnt
+		{
+			get
+			{
+				return this._wCNYAgentCnt;
+			}
+			set
+			{
+				if ((this._wCNYAgentCnt != value))
+				{
+					this._wCNYAgentCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNonCNYAgentCnt", DbType="Int")]
+		public System.Nullable<int> wNonCNYAgentCnt
+		{
+			get
+			{
+				return this._wNonCNYAgentCnt;
+			}
+			set
+			{
+				if ((this._wNonCNYAgentCnt != value))
+				{
+					this._wNonCNYAgentCnt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNKPI_GetHistoricalMarkerSumbyAgentnYearResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wAgentCName;
+		
+		private string _wAgentNickName;
+		
+		private System.Nullable<decimal> _wMarkerAmtHKD;
+		
+		private System.Nullable<decimal> _wOutStandingAmtHKD;
+		
+		private System.Nullable<decimal> _wOutStandingComm;
+		
+		public SUNKPI_GetHistoricalMarkerSumbyAgentnYearResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(50)")]
+		public string wAgentCName
+		{
+			get
+			{
+				return this._wAgentCName;
+			}
+			set
+			{
+				if ((this._wAgentCName != value))
+				{
+					this._wAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentNickName", DbType="NVarChar(40)")]
+		public string wAgentNickName
+		{
+			get
+			{
+				return this._wAgentNickName;
+			}
+			set
+			{
+				if ((this._wAgentNickName != value))
+				{
+					this._wAgentNickName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMarkerAmtHKD", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wMarkerAmtHKD
+		{
+			get
+			{
+				return this._wMarkerAmtHKD;
+			}
+			set
+			{
+				if ((this._wMarkerAmtHKD != value))
+				{
+					this._wMarkerAmtHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutStandingAmtHKD", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wOutStandingAmtHKD
+		{
+			get
+			{
+				return this._wOutStandingAmtHKD;
+			}
+			set
+			{
+				if ((this._wOutStandingAmtHKD != value))
+				{
+					this._wOutStandingAmtHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutStandingComm", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wOutStandingComm
+		{
+			get
+			{
+				return this._wOutStandingComm;
+			}
+			set
+			{
+				if ((this._wOutStandingComm != value))
+				{
+					this._wOutStandingComm = value;
 				}
 			}
 		}

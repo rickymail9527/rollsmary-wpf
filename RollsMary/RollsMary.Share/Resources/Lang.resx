@@ -29595,7 +29595,7 @@
     <value>確定更改提貨方式，將移除已提取的產品記錄</value>
   </data>
   <data name="txtCreditRollingRatioNonStd" xml:space="preserve">
-    <value>轉碼不達標</value>
+    <value>轉碼倍數不達標</value>
   </data>
   <data name="txtDestination" xml:space="preserve">
     <value>最終目的地</value>
@@ -30654,16 +30654,16 @@
     <value>好E投人客數</value>
   </data>
   <data name="txtAgentLossing" xml:space="preserve">
-    <value>準流失</value>
+    <value>30日內無入場</value>
   </data>
   <data name="txtAgentLost" xml:space="preserve">
-    <value>90日流失</value>
+    <value>90日以上流失</value>
   </data>
   <data name="txtCheckInThisMonth" xml:space="preserve">
     <value>本月有入場</value>
   </data>
   <data name="txtCreditRollingRatioStd" xml:space="preserve">
-    <value>轉碼已達標</value>
+    <value>轉碼倍數已達標</value>
   </data>
   <data name="txtNoCheckInThisMonth" xml:space="preserve">
     <value>本月無入場</value>
@@ -31201,5 +31201,20 @@
   </data>
   <data name="typeCefPitSupport_Core" xml:space="preserve">
     <value>Pit Support管理</value>
+  </data>
+  <data name="txtCreditRollingRatioStdNonStd" xml:space="preserve">
+    <value>轉碼倍數已達標 / 轉碼倍數不達標</value>
+  </data>
+  <data name="txt30To59DaysLoss" xml:space="preserve">
+    <value>30 - 59日流失</value>
+  </data>
+  <data name="txt60To89DaysLoss" xml:space="preserve">
+    <value>60 - 89日流失</value>
+  </data>
+  <data name="txtNonCNY" xml:space="preserve">
+    <value>其他(非人民幣)</value>
+  </data>
+  <data name="txtNonYTA" xml:space="preserve">
+    <value>其他(非營運)</value>
   </data>
 </root>

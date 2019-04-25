@@ -291,7 +291,7 @@ namespace RollsMary.Agent.ViewModel {
             ShowECommunicationCommand = new RelayCommand(OnShowECommunicationCommand);
             ShowAgentFollowHistoryCommand = new RelayCommand(OnShowAgentFollowHistoryCommand);
             AddNewVIPPersonCommand = new RelayCommand(OnAddNewVIPPerson);
-			AddRollingCentreCommand = new RelayCommand(OnAddRollingCentreCommand);
+            AddRollingCentreCommand = new RelayCommand(OnAddRollingCentreCommand);
 
             ShowIOURejectLogCommand = new RelayCommand(OnShowIOURejectLogCommand);
             Check_HeaderVis();
@@ -4763,8 +4763,8 @@ namespace RollsMary.Agent.ViewModel {
             var _param = new ModelBase() { bActionType = ActionType.INSERT, bAgentCodeIn = this.AgentCodeIn };
             CreatePopup("RollsMary.VIP.dll", "RollsMary.VIP.View.PersonDtlView", "", _param, true, _param.bActionType);
         }
-		
-		private void OnAddRollingCentreCommand() {
+
+        private void OnAddRollingCentreCommand() {
             CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = FunctionCd, bAgentCodeIn = AgentSummaryData.wAgentCodeIn, bRowID = 0 }, ActionType.INSERT);
         }
         #endregion private functions
@@ -5410,7 +5410,7 @@ namespace RollsMary.Agent.ViewModel {
             //PopCustWinLossChange
             GridViewColumn _Col_PopAgentCode_Old = new GridViewColumn { Header = Lang.mAgent, DisplayMemberBinding = new Binding("wAgentCode_Old") };
             GridViewColumn _Col_PopCName = new GridViewColumn { Header = Lang.txtCustName, DisplayMemberBinding = new Binding("wCName") };
-            GridViewColumn _Col_PopWinLossChange = new GridViewColumn { Header = Lang.global_txtShowAgentSummaryWinLoss, DisplayMemberBinding = new Binding("wWinLossChange") };
+            GridViewColumn _Col_PopWinLossChange = new GridViewColumn { Header = Lang.global_txtShowAgentSummaryWinLoss, DisplayMemberBinding = new Binding("wWinLossAmt") };
             GridViewColumn _Col_PopUpdDt = new GridViewColumn { Header = Lang.txtLastUpdDateTimeTitle, DisplayMemberBinding = new Binding("wUpdDt") };
             GridViewColumn _Col_PopUpdByCName = new GridViewColumn { Header = Lang.global_txtActionCode, DisplayMemberBinding = new Binding("wUpdByCName") };
 
