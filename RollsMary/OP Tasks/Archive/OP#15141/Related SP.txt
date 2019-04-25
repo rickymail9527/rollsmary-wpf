@@ -1,0 +1,6 @@
+[spq].[GetMDContactNotesLst]
+[spq].[GetMDContactNotesByRollTranNo]
+[spa].[SetMDContactNotes]
+[spa].[SetProcessMDContactNotes]
+[apiSet].[SUNMD_SetProcessMDContactNotes]
+[arch].[vwMDContactNotes]

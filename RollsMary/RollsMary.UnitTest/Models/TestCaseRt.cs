@@ -1,0 +1,22 @@
+﻿
+using System.Collections.Generic;
+
+namespace RollsMary.UnitTest.Models {   
+    public class TestCaseRt {
+        public long pRowID { get; set; }
+        public int pCompNo { get; set; }
+        public string pName { get; set; }
+        public string[] pParam { get; set; }
+        public string pAgentTypeAP { get; set; }
+        public string pAgentCode { get; set; }
+        public string pAgentCodeIn { get; set; }
+        public string pSMSTemplateType { get; set; }
+        public int pRecipientType { get; set; }
+        public string pLang { get; set; }
+        public int pSectionNo { get; set; }
+        public bool pIsUpdateRatio { get; set; }
+        public List<long> pDelCompRIDLst { get; set; }
+        public bool pIsSMSResend { get; set; }
+        public string pXMLFilterStr { get; set; }
+    }
+}
