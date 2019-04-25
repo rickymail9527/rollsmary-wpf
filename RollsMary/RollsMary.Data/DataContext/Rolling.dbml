@@ -2969,19 +2969,6 @@
       <Column Name="wResult" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spa.SetRollingV2" Method="SetRollingV2">
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pBatchGuid" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pRollTranXml" Type="System.Xml.Linq.XElement" DbType="Xml" Direction="InOut" />
-    <Parameter Name="pRollTranDtlXml" Type="System.Xml.Linq.XElement" DbType="Xml" Direction="InOut" />
-    <Parameter Name="pPitTranXml" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SetRollingV2Result">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRollTranDtlByTranNo_CheckOut" Method="GetRollTranDtlByTranNo_CheckOut">
     <Parameter Name="pTranNo" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetRollTranDtlByTranNo_CheckOutResult">
@@ -3093,6 +3080,20 @@
       <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
       <Column Name="wGUID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetRollingV2" Method="SetRollingV2">
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pBatchGuid" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pRollTranXml" Type="System.Xml.Linq.XElement" DbType="Xml" Direction="InOut" />
+    <Parameter Name="pRollTranDtlXml" Type="System.Xml.Linq.XElement" DbType="Xml" Direction="InOut" />
+    <Parameter Name="pPitTranXml" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pOpListXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetRollingV2Result">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

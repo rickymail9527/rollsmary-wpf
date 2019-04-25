@@ -9,7 +9,6 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Web;
@@ -755,9 +754,9 @@ namespace RollsMary.Data.Infos.Rolling {
 
 
         public List<SetRollingV2Result> SetRollingV2(SetRollingBatchRt pRt, ref int? pErrCode, ref string pMsg) {
-            //string _queryStr = string.Empty;
-            //string _msg = "";
-            //List<OPReTryModel> _opList = new List<OPReTryModel>();
+            string _queryStr = string.Empty;
+            string _msg = "";
+            List<OPReTryModel> _opList = new List<OPReTryModel>();
 
             List<SetRollingV2Result> _rtnList = null;
             try {
@@ -773,31 +772,30 @@ namespace RollsMary.Data.Infos.Rolling {
                         pMsg = Lang.txtMissingNationErrMsg;
                     } else {
                         _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                        List<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult> list = new List<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult>();
 
+                        if (pRt.pRollingModel.RollingDtl.Where(q => string.IsNullOrEmpty(q.wRefNoOperate) == false).Count() > 0) {
+                            foreach (var item in pRt.pRollingModel.RollingDtl.Where(q => string.IsNullOrEmpty(q.wRefNoOperate) == false)) {
+                                try {
+                                    _msg = "";
+                                    list = OPDB_GetValue_eRollTranRecordInsertXML(new WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLRt() {
+                                        pTranNo = item.wTranNo,
+                                        pRefNoOperate = item.wRefNoOperate
+                                    }, ref _queryStr, ref _msg);
 
-                        //if (pRt.pRollingModel.RollingDtl.Where(q => string.IsNullOrEmpty(q.wRefNoOperate) == false).Count() > 0) {
-                        //    foreach (var item in pRt.pRollingModel.RollingDtl.Where(q => string.IsNullOrEmpty(q.wRefNoOperate) == false)) {
-                        //        List<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult> list = new List<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult>();
-                        //        try {
-                        //            _msg = "";
-                        //            list = OPDB_GetValue_eRollTranRecordInsertXML(new WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLRt() {
-                        //                pTranNo = item.wTranNo,
-                        //                pRefNoOperate = item.wRefNoOperate
-                        //            }, ref _queryStr, ref _msg);
-
-                        //            if (list.Count() == 0) {
-                        //                pMsg = "營運單不正確";
-                        //                throw new Exception(pMsg);
-                        //            }
-                        //            //else {
-                        //            //    _opList.Add(new OPReTryModel() { wTranNo = item.wTranNo, pRollTranDtlRID = item.wTranRowID, wOperateRefNo = item.wRefNoOperate, wOperateRefRid = list.FirstOrDefault().RowID });
-                        //            //}
-                        //        } catch {
-                        //            pMsg = "營運單不正確";
-                        //            throw new Exception(pMsg);
-                        //        }
-                        //    }
-                        //}
+                                    if (list.Count() == 0) {
+                                        pMsg = "營運單不正確";
+                                        throw new Exception(pMsg);
+                                    }
+                                    //else {
+                                    //    _opList.Add(new OPReTryModel() { wTranNo = item.wTranNo, pRollTranDtlRID = item.wTranRowID, wOperateRefNo = item.wRefNoOperate, wOperateRefRid = list.FirstOrDefault().RowID });
+                                    //}
+                                } catch {
+                                    pMsg = "營運單不正確";
+                                    throw new Exception(pMsg);
+                                }
+                            }
+                        }
 
                         List<RollingHeaderModel> _rollHdrLst = new List<RollingHeaderModel>();
                         List<RollingDetailModel> _rollDtlLst = new List<RollingDetailModel>();
@@ -810,13 +808,15 @@ namespace RollsMary.Data.Infos.Rolling {
                         XElement pHeaderXML = null;
                         XElement pDetailXML = null;
                         XElement pPitRequest = null;
+                        XElement pOpListXML = null;
 
                         string _pHdrXMLStr = Transform.ToXML<RollingHeaderModel>(_rollHdrLst).InnerXml;
                         string _pDtlXMLStr = Transform.ToXML<RollingDetailModel>(_rollDtlLst).InnerXml;
-
+                        string _pOPXMLStr = Transform.ToXML<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult>(list).InnerXml;
 
                         pHeaderXML = XElement.Parse(_pHdrXMLStr);
                         pDetailXML = XElement.Parse(_pDtlXMLStr);
+                        pOpListXML = XElement.Parse(_pOPXMLStr);
 
                         if (_pitRequest != null) {
                             string _pPitXMLStr = Transform.ToXML<PitRequestModel>(_pitRequest).InnerXml;
@@ -824,50 +824,7 @@ namespace RollsMary.Data.Infos.Rolling {
                         }
 
 
-                        _rtnList = _dc.SetRollingV2(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pBatchGuid, ref pHeaderXML, ref pDetailXML, pPitRequest, ref pErrCode, ref pMsg).ToList();
-
-
-                        //if (pRt.pRollingModel.RollingDtl.Where(q => string.IsNullOrEmpty(q.wRefNoOperate) == false).Count() > 0) {
-
-                        //    var xml = XDocument.Parse(pDetailXML.ToString());
-
-
-                        //    foreach (var item in xml.Descendants("Record")) {
-
-                        //        OPReTryModel _op = new OPReTryModel();
-
-                        //        foreach (var items in item.Attributes()) {
-                        //            try {
-                        //                switch (items.Name.LocalName.ToString()) {
-                        //                    case "RowID":
-                        //                        _op.wRollTranDtlRID = Convert.ToInt64(items.Value);
-                        //                        break;
-                        //                    case "wRefNoOperate":
-                        //                        _op.wOperateRefNo = items.Value;
-                        //                        break;
-                        //                    case "wTranNo":
-                        //                        _op.wTranNo = items.Value;
-                        //                        break;
-                        //                    default:
-                        //                        break;
-                        //                }
-
-                        //            } catch (Exception ex) {
-
-                        //            }
-                        //        }
-                        //        _opList.Add(_op);
-                        //    }
-
-                        //    int? _ApiErroCode = 0;
-                        //    string _ApiErroMsg = "";
-
-                        //    foreach (var item in _opList) {
-                        //        CallApi_BindingOperateRefNo("SetRollingV2", item.wTranNo, item.wRollTranDtlRID, item.wOperateRefNo,
-                        //           pRt.pCompNo, pRt.pRollingModel.RollingHdr.FirstOrDefault().wUpdBy, ref _ApiErroCode, ref _ApiErroMsg); 
-                        //    }
-                        //}
-
+                        _rtnList = _dc.SetRollingV2(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pBatchGuid, ref pHeaderXML, ref pDetailXML, pPitRequest, pOpListXML, ref pErrCode, ref pMsg).ToList();
 
                         if (pMsg == "") {
                             string _action = pRt.pNationModel.wActionType ?? "";
@@ -2101,7 +2058,7 @@ namespace RollsMary.Data.Infos.Rolling {
 
             }
         }
-        
+
         private void CallApi_SetRollingTranDtl(SetRollingTranDtlRt pRt, int? pNewTran, long? pRollTranDtlRID, string wQueryStr) {
             if (pRt.pData != null && pRt.pData.Count > 0) {
                 int? __errorCode = 0;
@@ -2885,10 +2842,10 @@ namespace RollsMary.Data.Infos.Rolling {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
-                    
-                    _rtnList = _dc.SetRollingCentreResume(pRt.bMainCompNo, pRt.bMainCageCodeIn,  pRt.bMainCounter
-                        ,pRt.pCompNo,pRt.pCageCodeIn, pRt.pCounter 
-                        ,pRt.pBatchGuid,pRt.pTranNo, pRt.pUpdBy, "", ref pGUID, ref pErrCode, ref pMsg).ToList();
+
+                    _rtnList = _dc.SetRollingCentreResume(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter
+                        , pRt.pCompNo, pRt.pCageCodeIn, pRt.pCounter
+                        , pRt.pBatchGuid, pRt.pTranNo, pRt.pUpdBy, "", ref pGUID, ref pErrCode, ref pMsg).ToList();
                 }
 
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
