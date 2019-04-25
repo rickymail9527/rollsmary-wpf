@@ -420,7 +420,7 @@ namespace RollsMary.Marketing.ViewModel {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             GetEAgentMDLstResult _model = (GetEAgentMDLstResult)pParam.bData;
             SearchStr = "";
-            CreatePage(typeof(MDAgentInfoDtlView).Module.Name, typeof(MDAgentInfoDtlView).FullName, ViewModelCode.MDAGENTINFODTL, new ModelBase() { bRowID = _model.RowID, bData = _model, bActionType = ActionType.UPDATE, bUpdBy = base.UpdateUserRid ?? 0 }, ActionType.EDIT);
+            CreatePage(typeof(MDAgentInfoDtlView).Module.Name, typeof(MDAgentInfoDtlView).FullName, ViewModelCode.MDAGENTINFODTL, new ModelBase() { bRowID = _model.RowID, bData = _model, bActionType = ActionType.UPDATE }, ActionType.EDIT);
         }
 
         private async void LogUserEnquiry() {

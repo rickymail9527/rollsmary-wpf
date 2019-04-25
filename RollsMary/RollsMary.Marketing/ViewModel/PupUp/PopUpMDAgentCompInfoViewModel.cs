@@ -162,8 +162,8 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                         wBusinessCategory = "",
                         wDialCode = "",
                         wTel = "",
-                        wUpdBy = 0,
-                        wUpdDt = DateTime.Now,
+                        //wUpdBy = null,
+                        //wUpdDt = null,
                         wCountryCode = "",
                         wStatus = 'A'
                     };
@@ -308,8 +308,8 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                         UcNationCompVM.LoadNationData(GetEAgentMDCompInfoRst.wNationality ?? "", GetEAgentMDCompInfoRst.wProvinceCode ?? "", GetEAgentMDCompInfoRst.wCityCode ?? "", GetEAgentMDCompInfoRst.wCountyCode ?? "");
                         GetEAgentMDCompInfoRst.wDialCode = _model.wDialCode;
                         GetEAgentMDCompInfoRst.wTel = _model.wTel;
-                        GetEAgentMDCompInfoRst.wUpdBy = ParamIn.bUpdBy;
-                        GetEAgentMDCompInfoRst.wUpdDt = DateTime.Now;
+                        //GetEAgentMDCompInfoRst.wUpdBy = null;
+                        //GetEAgentMDCompInfoRst.wUpdDt = null;
                         GetEAgentMDCompInfoRst.wCountryCode = _model.wCountryCode;
                         GetEAgentMDCompInfoRst.wStatus = _model.wStatus;
 
@@ -350,8 +350,8 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                             wBusinessCategory = "",
                             wDialCode = "",
                             wTel = "",
-                            wUpdBy = ParamIn.bUpdBy,
-                            wUpdDt = DateTime.Now,
+                            //wUpdBy = null,
+                            //wUpdDt = null,
                             wCountryCode = "",
                             wStatus = 'A'
                         };
@@ -426,8 +426,8 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                         wBusinessCategory = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wBusinessCategory) ? GetEAgentMDCompInfoRst.wBusinessCategory : "",
                         wDialCode = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wDialCode) ? GetEAgentMDCompInfoRst.wDialCode : "",
                         wTel = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wTel) ? GetEAgentMDCompInfoRst.wTel : "",
-                        wUpdBy = ParamIn.bUpdBy,
-                        wUpdDt = DateTime.Now,
+                        //wUpdBy = ParamIn.bUpdBy,
+                        //wUpdDt = DateTime.Now,
                         wCountryCode = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wCountryCode) ? GetEAgentMDCompInfoRst.wCountryCode : "",
                         wStatus = 'A'
                     };

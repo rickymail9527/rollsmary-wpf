@@ -38,6 +38,5 @@ namespace RollsMary.Share.Models {
 
         public string bCageCodeIn { get; set; }
 
-        public long bUpdBy { get; set; }
     }
 }

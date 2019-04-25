@@ -1,4 +1,5 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using DevExpress.Mvvm.Native;
+using GalaSoft.MvvmLight.Command;
 using Microsoft.Win32;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.UserControls;
@@ -3559,6 +3560,8 @@ namespace RollsMary.Marketing.ViewModel {
                 DataList<GetEAgentMDCompInfoResult> _AllAgentMDCompInfoRst = new DataList<GetEAgentMDCompInfoResult>();
                 _AllAgentMDCompInfoRst.AddRange(GetEAgentMDCompInfoRst.Where(x => x.RecordState != "N"));
                 _AllAgentMDCompInfoRst.AddRange(DeleteEAgentMDCompInfoLst);
+                _AllAgentMDCompInfoRst.ForEach(s => s.wUpdBy = UpdateUserRid ?? 0);
+                _AllAgentMDCompInfoRst.ForEach(s => s.wUpdDt = DateTime.UtcNow.AddHours(8));
                 _MDInfoLst.Add(GetEAgentMDInfoRst);
                 //_CompLst.Add(GetEAgentMDCompInfoRst);
 
@@ -3847,8 +3850,8 @@ namespace RollsMary.Marketing.ViewModel {
                             _oldData.wBusinessCategory = !string.IsNullOrEmpty(_data.wBusinessCategory) ? _data.wBusinessCategory : "";
                             _oldData.wDialCode = !string.IsNullOrEmpty(_data.wDialCode) ? _data.wDialCode : "";
                             _oldData.wTel = !string.IsNullOrEmpty(_data.wTel) ? _data.wTel : "";
-                            _oldData.wUpdBy = _data.wUpdBy ?? 0;
-                            _oldData.wUpdDt = _data.wUpdDt ?? DateTime.Now;
+                            //_oldData.wUpdBy = _data.wUpdBy ?? 0;
+                            //_oldData.wUpdDt = _data.wUpdDt ?? DateTime.Now;
                         }
                         RaisePropertyChanged("GetEAgentMDCompInfoRst");
                     }
@@ -3924,8 +3927,7 @@ namespace RollsMary.Marketing.ViewModel {
                 // bData = new List<GetEAgentMDCompInfoResult>(GetEAgentMDCompInfoRst.ToList()),
                 bRowID = ParamIn.bRowID,
                 bActionType = ActionType.INSERT,
-                bFunctionCd = ViewModelCode.POPUPMDAGENTCOMPINFO,
-                bUpdBy = ParamIn.bUpdBy
+                bFunctionCd = ViewModelCode.POPUPMDAGENTCOMPINFO
             };
 
 
@@ -3940,8 +3942,7 @@ namespace RollsMary.Marketing.ViewModel {
                 bData = _model,
                 bRowID = _model.RowID,
                 bActionType = ActionType.UPDATE,
-                bFunctionCd = ViewModelCode.POPUPMDAGENTCOMPINFO,
-                bUpdBy = ParamIn.bUpdBy
+                bFunctionCd = ViewModelCode.POPUPMDAGENTCOMPINFO
             };
             CreatePopup(typeof(PopUpMDAgentCompInfoView), ViewModelCode.POPUPMDAGENTCOMPINFO, _param, false);
         }
