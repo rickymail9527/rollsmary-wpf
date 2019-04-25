@@ -317,7 +317,7 @@ namespace RollsMary.Master.ViewModel {
                         __inputDataListOriginal = new DataList<GetTeamTelByRidResult>(_rp.wLst.Where(w => !string.IsNullOrWhiteSpace(w.Tel)).ToList());
                         foreach (GetTeamTelByRidResult UsrTel_Display in UcTelInputVM.InputDataList.Where(m => !string.IsNullOrWhiteSpace(m.Tel))) {
                             if (UsrTel_Display.RowID == 0) {
-                                tmpData.Add(new GetTeamTelByRidResult() { RowID = 0, FlowType = "MANAGE", UserLineGrp = "", DialCode = "", Tel = UsrTel_Display.Tel, SMSGrp = "SMS_GRP_SUNPEOPLE_MD_TRIP", Seq = 0, SunBinding = 'N', RefTable = "wTeam", RefRID = Team.RowID, RecipientType = 5, IsHoldable = 'N', RecordState = "I" });
+                                tmpData.Add(new GetTeamTelByRidResult() { RowID = 0, FlowType = "FOLLOW", UserLineGrp = "", DialCode = "", Tel = UsrTel_Display.Tel, SMSGrp = "", Seq = 0, SunBinding = 'N', RefTable = "mTeam", RefRID = Team.RowID, RecipientType = 5, IsHoldable = 'N', RecordState = "I" });
                             } else {
                                 if (UsrTel_Display.Tel != InputDataListOriginal.Where(m => m.RowID == UsrTel_Display.RowID).FirstOrDefault().Tel) {
                                     tmpData.Add(new GetTeamTelByRidResult() {

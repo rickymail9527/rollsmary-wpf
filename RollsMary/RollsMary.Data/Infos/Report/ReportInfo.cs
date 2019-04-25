@@ -2283,11 +2283,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetExtraCommissionByIOUReportResult> GetExtraCommissionByIOUReport(string pLocationGrp, int? pCompNo, string pAgentCodeIn, string pYearMth, string pRefNo, DateTime? pSettleDate, string pLineGrp) {
+        public List<GetExtraCommissionByIOUReportResult> GetExtraCommissionByIOUReport(string pLocationGrp, int? pCompNo, string pAgentCodeIn, string pYearMth, string pRefNo, DateTime? pSettleDate, string pLineGrp, string pIncludeInactiveAccount) {
             try {
                 List<GetExtraCommissionByIOUReportResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetExtraCommissionByIOUReport(pLocationGrp, pCompNo, pAgentCodeIn, pYearMth, pRefNo, pSettleDate, pLineGrp).ToList();
+                    _return = _db.GetExtraCommissionByIOUReport(pLocationGrp, pCompNo, pAgentCodeIn, pYearMth, pRefNo, pSettleDate, pLineGrp, pIncludeInactiveAccount).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
