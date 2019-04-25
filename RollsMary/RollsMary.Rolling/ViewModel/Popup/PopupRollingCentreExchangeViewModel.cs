@@ -61,6 +61,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
 
             switch (wExchangeType) {
+                case "R_CHECKOUT":
                 case "CHECKOUT":
                     LoadICR(((RollingTranModel)ParamIn).wBatchGuid);
                     Load_IOUOutstandingByAgent(wAgentCodeIn, ((RollingTranModel)ParamIn).bCompNo, LoginInfo.wCompLocationGrp, wCurrCode, ((RollingTranModel)ParamIn).wUsedIOU);
@@ -432,17 +433,17 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         }
 
         public bool VisTableCheckOut {
-            get { return wExchangeType == "CHECKOUT"; }
+            get { return new string[] { "R_CHECKOUT", "CHECKOUT" }.Contains(wExchangeType); }
             set { }
         }
 
         public bool VisIOU {
-            get { return new string[] { "CHECKOUT", "RTNIOU" }.Contains(wExchangeType); }
+            get { return new string[] { "R_CHECKOUT", "CHECKOUT", "RTNIOU" }.Contains(wExchangeType); }
             set { }
         }
 
         public bool VisIOU_old {
-            get { return new string[] { "CHECKOUT" }.Contains(wExchangeType); }
+            get { return new string[] { "R_CHECKOUT", "CHECKOUT" }.Contains(wExchangeType); }
             set { }
         }
 
@@ -452,7 +453,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         }
 
         public bool VisExchangeBackCurr {
-            get { return new string[] { "CHECKOUT", "RTNCHIP" }.Contains(wExchangeType); }
+            get { return new string[] { "R_CHECKOUT", "CHECKOUT", "RTNCHIP" }.Contains(wExchangeType); }
             set { }
         }
 
@@ -855,6 +856,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         private string GetRtnType() {
 
             switch (wExchangeType) {
+                case "R_CHECKOUT":
+                    return IsExchangeBackCurrCode ? "RTN_R_ALL" : "RTN_R_LOCATION";
                 case "CHECKOUT":
                     return IsExchangeBackCurrCode ? "RTN_ALL" : "RTN_LOCATION";
                 case "RTNIOU":
@@ -869,6 +872,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         private decimal GetTableCheckOutAmt() {
             switch (wExchangeType) {
+                case "R_CHECKOUT":
                 case "CHECKOUT":
                     return wTableCheckOutAmt ?? 0;
                 case "RTNIOU":

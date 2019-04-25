@@ -362,6 +362,8 @@ namespace CRM.Booking.Service {
         GetAgentPortraitForDeptRoomRp GetAgentPortraitForDeptRoom(GetAgentPortraitForDeptRoomRt pRt);
 
         SetSMSDeptResponseRoomRp SetSMSDeptResponseRoom(SetSMSDeptResponseRoomRt pRt);
+
+        GetDeptRoomActionLogByDeptRespRoomRidRp GetDeptRoomActionLogByDeptRespRoomRid(GetDeptRoomActionLogByDeptRespRoomRidRt pRt);
         #endregion
 
         #region Cash Transfer

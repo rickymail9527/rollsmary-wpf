@@ -854,6 +854,10 @@ namespace CRM.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetSMSDeptResponseRoom")]
         SetSMSDeptResponseRoomRp SetSMSDeptResponseRoom(SetSMSDeptResponseRoomRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRoomActionLogByDeptRespRoomRid")]
+        GetDeptRoomActionLogByDeptRespRoomRidRp GetDeptRoomActionLogByDeptRespRoomRid(GetDeptRoomActionLogByDeptRespRoomRidRt pRt);
         #endregion
 
         #region Cash Transfer

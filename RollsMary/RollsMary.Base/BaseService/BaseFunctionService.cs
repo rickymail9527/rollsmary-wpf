@@ -659,7 +659,10 @@ namespace RollsMary.Base.ViewModel {
             } else {
                 return;
             }
-            for (int i = 1; i < rowIdList.Count(); i++) {
+
+            decimal _CashChip = 0;
+
+            for (int i = 0; i < rowIdList.Count(); i++) {
                 GetChipTran_Base_ByRowIDResultRp _p = await _repository.GetChipTran_Base_ByRowID(rowIdList[i]);
                 GetChipTran_Base_ByRowIDResult _tempObjData = null;
                 if (_p.msg == "OK" && _p.wResult != null) {
@@ -667,9 +670,9 @@ namespace RollsMary.Base.ViewModel {
                     //合併
 
                     if (_tempObjData.wTranType == "CR") {
-                        _printObjData.wCashChip -= _tempObjData.wCashChip;
+                        _CashChip -= _tempObjData.wCashChip;
                     } else {
-                        _printObjData.wCashChip += _tempObjData.wCashChip;
+                        _CashChip += _tempObjData.wCashChip;
                     }
                     
 
@@ -682,8 +685,15 @@ namespace RollsMary.Base.ViewModel {
                 }
             }
 
-            if (_printObjData.wCashChip > 0) {
+            if (_CashChip != 0) {
 
+                if (_CashChip < 0) {
+                    _printObjData.wTxtWithdraw = Lang.ChipTranTranTypeCR;
+                } else {
+                    _printObjData.wTxtWithdraw = "";
+                }
+                _printObjData.wCashChip = Math.Abs(_CashChip);
+                
                 printObj = new PrintMessageBase() {
                     RowID = -1,
                     wCompGroupID = LoginInfo.wCompGroupID,
@@ -765,7 +775,7 @@ namespace RollsMary.Base.ViewModel {
 
         }
 
-        protected async void BasePrint(string pGuid) {
+        protected async void BasePrint(string pGuid, bool pClose = true) {
             try {
 
                 GetTransferAllTran_PrintRp _p = await _repository.GetTransferAllTran_PrintAsync(new GetByGUIDRt() { pGuid = pGuid });
@@ -826,7 +836,9 @@ namespace RollsMary.Base.ViewModel {
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, _ex.Message);
             } finally {
-                Run_CloseCommand(true);
+                if (pClose) {
+                    Run_CloseCommand(true);
+                }                
             }
 
         }

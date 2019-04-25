@@ -103,5 +103,7 @@ namespace RollsMary.Share.Models.SMS {
         public string pFlowCd { get; set; }
 
         public decimal pRollingCentreCashAmt { get; set; }
+
+        public string pCageCodeIn { get; set; }
     }
 }

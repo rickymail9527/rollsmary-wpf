@@ -279,6 +279,15 @@ namespace RollsMary.Rolling.Model {
             }
         }
 
+        private bool _wHasPrint = false;
+        public bool wHasPrint {
+            get { return _wHasPrint; }
+            set {
+                _wHasPrint = value;
+                OnPropertyChanged("wHasPrint");
+            }
+        }
+
 
         public event PropertyChangedEventHandler PropertyChanged;
 

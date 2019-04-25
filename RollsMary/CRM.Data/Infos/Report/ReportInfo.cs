@@ -291,6 +291,16 @@ namespace CRM.Data.Infos.Report {
             return result.Item2;
         }
 
+        public byte[] GetCorpEventReport(string @pXMLFilter, string @pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel("CORPEVENT", @params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
         /// <summary>
         /// try to export to excel
         /// </summary>
@@ -345,6 +355,9 @@ namespace CRM.Data.Infos.Report {
                 case "DEPTREQROOM":
                     report = new DeptRequestRoomReport(@params);
                     break;
+                case "DEPTREQUESTROOMSUMMARYRPT":
+                    report = new DeptRequestRoomSummaryReport(@params);
+                    break;
                 case "PURCHASE":
                     report = new PurchaseReport(@params);
                     break;
@@ -372,8 +385,8 @@ namespace CRM.Data.Infos.Report {
                 case "POINTSTRADING":
                     report = new PointsTrandingReport(@params);
                     break;
-                case "DEPTREQUESTROOMSUMMARYRPT":
-                    report = new DeptRequestRoomSummaryReport(@params);
+                case "CORPEVENT":
+                    report = new CorpEventReport(@params);
                     break;
                 default:
                     break;

@@ -4134,4 +4134,11 @@
       <Column Name="wRatioStr" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="telb.SCMv3_GetSMSMoreThanEightMillionDaily" Method="SCMv3_GetSMSMoreThanEightMillionDaily">
+    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
+    <ElementType Name="SCMv3_GetSMSMoreThanEightMillionDailyResult">
+      <Column Name="wDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wDetailStr" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

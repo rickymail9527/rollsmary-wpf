@@ -1001,17 +1001,6 @@ namespace RollsMary.Data.DataContext.RollingContext
 			return ((ISingleResult<SetRollingCentreResumeResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetRollingV2")]
-		public ISingleResult<SetRollingV2Result> SetRollingV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pBatchGuid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] ref System.Xml.Linq.XElement pRollTranXml, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] ref System.Xml.Linq.XElement pRollTranDtlXml, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pPitTranXml, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pMainCompNo, pAgentCodeIn, pBatchGuid, pRollTranXml, pRollTranDtlXml, pPitTranXml, pErrCode, pErrMsg);
-			pRollTranXml = ((System.Xml.Linq.XElement)(result.GetParameterValue(3)));
-			pRollTranDtlXml = ((System.Xml.Linq.XElement)(result.GetParameterValue(4)));
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
-			pErrMsg = ((string)(result.GetParameterValue(7)));
-			return ((ISingleResult<SetRollingV2Result>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRollTranDtlByTranNo_CheckOut")]
 		public ISingleResult<GetRollTranDtlByTranNo_CheckOutResult> GetRollTranDtlByTranNo_CheckOut([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pTranNo)
 		{
@@ -1035,6 +1024,17 @@ namespace RollsMary.Data.DataContext.RollingContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(9)));
 			pErrMsg = ((string)(result.GetParameterValue(10)));
 			return ((ISingleResult<SetRollingCentreExchangeResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetRollingV2")]
+		public ISingleResult<SetRollingV2Result> SetRollingV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pBatchGuid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] ref System.Xml.Linq.XElement pRollTranXml, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] ref System.Xml.Linq.XElement pRollTranDtlXml, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pPitTranXml, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pOpListXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pMainCompNo, pAgentCodeIn, pBatchGuid, pRollTranXml, pRollTranDtlXml, pPitTranXml, pOpListXML, pErrCode, pErrMsg);
+			pRollTranXml = ((System.Xml.Linq.XElement)(result.GetParameterValue(3)));
+			pRollTranDtlXml = ((System.Xml.Linq.XElement)(result.GetParameterValue(4)));
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(7)));
+			pErrMsg = ((string)(result.GetParameterValue(8)));
+			return ((ISingleResult<SetRollingV2Result>)(result.ReturnValue));
 		}
 	}
 	
@@ -35716,32 +35716,6 @@ namespace RollsMary.Data.DataContext.RollingContext
 		}
 	}
 	
-	public partial class SetRollingV2Result
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		public SetRollingV2Result()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetRollTranDtlByTranNo_CheckOutResult
 	{
 		
@@ -37327,6 +37301,32 @@ namespace RollsMary.Data.DataContext.RollingContext
 				if ((this._wGUID != value))
 				{
 					this._wGUID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetRollingV2Result
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetRollingV2Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

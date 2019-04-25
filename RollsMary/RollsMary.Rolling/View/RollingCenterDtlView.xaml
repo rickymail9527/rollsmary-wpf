@@ -469,6 +469,21 @@
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
 
+                                    <GridViewColumn Header="{}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Button
+                                                        Command="{Binding Path=DataContext.PrintChipBCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        Style="{StaticResource GridPrintButton}"
+                                                        Visibility="{Binding wHasPrint, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+
 
                                 </GridView>
                             </b:ListViewEx.View>
@@ -657,7 +672,8 @@
                             Margin="5,0,0,0"
                             HorizontalAlignment="Left"
                             Style="{StaticResource TitleLabel_Style2}"
-                            Text="{x:Static lang:Lang.typeCAPITALTRAN_H_DTL_Core}" />
+                            Text="{x:Static lang:Lang.typeCAPITALTRAN_H_DTL_Core}"
+                            Visibility="Collapsed" />
 
                         <b:ListViewEx
                             Margin="0,0,0,10"
@@ -667,7 +683,8 @@
                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
                             ScrollViewer.VerticalScrollBarVisibility="Visible"
                             SelectedItem="{Binding SelectedGetRollingCenterLst_FOU, Mode=TwoWay}"
-                            SelectionMode="Single">
+                            SelectionMode="Single"
+                            Visibility="Collapsed">
                             <i:Interaction.Triggers>
 
                                 <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
@@ -1088,6 +1105,20 @@
                                                     Command="{Binding DataContext.ExchangeLogCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
                                                     CommandParameter="{Binding}"
                                                     Content="{x:Static lang:Lang.txtRollingCentreExchangeDtl}"
+                                                    IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                    Visibility="{Binding VisExchangeLogBtn, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                    <Button.Style>
+                                                        <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button" />
+                                                    </Button.Style>
+                                                </Button>
+
+                                                <!--  BTN PRINTOUT  -->
+                                                <Button
+                                                    Width="50"
+                                                    Margin="0,0,5,0"
+                                                    Command="{Binding DataContext.PrintExchangeCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                    CommandParameter="{Binding}"
+                                                    Content="{x:Static lang:Lang.global_btnPrint}"
                                                     IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
                                                     Visibility="{Binding VisExchangeLogBtn, Converter={StaticResource BoolToVisibilityConverter}}">
                                                     <Button.Style>

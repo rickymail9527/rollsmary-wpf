@@ -1110,6 +1110,7 @@ namespace RollsMary.Rolling.ViewModel {
                         wCashAmount = IOURecordSelected.wAmount;
                         break;
                     case "IOU":
+                    case "POKER":
                         wIOUAmount = IOURecordSelected.wAmount;
                         break;
                     case "CIO":
@@ -1886,6 +1887,7 @@ namespace RollsMary.Rolling.ViewModel {
                         } else {
                             switch (((Model.RollingModel)ParamIn).wTranType) {
                                 case "IO":
+                                case "PO":
                                     wIOUAmount = ((Model.RollingModel)ParamIn).wAmount;
                                     break;
                                 case "SO":

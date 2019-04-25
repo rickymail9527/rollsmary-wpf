@@ -1553,6 +1553,14 @@ namespace RollsMary.Report.ViewModel {
                                 break;
                             }
                         }
+
+                        if (Utils.ParseEnum<ParamType>(_item.wParamType) == ParamType.MLISTBOX) {
+                            InsertListBox _mList = InsertMutiListBoxs.FirstOrDefault(p => p.wParamName == _item.wParamName);
+                            if (_mList != null && _mList.wListBoxOption.Any(s => s.IsSelected)) {
+                                isSelectedAgentLevel = true;
+                                break;
+                            }
+                        }
                     }
                     if (!isSelectedAgentLevel && String.IsNullOrWhiteSpace(UcAgentCdVM.wAgentCode)) {
                         ShowMessage(DialogType.Caution, Lang.msgRptBusinessRollingInputWarning);

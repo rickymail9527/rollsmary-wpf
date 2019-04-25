@@ -243,6 +243,9 @@
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetCorpEventLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetCorpEventReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetCorpEventRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

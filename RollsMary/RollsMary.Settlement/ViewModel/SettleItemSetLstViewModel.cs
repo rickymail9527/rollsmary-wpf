@@ -729,7 +729,7 @@ namespace RollsMary.Settlement.ViewModel {
                 //__periodCodeIn = ucYearMth.BindingPeriodCodeIn;
                 string __rollTypeCode = rollTypeCode.wRollTypeCode;
                 //__playTypeCode = SysInfo.IsManilaComp(__pxCompNo) ? playTypeCode.Key : null;
-                __chipCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) && !string.IsNullOrEmpty(chipCode) ? ChipCodeLst.Where(e => e.wCurrCodeRelate == chipCode).Select(e => e.wChipCode).FirstOrDefault() : null;
+                __chipCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) && !string.IsNullOrEmpty(chipCode) ? chipCode : null;
                 __currCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) || _locationGrp == "mac01" ? currCode : null;
                 GetSettleItemSetRt _rt = new GetSettleItemSetRt() {
                     pCompNo = __pxCompNo,
@@ -805,7 +805,7 @@ namespace RollsMary.Settlement.ViewModel {
                 //__periodCodeIn = ucYearMth.BindingPeriodCodeIn;
                 string __rollTypeCode = rollTypeCode == null ? "" : rollTypeCode.wRollTypeCode;
                 //__playTypeCode = SysInfo.IsManilaComp(__pxCompNo) ? playTypeCode.Key : null;
-                __chipCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) && !string.IsNullOrEmpty(chipCode) ? ChipCodeLst.Where(e => e.wCurrCodeRelate == chipCode).Select(e => e.wChipCode).FirstOrDefault() : null;
+                __chipCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) && !string.IsNullOrEmpty(chipCode) ? chipCode : null;
                 __currCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) || _locationGrp == "mac01" ? currCode : null;
                 string _status = _spvm.UcList3VM.SelectedItem.Key;
                 string _agentCodeIn = (_spvm.UcAgentCodeVM.AgentData != null) ? _spvm.UcAgentCodeVM.wAgentCodeIn : "";
@@ -1269,7 +1269,7 @@ namespace RollsMary.Settlement.ViewModel {
                 __pxCageCodeIn = _spvm.UcCompanyVM.wCageCodeIn;
             }
             //__playTypeCode = SysInfo.IsManilaComp(__pxCompNo) ? playTypeCode.Key : null;
-            __chipCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) && !string.IsNullOrEmpty(chipCode) ? ChipCodeLst.Where(e => e.wCurrCodeRelate == chipCode).Select(e => e.wChipCode).FirstOrDefault() : null;
+            __chipCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) && !string.IsNullOrEmpty(chipCode) ? chipCode : null;
             __currCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) ? currCode : null;
             string _status = _spvm.UcList3VM.SelectedItem.Key;
             string _agentCodeIn = (_spvm.UcAgentCodeVM.AgentData != null) ? _spvm.UcAgentCodeVM.wAgentCodeIn : "";

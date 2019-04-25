@@ -543,7 +543,7 @@ namespace CRM.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetCorpEventLst(pRt.pEventName, pRt.pDateFrom, pRt.pDateTo, pRt.pEventType, pRt.pStatus, pRt.pLangCd, pRt.pPageSize, pRt.pPageNum).ToList();
+                    _rtnLst = _dc.GetCorpEventLst(pRt.pAgentCodeIn, pRt.pEventName, pRt.pDateFrom, pRt.pDateTo, pRt.pEventType, pRt.pEventSubType, pRt.pStatus, pRt.pLangCd, pRt.pPageSize, pRt.pPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;

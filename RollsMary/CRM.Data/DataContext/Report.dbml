@@ -1259,4 +1259,28 @@
       <Column Name="wFollowedUserTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptCorpEvent" Method="GetRptCorpEvent">
+    <Parameter Name="pXMLFilter" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetRptCorpEventResult">
+      <Column Name="wCorpEventRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wStartDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wEndDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCorpEventName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wSubCategoryName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wResponseName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wGuestInvited" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCfmGuestAttend" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGuestAttend" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wAttendedPercent" Type="System.Decimal" DbType="Decimal(24,12)" CanBeNull="true" />
+      <Column Name="wIsCharged" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatusName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

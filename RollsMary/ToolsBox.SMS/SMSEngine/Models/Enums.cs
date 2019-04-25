@@ -382,6 +382,9 @@
         //電投買點（E城）
         SMS_SCMV3_TELB_AGENT_BUYPOINT,
 
+        //R#57609,OP#27408,聯盟E城客上大於800萬日結SMS
+        SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY,
+
         //酒店訂房--SunPeople群組
         SMS_CRM_DEPTRESPROOM_CL2,
         //酒店訂房--跟進人

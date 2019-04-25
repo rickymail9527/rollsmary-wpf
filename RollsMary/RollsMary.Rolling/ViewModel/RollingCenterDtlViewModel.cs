@@ -1697,6 +1697,27 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private ICommand _PrintChipBCommand;
+        public ICommand PrintChipBCommand {
+            get {
+                if (_PrintChipBCommand == null) {
+                    _PrintChipBCommand = new RelayCommand<object>((param) => OnPrintChipBCommand((param)));
+                }
+                return _PrintChipBCommand;
+            }
+        }
+
+
+        private ICommand _PrintExchangeCommand;
+        public ICommand PrintExchangeCommand {
+            get {
+                if (_PrintExchangeCommand == null) {
+                    _PrintExchangeCommand = new RelayCommand<object>((param) => OnPrintExchangeCommand((param)));
+                }
+                return _PrintExchangeCommand;
+            }
+        }
+
         private ICommand _InputSourceCommand;
         public ICommand InputSourceCommand {
             get {
@@ -2319,7 +2340,8 @@ namespace RollsMary.Rolling.ViewModel {
                             wAmount = item.wAmount,
                             wType = GetChipSourceTypeString(item.wGuid),
                             wTotSetAmt = item.wTotSetAmt,
-                            wStatus = item.wStatus
+                            wStatus = item.wStatus,
+                            wHasPrint = GetRollingCenterSourceHistoryRst.Where(q => q.wGuid == item.wGuid && q.wType == "ECHIP_B").Count() > 0
 
                         });
                     }
@@ -3210,7 +3232,7 @@ namespace RollsMary.Rolling.ViewModel {
                 wRateType = Convert.ToChar(RateType),
                 wUsedIOU = RefNoLst,
                 wBatchGuid = curBatchGuid,
-                wExchangeType = "CHECKOUT",
+                wExchangeType = pRecord.wCardStatus == "C" ? "R_CHECKOUT" : "CHECKOUT",
                 wChipCode = wChipCode
             }, true);
 
@@ -3318,6 +3340,25 @@ namespace RollsMary.Rolling.ViewModel {
 
 
         }
+
+        private void OnPrintChipBCommand(object pObject) {
+
+            GetRollingCenterSourceHistoryModel _record = (GetRollingCenterSourceHistoryModel)pObject;
+
+            base.BasePrint(_record.wGuid, false);
+
+
+        }
+
+        private void OnPrintExchangeCommand(object pObject) {
+
+            GetRollingCenterSourceHistoryModel _record = (GetRollingCenterSourceHistoryModel)pObject;
+
+            base.BasePrint(_record.wExchangeGuid, false);
+
+
+        }
+
         private async void OnAddCard() {
             int _SeqNo = 0;
 

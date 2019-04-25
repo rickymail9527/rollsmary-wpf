@@ -638,6 +638,22 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetCorpEventReportRp GetCorpEventReport(GetCorpEventReportRt pRt) {
+            var _rp = new GetCorpEventReportRp();
+            var _msg = string.Empty;
+
+            try {
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetCorpEventReport(pRt.pXMLFilter, pRt.pLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
         #endregion
 
         #region "送禮/特批"

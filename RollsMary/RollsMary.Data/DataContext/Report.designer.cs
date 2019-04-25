@@ -1362,13 +1362,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<GetRptBonusGiftResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptBusinessRollingSum")]
-		public ISingleResult<GetRptBusinessRollingSumResult> GetRptBusinessRollingSum([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pCompNoXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pCageXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMthAddition, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pVIP, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pGolden, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pNormal, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pHolder, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pRollingOperate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pRollingForeign, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pMarketLevelType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pRtnCur)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pLocationGrp, pCurrCode, pCompNoXML, pCageXML, pMthAddition, pYearMth, pVIP, pGolden, pNormal, pHolder, pRollingOperate, pRollingForeign, pMarketLevelType, pRtnCur);
-			return ((ISingleResult<GetRptBusinessRollingSumResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptCreditControlStatusList")]
 		public ISingleResult<GetRptCreditControlStatusListResult> GetRptCreditControlStatusList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLineGrp)
 		{
@@ -3526,6 +3519,29 @@ namespace RollsMary.Data.DataContext.ReportContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceMode, pBPlayCompRID, pShowCustWinLoss, pIsCompSummary, pRollTranYearMth, pLineGrp, pShowEasyBetBOnly, pShowSCMv3BOnly, pIncludeInactiveAccount);
 			return ((ISingleResult<GetRptBPlayWinLossCustResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptBusinessRollingSum")]
+		public ISingleResult<GetRptBusinessRollingSumResult> GetRptBusinessRollingSum(
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pCompNoXML, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pCageXML, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMthAddition, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pVIP, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pGolden, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pNormal, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pHolder, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pRollingOperate, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pRollingForeign, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pMarketLevelType, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pRtnCur, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pAccountType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pLocationGrp, pCurrCode, pCompNoXML, pCageXML, pMthAddition, pYearMth, pVIP, pGolden, pNormal, pHolder, pRollingOperate, pRollingForeign, pMarketLevelType, pRtnCur, pAccountType);
+			return ((ISingleResult<GetRptBusinessRollingSumResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -71772,2228 +71788,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wRemark != value))
 				{
 					this._wRemark = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetRptBusinessRollingSumResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		private string _wAgentCode;
-		
-		private string _wAgentCode_Old;
-		
-		private string _wCName;
-		
-		private System.Nullable<int> _wAgentLevel;
-		
-		private string _wUpLvlAgentCode;
-		
-		private string _wUpLvlAgentCode_Old;
-		
-		private string _wAccountType;
-		
-		private string _wAccountTypeStr;
-		
-		private string _wCurrCode;
-		
-		private string _wAgentType;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowA_RecI_1;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecI_1;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowA_RecI_2;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecI_2;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowA_RecI_3;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecI_3;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowA_RecI_4;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecI_4;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowA_RecI_5;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecI_5;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowA_RecI_6;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecI_6;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowA_RecI_7;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecI_7;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowA_RecD_1;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecD_1;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowA_RecD_2;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecD_2;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowA_RecD_3;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecD_3;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowA_RecD_4;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecD_4;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowA_RecD_5;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecD_5;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowA_RecD_6;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecD_6;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowA_RecD_7;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecD_7;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowB_RecI_1;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecI_1;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowB_RecI_2;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecI_2;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowB_RecI_3;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecI_3;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowB_RecI_4;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecI_4;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowB_RecI_5;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecI_5;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowB_RecI_6;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecI_6;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowB_RecI_7;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecI_7;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowB_RecD_1;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecD_1;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowB_RecD_2;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecD_2;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowB_RecD_3;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecD_3;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowB_RecD_4;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecD_4;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowB_RecD_5;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecD_5;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowB_RecD_6;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecD_6;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowB_RecD_7;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecD_7;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowY_RecI_1;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecI_1;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowY_RecI_2;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecI_2;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowY_RecI_3;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecI_3;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowY_RecI_4;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecI_4;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowY_RecI_5;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecI_5;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowY_RecI_6;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecI_6;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowY_RecI_7;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecI_7;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowY_RecD_1;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecD_1;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowY_RecD_2;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecD_2;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowY_RecD_3;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecD_3;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowY_RecD_4;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecD_4;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowY_RecD_5;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecD_5;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowY_RecD_6;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecD_6;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowY_RecD_7;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecD_7;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowF_RecI_1;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecI_1;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowF_RecI_2;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecI_2;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowF_RecI_3;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecI_3;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowF_RecI_4;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecI_4;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowF_RecI_5;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecI_5;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowF_RecI_6;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecI_6;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowF_RecI_7;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecI_7;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowF_RecD_1;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecD_1;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowF_RecD_2;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecD_2;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowF_RecD_3;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecD_3;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowF_RecD_4;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecD_4;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowF_RecD_5;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecD_5;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowF_RecD_6;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecD_6;
-		
-		private System.Nullable<decimal> _wRollingAmt_ShowF_RecD_7;
-		
-		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecD_7;
-		
-		public GetRptBusinessRollingSumResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(40)")]
-		public string wAgentCode
-		{
-			get
-			{
-				return this._wAgentCode;
-			}
-			set
-			{
-				if ((this._wAgentCode != value))
-				{
-					this._wAgentCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(40)")]
-		public string wAgentCode_Old
-		{
-			get
-			{
-				return this._wAgentCode_Old;
-			}
-			set
-			{
-				if ((this._wAgentCode_Old != value))
-				{
-					this._wAgentCode_Old = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(60)")]
-		public string wCName
-		{
-			get
-			{
-				return this._wCName;
-			}
-			set
-			{
-				if ((this._wCName != value))
-				{
-					this._wCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentLevel", DbType="Int")]
-		public System.Nullable<int> wAgentLevel
-		{
-			get
-			{
-				return this._wAgentLevel;
-			}
-			set
-			{
-				if ((this._wAgentLevel != value))
-				{
-					this._wAgentLevel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpLvlAgentCode", DbType="NVarChar(40)")]
-		public string wUpLvlAgentCode
-		{
-			get
-			{
-				return this._wUpLvlAgentCode;
-			}
-			set
-			{
-				if ((this._wUpLvlAgentCode != value))
-				{
-					this._wUpLvlAgentCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpLvlAgentCode_Old", DbType="NVarChar(40)")]
-		public string wUpLvlAgentCode_Old
-		{
-			get
-			{
-				return this._wUpLvlAgentCode_Old;
-			}
-			set
-			{
-				if ((this._wUpLvlAgentCode_Old != value))
-				{
-					this._wUpLvlAgentCode_Old = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountType", DbType="VarChar(10)")]
-		public string wAccountType
-		{
-			get
-			{
-				return this._wAccountType;
-			}
-			set
-			{
-				if ((this._wAccountType != value))
-				{
-					this._wAccountType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountTypeStr", DbType="NVarChar(100)")]
-		public string wAccountTypeStr
-		{
-			get
-			{
-				return this._wAccountTypeStr;
-			}
-			set
-			{
-				if ((this._wAccountTypeStr != value))
-				{
-					this._wAccountTypeStr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
-		public string wCurrCode
-		{
-			get
-			{
-				return this._wCurrCode;
-			}
-			set
-			{
-				if ((this._wCurrCode != value))
-				{
-					this._wCurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentType", DbType="VarChar(15)")]
-		public string wAgentType
-		{
-			get
-			{
-				return this._wAgentType;
-			}
-			set
-			{
-				if ((this._wAgentType != value))
-				{
-					this._wAgentType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecI_1", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowA_RecI_1
-		{
-			get
-			{
-				return this._wRollingAmt_ShowA_RecI_1;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowA_RecI_1 != value))
-				{
-					this._wRollingAmt_ShowA_RecI_1 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecI_1", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecI_1
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowA_RecI_1;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowA_RecI_1 != value))
-				{
-					this._wRollingAmtHKD_ShowA_RecI_1 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecI_2", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowA_RecI_2
-		{
-			get
-			{
-				return this._wRollingAmt_ShowA_RecI_2;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowA_RecI_2 != value))
-				{
-					this._wRollingAmt_ShowA_RecI_2 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecI_2", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecI_2
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowA_RecI_2;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowA_RecI_2 != value))
-				{
-					this._wRollingAmtHKD_ShowA_RecI_2 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecI_3", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowA_RecI_3
-		{
-			get
-			{
-				return this._wRollingAmt_ShowA_RecI_3;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowA_RecI_3 != value))
-				{
-					this._wRollingAmt_ShowA_RecI_3 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecI_3", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecI_3
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowA_RecI_3;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowA_RecI_3 != value))
-				{
-					this._wRollingAmtHKD_ShowA_RecI_3 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecI_4", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowA_RecI_4
-		{
-			get
-			{
-				return this._wRollingAmt_ShowA_RecI_4;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowA_RecI_4 != value))
-				{
-					this._wRollingAmt_ShowA_RecI_4 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecI_4", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecI_4
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowA_RecI_4;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowA_RecI_4 != value))
-				{
-					this._wRollingAmtHKD_ShowA_RecI_4 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecI_5", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowA_RecI_5
-		{
-			get
-			{
-				return this._wRollingAmt_ShowA_RecI_5;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowA_RecI_5 != value))
-				{
-					this._wRollingAmt_ShowA_RecI_5 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecI_5", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecI_5
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowA_RecI_5;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowA_RecI_5 != value))
-				{
-					this._wRollingAmtHKD_ShowA_RecI_5 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecI_6", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowA_RecI_6
-		{
-			get
-			{
-				return this._wRollingAmt_ShowA_RecI_6;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowA_RecI_6 != value))
-				{
-					this._wRollingAmt_ShowA_RecI_6 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecI_6", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecI_6
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowA_RecI_6;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowA_RecI_6 != value))
-				{
-					this._wRollingAmtHKD_ShowA_RecI_6 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecI_7", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowA_RecI_7
-		{
-			get
-			{
-				return this._wRollingAmt_ShowA_RecI_7;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowA_RecI_7 != value))
-				{
-					this._wRollingAmt_ShowA_RecI_7 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecI_7", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecI_7
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowA_RecI_7;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowA_RecI_7 != value))
-				{
-					this._wRollingAmtHKD_ShowA_RecI_7 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecD_1", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowA_RecD_1
-		{
-			get
-			{
-				return this._wRollingAmt_ShowA_RecD_1;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowA_RecD_1 != value))
-				{
-					this._wRollingAmt_ShowA_RecD_1 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecD_1", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecD_1
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowA_RecD_1;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowA_RecD_1 != value))
-				{
-					this._wRollingAmtHKD_ShowA_RecD_1 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecD_2", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowA_RecD_2
-		{
-			get
-			{
-				return this._wRollingAmt_ShowA_RecD_2;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowA_RecD_2 != value))
-				{
-					this._wRollingAmt_ShowA_RecD_2 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecD_2", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecD_2
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowA_RecD_2;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowA_RecD_2 != value))
-				{
-					this._wRollingAmtHKD_ShowA_RecD_2 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecD_3", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowA_RecD_3
-		{
-			get
-			{
-				return this._wRollingAmt_ShowA_RecD_3;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowA_RecD_3 != value))
-				{
-					this._wRollingAmt_ShowA_RecD_3 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecD_3", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecD_3
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowA_RecD_3;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowA_RecD_3 != value))
-				{
-					this._wRollingAmtHKD_ShowA_RecD_3 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecD_4", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowA_RecD_4
-		{
-			get
-			{
-				return this._wRollingAmt_ShowA_RecD_4;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowA_RecD_4 != value))
-				{
-					this._wRollingAmt_ShowA_RecD_4 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecD_4", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecD_4
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowA_RecD_4;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowA_RecD_4 != value))
-				{
-					this._wRollingAmtHKD_ShowA_RecD_4 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecD_5", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowA_RecD_5
-		{
-			get
-			{
-				return this._wRollingAmt_ShowA_RecD_5;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowA_RecD_5 != value))
-				{
-					this._wRollingAmt_ShowA_RecD_5 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecD_5", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecD_5
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowA_RecD_5;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowA_RecD_5 != value))
-				{
-					this._wRollingAmtHKD_ShowA_RecD_5 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecD_6", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowA_RecD_6
-		{
-			get
-			{
-				return this._wRollingAmt_ShowA_RecD_6;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowA_RecD_6 != value))
-				{
-					this._wRollingAmt_ShowA_RecD_6 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecD_6", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecD_6
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowA_RecD_6;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowA_RecD_6 != value))
-				{
-					this._wRollingAmtHKD_ShowA_RecD_6 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecD_7", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowA_RecD_7
-		{
-			get
-			{
-				return this._wRollingAmt_ShowA_RecD_7;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowA_RecD_7 != value))
-				{
-					this._wRollingAmt_ShowA_RecD_7 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecD_7", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecD_7
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowA_RecD_7;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowA_RecD_7 != value))
-				{
-					this._wRollingAmtHKD_ShowA_RecD_7 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecI_1", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowB_RecI_1
-		{
-			get
-			{
-				return this._wRollingAmt_ShowB_RecI_1;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowB_RecI_1 != value))
-				{
-					this._wRollingAmt_ShowB_RecI_1 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecI_1", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecI_1
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowB_RecI_1;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowB_RecI_1 != value))
-				{
-					this._wRollingAmtHKD_ShowB_RecI_1 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecI_2", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowB_RecI_2
-		{
-			get
-			{
-				return this._wRollingAmt_ShowB_RecI_2;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowB_RecI_2 != value))
-				{
-					this._wRollingAmt_ShowB_RecI_2 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecI_2", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecI_2
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowB_RecI_2;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowB_RecI_2 != value))
-				{
-					this._wRollingAmtHKD_ShowB_RecI_2 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecI_3", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowB_RecI_3
-		{
-			get
-			{
-				return this._wRollingAmt_ShowB_RecI_3;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowB_RecI_3 != value))
-				{
-					this._wRollingAmt_ShowB_RecI_3 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecI_3", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecI_3
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowB_RecI_3;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowB_RecI_3 != value))
-				{
-					this._wRollingAmtHKD_ShowB_RecI_3 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecI_4", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowB_RecI_4
-		{
-			get
-			{
-				return this._wRollingAmt_ShowB_RecI_4;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowB_RecI_4 != value))
-				{
-					this._wRollingAmt_ShowB_RecI_4 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecI_4", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecI_4
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowB_RecI_4;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowB_RecI_4 != value))
-				{
-					this._wRollingAmtHKD_ShowB_RecI_4 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecI_5", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowB_RecI_5
-		{
-			get
-			{
-				return this._wRollingAmt_ShowB_RecI_5;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowB_RecI_5 != value))
-				{
-					this._wRollingAmt_ShowB_RecI_5 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecI_5", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecI_5
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowB_RecI_5;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowB_RecI_5 != value))
-				{
-					this._wRollingAmtHKD_ShowB_RecI_5 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecI_6", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowB_RecI_6
-		{
-			get
-			{
-				return this._wRollingAmt_ShowB_RecI_6;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowB_RecI_6 != value))
-				{
-					this._wRollingAmt_ShowB_RecI_6 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecI_6", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecI_6
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowB_RecI_6;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowB_RecI_6 != value))
-				{
-					this._wRollingAmtHKD_ShowB_RecI_6 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecI_7", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowB_RecI_7
-		{
-			get
-			{
-				return this._wRollingAmt_ShowB_RecI_7;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowB_RecI_7 != value))
-				{
-					this._wRollingAmt_ShowB_RecI_7 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecI_7", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecI_7
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowB_RecI_7;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowB_RecI_7 != value))
-				{
-					this._wRollingAmtHKD_ShowB_RecI_7 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecD_1", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowB_RecD_1
-		{
-			get
-			{
-				return this._wRollingAmt_ShowB_RecD_1;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowB_RecD_1 != value))
-				{
-					this._wRollingAmt_ShowB_RecD_1 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecD_1", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecD_1
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowB_RecD_1;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowB_RecD_1 != value))
-				{
-					this._wRollingAmtHKD_ShowB_RecD_1 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecD_2", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowB_RecD_2
-		{
-			get
-			{
-				return this._wRollingAmt_ShowB_RecD_2;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowB_RecD_2 != value))
-				{
-					this._wRollingAmt_ShowB_RecD_2 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecD_2", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecD_2
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowB_RecD_2;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowB_RecD_2 != value))
-				{
-					this._wRollingAmtHKD_ShowB_RecD_2 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecD_3", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowB_RecD_3
-		{
-			get
-			{
-				return this._wRollingAmt_ShowB_RecD_3;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowB_RecD_3 != value))
-				{
-					this._wRollingAmt_ShowB_RecD_3 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecD_3", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecD_3
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowB_RecD_3;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowB_RecD_3 != value))
-				{
-					this._wRollingAmtHKD_ShowB_RecD_3 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecD_4", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowB_RecD_4
-		{
-			get
-			{
-				return this._wRollingAmt_ShowB_RecD_4;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowB_RecD_4 != value))
-				{
-					this._wRollingAmt_ShowB_RecD_4 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecD_4", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecD_4
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowB_RecD_4;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowB_RecD_4 != value))
-				{
-					this._wRollingAmtHKD_ShowB_RecD_4 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecD_5", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowB_RecD_5
-		{
-			get
-			{
-				return this._wRollingAmt_ShowB_RecD_5;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowB_RecD_5 != value))
-				{
-					this._wRollingAmt_ShowB_RecD_5 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecD_5", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecD_5
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowB_RecD_5;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowB_RecD_5 != value))
-				{
-					this._wRollingAmtHKD_ShowB_RecD_5 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecD_6", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowB_RecD_6
-		{
-			get
-			{
-				return this._wRollingAmt_ShowB_RecD_6;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowB_RecD_6 != value))
-				{
-					this._wRollingAmt_ShowB_RecD_6 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecD_6", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecD_6
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowB_RecD_6;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowB_RecD_6 != value))
-				{
-					this._wRollingAmtHKD_ShowB_RecD_6 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecD_7", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowB_RecD_7
-		{
-			get
-			{
-				return this._wRollingAmt_ShowB_RecD_7;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowB_RecD_7 != value))
-				{
-					this._wRollingAmt_ShowB_RecD_7 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecD_7", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecD_7
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowB_RecD_7;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowB_RecD_7 != value))
-				{
-					this._wRollingAmtHKD_ShowB_RecD_7 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecI_1", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowY_RecI_1
-		{
-			get
-			{
-				return this._wRollingAmt_ShowY_RecI_1;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowY_RecI_1 != value))
-				{
-					this._wRollingAmt_ShowY_RecI_1 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecI_1", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecI_1
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowY_RecI_1;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowY_RecI_1 != value))
-				{
-					this._wRollingAmtHKD_ShowY_RecI_1 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecI_2", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowY_RecI_2
-		{
-			get
-			{
-				return this._wRollingAmt_ShowY_RecI_2;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowY_RecI_2 != value))
-				{
-					this._wRollingAmt_ShowY_RecI_2 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecI_2", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecI_2
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowY_RecI_2;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowY_RecI_2 != value))
-				{
-					this._wRollingAmtHKD_ShowY_RecI_2 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecI_3", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowY_RecI_3
-		{
-			get
-			{
-				return this._wRollingAmt_ShowY_RecI_3;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowY_RecI_3 != value))
-				{
-					this._wRollingAmt_ShowY_RecI_3 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecI_3", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecI_3
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowY_RecI_3;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowY_RecI_3 != value))
-				{
-					this._wRollingAmtHKD_ShowY_RecI_3 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecI_4", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowY_RecI_4
-		{
-			get
-			{
-				return this._wRollingAmt_ShowY_RecI_4;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowY_RecI_4 != value))
-				{
-					this._wRollingAmt_ShowY_RecI_4 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecI_4", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecI_4
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowY_RecI_4;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowY_RecI_4 != value))
-				{
-					this._wRollingAmtHKD_ShowY_RecI_4 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecI_5", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowY_RecI_5
-		{
-			get
-			{
-				return this._wRollingAmt_ShowY_RecI_5;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowY_RecI_5 != value))
-				{
-					this._wRollingAmt_ShowY_RecI_5 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecI_5", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecI_5
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowY_RecI_5;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowY_RecI_5 != value))
-				{
-					this._wRollingAmtHKD_ShowY_RecI_5 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecI_6", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowY_RecI_6
-		{
-			get
-			{
-				return this._wRollingAmt_ShowY_RecI_6;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowY_RecI_6 != value))
-				{
-					this._wRollingAmt_ShowY_RecI_6 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecI_6", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecI_6
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowY_RecI_6;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowY_RecI_6 != value))
-				{
-					this._wRollingAmtHKD_ShowY_RecI_6 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecI_7", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowY_RecI_7
-		{
-			get
-			{
-				return this._wRollingAmt_ShowY_RecI_7;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowY_RecI_7 != value))
-				{
-					this._wRollingAmt_ShowY_RecI_7 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecI_7", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecI_7
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowY_RecI_7;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowY_RecI_7 != value))
-				{
-					this._wRollingAmtHKD_ShowY_RecI_7 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecD_1", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowY_RecD_1
-		{
-			get
-			{
-				return this._wRollingAmt_ShowY_RecD_1;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowY_RecD_1 != value))
-				{
-					this._wRollingAmt_ShowY_RecD_1 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecD_1", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecD_1
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowY_RecD_1;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowY_RecD_1 != value))
-				{
-					this._wRollingAmtHKD_ShowY_RecD_1 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecD_2", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowY_RecD_2
-		{
-			get
-			{
-				return this._wRollingAmt_ShowY_RecD_2;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowY_RecD_2 != value))
-				{
-					this._wRollingAmt_ShowY_RecD_2 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecD_2", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecD_2
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowY_RecD_2;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowY_RecD_2 != value))
-				{
-					this._wRollingAmtHKD_ShowY_RecD_2 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecD_3", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowY_RecD_3
-		{
-			get
-			{
-				return this._wRollingAmt_ShowY_RecD_3;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowY_RecD_3 != value))
-				{
-					this._wRollingAmt_ShowY_RecD_3 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecD_3", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecD_3
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowY_RecD_3;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowY_RecD_3 != value))
-				{
-					this._wRollingAmtHKD_ShowY_RecD_3 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecD_4", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowY_RecD_4
-		{
-			get
-			{
-				return this._wRollingAmt_ShowY_RecD_4;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowY_RecD_4 != value))
-				{
-					this._wRollingAmt_ShowY_RecD_4 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecD_4", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecD_4
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowY_RecD_4;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowY_RecD_4 != value))
-				{
-					this._wRollingAmtHKD_ShowY_RecD_4 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecD_5", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowY_RecD_5
-		{
-			get
-			{
-				return this._wRollingAmt_ShowY_RecD_5;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowY_RecD_5 != value))
-				{
-					this._wRollingAmt_ShowY_RecD_5 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecD_5", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecD_5
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowY_RecD_5;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowY_RecD_5 != value))
-				{
-					this._wRollingAmtHKD_ShowY_RecD_5 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecD_6", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowY_RecD_6
-		{
-			get
-			{
-				return this._wRollingAmt_ShowY_RecD_6;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowY_RecD_6 != value))
-				{
-					this._wRollingAmt_ShowY_RecD_6 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecD_6", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecD_6
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowY_RecD_6;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowY_RecD_6 != value))
-				{
-					this._wRollingAmtHKD_ShowY_RecD_6 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecD_7", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowY_RecD_7
-		{
-			get
-			{
-				return this._wRollingAmt_ShowY_RecD_7;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowY_RecD_7 != value))
-				{
-					this._wRollingAmt_ShowY_RecD_7 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecD_7", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecD_7
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowY_RecD_7;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowY_RecD_7 != value))
-				{
-					this._wRollingAmtHKD_ShowY_RecD_7 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecI_1", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowF_RecI_1
-		{
-			get
-			{
-				return this._wRollingAmt_ShowF_RecI_1;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowF_RecI_1 != value))
-				{
-					this._wRollingAmt_ShowF_RecI_1 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecI_1", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecI_1
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowF_RecI_1;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowF_RecI_1 != value))
-				{
-					this._wRollingAmtHKD_ShowF_RecI_1 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecI_2", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowF_RecI_2
-		{
-			get
-			{
-				return this._wRollingAmt_ShowF_RecI_2;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowF_RecI_2 != value))
-				{
-					this._wRollingAmt_ShowF_RecI_2 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecI_2", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecI_2
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowF_RecI_2;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowF_RecI_2 != value))
-				{
-					this._wRollingAmtHKD_ShowF_RecI_2 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecI_3", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowF_RecI_3
-		{
-			get
-			{
-				return this._wRollingAmt_ShowF_RecI_3;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowF_RecI_3 != value))
-				{
-					this._wRollingAmt_ShowF_RecI_3 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecI_3", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecI_3
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowF_RecI_3;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowF_RecI_3 != value))
-				{
-					this._wRollingAmtHKD_ShowF_RecI_3 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecI_4", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowF_RecI_4
-		{
-			get
-			{
-				return this._wRollingAmt_ShowF_RecI_4;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowF_RecI_4 != value))
-				{
-					this._wRollingAmt_ShowF_RecI_4 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecI_4", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecI_4
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowF_RecI_4;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowF_RecI_4 != value))
-				{
-					this._wRollingAmtHKD_ShowF_RecI_4 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecI_5", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowF_RecI_5
-		{
-			get
-			{
-				return this._wRollingAmt_ShowF_RecI_5;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowF_RecI_5 != value))
-				{
-					this._wRollingAmt_ShowF_RecI_5 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecI_5", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecI_5
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowF_RecI_5;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowF_RecI_5 != value))
-				{
-					this._wRollingAmtHKD_ShowF_RecI_5 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecI_6", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowF_RecI_6
-		{
-			get
-			{
-				return this._wRollingAmt_ShowF_RecI_6;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowF_RecI_6 != value))
-				{
-					this._wRollingAmt_ShowF_RecI_6 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecI_6", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecI_6
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowF_RecI_6;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowF_RecI_6 != value))
-				{
-					this._wRollingAmtHKD_ShowF_RecI_6 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecI_7", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowF_RecI_7
-		{
-			get
-			{
-				return this._wRollingAmt_ShowF_RecI_7;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowF_RecI_7 != value))
-				{
-					this._wRollingAmt_ShowF_RecI_7 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecI_7", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecI_7
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowF_RecI_7;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowF_RecI_7 != value))
-				{
-					this._wRollingAmtHKD_ShowF_RecI_7 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecD_1", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowF_RecD_1
-		{
-			get
-			{
-				return this._wRollingAmt_ShowF_RecD_1;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowF_RecD_1 != value))
-				{
-					this._wRollingAmt_ShowF_RecD_1 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecD_1", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecD_1
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowF_RecD_1;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowF_RecD_1 != value))
-				{
-					this._wRollingAmtHKD_ShowF_RecD_1 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecD_2", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowF_RecD_2
-		{
-			get
-			{
-				return this._wRollingAmt_ShowF_RecD_2;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowF_RecD_2 != value))
-				{
-					this._wRollingAmt_ShowF_RecD_2 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecD_2", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecD_2
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowF_RecD_2;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowF_RecD_2 != value))
-				{
-					this._wRollingAmtHKD_ShowF_RecD_2 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecD_3", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowF_RecD_3
-		{
-			get
-			{
-				return this._wRollingAmt_ShowF_RecD_3;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowF_RecD_3 != value))
-				{
-					this._wRollingAmt_ShowF_RecD_3 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecD_3", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecD_3
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowF_RecD_3;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowF_RecD_3 != value))
-				{
-					this._wRollingAmtHKD_ShowF_RecD_3 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecD_4", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowF_RecD_4
-		{
-			get
-			{
-				return this._wRollingAmt_ShowF_RecD_4;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowF_RecD_4 != value))
-				{
-					this._wRollingAmt_ShowF_RecD_4 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecD_4", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecD_4
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowF_RecD_4;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowF_RecD_4 != value))
-				{
-					this._wRollingAmtHKD_ShowF_RecD_4 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecD_5", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowF_RecD_5
-		{
-			get
-			{
-				return this._wRollingAmt_ShowF_RecD_5;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowF_RecD_5 != value))
-				{
-					this._wRollingAmt_ShowF_RecD_5 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecD_5", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecD_5
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowF_RecD_5;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowF_RecD_5 != value))
-				{
-					this._wRollingAmtHKD_ShowF_RecD_5 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecD_6", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowF_RecD_6
-		{
-			get
-			{
-				return this._wRollingAmt_ShowF_RecD_6;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowF_RecD_6 != value))
-				{
-					this._wRollingAmt_ShowF_RecD_6 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecD_6", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecD_6
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowF_RecD_6;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowF_RecD_6 != value))
-				{
-					this._wRollingAmtHKD_ShowF_RecD_6 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecD_7", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt_ShowF_RecD_7
-		{
-			get
-			{
-				return this._wRollingAmt_ShowF_RecD_7;
-			}
-			set
-			{
-				if ((this._wRollingAmt_ShowF_RecD_7 != value))
-				{
-					this._wRollingAmt_ShowF_RecD_7 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecD_7", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecD_7
-		{
-			get
-			{
-				return this._wRollingAmtHKD_ShowF_RecD_7;
-			}
-			set
-			{
-				if ((this._wRollingAmtHKD_ShowF_RecD_7 != value))
-				{
-					this._wRollingAmtHKD_ShowF_RecD_7 = value;
 				}
 			}
 		}
@@ -196588,6 +194382,2228 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wRewardComm != value))
 				{
 					this._wRewardComm = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptBusinessRollingSumResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode;
+		
+		private string _wAgentCode_Old;
+		
+		private string _wCName;
+		
+		private System.Nullable<int> _wAgentLevel;
+		
+		private string _wUpLvlAgentCode;
+		
+		private string _wUpLvlAgentCode_Old;
+		
+		private string _wAccountType;
+		
+		private string _wAccountTypeStr;
+		
+		private string _wCurrCode;
+		
+		private string _wAgentType;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowA_RecI_1;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecI_1;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowA_RecI_2;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecI_2;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowA_RecI_3;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecI_3;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowA_RecI_4;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecI_4;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowA_RecI_5;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecI_5;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowA_RecI_6;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecI_6;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowA_RecI_7;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecI_7;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowA_RecD_1;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecD_1;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowA_RecD_2;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecD_2;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowA_RecD_3;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecD_3;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowA_RecD_4;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecD_4;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowA_RecD_5;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecD_5;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowA_RecD_6;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecD_6;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowA_RecD_7;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowA_RecD_7;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowB_RecI_1;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecI_1;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowB_RecI_2;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecI_2;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowB_RecI_3;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecI_3;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowB_RecI_4;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecI_4;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowB_RecI_5;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecI_5;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowB_RecI_6;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecI_6;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowB_RecI_7;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecI_7;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowB_RecD_1;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecD_1;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowB_RecD_2;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecD_2;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowB_RecD_3;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecD_3;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowB_RecD_4;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecD_4;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowB_RecD_5;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecD_5;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowB_RecD_6;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecD_6;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowB_RecD_7;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowB_RecD_7;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowY_RecI_1;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecI_1;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowY_RecI_2;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecI_2;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowY_RecI_3;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecI_3;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowY_RecI_4;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecI_4;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowY_RecI_5;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecI_5;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowY_RecI_6;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecI_6;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowY_RecI_7;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecI_7;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowY_RecD_1;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecD_1;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowY_RecD_2;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecD_2;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowY_RecD_3;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecD_3;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowY_RecD_4;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecD_4;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowY_RecD_5;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecD_5;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowY_RecD_6;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecD_6;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowY_RecD_7;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowY_RecD_7;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowF_RecI_1;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecI_1;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowF_RecI_2;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecI_2;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowF_RecI_3;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecI_3;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowF_RecI_4;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecI_4;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowF_RecI_5;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecI_5;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowF_RecI_6;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecI_6;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowF_RecI_7;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecI_7;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowF_RecD_1;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecD_1;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowF_RecD_2;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecD_2;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowF_RecD_3;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecD_3;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowF_RecD_4;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecD_4;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowF_RecD_5;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecD_5;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowF_RecD_6;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecD_6;
+		
+		private System.Nullable<decimal> _wRollingAmt_ShowF_RecD_7;
+		
+		private System.Nullable<decimal> _wRollingAmtHKD_ShowF_RecD_7;
+		
+		public GetRptBusinessRollingSumResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(40)")]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(40)")]
+		public string wAgentCode_Old
+		{
+			get
+			{
+				return this._wAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wAgentCode_Old != value))
+				{
+					this._wAgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(60)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentLevel", DbType="Int")]
+		public System.Nullable<int> wAgentLevel
+		{
+			get
+			{
+				return this._wAgentLevel;
+			}
+			set
+			{
+				if ((this._wAgentLevel != value))
+				{
+					this._wAgentLevel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpLvlAgentCode", DbType="NVarChar(40)")]
+		public string wUpLvlAgentCode
+		{
+			get
+			{
+				return this._wUpLvlAgentCode;
+			}
+			set
+			{
+				if ((this._wUpLvlAgentCode != value))
+				{
+					this._wUpLvlAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpLvlAgentCode_Old", DbType="NVarChar(40)")]
+		public string wUpLvlAgentCode_Old
+		{
+			get
+			{
+				return this._wUpLvlAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wUpLvlAgentCode_Old != value))
+				{
+					this._wUpLvlAgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountType", DbType="VarChar(10)")]
+		public string wAccountType
+		{
+			get
+			{
+				return this._wAccountType;
+			}
+			set
+			{
+				if ((this._wAccountType != value))
+				{
+					this._wAccountType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountTypeStr", DbType="NVarChar(100)")]
+		public string wAccountTypeStr
+		{
+			get
+			{
+				return this._wAccountTypeStr;
+			}
+			set
+			{
+				if ((this._wAccountTypeStr != value))
+				{
+					this._wAccountTypeStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentType", DbType="VarChar(15)")]
+		public string wAgentType
+		{
+			get
+			{
+				return this._wAgentType;
+			}
+			set
+			{
+				if ((this._wAgentType != value))
+				{
+					this._wAgentType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecI_1", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowA_RecI_1
+		{
+			get
+			{
+				return this._wRollingAmt_ShowA_RecI_1;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowA_RecI_1 != value))
+				{
+					this._wRollingAmt_ShowA_RecI_1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecI_1", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecI_1
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowA_RecI_1;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowA_RecI_1 != value))
+				{
+					this._wRollingAmtHKD_ShowA_RecI_1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecI_2", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowA_RecI_2
+		{
+			get
+			{
+				return this._wRollingAmt_ShowA_RecI_2;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowA_RecI_2 != value))
+				{
+					this._wRollingAmt_ShowA_RecI_2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecI_2", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecI_2
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowA_RecI_2;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowA_RecI_2 != value))
+				{
+					this._wRollingAmtHKD_ShowA_RecI_2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecI_3", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowA_RecI_3
+		{
+			get
+			{
+				return this._wRollingAmt_ShowA_RecI_3;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowA_RecI_3 != value))
+				{
+					this._wRollingAmt_ShowA_RecI_3 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecI_3", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecI_3
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowA_RecI_3;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowA_RecI_3 != value))
+				{
+					this._wRollingAmtHKD_ShowA_RecI_3 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecI_4", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowA_RecI_4
+		{
+			get
+			{
+				return this._wRollingAmt_ShowA_RecI_4;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowA_RecI_4 != value))
+				{
+					this._wRollingAmt_ShowA_RecI_4 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecI_4", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecI_4
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowA_RecI_4;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowA_RecI_4 != value))
+				{
+					this._wRollingAmtHKD_ShowA_RecI_4 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecI_5", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowA_RecI_5
+		{
+			get
+			{
+				return this._wRollingAmt_ShowA_RecI_5;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowA_RecI_5 != value))
+				{
+					this._wRollingAmt_ShowA_RecI_5 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecI_5", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecI_5
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowA_RecI_5;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowA_RecI_5 != value))
+				{
+					this._wRollingAmtHKD_ShowA_RecI_5 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecI_6", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowA_RecI_6
+		{
+			get
+			{
+				return this._wRollingAmt_ShowA_RecI_6;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowA_RecI_6 != value))
+				{
+					this._wRollingAmt_ShowA_RecI_6 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecI_6", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecI_6
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowA_RecI_6;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowA_RecI_6 != value))
+				{
+					this._wRollingAmtHKD_ShowA_RecI_6 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecI_7", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowA_RecI_7
+		{
+			get
+			{
+				return this._wRollingAmt_ShowA_RecI_7;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowA_RecI_7 != value))
+				{
+					this._wRollingAmt_ShowA_RecI_7 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecI_7", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecI_7
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowA_RecI_7;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowA_RecI_7 != value))
+				{
+					this._wRollingAmtHKD_ShowA_RecI_7 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecD_1", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowA_RecD_1
+		{
+			get
+			{
+				return this._wRollingAmt_ShowA_RecD_1;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowA_RecD_1 != value))
+				{
+					this._wRollingAmt_ShowA_RecD_1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecD_1", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecD_1
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowA_RecD_1;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowA_RecD_1 != value))
+				{
+					this._wRollingAmtHKD_ShowA_RecD_1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecD_2", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowA_RecD_2
+		{
+			get
+			{
+				return this._wRollingAmt_ShowA_RecD_2;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowA_RecD_2 != value))
+				{
+					this._wRollingAmt_ShowA_RecD_2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecD_2", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecD_2
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowA_RecD_2;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowA_RecD_2 != value))
+				{
+					this._wRollingAmtHKD_ShowA_RecD_2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecD_3", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowA_RecD_3
+		{
+			get
+			{
+				return this._wRollingAmt_ShowA_RecD_3;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowA_RecD_3 != value))
+				{
+					this._wRollingAmt_ShowA_RecD_3 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecD_3", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecD_3
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowA_RecD_3;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowA_RecD_3 != value))
+				{
+					this._wRollingAmtHKD_ShowA_RecD_3 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecD_4", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowA_RecD_4
+		{
+			get
+			{
+				return this._wRollingAmt_ShowA_RecD_4;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowA_RecD_4 != value))
+				{
+					this._wRollingAmt_ShowA_RecD_4 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecD_4", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecD_4
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowA_RecD_4;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowA_RecD_4 != value))
+				{
+					this._wRollingAmtHKD_ShowA_RecD_4 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecD_5", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowA_RecD_5
+		{
+			get
+			{
+				return this._wRollingAmt_ShowA_RecD_5;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowA_RecD_5 != value))
+				{
+					this._wRollingAmt_ShowA_RecD_5 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecD_5", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecD_5
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowA_RecD_5;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowA_RecD_5 != value))
+				{
+					this._wRollingAmtHKD_ShowA_RecD_5 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecD_6", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowA_RecD_6
+		{
+			get
+			{
+				return this._wRollingAmt_ShowA_RecD_6;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowA_RecD_6 != value))
+				{
+					this._wRollingAmt_ShowA_RecD_6 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecD_6", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecD_6
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowA_RecD_6;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowA_RecD_6 != value))
+				{
+					this._wRollingAmtHKD_ShowA_RecD_6 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowA_RecD_7", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowA_RecD_7
+		{
+			get
+			{
+				return this._wRollingAmt_ShowA_RecD_7;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowA_RecD_7 != value))
+				{
+					this._wRollingAmt_ShowA_RecD_7 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowA_RecD_7", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowA_RecD_7
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowA_RecD_7;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowA_RecD_7 != value))
+				{
+					this._wRollingAmtHKD_ShowA_RecD_7 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecI_1", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowB_RecI_1
+		{
+			get
+			{
+				return this._wRollingAmt_ShowB_RecI_1;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowB_RecI_1 != value))
+				{
+					this._wRollingAmt_ShowB_RecI_1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecI_1", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecI_1
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowB_RecI_1;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowB_RecI_1 != value))
+				{
+					this._wRollingAmtHKD_ShowB_RecI_1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecI_2", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowB_RecI_2
+		{
+			get
+			{
+				return this._wRollingAmt_ShowB_RecI_2;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowB_RecI_2 != value))
+				{
+					this._wRollingAmt_ShowB_RecI_2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecI_2", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecI_2
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowB_RecI_2;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowB_RecI_2 != value))
+				{
+					this._wRollingAmtHKD_ShowB_RecI_2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecI_3", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowB_RecI_3
+		{
+			get
+			{
+				return this._wRollingAmt_ShowB_RecI_3;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowB_RecI_3 != value))
+				{
+					this._wRollingAmt_ShowB_RecI_3 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecI_3", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecI_3
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowB_RecI_3;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowB_RecI_3 != value))
+				{
+					this._wRollingAmtHKD_ShowB_RecI_3 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecI_4", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowB_RecI_4
+		{
+			get
+			{
+				return this._wRollingAmt_ShowB_RecI_4;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowB_RecI_4 != value))
+				{
+					this._wRollingAmt_ShowB_RecI_4 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecI_4", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecI_4
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowB_RecI_4;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowB_RecI_4 != value))
+				{
+					this._wRollingAmtHKD_ShowB_RecI_4 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecI_5", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowB_RecI_5
+		{
+			get
+			{
+				return this._wRollingAmt_ShowB_RecI_5;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowB_RecI_5 != value))
+				{
+					this._wRollingAmt_ShowB_RecI_5 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecI_5", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecI_5
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowB_RecI_5;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowB_RecI_5 != value))
+				{
+					this._wRollingAmtHKD_ShowB_RecI_5 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecI_6", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowB_RecI_6
+		{
+			get
+			{
+				return this._wRollingAmt_ShowB_RecI_6;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowB_RecI_6 != value))
+				{
+					this._wRollingAmt_ShowB_RecI_6 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecI_6", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecI_6
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowB_RecI_6;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowB_RecI_6 != value))
+				{
+					this._wRollingAmtHKD_ShowB_RecI_6 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecI_7", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowB_RecI_7
+		{
+			get
+			{
+				return this._wRollingAmt_ShowB_RecI_7;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowB_RecI_7 != value))
+				{
+					this._wRollingAmt_ShowB_RecI_7 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecI_7", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecI_7
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowB_RecI_7;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowB_RecI_7 != value))
+				{
+					this._wRollingAmtHKD_ShowB_RecI_7 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecD_1", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowB_RecD_1
+		{
+			get
+			{
+				return this._wRollingAmt_ShowB_RecD_1;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowB_RecD_1 != value))
+				{
+					this._wRollingAmt_ShowB_RecD_1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecD_1", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecD_1
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowB_RecD_1;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowB_RecD_1 != value))
+				{
+					this._wRollingAmtHKD_ShowB_RecD_1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecD_2", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowB_RecD_2
+		{
+			get
+			{
+				return this._wRollingAmt_ShowB_RecD_2;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowB_RecD_2 != value))
+				{
+					this._wRollingAmt_ShowB_RecD_2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecD_2", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecD_2
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowB_RecD_2;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowB_RecD_2 != value))
+				{
+					this._wRollingAmtHKD_ShowB_RecD_2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecD_3", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowB_RecD_3
+		{
+			get
+			{
+				return this._wRollingAmt_ShowB_RecD_3;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowB_RecD_3 != value))
+				{
+					this._wRollingAmt_ShowB_RecD_3 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecD_3", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecD_3
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowB_RecD_3;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowB_RecD_3 != value))
+				{
+					this._wRollingAmtHKD_ShowB_RecD_3 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecD_4", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowB_RecD_4
+		{
+			get
+			{
+				return this._wRollingAmt_ShowB_RecD_4;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowB_RecD_4 != value))
+				{
+					this._wRollingAmt_ShowB_RecD_4 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecD_4", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecD_4
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowB_RecD_4;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowB_RecD_4 != value))
+				{
+					this._wRollingAmtHKD_ShowB_RecD_4 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecD_5", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowB_RecD_5
+		{
+			get
+			{
+				return this._wRollingAmt_ShowB_RecD_5;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowB_RecD_5 != value))
+				{
+					this._wRollingAmt_ShowB_RecD_5 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecD_5", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecD_5
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowB_RecD_5;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowB_RecD_5 != value))
+				{
+					this._wRollingAmtHKD_ShowB_RecD_5 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecD_6", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowB_RecD_6
+		{
+			get
+			{
+				return this._wRollingAmt_ShowB_RecD_6;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowB_RecD_6 != value))
+				{
+					this._wRollingAmt_ShowB_RecD_6 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecD_6", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecD_6
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowB_RecD_6;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowB_RecD_6 != value))
+				{
+					this._wRollingAmtHKD_ShowB_RecD_6 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowB_RecD_7", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowB_RecD_7
+		{
+			get
+			{
+				return this._wRollingAmt_ShowB_RecD_7;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowB_RecD_7 != value))
+				{
+					this._wRollingAmt_ShowB_RecD_7 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowB_RecD_7", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowB_RecD_7
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowB_RecD_7;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowB_RecD_7 != value))
+				{
+					this._wRollingAmtHKD_ShowB_RecD_7 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecI_1", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowY_RecI_1
+		{
+			get
+			{
+				return this._wRollingAmt_ShowY_RecI_1;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowY_RecI_1 != value))
+				{
+					this._wRollingAmt_ShowY_RecI_1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecI_1", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecI_1
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowY_RecI_1;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowY_RecI_1 != value))
+				{
+					this._wRollingAmtHKD_ShowY_RecI_1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecI_2", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowY_RecI_2
+		{
+			get
+			{
+				return this._wRollingAmt_ShowY_RecI_2;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowY_RecI_2 != value))
+				{
+					this._wRollingAmt_ShowY_RecI_2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecI_2", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecI_2
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowY_RecI_2;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowY_RecI_2 != value))
+				{
+					this._wRollingAmtHKD_ShowY_RecI_2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecI_3", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowY_RecI_3
+		{
+			get
+			{
+				return this._wRollingAmt_ShowY_RecI_3;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowY_RecI_3 != value))
+				{
+					this._wRollingAmt_ShowY_RecI_3 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecI_3", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecI_3
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowY_RecI_3;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowY_RecI_3 != value))
+				{
+					this._wRollingAmtHKD_ShowY_RecI_3 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecI_4", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowY_RecI_4
+		{
+			get
+			{
+				return this._wRollingAmt_ShowY_RecI_4;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowY_RecI_4 != value))
+				{
+					this._wRollingAmt_ShowY_RecI_4 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecI_4", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecI_4
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowY_RecI_4;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowY_RecI_4 != value))
+				{
+					this._wRollingAmtHKD_ShowY_RecI_4 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecI_5", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowY_RecI_5
+		{
+			get
+			{
+				return this._wRollingAmt_ShowY_RecI_5;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowY_RecI_5 != value))
+				{
+					this._wRollingAmt_ShowY_RecI_5 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecI_5", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecI_5
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowY_RecI_5;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowY_RecI_5 != value))
+				{
+					this._wRollingAmtHKD_ShowY_RecI_5 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecI_6", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowY_RecI_6
+		{
+			get
+			{
+				return this._wRollingAmt_ShowY_RecI_6;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowY_RecI_6 != value))
+				{
+					this._wRollingAmt_ShowY_RecI_6 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecI_6", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecI_6
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowY_RecI_6;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowY_RecI_6 != value))
+				{
+					this._wRollingAmtHKD_ShowY_RecI_6 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecI_7", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowY_RecI_7
+		{
+			get
+			{
+				return this._wRollingAmt_ShowY_RecI_7;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowY_RecI_7 != value))
+				{
+					this._wRollingAmt_ShowY_RecI_7 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecI_7", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecI_7
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowY_RecI_7;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowY_RecI_7 != value))
+				{
+					this._wRollingAmtHKD_ShowY_RecI_7 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecD_1", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowY_RecD_1
+		{
+			get
+			{
+				return this._wRollingAmt_ShowY_RecD_1;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowY_RecD_1 != value))
+				{
+					this._wRollingAmt_ShowY_RecD_1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecD_1", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecD_1
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowY_RecD_1;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowY_RecD_1 != value))
+				{
+					this._wRollingAmtHKD_ShowY_RecD_1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecD_2", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowY_RecD_2
+		{
+			get
+			{
+				return this._wRollingAmt_ShowY_RecD_2;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowY_RecD_2 != value))
+				{
+					this._wRollingAmt_ShowY_RecD_2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecD_2", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecD_2
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowY_RecD_2;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowY_RecD_2 != value))
+				{
+					this._wRollingAmtHKD_ShowY_RecD_2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecD_3", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowY_RecD_3
+		{
+			get
+			{
+				return this._wRollingAmt_ShowY_RecD_3;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowY_RecD_3 != value))
+				{
+					this._wRollingAmt_ShowY_RecD_3 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecD_3", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecD_3
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowY_RecD_3;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowY_RecD_3 != value))
+				{
+					this._wRollingAmtHKD_ShowY_RecD_3 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecD_4", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowY_RecD_4
+		{
+			get
+			{
+				return this._wRollingAmt_ShowY_RecD_4;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowY_RecD_4 != value))
+				{
+					this._wRollingAmt_ShowY_RecD_4 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecD_4", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecD_4
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowY_RecD_4;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowY_RecD_4 != value))
+				{
+					this._wRollingAmtHKD_ShowY_RecD_4 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecD_5", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowY_RecD_5
+		{
+			get
+			{
+				return this._wRollingAmt_ShowY_RecD_5;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowY_RecD_5 != value))
+				{
+					this._wRollingAmt_ShowY_RecD_5 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecD_5", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecD_5
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowY_RecD_5;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowY_RecD_5 != value))
+				{
+					this._wRollingAmtHKD_ShowY_RecD_5 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecD_6", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowY_RecD_6
+		{
+			get
+			{
+				return this._wRollingAmt_ShowY_RecD_6;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowY_RecD_6 != value))
+				{
+					this._wRollingAmt_ShowY_RecD_6 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecD_6", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecD_6
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowY_RecD_6;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowY_RecD_6 != value))
+				{
+					this._wRollingAmtHKD_ShowY_RecD_6 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowY_RecD_7", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowY_RecD_7
+		{
+			get
+			{
+				return this._wRollingAmt_ShowY_RecD_7;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowY_RecD_7 != value))
+				{
+					this._wRollingAmt_ShowY_RecD_7 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowY_RecD_7", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowY_RecD_7
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowY_RecD_7;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowY_RecD_7 != value))
+				{
+					this._wRollingAmtHKD_ShowY_RecD_7 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecI_1", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowF_RecI_1
+		{
+			get
+			{
+				return this._wRollingAmt_ShowF_RecI_1;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowF_RecI_1 != value))
+				{
+					this._wRollingAmt_ShowF_RecI_1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecI_1", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecI_1
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowF_RecI_1;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowF_RecI_1 != value))
+				{
+					this._wRollingAmtHKD_ShowF_RecI_1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecI_2", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowF_RecI_2
+		{
+			get
+			{
+				return this._wRollingAmt_ShowF_RecI_2;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowF_RecI_2 != value))
+				{
+					this._wRollingAmt_ShowF_RecI_2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecI_2", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecI_2
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowF_RecI_2;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowF_RecI_2 != value))
+				{
+					this._wRollingAmtHKD_ShowF_RecI_2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecI_3", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowF_RecI_3
+		{
+			get
+			{
+				return this._wRollingAmt_ShowF_RecI_3;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowF_RecI_3 != value))
+				{
+					this._wRollingAmt_ShowF_RecI_3 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecI_3", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecI_3
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowF_RecI_3;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowF_RecI_3 != value))
+				{
+					this._wRollingAmtHKD_ShowF_RecI_3 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecI_4", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowF_RecI_4
+		{
+			get
+			{
+				return this._wRollingAmt_ShowF_RecI_4;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowF_RecI_4 != value))
+				{
+					this._wRollingAmt_ShowF_RecI_4 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecI_4", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecI_4
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowF_RecI_4;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowF_RecI_4 != value))
+				{
+					this._wRollingAmtHKD_ShowF_RecI_4 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecI_5", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowF_RecI_5
+		{
+			get
+			{
+				return this._wRollingAmt_ShowF_RecI_5;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowF_RecI_5 != value))
+				{
+					this._wRollingAmt_ShowF_RecI_5 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecI_5", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecI_5
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowF_RecI_5;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowF_RecI_5 != value))
+				{
+					this._wRollingAmtHKD_ShowF_RecI_5 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecI_6", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowF_RecI_6
+		{
+			get
+			{
+				return this._wRollingAmt_ShowF_RecI_6;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowF_RecI_6 != value))
+				{
+					this._wRollingAmt_ShowF_RecI_6 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecI_6", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecI_6
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowF_RecI_6;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowF_RecI_6 != value))
+				{
+					this._wRollingAmtHKD_ShowF_RecI_6 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecI_7", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowF_RecI_7
+		{
+			get
+			{
+				return this._wRollingAmt_ShowF_RecI_7;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowF_RecI_7 != value))
+				{
+					this._wRollingAmt_ShowF_RecI_7 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecI_7", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecI_7
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowF_RecI_7;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowF_RecI_7 != value))
+				{
+					this._wRollingAmtHKD_ShowF_RecI_7 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecD_1", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowF_RecD_1
+		{
+			get
+			{
+				return this._wRollingAmt_ShowF_RecD_1;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowF_RecD_1 != value))
+				{
+					this._wRollingAmt_ShowF_RecD_1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecD_1", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecD_1
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowF_RecD_1;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowF_RecD_1 != value))
+				{
+					this._wRollingAmtHKD_ShowF_RecD_1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecD_2", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowF_RecD_2
+		{
+			get
+			{
+				return this._wRollingAmt_ShowF_RecD_2;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowF_RecD_2 != value))
+				{
+					this._wRollingAmt_ShowF_RecD_2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecD_2", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecD_2
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowF_RecD_2;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowF_RecD_2 != value))
+				{
+					this._wRollingAmtHKD_ShowF_RecD_2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecD_3", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowF_RecD_3
+		{
+			get
+			{
+				return this._wRollingAmt_ShowF_RecD_3;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowF_RecD_3 != value))
+				{
+					this._wRollingAmt_ShowF_RecD_3 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecD_3", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecD_3
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowF_RecD_3;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowF_RecD_3 != value))
+				{
+					this._wRollingAmtHKD_ShowF_RecD_3 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecD_4", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowF_RecD_4
+		{
+			get
+			{
+				return this._wRollingAmt_ShowF_RecD_4;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowF_RecD_4 != value))
+				{
+					this._wRollingAmt_ShowF_RecD_4 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecD_4", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecD_4
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowF_RecD_4;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowF_RecD_4 != value))
+				{
+					this._wRollingAmtHKD_ShowF_RecD_4 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecD_5", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowF_RecD_5
+		{
+			get
+			{
+				return this._wRollingAmt_ShowF_RecD_5;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowF_RecD_5 != value))
+				{
+					this._wRollingAmt_ShowF_RecD_5 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecD_5", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecD_5
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowF_RecD_5;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowF_RecD_5 != value))
+				{
+					this._wRollingAmtHKD_ShowF_RecD_5 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecD_6", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowF_RecD_6
+		{
+			get
+			{
+				return this._wRollingAmt_ShowF_RecD_6;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowF_RecD_6 != value))
+				{
+					this._wRollingAmt_ShowF_RecD_6 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecD_6", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecD_6
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowF_RecD_6;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowF_RecD_6 != value))
+				{
+					this._wRollingAmtHKD_ShowF_RecD_6 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt_ShowF_RecD_7", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmt_ShowF_RecD_7
+		{
+			get
+			{
+				return this._wRollingAmt_ShowF_RecD_7;
+			}
+			set
+			{
+				if ((this._wRollingAmt_ShowF_RecD_7 != value))
+				{
+					this._wRollingAmt_ShowF_RecD_7 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmtHKD_ShowF_RecD_7", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingAmtHKD_ShowF_RecD_7
+		{
+			get
+			{
+				return this._wRollingAmtHKD_ShowF_RecD_7;
+			}
+			set
+			{
+				if ((this._wRollingAmtHKD_ShowF_RecD_7 != value))
+				{
+					this._wRollingAmtHKD_ShowF_RecD_7 = value;
 				}
 			}
 		}

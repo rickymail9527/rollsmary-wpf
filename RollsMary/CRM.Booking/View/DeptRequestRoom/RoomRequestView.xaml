@@ -1251,14 +1251,48 @@
                                                 </ListView.Resources>
                                                 <ListView.View>
                                                     <GridView>
-                                                        <GridViewColumn Width="2">
+                                                        <!--  Action Log Button  -->
+                                                        <GridViewColumn>
                                                             <GridViewColumnHeader IsHitTestVisible="False" />
                                                             <GridViewColumn.CellTemplate>
-                                                                <DataTemplate />
+                                                                <DataTemplate>
+                                                                    <Button
+                                                                        Width="25"
+                                                                        Height="25"
+                                                                        Margin="0"
+                                                                        Content="&#xF714;"
+                                                                        Background="#FFAB7B51"
+                                                                        FontSize="16"
+                                                                        Foreground="White"
+                                                                        FontFamily="{IconFontFamily}"
+                                                                        Style="{StaticResource ControlButtonStyle}">
+                                                                        <i:Interaction.Triggers>
+                                                                            <i:EventTrigger EventName="Click">
+                                                                                <crm_util:CallMethodAction MethodName="AddChildren" TargetObject="{Binding Source={x:Static crm_util:Visual.Panel}}">
+                                                                                    <crm_util:CallMethodAction.Parameter>
+                                                                                        <i:ParameterCollection>
+                                                                                            <i:Parameter Key="parent" Value="{Binding Source={StaticResource RootGridProxy}, Path=Value}" />
+                                                                                            <i:Parameter Key="childrenType" Value="{x:Type local:DeptRespRoomActionLogView}" />
+                                                                                            <i:Parameter Key="parameter1" Value="{Binding DeptRequestRoomRid}" />
+                                                                                            <i:Parameter Key="parameter2" Value="{Binding RowId}" />
+                                                                                        </i:ParameterCollection>
+                                                                                    </crm_util:CallMethodAction.Parameter>
+                                                                                </crm_util:CallMethodAction>
+                                                                            </i:EventTrigger>
+                                                                        </i:Interaction.Triggers>
+                                                                        <Button.Visibility>
+                                                                            <MultiBinding Converter="{MultiBooleanToVisibility Operation=And, VisibleMode=VisibleOrHidden}">
+                                                                                <!--<Binding Path="IsEdit" Converter="{StaticResource Equal}" ConverterParameter="False" />-->
+                                                                                <Binding Path="RowId" Converter="{StaticResource GreaterThan}" ConverterParameter="0"/>
+                                                                                <Binding Path="Value.IsActionLogVisible" Source="{StaticResource RespDataContextProxy}" />
+                                                                            </MultiBinding>
+                                                                        </Button.Visibility>
+                                                                    </Button>
+                                                                </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
                                                         <!--  酒店名稱  -->
-                                                        <GridViewColumn Width="120">
+                                                        <GridViewColumn Width="112">
                                                             <GridViewColumnHeader Content="{x:Static lang:Lang.txtHotelNameTitle}" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
@@ -1308,7 +1342,7 @@
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
                                                         <!--  房間類型  -->
-                                                        <GridViewColumn Width="120">
+                                                        <GridViewColumn Width="112">
                                                             <GridViewColumnHeader Content="{x:Static lang:Lang.txtRoomTypeTitle}" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
@@ -1626,7 +1660,7 @@
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
                                                         <!--  備註  -->
-                                                        <GridViewColumn Width="200" Header="{x:Static lang:Lang.txtRemarkTitle}">
+                                                        <GridViewColumn Width="180" Header="{x:Static lang:Lang.txtRemarkTitle}">
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <TextBox
@@ -1808,7 +1842,7 @@
                                                         <!--  Control Buttons  -->
                                                         <GridViewColumn Width="95">
                                                             <GridViewColumnHeader HorizontalContentAlignment="Right" skin:GridViewHeader.CanResizeColumn="False">
-                                                                <Button Width="25" Height="25" Margin="4" Background="{StaticResource Faded_Blue_FF2CA2DD}">
+                                                                <Button Width="25" Height="25" Background="{StaticResource Faded_Blue_FF2CA2DD}">
                                                                     <Button.Resources>
                                                                         <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ControlButtonStyle}">
                                                                             <Setter Property="Visibility" Value="Collapsed" />

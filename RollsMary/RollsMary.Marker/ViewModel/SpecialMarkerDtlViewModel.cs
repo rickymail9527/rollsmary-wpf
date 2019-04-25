@@ -941,7 +941,7 @@ namespace RollsMary.Marker.ViewModel {
             VisSpIOUPenalty = Visibility.Collapsed;
             if (!__IsPageActionNew && IOUTranResult != null) {
                 if (IOUTranResult.RowID != 0) {
-                    if (IOUTranResult.wTranType == "SO" || IOUTranResult.wTranType == "IO" || IOUTranResult.wTranType == "CIO") {
+                    if (IOUTranResult.wTranType == "SO" || IOUTranResult.wTranType == "IO" || IOUTranResult.wTranType == "CIO" || IOUTranResult.wTranType == "PO") {
                         _rollAgentCodeIn = (IOUTranResult.wAgentCodeInRoll == null || IOUTranResult.wAgentCodeInRoll == "") ? IOUTranResult.wAgentCodeIn : IOUTranResult.wAgentCodeInRoll;
                         _iouRid = IOUTranResult.RowID;
                     } else {
@@ -965,7 +965,7 @@ namespace RollsMary.Marker.ViewModel {
                             }
                             if (_rp.wLst != null) {
                                 GetIOUPenalty_Grp_FirstRow_MarkerResult _agentIOUPenalty = _rp.wLst;
-                                if (IOUTranResult.wTranType == "SO" || IOUTranResult.wTranType == "IO" || IOUTranResult.wTranType == "CIO") {
+                                if (IOUTranResult.wTranType == "SO" || IOUTranResult.wTranType == "IO" || IOUTranResult.wTranType == "CIO" || IOUTranResult.wTranType == "PO") {
                                     IOUPenaltyResult = _agentIOUPenalty;
                                     if (SysInfo.GetLoginInfoCtrlParam("IS_ENABLE_CAGERTN_IOUPENALTY") == "Y") {
                                         IOUTranResult.wPenaltyAmount = _agentIOUPenalty.wOutstandAmt;

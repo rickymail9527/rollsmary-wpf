@@ -2417,6 +2417,10 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wStatus { get; set; }
 
         [XmlAttribute]
+        [JsonProperty("crtDt")]
+        public string wCrtDt { get; set; }
+
+        [XmlAttribute]
         [JsonProperty("updDt")]
         public string wUpdDt { get; set; }
 

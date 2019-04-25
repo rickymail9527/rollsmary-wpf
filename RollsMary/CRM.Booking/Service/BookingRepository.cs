@@ -705,6 +705,10 @@ namespace CRM.Booking.Service {
         public SetSMSDeptResponseRoomRp SetSMSDeptResponseRoom(SetSMSDeptResponseRoomRt pRt) {
             return this.Invoke(_client => _client.SetSMSDeptResponseRoom(pRt));
         }
+
+        public GetDeptRoomActionLogByDeptRespRoomRidRp GetDeptRoomActionLogByDeptRespRoomRid(GetDeptRoomActionLogByDeptRespRoomRidRt pRt) {
+            return this.Invoke(_client => _client.GetDeptRoomActionLogByDeptRespRoomRid(pRt));
+        }
         #endregion
 
         #region Cash Transfer

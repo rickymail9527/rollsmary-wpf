@@ -3269,6 +3269,12 @@ namespace CRM.Data.Infos.Booking {
 
             return _lst;
         }
+
+        public List<GetDeptRoomActionLogByDeptRespRoomRidResult> GetDeptRoomActionLogByDeptRespRoomRid(GetDeptRoomActionLogByDeptRespRoomRidRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Invoke(_dc => _dc.GetDeptRoomActionLogByDeptRespRoomRid(pRt.pDeptRespRoomRid, pRt.pLangCd), pRt, ref pMsg);
+
+            return _lst;
+        }
         #endregion
 
         #region Cash Transfer

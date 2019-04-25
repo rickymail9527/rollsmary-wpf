@@ -212,6 +212,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetCorpEventImport")]
         SetCorpEventImportRp SetCorpEventImport(SetCorpEventImportRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCorpEventReport")]
+        GetCorpEventReportRp GetCorpEventReport(GetCorpEventReportRt pRt);
         #endregion
 
         #region "送禮/特批"

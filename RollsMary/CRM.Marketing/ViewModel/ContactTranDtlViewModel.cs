@@ -950,10 +950,17 @@ namespace CRM.Marketing.ViewModel {
 
         private void OnDownloadDocumentCmd(object pRecord) {
             MarketingService.GetDocumentByRefTable_MarketingResult _rec = pRecord as MarketingService.GetDocumentByRefTable_MarketingResult;
+            //var dialog = new SaveFileDialog {
+            //    DefaultExt = "." + _rec.wDocExt,
+            //    Filter = "JPG Images|*.jpg|Png Image (.png)|*.png ",
+            //    FilterIndex = 1
+            //};
+            // 2019-04-16: OP#27288，docx的檔案下載後會變成.jpg
             var dialog = new SaveFileDialog {
                 DefaultExt = "." + _rec.wDocExt,
-                Filter = "JPG Images|*.jpg|Png Image (.png)|*.png ",
-                FilterIndex = 1
+                Filter = string.IsNullOrWhiteSpace(_rec.wDocExt) ? string.Empty : $"*.{_rec.wDocExt}|*.{_rec.wDocExt}",
+                FilterIndex = 1,
+                FileName = _rec.wDocName //默认文件名
             };
             if (dialog.ShowDialog() ?? false) {
                 //WriteableBitmap _wb = new WriteableBitmap((grdImage.Background as ImageBrush).ImageSource as BitmapSource);
