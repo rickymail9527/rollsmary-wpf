@@ -18925,7 +18925,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 準備流失.
+        ///   Looks up a localized string similar to 30日內無入場.
         /// </summary>
         public static string txtAgentLossing {
             get {
@@ -26049,7 +26049,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 轉碼不達標.
+        ///   Looks up a localized string similar to 轉碼倍數不達標.
         /// </summary>
         public static string txtCreditRollingRatioNonStd {
             get {
@@ -26058,7 +26058,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 轉碼已達標.
+        ///   Looks up a localized string similar to 轉碼倍數已達標.
         /// </summary>
         public static string txtCreditRollingRatioStd {
             get {
@@ -42451,6 +42451,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 其他(非人民幣).
+        /// </summary>
+        public static string txtNonCNY {
+            get {
+                return ResourceManager.GetString("txtNonCNY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 開工不足.
         /// </summary>
         public static string txtNonCompliance {
@@ -42582,6 +42591,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNonSharePoint {
             get {
                 return ResourceManager.GetString("txtNonSharePoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 其他(非營運).
+        /// </summary>
+        public static string txtNonYTA {
+            get {
+                return ResourceManager.GetString("txtNonYTA", resourceCulture);
             }
         }
         
