@@ -1,0 +1,36 @@
+﻿--RollsMary
+UPDATE RollsMary.dbo.mCompany SET wCName = N'新濠天地',wEName = N'City of Dreams Macau',wShortName = N'新濠1'
+WHERE wCompNo = 90
+
+UPDATE RollsMary.dbo.mCage SET wCName = N'新濠天地', wEName = N'Cage City of Dreams Macau Suncity',wShortName = N'新濠1'
+WHERE wCompNo = 90 AND wCageCodeIn = '9000000001'
+
+UPDATE RollsMary.dbo.mCompanyLineGrp
+SET wLineGrpCompCName = N'新濠天地太陽城',wLineGrpCompEName = N'City of Dreams Macau Suncity',wCompCName_IOU = IIF(wExpireYearMth = '' OR ISNULL(wCompCName_IOU,'') <> '',N'新濠天地金星太陽城',wCompCName_IOU)
+WHERE wCompNo = 90
+
+UPDATE RollsMary.dbo.mRptLang SET wValue = CASE wLang WHEN 'zh-TW' THEN N'新濠天地'
+											WHEN 'en-GB' THEN N'City of Dreams Macau'
+											WHEN 'ko-KR' THEN N'시티 오브 드림스'
+											ELSE wValue END
+WHERE wItemDesc = '90'
+
+UPDATE RollsMary.dbo.mRptLang SET wValue = CASE wLang WHEN 'zh-TW' THEN N'新濠天地'
+										    WHEN 'en-GB' THEN N'City of Dreams Macau'
+											WHEN 'ko-KR' THEN N'시티 오브 드림스'
+											WHEN 'ja-JP' THEN N'シティー・オブ・ドリームス'
+											WHEN 'th-TH' THEN N'ซิตี้ ออฟ ดรีม'
+											WHEN 'zh-CN' THEN N'新濠天地'
+											ELSE wValue END
+WHERE wItemDesc = '9000000001'
+
+--會計
+UPDATE RollexAcct.dbo.CompExpGrp 
+SET wGrpName = N'新濠天地'
+WHERE wGrpName = N'皇冠'
+
+
+--CRM的服務櫃檯
+UPDATE CRM.dbo.mServiceCounter
+SET wName = N'新濠天地',wSMSName = N'新濠天地太陽城服務部'
+WHERE wRollexCompNo = 90 AND wCode = 'CT'
