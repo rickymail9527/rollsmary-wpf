@@ -64932,6 +64932,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Pit Support管理.
+        /// </summary>
+        public static string typeCefPitSupport_Core {
+            get {
+                return ResourceManager.GetString("typeCefPitSupport_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 場面管理V3.
         /// </summary>
         public static string typeCefSharpTest_Core {

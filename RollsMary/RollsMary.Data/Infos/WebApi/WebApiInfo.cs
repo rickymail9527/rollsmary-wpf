@@ -9139,5 +9139,22 @@ namespace RollsMary.Data.Infos.WebApi {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<OP_GetLineGrpCompanyNameResult> OP_GetLineGrpCompanyName(OP_GetLineGrpCompanyNameRt pRt, ref string pMsg) {
+            List<OP_GetLineGrpCompanyNameResult> _rtnList = null;
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.OP_GetLineGrpCompanyName(pRt.pCompNo, pRt.pLineGrp).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OP_GetLineGrpCompanyName", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }
