@@ -45,6 +45,7 @@ namespace RollsMary.Agent.ViewModel {
 
         const string GetAgentCredit_AgentSummary_type_Credit = "CREDIT";
         const string GetAgentCredit_AgentSummary_type_CREDITCAPITAL = "CREDITCAPITAL";
+        const string GetAgentCredit_AgentSummary_type_POKER = "POKER";
 
         const string GetAgentCredit_AgentSummary_type_CashLoan = "CASHLOAN";
 
@@ -1936,6 +1937,7 @@ namespace RollsMary.Agent.ViewModel {
         public AgentSummaryCreditInfoModel CI_CASINOCREDITAMT { get { if (AgentSummaryCreditInfoDataList != null) { return AgentSummaryCreditInfoDataList.Where(q => q.wTypeCode == "CASINOCREDITAMT").FirstOrDefault(); } else { return null; } } }
         public AgentSummaryCreditInfoModel CI_CREDITAMT { get { if (AgentSummaryCreditInfoDataList != null) { return AgentSummaryCreditInfoDataList.Where(q => q.wTypeCode == "CREDITAMT").FirstOrDefault(); } else { return null; } } }
         public AgentSummaryCreditInfoModel CI_CREDITAMTU { get { if (AgentSummaryCreditInfoDataList != null) { return AgentSummaryCreditInfoDataList.Where(q => q.wTypeCode == "CREDITAMTU").FirstOrDefault(); } else { return null; } } }
+        public AgentSummaryCreditInfoModel CI_CREDITAMTPOKER { get { if (AgentSummaryCreditInfoDataList != null) { return AgentSummaryCreditInfoDataList.Where(q => q.wTypeCode == "CI_CREDITAMTPOKER").FirstOrDefault(); } else { return null; } } }
         public AgentSummaryCreditInfoModel CI_CASHTYPECH { get { if (AgentSummaryCreditInfoDataList != null) { return AgentSummaryCreditInfoDataList.Where(q => q.wTypeCode == "CASHTYPECH").FirstOrDefault(); } else { return null; } } }
         public AgentSummaryCreditInfoModel CI_FREEZE { get { if (AgentSummaryCreditInfoDataList != null) { return AgentSummaryCreditInfoDataList.Where(q => q.wTypeCode == "FREEZE").FirstOrDefault(); } else { return null; } } }
         public AgentSummaryCreditInfoModel CI_EXPCREDITAMT { get { if (AgentSummaryCreditInfoDataList != null) { return AgentSummaryCreditInfoDataList.Where(q => q.wTypeCode == "EXPCREDITAMT").FirstOrDefault(); } else { return null; } } }
@@ -3286,6 +3288,7 @@ namespace RollsMary.Agent.ViewModel {
                      * 娛樂場額   --CASINOCREDITAMT
                      * 信貸額     --CREDITAMT
                      * U可簽額    --CREDITAMTU
+                     * POKER額    --CREDITAMTPOKER
                      * 個人借貸   --CASHTYPECH
                      * 凍結       --FREEZE
                      * 消費信用額 --EXPCREDITAMT
@@ -3300,6 +3303,7 @@ namespace RollsMary.Agent.ViewModel {
                 ,"CASINOCREDITAMT"
                 ,"CREDITAMT"
                 ,"CREDITAMTU"
+                ,"CREDITAMTPOKER"
                 ,"CASHTYPECH"
                 ,"FREEZE"
                 ,"EXPCREDITAMT"
@@ -3323,10 +3327,18 @@ namespace RollsMary.Agent.ViewModel {
                         // U IOU =========================================================
                         var _Uiouline = from a1 in _CreditDtl.wLst
                                         join a2 in _CreditAgentLv_data on a1.wAgentCodeIn equals a2.wAgentCodeIn
-                                        where a1.wIsNormalM == "Y" && a1.wIsFreeze == "N" && a1.wIOUType == "IOU" && a1.wTranType != "SO"
+                                        where a1.wIsNormalM == "Y" && a1.wIsFreeze == "N" && a1.wIOUType == "IOU" && new string[] { "IO","CIO" }.Contains(a1.wTranType)
                                         select new { a1.wAgentCodeIn, a1.wExpriedDay, a1.wOutstanding };
 
                         var _Uiou = _Uiouline.Where(q => q.wAgentCodeIn == _wAgentCodeIn).Select(s => new { s.wExpriedDay, s.wOutstanding });
+
+                        // P IOU =========================================================
+                        var _Piouline = from a1 in _CreditDtl.wLst
+                                        join a2 in _CreditAgentLv_data on a1.wAgentCodeIn equals a2.wAgentCodeIn
+                                        where a1.wIsNormalM == "Y" && a1.wIsFreeze == "N" && a1.wIOUType == "IOU" && new string[] { "PO" }.Contains(a1.wTranType)
+                                        select new { a1.wAgentCodeIn, a1.wExpriedDay, a1.wOutstanding };
+
+                        var _Piou = _Piouline.Where(q => q.wAgentCodeIn == _wAgentCodeIn).Select(s => new { s.wExpriedDay, s.wOutstanding });
 
                         // CH IOU =========================================================
                         var _CHiou = from a1 in _CreditDtl.wLst
@@ -3465,6 +3477,32 @@ namespace RollsMary.Agent.ViewModel {
                                     } else {
                                         CreditAmtFirstWidth = 120;
                                     }
+                                    break;
+
+                                #endregion U可簽額
+
+                                #region POKER額
+
+                                case "CREDITAMTPOKER":
+                                    AgentSummaryCreditInfoDataList.Add(new AgentSummaryCreditInfoModel() {
+                                        wTypeCode = InfoType,
+                                        wType = Lang.global_txtCreditAmtPOKER,
+                                        wAmount = _Credit_data.wCreditCapitalAmt,
+
+                                        wIOUNotExpired = _Piouline.Where(q => q.wExpriedDay >= 0).Select(s => s.wOutstanding).Sum(),
+                                        wVis_IOUNotExpired_p = true,
+                                        wIOUNotExpired_p = _Uiou.Where(q => q.wExpriedDay >= 0).Select(s => s.wOutstanding).Sum(),
+
+                                        wIOUExpired = _Piouline.Where(q => q.wExpriedDay < 0).Select(s => s.wOutstanding).Sum(),
+                                        wVis_IOUExpired_p = true,
+                                        wIOUExpired_p = _Uiou.Where(q => q.wExpriedDay < 0).Select(s => s.wOutstanding).Sum(),
+
+                                        wIOU = _Piouline.Select(s => s.wOutstanding).Sum(),
+                                        wVis_IOU_p = true,
+                                        wIOU_p = _Uiou.Select(s => s.wOutstanding).Sum(),
+
+                                        wBalance = _Credit_data.wCreditCapitalAmt - _Piouline.Select(s => s.wOutstanding).Sum()
+                                    });
                                     break;
 
                                 #endregion U可簽額
@@ -4701,7 +4739,7 @@ namespace RollsMary.Agent.ViewModel {
             var result = pdata.GroupBy(d => d.wCurrCode).Select(
             g => new {
                 Key = g.Select(s => s.wCurrCode).First(),
-                Value = Convert_10K(g.Sum(s => s.wAmountOrg))
+                Value = Convert_10K(g.Sum(s => s.wOutstanding - s.wHoldIOUAmountDiff))
             });
 
             string currencySummary = Lang.txtDetailInfo + " (";
@@ -5501,6 +5539,7 @@ namespace RollsMary.Agent.ViewModel {
 
                 case "PopCS_CI_CREDITAMT_Amount":
                 case "PopCS_CI_CREDITAMT_CapitalAmt":
+                case "PopCS_CI_POKER_Amt":
                 case "PopCS_CI_CashLoan_Amt":
                 case "Dev_PopCS_CI_Credit_Amount_Foreign":
                 case "Dev_PopCS_CI_Credit_Amount_Yellow":
@@ -6148,6 +6187,7 @@ namespace RollsMary.Agent.ViewModel {
 
                 case "PopCS_CI_CREDITAMT_Amount":
                 case "PopCS_CI_CREDITAMT_CapitalAmt":
+                case "PopCS_CI_POKER_Amt":
                 case "PopCS_CI_CashLoan_Amt":
                 case "Dev_PopCS_CI_Credit_Amount_Foreign":
                 case "Dev_PopCS_CI_Credit_Amount_Yellow":
@@ -6157,6 +6197,8 @@ namespace RollsMary.Agent.ViewModel {
                         _type = GetAgentCredit_AgentSummary_type_Credit; //信賃額
                     if (_pPage == "PopCS_CI_CREDITAMT_CapitalAmt")
                         _type = GetAgentCredit_AgentSummary_type_CREDITCAPITAL; //U可簽額
+                    if (_pPage == "PopCS_CI_POKER_Amt")
+                        _type = GetAgentCredit_AgentSummary_type_POKER; //POKER額
                     if (_pPage == "PopCS_CI_CashLoan_Amt")
                         _type = GetAgentCredit_AgentSummary_type_CashLoan; //個人借貸
                     if (_pPage == "Dev_PopCS_CI_Credit_Amount_Foreign")
@@ -8291,16 +8333,22 @@ namespace RollsMary.Agent.ViewModel {
                 case "Dev_PopCS_CI_SO_IOUNotExpired_p":
                 case "Dev_PopCS_CI_CREDITAMTU_IOUNotExpired":
                 case "Dev_PopCS_CI_CREDITAMTU_IOUNotExpired_p":
+                case "Dev_PopCS_CI_POKER_IOUNotExpired":
+                case "Dev_PopCS_CI_POKER_IOUNotExpired_p":
                 case "Dev_PopCS_CI_CASHTYPECH_IOUNotExpired":
                 case "Dev_PopCS_CI_SO_IOUExpired":
                 case "Dev_PopCS_CI_SO_IOUExpired_p":
                 case "Dev_PopCS_CI_CREDITAMTU_IOUExpired":
                 case "Dev_PopCS_CI_CREDITAMTU_IOUExpired_p":
+                case "Dev_PopCS_CI_POKER_IOUExpired":
+                case "Dev_PopCS_CI_POKER_IOUExpired_p":
                 case "Dev_PopCS_CI_CASHTYPECH_IOUExpired":
                 case "Dev_PopCS_CI_SO_IOU":
                 case "Dev_PopCS_CI_SO_IOU_p":
                 case "Dev_PopCS_CI_CREDITAMTU_IOU":
                 case "Dev_PopCS_CI_CREDITAMTU_IOU_p":
+                case "Dev_PopCS_CI_POKER_IOU":
+                case "Dev_PopCS_CI_POKER_IOU_p":
                 case "Dev_PopCS_CI_CASHTYPECH_IOU":
                     _DevGridCol.Add(_Dev_Col_wCageCName);
                     _DevGridCol.Add(_Dev_Col_wAgentCode);
@@ -8599,6 +8647,28 @@ namespace RollsMary.Agent.ViewModel {
 
                     break;
 
+                case "Dev_PopCS_CI_POKER_IOUNotExpired":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "PO", "N").wLst);
+
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
+                    });
+                           
+                    break;
+
+                case "Dev_PopCS_CI_POKER_IOUNotExpired_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "PO", "N").wLst);
+
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
+                    });
+
+                    break;
+
                 case "Dev_PopCS_CI_CASHTYPECH_IOUNotExpired":
                     data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "CH", "N").wLst);
                     CreatePopup_List(new PopupListModel() {
@@ -8679,6 +8749,26 @@ namespace RollsMary.Agent.ViewModel {
 
                     break;
 
+                case "Dev_PopCS_CI_POKER_IOUExpired":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "PO", "OD").wLst);
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
+                    });
+        
+                    break;
+
+                case "Dev_PopCS_CI_POKER_IOUExpired_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "PO", "OD").wLst);
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
+                    });
+
+                    break;
+
                 case "Dev_PopCS_CI_CASHTYPECH_IOUExpired":
                     data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "CH", "OD").wLst);
                     CreatePopup_List(new PopupListModel() {
@@ -8756,6 +8846,26 @@ namespace RollsMary.Agent.ViewModel {
                     //    pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "IOU", "ALL").wLst),
                     //    pTitle = Lang.txtDetailInfo
                     //});
+
+                    break;
+
+                case "Dev_PopCS_CI_POKER_IOU":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "PO", "ALL").wLst);
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
+                    });
+            
+                    break;
+
+                case "Dev_PopCS_CI_POKER_IOU_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "PO", "ALL").wLst);
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
+                    });
 
                     break;
 

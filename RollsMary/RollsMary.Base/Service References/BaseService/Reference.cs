@@ -39515,6 +39515,9 @@ namespace RollsMary.Base.BaseService {
         private decimal wIOUS_OrgRealOutstanding_IO_BalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wIOUS_OrgRealOutstanding_POKER_BalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wIOUS_OrgRealOutstanding_Y_BalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -39587,6 +39590,9 @@ namespace RollsMary.Base.BaseService {
         private decimal wOrgRealOutstanding_MTH_BalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wOrgRealOutstanding_POKER_BalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wOrgRealOutstanding_Y_BalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -39605,9 +39611,6 @@ namespace RollsMary.Base.BaseService {
         private decimal wOutstanding_CAPITAL_ODField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wOutstanding_CAPITAL_OD_BalField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wOutstanding_CAP_NField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -39624,9 +39627,6 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wOutstanding_CH_ODField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wOutstanding_CH_OD_BalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wOutstanding_CIOField;
@@ -39665,9 +39665,6 @@ namespace RollsMary.Base.BaseService {
         private decimal wOutstanding_F_ODField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wOutstanding_F_OD_BalField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wOutstanding_F_OD_loanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -39698,9 +39695,6 @@ namespace RollsMary.Base.BaseService {
         private decimal wOutstanding_IO_ODField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wOutstanding_IO_OD_BalField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wOutstanding_MASTERField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -39720,6 +39714,18 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wOutstanding_NSettleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wOutstanding_POKERField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wOutstanding_POKER_BalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wOutstanding_POKER_NField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wOutstanding_POKER_ODField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wOutstanding_StoreField;
@@ -39743,9 +39749,6 @@ namespace RollsMary.Base.BaseService {
         private decimal wOutstanding_Y_ODField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wOutstanding_Y_OD_BalField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wOutstanding_Y_OD_loanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -39756,6 +39759,9 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wOverOutstandingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wPokerCreditAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wRealOutstanding_CAPField;
@@ -39870,6 +39876,18 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wRealOutstanding_OD_SumField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wRealOutstanding_POKERField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wRealOutstanding_POKER_BalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wRealOutstanding_POKER_NField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wRealOutstanding_POKER_ODField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wRealOutstanding_SumField;
@@ -40014,6 +40032,15 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTTLOutstanding_MTH_ODField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTTLOutstanding_POKERField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTTLOutstanding_POKER_NField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTTLOutstanding_POKER_ODField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTTLOutstanding_YField;
@@ -40442,6 +40469,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wIOUS_OrgRealOutstanding_POKER_Bal {
+            get {
+                return this.wIOUS_OrgRealOutstanding_POKER_BalField;
+            }
+            set {
+                if ((this.wIOUS_OrgRealOutstanding_POKER_BalField.Equals(value) != true)) {
+                    this.wIOUS_OrgRealOutstanding_POKER_BalField = value;
+                    this.RaisePropertyChanged("wIOUS_OrgRealOutstanding_POKER_Bal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wIOUS_OrgRealOutstanding_Y_Bal {
             get {
                 return this.wIOUS_OrgRealOutstanding_Y_BalField;
@@ -40754,6 +40794,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wOrgRealOutstanding_POKER_Bal {
+            get {
+                return this.wOrgRealOutstanding_POKER_BalField;
+            }
+            set {
+                if ((this.wOrgRealOutstanding_POKER_BalField.Equals(value) != true)) {
+                    this.wOrgRealOutstanding_POKER_BalField = value;
+                    this.RaisePropertyChanged("wOrgRealOutstanding_POKER_Bal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wOrgRealOutstanding_Y_Bal {
             get {
                 return this.wOrgRealOutstanding_Y_BalField;
@@ -40832,19 +40885,6 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wOutstanding_CAPITAL_OD_Bal {
-            get {
-                return this.wOutstanding_CAPITAL_OD_BalField;
-            }
-            set {
-                if ((this.wOutstanding_CAPITAL_OD_BalField.Equals(value) != true)) {
-                    this.wOutstanding_CAPITAL_OD_BalField = value;
-                    this.RaisePropertyChanged("wOutstanding_CAPITAL_OD_Bal");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wOutstanding_CAP_N {
             get {
                 return this.wOutstanding_CAP_NField;
@@ -40918,19 +40958,6 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wOutstanding_CH_ODField.Equals(value) != true)) {
                     this.wOutstanding_CH_ODField = value;
                     this.RaisePropertyChanged("wOutstanding_CH_OD");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wOutstanding_CH_OD_Bal {
-            get {
-                return this.wOutstanding_CH_OD_BalField;
-            }
-            set {
-                if ((this.wOutstanding_CH_OD_BalField.Equals(value) != true)) {
-                    this.wOutstanding_CH_OD_BalField = value;
-                    this.RaisePropertyChanged("wOutstanding_CH_OD_Bal");
                 }
             }
         }
@@ -41092,19 +41119,6 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wOutstanding_F_OD_Bal {
-            get {
-                return this.wOutstanding_F_OD_BalField;
-            }
-            set {
-                if ((this.wOutstanding_F_OD_BalField.Equals(value) != true)) {
-                    this.wOutstanding_F_OD_BalField = value;
-                    this.RaisePropertyChanged("wOutstanding_F_OD_Bal");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wOutstanding_F_OD_loan {
             get {
                 return this.wOutstanding_F_OD_loanField;
@@ -41235,19 +41249,6 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wOutstanding_IO_OD_Bal {
-            get {
-                return this.wOutstanding_IO_OD_BalField;
-            }
-            set {
-                if ((this.wOutstanding_IO_OD_BalField.Equals(value) != true)) {
-                    this.wOutstanding_IO_OD_BalField = value;
-                    this.RaisePropertyChanged("wOutstanding_IO_OD_Bal");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wOutstanding_MASTER {
             get {
                 return this.wOutstanding_MASTERField;
@@ -41334,6 +41335,58 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wOutstanding_NSettleField.Equals(value) != true)) {
                     this.wOutstanding_NSettleField = value;
                     this.RaisePropertyChanged("wOutstanding_NSettle");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wOutstanding_POKER {
+            get {
+                return this.wOutstanding_POKERField;
+            }
+            set {
+                if ((this.wOutstanding_POKERField.Equals(value) != true)) {
+                    this.wOutstanding_POKERField = value;
+                    this.RaisePropertyChanged("wOutstanding_POKER");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wOutstanding_POKER_Bal {
+            get {
+                return this.wOutstanding_POKER_BalField;
+            }
+            set {
+                if ((this.wOutstanding_POKER_BalField.Equals(value) != true)) {
+                    this.wOutstanding_POKER_BalField = value;
+                    this.RaisePropertyChanged("wOutstanding_POKER_Bal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wOutstanding_POKER_N {
+            get {
+                return this.wOutstanding_POKER_NField;
+            }
+            set {
+                if ((this.wOutstanding_POKER_NField.Equals(value) != true)) {
+                    this.wOutstanding_POKER_NField = value;
+                    this.RaisePropertyChanged("wOutstanding_POKER_N");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wOutstanding_POKER_OD {
+            get {
+                return this.wOutstanding_POKER_ODField;
+            }
+            set {
+                if ((this.wOutstanding_POKER_ODField.Equals(value) != true)) {
+                    this.wOutstanding_POKER_ODField = value;
+                    this.RaisePropertyChanged("wOutstanding_POKER_OD");
                 }
             }
         }
@@ -41430,19 +41483,6 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wOutstanding_Y_OD_Bal {
-            get {
-                return this.wOutstanding_Y_OD_BalField;
-            }
-            set {
-                if ((this.wOutstanding_Y_OD_BalField.Equals(value) != true)) {
-                    this.wOutstanding_Y_OD_BalField = value;
-                    this.RaisePropertyChanged("wOutstanding_Y_OD_Bal");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wOutstanding_Y_OD_loan {
             get {
                 return this.wOutstanding_Y_OD_loanField;
@@ -41490,6 +41530,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wOverOutstandingField.Equals(value) != true)) {
                     this.wOverOutstandingField = value;
                     this.RaisePropertyChanged("wOverOutstanding");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wPokerCreditAmt {
+            get {
+                return this.wPokerCreditAmtField;
+            }
+            set {
+                if ((this.wPokerCreditAmtField.Equals(value) != true)) {
+                    this.wPokerCreditAmtField = value;
+                    this.RaisePropertyChanged("wPokerCreditAmt");
                 }
             }
         }
@@ -41984,6 +42037,58 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wRealOutstanding_OD_SumField.Equals(value) != true)) {
                     this.wRealOutstanding_OD_SumField = value;
                     this.RaisePropertyChanged("wRealOutstanding_OD_Sum");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wRealOutstanding_POKER {
+            get {
+                return this.wRealOutstanding_POKERField;
+            }
+            set {
+                if ((this.wRealOutstanding_POKERField.Equals(value) != true)) {
+                    this.wRealOutstanding_POKERField = value;
+                    this.RaisePropertyChanged("wRealOutstanding_POKER");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wRealOutstanding_POKER_Bal {
+            get {
+                return this.wRealOutstanding_POKER_BalField;
+            }
+            set {
+                if ((this.wRealOutstanding_POKER_BalField.Equals(value) != true)) {
+                    this.wRealOutstanding_POKER_BalField = value;
+                    this.RaisePropertyChanged("wRealOutstanding_POKER_Bal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wRealOutstanding_POKER_N {
+            get {
+                return this.wRealOutstanding_POKER_NField;
+            }
+            set {
+                if ((this.wRealOutstanding_POKER_NField.Equals(value) != true)) {
+                    this.wRealOutstanding_POKER_NField = value;
+                    this.RaisePropertyChanged("wRealOutstanding_POKER_N");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wRealOutstanding_POKER_OD {
+            get {
+                return this.wRealOutstanding_POKER_ODField;
+            }
+            set {
+                if ((this.wRealOutstanding_POKER_ODField.Equals(value) != true)) {
+                    this.wRealOutstanding_POKER_ODField = value;
+                    this.RaisePropertyChanged("wRealOutstanding_POKER_OD");
                 }
             }
         }
@@ -42608,6 +42713,45 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wTTLOutstanding_MTH_ODField.Equals(value) != true)) {
                     this.wTTLOutstanding_MTH_ODField = value;
                     this.RaisePropertyChanged("wTTLOutstanding_MTH_OD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTTLOutstanding_POKER {
+            get {
+                return this.wTTLOutstanding_POKERField;
+            }
+            set {
+                if ((this.wTTLOutstanding_POKERField.Equals(value) != true)) {
+                    this.wTTLOutstanding_POKERField = value;
+                    this.RaisePropertyChanged("wTTLOutstanding_POKER");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTTLOutstanding_POKER_N {
+            get {
+                return this.wTTLOutstanding_POKER_NField;
+            }
+            set {
+                if ((this.wTTLOutstanding_POKER_NField.Equals(value) != true)) {
+                    this.wTTLOutstanding_POKER_NField = value;
+                    this.RaisePropertyChanged("wTTLOutstanding_POKER_N");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTTLOutstanding_POKER_OD {
+            get {
+                return this.wTTLOutstanding_POKER_ODField;
+            }
+            set {
+                if ((this.wTTLOutstanding_POKER_ODField.Equals(value) != true)) {
+                    this.wTTLOutstanding_POKER_ODField = value;
+                    this.RaisePropertyChanged("wTTLOutstanding_POKER_OD");
                 }
             }
         }
@@ -43504,6 +43648,15 @@ namespace RollsMary.Base.BaseService {
         private decimal wOutstanding_OD_SumField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wOutstanding_POKERField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wOutstanding_POKER_NField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wOutstanding_POKER_ODField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wOutstanding_StoreField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -43532,6 +43685,9 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wOutstanding_Y_loanField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wPokerCreditAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wRealOutstanding_CAPField;
@@ -43625,6 +43781,15 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wRealOutstanding_OD_SumField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wRealOutstanding_POKERField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wRealOutstanding_POKER_NField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wRealOutstanding_POKER_ODField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wRealOutstanding_SumField;
@@ -43754,6 +43919,15 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTTLOutstanding_MTH_ODField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTTLOutstanding_POKERField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTTLOutstanding_POKER_NField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTTLOutstanding_POKER_ODField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTTLOutstanding_YField;
@@ -44501,6 +44675,45 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wOutstanding_POKER {
+            get {
+                return this.wOutstanding_POKERField;
+            }
+            set {
+                if ((this.wOutstanding_POKERField.Equals(value) != true)) {
+                    this.wOutstanding_POKERField = value;
+                    this.RaisePropertyChanged("wOutstanding_POKER");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wOutstanding_POKER_N {
+            get {
+                return this.wOutstanding_POKER_NField;
+            }
+            set {
+                if ((this.wOutstanding_POKER_NField.Equals(value) != true)) {
+                    this.wOutstanding_POKER_NField = value;
+                    this.RaisePropertyChanged("wOutstanding_POKER_N");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wOutstanding_POKER_OD {
+            get {
+                return this.wOutstanding_POKER_ODField;
+            }
+            set {
+                if ((this.wOutstanding_POKER_ODField.Equals(value) != true)) {
+                    this.wOutstanding_POKER_ODField = value;
+                    this.RaisePropertyChanged("wOutstanding_POKER_OD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wOutstanding_Store {
             get {
                 return this.wOutstanding_StoreField;
@@ -44626,6 +44839,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wOutstanding_Y_loanField.Equals(value) != true)) {
                     this.wOutstanding_Y_loanField = value;
                     this.RaisePropertyChanged("wOutstanding_Y_loan");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wPokerCreditAmt {
+            get {
+                return this.wPokerCreditAmtField;
+            }
+            set {
+                if ((this.wPokerCreditAmtField.Equals(value) != true)) {
+                    this.wPokerCreditAmtField = value;
+                    this.RaisePropertyChanged("wPokerCreditAmt");
                 }
             }
         }
@@ -45029,6 +45255,45 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wRealOutstanding_OD_SumField.Equals(value) != true)) {
                     this.wRealOutstanding_OD_SumField = value;
                     this.RaisePropertyChanged("wRealOutstanding_OD_Sum");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wRealOutstanding_POKER {
+            get {
+                return this.wRealOutstanding_POKERField;
+            }
+            set {
+                if ((this.wRealOutstanding_POKERField.Equals(value) != true)) {
+                    this.wRealOutstanding_POKERField = value;
+                    this.RaisePropertyChanged("wRealOutstanding_POKER");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wRealOutstanding_POKER_N {
+            get {
+                return this.wRealOutstanding_POKER_NField;
+            }
+            set {
+                if ((this.wRealOutstanding_POKER_NField.Equals(value) != true)) {
+                    this.wRealOutstanding_POKER_NField = value;
+                    this.RaisePropertyChanged("wRealOutstanding_POKER_N");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wRealOutstanding_POKER_OD {
+            get {
+                return this.wRealOutstanding_POKER_ODField;
+            }
+            set {
+                if ((this.wRealOutstanding_POKER_ODField.Equals(value) != true)) {
+                    this.wRealOutstanding_POKER_ODField = value;
+                    this.RaisePropertyChanged("wRealOutstanding_POKER_OD");
                 }
             }
         }
@@ -45588,6 +45853,45 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wTTLOutstanding_MTH_ODField.Equals(value) != true)) {
                     this.wTTLOutstanding_MTH_ODField = value;
                     this.RaisePropertyChanged("wTTLOutstanding_MTH_OD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTTLOutstanding_POKER {
+            get {
+                return this.wTTLOutstanding_POKERField;
+            }
+            set {
+                if ((this.wTTLOutstanding_POKERField.Equals(value) != true)) {
+                    this.wTTLOutstanding_POKERField = value;
+                    this.RaisePropertyChanged("wTTLOutstanding_POKER");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTTLOutstanding_POKER_N {
+            get {
+                return this.wTTLOutstanding_POKER_NField;
+            }
+            set {
+                if ((this.wTTLOutstanding_POKER_NField.Equals(value) != true)) {
+                    this.wTTLOutstanding_POKER_NField = value;
+                    this.RaisePropertyChanged("wTTLOutstanding_POKER_N");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTTLOutstanding_POKER_OD {
+            get {
+                return this.wTTLOutstanding_POKER_ODField;
+            }
+            set {
+                if ((this.wTTLOutstanding_POKER_ODField.Equals(value) != true)) {
+                    this.wTTLOutstanding_POKER_ODField = value;
+                    this.RaisePropertyChanged("wTTLOutstanding_POKER_OD");
                 }
             }
         }

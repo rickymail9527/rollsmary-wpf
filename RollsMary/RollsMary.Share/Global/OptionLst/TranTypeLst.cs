@@ -68,6 +68,9 @@ namespace RollsMary.Share.Global.OptionLst {
 
             __lst.Add(new Option() { Key = "GCR", Title = Lang.type_CR, Color = new SolidColorBrush(Colors.Red) });
             __lst.Add(new Option() { Key = "GCS", Title = Lang.type_CS, Color = new SolidColorBrush(Colors.Green) });
+
+            __lst.Add(new Option() { Key = "PO", Title = Lang.type_PO, Color = new SolidColorBrush(Colors.Red) });
+            __lst.Add(new Option() { Key = "PR", Title = Lang.type_PR, Color = new SolidColorBrush(Colors.Green) });
         }
 
         public static List<Option> Options { get { return __lst; } }

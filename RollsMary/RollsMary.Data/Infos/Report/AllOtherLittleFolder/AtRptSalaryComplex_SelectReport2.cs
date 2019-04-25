@@ -1855,7 +1855,7 @@ namespace RollsMary.Data.Infos.Report {
                 //SysUtil.WriteEvtLog("error", "ActiveReport-rMarkerReport pCompaniesStr", ex);
                 AcsUtils.WriteEvtLog(ex.Message, ex);
             }
-            List<GetRptMarkerResult> _recDefaultLstMain = _markerDataLst.Where(q => q.wTranType == "SO" || q.wTranType == "IO" || q.wTranType == "CIO").ToList();
+            List<GetRptMarkerResult> _recDefaultLstMain = _markerDataLst.Where(q => q.wTranType == "SO" || q.wTranType == "IO" || q.wTranType == "CIO" || q.wTranType == "PO").ToList();
 
             string pShowSubLevelCName = "";
             if (_markerDataLst.Count() > 0) {

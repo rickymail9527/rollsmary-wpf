@@ -594,6 +594,8 @@ namespace RollsMary.Share.OptionItem {
             Add("SR", Lang.txtTranGroupReS);
             Add("CIO", Lang.txtComIOU);
             Add("CIR", Lang.txtTranGroupReCI);
+            Add("PO", Lang.type_PO);
+            Add("PR", Lang.type_PR);
         }
     }
 
@@ -604,6 +606,7 @@ namespace RollsMary.Share.OptionItem {
             Add("IR", Lang.txtTranGroupReI);
             Add("SO", Lang.global_txtIOUTran_SO);
             Add("CASH", Lang.RollTypeCodeCash);
+            Add("PO", Lang.type_PO);
         }
     }
 
@@ -613,6 +616,7 @@ namespace RollsMary.Share.OptionItem {
             Add("IO", Lang.txtTranGroupI);
             Add("SO", Lang.global_txtIOUTran_SO);
             Add("CIO", Lang.txtComIOU);
+            Add("PO", Lang.type_PO);
         }
     }
 
@@ -634,6 +638,8 @@ namespace RollsMary.Share.OptionItem {
             Add("IR", Lang.txtTranGroupReI);
             Add("SO", Lang.global_txtIOUTran_SO);
             Add("SR", Lang.txtTranGroupReS);
+            Add("PO", Lang.type_PO);
+            Add("PR", Lang.type_PR);
             Add("CIO", Lang.txtComIOU);
             Add("CIR", Lang.txtTranGroupReCI);
             Add("TSO", Lang.txtInsSave);

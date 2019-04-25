@@ -1539,22 +1539,8 @@
                                         <RowDefinition />
                                         <RowDefinition />
                                         <RowDefinition />
+                                        <RowDefinition />
                                     </Grid.RowDefinitions>
-
-
-
-                                    <!--  Row 12  -->
-                                    <Border
-                                        Grid.Row="12"
-                                        Grid.Column="2"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock
-                                                Foreground="{StaticResource Brush_AgentSummary_4_Text}"
-                                                Style="{StaticResource TextStyle_Data}"
-                                                Text="{Binding wRealOutstanding_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                        </Border>
-                                    </Border>
 
                                     <!--  Row 0  -->
                                     <Border
@@ -1656,7 +1642,7 @@
                                         Grid.Column="0"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
                                         <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_optCashType_CH}" />
+                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wPokerCredit}" />
                                         </Border>
                                     </Border>
                                     <Border
@@ -1664,7 +1650,7 @@
                                         Grid.Column="0"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
                                         <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtIOUFreeze}" />
+                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_optCashType_CH}" />
                                         </Border>
                                     </Border>
                                     <Border
@@ -1672,7 +1658,7 @@
                                         Grid.Column="0"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
                                         <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.txtExpCreditAmt}" />
+                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtIOUFreeze}" />
                                         </Border>
                                     </Border>
                                     <Border
@@ -1680,11 +1666,19 @@
                                         Grid.Column="0"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
                                         <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtForeign}" />
+                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.txtExpCreditAmt}" />
                                         </Border>
                                     </Border>
                                     <Border
                                         Grid.Row="10"
+                                        Grid.Column="0"
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtForeign}" />
+                                        </Border>
+                                    </Border>
+                                    <Border
+                                        Grid.Row="11"
                                         Grid.Column="0"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
                                         <Border Style="{StaticResource BorderStyle_Label}">
@@ -1767,21 +1761,20 @@
                                                 <TextBlock
                                                     Foreground="{StaticResource Brush_AgentSummary_1_Text}"
                                                     Style="{StaticResource TextStyle_Data}"
-                                                    Text="{Binding wCashLoanAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    Text="{Binding wPokerCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                             </StackPanel>
                                         </Border>
                                     </Border>
                                     <Border
                                         Grid.Row="7"
                                         Grid.Column="1"
-                                        Grid.ColumnSpan="2"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
                                         <Border Style="{StaticResource BorderStyle_OddRow}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
                                                     Foreground="{StaticResource Brush_AgentSummary_1_Text}"
                                                     Style="{StaticResource TextStyle_Data}"
-                                                    Text="{Binding wIOUFreezeAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    Text="{Binding wCashLoanAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                             </StackPanel>
                                         </Border>
                                     </Border>
@@ -1795,16 +1788,30 @@
                                                 <TextBlock
                                                     Foreground="{StaticResource Brush_AgentSummary_1_Text}"
                                                     Style="{StaticResource TextStyle_Data}"
-                                                    Text="{Binding wEXPCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                    ToolTip="{x:Static lang:Lang.txtToolTip_EXPCREDITAMT}" />
+                                                    Text="{Binding wIOUFreezeAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                             </StackPanel>
                                         </Border>
                                     </Border>
                                     <Border
                                         Grid.Row="9"
                                         Grid.Column="1"
+                                        Grid.ColumnSpan="2"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
                                         <Border Style="{StaticResource BorderStyle_OddRow}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock
+                                                    Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                                    Style="{StaticResource TextStyle_Data}"
+                                                    Text="{Binding wEXPCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    ToolTip="{x:Static lang:Lang.txtToolTip_EXPCREDITAMT}" />
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border
+                                        Grid.Row="10"
+                                        Grid.Column="1"
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
                                                     Foreground="{StaticResource Brush_AgentSummary_1_Text}"
@@ -1814,10 +1821,10 @@
                                         </Border>
                                     </Border>
                                     <Border
-                                        Grid.Row="10"
+                                        Grid.Row="11"
                                         Grid.Column="1"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <Border Style="{StaticResource BorderStyle_OddRow}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
                                                     Foreground="{StaticResource Brush_AgentSummary_1_Text}"
@@ -1847,7 +1854,7 @@
                                         Grid.Row="5"
                                         Grid.Column="2"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
-                                        <Border Background="{Binding wCIOOverdueColor}" Style="{StaticResource BorderStyle_OddRow}">
+                                        <Border Background="{Binding wCIOOverdueColor}" Style="{StaticResource BorderStyle_RightBottom}">
                                             <StackPanel>
                                                 <TextBlock
                                                     Foreground="{StaticResource Brush_AgentSummary_4_Text}"
@@ -1860,6 +1867,19 @@
                                         Grid.Row="6"
                                         Grid.Column="2"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock
+                                                    Foreground="{StaticResource Brush_AgentSummary_4_Text}"
+                                                    Style="{StaticResource TextStyle_Data}"
+                                                    Text="{Binding wOutstanding_POKER, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border
+                                        Grid.Row="7"
+                                        Grid.Column="2"
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
                                         <Border Style="{StaticResource BorderStyle_RightBottom}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
@@ -1870,10 +1890,10 @@
                                         </Border>
                                     </Border>
                                     <Border
-                                        Grid.Row="9"
+                                        Grid.Row="10"
                                         Grid.Column="2"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
                                             <StackPanel>
                                                 <TextBlock
                                                     Foreground="{StaticResource Brush_AgentSummary_4_Text}"
@@ -1883,10 +1903,10 @@
                                         </Border>
                                     </Border>
                                     <Border
-                                        Grid.Row="10"
+                                        Grid.Row="11"
                                         Grid.Column="2"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <Border Style="{StaticResource BorderStyle_OddRow}">
                                             <StackPanel>
                                                 <TextBlock
                                                     Foreground="{StaticResource Brush_AgentSummary_4_Text}"
@@ -1934,7 +1954,7 @@
                                         Grid.Column="3"
                                         VerticalAlignment="Stretch"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <Border Style="{StaticResource BorderStyle_OddRow}">
                                             <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                                                 <TextBlock
                                                     Foreground="{StaticResource Brush_AgentSummary_5_Text}"
@@ -1949,7 +1969,7 @@
                                         Grid.Column="3"
                                         VerticalAlignment="Stretch"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
                                             <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                                                 <TextBlock
                                                     Foreground="{StaticResource Brush_AgentSummary_5_Text}"
@@ -1972,6 +1992,7 @@
                                             </StackPanel>
                                         </Border>
                                     </Border>
+                                    <!--  POKER  -->
                                     <Border
                                         Grid.Row="6"
                                         Grid.Column="3"
@@ -1981,12 +2002,12 @@
                                                 <TextBlock
                                                     Foreground="{StaticResource Brush_AgentSummary_5_Text}"
                                                     Style="{StaticResource TextStyle_Data}"
-                                                    Text="{Binding wRealOutstanding_CH_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    Text="{Binding wRealOutstanding_POKER_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                             </StackPanel>
                                         </Border>
                                     </Border>
                                     <Border
-                                        Grid.Row="9"
+                                        Grid.Row="7"
                                         Grid.Column="3"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
                                         <Border Style="{StaticResource BorderStyle_OddRow}">
@@ -1994,7 +2015,7 @@
                                                 <TextBlock
                                                     Foreground="{StaticResource Brush_AgentSummary_5_Text}"
                                                     Style="{StaticResource TextStyle_Data}"
-                                                    Text="{Binding wRealOutstanding_F_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    Text="{Binding wRealOutstanding_CH_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                             </StackPanel>
                                         </Border>
                                     </Border>
@@ -2007,8 +2028,34 @@
                                                 <TextBlock
                                                     Foreground="{StaticResource Brush_AgentSummary_5_Text}"
                                                     Style="{StaticResource TextStyle_Data}"
+                                                    Text="{Binding wRealOutstanding_F_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border
+                                        Grid.Row="11"
+                                        Grid.Column="3"
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock
+                                                    Foreground="{StaticResource Brush_AgentSummary_5_Text}"
+                                                    Style="{StaticResource TextStyle_Data}"
                                                     Text="{Binding wRealOutstanding_Y_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                             </StackPanel>
+                                        </Border>
+                                    </Border>
+
+                                    <!--  Row 12  -->
+                                    <Border
+                                        Grid.Row="12"
+                                        Grid.Column="2"
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock
+                                                Foreground="{StaticResource Brush_AgentSummary_4_Text}"
+                                                Style="{StaticResource TextStyle_Data}"
+                                                Text="{Binding wRealOutstanding_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                         </Border>
                                     </Border>
 

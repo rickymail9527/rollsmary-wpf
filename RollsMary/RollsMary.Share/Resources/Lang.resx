@@ -2376,6 +2376,9 @@
   <data name="global_txtCreditAmtU" xml:space="preserve">
     <value>U可簽額</value>
   </data>
+  <data name="global_txtCreditAmtPOKER" xml:space="preserve">
+    <value>POKER額</value>
+  </data>
   <data name="global_txtCredited" xml:space="preserve">
     <value>已簽額</value>
   </data>
@@ -4013,6 +4016,9 @@
   </data>
   <data name="RollSourceType_IOU" xml:space="preserve">
     <value>IOU</value>
+  </data>
+  <data name="RollSourceType_POKER" xml:space="preserve">
+    <value>POKER</value>
   </data>
   <data name="RollSourceType_MASTER" xml:space="preserve">
     <value>娛樂場額</value>
@@ -15948,6 +15954,12 @@
   </data>
   <data name="type_IR" xml:space="preserve">
     <value>歸還IOU</value>
+  </data>
+  <data name="type_PO" xml:space="preserve">
+    <value>POKER</value>
+  </data>
+  <data name="type_PR" xml:space="preserve">
+    <value>歸還POKER</value>
   </data>
   <data name="type_LongTerm" xml:space="preserve">
     <value>長期</value>
@@ -30743,8 +30755,14 @@
   <data name="typePOPROLLINGTIPS_Core" xml:space="preserve">
     <value>水錢</value>
   </data>
+  <data name="wPokerCredit" xml:space="preserve">
+    <value>Poker額</value>
+  </data>
   <data name="wPokerCreditAmt" xml:space="preserve">
     <value>Poker額(萬)</value>
+  </data>
+  <data name="typeMarkerActionType_POKER" xml:space="preserve">
+    <value>Poker</value>
   </data>
   <data name="wCapitalChipAmt" xml:space="preserve">
     <value>本金(萬)</value>

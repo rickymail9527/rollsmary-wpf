@@ -270,6 +270,10 @@ namespace RollsMary.Marker.ViewModel {
                     case "HOLD_MAXIOU":
                         IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource);
                         break;
+
+                    case "POKER":
+                        IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource_Poker);                        
+                        break;
                 }
 
                 //UcAgentVM.Reset();
@@ -1665,6 +1669,8 @@ namespace RollsMary.Marker.ViewModel {
                             MarkerActionType = "HOLD_STORE";
                         } else if (IOUTranResult.wMaxIOUHoldAmt > 0) {
                             MarkerActionType = "HOLD_MAXIOU";
+                        } else if (IOUTranResult.wRollSource == "POKER") {
+                            MarkerActionType = "POKER";
                         } else {
                             MarkerActionType = "IOU";
                         }
@@ -3011,6 +3017,42 @@ namespace RollsMary.Marker.ViewModel {
                                 _OutStandingAmountHKD = _TtlIOUAmountHKD - _tmpTTLIOUAmountHKD;
                                 _wContractNo = "";
 
+                                #region POKER
+
+                                if (_startAgentLv == i && MarkerActionType == "POKER") {
+
+                                    _Bal = 0;
+                                    _Bal = _AgentSummaryCredit.wRealOutstanding_POKER_Bal;
+
+                                    _wRealAmount = 0;
+                                    if (_OutStandingAmountHKD > 0 && _Bal > 0) {
+                                        _wRollSource = "POKER";
+
+                                        _tmpIOUAmountHKD = _Bal >= _OutStandingAmountHKD ? _OutStandingAmountHKD : _Bal;
+
+                                        Cal_RealAmount(_TtlIOUAmount, _TtlIOUAmountHKD, _Bal, _tmpIOUAmountHKD, _tmpTTLIOUAmountHKD, out _wRealAmount, out _tmpTTLIOUAmountHKD, out _OutStandingAmountHKD);
+
+                                        if (IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).Count() > 0) {
+                                            _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
+                                        }
+
+                                        if (_wRealAmount > 0) {
+                                            IOUSplitLst.Add(new IOUSplitModel() {
+                                                wAgentCodeIn = _wCreditAgentCodeIn,
+                                                wAgentCode_Display = _wCreditAgentCode_Display,
+                                                wDisplayAmount = _wRealAmount,
+                                                wAmount = _wRealAmount,
+                                                wPendingAmount = _wRealAmount,
+                                                wRollSource = _wRollSource,
+                                                wContractNo = _wContractNo
+                                            });
+                                        }
+                                    }
+
+                                }
+
+                                #endregion
+
                                 #region 股本
 
                                 _Bal = 0;
@@ -3511,6 +3553,42 @@ namespace RollsMary.Marker.ViewModel {
                                 _wCreditAgentCode_Display = _AgentSummaryCredit.wAgentCode_Display;
                                 _OutStandingAmountHKD = _TtlIOUAmountHKD - _tmpTTLIOUAmountHKD;
                                 _wContractNo = "";
+
+                                #region POKER
+
+                                if (_startAgentLv == i && MarkerActionType == "POKER") {
+
+                                    _Bal = 0;
+                                    _Bal = _AgentSummaryCredit.wRealOutstanding_POKER_Bal;
+
+                                    _wRealAmount = 0;
+                                    if (_OutStandingAmountHKD > 0 && _Bal > 0) {
+                                        _wIOUSource = "POKER";
+
+                                        _tmpIOUAmountHKD = _Bal >= _OutStandingAmountHKD ? _OutStandingAmountHKD : _Bal;
+
+                                        Cal_RealAmount(_TtlIOUAmount, _TtlIOUAmountHKD, _Bal, _tmpIOUAmountHKD, _tmpTTLIOUAmountHKD, out _wRealAmount, out _tmpTTLIOUAmountHKD, out _OutStandingAmountHKD);
+
+                                        if (IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).Count() > 0) {
+                                            _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
+                                        }
+
+                                        if (_wRealAmount > 0) {
+                                            IOUSplitLst_IOUSource.Add(new IOUSplitModel() {
+                                                wAgentCodeIn = _wCreditAgentCodeIn,
+                                                wAgentCode_Display = _wCreditAgentCode_Display,
+                                                wDisplayAmount = _wRealAmount,
+                                                wAmount = _wRealAmount,
+                                                wPendingAmount = _wRealAmount,
+                                                wIOUSource = _wIOUSource,
+                                                wContractNo = _wContractNo
+                                            });
+                                        }
+                                    }
+
+                                }
+
+                                #endregion
 
                                 #region 股本
 

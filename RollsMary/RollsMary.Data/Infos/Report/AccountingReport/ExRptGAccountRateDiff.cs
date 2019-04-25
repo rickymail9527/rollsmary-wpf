@@ -106,7 +106,7 @@ namespace RollsMary.Data.Infos.Report {
                         foreach (GetRptAccountRateDiffResult subItem in _ioulst) { //.OrderBy(q => q.wDate)
                             if (!string.IsNullOrEmpty(subItem.wIOURefNo)) {
                                 _ws.Cells["S" + _iouCurrRow].Value = subItem.wIOUDateTime.Value.ToString(ConstantString.STR_DATEMINUTE);
-                                if (subItem.wTranType == "IO" || subItem.wTranType == "SO" || subItem.wTranType == "CIO") {
+                                if (subItem.wTranType == "IO" || subItem.wTranType == "SO" || subItem.wTranType == "CIO" || subItem.wTranType == "PO") {
                                     _ws.Cells["R" + _iouCurrRow].Value = subItem.wIOURefNo;
                                     _ws.Cells["T" + _iouCurrRow].Value = (double)subItem.wAmount / _sBase;
                                     _ws.Cells["T" + _iouCurrRow].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
