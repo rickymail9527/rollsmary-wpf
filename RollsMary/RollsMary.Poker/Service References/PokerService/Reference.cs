@@ -1015,6 +1015,9 @@ namespace RollsMary.Poker.PokerService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal RatioField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string AgentCodeIn {
             get {
@@ -1032,6 +1035,16 @@ namespace RollsMary.Poker.PokerService {
             }
             set {
                 this.RatioField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                this.RecordStateField = value;
             }
         }
     }
@@ -2283,9 +2296,6 @@ namespace RollsMary.Poker.PokerService {
         private string IVRPWDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal InsBalanceChipAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PokaiAppRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2390,16 +2400,6 @@ namespace RollsMary.Poker.PokerService {
             }
             set {
                 this.IVRPWDField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal InsBalanceChipAmt {
-            get {
-                return this.InsBalanceChipAmtField;
-            }
-            set {
-                this.InsBalanceChipAmtField = value;
             }
         }
         
@@ -4134,7 +4134,10 @@ namespace RollsMary.Poker.PokerService {
         private string AgentPokerNickNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal RatioField;
+        private System.Nullable<decimal> RatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -4212,7 +4215,7 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal Ratio {
+        public System.Nullable<decimal> Ratio {
             get {
                 return this.RatioField;
             }
@@ -4220,6 +4223,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((this.RatioField.Equals(value) != true)) {
                     this.RatioField = value;
                     this.RaisePropertyChanged("Ratio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
+                    this.RecordStateField = value;
+                    this.RaisePropertyChanged("RecordState");
                 }
             }
         }

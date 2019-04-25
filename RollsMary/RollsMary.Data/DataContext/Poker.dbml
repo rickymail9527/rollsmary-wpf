@@ -51,18 +51,6 @@
       <Column Name="CrtByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GenPokerInsuranceRatio" Method="GenPokerInsuranceRatio">
-    <Parameter Name="PokerTranRid" Parameter="pokerTranRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="PokaiAppRID" Parameter="pokaiAppRID" Type="System.String" DbType="VarChar(36)" />
-    <ElementType Name="GenPokerInsuranceRatioResult">
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="AgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="AgentPokerNickName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="Ratio" Type="System.Decimal" DbType="Decimal(12,6) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetPokerInsuranceTranDtl" Method="GetPokerInsuranceTranDtl">
     <Parameter Name="pPokerInsTranRID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pPokerInsTranDtlRID" Type="System.Int64" DbType="BigInt" />
@@ -427,6 +415,19 @@
       <Column Name="TranRefRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="UUID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="IsVoid" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GenPokerInsuranceRatio" Method="GenPokerInsuranceRatio">
+    <Parameter Name="PokerTranRid" Parameter="pokerTranRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="PokaiAppRID" Parameter="pokaiAppRID" Type="System.String" DbType="VarChar(36)" />
+    <ElementType Name="GenPokerInsuranceRatioResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="AgentPokerNickName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Ratio" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="RecordState" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
