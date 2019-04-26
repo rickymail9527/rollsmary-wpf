@@ -1,0 +1,5 @@
+﻿1.[SUNERP].[dbo].[TelebetTranDtl]
+2.[SUNERP].[spq].[GetTelebetTranFundInRequest]
+3.[SUNERP].[spa].[SetTelebetTranDtl]
+4.[SUNERP].[spq].[GetTelebetTranDtlByRowID]
+5.[SUNERP].[spa].[SetProcessTelebetTran]

@@ -1,0 +1,201 @@
+﻿CREATE PROCEDURE [util].[GetRoleFunctionList]
+(	
+	/*
+		Select * from mRole Where wRoleCd='Administrator'
+		exec util.GetRoleFunctionList 'Administrator'
+		exec util.GetRoleFunctionList ''
+	*/
+	@pRoleCd VARCHAR(15)
+)
+AS
+BEGIN
+	SET NOCOUNT ON
+	SET XACT_ABORT ON  --  automatically rolls back the current transaction when a Transact-SQL statement raises a run-time error
+	CREATE TABLE #sFunctionName
+	(
+		wRowID BIGINT IDENTITY(1,1) NOT NULL,
+		wFunctionCd NVARCHAR(150),
+		wCName NVARCHAR(1000)
+	);
+	CREATE NONCLUSTERED INDEX IDX_FN1 ON #sFunctionName (wFunctionCd)
+
+	CREATE TABLE #sRoleFunctionListMain
+    (
+		wRowID BIGINT IDENTITY(1,1) NOT NULL,
+		wRoleName NVARCHAR(50),
+		wRoleRid BIGINT,
+		wRoleCd VARCHAR(15),
+		wFunctionCd VARCHAR(40),
+		wView CHAR(1),
+		wMenu CHAR(1),
+		wSearch CHAR(1),
+		wInsert CHAR(1),
+		wUpdate CHAR(1),
+		wDelete CHAR(1),
+		wPrint CHAR(1),
+		wExport CHAR(1)
+    );
+	CREATE NONCLUSTERED INDEX IDX_RFMAIN1 ON #sRoleFunctionListMain (wRoleRid, wFunctionCd)
+	
+	CREATE TABLE #sRoleFunctionOtherGrp
+	(
+		wRoleRid BIGINT,
+		wFunctionCd NVARCHAR(150),
+		wOtherFunction NVARCHAR(500)
+	);
+	CREATE NONCLUSTERED INDEX IDX_FNGRP1 ON #sRoleFunctionOtherGrp (wRoleRid, wFunctionCd)
+
+	DECLARE @sRoleRid BIGINT
+	SELECT @sRoleRid=RowID FROM mRole WHERE wRoleCd=@pRoleCd
+	---------------------------------------------------------------------------------------------------------------------
+	-- Insert Function Name List
+	;WITH cteFunctionName AS
+	 (
+		SELECT (CASE WHEN SUBSTRING(wCode, 1, 4)='type' AND (wCode LIKE N'%_core%' OR wCode LIKE N'%_report%') THEN
+					REPLACE(REPLACE(REPLACE(SUBSTRING(wCode, 5,100),'_Core',''),'_ReportGrp',''),'_Report','')
+				ELSE 
+					--(CASE WHEN SUBSTRING(wCode, 1, 3)='txt' THEN SUBSTRING(wCode, 4,100) 
+					--ELSE
+					wCode 
+					--END)
+				END) AS wFunctionCd, 
+				wCName
+		FROM mfunctionNaming --WHERE wCode LIKE N'type%' AND (wCode LIKE N'%_Core%' OR wCode LIKE N'%_Report%')
+	 )
+	 INSERT INTO #sFunctionName
+	         ( wFunctionCd, wCName )
+	 SELECT f.wFunctionCd, -- wFunctionCd - nvarchar(150)
+				f.wCName  -- wCName - nvarchar(100)
+	      FROM cteFunctionName f	
+	
+	----------------------------------------
+	-- Insert Main Function Role List
+	;WITH cteRoleFunctionMain AS 
+	(
+		--"VIEW", "MENU", "SEARCH", "INSERT", "UPDATE", "DELETE", "PRINT", "EXPORT"
+		SELECT s1.wRoleName, s1.wRoleRid, s1.wRoleCd, s1.wFunctionCd, 
+			max(isnull([View],'')) as wView, max(isnull([MENU],'')) as wMenu, max(isnull([SEARCH],'')) as wSearch,
+			max(isnull([INSERT],'')) as wInsert, max(isnull([UPDATE],'')) as wUpdate, max(isnull([DELETE],'')) as wDelete,
+			max(isnull([PRINT],'')) as wPrint, max(isnull([EXPORT],'')) as wExport
+		 FROM 
+			(SELECT r.wTitle AS wRoleName, rf.* 
+				FROM dbo.mRoleFunction rf
+				INNER JOIN dbo.mRole r ON r.RowID=rf.wRoleRid	 
+				WHERE wStatus='A' AND (rf.wRoleRid=@sRoleRid OR @sRoleRid IS NULL)
+			) AS t
+		 pivot (max(wStatus) for wActionType In ([VIEW], [MENU], [SEARCH], [INSERT], [UPDATE], [DELETE], [PRINT], [EXPORT])) as s1	 
+		 GROUP BY s1.wRoleName, s1.wRoleRid, s1.wRoleCd, s1.wFunctionCd
+	) 
+	INSERT INTO #sRoleFunctionListMain
+	        ( wRoleName ,
+	          wRoleRid ,
+	          wRoleCd ,
+	          wFunctionCd ,
+	          wView ,
+	          wMenu ,
+	          wSearch ,
+	          wInsert ,
+	          wUpdate ,
+	          wDelete ,
+	          wPrint ,
+	          wExport
+	        )
+	SELECT c.wRoleName , -- wRoleName - nvarchar(50)
+	          c.wRoleRid , -- wRoleRid - bigint
+	          c.wRoleCd , -- wRoleCd - varchar(15)
+	          c.wFunctionCd , -- wFunctionCd - varchar(40)
+	          c.wView , -- wView - char(1)
+	          c.wMenu , -- wMenu - char(1)
+	          c.wSearch , -- wSearch - char(1)
+	          c.wInsert , -- wInsert - char(1)
+	          c.wUpdate , -- wUpdate - char(1)
+	          c.wDelete , -- wDelete - char(1)
+	          c.wPrint , -- wPrint - char(1)
+	          c.wExport  -- wExport - char(1)
+	      FROM cteRoleFunctionMain c
+
+	----------------------------------------
+	-- Insert Sub Function Role List
+	;WITH cteRoleFunctionOther AS (
+		--Not IN "VIEW", "MENU", "SEARCH", "INSERT", "UPDATE", "DELETE", "PRINT", "EXPORT"
+		SELECT rf.wRoleRid, rf.wFunctionCd, rf.wActionType, rf.wStatus, fn.wCName AS wActionTypeName
+			FROM dbo.mRoleFunction rf
+				INNER JOIN #sFunctionName fn ON fn.wFunctionCd= 'action_' + rf.wActionType + '_type'
+			WHERE wStatus='A' AND rf.wActionType NOT IN ('VIEW', 'MENU', 'SEARCH', 'INSERT', 'UPDATE', 'DELETE', 'PRINT', 'EXPORT')
+					AND (rf.wRoleRid=@sRoleRid OR @sRoleRid IS NULL)
+	)
+	,cteRoleFunctionOtherGrp AS (
+		SELECT c.wRoleRid, c.wFunctionCd,
+			STUFF(( SELECT  DISTINCT ' + ' + '['+s.wActionTypeName +']'
+					FROM    cteRoleFunctionOther s
+					WHERE   s.wRoleRid=c.wRoleRid AND s.wFunctionCd=c.wFunctionCd
+							AND s.wActionType In (SELECT DISTINCT wActionType FROM mFunction)
+					FOR XML PATH('')
+					), 1, 2, '') AS wOtherFunction
+		from cteRoleFunctionOther c
+		GROUP BY c.wRoleRid, c.wFunctionCd
+	)
+	INSERT INTO #sRoleFunctionOtherGrp
+	        ( wRoleRid ,
+	          wFunctionCd ,
+	          wOtherFunction
+	        )
+	SELECT c.wRoleRid , -- wRoleRid - bigint
+	          c.wFunctionCd , -- wFunctionCd - nvarchar(150)
+	          c.wOtherFunction  -- wOtherFunction - nvarchar(500)
+	      FROM cteRoleFunctionOtherGrp c
+		  
+	---------------------------------------------------------------------------------------------------------------------	
+	 ;WITH cteFunctionStart AS
+	 (
+		 SELECT fn.wCName AS wFunctionName, f.wFunctionCd, f.wParentCd, f.wNamespace, f.wActionType, f.wStatus, f.wDllName, f.wSort 
+		 FROM dbo.mFunction f
+			LEFT JOIN #sFunctionName fn ON fn.wFunctionCd=f.wFunctionCd
+		 WHERE f.wStatus='A'
+	 )
+	 ,cteFunctionFinal AS
+	 (
+		 SELECT f.* 
+		 FROM cteFunctionStart f
+		 WHERE f.wFunctionName IS NOT NULL
+		 UNION ALL
+		 SELECT fn.wCName AS wFunctionName, f.wFunctionCd, f.wParentCd, f.wNamespace, f.wActionType, f.wStatus, f.wDllName, f.wSort 
+		 FROM cteFunctionStart f
+			LEFT JOIN #sFunctionName fn ON fn.wFunctionCd= 'txt' + f.wFunctionCd
+		 WHERE f.wFunctionName IS NULL
+	 )
+	 , cteFunction AS
+	 (
+		SELECT wFunctionName, wFunctionCd, wParentCd, wSort
+		 FROM cteFunctionFinal
+		 GROUP BY wFunctionName, wFunctionCd, wParentCd, wSort
+	 )
+	 ,cteFunctionStep AS (
+    		SELECT m.wFunctionCd, m.wParentCd, m.wSort, m.wFunctionName, 
+				CAST(STR(ROW_NUMBER() OVER (ORDER BY m.wSort),5) AS VARCHAR(MAX)) AS wStep,
+				CAST(m.wFunctionName AS NVARCHAR(MAX)) AS wStep_Name
+    		FROM cteFunction m
+    		WHERE m.wParentCd='ROOT'
+    		UNION ALL
+    		SELECT m.wFunctionCd, m.wParentCd, m.wSort, m.wFunctionName,
+				fs.wStep + '.' + STR(ROW_NUMBER()  OVER (PARTITION BY m.wParentCd ORDER BY m.wParentCd, m.wFunctionCd),5),
+				CAST((fs.wStep_Name + ' > ' + m.wFunctionName) AS NVARCHAR(MAX)) AS wStep_Name
+    		FROM cteFunction m 
+				INNER JOIN cteFunctionStep fs ON m.wParentCd = fs.wFunctionCd
+	)	
+	SELECT rf.wRoleName, fs.wStep_Name, rf.wFunctionCd, rf.wView, rf.wMenu, rf.wSearch, rf.wInsert, rf.wUpdate, rf.wDelete, rf.wPrint, rf.wExport, ISNULL(fg.wOtherFunction,'') AS wOtherFunction
+		FROM #sRoleFunctionListMain rf
+		LEFT JOIN cteFunctionStep fs ON fs.wFunctionCd=rf.wFunctionCd
+		LEFT JOIN #sRoleFunctionOtherGrp fg ON fg.wRoleRid=rf.wRoleRid AND fg.wFunctionCd=rf.wFunctionCd
+		WHERE fs.wStep_Name IS NOT NULL
+	ORDER BY rf.wRoleRid, fs.wStep	
+
+	---------------------------------------------------------------------------------------------------------------------
+	IF OBJECT_ID('tempdb..#sFunctionName') IS NOT NULL
+		DROP TABLE #sFunctionName
+	IF OBJECT_ID('tempdb..#sRoleFunctionListMain') IS NOT NULL
+		DROP TABLE #sRoleFunctionListMain
+	IF OBJECT_ID('tempdb..#sRoleFunctionOtherGrp') IS NOT NULL
+		DROP TABLE #sRoleFunctionOtherGrp
+	
+END

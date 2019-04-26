@@ -1,0 +1,88 @@
+﻿<local:BaseCore x:Class="RollsMary.Expense.View.ExpTranOtherDtlView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:system="clr-namespace:System;assembly=mscorlib"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        mc:Ignorable="d ignore">
+    <DockPanel>
+        <DockPanel.Resources>
+
+        </DockPanel.Resources>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding TitleName}" Style="{StaticResource Header1Style}"/>
+
+        <StackPanel x:Name="stkPnlDtl">
+            <StackPanel Margin="5" Orientation="Horizontal" Visibility="{Binding IsNew, Converter={StaticResource BoolToVisibilityConverter}}">
+                <TextBlock Text="{x:Static lang:Lang.wActionTypeTitle}" Style="{StaticResource LabelStyle}"/>
+                <b:ListBoxEx SelectedValue="{Binding BFDrinkActionType}" ItemsSource="{x:Static opt:BFExpActionTypeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" HorizontalAlignment="Left" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" >
+                <StackPanel Orientation="Vertical">
+                    <StackPanel Margin="5" Orientation="Horizontal">
+                        <uc:UcCompanyView  DataContext="{Binding UcCompanyVM}"/>
+                    </StackPanel>
+
+                    <StackPanel x:Name="spCurDateTime" Orientation="Horizontal" Margin="5" Visibility="{Binding IsEdit, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock Text="{x:Static lang:Lang.wDate}" Style="{StaticResource LabelStyle}" />
+                        <TextBox x:Name="tbCurDateTime" Text="{Binding Path=BFTranDtlResult.wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" MinWidth="120" IsEnabled="False"/>
+                        <TextBlock Text="{x:Static lang:Lang.typeSYSTEM_Core}" Margin="10,0,0,0" Style="{StaticResource LabelStyle}"/>
+                        <TextBox x:Name="tbSystem" Text="{Binding BFTranDtlResult.wSettleTranNo,
+                            Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Static system:String.Empty}}" Width="30" IsEnabled="False"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="5" Orientation="Horizontal">
+                        <uc:UcDateView DataContext="{Binding UcDateVM}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="5" Orientation="Horizontal">
+                        <uc:UcAgentView DataContext="{Binding UcAgentCodeVM}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="5" Orientation="Horizontal">
+                        <uc:UcAmountView DataContext="{Binding UcAmountVM}"/>
+                        <!--<TextBlock Text="{x:Static lang:Lang.txtExpOutstanding}" Style="{StaticResource LabelStyle}" VerticalAlignment="Center" Visibility="{Binding IsRtnFormVisable}"></TextBlock>
+                <TextBlock Width="100" Text="{Binding BFTranDtlResult.wOutstandAmt,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO},TargetNullValue=0}"  PreviewTextInput="NumberValidationTextBox"
+                           VerticalAlignment="Center" Visibility="{Binding IsRtnFormVisable}"></TextBlock>-->
+                    </StackPanel>
+
+                    <StackPanel Margin="5" Orientation="Horizontal">
+                        <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}"></TextBlock>
+                        <TextBox Width="250" Text="{Binding BFTranDtlResult.wRemark,Mode=TwoWay}" Style="{Binding TextContentStyle}" TextWrapping="Wrap" AcceptsReturn="True" Height="50" VerticalScrollBarVisibility="Auto"></TextBox>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Vertical" Margin="5,0,0,0">
+                    <TextBlock x:Name="txtRelatedIOU" Text="{x:Static lang:Lang.wBFExpOutstanding}" FontStretch="ExtraExpanded"  FontWeight="ExtraBold" FontSize="18" TextAlignment="Center" />
+                    <b:ListViewEx x:Name="lvBFDrinkRtnDtl" ItemsSource="{Binding GetOutstandingBFExpListByAgent}"
+                              SelectionMode="Single" Tag="GetOutstandingBFPointListByAgent_SettlementResult"
+                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              VerticalAlignment="Stretch"
+                              MaxHeight="500"
+                              >
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <!--<GridViewColumn DisplayMemberBinding="{Binding}"  Header="{x:Static lang:Lang.wComp}" />-->
+                                <GridViewColumn DisplayMemberBinding="{Binding wCageCName}"  Header="{x:Static lang:Lang.wComp}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wDrinkGrpStr}"  Header="{x:Static lang:Lang.wDrinkGrp}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
+                                                    Header="{x:Static lang:Lang.wCurrCode}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wOutstandingBFExpAmt}"  Header="{x:Static lang:Lang.txtExpAmount}" />
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </DockPanel>
+</local:BaseCore>
