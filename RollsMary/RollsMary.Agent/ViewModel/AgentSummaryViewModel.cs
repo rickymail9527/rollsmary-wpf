@@ -2126,28 +2126,6 @@ namespace RollsMary.Agent.ViewModel {
         private CheckAgentIVRResultModel __CheckAgentIVRResult = new CheckAgentIVRResultModel();
         public CheckAgentIVRResultModel CheckAgentIVRResult { get { return __CheckAgentIVRResult; } set { Set(() => CheckAgentIVRResult, ref __CheckAgentIVRResult, value); } }
 
-        private GetEAgentMDInfoResult _GetEAgentMDInfoRst;
-        public GetEAgentMDInfoResult GetEAgentMDInfoRst {
-            get {
-                return _GetEAgentMDInfoRst;
-            }
-            set {
-                Set(() => GetEAgentMDInfoRst, ref _GetEAgentMDInfoRst, value);
-            }
-        }
-
-
-        private GetEAgentMDLstResult _GetEAgentMDLstRst;
-        public GetEAgentMDLstResult GetEAgentMDLstRst {
-            get {
-                return _GetEAgentMDLstRst;
-            }
-            set {
-                Set(() => GetEAgentMDLstRst, ref _GetEAgentMDLstRst, value);
-            }
-        }
-
-
         #endregion getters and setters
 
         #region public functions
