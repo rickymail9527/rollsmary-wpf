@@ -1231,6 +1231,10 @@
         public const string POPUPPOKERPLAYERDTL = "POPUPPOKERPLAYERDTL";
         public const string POKERCENTREDTL = "POKERCENTREDTL";
         public const string POKERCENTRCONFIRM = "POKERCENTRCONFIRM";
+        public const string POKERCOMMRATESET = "POKERCOMMRATESET";
+        public const string POKERRATIOVIEW = "POKERRATIOVIEW";
+
+
         // KPI
         public const string KPICOMMSETLST = "KPICOMMSETLST";
         public const string KPICOMMSETDTL = "KPICOMMSETDTL";

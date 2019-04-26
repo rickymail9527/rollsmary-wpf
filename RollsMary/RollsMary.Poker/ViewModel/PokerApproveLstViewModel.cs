@@ -91,6 +91,8 @@ namespace RollsMary.Poker.ViewModel {
 
         public override void Preload() {
             Run_SearchCommand();
+            //2019-04-24 確認出碼頁不需要返回按鈕
+            SetCloseCommandEnable(false);
             //LoadData();
             base.Preload();
         }

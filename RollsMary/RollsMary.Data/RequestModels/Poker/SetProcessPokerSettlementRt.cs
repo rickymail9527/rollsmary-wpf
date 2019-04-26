@@ -22,6 +22,9 @@ namespace RollsMary.Data.RequestModels.Poker {
         public List<AgentListItem> pAgentList { get; set; }
 
         [DataMember]
+        public List<InsRatioItem> pInsRatioList { get; set; }
+
+        [DataMember]
         public char? pActionType { get; set; }
 
         [DataMember]
@@ -47,4 +50,16 @@ namespace RollsMary.Data.RequestModels.Poker {
         [DataMember]
         public decimal WinLossAmt { get; set; }
     }
+
+    public class InsRatioItem : BaseListRt {
+        [DataMember]
+        public string AgentCodeIn { get; set; }
+        [DataMember]
+        public decimal Ratio { get; set; }
+
+        [DataMember]
+        public string RecordState { get; set; }
+
+    }
+
 }

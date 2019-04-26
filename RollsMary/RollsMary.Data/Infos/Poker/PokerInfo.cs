@@ -356,14 +356,39 @@ namespace RollsMary.Data.Infos.Poker {
             }
         }
 
+        public List<GetPokerTranCentreRequestByRowIDResult> GetPokerTranCentreRequestByRowID(GetPokerTranCentreRequestByRowIDRt pRt, ref string pMsg) {
+            List<GetPokerTranCentreRequestByRowIDResult> _rtnList = null;
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetPokerTranCentreRequestByRowID(pRt.pRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPokerTranCentreRequestByRowID", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public string SetProcessPokerSettlement(SetProcessPokerSettlementRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<AgentListItem>(pRt.pAgentList).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _dc.SetProcessPokerSettlement(pRt.pPokerTranRID, "", pRt.pPokerInsTranRID, pRt.pPokerInsBalChipAmt, pXML, pRt.pActionType, pRt.pMainCompNo, pRt.pUpdBy, ref pErrCode, ref pMsg);
+                    XElement pXMLAgentLst = null;
+                    string _pXMLAgentLstStr = Transform.ToXML<AgentListItem>(pRt.pAgentList).InnerXml;
+                    pXMLAgentLst = XElement.Parse(_pXMLAgentLstStr);
+
+                    XElement pXMLInsRatioLst = null;
+                    if (pRt.pInsRatioList != null) {
+                        string _pXMLInsRatioLstStr = Transform.ToXML<InsRatioItem>(pRt.pInsRatioList).InnerXml;
+                        pXMLInsRatioLst = XElement.Parse(_pXMLInsRatioLstStr);
+                    }
+
+
+                    _dc.SetProcessPokerSettlement(pRt.pPokerTranRID, "", pRt.pPokerInsTranRID, pRt.pPokerInsBalChipAmt, pXMLAgentLst, pXMLInsRatioLst, pRt.pActionType, pRt.pMainCompNo, pRt.pUpdBy, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -406,6 +431,41 @@ namespace RollsMary.Data.Infos.Poker {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GenPokerCommRateResult> GenPokerCommRate(GenPokerCommRateRt pRt) {
+            List<GenPokerCommRateResult> _rtnList = null;
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GenPokerCommRate(pRt.pAgentCodeIn, pRt.pYearMth).ToList();
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string SetPokerCommSet(SetPokerCommSetRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<PokerCommSetItem>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetPokerCommSet(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetPokerTranCentreApproval", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
     }
 

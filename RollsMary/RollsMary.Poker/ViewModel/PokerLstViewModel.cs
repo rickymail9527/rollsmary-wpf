@@ -354,7 +354,6 @@ namespace RollsMary.Poker.ViewModel {
 
 
 
-
                 if (SearchPanelVM != null)
                     SearchPanelVM.ShowShortSearchPanel();
 
@@ -382,7 +381,7 @@ namespace RollsMary.Poker.ViewModel {
                     PokerPlayerList = new DataList<GetPokerTranAgentLstbyFilterResult>();
                     _UcPagerVM.RecordCount = 0;
                 }
-
+               
 
                 if (_Task_GetPokerTranAgentLst.Result.wRecordCount > 0) {
                     allPokerTranPlayerList = new DataList<GetPokerTranAgentLstbyFilterResult>(_Task_GetPokerTranAgentLst.Result.wLst);
@@ -392,6 +391,7 @@ namespace RollsMary.Poker.ViewModel {
                 }
 
 
+                UcPagerVM.PageNum = 1;
                 Set_CommandEnable(CommandLst.SaveCommand, true, false);
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + ex.Message);

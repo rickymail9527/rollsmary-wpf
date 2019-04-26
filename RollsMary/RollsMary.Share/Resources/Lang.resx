@@ -31022,7 +31022,7 @@
   <data name="typePOKERPLAYERDTL_core" xml:space="preserve">
     <value>玩家資料</value>
   </data>
-  <data name="typePOKEENDGAME_core" xml:space="preserve">
+  <data name="txtPokerGame_Ended" xml:space="preserve">
     <value>遊戲完結</value>
   </data>
   <data name="txtPokerPrivacy_PUBLIC" xml:space="preserve">
@@ -31107,10 +31107,10 @@
     <value>Poker碼</value>
   </data>
   <data name="txtPokerPlayerEndGameType" xml:space="preserve">
-    <value>轉枱/離枱?</value>
+    <value>狀態</value>
   </data>
   <data name="txtPokerPlayerDeparture" xml:space="preserve">
-    <value>離枱</value>
+    <value>離場</value>
   </data>
   <data name="txtPokerPlayerTurntable" xml:space="preserve">
     <value>轉枱</value>
@@ -31153,6 +31153,9 @@
   </data>
   <data name="wPokerRatio" xml:space="preserve">
     <value>佔成(%)</value>
+  </data>
+  <data name="wPokerWinLossAmt" xml:space="preserve">
+    <value>上下數(萬)</value>
   </data>
   <data name="typePOPUPPOKERINSURANCEBETTING_Core" xml:space="preserve">
     <value>德州撲克保險投注</value>
@@ -31309,5 +31312,23 @@
   </data>
   <data name="txtMDAGENTCOMPINFO" xml:space="preserve">
     <value>業務背景</value>
+  </data>
+  <data name="typePOKERCOMMRATESET_Core" xml:space="preserve">
+    <value>Poker 佣金設定管理</value>
+  </data>
+  <data name="wPokerCommRate" xml:space="preserve">
+    <value>佣金率(%)</value>
+  </data>
+  <data name="txtPokerAgentLst" xml:space="preserve">
+    <value>戶口列表</value>
+  </data>
+  <data name="poker_msgCommRateCanNotMoreThan2%" xml:space="preserve">
+    <value>佣金率不可以超過2%</value>
+  </data>
+  <data name="poker_msgTotalInsRatioRateCanNotMoreThan100%" xml:space="preserve">
+    <value>不可以超過100%</value>
+  </data>
+  <data name="poker_missingInsCapital" xml:space="preserve">
+    <value>沒有保險本金資料</value>
   </data>
 </root>
