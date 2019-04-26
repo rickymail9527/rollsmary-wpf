@@ -1,13 +1,12 @@
-﻿using System;
+﻿using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
-using System.Drawing;
 using System.Linq;
-using GemBox.Spreadsheet;
-using RollsMary.Share.Resources;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share.Models;
-using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Data.Infos.Report {
 
@@ -23,14 +22,15 @@ namespace RollsMary.Data.Infos.Report {
         }
 
         public byte[] ExportExcelReport() {
-            string pToYearMth="";
+            string pToYearMth = "";
             if (__valCollect["pFromYearMth"] is string) pYearMth = __valCollect["pFromYearMth"].ToString();
             if (__valCollect["pToYearMth"] is string) pToYearMth = __valCollect["pToYearMth"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
             if (__valCollect["pLocationGrpName"] is string) pCompaniesStr = __valCollect["pLocationGrpName"].ToString();
-    
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
+
             string _Path = __currDirectory + "ExcelTemplate\\RptOutstandingCommission.xlsx";
             string _locationGrp = pLocationGrp;
             try {
@@ -47,10 +47,10 @@ namespace RollsMary.Data.Infos.Report {
                 //if (_locationGrp !="")
 
                 int _CurWorksheets = 0;
-                __excel.LoadXlsx(_Path, XlsxOptions.None);            
+                __excel.LoadXlsx(_Path, XlsxOptions.None);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
                 //loop for add sheets
-                
+
                 foreach (var _Curr in _CurLocGrplst) {
                     _ws = __excel.Worksheets[0];
                     if (_CurWorksheets > 0) {
@@ -60,12 +60,12 @@ namespace RollsMary.Data.Infos.Report {
                     }
                     _CurWorksheets++;
                 }
-                
+
                 // Reset Sheet number
                 _CurWorksheets = 0;
 
                 // _locationGrp = pLocationGrp;
-                List<GetRptOutstandingCommResult> Lst = _info.GetRptOutstandingComm(pYearMth, pToYearMth, pAgentCodeIn, pLineGrp, pLocationGrp);
+                List<GetRptOutstandingCommResult> Lst = _info.GetRptOutstandingComm(pYearMth, pToYearMth, pAgentCodeIn, pLineGrp, pLocationGrp, pIncludeInactiveAccount);
 
                 foreach (var _Curr in _CurLocGrplst) {
                     _locationGrp = _Curr.Key;
@@ -109,9 +109,9 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;
                     }
                     _CurWorksheets++;
-                }      
-                             
-     
+                }
+
+
             } catch (Exception ex) {
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
             }

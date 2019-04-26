@@ -1109,6 +1109,7 @@
         public const string RETURNMCOMMISSIONSETTING_USR = "RETURNMCOMMISSIONSETTING_USR";
         public const string KPIRETURNMCOMMISSIONSETTING = "KPIRETURNMCOMMISSIONSETTING";
         public const string MDPERIODFOLLOW = "MDPERIODFOLLOW";
+        public const string POPUPMDAGENTCOMPINFO = "POPUPMDAGENTCOMPINFO";
 
 
         //VIP
@@ -1230,6 +1231,10 @@
         public const string POPUPPOKERPLAYERDTL = "POPUPPOKERPLAYERDTL";
         public const string POKERCENTREDTL = "POKERCENTREDTL";
         public const string POKERCENTRCONFIRM = "POKERCENTRCONFIRM";
+        public const string POKERCOMMRATESET = "POKERCOMMRATESET";
+        public const string POKERRATIOVIEW = "POKERRATIOVIEW";
+
+
         // KPI
         public const string KPICOMMSETLST = "KPICOMMSETLST";
         public const string KPICOMMSETDTL = "KPICOMMSETDTL";

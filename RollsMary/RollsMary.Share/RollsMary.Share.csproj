@@ -187,6 +187,8 @@
     <Compile Include="Global\OptionLst\IVRSourceCurrCodeOptLst.cs" />
     <Compile Include="Global\OptionLst\KPIDevelopmentRateLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDAgentFollowAssignTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDAgentJobCategory.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDAgentJobType.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDPeriodFollowOptLst.cs" />
     <Compile Include="Global\OptionLst\PaymentMethodOptLst.cs" />
     <Compile Include="Global\OptionLst\Pit\RequestCustTypeLst.cs" />

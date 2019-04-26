@@ -59,7 +59,5 @@ namespace RollsMary.Data.RequestModels.Poker {
         [DataMember]
         public decimal ChipAmt { get; set; }
 
-        [DataMember]
-        public decimal InsBalanceChipAmt { get; set; }
     }
 }

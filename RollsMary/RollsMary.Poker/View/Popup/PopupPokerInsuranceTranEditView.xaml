@@ -36,18 +36,11 @@
                                 <Run Text="{x:Static lang:Lang.wCapitalChipAmt}" />
                                 <Run Foreground="Red" Text="*" />
                             </TextBlock>
-                            <sc:TextBoxEx
+                            <TextBlock
                                 Width="150"
-                                Margin="10,0,0,0"
-                                Background="LightGray"
-                                IsReadOnly="true"
+                                Margin="12,0,0,0"
+                                Style="{StaticResource TextStyle_Data}"
                                 Text="{Binding wCapitalChipAmt, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <Image
-                                Width="30"
-                                Height="30"
-                                Margin="0"
-                                Source="/RollsMary.Share;Component/Resources/images/lock_icon.png"
-                                Stretch="Fill" />
                         </StackPanel>
                         <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
                             <TextBlock
@@ -61,9 +54,10 @@
                                 Width="150"
                                 Margin="10,0,0,0"
                                 AcceptsReturn="True"
-                                Text="{Binding wBalChipAmt, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                IsEnabled="{Binding IsEnableBalChipAmtField}"
+                                Text="{Binding wBalChipAmt, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                 <i:Interaction.Triggers>
-                                    <i:EventTrigger EventName="TextChanged">
+                                    <i:EventTrigger EventName="LostFocus">
                                         <i:InvokeCommandAction Command="{Binding BalChipAmtChgCommand}" />
                                     </i:EventTrigger>
                                 </i:Interaction.Triggers>
@@ -89,29 +83,37 @@
                                 <Run Text="{x:Static lang:Lang.wPokerWinLossAmt}" />
                                 <Run Foreground="Red" Text="*" />
                             </TextBlock>
-                            <sc:TextBoxEx
-                                Width="150"
-                                Margin="10,0,0,0"
-                                Background="LightGray"
-                                IsReadOnly="true"
-                                Text="{Binding wWinLossAmt, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <Image
-                                Width="30"
-                                Height="30"
-                                Margin="0"
-                                Source="/RollsMary.Share;Component/Resources/images/lock_icon.png"
-                                Stretch="Fill" />
-                        </StackPanel>
-                        <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
                             <TextBlock
-                                FontWeight="Bold"
-                                Style="{StaticResource LabelStyle}"
-                                Text="{x:Static lang:Lang.txtPokerInsuranceRatio}" />
+                                Width="150"
+                                Margin="12,0,0,0"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{Binding wWinLossAmt, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <DockPanel>
+                                <StackPanel HorizontalAlignment="Left">
+                                    <TextBlock
+                                        FontWeight="Bold"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.txtPokerInsuranceRatio}" />
+                                </StackPanel>
+                                <StackPanel
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+
+                                    <Button
+                                        Margin="0,0,14,0"
+                                        Command="{Binding AddRatioCommand}"
+                                        Content="{x:Static lang:Lang.global_btnAdd}"
+                                        Style="{StaticResource ButtonStyle_Global}" />
+                                </StackPanel>
+                            </DockPanel>
                         </StackPanel>
                         <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
                             <sc:ListViewEx
                                 x:Name="dgOperateRollTran"
-                                Width="280"
+                                Width="480"
                                 MinHeight="50"
                                 ItemsSource="{Binding PokerInsuranceRatioLst}"
                                 ScrollViewer.HorizontalScrollBarVisibility="Hidden"
@@ -119,14 +121,38 @@
                                 Visibility="Visible">
                                 <sc:ListViewEx.View>
                                     <GridView>
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_btnDelete}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button
+                                                        Command="{Binding DataContext.DelCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
                                         <GridViewColumn
                                             Width="150"
                                             DisplayMemberBinding="{Binding AgentCode_Display}"
                                             Header="{x:Static lang:Lang.wAgentCode_Display}" />
                                         <GridViewColumn
+                                            Width="150"
+                                            DisplayMemberBinding="{Binding AgentCName}"
+                                            Header="{x:Static lang:Lang.txtAgentCName}" />
+                                        <!--   <GridViewColumn
                                             Width="130"
                                             DisplayMemberBinding="{Binding Ratio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                            Header="{x:Static lang:Lang.wPokerRatio}" />
+                                            Header="{x:Static lang:Lang.wPokerRatio}" />-->
+                                        <GridViewColumn Width="130" Header="{x:Static lang:Lang.wPokerRatio}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <sc:TextBoxEx AcceptsReturn="True" Text="{Binding Ratio, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+
                                     </GridView>
                                 </sc:ListViewEx.View>
                             </sc:ListViewEx>

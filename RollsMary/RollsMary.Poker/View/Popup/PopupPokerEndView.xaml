@@ -30,7 +30,7 @@
                             <TextBlock
                                 FontWeight="Bold"
                                 Style="{StaticResource LabelStyle}"
-                                Text="{x:Static lang:Lang.typePOKEENDGAME_core}"
+                                Text="{Binding ViewModeTitle}"
                                 TextAlignment="Left" />
                         </StackPanel>
                         <StackPanel
@@ -38,23 +38,28 @@
                             Orientation="Horizontal"
                             Visibility="{Binding IsShowPlayerEndGameType}">
                             <TextBlock
-                                Width="130"
+                                Width="50"
                                 Style="{StaticResource LabelStyle}"
-                                TextAlignment="Right">
+                                TextAlignment="Left">
                                 <Run Text="{x:Static lang:Lang.txtPokerPlayerEndGameType}" />
                                 <Run Foreground="Red" Text="*" />
                             </TextBlock>
                             <ComboBox
-                                Width="100"
-                                Margin="10,0,0,0"
+                                Width="50"
+                                Margin="-50,0,0,0"
                                 HorizontalAlignment="Right"
                                 DisplayMemberPath="Title"
                                 ItemsSource="{x:Static optPoker:PokerPlayerEndGameTypeLst.Options}"
                                 SelectedValue="{Binding wPokerPlayerEndGameType}"
-                                SelectedValuePath="Key"
-                                Style="{StaticResource CRM_Combobox}" />
+                                SelectedValuePath="Key" />
                         </StackPanel>
-                        <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+
+
+
+                        <StackPanel
+                            Margin="0,5,0,5"
+                            Orientation="Horizontal"
+                            Visibility="{Binding IsShowSettlement}">
                             <TextBlock
                                 Width="130"
                                 Style="{StaticResource LabelStyle}"
@@ -62,20 +67,18 @@
                                 <Run Text="{x:Static lang:Lang.wCapitalChipAmt}" />
                                 <Run Foreground="Red" Text="*" />
                             </TextBlock>
-                            <sc:TextBoxEx
+
+                            <TextBlock
                                 Width="100"
-                                Margin="10,0,0,0"
-                                Background="LightGray"
-                                IsReadOnly="true"
+                                Margin="12,0,0,0"
+                                Style="{StaticResource TextStyle_Data}"
                                 Text="{Binding wCapitalChipAmt, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <Image
-                                Width="30"
-                                Height="30"
-                                Margin="0"
-                                Source="/RollsMary.Share;Component/Resources/images/lock_icon.png"
-                                Stretch="Fill" />
+
                         </StackPanel>
-                        <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                        <StackPanel
+                            Margin="0,5,0,5"
+                            Orientation="Horizontal"
+                            Visibility="{Binding IsShowSettlement}">
                             <TextBlock
                                 Width="130"
                                 Style="{StaticResource LabelStyle}"
@@ -87,9 +90,10 @@
                                 Width="100"
                                 Margin="10,0,0,0"
                                 AcceptsReturn="True"
-                                Text="{Binding wBalChipAmt, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                IsEnabled="{Binding IsEnableBalChipAmtField}"
+                                Text="{Binding wBalChipAmt, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                 <i:Interaction.Triggers>
-                                    <i:EventTrigger EventName="TextChanged">
+                                    <i:EventTrigger EventName="LostFocus">
                                         <i:InvokeCommandAction Command="{Binding BalChipAmtChgCommand}" />
                                     </i:EventTrigger>
                                 </i:Interaction.Triggers>
@@ -108,7 +112,10 @@
                                 IsReadOnly="True"
                                 Text="{Binding PokerInsuranceTranDtlResult.SysBalChipAmt}" />
                         </StackPanel>-->
-                        <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                        <StackPanel
+                            Margin="0,5,0,5"
+                            Orientation="Horizontal"
+                            Visibility="{Binding IsShowSettlement}">
                             <TextBlock
                                 Width="130"
                                 Style="{StaticResource LabelStyle}"
@@ -116,20 +123,17 @@
                                 <Run Text="{x:Static lang:Lang.wPokerWinLossAmt}" />
                                 <Run Foreground="Red" Text="*" />
                             </TextBlock>
-                            <sc:TextBoxEx
+                            <TextBlock
                                 Width="100"
-                                Margin="10,0,0,0"
-                                IsReadOnly="True"
+                                Margin="12,0,0,0"
+                                Style="{StaticResource TextStyle_Data}"
                                 Text="{Binding wWinLossAmt, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <Image
-                                Width="30"
-                                Height="30"
-                                Margin="0"
-                                Source="/RollsMary.Share;Component/Resources/images/lock_icon.png"
-                                Stretch="Fill" />
                             <!--  Text="{Binding PokerInsuranceTranDtlResult.WinLossAmt}" />  -->
                         </StackPanel>
-                        <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                        <StackPanel
+                            Margin="0,5,0,5"
+                            Orientation="Horizontal"
+                            Visibility="{Binding IsShowSettlement}">
                             <TextBlock
                                 FontWeight="Bold"
                                 Style="{StaticResource LabelStyle}"
@@ -138,7 +142,7 @@
                         <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
                             <sc:ListViewEx
                                 x:Name="dgOperateRollTran"
-                                Width="270"
+                                Width="420"
                                 MinHeight="50"
                                 ItemsSource="{Binding PokerInsuranceRatioLst}"
                                 ScrollViewer.HorizontalScrollBarVisibility="Hidden"
@@ -151,6 +155,10 @@
                                             DisplayMemberBinding="{Binding AgentCode_Display}"
                                             Header="{x:Static lang:Lang.wAgentCode_Display}" />
                                         <GridViewColumn
+                                            Width="150"
+                                            DisplayMemberBinding="{Binding AgentCName}"
+                                            Header="{x:Static lang:Lang.txtAgentCName}" />
+                                        <GridViewColumn
                                             Width="120"
                                             DisplayMemberBinding="{Binding Ratio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                             Header="{x:Static lang:Lang.wPokerRatio}" />
@@ -158,6 +166,7 @@
                                 </sc:ListViewEx.View>
                             </sc:ListViewEx>
                         </StackPanel>
+
                         <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
                             <TextBlock
                                 FontWeight="Bold"
@@ -196,11 +205,7 @@
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <StackPanel Orientation="Horizontal">
-                                                        <sc:TextBoxEx
-                                                            AcceptsReturn="True"
-                                                            Text="{Binding TableChipAmt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                            TextWrapping="Wrap"
-                                                            VerticalScrollBarVisibility="Visible">
+                                                        <sc:TextBoxEx AcceptsReturn="True" Text="{Binding TableChipAmt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                                             <i:Interaction.Triggers>
                                                                 <i:EventTrigger EventName="LostFocus">
                                                                     <i:InvokeCommandAction Command="{Binding DataContext.PokerTableChipAmtChgCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" />

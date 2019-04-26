@@ -26830,8 +26830,8 @@
   <data name="txtPart1_ApplyPurpose" xml:space="preserve">
     <value>第一部分：申請目的</value>
   </data>
-  <data name="txtPart2_ApplyInfo" xml:space="preserve">
-    <value>第二部分: 申請人資料</value>
+  <data name="txtPart1_ApplyInfo" xml:space="preserve">
+    <value>第一部分: 申請人資料</value>
   </data>
   <data name="txtAccountIdentify" xml:space="preserve">
     <value>戶口身份</value>
@@ -26878,8 +26878,8 @@
   <data name="txtCharacter" xml:space="preserve">
     <value>客人性格(可多選)</value>
   </data>
-  <data name="txtPart3_CompInfo" xml:space="preserve">
-    <value>第三部分: 公司資訊</value>
+  <data name="txtPart2_CompInfo" xml:space="preserve">
+    <value>第二部分: 業務背景</value>
   </data>
   <data name="txtEmployStatus" xml:space="preserve">
     <value>就業情況</value>
@@ -26917,8 +26917,8 @@
   <data name="txtFinancialStatus" xml:space="preserve">
     <value>財務狀況(資產價值)</value>
   </data>
-  <data name="txtPart4_GamingHistory" xml:space="preserve">
-    <value>第四部分: 過往博彩經驗歷史</value>
+  <data name="txtPart3_GamingHistory" xml:space="preserve">
+    <value>第三部分: 過往博彩經驗歷史</value>
   </data>
   <data name="txtIntermediaryGamingYears" xml:space="preserve">
     <value>中介博彩年資</value>
@@ -30620,10 +30620,10 @@
   <data name="txtLoyaltyRating_AGENT_C" xml:space="preserve">
     <value>在其他機關業績高於本公司</value>
   </data>
-  <data name="txtPart5_LoyaltyRating" xml:space="preserve">
-    <value>第五部分: 評級</value>
+  <data name="txtPart4_LoyaltyRating" xml:space="preserve">
+    <value>第四部分: 評級</value>
   </data>
-  <data name="txtPart5_LoyaltyRatingDef" xml:space="preserve">
+  <data name="txtPart4_LoyaltyRatingDef" xml:space="preserve">
     <value>定義/條件</value>
   </data>
   <data name="typeROLLINGCENTRESPECIALSETLST_Core" xml:space="preserve">
@@ -31022,7 +31022,7 @@
   <data name="typePOKERPLAYERDTL_core" xml:space="preserve">
     <value>玩家資料</value>
   </data>
-  <data name="typePOKEENDGAME_core" xml:space="preserve">
+  <data name="txtPokerGame_Ended" xml:space="preserve">
     <value>遊戲完結</value>
   </data>
   <data name="txtPokerPrivacy_PUBLIC" xml:space="preserve">
@@ -31107,10 +31107,10 @@
     <value>Poker碼</value>
   </data>
   <data name="txtPokerPlayerEndGameType" xml:space="preserve">
-    <value>轉枱/離枱?</value>
+    <value>狀態</value>
   </data>
   <data name="txtPokerPlayerDeparture" xml:space="preserve">
-    <value>離枱</value>
+    <value>離場</value>
   </data>
   <data name="txtPokerPlayerTurntable" xml:space="preserve">
     <value>轉枱</value>
@@ -31153,6 +31153,9 @@
   </data>
   <data name="wPokerRatio" xml:space="preserve">
     <value>佔成(%)</value>
+  </data>
+  <data name="wPokerWinLossAmt" xml:space="preserve">
+    <value>上下數(萬)</value>
   </data>
   <data name="typePOPUPPOKERINSURANCEBETTING_Core" xml:space="preserve">
     <value>德州撲克保險投注</value>
@@ -31216,5 +31219,116 @@
   </data>
   <data name="txtNonYTA" xml:space="preserve">
     <value>其他(非營運)</value>
+  </data>
+  <data name="txtMDAGENTINFO" xml:space="preserve">
+    <value>客戶背景資料</value>
+  </data>
+  <data name="txtJobType" xml:space="preserve">
+    <value>主業 / 副業?</value>
+  </data>
+  <data name="txtMainJob" xml:space="preserve">
+    <value>主業</value>
+  </data>
+  <data name="txtSideJob" xml:space="preserve">
+    <value>副業</value>
+  </data>
+  <data name="txtJobCategory" xml:space="preserve">
+    <value>行業分類</value>
+  </data>
+  <data name="txtPeripheralBetting" xml:space="preserve">
+    <value>外圍投注(博彩業)</value>
+  </data>
+  <data name="txtOnlineGambling" xml:space="preserve">
+    <value>網絡博彩(博彩業)</value>
+  </data>
+  <data name="txtEntityCasino" xml:space="preserve">
+    <value>實體娛樂場(博彩業)</value>
+  </data>
+  <data name="txtInternetFraud" xml:space="preserve">
+    <value>網絡詐騙(博彩業)</value>
+  </data>
+  <data name="txtRetailIndustry" xml:space="preserve">
+    <value>零售業</value>
+  </data>
+  <data name="txtRealEstate" xml:space="preserve">
+    <value>房地產</value>
+  </data>
+  <data name="txtCatering" xml:space="preserve">
+    <value>餐飲業</value>
+  </data>
+  <data name="txtFinanceIndustry" xml:space="preserve">
+    <value>金融、財務、保險</value>
+  </data>
+  <data name="txtEducationIndustry" xml:space="preserve">
+    <value>教育業</value>
+  </data>
+  <data name="txtTourism" xml:space="preserve">
+    <value>旅遊業</value>
+  </data>
+  <data name="txtHotelIndustry" xml:space="preserve">
+    <value>酒店業</value>
+  </data>
+  <data name="txtLogisticsIndustry" xml:space="preserve">
+    <value>物流運輸、倉庫</value>
+  </data>
+  <data name="txtConstructionIndustry" xml:space="preserve">
+    <value>建築業</value>
+  </data>
+  <data name="txtTechnologyResearch" xml:space="preserve">
+    <value>科研、資訊科技</value>
+  </data>
+  <data name="txtServicesIndustry" xml:space="preserve">
+    <value>個人及社會服務</value>
+  </data>
+  <data name="txtManufacturingIndustry" xml:space="preserve">
+    <value>製造業</value>
+  </data>
+  <data name="txt_NaturalResources_Food_Agriculture" xml:space="preserve">
+    <value>天然資源、食品與農業</value>
+  </data>
+  <data name="txt_Mining_Quarrying_Power_FuelProduction" xml:space="preserve">
+    <value>礦業、採石業、電力及燃料生產業</value>
+  </data>
+  <data name="txt_Design_Publishing_Art_VideoCommunication" xml:space="preserve">
+    <value>設計、出版、藝文與影音傳播</value>
+  </data>
+  <data name="txtTradeIndustry" xml:space="preserve">
+    <value>批發、進出口貿易</value>
+  </data>
+  <data name="txtMedicalInsurance" xml:space="preserve">
+    <value>醫療保健</value>
+  </data>
+  <data name="txtBusinessManagement" xml:space="preserve">
+    <value>企業經營與管理</value>
+  </data>
+  <data name="txt_PublicAdministration_GovernmentAffairs" xml:space="preserve">
+    <value>公共行政、政務</value>
+  </data>
+  <data name="txt_Arts_Entertainment" xml:space="preserve">
+    <value>藝術、娛樂及康樂活動</value>
+  </data>
+  <data name="txt_Arts_Entertainment" xml:space="preserve">
+    <value>藝術、娛樂及康樂活動</value>
+  </data>
+  <data name="txtMDAGENTCOMPINFO" xml:space="preserve">
+    <value>業務背景</value>
+  </data>
+  <data name="typePOKERCOMMRATESET_Core" xml:space="preserve">
+    <value>Poker 佣金設定管理</value>
+  </data>
+  <data name="wPokerCommRate" xml:space="preserve">
+    <value>佣金率(%)</value>
+  </data>
+  <data name="txtPokerAgentLst" xml:space="preserve">
+    <value>戶口列表</value>
+  </data>
+  <data name="poker_msgCommRateCanNotMoreThan2%" xml:space="preserve">
+    <value>佣金率不可以超過2%</value>
+  </data>
+  <data name="poker_msgTotalInsRatioRateCanNotMoreThan100%" xml:space="preserve">
+    <value>不可以超過100%</value>
+  </data>
+  <data name="poker_missingInsCapital" xml:space="preserve">
+    <value>沒有保險本金資料</value>
   </data>
 </root>

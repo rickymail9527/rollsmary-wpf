@@ -567,6 +567,7 @@
     <Compile Include="ResponseModels\Marker\GetTelebetWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marker\SetProcessTelebetWalletTranRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentFollowByIsCommRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetEAgentMDCompInfoByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetGiftLstRp.cs" />
     <Compile Include="ResponseModels\Marker\CheckAgentIsCanCancelCreditRp.cs" />
     <Compile Include="ResponseModels\Marker\GetIVRActionVerifyRequestDtlByRidRp.cs" />
@@ -1479,6 +1480,7 @@
     <Compile Include="ResponseModels\Place\SetQuickTranRequestRp.cs" />
     <Compile Include="ResponseModels\Place\SetRollTranSMSStatusRp.cs" />
     <Compile Include="ResponseModels\Place\SUNCRM_GetAgentRp.cs" />
+    <Compile Include="ResponseModels\Poker\GenPokerCommRateRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerInsuranceRatioRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerInsuranceTranRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerSettlementTranRp.cs" />
@@ -1487,12 +1489,14 @@
     <Compile Include="ResponseModels\Poker\GetPokerInsuranceTran_ByInsTranRIDRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerInsuranceTranDtlRp.cs" />
     <Compile Include="ResponseModels\Poker\GenPokerInsuranceRatioLstRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerTranCentreRequestByRowIDRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerTranCentreRequestRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerTranCentreResponse_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerTranDtlRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerTranLstRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerTran_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerTranCentreApprovalRp.cs" />
+    <Compile Include="ResponseModels\Poker\SetPokerCommSetRp.cs" />
     <Compile Include="ResponseModels\Poker\SetProcessPokerAddCapitalRequestRp.cs" />
     <Compile Include="ResponseModels\Poker\SetProcessPokerSettlementRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerInsuranceRatioRp.cs" />

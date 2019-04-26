@@ -158,7 +158,7 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
         [HttpPost]
         public ResponseBaseModel SetPokerTranAgentLeave([FromBody] SetPokerSettlementRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            pRt.ActionType = 'L';
+            //pRt.ActionType = 'L';
             var _rp = _dao.SetPokerSettlement(pRt);
 
             return _rp;

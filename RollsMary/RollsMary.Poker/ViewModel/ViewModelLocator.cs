@@ -32,6 +32,8 @@ namespace RollsMary.Poker.ViewModel {
                 SimpleIoc.Default.Register<PopupPokerInsuranceTranEditViewModel>();
                 SimpleIoc.Default.Register<PokerCentreDtlViewModel>();
                 SimpleIoc.Default.Register<PopupPokerCentreConfirmViewModel>();
+                SimpleIoc.Default.Register<PokerCommRateSetViewModel>();
+                SimpleIoc.Default.Register<PokerRatioViewModel>();
 
 
 
@@ -50,6 +52,8 @@ namespace RollsMary.Poker.ViewModel {
                 SimpleIoc.Default.Register<PopupPokerInsuranceTranEditViewModel>();
                 SimpleIoc.Default.Register<PokerCentreDtlViewModel>();
                 SimpleIoc.Default.Register<PopupPokerCentreConfirmViewModel>();
+                SimpleIoc.Default.Register<PokerCommRateSetViewModel>();
+                SimpleIoc.Default.Register<PokerRatioViewModel>();
 
             }
 
@@ -137,6 +141,20 @@ namespace RollsMary.Poker.ViewModel {
             return _vm;
         }
 
+        public static PokerCommRateSetViewModel PokerCommRateSetViewModel(string pKey) {
+            string _key = Func.Get_RealKey<PokerCommRateSetViewModel>(pKey);
+            PokerCommRateSetViewModel _vm = ServiceLocator.Current.GetInstance<PokerCommRateSetViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PokerRatioViewModel PokerRatioViewModel(string pKey) {
+            string _key = Func.Get_RealKey<PokerRatioViewModel>(pKey);
+            PokerRatioViewModel _vm = ServiceLocator.Current.GetInstance<PokerRatioViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -153,7 +171,8 @@ namespace RollsMary.Poker.ViewModel {
             SimpleIoc.Default.Unregister<PopupPokerInsuranceTranEditViewModel>();
             SimpleIoc.Default.Unregister<PokerCentreDtlViewModel>();
             SimpleIoc.Default.Unregister<PopupPokerCentreConfirmViewModel>();
-
+            SimpleIoc.Default.Unregister<PokerCommRateSetViewModel>();
+            SimpleIoc.Default.Unregister<PokerRatioViewModel>();
         }
 
 

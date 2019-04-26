@@ -142,17 +142,31 @@
             <StackPanel Orientation="Horizontal" Margin="50,50,0,0">
                 <TextBlock HorizontalAlignment="Left" Text="{x:Static lang:Lang.global_fnWithdrawChipBook}" />
                 <Button x:Name="btnAddButton" 
-                        Margin="380,0,0,0"
+                        Margin="480,0,0,0"
                         Command="{Binding AddFinacialCentreCommand}"
                         Content="{x:Static lang:Lang.global_btnAdd}"/>
 
             </StackPanel>
             <StackPanel Margin="50,0,0,0" Orientation="Horizontal">
                 <b:ListViewEx ItemsSource="{Binding PokerTranCentreResponseECHIPResult}"
-                           Width="500px"
+                           Width="600px"
                            ScrollViewer.HorizontalScrollBarVisibility="Hidden">
                     <b:ListViewEx.View>
                         <GridView>
+                            <!--詳情-->
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button ToolTipService.ToolTip="{x:Static lang:Lang.txtDetailInfo}"
+                                                        Content="{x:Static lang:Lang.txtDetailInfo}"
+                                                        DataContext="{Binding}"
+                                                        Command="{Binding DataContext.PopDetail, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+										                CommandParameter="{Binding}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <!--戶口-->
                             <GridViewColumn CellTemplate="{StaticResource Template_SUNERP_AgentCode_Old}" Header="{x:Static lang:Lang.wAgentCode}" Width="125px"/>
                             
@@ -165,10 +179,13 @@
                                                     DisplayMemberBinding="{Binding CurrCode}" Width="125px"/>
                             <!--類型-->
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}"
-                                                    DisplayMemberBinding="{Binding TranType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:PokerTranTypeOptLst.Options}}" Width="125px"/>
+                                                    DisplayMemberBinding="{Binding TranType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:PokerTranTypeOptLst.Options}}" Width="80px"/>
                             <!--金額-->
                             <GridViewColumn Header="{x:Static lang:Lang.txtAmount10k}"
                                                     DisplayMemberBinding="{Binding Amount,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="125px"/>
+                            <!--無效的-->
+                            <GridViewColumn DisplayMemberBinding="{Binding IsVoid}"
+                                                    Header="{x:Static lang:Lang.txtIsVoid}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>
@@ -180,7 +197,7 @@
             <StackPanel Orientation="Horizontal" Margin="50,50,0,0">
                 <TextBlock Text="{x:Static lang:Lang.typeMarkerDtlV2_Core}"/>
                 <Button 
-                        Margin="380,0,0,0"
+                        Margin="480,0,0,0"
                         Command="{Binding AddMarkerCommand}"
                         Content="{x:Static lang:Lang.global_btnAdd}"
                         Visibility="{Binding IsFoundIn, Converter={StaticResource BoolToVisibilityConverter}}"/>
@@ -188,7 +205,7 @@
             </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="50,0,0,0">
                 <b:ListViewEx ItemsSource="{Binding PokerTranCentreResponseEIOUResult}"
-                           Width="500px"
+                           Width="600px"
                             ScrollViewer.HorizontalScrollBarVisibility="Hidden">
                     <b:ListViewEx.View>
                         <GridView>
@@ -203,16 +220,33 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
+                            <!--詳情-->
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button x:Name="btnDetail" ToolTipService.ToolTip="{x:Static lang:Lang.txtDetailInfo}"
+                                                        Content="{x:Static lang:Lang.txtDetailInfo}"
+                                                        DataContext="{Binding}"
+                                                        Command="{Binding DataContext.PopDetail, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+										                CommandParameter="{Binding}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <!--單號-->
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryOrderNo}"
                                                      Width="180px" DisplayMemberBinding="{Binding IOURefNo}"/>
                             <!--貨幣-->
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrCode}" 
-                                                    DisplayMemberBinding="{Binding CurrCode}" Width="100px"/>
+                                                    DisplayMemberBinding="{Binding CurrCode}" Width="80px"/>
 
                             <!--借款（萬）-->
                             <GridViewColumn Header="{x:Static lang:Lang.IOU10k}"
                                                     DisplayMemberBinding="{Binding Amount,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="150px"/>
+                            <!--無效的-->
+                            <GridViewColumn DisplayMemberBinding="{Binding IsVoid}"
+                                                    Header="{x:Static lang:Lang.txtIsVoid}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

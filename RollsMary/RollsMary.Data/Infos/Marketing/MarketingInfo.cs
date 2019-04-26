@@ -1338,28 +1338,37 @@ namespace RollsMary.Data.Infos.Marketing {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pMDXML = null;
-                    string _pMDXMLStr = Transform.ToXML<eAgentMDModel>(pRt.pMDData).InnerXml;
-                    pMDXML = XElement.Parse(_pMDXMLStr);
+                    if (pRt.pMDData != null) {
+                        string _pMDXMLStr = Transform.ToXML<eAgentMDModel>(pRt.pMDData).InnerXml;
+                        pMDXML = XElement.Parse(_pMDXMLStr);
+                    }
 
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pMDInfoXML = null;
-                    string _pMDInfoXMLStr = Transform.ToXML<GetEAgentMDInfoResult>(pRt.pMDInfoData).InnerXml;
-                    pMDInfoXML = XElement.Parse(_pMDInfoXMLStr);
-
+                    if (pRt.pMDInfoData != null) {
+                        string _pMDInfoXMLStr = Transform.ToXML<GetEAgentMDInfoResult>(pRt.pMDInfoData).InnerXml;
+                        pMDInfoXML = XElement.Parse(_pMDInfoXMLStr);
+                    }
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pCompXML = null;
-                    string _pCompXMLStr = Transform.ToXML<GetEAgentMDCompInfoResult>(pRt.pCompData).InnerXml;
-                    pCompXML = XElement.Parse(_pCompXMLStr);
+                    if (pRt.pCompData != null) {
+                        string _pCompXMLStr = Transform.ToXML<GetEAgentMDCompInfoResult>(pRt.pCompData).InnerXml;
+                        pCompXML = XElement.Parse(_pCompXMLStr);
+                    }
 
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pOtherXML = null;
-                    string _pOtherXML = Transform.ToXML<GetEAgentMDOtherInfoResult>(pRt.pOtherData).InnerXml;
-                    pOtherXML = XElement.Parse(_pOtherXML);
+                    if (pRt.pOtherData != null) {
+                        string _pOtherXML = Transform.ToXML<GetEAgentMDOtherInfoResult>(pRt.pOtherData).InnerXml;
+                        pOtherXML = XElement.Parse(_pOtherXML);
+                    }
 
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pTelXML = null;
-                    string _pTelXMLStr = Transform.ToXML<GetAgentMDTelResult>(pRt.pTelData).InnerXml;
-                    pTelXML = XElement.Parse(_pTelXMLStr);
+                    if (pRt.pTelData != null) {
+                        string _pTelXMLStr = Transform.ToXML<GetAgentMDTelResult>(pRt.pTelData).InnerXml;
+                        pTelXML = XElement.Parse(_pTelXMLStr);
+                    }
 
 
 
@@ -1956,5 +1965,20 @@ namespace RollsMary.Data.Infos.Marketing {
             }
         }
 
+        public GetEAgentMDCompInfo_ByRowIDResult GetEAgentMDCompInfo_ByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            GetEAgentMDCompInfo_ByRowIDResult _rtn = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetEAgentMDCompInfo_ByRowID(pRt.RowID).ToList().FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

@@ -76,6 +76,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetPokerTranCentreRequest")]
         GetPokerTranCentreRequestRp GetPokerTranCentreRequest(GetPokerTranCentreRequestRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerTranCentreRequestByRowID")]
+        GetPokerTranCentreRequestByRowIDRp GetPokerTranCentreRequestByRowID(GetPokerTranCentreRequestByRowIDRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -114,6 +118,15 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetProcessPokerAddCapitalRequest")]
         SetProcessPokerAddCapitalRequestRp SetProcessPokerAddCapitalRequest(SetProcessPokerAddCapitalRequestRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessPokerAddCapitalRequest")]
+        GenPokerCommRateRp GenPokerCommRate(GenPokerCommRateRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetPokerCommSet")]
+        SetPokerCommSetRp SetPokerCommSet(SetPokerCommSetRt pRt);
 
     }
 }

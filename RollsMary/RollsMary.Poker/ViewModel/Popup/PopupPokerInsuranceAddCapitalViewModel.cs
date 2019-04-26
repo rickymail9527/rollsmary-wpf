@@ -72,10 +72,14 @@ namespace RollsMary.Poker.ViewModel.Popup {
         }
 
         public override bool Before_SaveCommand() {
-            //if (string.IsNullOrEmpty(PokerInsuranceTranDtlResult.SysBalChipAmt.ToString())) {
-            //    ShowMessage(DialogType.Caution, Lang.global_msgMissData);
-            //    return false;
-            //}
+            if (wPokerInsuranceAddCapital_ByCard < 0) {
+                ShowMessage(DialogType.Caution, Lang.global_msgErrAmountSmallerThanZero);
+                return false;
+            }
+            if (wPokerInsuranceAddCapital_ByCard == 0) {
+                ShowMessage(DialogType.Caution, Lang.global_msgErrCannotBeZero);
+                return false;
+            }
             return base.Before_SaveCommand();
         }
 

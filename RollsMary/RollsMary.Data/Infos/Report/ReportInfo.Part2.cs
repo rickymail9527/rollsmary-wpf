@@ -58,11 +58,11 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-        public List<GetRptOutstandingCommResult> GetRptOutstandingComm(string pFmYearMth, string pToYearMth, string pAgentCodeIn, string pLineGrp, string pLocationGrp) {
+        public List<GetRptOutstandingCommResult> GetRptOutstandingComm(string pFmYearMth, string pToYearMth, string pAgentCodeIn, string pLineGrp, string pLocationGrp, string pIncludeInactiveAccount) {
             try {
                 List<GetRptOutstandingCommResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptOutstandingComm(pFmYearMth, pToYearMth, pAgentCodeIn, pLineGrp, pLocationGrp).ToList();
+                    _return = _db.GetRptOutstandingComm(pFmYearMth, pToYearMth, pAgentCodeIn, pLineGrp, pLocationGrp, pIncludeInactiveAccount).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -2215,6 +2215,19 @@ namespace RollsMary.Data.Infos {
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetRptMDV4EAgentMDCompInfo(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4EAgentMDCompInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptMDV5EAgentMDCompInfoResult> GetRptMDV5EAgentMDCompInfo(string pAgentCodeIn) {
+            List<GetRptMDV5EAgentMDCompInfoResult> _rtnList = new List<GetRptMDV5EAgentMDCompInfoResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV5EAgentMDCompInfo(pAgentCodeIn).ToList();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptMDV4EAgentMDCompInfo", _ex);

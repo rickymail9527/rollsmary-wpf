@@ -479,6 +479,33 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<SUNMD_GetAssistantMonitorSummaryResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetComplaintRequestListV2")]
+		public ISingleResult<SUNMD_GetComplaintRequestListV2Result> SUNMD_GetComplaintRequestListV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pADAccount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIncludeReaded, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pADAccount, pIncludeReaded, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((ISingleResult<SUNMD_GetComplaintRequestListV2Result>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetAssistantMonitorSummaryV2")]
+		public ISingleResult<SUNMD_GetAssistantMonitorSummaryV2Result> SUNMD_GetAssistantMonitorSummaryV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pADAccount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pFigureXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pADAccount, pFigureXML, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((ISingleResult<SUNMD_GetAssistantMonitorSummaryV2Result>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUNMD_SetAssistantMonitorReadRecordV2")]
+		public ISingleResult<SUNMD_SetAssistantMonitorReadRecordV2Result> SUNMD_SetAssistantMonitorReadRecordV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pADAccount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReadAll, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pADAccount, pReadAll, pXML, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<SUNMD_SetAssistantMonitorReadRecordV2Result>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNMD_GetAgentFollowListResult
@@ -13282,6 +13309,102 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 				if ((this._wCount != value))
 				{
 					this._wCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNMD_GetComplaintRequestListV2Result
+	{
+		
+		private System.Xml.Linq.XElement _wValue;
+		
+		public SUNMD_GetComplaintRequestListV2Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="Xml")]
+		public System.Xml.Linq.XElement wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNMD_GetAssistantMonitorSummaryV2Result
+	{
+		
+		private string _wFunction;
+		
+		private int _wCount;
+		
+		public SUNMD_GetAssistantMonitorSummaryV2Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFunction", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wFunction
+		{
+			get
+			{
+				return this._wFunction;
+			}
+			set
+			{
+				if ((this._wFunction != value))
+				{
+					this._wFunction = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCount", DbType="Int NOT NULL")]
+		public int wCount
+		{
+			get
+			{
+				return this._wCount;
+			}
+			set
+			{
+				if ((this._wCount != value))
+				{
+					this._wCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNMD_SetAssistantMonitorReadRecordV2Result
+	{
+		
+		private System.Nullable<int> _Column1;
+		
+		public SUNMD_SetAssistantMonitorReadRecordV2Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Name="", Storage="_Column1", DbType="Int")]
+		public System.Nullable<int> Column1
+		{
+			get
+			{
+				return this._Column1;
+			}
+			set
+			{
+				if ((this._Column1 != value))
+				{
+					this._Column1 = value;
 				}
 			}
 		}

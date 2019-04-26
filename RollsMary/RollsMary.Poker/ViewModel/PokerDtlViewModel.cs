@@ -739,14 +739,14 @@ namespace RollsMary.Poker.ViewModel {
         }
 
         public override bool Before_SearchCommand() {
-            SearchStr = _spvm.GetSearchStr();
+            // SearchStr = _spvm.GetSearchStr();
 
 
             return base.Before_SearchCommand();
         }
 
         public override void Run_SearchCommand() {
-            SearchStr_Org = _spvm.GetSearchStr();
+            //  SearchStr_Org = _spvm.GetSearchStr();
             LoadData(true);
 
             //    _UcPagerVM.PageNum = 1;

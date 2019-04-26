@@ -292,7 +292,7 @@ namespace RollsMary.Agent.ViewModel {
             ShowAgentFollowHistoryCommand = new RelayCommand(OnShowAgentFollowHistoryCommand);
             AddNewVIPPersonCommand = new RelayCommand(OnAddNewVIPPerson);
             AddRollingCentreCommand = new RelayCommand(OnAddRollingCentreCommand);
-
+            EditMDAgentCommand = new RelayCommand(OnEditMDAgent);
             ShowIOURejectLogCommand = new RelayCommand(OnShowIOURejectLogCommand);
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
@@ -357,6 +357,8 @@ namespace RollsMary.Agent.ViewModel {
 
         public RelayCommand AddRollingCentreCommand { get; private set; }
         public RelayCommand ShowIOURejectLogCommand { get; private set; }
+
+        public RelayCommand EditMDAgentCommand { get; private set; }
 
 
         private ICommand __RemarkHisListCommand;
@@ -4695,6 +4697,10 @@ namespace RollsMary.Agent.ViewModel {
                         bFunctionCd = ViewModelCode.AGENTEXTMEMBERSHIPDTL,
                     }, true, ActionType.EDIT);
                     break;
+
+                case ViewModelCode.MDAGENTINFODTL:
+                    CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bActionType = ActionType.INSERT, bAgentCodeIn = AgentSummaryData.wAgentCodeIn }, ActionType.INSERT);
+                    break;
             }
         }
 
@@ -4766,6 +4772,11 @@ namespace RollsMary.Agent.ViewModel {
 
         private void OnAddRollingCentreCommand() {
             CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = FunctionCd, bAgentCodeIn = AgentSummaryData.wAgentCodeIn, bRowID = 0 }, ActionType.INSERT);
+        }
+
+        private void OnEditMDAgent() {
+            Check_ActionCodeProcess("INSERT", new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0 }, "MDAGENTINFODTL");
+
         }
         #endregion private functions
 

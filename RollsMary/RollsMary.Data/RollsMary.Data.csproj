@@ -1888,6 +1888,7 @@
     <Compile Include="RequestModels\IVR\SetProcessIVRActionVerifyRequestRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_PermitRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpTranSummaryByAgentCageRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetEAgentMDCompInfoRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamTelByRidRt.cs" />
     <Compile Include="RequestModels\Marker\CheckAgentIsCanCancelCreditRt.cs" />
     <Compile Include="RequestModels\Marker\GetAgentProfileAppsSettingRt.cs" />
@@ -1992,11 +1993,14 @@
     <Compile Include="RequestModels\Poker\GetPokerTranAgentLstbyFilterRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerTranAgentLstRt.cs" />
     <Compile Include="RequestModels\Poker\GenPokerInsuranceRatioLstRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerTranCentreRequestByRowIDRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerTranCentreRequestRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerTranCentreResponse_ByRowIDRt.cs" />
+    <Compile Include="RequestModels\Poker\GenPokerCommRateRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerTranLstRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerTran_ByRowIDRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerTranCentreApprovalRt.cs" />
+    <Compile Include="RequestModels\Poker\SetPokerCommSetRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerAddCapitalRequestRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerSettlementRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerInsuranceRatioRt.cs" />

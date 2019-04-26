@@ -2258,6 +2258,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        // 4.1
         [HttpPost]
         public JsonResult<GetComplaintRequestListRp> GetComplaintRequestList([FromBody]GetComplaintRequestListRt pRt) {
             var _rp = new GetComplaintRequestListRp();
@@ -2291,6 +2292,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        // 4.2
         [HttpPost]
         public JsonResult<GetAssistantMonitorSummaryRp> GetAssistantMonitorSummary([FromBody]GetAssistantMonitorSummaryRt pRt) {
             var _rp = new GetAssistantMonitorSummaryRp();
