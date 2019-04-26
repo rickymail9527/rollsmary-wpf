@@ -34,13 +34,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public static string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
         public static string __cs_rpt = ConfigurationManager.ConnectionStrings["RollsMaryRptConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryRptConnectionString"].ConnectionString;
         public static string __cs_api = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
-
+        public static string __cs_api_sunerp = ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"].ConnectionString;
+        public static string __cs_rpt_sunerp = ConfigurationManager.ConnectionStrings["SUNERPRptConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPRptConnectionString"].ConnectionString;
         //private const string __publickey_BTM = "BgIAAACkAABSU0ExAAQAAAEAAQB9E4Jxn3kSwDlpAtwvhanHXckMzmefIP0Aa/niokISCu+uoGcnBeR3Uy4yA7jxEDS/remmf//d15LRRRb1gYm2s0t+gDe+WnZ/1etQevau8ckeD0WObWVI+bNFgXNSsTQPf/50/r4T4zDH2XdwyeQsyKS/QC6SQAPUEuTRtQMK0w==";
         //private const string __privatekey_BTM = "BwIAAACkAABSU0EyAAQAAAEAAQB9E4Jxn3kSwDlpAtwvhanHXckMzmefIP0Aa/niokISCu+uoGcnBeR3Uy4yA7jxEDS/remmf//d15LRRRb1gYm2s0t+gDe+WnZ/1etQevau8ckeD0WObWVI+bNFgXNSsTQPf/50/r4T4zDH2XdwyeQsyKS/QC6SQAPUEuTRtQMK06d5MpeSrIiRObIFLM6t/2Eh7hHciwcrWr0RCSANm2li83cZ7B/YRczXCExmcYCfU/DSBHpAtDWxFlr/9bdFBfg75kwORObPpnFDDVslEjeQlrjJJKYem6cFvCVwhd69ocEajaVgY2ilSjfLcAopAoXxJdwifbNV3bEuj2OCKNTZyQ8sAnTp6Eu4FFHV1eEncNwmw24yBT/ZaToe/8ZyNRgByVX4NlgatfZ4IRJMhI4660/vg/7WBDPzWLyhXko/03PQCrC3Q7LjBdXY0E2vAsTKgXpjP4aIdhv5lv429dP6XMY3cz410EH17NmXyZLICCr/ZLaDkEIykYTN6iq8S2+YXgx6O+YuazPwegCzu8fxeyjLJYzC6ndJsVrKxHKREnTw6F30//9sNf/g3Wdub4eXbh0iSk3kq25CVN//Zp2L7cdvj2HsEI82F/LVaC2SlSRMg+h0dIjptEdnBSXpvFQMqNpjDPVSTng+Fr9QDZB0fBKaUhzx4Rqq8kYOHCZNmTP2OTAUrYhi/a/QYT5X6P9YK0AtH3oglmCg584ElzQidrgl3hPzP1DF5x8mfFDewThrnGu5bMNYY5kAFOq00Jo=";
 
 
         public SUNDataContext _dc = new SUNDataContext(__cs);
         public SUNDataContext _dc_api = new SUNDataContext(__cs_api);
+        public SUNDataContext _dc_api_sunerp = new SUNDataContext(__cs_api_sunerp);
+        public SUNDataContext _dc_rpt_sunerp = new SUNDataContext(__cs_rpt_sunerp);
 
         public static NLog.Logger _Log = NLog.LogManager.GetCurrentClassLogger();
 
@@ -158,7 +161,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
                 if (_isValid) {
-                    List<SUN_GetAgentSummaryDetailResult> _resultLst = _dc_api.SUN_GetAgentSummaryDetail(
+                    List<SUN_GetAgentSummaryDetailResult> _resultLst = _dc_api_sunerp.SUN_GetAgentSummaryDetail(
                         _rp.agent_codein, _rp.currency_code, _rp.show_type, _rp.show_sub, _rp.yearmth, _rp.type
                         ).ToList();
 
@@ -410,9 +413,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                         //string _yearMth = "";
                         if (string.IsNullOrEmpty(_rp.yearmth)) {
-                            GetCompShiftResult _compShift = _dc_api.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.sYear).ThenByDescending(q => q.sMonth).FirstOrDefault();
+                            GetCompShiftResult _compShift = _dc_api.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.wYear).ThenByDescending(q => q.wMonth).FirstOrDefault();
                             //_yearMth = _compShift.wYear + _compShift.wMonth;
-                            _rp.yearmth = _compShift.sYear + _compShift.sMonth;
+                            _rp.yearmth = _compShift.wYear + _compShift.wMonth;
                         }
 
                         MthEndInfoGenerate(_rp.yearmth, _rp.agent_codein, 1000000000, ref ErrCode, ref pMsg);
@@ -936,8 +939,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
 
                     if (string.IsNullOrEmpty(_rp.yearmth)) {
-                        GetCompShiftResult _compShift = _dc_api.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.sYear).ThenByDescending(q => q.sMonth).FirstOrDefault();
-                        _rp.yearmth = _compShift.sYear + _compShift.sMonth;
+                        GetCompShiftResult _compShift = _dc_api.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.wYear).ThenByDescending(q => q.wMonth).FirstOrDefault();
+                        _rp.yearmth = _compShift.wYear + _compShift.wMonth;
                     }
                     _dc_api.CommandTimeout = 180;
 
@@ -994,8 +997,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
                     if (string.IsNullOrEmpty(_rp.yearmth)) {
-                        GetCompShiftResult _compShift = _dc_api.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.sYear).ThenByDescending(q => q.sMonth).FirstOrDefault();
-                        _rp.yearmth = _compShift.sYear + _compShift.sMonth;
+                        GetCompShiftResult _compShift = _dc_api.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.wYear).ThenByDescending(q => q.wMonth).FirstOrDefault();
+                        _rp.yearmth = _compShift.wYear + _compShift.wMonth;
                     }
                     _dc_api.CommandTimeout = 180;
 
@@ -1353,7 +1356,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         agent_cn_name = _m.wCName,
                         agent_en_name = _m.wEName,
                         sex = _m.wSex.ToString(),
-                        account_type_name = AgentAccountTypeLst.Options_All.Where(w => w.Key == _m.wAccountType).Select(s => s.Title).FirstOrDefault() ?? "",
+                        account_type_name = _m.wAccountTypeName,//AgentAccountTypeLst.Options_All.Where(w => w.Key == _m.wAccountType).Select(s => s.Title).FirstOrDefault() ?? "",
                         nationality = _m.wNationality,
                         birth_date = _m.wBirthDate,
                         id_card_no = _m.wIDNo,
@@ -1366,7 +1369,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         status = _m.wStatus.ToString(),
                         location = _m.wLocation,
                         company_no = _m.wCompNo ?? 0,
-                        company_name = _m.wCompCName
+                        company_name = _m.wCompCName,
+                        agent_tiers = _m.wAgentTiers,
+                        is_activate_poker = _m.wIsActivatePoker ?? 'N'
 
                     }).ToList();
 
@@ -1408,7 +1413,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
                     bool _firstOrDefault = false;
                     List<RollingCageTotalLst> _rollingCageTotal = new List<RollingCageTotalLst>();
-                    List<SUN_GetAgentInHouseSummaryResult> _resultLst = _dc_api.SUN_GetAgentInHouseSummary(_rp.agent_codein, _rp.date, _rp.company_no, _rp.cage_codein, 0, 10000, _rp.type).ToList();
+                    List<SUN_GetAgentInHouseSummaryResult> _resultLst = _dc_api_sunerp.SUN_GetAgentInHouseSummary(_rp.agent_codein, _rp.date, _rp.company_no, _rp.cage_codein, 0, 10000, _rp.type).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0 || _resultLst.Where(q => q.wCompNo > 0).Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -2658,6 +2663,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.sms_no = _result.wTelSMS;
                         _rtn.sms_no_rolling = _result.wTelSMS_Roll;
                         _rtn.id_no = _result.wIDNo;
+                        _rtn.agent_tiers = _result.wAgentTiers;
 
                     }
                     _rtn.wSuccess = true;
@@ -3149,7 +3155,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
-                    List<SUN_GetSubAgentRollingResult> _resultLst = _dc_api.SUN_GetSubAgentRolling(_rp.agent_codein, _rp.currency_code, _rp.include_under, _rp.type).ToList();
+                    List<SUN_GetSubAgentRollingResult> _resultLst = _dc_api_sunerp.SUN_GetSubAgentRolling(_rp.agent_codein, _rp.currency_code, _rp.include_under, _rp.type).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -4323,7 +4329,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    List<SUN_GetAgentWinLossRankResult> _resultLst = _dc_api.SUN_GetAgentWinLossRank(_rp.agent_codein, _rp.period, _rp.show_type, _rp.recordNo).ToList();
+                    List<SUN_GetAgentWinLossRankResult> _resultLst = _dc_api_sunerp.SUN_GetAgentWinLossRank(_rp.agent_codein, _rp.period, _rp.show_type, _rp.recordNo).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";

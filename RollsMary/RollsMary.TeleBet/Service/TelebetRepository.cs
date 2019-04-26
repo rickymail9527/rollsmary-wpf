@@ -1057,5 +1057,113 @@ namespace RollsMary.TeleBet.Service {
             }
             return _rtn;
         }
+
+        public async Task<SCMv3_ActionTelebetExchangeRp> SCMv3_ActionTelebetExchangeAsync(SCMv3_ActionTelebetExchangeRt pRt) {
+            SCMv3_ActionTelebetExchangeRp _rtn = new SCMv3_ActionTelebetExchangeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SCMv3_ActionTelebetExchangeAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTelebetTranDtlTransferAllTranRp> GetTelebetTranDtlTransferAllTranAsync(GetTelebetTranDtlTransferAllTranRt pRt) {
+            GetTelebetTranDtlTransferAllTranRp _rtn = new GetTelebetTranDtlTransferAllTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetTranDtlTransferAllTranAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTelebetGameHistByAdmissionIDRp> GetTelebetGameHistByAdmissionIDAsync(GetTelebetGameHistByAdmissionIDRt pRt) {
+            GetTelebetGameHistByAdmissionIDRp _rtn = new GetTelebetGameHistByAdmissionIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetGameHistByAdmissionIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTeleBetGameRollingHistByAdmissionIDRp> GetTeleBetGameRollingHistByAdmissionIDAsync(GetTeleBetGameRollingHistByAdmissionIDRt pRt) {
+            GetTeleBetGameRollingHistByAdmissionIDRp _rtn = new GetTeleBetGameRollingHistByAdmissionIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTeleBetGameRollingHistByAdmissionIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SCMv3_SetTelebetTranDtlRp> SCMv3_SetTelebetTranDtlAsync(SCMv3_SetTelebetTranDtlRt pRt) {
+            SCMv3_SetTelebetTranDtlRp _rtn = new SCMv3_SetTelebetTranDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SCMv3_SetTelebetTranDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTelbCustAvailCreditRp> GetTelbCustAvailCreditAsync(GetTelbCustAvailCreditRt pRt) {
+            GetTelbCustAvailCreditRp _rtn = new GetTelbCustAvailCreditRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelbCustAvailCreditAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTelebetTranCheckOutByAdmissionIDRp> GetTelebetTranCheckOutByAdmissionIDAsync(GetTelebetTranCheckOutByAdmissionIDRt pRt) {
+            GetTelebetTranCheckOutByAdmissionIDRp _rtn = new GetTelebetTranCheckOutByAdmissionIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetTranCheckOutByAdmissionIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<RetryTeleBetApprovalFundInCompleteRp> RetryTeleBetApprovalFundInCompleteAsync(RetryTeleBetApprovalFundInCompleteRt pRt) {
+            RetryTeleBetApprovalFundInCompleteRp _rtn = new RetryTeleBetApprovalFundInCompleteRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.RetryTeleBetApprovalFundInCompleteAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SCMv3_ActionExtGrpConfirmRp> SCMv3_ActionExtGrpConfirmAsync(SCMv3_ActionExtGrpConfirmRt pRt) {
+            SCMv3_ActionExtGrpConfirmRp _rtn = new SCMv3_ActionExtGrpConfirmRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SCMv3_ActionExtGrpConfirmAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

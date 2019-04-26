@@ -74,6 +74,8 @@ namespace RollsMary.Settlement.ViewModel {
                 SimpleIoc.Default.Register<SettleInstantV3ViewModel>();
                 SimpleIoc.Default.Register<SettleOutlineItemSetLstViewModel>();
                 SimpleIoc.Default.Register<SettleTranComplexLst_DICJViewModel>();
+                SimpleIoc.Default.Register<AWPointSpecialSetLstViewModel>();
+                SimpleIoc.Default.Register<AWPointSpecialSetDtlViewModel>();
             } else {
                 SimpleIoc.Default.Register<Service.ISettlementRepository, Service.SettlementRepository>();
 
@@ -124,6 +126,8 @@ namespace RollsMary.Settlement.ViewModel {
                 SimpleIoc.Default.Register<SettleInstantV3ViewModel>();
                 SimpleIoc.Default.Register<SettleOutlineItemSetLstViewModel>();
                 SimpleIoc.Default.Register<SettleTranComplexLst_DICJViewModel>();
+                SimpleIoc.Default.Register<AWPointSpecialSetLstViewModel>();
+                SimpleIoc.Default.Register<AWPointSpecialSetDtlViewModel>();
             }
 
         }
@@ -437,6 +441,21 @@ namespace RollsMary.Settlement.ViewModel {
             return _vm;
         }
 
+        public static AWPointSpecialSetLstViewModel AWPointSpecialSetLst(string pKey)
+        {
+            string _key = Func.Get_RealKey<AWPointSpecialSetLstViewModel>(pKey);
+            AWPointSpecialSetLstViewModel _vm = ServiceLocator.Current.GetInstance<AWPointSpecialSetLstViewModel>(_key);
+            return _vm;
+        }
+
+        public static AWPointSpecialSetDtlViewModel AWPointSpecialSetDtl(string pKey)
+        {
+            string _key = Func.Get_RealKey<AWPointSpecialSetDtlViewModel>(pKey);
+            AWPointSpecialSetDtlViewModel _vm = ServiceLocator.Current.GetInstance<AWPointSpecialSetDtlViewModel>(_key);
+            return _vm;
+        }
+
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -487,6 +506,8 @@ namespace RollsMary.Settlement.ViewModel {
             SimpleIoc.Default.Unregister<SettleInstantV3ViewModel>();
             SimpleIoc.Default.Unregister<SettleOutlineItemSetLstViewModel>();
             SimpleIoc.Default.Unregister<SettleTranComplexLst_DICJViewModel>();
+            SimpleIoc.Default.Unregister<AWPointSpecialSetLstViewModel>();
+            SimpleIoc.Default.Unregister<AWPointSpecialSetDtlViewModel>();
         }
     }
 }

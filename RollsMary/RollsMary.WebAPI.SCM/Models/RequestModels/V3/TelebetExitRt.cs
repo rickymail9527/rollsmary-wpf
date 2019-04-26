@@ -12,5 +12,7 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels.V3 {
         [JsonProperty(PropertyName = "custCurTableBal")]
         public decimal pCustCurTableBal { get; set; }
 
+        [JsonProperty(PropertyName = "tableNo")]
+        public string pTableNo { get; set; }
     }
 }

@@ -985,36 +985,6 @@
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetCorpEventLst" Method="GetCorpEventLst">
-    <Parameter Name="pEventName" Type="System.String" DbType="NVarChar(50)" />
-    <Parameter Name="pDateFrom" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pDateTo" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pEventType" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetCorpEventLstResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
-      <Column Name="wCategory" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wSubCategory" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsCharged" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wStartDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wEndDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wGuestInvited" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wGuestAttend" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCfmGuestAttend" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wCreatedByCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgentLstByAngentCodeLst" Method="GetAgentLstByAngentCodeLst">
     <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(MAX)" />
     <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
@@ -1286,6 +1256,38 @@
       <Column Name="wBookingRoomRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wBookingRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wRefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCorpEventLst" Method="GetCorpEventLst">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
+    <Parameter Name="pEventName" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pDateFrom" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pDateTo" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pEventType" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pEventSubType" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetCorpEventLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wCategory" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wSubCategory" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsCharged" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wStartDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wEndDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wGuestInvited" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wGuestAttend" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCfmGuestAttend" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wCreatedByCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

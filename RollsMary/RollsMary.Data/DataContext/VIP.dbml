@@ -1,4 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="CRM" EntityNamespace="RollsMary.Data.DataContext.VIPContext" ContextNamespace="RollsMary.Data.DataContext.VIPContext" Class="VIPDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.VIPContext" ContextNamespace="RollsMary.Data.DataContext.VIPContext" Class="VIPDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetAgentAuthLstForVIP" Method="GetAgentAuthLstForVIP">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
@@ -494,30 +495,6 @@
       <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRollTranInTouchLst" Method="GetRollTranInTouchLst">
-    <Parameter Name="pCompno" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pInDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="GetRollTranInTouchLstResult">
-      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wLocationCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wLocationTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wCompno" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAgentIdentityType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wAgentIdentityTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wProduct" Type="System.String" DbType="NVarChar(2) NOT NULL" CanBeNull="false" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
-      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wInTouchStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetBirthdayDailyLst" Method="GetBirthdayDailyLst">
     <Parameter Name="pXMLFilter" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
@@ -860,50 +837,6 @@
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetVIPRealTimeWorkRecordList" Method="GetVIPRealTimeWorkRecordList">
-    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pTeamRid" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetVIPRealTimeWorkRecordListResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wRecordDatetime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wVIPRealTimeWorkRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wTypeCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wWorkType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wSubTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wLocationType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wLocationCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wLocationName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wToLocationType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wToLocationCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wToLocationName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wNonAgentJobLocationType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wNonAgentJobLocationCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wNonAgentJobLocationName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdUsrId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wUsrRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdUsrEmpNo" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUpdUsrEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wWorkTypeDisplay" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wFromLocatDisplay" Type="System.String" DbType="NVarChar(103)" CanBeNull="true" />
-      <Column Name="wToLocatDisplay" Type="System.String" DbType="NVarChar(103)" CanBeNull="true" />
-      <Column Name="wNonAgentJobLocatDisplay" Type="System.String" DbType="NVarChar(103)" CanBeNull="true" />
-      <Column Name="wNonAgentJobTypeDisplay" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wUserLst" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentList" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetVIPServiceList" Method="GetVIPServiceList">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
@@ -1177,6 +1110,77 @@
       <Column Name="wCreditAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wBirthdaySource" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wSortNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRollTranInTouchLst" Method="GetRollTranInTouchLst">
+    <Parameter Name="pCompno" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetRollTranInTouchLstResult">
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCompno" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentIdentityType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wAgentIdentityTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wProduct" Type="System.String" DbType="NVarChar(2) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wInTouchStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetVIPRealTimeWorkRecordList" Method="GetVIPRealTimeWorkRecordList">
+    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTeamRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pLocation" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetVIPRealTimeWorkRecordListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wRecordDatetime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wVIPRealTimeWorkRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wTypeCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wWorkType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wSubTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wLocationName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wToLocationType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wToLocationCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wToLocationName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wNonAgentJobLocationType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wNonAgentJobLocationCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wNonAgentJobLocationName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdUsrId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdUsrEmpNo" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdUsrCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdUsrEName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wWorkTypeDisplay" Type="System.String" DbType="NVarChar(103)" CanBeNull="true" />
+      <Column Name="wFromLocatDisplay" Type="System.String" DbType="NVarChar(103)" CanBeNull="true" />
+      <Column Name="wToLocatDisplay" Type="System.String" DbType="NVarChar(103)" CanBeNull="true" />
+      <Column Name="wNonAgentJobLocatDisplay" Type="System.String" DbType="NVarChar(103)" CanBeNull="true" />
+      <Column Name="wNonAgentJobTypeDisplay" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wUserLst" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentList" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

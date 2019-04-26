@@ -30,7 +30,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -50,17 +51,20 @@ namespace RollsMary.Data.Infos.Master {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
-                    List<GetCurrencyRateResult> _lst = new List<GetCurrencyRateResult>();
-                    _lst.Add(pRt.pData);
+                    List<GetCurrencyRateResult> _lst = new List<GetCurrencyRateResult> {
+                        pRt.pData
+                    };
 
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetCurrencyRateResult>(_lst).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
 
-                    if (pRt.bActionType.ToString() == ConstantString.ACTIONTYPE_INSERT)
+                    if (pRt.bActionType.ToString() == ConstantString.ACTIONTYPE_INSERT) {
                         _dc.SetProcessCurrencyRate(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, ref _rtnRowId);
-                    else
+                    }
+                    else {
                         _rtnRowId = _dc.SetCurrencyPeriod(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                    }
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -68,7 +72,8 @@ namespace RollsMary.Data.Infos.Master {
                 //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
 
                 return _rtnRowId ?? -1;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -84,7 +89,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -100,7 +106,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtn;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -122,7 +129,8 @@ namespace RollsMary.Data.Infos.Master {
                 //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
 
                 return pMsg;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -139,7 +147,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -147,7 +156,7 @@ namespace RollsMary.Data.Infos.Master {
         }
 
         public List<GetUsrResult> GetUsr(GetUserRt pRt, ref string pMsg) {
-            var _rtn = new List<GetUsrResult>();
+            List<GetUsrResult> _rtn = new List<GetUsrResult>();
             try {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
@@ -155,7 +164,8 @@ namespace RollsMary.Data.Infos.Master {
                     _rtn = _dc.GetUsr(pRt.pUsrID, pRt.pLineGrp, pRt.bPageSize, pRt.bPageNum).ToList();
                     pMsg = "OK";
                 }
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -172,7 +182,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtn;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -189,7 +200,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                     return _rtnList;
                 }
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -205,7 +217,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtn;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -220,7 +233,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                     return _rtnList;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -242,7 +256,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnRowId ?? 0;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -264,7 +279,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnRowId ?? 0;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -280,7 +296,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                     return _rtnList;
                 }
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -295,7 +312,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                     return _rtnList;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -310,7 +328,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                     return _rtnList;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -325,7 +344,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                     return _rtnList;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -342,7 +362,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                     return _rtnList;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -361,7 +382,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnRoleRID ?? -1;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 //AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -373,12 +395,12 @@ namespace RollsMary.Data.Infos.Master {
         public long SetUsr(SetUsrRt pRt, ref int? pErrCode, ref string pMsg, ref string pActionCode, ref bool pIsGenActionCode) {
             long? _rtnRowId = -1;
             try {
-                foreach (var user in pRt.pUsrData) {
+                foreach (GetUsr_ByRowIDResult user in pRt.pUsrData) {
                     if (!string.IsNullOrWhiteSpace(user.wNewPwd) && user.wNewPwd == user.wConfPwd) {
                         user.wPass = AcsUtils.SHA1(user.wNewPwd);
                     }
                     if (string.IsNullOrEmpty(user.wActionCode)) {
-                        var actionIndo = GenActionCode();
+                        string[] actionIndo = GenActionCode();
                         pActionCode = actionIndo[0];
                         user.wActionCode = actionIndo[1];
                         pIsGenActionCode = true;
@@ -398,7 +420,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = Lang.txtMsgInfoRecExisted;
                 }
                 return _rtnRowId ?? 0;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -414,7 +437,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _count != 0;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -442,7 +466,7 @@ namespace RollsMary.Data.Infos.Master {
                     char[] utf8Chars = new char[utf8.GetCharCount(_rndByte, 0, _rndByte.Length)];
                     utf8.GetChars(_rndByte, 0, _rndByte.Length, utf8Chars, 0);
                     // Action Code
-                    _actionCode = String.Format("{0}{1}{2}{3}", utf8Chars[0].ToString(), utf8Chars[1].ToString(), utf8Chars[2].ToString(), _rndInt.ToString());
+                    _actionCode = string.Format("{0}{1}{2}{3}", utf8Chars[0].ToString(), utf8Chars[1].ToString(), utf8Chars[2].ToString(), _rndInt.ToString());
                     _genCount = _genCount + 1;
                     // Check Existed
                     //SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.sh);
@@ -452,15 +476,17 @@ namespace RollsMary.Data.Infos.Master {
                     //if (GetMUsrLog().Where(q => q.wActionCode == _encrptActionCode).Count() == 0 || _genCount == 10) {
                     //    _cont = false;
                     //}
-                    SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
-                    _symCrpt.Salt = Lang.wSalt;
+                    SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES) {
+                        Salt = Lang.wSalt
+                    };
                     _encrptActionCode = _symCrpt.Encrypt(_actionCode);
                     _rt.pActionCode = _encrptActionCode;
                     string msg = string.Empty;
                     _cont = CheckActionCodeExist(_rt, ref msg);
                 }
                 return new string[] { _actionCode, _encrptActionCode };
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -477,7 +503,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -493,7 +520,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtn;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -522,7 +550,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
 
                 return _rtnRowId ?? -1;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -538,7 +567,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -559,7 +589,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 return pMsg;
                 //return string.IsNullOrEmpty(pMsg) ? "OK" : pMsg; ;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -579,7 +610,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return pMsg;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -595,7 +627,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -611,7 +644,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -627,7 +661,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -643,7 +678,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -666,7 +702,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 //pMsg = "OK";
                 return _rtnRowId ?? 0;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 //AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -684,7 +721,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                     return _rtnList;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -701,7 +739,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                     return _rtn;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -724,7 +763,8 @@ namespace RollsMary.Data.Infos.Master {
                 //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
 
                 return _rtnRowId ?? -1;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -744,7 +784,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                     return _rtnList;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -761,7 +802,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                     return _rtn;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -784,7 +826,8 @@ namespace RollsMary.Data.Infos.Master {
                 //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
 
                 return _rtnRowId ?? -1;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -798,7 +841,8 @@ namespace RollsMary.Data.Infos.Master {
                     _dc.GetActionCodeCountForGen(pRt.pActionCode, ref _count);
                     pMsg = "OK";
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 _count = -1;
                 pMsg = _ex.Message;
             }
@@ -828,11 +872,12 @@ namespace RollsMary.Data.Infos.Master {
                         char[] utf8Chars = new char[utf8.GetCharCount(_rndByte, 0, _rndByte.Length)];
                         utf8.GetChars(_rndByte, 0, _rndByte.Length, utf8Chars, 0);
                         // Action Code
-                        _actionCode = String.Format("{0}{1}{2}", utf8Chars[0].ToString(), utf8Chars[1].ToString(), _rndInt.ToString());
+                        _actionCode = string.Format("{0}{1}{2}", utf8Chars[0].ToString(), utf8Chars[1].ToString(), _rndInt.ToString());
                         _genCount = _genCount + 1;
                         // Check Existed
-                        SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
-                        _symCrpt.Salt = RollsMary.Share.Resources.Lang.wSaltStaffCard;
+                        SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES) {
+                            Salt = RollsMary.Share.Resources.Lang.wSaltStaffCard
+                        };
                         _encrptActionCode = _symCrpt.Encrypt(_actionCode);
                         pRt.wSt15de = _encrptActionCode;
                         _dc.GetIsExistsUserBySt15de(pRt.wSt15de, ref pIsExists);
@@ -842,7 +887,8 @@ namespace RollsMary.Data.Infos.Master {
                     }
                     pMsg = "OK";
                 }
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -858,7 +904,8 @@ namespace RollsMary.Data.Infos.Master {
                     _rtn = _dc.GetFunctionByRoot(pRt.bUsrId, ref pMsg).ToList();
                     pMsg = "OK";
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetFunctionByRoot", _ex);
                 throw new Exception(_ex.Message);
@@ -878,7 +925,8 @@ namespace RollsMary.Data.Infos.Master {
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetAuthorSource", _ex);
                 throw new Exception(_ex.Message);
@@ -894,7 +942,8 @@ namespace RollsMary.Data.Infos.Master {
                     _rtn = _dc.GetDocumentLst(pRt.pCompNo, pRt.bPageNum, pRt.bPageSize).ToList();
                     pMsg = "OK";
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetDocumentLst", _ex);
                 throw new Exception(_ex.Message);
@@ -910,7 +959,8 @@ namespace RollsMary.Data.Infos.Master {
                     _rtn = _dc.GetDocumentById(pRt.RowID).ToList();
                     pMsg = "OK";
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetDocumentById", _ex);
                 throw new Exception(_ex.Message);
@@ -932,7 +982,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 //AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -948,7 +999,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -956,7 +1008,6 @@ namespace RollsMary.Data.Infos.Master {
         }
 
         public string SetUsrSMSTel(SetUsrSMSTelRt pRt, ref int? pErrCode, ref string pMsg) {
-            long? _rtnRowId = null;
             try {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
@@ -970,7 +1021,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return pMsg;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -986,7 +1038,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnLst;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -994,7 +1047,6 @@ namespace RollsMary.Data.Infos.Master {
         }
 
         public string SetCompVIPMembershipClub(SetCompVIPMembershipClubRt pRt, ref int? pErrCode, ref string pMsg) {
-            long? _rtnRowId = null;
             try {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
@@ -1008,7 +1060,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return pMsg;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1024,7 +1077,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1040,7 +1094,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtn;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1062,7 +1117,8 @@ namespace RollsMary.Data.Infos.Master {
                 //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
 
                 return pMsg;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1078,7 +1134,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1094,7 +1151,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1110,7 +1168,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1133,7 +1192,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 //pMsg = "OK";
                 return _rtnRowId ?? 0;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 //AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1149,7 +1209,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1165,7 +1226,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtn;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1187,7 +1249,8 @@ namespace RollsMary.Data.Infos.Master {
                 //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
 
                 return pMsg;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1205,7 +1268,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetTeamList", _ex);
                 throw new Exception(_ex.Message);
@@ -1224,7 +1288,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetDepartment", _ex);
                 throw new Exception(_ex.Message);
@@ -1244,7 +1309,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetNonTeamMemberList", _ex);
                 throw new Exception(_ex.Message);
@@ -1261,7 +1327,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetTeamMemberList", _ex);
                 throw new Exception(_ex.Message);
@@ -1313,7 +1380,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1336,7 +1404,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1352,7 +1421,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                     return _rtnList;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1413,7 +1483,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                     return _rtnList;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1436,7 +1507,8 @@ namespace RollsMary.Data.Infos.Master {
                 //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
 
                 return _rtnRowId ?? -1;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1452,7 +1524,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                     return _rtnList;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1469,7 +1542,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1492,7 +1566,8 @@ namespace RollsMary.Data.Infos.Master {
                 //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
 
                 return pMsg;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1533,10 +1608,10 @@ namespace RollsMary.Data.Infos.Master {
                     _res = Utils.PostDataToRESTSimple2(_ApiURL, Utils.CreateFormattedPostRequest(_dict), 60000);
                     if (!string.IsNullOrEmpty(_res)) {
 
-                        var _reader = new StringReader(_res);
-                        var _serializer = new XmlSerializer(typeof(CreateCardResponseModel));
-                        var xmlReader = new XmlTextReader(_reader);
-                        var _instance = _serializer.Deserialize(xmlReader);
+                        StringReader _reader = new StringReader(_res);
+                        XmlSerializer _serializer = new XmlSerializer(typeof(CreateCardResponseModel));
+                        XmlTextReader xmlReader = new XmlTextReader(_reader);
+                        object _instance = _serializer.Deserialize(xmlReader);
                         _resobj = _instance as CreateCardResponseModel;
 
                         //if (_res.Contains("<ResponseCode>1</ResponseCode>")) {
@@ -1559,7 +1634,8 @@ namespace RollsMary.Data.Infos.Master {
                         _resobj = (BTMApiResponseObj)obj;
                         */
                     }
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     AcsUtils.WriteEvtLog("ActionEMI_BTM_API_CreateCard", _ex);
                     AcsUtils.WriteEvtLog("ActionEMI_BTM_API_CreateCard: ", "RollsMary", "", " Response:" + _res);
                     throw new Exception(_ex.Message);
@@ -1597,10 +1673,10 @@ namespace RollsMary.Data.Infos.Master {
                     _res = Utils.GetResponse(_ApiURL, Utils.CreateFormattedPostRequest(_dict), 60000);
                     if (!string.IsNullOrEmpty(_res)) {
 
-                        var _reader = new StringReader(_res);
-                        var _serializer = new XmlSerializer(typeof(CardTransferResponseModel));
-                        var xmlReader = new XmlTextReader(_reader);
-                        var _instance = _serializer.Deserialize(xmlReader);
+                        StringReader _reader = new StringReader(_res);
+                        XmlSerializer _serializer = new XmlSerializer(typeof(CardTransferResponseModel));
+                        XmlTextReader xmlReader = new XmlTextReader(_reader);
+                        object _instance = _serializer.Deserialize(xmlReader);
                         _resobj = _instance as CardTransferResponseModel;
 
                         //if (_res.Contains("<ResponseCode>1</ResponseCode>")) {
@@ -1623,7 +1699,8 @@ namespace RollsMary.Data.Infos.Master {
                         _resobj = (BTMApiResponseObj)obj;
                         */
                     }
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     AcsUtils.WriteEvtLog("ActionEMI_BTM_API_CardTransfer", _ex);
                     AcsUtils.WriteEvtLog("ActionEMI_BTM_API_CardTransfer: ", "RollsMary", "", " Response:" + _res);
                     throw new Exception(_ex.Message);
@@ -1642,7 +1719,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1658,7 +1736,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1676,7 +1755,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1698,7 +1778,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetSpecialSMS", _ex);
                 throw new Exception(_ex.Message);
@@ -1714,7 +1795,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1731,7 +1813,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetTeamLst_ByUsr", _ex);
                 throw new Exception(_ex.Message);
@@ -1750,7 +1833,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetTeamMemberLst_ByUsr", _ex);
                 throw new Exception(_ex.Message);
@@ -1774,7 +1858,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetTeamMember_ByUsr", _ex);
                 throw new Exception(_ex.Message);
@@ -1790,7 +1875,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetAgentCategoryLst_ByAgentCodeIn", _ex);
                 throw new Exception(_ex.Message);
@@ -1807,7 +1893,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1818,7 +1905,6 @@ namespace RollsMary.Data.Infos.Master {
             List<SetCompanyPublicIPResult> _rtnLst = null;
             try {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetCompanyPublicIPResult>(pRt.pData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
@@ -1828,7 +1914,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1846,7 +1933,8 @@ namespace RollsMary.Data.Infos.Master {
                 }
                 pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1854,7 +1942,7 @@ namespace RollsMary.Data.Infos.Master {
         }
 
         public List<GetCompanyCoverageResult> GetCompanyCoverage(GetCompanyCoverageRt pRt, ref string pMsg) {
-            var _rtn = new List<GetCompanyCoverageResult>();
+            List<GetCompanyCoverageResult> _rtn = new List<GetCompanyCoverageResult>();
             try {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
@@ -1862,7 +1950,8 @@ namespace RollsMary.Data.Infos.Master {
                     _rtn = _dc.GetCompanyCoverage(pRt.pRowID).ToList();
                     pMsg = "OK";
                 }
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1887,7 +1976,8 @@ namespace RollsMary.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1923,7 +2013,8 @@ namespace RollsMary.Data.Infos.Master {
                 //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
 
                 return _rtnRowId ?? -1;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1931,7 +2022,7 @@ namespace RollsMary.Data.Infos.Master {
         }
 
         public List<GetSMSRecoveryResult> GetSMSRecovery(GetSMSRecoveryRt pRt, ref string pMsg) {
-            var _rtn = new List<GetSMSRecoveryResult>();
+            List<GetSMSRecoveryResult> _rtn = new List<GetSMSRecoveryResult>();
             try {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
@@ -1943,7 +2034,8 @@ namespace RollsMary.Data.Infos.Master {
                     _rtn = _dc.GetSMSRecovery(pXML, pRt.pType, pRt.pFmDateTime, pRt.pToDateTime, pRt.pIsRecovered).ToList();
                     pMsg = "OK";
                 }
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetSMSRecovery", _ex);
                 throw new Exception(_ex.Message);
@@ -1975,7 +2067,7 @@ namespace RollsMary.Data.Infos.Master {
 
         #region crm 場館GPS
         public List<GetCompanyGPSLstResult> GetCompanyGPSLst(GetCompanyGPSLstRt pRt, ref string pMsg) {
-            var _rtn = new List<GetCompanyGPSLstResult>();
+            List<GetCompanyGPSLstResult> _rtn = new List<GetCompanyGPSLstResult>();
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
@@ -1983,7 +2075,8 @@ namespace RollsMary.Data.Infos.Master {
                     _rtn = _dc.GetCompanyGPSLst(pRt.pCompanyRid, pRt.bPageSize, pRt.bPageNum).ToList();
                     pMsg = "OK";
                 }
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1992,6 +2085,47 @@ namespace RollsMary.Data.Infos.Master {
         }
 
         #endregion
+        //一條龍後特別轉碼設定 getList
+        public List<DataContext.SUNERP.MasterContext.GetRollingCentreSpecialSetListResult> getRollingCentreSpecialSet(GetRollingCentreSpecialSetLstRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.MasterContext.GetRollingCentreSpecialSetListResult> _rtnList = null;
+            try {
+                using (RollsMary.Data.DataContext.SUNERP.MasterContext.MasterDataContext _dc = new RollsMary.Data.DataContext.SUNERP.MasterContext.MasterDataContext(sunerpconnectionString)) {
+                    //_dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollingCentreSpecialSetList(pRt.pAgentCodeIn, pRt.pStatus).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            }
+            catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentMD", _ex);
+                throw new Exception(_ex.Message);
+
+            }
+
+        }
+
+        //一條龍後特別轉碼設定 set
+        public List<DataContext.SUNERP.MasterContext.SetProcessRollingCentreSpecialSetResult> setProcessRollingCentreSpecialSet(SetProcessRollingCentreSpecialSetRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                List<DataContext.SUNERP.MasterContext.SetProcessRollingCentreSpecialSetResult> _rtnList = new List<DataContext.SUNERP.MasterContext.SetProcessRollingCentreSpecialSetResult>();
+                using (RollsMary.Data.DataContext.SUNERP.MasterContext.MasterDataContext _dc = new RollsMary.Data.DataContext.SUNERP.MasterContext.MasterDataContext(sunerpconnectionString)) {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<DataContext.SUNERP.MasterContext.GetRollingCentreSpecialSetListResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnList = _dc.SetProcessRollingCentreSpecialSet(pXML, pRt.bMainCompNo, 0, "", 'N', ref pErrCode, ref pMsg).ToList();
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+                    return _rtnList;
+                }
+            }
+            catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetGroupMarkerSet", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
         #region sunerp UsrSMSTel
         public List<GetTeamTelByRidResult> GetTeamTelByRid(GetTeamTelByRidRt pRt, ref string pMsg) {

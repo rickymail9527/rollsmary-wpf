@@ -27,7 +27,10 @@ namespace RollsMary.Data.Infos.Agent {
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private string connectionString_CreditSummary = RollsMary.Data.Properties.Settings.Default.RollsMaryCreditSummaryConnectionString;
+        private string SUNERPconnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
+
+
 
         public List<GetAgentSummary_PermitResult> GetAgentSummary_Permit(GetAgentSummary_PermitRt pRt, ref string pMsg) {
             List<GetAgentSummary_PermitResult> _rtn = null;
@@ -272,7 +275,8 @@ namespace RollsMary.Data.Infos.Agent {
             List<GetCustWinLossTranListResult> _rtnList = new List<GetCustWinLossTranListResult>();
 
             try {
-                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
                     _rtnList = _dc.GetCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pPlayType, pChipType, pSort, pPageSize, pPageNum, ref pMsg).ToList();
                 }
             } catch (Exception _ex) {
@@ -640,8 +644,7 @@ namespace RollsMary.Data.Infos.Agent {
 
                 //Add Account Type Log
                 pRt.pAgentAccountTypeLogData[0].wAgentCodeIn = agentCodeIn;
-                //OP#12731 - 代理,玩家及股東級別
-                //20180130 - 將不會上Live因此Comment
+                //OP#12731 - 代理,玩家及股東級別                
                 //SetAgentAccountTypeTranV2Lst(pRt);
 
                 /* Cancel CRM2011 Old API 20160323
@@ -846,8 +849,7 @@ namespace RollsMary.Data.Infos.Agent {
                     //throw new DomainException("SP No Return");
                 }
 
-                //OP#12731 - 代理,玩家及股東級別
-                //20180130 - 將不會上Live因此Comment
+                //OP#12731 - 代理,玩家及股東級別                
                 //Add Account Type Log
                 //if (pRt.pAgentAccountTypeLogData[0].wAccountTypeFm != pRt.pAgentAccountTypeLogData[0].wAccountTypeTo) {
                 //    SetAgentAccountTypeTranV2Lst(pRt);
@@ -1210,7 +1212,7 @@ namespace RollsMary.Data.Infos.Agent {
         public List<GetCustomer_UserControlResult> GetCustomer_UserControl(GetCustomerUC_AgentRt pRt, ref string pMsg) {
             List<GetCustomer_UserControlResult> _rtnList = null;
             try {
-                using (AgentDataContext _dc = new AgentDataContext()) {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
                     _rtnList = _dc.GetCustomer_UserControl(pRt.pAgentCodeIn, pRt.pGroup, pRt.pRollTranNo).ToList();
                 }
                 pMsg = "OK";
@@ -3869,7 +3871,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 List<SUNCRM_GetAgentLastActivityResult> _rtnList = new List<SUNCRM_GetAgentLastActivityResult>();
 
-                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.SUNCRM_GetAgentLastActivity(pRt.pAgentCodeIn).ToList();
 
@@ -4408,12 +4410,26 @@ namespace RollsMary.Data.Infos.Agent {
         public List<GetCustWinLossTranLogResult> GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt) {
             List<GetCustWinLossTranLogResult> _result = null;
             try {
-                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _result = _dc.GetCustWinLossTranLog(pRt.pCustWinLossTranRID).ToList();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetCustWinLossTranLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+
+        public List<GetCustWinLossTranEditLogResult> GetCustWinLossTranEditLog(GetCustWinLossTranEditLogRt pRt) {
+            List<GetCustWinLossTranEditLogResult> _result = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _result = _dc.GetCustWinLossTranEditLog(pRt.pCustWinLossTranRID).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetCustWinLossTranEditLog", _ex);
                 throw new Exception(_ex.Message);
             }
             return _result;
@@ -4888,7 +4904,6 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
-
         public List<GetRemittanceLabelResult> GetRemittanceLabel(RequestModels.GetByAgentCodeIn pRt, ref string pMsg) {
             List<GetRemittanceLabelResult> _rtnList = null;
             try {
@@ -4984,7 +4999,7 @@ namespace RollsMary.Data.Infos.Agent {
                         pErrCode = 999;
                         pMsg = _res;
                     }
-                    _dc.WriteApiLog(99, "apiSunApps", _syncURL, JsonConvert.SerializeObject(pRt), "O", "RollsMary", _res, 0, 0, "C", DateTime.UtcNow.AddHours(8), "", ref __ApierrorCode, ref __ApierrMsg);
+                    _dc.WriteApiLog(99, "apiSunApps", _syncURL, JsonConvert.SerializeObject(_pRt), "O", "RollsMary", _res, 0, 0, "C", DateTime.UtcNow.AddHours(8), "", ref __ApierrorCode, ref __ApierrMsg);
                     return _rtn;
                 }
             } catch (System.Exception _ex) {

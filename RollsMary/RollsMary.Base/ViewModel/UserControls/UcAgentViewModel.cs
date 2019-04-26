@@ -279,6 +279,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 wAgentCodeIn =
                 wAgentCName =
                 wAgentNickName =
+                wAccountTypeColorCode =
                 wAccountType =
                 wLevelType =
                 wAgentType =
@@ -313,6 +314,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 wAgentCode = AgentData.wAgentCode_Display;
                 wAgentCName = AgentData.wCName;
                 wAgentNickName = AgentData.wNickName;
+                wAccountTypeColorCode = (string)(new OptionConverter().Convert(AgentData.wAccountType, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options_Color, null));
                 wAccountType = (string)(new OptionConverter().Convert(AgentData.wAccountType, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options_All, null));
                 wLevelType = AgentData.wLevelType;
                 wAgentType = AgentData.wAgentType;
@@ -433,30 +435,34 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
                 AgentLabelList = null;
 
-                List<GetAgentLabelResult> _aglst = _u.wLst.ToList();
+                if (_u.msg == "OK" && _umd.msg == "OK") {
+                    List<GetAgentLabelResult> _aglst = _u.wLst.ToList();
 
-                if (_umd.wRecordCount > 0 && _umd.wLst.Where(q => q.wLabel == "HIGHLY_VALUED").Count() > 0) {
-                    var hv = _umd.wLst.Where(q => q.wLabel == "HIGHLY_VALUED").FirstOrDefault();
+                    if (_umd.wRecordCount > 0 && _umd.wLst.Where(q => q.wLabel == "HIGHLY_VALUED").Count() > 0) {
+                        var hv = _umd.wLst.Where(q => q.wLabel == "HIGHLY_VALUED").FirstOrDefault();
 
-                    _aglst.Add(new GetAgentLabelResult() {
-                        wAgentCodeIn = wAgentCodeIn,
-                        wLabel = hv.wLabel,
-                        wColorA = hv.wColorA,
-                        wColorB = hv.wColorB,
-                        wSeq = 10000,
-                        wTitle = hv.wTitle,
-                        wTextColor = hv.wTextColor
+                        _aglst.Add(new GetAgentLabelResult() {
+                            wAgentCodeIn = wAgentCodeIn,
+                            wLabel = hv.wLabel,
+                            wColorA = hv.wColorA,
+                            wColorB = hv.wColorB,
+                            wSeq = 10000,
+                            wTitle = hv.wTitle,
+                            wTextColor = hv.wTextColor
 
-                    });
-                }
+                        });
+                    }
 
-                if (_aglst.Count() > 0) {
-                    AgentLabelList = _aglst;
-                    Console.WriteLine("LoadedAgentLabel");
+                    if (_aglst.Count() > 0) {
+                        AgentLabelList = _aglst;
+                        Console.WriteLine("LoadedAgentLabel");
+                    } else {
+                        AgentLabelList = null;
+                    }
                 } else {
-                    AgentLabelList = null;
+                    var msg = (_u.msg == "OK" ? "" : _u.msg) + "  " + (_umd.msg == "OK" ? "" : _umd.msg);
+                    ShowMessage(DialogType.Error, msg);
                 }
-
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, _ex.Message);
             }
@@ -521,6 +527,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private string _wAgentCode;
         private string _wAgentCName;
         private string _wAgentNickName;
+        private string _wAccountTypeColorCode;
         private string _wAccountType;
         private string _wLevelType;
         private string _wAgentType;
@@ -591,6 +598,15 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return _wAccountType; }
             set {
                 Set(() => wAccountType, ref _wAccountType, value);
+            }
+        }
+
+        public string wAccountTypeColorCode
+        {
+            get { return _wAccountTypeColorCode; }
+            set
+            {
+                Set(() => wAccountTypeColorCode, ref _wAccountTypeColorCode, value);
             }
         }
 
@@ -824,6 +840,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             _ucAgent.AgentRemarkList = AgentRemarkList;
             _ucAgent.AgentRemarkCnt = this.AgentRemarkCnt;
             _ucAgent.isVisbrdAccountType = this.isVisbrdAccountType;
+            _ucAgent.wAccountTypeColorCode = this.wAccountTypeColorCode;
             _ucAgent.wAccountType = this.wAccountType;
             _ucAgent.isVisbrdShareInt = isVisbrdShareInt;
             _ucAgent.isVisbrdShare = isVisbrdShare;

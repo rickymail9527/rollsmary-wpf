@@ -158,6 +158,9 @@ namespace RollsMary.Master.Service {
         Task<GetAgentCategoryLst_ByAgentCodeInRp> GetAgentCategoryLst_ByAgentCodeInAsync(GetAgentCategoryLst_ByAgentCodeInRt pRt);
         SetCurrencyRateBatchRp SetCurrencyRateBatch(SetCurrencyRateBatchRt pRt);
         Task<GetSMSRecoveryRp> GetSMSRecovery(GetSMSRecoveryRt pRt);
+
+        Task<GetRollingCentreSpecialSetLstRp> GetRollingCentreSpecialSetLstAsync(GetRollingCentreSpecialSetLstRt pRt);
+        Task<SetProcessRollingCentreSpecialSetRp> SetProcessRollingCentreSpecialSetAsync(SetProcessRollingCentreSpecialSetRt pRt);
         GetTeamTelByRidRp GetTeamTelByRid(GetTeamTelByRidRt pRt);
         Task<GetTeamTelByRidRp> GetTeamTelByRidAsync(GetTeamTelByRidRt pRt);
         String SetUsrSMSTel1(SetUsrSMSTel1Rt pRt);

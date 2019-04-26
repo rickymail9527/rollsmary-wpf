@@ -315,6 +315,13 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 			pErrMsg = ((string)(result.GetParameterValue(5)));
 			return ((int)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.OPDB_GetValue_BindingOperateRefNo")]
+		public ISingleResult<OPDB_GetValue_BindingOperateRefNoResult> OPDB_GetValue_BindingOperateRefNo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pOperateRefNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pOperateRefNo);
+			return ((ISingleResult<OPDB_GetValue_BindingOperateRefNoResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class OPDB_GetOperateTranStatus_ByRefNoResult
@@ -5735,6 +5742,50 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 		private string _wRefNo;
 		
 		public OPDB_GetValue_SetProcessTelebetTranPlayTypeInfoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(20)")]
+		public string wRefNo
+		{
+			get
+			{
+				return this._wRefNo;
+			}
+			set
+			{
+				if ((this._wRefNo != value))
+				{
+					this._wRefNo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class OPDB_GetValue_BindingOperateRefNoResult
+	{
+		
+		private long _RowID;
+		
+		private string _wRefNo;
+		
+		public OPDB_GetValue_BindingOperateRefNoResult()
 		{
 		}
 		

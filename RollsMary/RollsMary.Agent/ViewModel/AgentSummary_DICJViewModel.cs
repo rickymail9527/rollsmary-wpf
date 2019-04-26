@@ -2507,6 +2507,10 @@ namespace RollsMary.Agent.ViewModel {
                     return RollsMary.Share.Resources.Lang.txtAu_Yacht;
                 case "AU_SUN_TRIP":
                     return RollsMary.Share.Resources.Lang.txtAu_Sun_Trip;
+                case "AU_WALLET":
+                    return RollsMary.Share.Resources.Lang.txtAu_Wallet;
+                case "AU_CHECK_POINT":
+                    return RollsMary.Share.Resources.Lang.txtAu_Check_Point;
                 default:
                     return code;
             }
@@ -4768,12 +4772,12 @@ namespace RollsMary.Agent.ViewModel {
         private void Show_Detail(string DetailTitle) {
             switch (DetailTitle) {
                 //case "AGENTREMARK":
-                //	if (!IsShowAgentRemarkDtl) {
-                //		Log_UserEnquiry(DetailTitle);
-                //		Load_AgentRemark();
-                //	}
-                //	IsShowAgentRemarkDtl = !IsShowAgentRemarkDtl;
-                //	break;
+                //  if (!IsShowAgentRemarkDtl) {
+                //      Log_UserEnquiry(DetailTitle);
+                //      Load_AgentRemark();
+                //  }
+                //  IsShowAgentRemarkDtl = !IsShowAgentRemarkDtl;
+                //  break;
                 case "CUSTOMER":
                     if (!IsShowCustomerDtl) {
                         Load_CustLst();

@@ -65,20 +65,28 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                         ws.Cells[_row, 1].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _bgcolor, _fontColor);
 
                         // 大床
-                        ws.Cells[_row, 2].Value = item.wTotalBigBedCount;
+                        ws.Cells[_row, 2].Value = item.wTotalBigBedQty;
                         ws.Cells[_row, 2].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _bgcolor, _fontColor);
 
                         // 雙床
-                        ws.Cells[_row, 3].Value = item.wTotalTwinBedCount;
+                        ws.Cells[_row, 3].Value = item.wTotalTwinBedQty;
                         ws.Cells[_row, 3].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _bgcolor, _fontColor);
 
-                        // 套房
-                        ws.Cells[_row, 4].Value = item.wSetRoomCount;
+                        // 套房1
+                        ws.Cells[_row, 4].Value = item.wTotalSuiteRoom1Qty;
                         ws.Cells[_row, 4].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _bgcolor, _fontColor);
 
-                        // 房間數量
-                        ws.Cells[_row, 5].Value = item.wTotalCount;
+                        // 套房2
+                        ws.Cells[_row, 5].Value = item.wTotalSuiteRoom2Qty;
                         ws.Cells[_row, 5].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _bgcolor, _fontColor);
+
+                        // 套房3
+                        ws.Cells[_row, 6].Value = item.wTotalSuiteRoom3Qty;
+                        ws.Cells[_row, 6].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _bgcolor, _fontColor);
+
+                        // 房間數量
+                        ws.Cells[_row, 7].Value = item.wTotalRoomQty;
+                        ws.Cells[_row, 7].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _bgcolor, _fontColor);
                     }
                 }
 

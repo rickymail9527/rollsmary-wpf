@@ -28,6 +28,6 @@ namespace RollsMary.Data.RequestModels.Base {
         public string pTraceID { get; set; }
         public string pIP { get; set; }
         public DateTime pClientRtDt { get; set; }
-
+        public string pTraceRemark { get; set; }
     }
 }

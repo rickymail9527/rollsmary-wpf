@@ -62,7 +62,9 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<CompanyGPSViewModel>();
 
                 SimpleIoc.Default.Register<SMSRecoveryLstViewModel>();
-            } else {
+                SimpleIoc.Default.Register<RollingCentreSpecialSetLstViewModel>();
+            }
+            else {
                 SimpleIoc.Default.Register<Master.Service.IMasterRepository, Master.Service.MasterRepository>();
                 SimpleIoc.Default.Register<AgentCategoryDtlViewModel>();
                 SimpleIoc.Default.Register<AgentCategoryLstViewModel>();
@@ -115,6 +117,7 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<CompanyGPSViewModel>();
 
                 SimpleIoc.Default.Register<SMSRecoveryLstViewModel>();
+                SimpleIoc.Default.Register<RollingCentreSpecialSetLstViewModel>();
             }
 
         }
@@ -454,6 +457,14 @@ namespace RollsMary.Master.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        public static RollingCentreSpecialSetLstViewModel RollingCentreSpecialSetLst(string pKey) {
+            string _key = Func.Get_RealKey<RollingCentreSpecialSetLstViewModel>(pKey);
+            RollingCentreSpecialSetLstViewModel _vm = ServiceLocator.Current.GetInstance<RollingCentreSpecialSetLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Master.Service.IMasterRepository>();
             SimpleIoc.Default.Unregister<AgentCategoryDtlViewModel>();

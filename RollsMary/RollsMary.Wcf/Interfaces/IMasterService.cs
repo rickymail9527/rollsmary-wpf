@@ -5,12 +5,10 @@ using RollsMary.Wcf.ResponseModels.Master;
 using System.ServiceModel;
 using System.ServiceModel.Web;
 
-namespace RollsMary.Wcf.Interfaces
-{
+namespace RollsMary.Wcf.Interfaces {
 
     [ServiceContract]
-    public interface IMasterService
-    {
+    public interface IMasterService {
 
         //Master
         [OperationInspectorBehavior]
@@ -515,6 +513,16 @@ namespace RollsMary.Wcf.Interfaces
         [WebInvoke(Method = "POST", UriTemplate = "/GetSMSRecovery")]
         GetSMSRecoveryRp GetSMSRecovery(GetSMSRecoveryRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCentreSpecialSetLst")]
+        GetRollingCentreSpecialSetLstRp GetRollingCentreSpecialSetLst(GetRollingCentreSpecialSetLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessRollingCentreSpecialSet")]
+        SetProcessRollingCentreSpecialSetRp SetProcessRollingCentreSpecialSet(SetProcessRollingCentreSpecialSetRt pRt);
+		
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTeamTelByRid")]

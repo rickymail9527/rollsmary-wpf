@@ -10,5 +10,8 @@ namespace RollsMary.Data.RequestModels.Place {
 
         [DataMember]
         public string pTableName { get; set; }
+
+        [DataMember]
+        public string pSMSType { get; set; }
     }
 }

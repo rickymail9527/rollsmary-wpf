@@ -272,6 +272,8 @@ namespace CRM.Share.Service {
         GetHotelRequestNoForShareRp GetHotelRequestNoForShare(GetHotelRequestNoForShareRt pRt);
 
         GetPurchaseLotNoForShareRp GetPurchaseLotNoForShare(GetPurchaseLotNoForShareRt pRt);
+
+        GetStockSalesRefNoForShareRp GetStockSalesRefNoForShare(GetStockSalesRefNoForShareRt pRt);
         #endregion
 
         #region get static AirportList
@@ -293,6 +295,8 @@ namespace CRM.Share.Service {
 
         #region GetServiceCounterAllList
         GetServiceCounter_ShareRp GetServiceCounterAllList();
+
+        GetServiceCounterDeptTel_ShareRp GetServiceCounterDeptTel(GetServiceCounterDeptTel_ShareRt pRt);
         #endregion
     }
 }

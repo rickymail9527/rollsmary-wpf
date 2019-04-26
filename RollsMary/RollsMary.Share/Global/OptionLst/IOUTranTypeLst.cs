@@ -21,6 +21,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_IOU_O.Add(new Option() { Key = "IO", Title = Lang.type_IO, Color = new SolidColorBrush(Colors.Red) });
             __lst_IOU_O.Add(new Option() { Key = "SO", Title = Lang.type_SO, Color = new SolidColorBrush(Colors.Red) });
             __lst_IOU_O.Add(new Option() { Key = "CIO", Title = Lang.type_CIO, Color = new SolidColorBrush(Colors.Red) });
+            __lst_IOU_O.Add(new Option() { Key = "PO", Title = Lang.type_PO, Color = new SolidColorBrush(Colors.Red) });
 
             __lst_SPIOU_F.Add(new Option() { Key = "IO", Title = Lang.type_IO, Color = new SolidColorBrush(Colors.Red) });
             __lst_SPIOU_F.Add(new Option() { Key = "SO", Title = Lang.type_SO, Color = new SolidColorBrush(Colors.Red) });
@@ -30,6 +31,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_IOU_R.Add(new Option() { Key = "IR", Title = Lang.type_IR, Color = new SolidColorBrush(Colors.Green) });
             __lst_IOU_R.Add(new Option() { Key = "SR", Title = Lang.type_SR, Color = new SolidColorBrush(Colors.Green) });
             __lst_IOU_R.Add(new Option() { Key = "CIR", Title = Lang.type_CIR, Color = new SolidColorBrush(Colors.Green) });
+            __lst_IOU_R.Add(new Option() { Key = "PR", Title = Lang.type_PR, Color = new SolidColorBrush(Colors.Green) });
 
             __lst_SPIOU_O.Add(new Option() { Key = "TSO", Title = Lang.type_TSO, Color = new SolidColorBrush(Colors.Red) });
             __lst_SPIOU_O.Add(new Option() { Key = "CWO", Title = Lang.type_CWO, Color = new SolidColorBrush(Colors.Red) });

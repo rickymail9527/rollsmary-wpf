@@ -1,9 +1,9 @@
 ﻿using RollsMary.Data.RequestModels.Agent;
 using RollsMary.Wcf.Behaviors;
 using RollsMary.Wcf.ResponseModels.Agent;
+using SwaggerWcf.Attributes;
 using System.ServiceModel;
 using System.ServiceModel.Web;
-using SwaggerWcf.Attributes;
 
 namespace RollsMary.Wcf.Interfaces {
 
@@ -1064,6 +1064,12 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossTranEditLog")]
+        GetCustWinLossTranEditLogRp GetCustWinLossTranEditLog(GetCustWinLossTranEditLogRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentById")]
         GetDocumentByIdRp GetDocumentById(long pRowID);
 
@@ -1213,5 +1219,6 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SendTelbAgentWebPasswordSMS")]
         SendTelbAgentWebPasswordSMSRp SendTelbAgentWebPasswordSMS(SendTelbAgentWebPasswordSMSRt pRt);
+
     }
 }

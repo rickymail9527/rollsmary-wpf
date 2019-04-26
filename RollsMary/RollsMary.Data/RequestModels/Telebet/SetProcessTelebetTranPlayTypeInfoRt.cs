@@ -8,5 +8,8 @@ namespace RollsMary.Data.RequestModels.Telebet {
     public class SetProcessTelebetTranPlayTypeInfoRt : BaseRt {
         [DataMember]
         public List<GetTelebetTranPlayTypeInfoListResult> pData { get; set; }
+
+        [DataMember]
+        public bool pIsCallOperationMonitorTableApi { get; set; }
     }
 }

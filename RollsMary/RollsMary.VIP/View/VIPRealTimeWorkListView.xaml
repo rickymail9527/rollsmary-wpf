@@ -174,10 +174,7 @@
                     Style="{StaticResource CRMDashboardBorderStyle_Filter}"
                     Visibility="{Binding IsShowFilter, Converter={StaticResource BoolToVisibilityConverter}}">
                     <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtDateOption}" />
-                        <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text=" : " />
-                        <!--<StackPanel Margin="5,0,0,0">-->
-                        <uc:UcDateTimePeriodView x:Name="ucperiod" DataContext="{Binding UcDateTimePeriodVM}" />
+
                         <!--</StackPanel>-->
 
                         <!--<StackPanel Margin="10,0,0,0" Orientation="Horizontal">
@@ -202,6 +199,18 @@
                                 SelectedValuePath="KeyID" />
                         </StackPanel>-->
 
+
+                        <StackPanel Margin="50,0,0,0" Orientation="Horizontal">
+                            <uc:UcCompanyViewV2 x:Name="uccompany" DataContext="{Binding UcCompanyVM}" />
+                        </StackPanel>
+                        <StackPanel Margin="50,0,0,0" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.global_txtFollowGroup}" />
+                            <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text=" : " />
+                            <uc:UcDepartmentView
+                                Margin="5,0,0,0"
+                                DataContext="{Binding UcTeamVM}"
+                                DockPanel.Dock="Top" />
+                        </StackPanel>
                         <StackPanel Margin="10,0,0,0" Orientation="Horizontal">
                             <TextBlock
                                 Margin="50,0,0,0"
@@ -210,6 +219,11 @@
                             <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text=" : " />
                             <uc:UcUserView DataContext="{Binding UcStaffVM}" />
                         </StackPanel>
+                        <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtDateOption}" />
+                        <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text=" : " />
+                        <!--<StackPanel Margin="5,0,0,0">-->
+                        <uc:UcDateTimePeriodView x:Name="ucperiod" DataContext="{Binding UcDateTimePeriodVM}" />
+
 
 
 
@@ -715,8 +729,3 @@
 
     </DockPanel>
 </local:BaseCore>
-
-
-
-
-

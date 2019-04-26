@@ -167,6 +167,7 @@
     <None Include="DataContext\SUN_SUNERP.dbml.layout">
       <DependentUpon>SUN_SUNERP.dbml</DependentUpon>
     </None>
+    <Content Include="ExcelTemplate\RptMDWinLossFormV5.xlsx" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -190,6 +191,7 @@
     <Compile Include="Controllers\V1\ApiSUNMDKPIController.cs" />
     <Compile Include="Controllers\V1\ApiSUNVIPController.cs" />
     <Compile Include="Controllers\V1\ApiSUNMDController.cs" />
+    <Compile Include="Controllers\V2\ApiSUNMDController.cs" />
     <Compile Include="Controllers\V2\ApiSUNV2Controller.cs" />
     <Compile Include="DataContext\SUN.designer.cs">
       <AutoGen>True</AutoGen>
@@ -231,6 +233,7 @@
     <Compile Include="Models\ApiSUNCRM\setGift.cs" />
     <Compile Include="Models\ApiSUNCRM\SUNCRMApiBase.cs" />
     <Compile Include="Models\ApiSUNMDKPI.cs" />
+    <Compile Include="Models\ApiSUNMDV2.cs" />
     <Compile Include="Models\ApiSUNVIP\ApiSUNVIP.cs" />
     <Compile Include="Models\ApiSUNMD.cs" />
     <Compile Include="Models\ApiSUNCRM.cs" />

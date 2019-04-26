@@ -1032,7 +1032,7 @@ namespace RollsMary.Wcf.Services {
             }
 
             return _rp;
-  }
+        }
 
         public SCMv3EasyBetApprovalFundInCompleteRp SCMv3EasyBetApprovalFundInComplete(SCMv3EasyBetApprovalFundInCompleteRt pRt) {
             SCMv3EasyBetApprovalFundInCompleteRp _rp = new SCMv3EasyBetApprovalFundInCompleteRp();
@@ -1041,7 +1041,23 @@ namespace RollsMary.Wcf.Services {
 
             try {
                 StoreInfo _info = new StoreInfo();
-                _info.SCMv3EasyBetApprovalFundInComplete(pRt, ref _errCode, ref _msg);
+                _rp.UUID = _info.SCMv3EasyBetApprovalFundInComplete(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public SendOpTeleBetMonitoringSMSRp SendOpTeleBetMonitoringSMS(SendOpTeleBetMonitoringSMSRt pRt) {
+            SendOpTeleBetMonitoringSMSRp _rp = new SendOpTeleBetMonitoringSMSRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _info.SendOpTeleBetMonitoringSMS(pRt, ref _errCode, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
             } catch (Exception _ex) {

@@ -99,6 +99,15 @@ namespace RollsMary.TeleBet.ViewModel {
             set { Set(() => AdmissionID, ref _AdmissionID, value); }
         }
 
+        //OP#24353,2019-03-11 由於每個場每個玩法的CHIPCODE 都不一樣,增加籌碼
+        private string _ChipCode;
+        public string ChipCode {
+            get {
+                return _ChipCode;
+            }
+            set { Set(() => ChipCode, ref _ChipCode, value); }
+        }
+
         #endregion
 
         #region public functions
@@ -133,6 +142,11 @@ namespace RollsMary.TeleBet.ViewModel {
 
             if ((AdmissionID ?? 0) == 0) {
                 ShowMessage(DialogType.Warning, Lang.msgInfoPlsInput + Lang.txtSession);
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(ChipCode)) {
+                ShowMessage(DialogType.Warning, Lang.msgInfoPlsInput + Lang.wChipCode);
                 return false;
             }
 
@@ -197,6 +211,7 @@ namespace RollsMary.TeleBet.ViewModel {
                         _setRt.pRollingAmt = RollingAmt ?? 0;
                         _setRt.pAdmissionID = AdmissionID ?? 0;
                         _setRt.bMainCompNo = LoginInfo.wCompMainNo;
+                        _setRt.pChipCode = ChipCode;
 
                         SetProcessTelebetAdjustRollingRp _setRp = await __repository.SetProcessTelebetAdjustRollingAsync(_setRt);
                         if (_setRp.msg == "OK") {
@@ -239,6 +254,7 @@ namespace RollsMary.TeleBet.ViewModel {
 
             RollingAmt = null;
             AdmissionID = null;
+            ChipCode = null;
         }
         #endregion
     }

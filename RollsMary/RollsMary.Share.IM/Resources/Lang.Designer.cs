@@ -88,7 +88,16 @@ namespace RollsMary.Share.IM.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 訊息未能發送，戶口已在另一台裝置登入.
+        ///   Looks up a localized string similar to 重連失敗.
+        /// </summary>
+        public static string msgReconnectFailure {
+            get {
+                return ResourceManager.GetString("msgReconnectFailure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 訊息未能發送，戶口已在另一台裝置登入。是否需要重连？.
         /// </summary>
         public static string msgSessionConflict {
             get {

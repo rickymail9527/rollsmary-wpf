@@ -1,6 +1,7 @@
 ﻿using RollsMary.Base.Model;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.TeleBet.Service;
@@ -52,11 +53,37 @@ namespace RollsMary.TeleBet.ViewModel {
         private char _wShift;
         public char wShift { get { return _wShift; } set { Set(() => wShift, ref _wShift, value); } }
 
+        //if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y"
+        //2019-02-25 OP#25666 IS_ENABLE_SCMV3="ON"時才出現遊戲類等新功能， 否則Live上線時照舊（不Update SP & Data時不影響原來的）
+        private bool __IsEnableSCMv3 = false;
+        public bool IsEnableSCMv3 {
+            get { return __IsEnableSCMv3; }
+            set { Set(() => IsEnableSCMv3, ref __IsEnableSCMv3, value); }
+        }
+        //好E投場館 也是只有 卡卡灣, 晨2, OKADA
+        private const string __showEBListCompList = "30,34,43";
+
+        private List<Option> __CompEPlayTypeLst = (__showEBListCompList.Contains(LoginInfo.wCompNo.ToString())) ? EPlayTypeLst.Options : EPlayTypeLst.Options_TB;
+        public List<Option> CompEPlayTypeLst {
+            get {
+                return __CompEPlayTypeLst;
+            }
+        }
+
+
         private List<RollComboModel> _RollComboLst = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && (q.wShowType == "" || q.wShowType == "B") && (q.wCurrCode != "CNY" || q.wCompNo == 30)).ToList();
         public List<RollComboModel> RollComboLst {
             get {
                 bool isAllSelectRollModeComp = SysInfo.IsAllSelectRollModeComp();
                 string wPlayType = isAllSelectRollModeComp ? "TEL" : string.Empty;
+
+                //2019-02-23 ,OP#25666 晨麗1 和 晨麗2 只顯示 E城碼
+                if ((LoginInfo.wCompNo == 33 || LoginInfo.wCompNo == 34) && Share.Global.SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
+                    return _RollComboLst.Where(w => w.wPlayType == wPlayType && w.wChipCode == "EC").ToList();
+                } else if (LoginInfo.wCompNo == 30) {
+                    //排除重複 wChipCode
+                    return _RollComboLst.Where(w => w.wPlayType == wPlayType && (w.wShowType != "" || (w.wChipCode != "TB" && w.wChipCode != "NEB"))).ToList();
+                }
 
                 return _RollComboLst.Where(w => w.wPlayType == wPlayType).ToList();
             }
@@ -113,6 +140,20 @@ namespace RollsMary.TeleBet.ViewModel {
         private string _wTranType = "CR";
         public string wTranType { get { return _wTranType; } set { Set(() => wTranType, ref _wTranType, value); } }
 
+        private string _wEPlayType = "TB";
+        public string wEPlayType {
+            get { return _wEPlayType; }
+            set {
+
+                Set(() => wEPlayType, ref _wEPlayType, value);
+                //OP#25666  自動選擇出碼類
+                if (wIsInsert) {
+                    autoSelectRollCombo();
+                }
+            }
+
+        }
+
         public List<Share.Models.Option> CurrCodeSource { get { return Share.Global.OptionLst.CurrCodeLst.Options.Where(q => LoginInfo.wCurrCodeAvailable.Contains(q.Key)).ToList(); } }
 
         public override void Set_ViewModel() {
@@ -125,6 +166,16 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         public override void Preload() {
+            //2019-02-25 OP#25666 IS_ENABLE_SCMV3="ON"時才出現遊戲類等新功能， 否則Live上線時照舊（不Update SP & Data時不影響原來的）
+            IsEnableSCMv3 = (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") ? true : false;
+
+            //SCM_V3 OFF時，wEPlayType設置爲Empty 
+            if (!IsEnableSCMv3) {
+                wEPlayType = "";
+            }
+
+
+
             if (PageActionType == ActionType.INSERT) {
                 wIsInsert = true;
             } else {
@@ -133,6 +184,34 @@ namespace RollsMary.TeleBet.ViewModel {
             LoadData();
 
             base.Preload();
+        }
+
+        //OP#25666  自動選擇出碼類
+
+        private void autoSelectRollCombo() {
+            if (IsEnableSCMv3) {
+                string _selectChipCode = "NEB";
+                if (_wEPlayType == "TB") {
+                    if (LoginInfo.wCompNo == 51) {
+                        _selectChipCode = "HKDCNYB";
+                    } else {
+                        _selectChipCode = "TB";
+                    }
+                }
+                if (LoginInfo.wCompNo == 33 || LoginInfo.wCompNo == 34) {
+                    _selectChipCode = "EC";
+                }
+
+                var _select = RollComboLst.Where(s => s.wChipCode == _selectChipCode).FirstOrDefault();
+                if (_select != null) {
+                    wRollCombo = _select.wRollCombo;
+                }
+
+
+
+            }
+
+
         }
 
         private void LoadData() {
@@ -146,12 +225,17 @@ namespace RollsMary.TeleBet.ViewModel {
                 wRollCombo = wIsInsert ? "" : PropsChipTranResult.wChipCode + "|" + PropsChipTranResult.wCurrCode;
                 //wChipCode = wIsInsert ? LoginInfo.wChipCodeAvailable.Split(',')[0] : PropsChipTranResult.wChipCode;
                 //wCurrCode = wIsInsert ? LoginInfo.wCurrCode : PropsChipTranResult.wCurrCode;
-                wDate = wIsInsert ? DateTime.Now : PropsChipTranResult.wDate;
-                wShift = wIsInsert ? '1' : PropsChipTranResult.wShift;
+                wDate = wIsInsert ? (LoginInfo.wInputDate ?? DateTime.Now) : PropsChipTranResult.wDate;
+                wShift = wIsInsert ? LoginInfo.wInputShift[0] : PropsChipTranResult.wShift;
                 wType = wIsInsert ? "TELEBET_CHIP" : PropsChipTranResult.wType;
                 wAmount = wIsInsert ? 0 : PropsChipTranResult.wAmount;
                 wRemark = wIsInsert ? string.Empty : PropsChipTranResult.wRemark;
                 wTranType = wIsInsert ? "CR" : PropsChipTranResult.wTranType;
+                wEPlayType = wIsInsert ? (IsEnableSCMv3 ? "TB" : "") : PropsChipTranResult.wEPlayType;
+
+                if (wIsInsert) {
+                    autoSelectRollCombo();
+                }
 
             }
 
@@ -192,6 +276,7 @@ namespace RollsMary.TeleBet.ViewModel {
 
             GetPropsChipTranResult rt = new GetPropsChipTranResult();
             rt.RowID = wIsInsert ? -1 : PropsChipTranResult.RowID;
+            rt.wResponseStatus = wIsInsert ? 'I' : PropsChipTranResult.wResponseStatus;
             rt.wCompNo = wCompNo;
             rt.wCageCodeIn = wCageCodeIn;
             rt.wDate = wDate;
@@ -201,6 +286,7 @@ namespace RollsMary.TeleBet.ViewModel {
             rt.wCurrCode = wCurrCode;
             rt.wType = wType;
             rt.wTranType = wTranType;
+            rt.wEPlayType = wEPlayType;
             rt.wAmount = wAmount;
             rt.wRemark = wRemark;
             rt.wUpdBy = base.UpdateUserRid ?? 0;

@@ -135,9 +135,10 @@ namespace RollsMary.Data.Infos.Report {
         protected string pUsrCName = string.Empty;
         protected int pUsrRid = 0;
         protected int pAgentRid = 0;
-        protected int pTeamRid = 0;
+        protected long pTeamRid = 0;
         protected string pRegion = string.Empty;
         protected string pIncludeInactiveAccount = string.Empty;
+
 
         #endregion Properties
 

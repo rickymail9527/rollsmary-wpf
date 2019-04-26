@@ -222,7 +222,7 @@
                                 Width="120"
                                 HorizontalAlignment="Left"
                                 DisplayMemberPath="Title"
-                                IsEnabled="{Binding IsEditEnabled}"
+                                IsEnabled="{Binding IsRatioEnabled}"
                                 ItemsSource="{Binding TelebetWalletTranByRowID.RatioLst}"
                                 SelectedValue="{Binding TelebetWalletTranByRowID.Ratio, Mode=TwoWay}"
                                 SelectedValuePath="Key" />

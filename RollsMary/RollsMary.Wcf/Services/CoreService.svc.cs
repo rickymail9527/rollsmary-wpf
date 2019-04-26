@@ -1219,21 +1219,21 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetCRMLookUpRp GetCRMLookUp(GetCRMLookUpRt pRt) {
-            GetCRMLookUpRp _rp = new GetCRMLookUpRp();
-            string _msg = String.Empty;
+        //public GetCRMLookUpRp GetCRMLookUp(GetCRMLookUpRt pRt) {
+        //    GetCRMLookUpRp _rp = new GetCRMLookUpRp();
+        //    string _msg = String.Empty;
 
-            try {
-                CoreInfo _info = new CoreInfo();
-                _rp.wLst = _info.GetCRMLookUp(pRt, ref _msg);
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        //    try {
+        //        CoreInfo _info = new CoreInfo();
+        //        _rp.wLst = _info.GetCRMLookUp(pRt, ref _msg);
+        //        _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //        _rp.wLst = null;
+        //    }
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
         public GetCRMDBLookupRp GetCRMDBLookUp(GetCRMDBLookupRt rt) {
             GetCRMDBLookupRp _rp = new GetCRMDBLookupRp();
@@ -1436,6 +1436,21 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetPitRequestCountRp GetPitRequestCount(GetPitRequestCountRt pRt) {
+            GetPitRequestCountRp _rp = new GetPitRequestCountRp();
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.GetPitRequestCount(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
         public GetTelebetTranFundInRequestCountRp GetTelebetTranFundInRequestCount(GetTelebetTranFundInRequestCountRt pRt) {
             GetTelebetTranFundInRequestCountRp _rp = new GetTelebetTranFundInRequestCountRp();
 
@@ -1462,6 +1477,60 @@ namespace RollsMary.Wcf.Services {
             try {
                 CoreInfo _info = new CoreInfo();
                 _rp.wLst = _info.GetTelebetTranListCount(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetALLRollComboRp GetALLRollCombo() {
+            GetALLRollComboRp _rp = new GetALLRollComboRp();
+
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.GetALLRollCombo(ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetPokerCompanyLstRp GetPokerCompanyLst() {
+            GetPokerCompanyLstRp _rp = new GetPokerCompanyLstRp();
+
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.GetPokerCompanyLst(ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetPokerTranCentreCountRp GetPokerTranCentreCount(GetPokerTranCentreCountRt pRt) {
+            GetPokerTranCentreCountRp _rp = new GetPokerTranCentreCountRp();
+
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.GetPokerTranCentreCount(pRt, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {

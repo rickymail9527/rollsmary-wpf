@@ -201,5 +201,13 @@ namespace RollsMary.Data.RequestModels.SMS {
         [DataMember]
         public string pFlowCd { get; set; }
 
+        [DataMember]
+        public string pStatus { get; set; }
+
+        [DataMember]
+        public string pTableName { get; set; }
+
+        [DataMember]
+        public decimal pRollingCentreCashAmt { get; set; }
     }
 }

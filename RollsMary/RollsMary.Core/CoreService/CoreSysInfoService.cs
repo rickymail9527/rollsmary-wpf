@@ -133,6 +133,17 @@ namespace RollsMary.Core.ViewModel {
             SysInfo.RollCombo = _converList;
         }
 
+        public async void GetAllRollCombo() {
+            GetALLRollComboRp _u = await __repository.GetALLRollCombo();
+
+            List<mRollComboModel> _converList = new List<mRollComboModel>();
+
+            if (_u.wLst != null)
+                _u.wLst.ToList().ForEach(e => _converList.Add(e.CastWithPropertyNames<mRollComboModel>()));
+
+            SysInfo.RollComboAll = _converList;
+        }
+
 
         public async void GetAddressList() {
             GetAddressListRp _rp = new GetAddressListRp();

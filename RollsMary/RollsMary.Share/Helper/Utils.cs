@@ -7,6 +7,7 @@ using QRCoder;
 using RestSharp;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
@@ -494,7 +495,19 @@ namespace RollsMary.Share {
 
         #region HTTP Post method
 
-        public static T CallApi<T>(string pBaseUrl, string pAction, Object reqParam, int pTimeout = 5000) where T : new() {
+        public enum CallApiMethod {
+            GET = 0,
+            POST = 1,
+            PUT = 2,
+            DELETE = 3,
+            HEAD = 4,
+            OPTIONS = 5,
+            PATCH = 6,
+            MERGE = 7,
+            COPY = 8
+        }
+
+        public static T CallApi<T>(string pBaseUrl, string pAction, Object reqParam, int pTimeout = 5000, CallApiMethod pMethod = CallApiMethod.POST) where T : new() {
             DateTime _utcNow = DateTime.UtcNow;
             IRestResponse<T> _response = null;
 
@@ -502,13 +515,18 @@ namespace RollsMary.Share {
                 Timeout = pTimeout
             };
 
-            var _request = new RestRequest(pAction, Method.POST);
-            _request.AddJsonBody(reqParam);
-            _response = _client.Execute<T>(_request);
-
-            if (_response.StatusCode != HttpStatusCode.OK) {
-                throw new Exception();
+            var _request = new RestRequest(pAction, (Method)pMethod);
+            if (pMethod == CallApiMethod.GET) {//因為Get的話，暫時只有Key-value的形式，所以改用下面的方式
+                if (reqParam != null) {
+                    Dictionary<string, string> _dictParam = JsonConvert.DeserializeObject<Dictionary<string, string>>(JsonConvert.SerializeObject(reqParam));
+                    foreach (var param in _dictParam) {
+                        _request.AddQueryParameter(param.Key, param.Value);
+                    }
+                }
+            } else {
+                _request.AddJsonBody(reqParam);
             }
+            _response = _client.Execute<T>(_request);
 
             // Logging
 
@@ -524,24 +542,57 @@ namespace RollsMary.Share {
                 ResponseTimeUTC = DateTime.UtcNow,
                 RequestBody = JsonConvert.SerializeObject(reqParam),
                 ResponseStatus = _response.StatusCode.ToString(),
-                ResponseBody = JsonConvert.SerializeObject(_response.Data),
+                ResponseBody = _response.Data == null ? _response.ErrorMessage : JsonConvert.SerializeObject(_response.Data),
                 UserRID = 0
             };
 
             LoggingApiCall(_elasticIndexName, _log);
 
+            if (_response.StatusCode != HttpStatusCode.OK) {
+                if (_response.Data != null) {
+                    PropertyInfo _propCode = _response.Data.GetType().GetProperty("code");
+                    PropertyInfo _propMsg = _response.Data.GetType().GetProperty("message");
+                    object _objCode = _propCode.GetValue(_response.Data);
+                    object _objMsg = _propMsg.GetValue(_response.Data);
+                    if (_objCode == null || _objMsg == null) {
+                        if (string.IsNullOrEmpty(_response.ErrorMessage)) {
+                            throw new Exception();
+                        } else {
+                            throw new Exception(_response.ErrorMessage);
+                        }
+                    } else {
+                        //這裡不做處理，因為_response已經有code和message了,所以可以直接判斷
+                    }
+                } else {
+                    if (string.IsNullOrEmpty(_response.ErrorMessage)) {
+                        throw new Exception();
+                    } else {
+                        throw new Exception(_response.ErrorMessage);
+                    }
+                }
+            }
+
             return _response.Data;
         }
 
-        public static bool CallApi(string pBaseUrl, string pAction, Object reqParam, int pTimeout = 5000) {
+        public static bool CallApi(string pBaseUrl, string pAction, Object reqParam, int pTimeout = 5000, CallApiMethod pMethod = CallApiMethod.POST) {
             DateTime _utcNow = DateTime.UtcNow;
 
             var _client = new RestClient(pBaseUrl) {
                 Timeout = pTimeout
             };
 
-            var _request = new RestRequest(pAction, Method.POST);
-            _request.AddJsonBody(reqParam);
+            var _request = new RestRequest(pAction, (Method)pMethod);
+            if (pMethod == CallApiMethod.GET) {//因為Get的話，暫時只有Key-value的形式，所以改用下面的方式
+                if (reqParam != null) {
+                    Dictionary<string, string> _dictParam = JsonConvert.DeserializeObject<Dictionary<string, string>>(JsonConvert.SerializeObject(reqParam));
+                    foreach (var param in _dictParam) {
+                        _request.AddQueryParameter(param.Key, param.Value);
+                    }
+                }
+            } else {
+                _request.AddJsonBody(reqParam);
+            }
             var _response = _client.Execute(_request);
 
             // Logging

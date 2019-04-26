@@ -228,6 +228,31 @@ namespace RollsMary.Wcf.Services {
                             _chipMappingRt.bMainCompNo = pRt.pTransferModel.wCompNo;
                             _info.SetChipTranMapping(_chipMappingRt, ref _ErrCode, ref _msg);
                         }
+
+                        if (string.IsNullOrEmpty(_msg) || _msg == "OK") {//B數確認也需要update到TelebetTranDtlFundInRef
+                            var tranDtl = _info.GetTelebetTranDtlByRowID(pRt.pTransferModelExtend.TelebetTranDtlRowID, ref _msg).FirstOrDefault();
+                            if (tranDtl != null) {
+                                SetProcessTelebetTranDtlFundInRefRt rt = new SetProcessTelebetTranDtlFundInRefRt();
+                                rt.pLst = new List<TelebetTranDtlFundInRef>();
+                                rt.pLst.Add(new TelebetTranDtlFundInRef {
+                                    TelebetTranDtlRID = pRt.pTransferModelExtend.TelebetTranDtlRowID,
+                                    ActionType = pRt.pTransferModelExtend.ActionType,
+                                    AdmissionID = tranDtl.AdmissionID,
+                                    UUID = pGUID,
+                                    RecordState = "I",
+                                    UpdBy = pRt.pTransferModel.wUpdBy.Value,
+                                    UpdDT = DateTime.Now
+                                });
+                                _info.SetProcessTelebetTranDtlFundInRef(rt, ref _ErrCode, ref _msg);
+                            }
+                        }
+                    } else if (pRt.pTransferModelExtend.FlowCd == "POKERCENTREDTL") {
+                        SetPokerTranCentreResponseRt rt = new SetPokerTranCentreResponseRt() {
+                            pRowID = pRt.pTransferModelExtend.PokerTranCentreRowID,
+                            pRecType = pRt.pTransferModelExtend.RecType,
+                            pUUID = pGUID
+                        };
+                        _info.SetPokerTranCentreResponse(rt, ref _ErrCode, ref _msg);
                     }
                 }
             } catch (Exception _ex) {
@@ -857,6 +882,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetTransferAllTran_PrintRp GetTransferAllTran_Print(GetByGUIDRt pRt) {
+            GetTransferAllTran_PrintRp _rp = new GetTransferAllTran_PrintRp();
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetTransferAllTran_Print(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         public GetIOUTran_Base_GroupIOURp GetIOUTran_Base_GroupIOU(GetIOUTran_Base_GroupIOURt pRt) {
             GetIOUTran_Base_GroupIOURp _rp = new GetIOUTran_Base_GroupIOURp();
             string _msg = String.Empty;
@@ -1301,73 +1343,73 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentRollRankRp GetAgentRollRank(GetAgentRollRankRt pRt) {
-            GetAgentRollRankRp _rp = new GetAgentRollRankRp();
-            string _msg = String.Empty;
+        //public GetAgentRollRankRp GetAgentRollRank(GetAgentRollRankRt pRt) {
+        //    GetAgentRollRankRp _rp = new GetAgentRollRankRp();
+        //    string _msg = String.Empty;
 
-            try {
-                BaseInfo _info = new BaseInfo();
-                _rp.wLst = _info.GetAgentRollRank(pRt, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        //    try {
+        //        BaseInfo _info = new BaseInfo();
+        //        _rp.wLst = _info.GetAgentRollRank(pRt, ref _msg);
+        //        _rp.wRecordCount = _rp.wLst.Count;
+        //        _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //        _rp.wLst = null;
+        //    }
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
-        public GetAgentRollingFlowRp GetAgentRollingFlow(GetAgentRollingFlowRt pRt) {
-            GetAgentRollingFlowRp _rp = new GetAgentRollingFlowRp();
-            string _msg = String.Empty;
+        //public GetAgentRollingFlowRp GetAgentRollingFlow(GetAgentRollingFlowRt pRt) {
+        //    GetAgentRollingFlowRp _rp = new GetAgentRollingFlowRp();
+        //    string _msg = String.Empty;
 
-            try {
-                BaseInfo _info = new BaseInfo();
-                _rp.wLst = _info.GetAgentRollingFlow(pRt, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        //    try {
+        //        BaseInfo _info = new BaseInfo();
+        //        _rp.wLst = _info.GetAgentRollingFlow(pRt, ref _msg);
+        //        _rp.wRecordCount = _rp.wLst.Count;
+        //        _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //        _rp.wLst = null;
+        //    }
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
-        public GetAgentCustWLSettleInstantRp GetAgentCustWLSettleInstant(GetAgentCustWLSettleInstantRt pRt) {
-            GetAgentCustWLSettleInstantRp _rp = new GetAgentCustWLSettleInstantRp();
-            string _msg = String.Empty;
+        //public GetAgentCustWLSettleInstantRp GetAgentCustWLSettleInstant(GetAgentCustWLSettleInstantRt pRt) {
+        //    GetAgentCustWLSettleInstantRp _rp = new GetAgentCustWLSettleInstantRp();
+        //    string _msg = String.Empty;
 
-            try {
-                BaseInfo _info = new BaseInfo();
-                _rp.wLst = _info.GetAgentCustWLSettleInstant(pRt, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        //    try {
+        //        BaseInfo _info = new BaseInfo();
+        //        _rp.wLst = _info.GetAgentCustWLSettleInstant(pRt, ref _msg);
+        //        _rp.wRecordCount = _rp.wLst.Count;
+        //        _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //        _rp.wLst = null;
+        //    }
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
-        public GetAgentIOURp GetAgentIOU(GetAgentIOURt pRt) {
-            GetAgentIOURp _rp = new GetAgentIOURp();
-            string _msg = String.Empty;
+        //public GetAgentIOURp GetAgentIOU(GetAgentIOURt pRt) {
+        //    GetAgentIOURp _rp = new GetAgentIOURp();
+        //    string _msg = String.Empty;
 
-            try {
-                BaseInfo _info = new BaseInfo();
-                _rp.wLst = _info.GetAgentIOU(pRt, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        //    try {
+        //        BaseInfo _info = new BaseInfo();
+        //        _rp.wLst = _info.GetAgentIOU(pRt, ref _msg);
+        //        _rp.wRecordCount = _rp.wLst.Count;
+        //        _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //        _rp.wLst = null;
+        //    }
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
         //public GetAgentCreditRp GetAgentCredit(GetAgentCreditRt pRt) {
         //    GetAgentCreditRp _rp = new GetAgentCreditRp();
@@ -1386,22 +1428,22 @@ namespace RollsMary.Wcf.Services {
         //    return _rp;
         //}
 
-        public GetAgentTypeCRMDashRp GetAgentTypeCRMDash(GetAgentTypeCRMDashRt pRt) {
-            GetAgentTypeCRMDashRp _rp = new GetAgentTypeCRMDashRp();
-            string _msg = String.Empty;
+        //public GetAgentTypeCRMDashRp GetAgentTypeCRMDash(GetAgentTypeCRMDashRt pRt) {
+        //    GetAgentTypeCRMDashRp _rp = new GetAgentTypeCRMDashRp();
+        //    string _msg = String.Empty;
 
-            try {
-                BaseInfo _info = new BaseInfo();
-                _rp.wLst = _info.GetAgentTypeCRMDash(pRt, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        //    try {
+        //        BaseInfo _info = new BaseInfo();
+        //        _rp.wLst = _info.GetAgentTypeCRMDash(pRt, ref _msg);
+        //        _rp.wRecordCount = _rp.wLst.Count;
+        //        _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //        _rp.wLst = null;
+        //    }
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
         #endregion CRM
 
@@ -2978,6 +3020,22 @@ namespace RollsMary.Wcf.Services {
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
+        public GetPreviewPrintOutInfoRp GetPreviewPrintOutInfo(GetPreviewPrintOutInfoRt pRt) {
+            GetPreviewPrintOutInfoRp _rp = new GetPreviewPrintOutInfoRp();
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetPreviewPrintOutInfo(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
             }
 
             return _rp;

@@ -619,4 +619,20 @@
       <Column Name="wUsrName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNCRM_GetDeptRoomRequestChatMessageUsr" Method="SUNCRM_GetDeptRoomRequestChatMessageUsr">
+    <Parameter Name="pXMLUsr" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="SUNCRM_GetDeptRoomRequestChatMessageUsrResult">
+      <Column Name="wSenderName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wSenderEmpNo" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wSenderDept" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wSenderDeptName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetDeptRoomRequestChatMessage" Method="GetDeptRoomRequestChatMessage">
+    <Parameter Name="pXMLDeptRoom" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="GetDeptRoomRequestChatMessageResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wData" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

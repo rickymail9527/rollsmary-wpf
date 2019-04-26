@@ -19,4 +19,13 @@
     <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
+  <Function Name="spa.BindingOperateRefNo_OP_SysRetryProcess" Method="BindingOperateRefNo_OP_SysRetryProcess">
+    <Parameter Name="pRollTranDtlRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pOperateTranDtlRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pOperateTranRefNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
 </Database>

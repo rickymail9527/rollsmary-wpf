@@ -1,3 +1,4 @@
 ﻿1.[RollsMary].[spa].[SetQueProcs]
 2.[SUNERP].[spa].[GenOpTeleBetMonitoringSMS]
 3.[SUNERP].[apiSet].[SCM_OpTeleBetMonitoringSMS]
+4.[SUNERP].[apiSet].[SCM_ActionTelebetExit]

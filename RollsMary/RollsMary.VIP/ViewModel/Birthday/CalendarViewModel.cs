@@ -134,8 +134,10 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         // Loaded Event會觸發一次ItemsChanged
-        public void Calendar_ItemsChanged(object sender, RoutedPropertyChangedEventArgs<ReadOnlyObservableCollection<CalendarItem>> e) {
-            this.__calendarDateLst = e.NewValue;
+        public void Calendar_ItemsChanged(ReadOnlyObservableCollection<CalendarItem> newCalendarDateLst) {
+            if (newCalendarDateLst == null) return;
+
+            this.__calendarDateLst = newCalendarDateLst;
 
             // 獲取每個月的1號，計算日曆年、月
             var _firstDayOfMonth = this.CalendarDateLst.OrderBy(item => item.Date).First(item => item.Date.Day == 1);

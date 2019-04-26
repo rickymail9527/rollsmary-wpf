@@ -168,6 +168,22 @@ namespace RollsMary.Marker.ViewModel {
 
         #region Binding
 
+        private string __wRollingBatchGuid;
+        public string wRollingBatchGuid { get { return __wRollingBatchGuid; } set { Set(() => wRollingBatchGuid, ref __wRollingBatchGuid, value); } }
+
+        private string __wRollingCentreRefNo;
+        public string wRollingCentreRefNo { get { return __wRollingCentreRefNo; } set { Set(() => wRollingCentreRefNo, ref __wRollingCentreRefNo, value); } }
+
+        private string __wRollingCentrePlayType;
+        public string wRollingCentrePlayType { get { return __wRollingCentrePlayType; } set { Set(() => wRollingCentrePlayType, ref __wRollingCentrePlayType, value); } }
+
+        private string __wRollingAgentCodeIn;
+        public string wRollingAgentCodeIn { get { return __wRollingAgentCodeIn; } set { Set(() => wRollingAgentCodeIn, ref __wRollingAgentCodeIn, value); } }
+
+        private TransferRollingModel __RollingDtl;
+        public TransferRollingModel RollingDtl { get { return __RollingDtl; } set { Set(() => RollingDtl, ref __RollingDtl, value); } }
+
+
         private string __HeaderText = Lang.typeMarkerDtlV2_Core;
         public string HeaderText { get { return __HeaderText; } set { Set(() => HeaderText, ref __HeaderText, value); } }
 
@@ -253,6 +269,10 @@ namespace RollsMary.Marker.ViewModel {
 
                     case "HOLD_MAXIOU":
                         IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource);
+                        break;
+
+                    case "POKER":
+                        IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource_Poker);                        
                         break;
                 }
 
@@ -1256,11 +1276,17 @@ namespace RollsMary.Marker.ViewModel {
         //public bool IsRateTypeEnable { get { return IsEnabled && (!new string[] { "macau", "philippines", "manila" }.Contains(LoginInfo.wLocation)); } }
         public bool IsRateTypeEnable {
             get {
+                if (IsLockRateType) {
+                    return false;
+                }
+
                 bool IsContain = SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault().Contains(LoginInfo.wLocation);
 
                 return IsEnabled && !IsContain;
             }
         }
+
+        private bool IsLockRateType = false;
 
 
         private bool __IsEnableCreditDayRate = false;
@@ -1291,12 +1317,13 @@ namespace RollsMary.Marker.ViewModel {
 
             if (ParamIn is MarkerModel) {
                 PageMarkerType = ((MarkerModel)ParamIn).wMarkerType;
-            } else if (ParamIn is IVRActionVerifyRequestModel) {
+            } else if (ParamIn is IVRActionVerifyRequestModel || ParamIn is FinancialCentreModel) {
                 PageMarkerType = MarkerType.IOU;
             } else {
                 switch (ParamIn.bFunctionCd) {
                     case "MARKERDTLV2":
                     case "MARKERIVR":
+                    case "POKERCENTREDTL":
                         PageMarkerType = MarkerType.IOU;
                         break;
 
@@ -1435,8 +1462,12 @@ namespace RollsMary.Marker.ViewModel {
                     string[] _amt = ParamIn.bMsg.Split(';');
                     UcAmountVM.wCurrCode = _amt[0];
                     UcAmountVM.wAmount = Convert.ToDecimal(_amt[1]);
-
-
+                } else if (ParamIn.bFunctionCd == ViewModelCode.POKERCENTREDTL) {
+                    string[] _amt = ParamIn.bMsg.Split(';');
+                    UcAmountVM.wCurrCode = _amt[0];
+                    UcAmountVM.wAmount = Convert.ToDecimal(_amt[1]);
+                    UcCustomerVM.wCustCName = _amt[2];
+                    wRemark = ParamIn.bRefNo;
                 } else if (ParamIn is IVRActionVerifyRequestModel) {
                     __isFromIVRAction = true;
                     if (!string.IsNullOrEmpty(((IVRActionVerifyRequestModel)ParamIn).wSourceCurrCode)) {
@@ -1451,6 +1482,32 @@ namespace RollsMary.Marker.ViewModel {
                     UcAmountVM.wAmount = ((IVRActionVerifyRequestModel)ParamIn).wAmount;
                     //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
                     __IVRActionVerifyRequestDtlRid = ((IVRActionVerifyRequestModel)ParamIn).wIVRActionVerifyRequestDtlRid;
+                } else if (ParamIn is FinancialCentreModel) {
+                    //一條龍 Flow
+                    MarkerActionType = ((FinancialCentreModel)ParamIn).MarkerActionType;
+                    wRollingBatchGuid = ((FinancialCentreModel)ParamIn).wRollingBatchGuid;
+
+                    wRollingCentreRefNo = ((FinancialCentreModel)ParamIn).wRollingCentreRefNo;
+                    wRollingCentrePlayType = ((FinancialCentreModel)ParamIn).wRollingCentrePlayType;
+
+                    wRollingAgentCodeIn = ((FinancialCentreModel)ParamIn).wRollingAgentCodeIn;
+                    RollingDtl = ((FinancialCentreModel)ParamIn).RollingDtl;
+                    wRateType = ((FinancialCentreModel)ParamIn).wRateType;
+
+                    UcAmountVM.wSourceCurrCode = ((FinancialCentreModel)ParamIn).wSettleCurrCode;
+                    UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+                    UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+
+                    IsLockRateType = true;
+                    UcAmountVM.IsReadOnlywFxRate = true;
+                    UcAmountVM.IsEnabledwCurrCode = false;
+
+                    if (wRateType == 'M') {
+                        
+                        UcAmountVM.wSourceFxRate = ((FinancialCentreModel)ParamIn).RollingDtl.wMthRate;                        
+                        RaisePropertyChanged("IsRateTypeEnable");
+                    }
+
                 }
 
                 if ((IOUTranResult == null && SPIOUTranResult == null) || IsPageActionNew) {
@@ -1464,8 +1521,13 @@ namespace RollsMary.Marker.ViewModel {
                             switch (((MarkerModel)ParamIn).bFlowCd) {
                                 case "BPlay":
                                 case "SCMv3_BPlay":
+                                    wTelebetTranDtlRowID = ((MarkerModel)ParamIn).wTelebetTranDtlRowID;
                                     wBPlayRefNo = ((MarkerModel)ParamIn).wBPlayRefNo;
                                     wRateType = Convert.ToChar(((MarkerModel)ParamIn).wRateType);
+                                    wRollingCentrePlayType = "B";
+                                    if (((MarkerModel)ParamIn).bFlowCd == "SCMv3_BPlay") {
+                                        wRollingCentrePlayType = "BE";//2019-03-28  電投用ShowType:A/B數/M 團 =  E / BE / BG
+                                    }
 
                                     if (((MarkerModel)ParamIn).wHoldAmt > 0) {
                                         if (!string.IsNullOrEmpty(((MarkerModel)ParamIn).wRollSource)) {
@@ -1541,6 +1603,7 @@ namespace RollsMary.Marker.ViewModel {
                                     break;
 
                                 case "EasyBetWallet_V3"://2018-11-14 R#52752  SCM V3 
+                                case "SCMv3_EasyBet":
                                 case "EasyBetWallet":
                                     wBPlayRefNo = ((MarkerModel)ParamIn).wBPlayRefNo;
                                     wTelebetWalletRowID = ((MarkerModel)ParamIn).wTelebetWalletRowID;
@@ -1561,15 +1624,21 @@ namespace RollsMary.Marker.ViewModel {
                                     break;
                                 case "SCMv3_APlay":
                                     wTelebetTranDtlRowID = ((MarkerModel)ParamIn).wTelebetTranDtlRowID;
+                                    wRollingCentrePlayType = "E";//2019-03-28  電投用ShowType:A/B數/M 團 =  E / BE / BG
+
                                     break;
                             }
 
                             UcAmountVM.wAmount = ((MarkerModel)ParamIn).wAmount;
-
                             UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
 
-
                             UcCustomerVM.wCustomerRID = ((MarkerModel)ParamIn).wCustomerRID;
+
+                            if (!string.IsNullOrEmpty(((MarkerModel)ParamIn).wRollingBatchGuid)) {
+                                wRollingBatchGuid = ((MarkerModel)ParamIn).wRollingBatchGuid;
+
+                                wRollingCentreRefNo = ((MarkerModel)ParamIn).wRollingCentreRefNo;
+                            }
 
                             Cal_wHoldStoreRate();
 
@@ -1600,6 +1669,8 @@ namespace RollsMary.Marker.ViewModel {
                             MarkerActionType = "HOLD_STORE";
                         } else if (IOUTranResult.wMaxIOUHoldAmt > 0) {
                             MarkerActionType = "HOLD_MAXIOU";
+                        } else if (IOUTranResult.wRollSource == "POKER") {
+                            MarkerActionType = "POKER";
                         } else {
                             MarkerActionType = "IOU";
                         }
@@ -1800,6 +1871,12 @@ namespace RollsMary.Marker.ViewModel {
             pTM.wIDNo = wIDNo;
             pTM.wFuncCd = FunctionCd;
             pTM.TransferDtl = new System.Collections.Generic.List<TransferModelDtl>();
+            pTM.wRollingBatchGuid = wRollingBatchGuid;
+            pTM.wRollingCentreRefNo = wRollingCentreRefNo;
+            pTM.wRollingCentrePlayType = wRollingCentrePlayType;
+            pTM.wRollingAgentCodeIn = wRollingAgentCodeIn;
+            pTM.RollingDtl = RollingDtl;
+
             int _TranID = 1;
             int _tmpDtlCount = 1;
 
@@ -2026,10 +2103,19 @@ namespace RollsMary.Marker.ViewModel {
                     pTCM.pTME = new TransferModelExtend();
                 }
                 pTCM.pTME.FlowCd = ((MarkerModel)ParamIn).bFlowCd;
-                if (((MarkerModel)ParamIn).bFlowCd == "SCMv3_APlay" && ParamIn.bActionType == ActionType.INSERT) {
+                if ((((MarkerModel)ParamIn).bFlowCd == "SCMv3_APlay" || ((MarkerModel)ParamIn).bFlowCd == "SCMv3_BPlay") && ParamIn.bActionType == ActionType.INSERT) {
                     pTCM.pTME.TelebetTranDtlRowID = wTelebetTranDtlRowID;
-                    pTCM.pTME.ActionType = ((MarkerModel)ParamIn).bType;
+                    pTCM.pTME.ActionType = "MARKER";//((MarkerModel)ParamIn).bType;
                 }
+            }
+
+            if (ParamIn.bFunctionCd == ViewModelCode.POKERCENTREDTL) {
+                if (pTCM.pTME == null) {
+                    pTCM.pTME = new TransferModelExtend();
+                }
+                pTCM.pTME.FlowCd = ViewModelCode.POKERCENTREDTL;
+                pTCM.pTME.PokerTranCentreRowID = ((ModelBase)ParamIn.bData).bRowID;
+                pTCM.pTME.RecType = ((ModelBase)ParamIn.bData).bType;
             }
 
             bool _RtnResult = Set_Transfer(ref pTCM, true);
@@ -2060,7 +2146,7 @@ namespace RollsMary.Marker.ViewModel {
 
                 if (IsFlow) {
                     if ((((MarkerModel)ParamIn).bFlowCd) == "Telebet_V2" || (((MarkerModel)ParamIn).bFlowCd) == "TelebetB_V2" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBet"
-                        || (((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet_V3") {
+                        || (((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet_V3" || (((MarkerModel)ParamIn).bFlowCd) == "SCMv3_EasyBet") {
                         string _iouGuid = pTCM.TransferCentreResult.Any(x => x.wTransferType == "IOU") ? pTCM.pGUID : "";
                         string _HoldRefNo = pTCM.TransferCentreResult.Where(x => x.wTransferType == "CAPITAL").Select(p => p.wRefNo).FirstOrDefault() ?? "";
                         if ((((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet") {
@@ -2068,6 +2154,8 @@ namespace RollsMary.Marker.ViewModel {
                         } else if ((((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet_V3") {
                             //2018-11-14 R#52752  SCM V3 
                             //未完成
+                            UpdateTelebetWalletTran(_iouGuid, _HoldRefNo);
+                        } else if ((((MarkerModel)ParamIn).bFlowCd) == "SCMv3_EasyBet") {
                             UpdateTelebetWalletTran(_iouGuid, _HoldRefNo);
                         } else {
                             UpdateTelebetTranDtl(_iouGuid, _HoldRefNo);
@@ -2929,6 +3017,42 @@ namespace RollsMary.Marker.ViewModel {
                                 _OutStandingAmountHKD = _TtlIOUAmountHKD - _tmpTTLIOUAmountHKD;
                                 _wContractNo = "";
 
+                                #region POKER
+
+                                if (_startAgentLv == i && MarkerActionType == "POKER") {
+
+                                    _Bal = 0;
+                                    _Bal = _AgentSummaryCredit.wRealOutstanding_POKER_Bal;
+
+                                    _wRealAmount = 0;
+                                    if (_OutStandingAmountHKD > 0 && _Bal > 0) {
+                                        _wRollSource = "POKER";
+
+                                        _tmpIOUAmountHKD = _Bal >= _OutStandingAmountHKD ? _OutStandingAmountHKD : _Bal;
+
+                                        Cal_RealAmount(_TtlIOUAmount, _TtlIOUAmountHKD, _Bal, _tmpIOUAmountHKD, _tmpTTLIOUAmountHKD, out _wRealAmount, out _tmpTTLIOUAmountHKD, out _OutStandingAmountHKD);
+
+                                        if (IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).Count() > 0) {
+                                            _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
+                                        }
+
+                                        if (_wRealAmount > 0) {
+                                            IOUSplitLst.Add(new IOUSplitModel() {
+                                                wAgentCodeIn = _wCreditAgentCodeIn,
+                                                wAgentCode_Display = _wCreditAgentCode_Display,
+                                                wDisplayAmount = _wRealAmount,
+                                                wAmount = _wRealAmount,
+                                                wPendingAmount = _wRealAmount,
+                                                wRollSource = _wRollSource,
+                                                wContractNo = _wContractNo
+                                            });
+                                        }
+                                    }
+
+                                }
+
+                                #endregion
+
                                 #region 股本
 
                                 _Bal = 0;
@@ -3429,6 +3553,42 @@ namespace RollsMary.Marker.ViewModel {
                                 _wCreditAgentCode_Display = _AgentSummaryCredit.wAgentCode_Display;
                                 _OutStandingAmountHKD = _TtlIOUAmountHKD - _tmpTTLIOUAmountHKD;
                                 _wContractNo = "";
+
+                                #region POKER
+
+                                if (_startAgentLv == i && MarkerActionType == "POKER") {
+
+                                    _Bal = 0;
+                                    _Bal = _AgentSummaryCredit.wRealOutstanding_POKER_Bal;
+
+                                    _wRealAmount = 0;
+                                    if (_OutStandingAmountHKD > 0 && _Bal > 0) {
+                                        _wIOUSource = "POKER";
+
+                                        _tmpIOUAmountHKD = _Bal >= _OutStandingAmountHKD ? _OutStandingAmountHKD : _Bal;
+
+                                        Cal_RealAmount(_TtlIOUAmount, _TtlIOUAmountHKD, _Bal, _tmpIOUAmountHKD, _tmpTTLIOUAmountHKD, out _wRealAmount, out _tmpTTLIOUAmountHKD, out _OutStandingAmountHKD);
+
+                                        if (IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).Count() > 0) {
+                                            _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
+                                        }
+
+                                        if (_wRealAmount > 0) {
+                                            IOUSplitLst_IOUSource.Add(new IOUSplitModel() {
+                                                wAgentCodeIn = _wCreditAgentCodeIn,
+                                                wAgentCode_Display = _wCreditAgentCode_Display,
+                                                wDisplayAmount = _wRealAmount,
+                                                wAmount = _wRealAmount,
+                                                wPendingAmount = _wRealAmount,
+                                                wIOUSource = _wIOUSource,
+                                                wContractNo = _wContractNo
+                                            });
+                                        }
+                                    }
+
+                                }
+
+                                #endregion
 
                                 #region 股本
 

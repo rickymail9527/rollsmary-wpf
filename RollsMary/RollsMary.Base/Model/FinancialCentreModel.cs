@@ -42,8 +42,34 @@ namespace RollsMary.Base.Model {
         public long wIVRActionVerifyRequestDtlRid { get; set; }
 
         public string wExtendSysRemark { get; set; }
+		
+
+
+        public string MarkerActionType { get; set; }
+
+        public RequestModel RequestDtl { get; set; }
+
+        public long RequestRID { get; set; }
 
         public string wCapitalType { get; set; }
+
+        public string wOperateRefNo { get; set; }
+
+        public long wAdmissionID { get; set; }
+        public char wRateType { get; set; }
+        public string wSettleCurrCode { get; set; }
+
+
+
+        /// <summary>
+        /// FOR ROLLING CENTRE
+        /// </summary>
+        public string wRollingBatchGuid { get; set; }
+        public string wRollingCentreRefNo { get; set; }
+        public string wRollingCentrePlayType { get; set; }
+        public string wRollingAgentCodeIn { get; set; }
+
+        public TransferRollingModel RollingDtl { get; set; }
 
     }
 }

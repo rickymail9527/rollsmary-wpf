@@ -52,6 +52,8 @@ namespace RollsMary.Share.Models {
         }
     }
     public class TG_SetExpTransfer {
+        //一熊KEY
+        public string referenceNo { get; set; }
         public string wAgentCodeIn { get; set; }
         public int wAmount { get; set; }
         public string wCurrCode { get; set; }
@@ -241,6 +243,8 @@ namespace RollsMary.Share.Models {
         public string pIdCardType { get; set; }
         public string pIdCardNo { get; set; }
         public string pIdCardPhoto { get; set; }
+        public char pSex { get; set; }
+        public string pLang { get; set; }
         //  public string pLst { get; set; }
         public List<SUNTrip_GetAuthPermissionDataModel> Lst { get; set; }
     }

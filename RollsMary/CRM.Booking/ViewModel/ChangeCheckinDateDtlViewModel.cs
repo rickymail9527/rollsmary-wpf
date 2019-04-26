@@ -396,7 +396,10 @@ namespace CRM.Booking.ViewModel {
                 Set(() => IsIncludeBreakFast, ref __isIncludeBreakFast, value);
                 if (__update) {
                     HotelChangeResult.wIncludeBreakfast = IsIncludeBreakFast ? 'Y' : 'N';
-                    CalculateAmount();
+
+                    // Update時，勾先早餐，不重新計算
+                    if (ParamIn.bActionType == ActionType.INSERT)
+                        CalculateAmount();
                 }
             }
         }
@@ -1362,17 +1365,17 @@ namespace CRM.Booking.ViewModel {
                         }
                     }
 
-                    //計算變動總值、總成本
-                    this.TotalAmount = HotelCheckInLstData.Sum(x => x.wPrice);
-                    this.TotalCost = HotelCheckInLstData.Sum(x => x.wCost);
-                    HotelChangeResult.wTotalAmount = this.TotalAmount;
-                    HotelChangeResult.wTotalCost = this.TotalCost;
-                    HotelChangeResult.wAmountChange = TotalAmount - PreviousAmount;
-                    HotelChangeResult.wCostChange = TotalCost - PreviousCost;
-
                     date = date.AddDays(1);
                     dayOfStayCounter++;
                 }
+
+                //計算變動總值、總成本
+                this.TotalAmount = HotelCheckInLstData.Sum(x => x.wPrice);
+                this.TotalCost = HotelCheckInLstData.Sum(x => x.wCost);
+                HotelChangeResult.wTotalAmount = this.TotalAmount;
+                HotelChangeResult.wTotalCost = this.TotalCost;
+                HotelChangeResult.wAmountChange = TotalAmount - PreviousAmount;
+                HotelChangeResult.wCostChange = TotalCost - PreviousCost;
 
                 if (__oldBookingRoomResult?.wUseAgencyAllotment == 'Y' || (ParamIn.bData as GetHotelChangeCheckInListResult)?.UseAgencyAllotment == 'Y') {
                     if (wAction == "ECO" || wAction == "LC") {

@@ -10,6 +10,12 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+using System.Globalization;
+using System.Collections;
+using System.Configuration;
+using System.Xml.Linq;
+using AcsFabric.Data.Helper;
+using System.Runtime.Serialization.Formatters.Binary;
 
 namespace RollsMary.UnitTest {
     public static class Func {
@@ -144,16 +150,20 @@ namespace RollsMary.UnitTest {
         }
 
         public static List<string> CompareTypeToStoredProcedureResultSet(Dictionary<string, Type> typeDict, List<ResultSetModel> resultSetDataTable, List<string> ignoredColumnName) {
-            List<string> _resultSetColList = resultSetDataTable.Select(s => s.wColumnName).ToList();
-            List<string> _mismatchColList = typeDict.Keys.Select(s => s).Where(w => !_resultSetColList.Contains(w) && !ignoredColumnName.Contains(w)).ToList();
+            // Compare sp return column with C# result class (eg. sp have 5 column and result class have 3 column)
+            List<string> _resultSetColList = resultSetDataTable.Select(s => s.wColumnName != null ? s.wColumnName.ToLower() : s.wColumnName).ToList();
+            List<string> _mismatchColList = typeDict.Keys.Select(s => s).Where(w => !_resultSetColList.Contains(w.ToLower()) && !ignoredColumnName.Contains(w.ToLower())).ToList();
 
             return _mismatchColList;
         }
 
-        public static TestResultDtlModel GetTestResultObject(string sTestBatchID, DateTime dtStart, DateTime dtEnd, long iDuration, string sClassName, string sFunctionName, int iTestCaseSeqNo, string sInputJson, string sOutputJson, string sTestResult, string sTestResultMessage) {
+        public static TestResultDtlModel GetTestResultObject(string sTestBatchID, DateTime dtStart, DateTime dtEnd, long iDuration, string sClassName, string sFunctionName,
+                                                                int iTestCaseSeqNo, string sInputJson, string sOutputJson, string sTestResult, string sTestResultMessage, long? sTestRID = null) {
             TestResultDtlModel testresult = new TestResultDtlModel() {
                 wDuration = iDuration,
+                wProjectName = RollsMary.UnitTest.Global.TestInfo.Info().TestInfoDtl.Where(q => q.ClassName == TestContext.CurrentContext.Test.ClassName).Select(q => q.ProjectName).FirstOrDefault(),
                 wTestBatchID = sTestBatchID,
+                wTestRID = sTestRID,
                 wTestStartTime = dtStart,
                 wTestEndTime = dtEnd,
                 wClassName = sClassName,
@@ -170,105 +180,71 @@ namespace RollsMary.UnitTest {
 
         }
 
-
-        public static void SaveTestResult(DateTime dtTestStartTime, List<TestResultDtlModel> listTestResult, int iPassCount, int iFailCount, string sConnectionString, string testProcessID = "") {
+        public static bool SaveTestResult(DateTime? dtTestStartTime, List<TestResultDtlModel> listTestResult, int iPassCount, int iFailCount, string sConnectionString, string testProcessID = "") {
+            /* no need to skip when count is zero, need to update PassCount at AfterAllTest
             if (listTestResult.Count == 0) {
                 return;
             }
-            StringBuilder sbOutput = new StringBuilder();
-            string sUserName = Environment.UserName;
-            string sMachineName = Environment.MachineName;
-            string sIPAddress = GetLocalIPAddress();
-            string dtNow = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+            */
+            bool _rtn = false;
 
-            string sSQLInsertTest = " INSERT INTO [UnitTest].[dbo].[UnitTestResult] ([wTestProcessID],[wTestBatchID] ";
-            sSQLInsertTest += ",[wTestingEnvironment]";
-            sSQLInsertTest += ",[wTestStartDt]";
-            sSQLInsertTest += ",[wClassName]";
-            sSQLInsertTest += ",[wPassCount]";
-            sSQLInsertTest += ",[wFailCount]";
-            sSQLInsertTest += ",[wCrtDt]";
-            sSQLInsertTest += ",[wCrtBy]";
-            sSQLInsertTest += ",[wUpdDt]";
-            sSQLInsertTest += ",[wUpdBy]";
-            sSQLInsertTest += ",[wTestMachineName]";
-            sSQLInsertTest += ",[wTestMachineIP]) ";
-            sSQLInsertTest += " VALUES('" + testProcessID + "',";
-            sSQLInsertTest += "'" + listTestResult[0].wTestBatchID + "',";
-            sSQLInsertTest += "'UAT',";
-            sSQLInsertTest += "'" + dtTestStartTime.ToString("yyyy-MM-dd HH:mm:ss") + "',";
-            sSQLInsertTest += "'" + listTestResult[0].wClassName + "',";
-            sSQLInsertTest += "'" + iPassCount.ToString() + "' , ";
-            sSQLInsertTest += "'" + iFailCount.ToString() + "' , ";
-            sSQLInsertTest += "'" + dtNow + "' , ";
-            sSQLInsertTest += "'" + sUserName + "' , ";
-            sSQLInsertTest += "'" + dtNow + "' , ";
-            sSQLInsertTest += "'" + sUserName + "' ,";
-            sSQLInsertTest += "'" + sMachineName + "' , ";
-            sSQLInsertTest += "'" + sIPAddress + "'";
-            sSQLInsertTest += ")";
-            sbOutput.AppendLine(sSQLInsertTest);
+            try {
+                sConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString; // config from xxx.Data.Tests
+
+                StringBuilder _sbOutput = new StringBuilder();
+                string _sUserName = Environment.UserName;
+                string _sMachineName = Environment.MachineName;
+                string _sIPAddress = GetLocalIPAddress();
+                string _dtNow = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+
+                // Insert to DB
+                int _sErrCode;
+                string _sErrMsg;
+                XElement pXML = null;
+                string _pXMLStr = Transform.ToXML<TestResultDtlModel>(listTestResult).InnerXml;
+                pXML = XElement.Parse(_pXMLStr);
+
+                TestInfoDtlModel _testInfoDtlRec;
+                _testInfoDtlRec = RollsMary.UnitTest.Global.TestInfo.Info().TestInfoDtl.Where(q => q.ClassName == TestContext.CurrentContext.Test.ClassName).FirstOrDefault();
 
 
-            for (int i = 0; i < listTestResult.Count; i++) {
-                string sSQLInsertTestDtl = "INSERT INTO [UnitTest].[dbo].[UnitTestResultDtl]";
+                SqlConnection _sqlConn = new SqlConnection(sConnectionString);
+                SqlCommand _sqlCmd = new SqlCommand("spa.AddUnitTestResult", _sqlConn);
+                _sqlCmd.CommandType = CommandType.StoredProcedure;
+                _sqlCmd.Parameters.Clear();
+                _sqlCmd.Parameters.Add("@pXML", SqlDbType.Xml).Value = pXML.ToString();
+                _sqlCmd.Parameters.Add("@pTestProcessID", SqlDbType.VarChar).Value = RollsMary.UnitTest.Global.TestInfo.Info().TestProcessID;
+                _sqlCmd.Parameters.Add("@pTestBatchID", SqlDbType.VarChar).Value = _testInfoDtlRec.TestBatchID;
+                _sqlCmd.Parameters.Add("@pTestEnvironment", SqlDbType.VarChar).Value = UnitTest.Data.Repository.GetTestEnvironment;
+                _sqlCmd.Parameters.Add("@pTestStartTime", SqlDbType.DateTime2).Value = _testInfoDtlRec.TestStartTime;
+                _sqlCmd.Parameters.Add("@pPassCount", SqlDbType.Int).Value = iPassCount;
+                _sqlCmd.Parameters.Add("@pFailcount", SqlDbType.Int).Value = iFailCount;
+                _sqlCmd.Parameters.Add("@pUpdDt", SqlDbType.DateTime).Value = _dtNow;
+                _sqlCmd.Parameters.Add("@pUpdBy", SqlDbType.VarChar).Value = _sUserName;
+                _sqlCmd.Parameters.Add("@pMachineName", SqlDbType.VarChar).Value = _sMachineName;
+                _sqlCmd.Parameters.Add("@pIPAddress", SqlDbType.VarChar).Value = _sIPAddress;
+                _sqlCmd.Parameters.Add("@pErrCode", SqlDbType.Int);
+                _sqlCmd.Parameters.Add("@pErrMsg", SqlDbType.NVarChar, 200);
+                _sqlCmd.Parameters["@pErrCode"].Direction = ParameterDirection.Output;
+                _sqlCmd.Parameters["@pErrMsg"].Direction = ParameterDirection.Output;
 
-                sSQLInsertTestDtl += "([wTestBatchID] ";
-                sSQLInsertTestDtl += ",[wClassName] ";
-                sSQLInsertTestDtl += ",[wFunctionName] ";
-                sSQLInsertTestDtl += ",[wTestSeqNo] ";
-                sSQLInsertTestDtl += ",[wTestStartDt] ";
-                sSQLInsertTestDtl += ",[wTestEndDt] ";
-                sSQLInsertTestDtl += ",[wDuration] ";
-                sSQLInsertTestDtl += ",[wInputJSON] ";
-                sSQLInsertTestDtl += ",[wResultJson] ";
-                sSQLInsertTestDtl += ",[wTestResult] ";
-                sSQLInsertTestDtl += ",[wTestResultMessage] ";
-                sSQLInsertTestDtl += ",[wCrtDt] ";
-                sSQLInsertTestDtl += ",[wCrtBy] ";
-                sSQLInsertTestDtl += ",[wUpdDt] ";
-                sSQLInsertTestDtl += ",[wUpdBy]) ";
-                sSQLInsertTestDtl += " VALUES(";
-                sSQLInsertTestDtl += "'" + listTestResult[i].wTestBatchID + "',";
-                sSQLInsertTestDtl += "'" + listTestResult[i].wClassName + "' , ";
-                sSQLInsertTestDtl += "'" + listTestResult[i].wFunctionName + "' , ";
-                sSQLInsertTestDtl += "'" + listTestResult[i].wTestCaseSeqNo.ToString() + "' , ";
-                sSQLInsertTestDtl += "'" + listTestResult[i].wTestStartTime.ToString("yyyy-MM-dd HH:mm:ss") + "',";
-                sSQLInsertTestDtl += "'" + listTestResult[i].wTestEndTime.ToString("yyyy-MM-dd HH:mm:ss") + "',";
-                sSQLInsertTestDtl += "'" + listTestResult[i].wDuration.ToString() + "',";
-                sSQLInsertTestDtl += "N'" + listTestResult[i].wInputJson.Replace("'", "''") + "' , ";
-                sSQLInsertTestDtl += "N'" + listTestResult[i].wResultJson.Replace("'", "''") + "' , ";
-                sSQLInsertTestDtl += "N'" + listTestResult[i].wTestResult.Replace("'", "''") + "' , ";
-                sSQLInsertTestDtl += "N'" + listTestResult[i].wTestResultMessage.Replace("'", "''") + "',";
-                sSQLInsertTestDtl += "'" + dtNow + "',";
-                sSQLInsertTestDtl += "'" + sUserName + "',";
-                sSQLInsertTestDtl += "'" + dtNow + "',";
-                sSQLInsertTestDtl += "'" + sUserName + "'";
-                sSQLInsertTestDtl += ")";
-                sbOutput.AppendLine(sSQLInsertTestDtl);
+                _sqlConn.Open();
+                _sqlCmd.ExecuteNonQuery();
+                _sqlConn.Close();
 
+                _sErrCode = (int)_sqlCmd.Parameters["@pErrCode"].Value;
+                _sErrMsg = _sqlCmd.Parameters["@pErrMsg"].Value.ToString();
+
+                _rtn = true;
+
+            } catch (Exception _ex) {
+                _rtn = false;
+                throw;
             }
-
-            // Insert to DB
-            using (SqlConnection _sqlConn = new SqlConnection(sConnectionString)) {
-                using (SqlCommand _sqlCmd = new SqlCommand()) {
-                    _sqlCmd.Connection = _sqlConn;
-
-                    if (_sqlCmd.Connection.State != ConnectionState.Open)
-                        _sqlCmd.Connection.Open();
-
-                    _sqlCmd.CommandType = CommandType.Text;
-                    _sqlCmd.CommandText = sbOutput.ToString();
-
-                    _sqlCmd.Notification = null;
-
-                    int iResult = _sqlCmd.ExecuteNonQuery();
-
-                }
-            }
-
+            return _rtn;
         }
-        [TestFixtureSetUp]
+
+        [OneTimeSetUp]
         public static string GetLocalIPAddress() {
             var host = System.Net.Dns.GetHostEntry(System.Net.Dns.GetHostName());
             foreach (var ip in host.AddressList) {
@@ -278,55 +254,259 @@ namespace RollsMary.UnitTest {
             }
             throw new Exception("No network adapters with an IPv4 address in the system!");
         }
-        public static TestResultDtlModel AddToTestResult(object _rtnList, string sGUIDForTestBatchNo, Stopwatch _sw, int iTestCaseSeqNo, TestCaseModel _t, string rtnMsg, bool isError) {
 
-            string testResult = "";
-            string returnData = "";
-            string sMessage = "";
-            string inputJson = "";
-            if (_t == null) {
-                inputJson = "No test data.";
-            } else {
-                inputJson = _t.wInputJson;
-            }
-            DateTime dtStart = DateTime.Now;
-            if (isError) {
-                sMessage = rtnMsg;
-                testResult = "Fail";
+        public static TestResultDtlModel AddToTestResult(object pRtnList, string pGUIDForTestBatchNo, Stopwatch pSw, int pTestCaseSeqNo, TestCaseModel pTestCase, string pRtnMsg, bool pIsError,
+                                                            Type pResultModel = null, List<TestResultDtlModel> pTestResultList = null) {
 
-            } else {
+            /* Checking 
+                => wType = 'UNIT' Or wType = 'UNITCP'  
+                    1. Check structure (sp return column < C# result class column eg. sp have 3 column, result class have 5 column)
+                       Error show when sp assign result to result class
+                        ** 即係用來 check , 當code update 左, 但 sp 未 update, 某D情況 check 不到, 要用 Func.CompareTypeToStoredProcedureResultSet method check
+                            _rtnList = __info.GetAgentSummary_Exist(JsonConvert.DeserializeObject<GetAgentSummaryRt>(_t.wInputJson), ref _rtnMsg);
+                    2. timeout of sp reponse
+                    3. sp result compare with util.mUnitTest Table's wResultJson base on Test Case   (when wType = 'UNITCP')                      
+                    4. Keyfield have value
+                           if (_rtnList[0].RowID == 0 || _rtnList[0].wBookingRid == 0) ....
+                    
+                => wType = 'STRUCTURE'
+                    1. Compare sp return column with C# result class (sp return column > C# result class column eg. sp have 5 column, result class have 2 column)
+                       point 1 can't this (Func.CompareTypeToStoredProcedureResultSet)
+                       ** 以下情況唔 work 
+                          - 當 c# result class have extend column (so the result class must more column than sp return)
+                          - 當 sp can't get the return column (eg. sys.dm_exec_describe_first_result_set_for_object(OBJECT_ID('spq.GetAgentSummary'), NULL)), 即平時需要係 sp 開頭 臨時寫一個 empty result temp table for dbml 果D)                            
+            */
 
-                if (rtnMsg.ToUpper() == "OK" || _rtnList != null) {
-                    if ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
-                        testResult = "Fail";
-                        sMessage = rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
-                    } else if (_rtnList == null) {
-                        testResult = "Fail";
-                        sMessage = "There is no result output from Stored Procedure.";
-                    } else {
-                        sMessage = "Test case is passed";
-                        testResult = "Pass";
-                        returnData = JsonConvert.SerializeObject(_rtnList);
-                    }
+            string _testResult = "";
+            string _returnData = "";
+            string _sMessage = "";
+            string _inputJson = "";
+            long? _testRID = null;
+            long _elapsedMilliseconds = (pSw != null) ? pSw.ElapsedMilliseconds : 0;
+            //var _datetimeformat = "yyyy-MM-dd HH:mm:ss:fff";
+            //var _dtStart = "";
+            //var _dtEnd = "";
+
+
+            TestResultDtlModel _testResultDtlModel;
+            TestStoreProcInfo _testSPInfo = new TestStoreProcInfo();
+
+            _inputJson = (pTestCase == null) ? "No test data" : pTestCase.wInputJson;  // 有Test case record, 但 input json 可能係 empty
+            _testRID = (pTestCase == null) ? 0 : (long?)pTestCase.RowID;
+            //_dtStart = DateTime.Now.AddMilliseconds(_elapsedMilliseconds * -1).ToString(_datetimeformat); // include sp get result time
+            DateTime dtStart = DateTime.Now.AddMilliseconds(_elapsedMilliseconds * -1); // include sp get result time
+            bool _recordCountPass = true;
+
+            try {
+                if (pIsError) {
+                    // 如果已經知係 error, 就直接加入 Test Result
+                    _sMessage = pRtnMsg;
+                    _testResult = "Fail";
+
                 } else {
-                    testResult = "Fail";
-                    sMessage = rtnMsg;
+                    if (IsStructureTestCase(pTestCase.wType)) {
+                        // structure Check Case
+                        // check result set match with current db structure (Compare sp return column with C# result class)
+                        // eg. sp have 5 column and result class have 3 column or sp have 3 column and result class have 5 column
+                        if (pTestCase.wInputJson == "") {
+                            _testResult = "Skip";
+                            _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Skip Structure Checking";
+                        } else {
+                            _testSPInfo = JsonConvert.DeserializeObject<TestStoreProcInfo>(pTestCase.wInputJson);
+
+                            if (_testSPInfo.wIsSkipCheck == "Y") {
+                                _testResult = "Skip";
+                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Skip Structure Checking";
+                            } else {
+                                List<string> _misMatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(pResultModel),
+                                           RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure(_testSPInfo.wSchema, _testSPInfo.wStoredProceName, _testSPInfo.wProjectName), new List<string>());
+
+                                if (_misMatchColList.Count() > 0) {
+                                    _testResult = "Fail";
+                                    _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Stored procedure missing: " + String.Join(", ", _misMatchColList.ToArray());
+                                }
+                            }
+                        }
+                        // test case success
+                        if (_testResult != "Fail") {
+                            _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Structure Test case is passed";
+                            _testResult = "Pass";
+                        }
+
+                    } else if (IsBasicUnitTestCase(pTestCase.wType)) {
+                        // Basic Check Case
+                        if (pRtnMsg.ToUpper() == "OK" || pRtnList != null) {
+                            _returnData = ""; // set to empty (no data compare, no need to store return data)
+
+                            /* for testing
+                            // Check Record Count
+                            _recordCountPass = true;
+                            if (pRtnList is IList) {
+                                IList _objList = (IList)pRtnList;
+                                if (_objList.Count > 50) {
+                                    _testResult = "Fail";
+                                    _sMessage = "Result Record Count > 50 (too large)";
+                                    _returnData = "Result Record Count too large (" + _objList.Count.ToString() + ")";
+                                    _recordCountPass = false;
+                                }
+                            }
+
+                            if (_recordCountPass == true) {
+                                _testResult = "Pass";
+                                _sMessage = "Test case is passed";
+                            }
+                            */
+
+                            // method return OK or return list 有 record    
+                            if ((pTestCase.wMaxSec > 0 && (pSw.ElapsedMilliseconds / 1000) > pTestCase.wMaxSec)) {
+                                // check time limit exceed (timeout)
+                                _testResult = "Fail";
+                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + ((pTestCase.wMaxSec > 0 && (pSw.ElapsedMilliseconds * 1000) > pTestCase.wMaxSec) ? (" Time is longer than expected: " + (pSw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
+                            } else if ((pRtnList == null)) {
+                                // some sp return "OK" but result list is null
+                                // record count can allow zero because only check sp runnable, not for result compare
+                                // but not allow null result list (some result list get from method FirstOrDefault())
+                                _testResult = "Fail";
+                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "null result output";
+                            }
+
+                            // test case success
+                            if (_testResult != "Fail") {
+                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Basic Test case is passed";
+                                _testResult = "Pass";
+                            }
+                        } else {
+                            _testResult = "Fail";
+                            _sMessage = pRtnMsg;
+                        }
+                    } else if (IsCompareUnitTestCase(pTestCase.wType)) {
+                        // Result Compare Check Case
+                        if (pRtnMsg.ToUpper() == "OK" || pRtnList != null) {
+
+                            // Check Record Count
+                            _recordCountPass = true;
+                            if (pRtnList is IList) {
+                                IList _objList = (IList)pRtnList;
+                                if (_objList.Count > 50) {
+                                    _testResult = "Fail";
+                                    _sMessage = "Result Record Count > 50 (too large)";
+                                    _returnData = "Result Record Count too large (" + _objList.Count.ToString() + ")";
+                                    _recordCountPass = false;
+                                }
+                            }
+
+                            if (_recordCountPass == true) {
+                                _testResult = "Pass";
+                                _sMessage = "Test case is passed";
+                                _returnData = JsonConvert.SerializeObject(pRtnList);
+                            }
+
+                            // method return OK or return list 有 record    
+                            if ((pTestCase.wMaxSec > 0 && (pSw.ElapsedMilliseconds / 1000) > pTestCase.wMaxSec)) {
+                                // check time limit exceed (timeout)
+                                _testResult = "Fail";
+                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + ((pTestCase.wMaxSec > 0 && (pSw.ElapsedMilliseconds * 1000) > pTestCase.wMaxSec) ? (" Time is longer than expected: " + (pSw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
+                            } else if ((pRtnList == null) || ((pRtnList is IList) && ((IList)pRtnList).Count == 0)) {
+                                // recordcount must greater than zero and not allow null result list
+                                _testResult = "Fail";
+                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "result count is zero or null result output";
+                            }
+
+                            // Compare Result
+                            if (pTestCase.wResultJson != _returnData) {
+                                _testResult = "Fail";
+                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Result Compare Not Match";
+                            }
+
+                            // test case success
+                            if (_testResult != "Fail") {
+                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Compare Test case is passed";
+                                _testResult = "Pass";
+                            }
+                        } else {
+                            _testResult = "Fail";
+                            _sMessage = pRtnMsg;
+                        }
+                    } else {
+                        _testResult = "Fail";
+                        _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Invalid wType :" + pTestCase.wType;
+
+                    }
                 }
-                //if (rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
-                //    sMessage = rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
-                //} else if (_rtnList == null) {
-                //    testResult = "Fail";
-                //    sMessage = rtnMsg;
-
-                //} else {
-                //    sMessage = "Test case is passed";
-                //    testResult = "Pass";
-                //    returnData = JsonConvert.SerializeObject(_rtnList);
-                //}
+            } catch (Exception _ex) {
+                _testResult = "Fail";
+                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + _ex.Message;
             }
-            return Func.GetTestResultObject(sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                         TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, inputJson, returnData, testResult, sMessage);
 
+            //_dtEnd = DateTime.Now.ToString(_datetimeformat); // include sp get result time
+            DateTime dtEnd = DateTime.Now;
+            _testResultDtlModel = Func.GetTestResultObject(pGUIDForTestBatchNo,
+                                    //DateTime.ParseExact(_dtStart, _datetimeformat, CultureInfo.InvariantCulture),
+                                    //DateTime.ParseExact(_dtEnd, _datetimeformat, CultureInfo.InvariantCulture),
+                                    dtStart, dtEnd,
+                                    _elapsedMilliseconds,
+                                    TestContext.CurrentContext.Test.ClassName,
+                                    TestContext.CurrentContext.Test.MethodName, pTestCaseSeqNo, _inputJson, _returnData, _testResult, _sMessage, _testRID);
+            if (pTestResultList != null)
+                pTestResultList.Add(_testResultDtlModel);
+
+            //Save result to DB.
+            if (pTestResultList != null) {
+                if (pTestResultList.Count >= 10) {
+                    if (Func.SaveTestResult(null, pTestResultList, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, "", "") == true) {
+                        pTestResultList.Clear();
+                    }
+                }
+            }
+
+            return _testResultDtlModel;
+        }
+
+        private static int GetObjectSize(object TestObject) {
+            /*
+            Calculates the lenght in bytes of an object and returns the size  
+            */
+            BinaryFormatter bf = new BinaryFormatter();
+            MemoryStream ms = new MemoryStream();
+            byte[] Array;
+            bf.Serialize(ms, TestObject);
+            Array = ms.ToArray();
+            return Array.Length;
+        }
+
+        public static bool IsUnitTestCase(string pType) {
+            // check reponse time, sp runnable
+            bool _rtn = false;
+            if (pType == "BASIC_CHECK" || pType == "RESULT_CHECK") {
+                _rtn = true;
+            }
+            return _rtn;
+        }
+
+        public static bool IsBasicUnitTestCase(string pType) {
+            // check reponse time, sp runnable
+            bool _rtn = false;
+            if (pType == "BASIC_CHECK") {
+                _rtn = true;
+            }
+            return _rtn;
+        }
+        public static bool IsStructureTestCase(string pType) {
+            // check sp structure match with result class model
+            bool _rtn = false;
+            if (pType == "STRUCTURE_CHECK") {
+                _rtn = true;
+            }
+            return _rtn;
+        }
+
+        public static bool IsCompareUnitTestCase(string pType) {
+            // check reponse time, sp runnable, result match
+            bool _rtn = false;
+            if (pType == "RESULT_CHECK") {
+                _rtn = true;
+            }
+            return _rtn;
         }
     }
 }

@@ -20,12 +20,15 @@ namespace RollsMary.Data.Infos.VIP.Tests {
         DateTime __dtTestStartTime;
         string __sGUIDForTestBatchNo = null;
         string __testProcessID = null;
-        [TestFixtureSetUp]
+
+        [OneTimeSetUp]
         public void Setup() {
 
             try {
 
                 UnitTest.Data.Repository.InitRepository("ROLLSMARY");
+                UnitTest.Data.Repository.InitRepository("ROLLSMARYRPT");
+                UnitTest.Data.Repository.InitRepository("CRM");
 
                 if (__testCaseList == null) {
                     __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "VIP");
@@ -37,18 +40,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 if (__testresultlist == null)
                     __testresultlist = new List<TestResultDtlModel>();
 
-                if (__sGUIDForTestBatchNo == null)
-                    __sGUIDForTestBatchNo = Guid.NewGuid().ToString();
-
-                if (RollsMary.UnitTest.Global.Func.TestProcessID == "") {
-                    RollsMary.UnitTest.Global.Func.TestProcessID = Guid.NewGuid().ToString();
-                    __testProcessID = RollsMary.UnitTest.Global.Func.TestProcessID;
-                } else {
-                    __testProcessID = RollsMary.UnitTest.Global.Func.TestProcessID;
-                }
-
-
-                __dtTestStartTime = DateTime.Now;
+                RollsMary.UnitTest.Global.TestInfo.Init(ref __testProcessID, ref __sGUIDForTestBatchNo, ref __dtTestStartTime, "Rollsmary");
 
             } catch (System.Exception) {
 
@@ -69,16 +61,17 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetTipsTranFilterResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetTipsTranFilter(JsonConvert.DeserializeObject<GetTipsTranFilterRt>(_t.wInputJson), ref _RecordCount, ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetTipsTranFilter(JsonConvert.DeserializeObject<GetTipsTranFilterRt>(_t.wInputJson), ref _RecordCount, ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTipsTranFilterResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -91,7 +84,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -111,16 +104,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgent_ByKeyResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetAgent_ByKey(JsonConvert.DeserializeObject<GetAgent_ByKeyRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgent_ByKey(JsonConvert.DeserializeObject<GetAgent_ByKeyRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgent_ByKeyResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -133,7 +128,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -153,16 +148,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetUsr_ByRowIDResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetUsr_ByRowID(JsonConvert.DeserializeObject<GetUsr_ByRowIDRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetUsr_ByRowID(JsonConvert.DeserializeObject<GetUsr_ByRowIDRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetUsr_ByRowIDResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -175,7 +172,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -195,16 +192,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetVIPRollTranInTouchResult _rtnList = null;
                     try {
-                        _rtnList = __info.GetVIPRollTranInTouch(JsonConvert.DeserializeObject<GetVIPRollTranInTouchRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetVIPRollTranInTouch(JsonConvert.DeserializeObject<GetVIPRollTranInTouchRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetVIPRollTranInTouchResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -217,7 +216,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -237,16 +236,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetVIPInTouchAgentIdentityResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetVIPInTouchAgentIdentity(JsonConvert.DeserializeObject<GetVIPInTouchAgentIdentityRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetVIPInTouchAgentIdentity(JsonConvert.DeserializeObject<GetVIPInTouchAgentIdentityRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetVIPInTouchAgentIdentityResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -259,7 +260,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -279,16 +280,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetVIPServiceStaffResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetVIPServiceStaff(JsonConvert.DeserializeObject<GetVIPServiceStaffRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetVIPServiceStaff(JsonConvert.DeserializeObject<GetVIPServiceStaffRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetVIPServiceStaffResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -301,7 +304,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -321,16 +324,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetVIPServiceListResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetVIPServiceList(JsonConvert.DeserializeObject<GetVIPServiceListRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetVIPServiceList(JsonConvert.DeserializeObject<GetVIPServiceListRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetVIPServiceListResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -343,7 +348,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -363,16 +368,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetVIPServiceStaffListResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetVIPServiceStaffList(JsonConvert.DeserializeObject<GetVIPServiceStaffListRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetVIPServiceStaffList(JsonConvert.DeserializeObject<GetVIPServiceStaffListRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetVIPServiceStaffListResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -385,7 +392,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -405,16 +412,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetVIPRollTranResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetVIPRollTran(JsonConvert.DeserializeObject<GetVIPRollTranRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetVIPRollTran(JsonConvert.DeserializeObject<GetVIPRollTranRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetVIPRollTranResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -427,7 +436,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -448,16 +457,17 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetTipsTranFilterResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetTipsTranFilter(JsonConvert.DeserializeObject<GetTipsTranFilterRt>(_t.wInputJson), ref _RecordCount, ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetTipsTranFilter(JsonConvert.DeserializeObject<GetTipsTranFilterRt>(_t.wInputJson), ref _RecordCount, ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTipsTranFilterResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -470,7 +480,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -490,16 +500,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetVIPServiceDtlResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetVIPServiceDtl(JsonConvert.DeserializeObject<GetVIPServiceDtlRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetVIPServiceDtl(JsonConvert.DeserializeObject<GetVIPServiceDtlRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetVIPServiceDtlResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -512,7 +524,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -532,16 +544,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetVIPServiceDtlByLstFilterResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetVIPServiceDtlByLstFilter(JsonConvert.DeserializeObject<GetVIPServiceListRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetVIPServiceDtlByLstFilter(JsonConvert.DeserializeObject<GetVIPServiceListRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetVIPServiceDtlByLstFilterResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -554,7 +568,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -574,16 +588,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetVIPServiceResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetVIPService(JsonConvert.DeserializeObject<GetVIPServiceRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetVIPService(JsonConvert.DeserializeObject<GetVIPServiceRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetVIPServiceResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -596,7 +612,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -616,16 +632,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRollTranInTouchLstResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetRollTranInTouchLst(JsonConvert.DeserializeObject<GetRollTranInTouchLstRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetRollTranInTouchLst(JsonConvert.DeserializeObject<GetRollTranInTouchLstRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRollTranInTouchLstResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -638,7 +656,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -658,16 +676,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetVIPRealTimeWorkRecordListResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetVIPRealTimeWorkRecordList(JsonConvert.DeserializeObject<GetVIPRealTimeWorkRecordListRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetVIPRealTimeWorkRecordList(JsonConvert.DeserializeObject<GetVIPRealTimeWorkRecordListRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetVIPRealTimeWorkRecordListResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -680,7 +700,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -700,16 +720,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgentAuthLstForVIPResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetAgentAuthLstForVIP(JsonConvert.DeserializeObject<GetAgentAuthLstForVIPRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentAuthLstForVIP(JsonConvert.DeserializeObject<GetAgentAuthLstForVIPRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentAuthLstForVIPResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -722,7 +744,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -742,16 +764,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgentFollowForVIPResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetAgentFollowForVIP(JsonConvert.DeserializeObject<GetAgentFollowForVIPRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentFollowForVIP(JsonConvert.DeserializeObject<GetAgentFollowForVIPRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentFollowForVIPResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -764,7 +788,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -784,16 +808,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetBirthdayDailyLstResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetBirthdayDailyLst(JsonConvert.DeserializeObject<GetBirthdayDailyLstRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetBirthdayDailyLst(JsonConvert.DeserializeObject<GetBirthdayDailyLstRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBirthdayDailyLstResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -806,7 +832,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -826,16 +852,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetBirthdayDailySummaryResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetBirthdayDailySummary(JsonConvert.DeserializeObject<GetBirthdayDailySummaryRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetBirthdayDailySummary(JsonConvert.DeserializeObject<GetBirthdayDailySummaryRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBirthdayDailySummaryResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -848,7 +876,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -868,16 +896,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetBirthdayGiftLstResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetBirthdayGiftLst(JsonConvert.DeserializeObject<GetBirthdayGiftLstRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetBirthdayGiftLst(JsonConvert.DeserializeObject<GetBirthdayGiftLstRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBirthdayGiftLstResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -890,7 +920,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -909,16 +939,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetBirthdayLstResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetBirthdayLst(JsonConvert.DeserializeObject<GetBirthdayLstRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetBirthdayLst(JsonConvert.DeserializeObject<GetBirthdayLstRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBirthdayLstResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -931,7 +963,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -951,16 +983,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetBirthdayMonthSummaryResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetBirthdayMonthSummary(JsonConvert.DeserializeObject<GetBirthdayMonthSummaryRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetBirthdayMonthSummary(JsonConvert.DeserializeObject<GetBirthdayMonthSummaryRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBirthdayMonthSummaryResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -973,7 +1007,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -993,16 +1027,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetDocumentForVIPResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetDocumentForVIP(JsonConvert.DeserializeObject<GetDocumentForVIPRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetDocumentForVIP(JsonConvert.DeserializeObject<GetDocumentForVIPRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetDocumentForVIPResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1015,7 +1051,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1035,16 +1071,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRollTranInTouchLst_HistoryResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetRollTranInTouchLst_History(JsonConvert.DeserializeObject<GetRollTranInTouchLst_HistoryRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetRollTranInTouchLst_History(JsonConvert.DeserializeObject<GetRollTranInTouchLst_HistoryRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRollTranInTouchLst_HistoryResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1057,7 +1095,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1077,16 +1115,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptBirthdayResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetRptBirthday(JsonConvert.DeserializeObject<GetRptBirthdayRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetRptBirthday(JsonConvert.DeserializeObject<GetRptBirthdayRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptBirthdayResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1099,7 +1139,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1119,16 +1159,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetVIPPersonLstResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetVIPPersonLst(JsonConvert.DeserializeObject<GetVIPPersonLstRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetVIPPersonLst(JsonConvert.DeserializeObject<GetVIPPersonLstRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetVIPPersonLstResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1141,7 +1183,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1161,16 +1203,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetVIPPersonLstByAgentCodeResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetVIPPersonLstByAgentCode(JsonConvert.DeserializeObject<GetVIPPersonLstByAgentCodeRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetVIPPersonLstByAgentCode(JsonConvert.DeserializeObject<GetVIPPersonLstByAgentCodeRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetVIPPersonLstByAgentCodeResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1183,49 +1227,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
-                Assert.Fail(msg);
-            }
-        }
-
-
-        [Test()]
-        public void GetVIPPersonLstByAgentCodeGetVIPPersonShipLstTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetVIPPersonLstByAgentCodeGetVIPPersonShipLst")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetVIPPersonLstByAgentCodeGetVIPPersonShipLst").ToList();
-                DateTime dtStart = DateTime.Now;
-                int iTestCaseSeqNo = 1;
-                string TestResult = "";
-                string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl) {
-                    string _rtnMsg = "";
-                    Stopwatch _sw = Stopwatch.StartNew();
-                    List<GetVIPPersonLstByAgentCodeResult> _rtnList = null;
-                    try {
-                        _rtnList = __info.GetVIPPersonLstByAgentCode(JsonConvert.DeserializeObject<GetVIPPersonLstByAgentCodeRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail") {
-                            TestResult = "Fail";
-                            rtnMsg = _testResultDtlModel.wTestResultMessage;
-                        }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
-                        TestResult = "Fail";
-                        rtnMsg = _testResultDtlModel.wTestResultMessage;
-                    }
-                    iTestCaseSeqNo++;
-                }
-                if (TestResult == "Fail") {
-                    Assert.Fail(rtnMsg);
-                } else {
-                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-                }
-            } else {
-                Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1245,16 +1247,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetVIPPersonShipLstResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetVIPPersonShipLst(JsonConvert.DeserializeObject<GetVIPPersonShipLstRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetVIPPersonShipLst(JsonConvert.DeserializeObject<GetVIPPersonShipLstRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetVIPPersonShipLstResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1267,7 +1271,7 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1287,16 +1291,18 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetVIPServiceAgentListResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetVIPServiceAgentList(JsonConvert.DeserializeObject<GetVIPServiceStaffListRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetVIPServiceAgentList(JsonConvert.DeserializeObject<GetVIPServiceStaffListRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetVIPServiceAgentListResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1309,7 +1315,50 @@ namespace RollsMary.Data.Infos.VIP.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetRptBirthdayApprovalTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetRptBirthdayApproval")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptBirthdayApproval").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetRptBirthdayApprovalResult> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetRptBirthdayApproval(JsonConvert.DeserializeObject<GetRptBirthdayApprovalRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptBirthdayApprovalResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1318,10 +1367,11 @@ namespace RollsMary.Data.Infos.VIP.Tests {
         /// <summary>
         /// This function will run after all selected test in this class is finished.
         /// </summary>
-        [NUnit.Framework.OneTimeTearDown]
+        [OneTimeTearDown]
         public void AfterAllTest() {
             //Save result to DB.
-            Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, System.Configuration.ConfigurationManager.ConnectionStrings["RollsMary.Data.Properties.Settings.RollsMaryRptConnectionString"].ConnectionString, __testProcessID);
+            Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount,
+                System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString, __testProcessID);
 
         }
     }

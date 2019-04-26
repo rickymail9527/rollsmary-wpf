@@ -129,6 +129,7 @@
     <Compile Include="ViewModel\AgentCategoryLstViewModel.cs" />
     <Compile Include="ViewModel\AgentCategoryDtlViewModel.cs" />
     <Compile Include="ViewModel\CompanyGPSViewModel.cs" />
+    <Compile Include="ViewModel\RollingCentreSpecialSetLstViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserDtlViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
     <Compile Include="ViewModel\SpecialAgentCategoryDtlViewModel.cs" />
@@ -202,6 +203,9 @@
     </Compile>
     <Compile Include="View\AgentCategoryDtlView.xaml.cs">
       <DependentUpon>AgentCategoryDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RollingCentreSpecialSetLstView.xaml.cs">
+      <DependentUpon>RollingCentreSpecialSetLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ShiftUserDtlView.xaml.cs">
       <DependentUpon>ShiftUserDtlView.xaml</DependentUpon>
@@ -360,6 +364,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\AgentCategoryDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RollingCentreSpecialSetLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -541,6 +549,12 @@
     <None Include="Service References\MasterService\MasterService11.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MasterService\MasterService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService121.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MasterService\MasterService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -676,6 +690,9 @@
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetRole_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetRollingCentreSpecialSetLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetShiftAuthLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -752,6 +769,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCurrencyRateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetProcessRollingCentreSpecialSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetSpecialSMSRp.datasource">

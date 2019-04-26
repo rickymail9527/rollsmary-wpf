@@ -41,6 +41,7 @@
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Margin" Value="0,0,10,0" />
         </Style>
+        <converter:InverseVisibilityConverter x:Key="InverseVisibilityConverter" />
     </local:BaseCore.Resources>
     <DockPanel VerticalAlignment="Stretch">
         <TextBlock
@@ -254,11 +255,217 @@
                             x:Name="spCounterBal"
                             HorizontalAlignment="Stretch"
                             Orientation="Horizontal">
+                            <!--  Poker Section  -->
+                            <Border
+                                x:Name="pokerSection"
+                                Margin="0,0,0,0"
+                                BorderBrush="#FFBBBBBB"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Visibility="{Binding VisIsPokerBal}">
+                                <StackPanel Margin="10">
+                                    <Line
+                                        Margin="0,0,0,5"
+                                        HorizontalAlignment="Stretch"
+                                        Stroke="#FFBBBBBB"
+                                        StrokeThickness="1" />
+
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="130"
+                                            Style="{StaticResource RightAlignStyle}"
+                                            Text="{x:Static lang:Lang.wChipCode}" />
+                                        <TextBox
+                                            Width="120"
+                                            IsEnabled="False"
+                                            IsReadOnly="True"
+                                            Text="{Binding CounterBalV3Result.rCounterChipCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CounterBalChipCodeTypeOptLst.Options}}" />
+                                    </StackPanel>
+                                    <!--  上更余碼  -->
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="130"
+                                            Style="{StaticResource RightAlignStyle}"
+                                            Text="{x:Static lang:Lang.txtPokerNNChip_BF}" />
+                                        <TextBox
+                                            Width="120"
+                                            IsEnabled="False"
+                                            IsReadOnly="True"
+                                            PreviewTextInput="NumberValidationTextBox"
+                                            Text="{Binding CounterBalV3Result.rNNChip_BF, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostFocus">
+                                                    <i:InvokeCommandAction Command="{Binding Amount_LostFocusCommmand}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <!--  上月余碼  -->
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="130"
+                                            Style="{StaticResource RightAlignStyle}"
+                                            Text="{x:Static lang:Lang.txtPokerNNChipMth_BF}" />
+                                        <TextBox
+                                            Width="120"
+                                            IsEnabled="False"
+                                            IsReadOnly="True"
+                                            PreviewTextInput="NumberValidationTextBox"
+                                            Text="{Binding CounterBalV3Result.rNNChipMth_BF, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    </StackPanel>
+                                    <!--  本更買碼  -->
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="130"
+                                            Style="{StaticResource RightAlignStyle}"
+                                            Text="{x:Static lang:Lang.txtPokerNNChip_Buy}" />
+                                        <TextBox
+                                            Width="120"
+                                            IsEnabled="False"
+                                            IsReadOnly="True"
+                                            PreviewTextInput="NumberValidationTextBox"
+                                            Text="{Binding CounterBalV3Result.rNNChip_Buy, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        <Button
+                                            x:Name="btnPokerBuyChip"
+                                            MinWidth="50"
+                                            Margin="3,0,0,0"
+                                            Padding="5"
+                                            Command="{Binding BuyChipCommand}"
+                                            Content="{x:Static lang:Lang.txtBuyChip}" />
+                                    </StackPanel>
+                                    <!--  本更余碼  -->
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="130"
+                                            Style="{StaticResource RightAlignStyle}"
+                                            Text="{x:Static lang:Lang.txtPokerNNChip_Cur}" />
+                                        <TextBox
+                                            Width="120"
+                                            PreviewTextInput="NumberValidationTextBox"
+                                            Text="{Binding CounterBalV3Result.rNNChip_Cur, Mode=TwoWay, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostFocus">
+                                                    <i:InvokeCommandAction Command="{Binding Amount_LostFocusCommmand}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <!--  出碼對比  -->
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="130"
+                                            Style="{StaticResource RightAlignStyle}"
+                                            Text="{x:Static lang:Lang.txtPokerRollingBalAmt}" />
+                                        <TextBox
+                                            Width="120"
+                                            IsEnabled="False"
+                                            IsReadOnly="True"
+                                            PreviewTextInput="NumberValidationTextBox"
+                                            Text="{Binding CounterBalV3Result.rRollingBalAmt, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <Border
+                                Margin="3,0,0,0"
+                                BorderBrush="#FFBBBBBB"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Visibility="{Binding VisIsPokerBal}">
+                                <StackPanel Margin="10">
+                                    <Line
+                                        Margin="0,0,0,5"
+                                        HorizontalAlignment="Stretch"
+                                        Stroke="#FFBBBBBB"
+                                        StrokeThickness="1" />
+                                    <!--  本月買碼數  -->
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="130"
+                                            Style="{StaticResource RightAlignStyle}"
+                                            Text="{x:Static lang:Lang.txtMthBuyChipTot}" />
+                                        <TextBox
+                                            Width="120"
+                                            IsEnabled="False"
+                                            IsReadOnly="True"
+                                            PreviewTextInput="NumberValidationTextBox"
+                                            Text="{Binding CounterBalV3Result.rMthBuyChipTot, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    </StackPanel>
+                                    <!--  本月出碼數  -->
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="130"
+                                            Style="{StaticResource RightAlignStyle}"
+                                            Text="{x:Static lang:Lang.txtPokerMthRollingTot}" />
+                                        <TextBox
+                                            Width="120"
+                                            IsEnabled="False"
+                                            IsReadOnly="True"
+                                            PreviewTextInput="NumberValidationTextBox"
+                                            Text="{Binding CounterBalV3Result.rMthRollingTot, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        <!--<Button
+                                            x:Name="btnMonthRollingAmtDetail"
+                                            MinWidth="50"
+                                            Margin="3,0,0,0"
+                                            Padding="5"
+                                            Command="{Binding PopPageCommand}"
+                                            CommandParameter="MONTH"
+                                            Content="{x:Static lang:Lang.global_txtDetails}"
+                                            Visibility="{Binding VisCounterBalRollingAmtDetail}" />-->
+                                    </StackPanel>
+                                    <!--  本日出碼數  -->
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="130"
+                                            Style="{StaticResource RightAlignStyle}"
+                                            Text="{x:Static lang:Lang.txtPokerRollingDaily}" />
+                                        <TextBox
+                                            Width="120"
+                                            IsEnabled="False"
+                                            IsReadOnly="True"
+                                            PreviewTextInput="NumberValidationTextBox"
+                                            Text="{Binding CounterBalV3Result.rRollingDaily, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        <!--<Button
+                                            x:Name="btnDayRollingAmtDetail"
+                                            MinWidth="50"
+                                            Margin="3,0,0,0"
+                                            Padding="5"
+                                            Command="{Binding PopPageCommand}"
+                                            CommandParameter="DAY"
+                                            Content="{x:Static lang:Lang.global_txtDetails}"
+                                            Visibility="{Binding VisCounterBalRollingAmtDetail}" />-->
+                                    </StackPanel>
+                                    <!--  本更出碼數  -->
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="130"
+                                            Style="{StaticResource RightAlignStyle}"
+                                            Text="{x:Static lang:Lang.txtPokerRollingShift}" />
+                                        <TextBox
+                                            Width="120"
+                                            IsEnabled="False"
+                                            IsReadOnly="True"
+                                            PreviewTextInput="NumberValidationTextBox"
+                                            Text="{Binding CounterBalV3Result.rRollingShift, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        <!--<Button
+                                            x:Name="btnShiftRollingAmtDetail"
+                                            MinWidth="50"
+                                            Margin="3,0,0,0"
+                                            Padding="5"
+                                            Command="{Binding PopPageCommand}"
+                                            CommandParameter="SHIFT"
+                                            Content="{x:Static lang:Lang.global_txtDetails}"
+                                            Visibility="{Binding VisCounterBalRollingAmtDetail}" />-->
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <!--  End Poker Section  -->
+
                             <Border
                                 Margin="0,0,0,0"
                                 BorderBrush="#FFBBBBBB"
                                 BorderThickness="1"
-                                CornerRadius="4">
+                                CornerRadius="4"
+                                Visibility="{Binding VisIsPokerBal, Converter={StaticResource InverseVisibilityConverter}}">
                                 <StackPanel Margin="10">
                                     <Line
                                         Margin="0,0,0,5"
@@ -453,7 +660,8 @@
                                 Margin="3,0,0,0"
                                 BorderBrush="#FFBBBBBB"
                                 BorderThickness="1"
-                                CornerRadius="4">
+                                CornerRadius="4"
+                                Visibility="{Binding VisIsPokerBal, Converter={StaticResource InverseVisibilityConverter}}">
                                 <StackPanel Margin="10">
                                     <Line
                                         Margin="0,0,0,5"
@@ -549,8 +757,8 @@
                                             Padding="5"
                                             Command="{Binding PopPageCommand}"
                                             CommandParameter="MONTH"
-                                            Content="{x:Static lang:Lang.global_txtDetails}" 
-                                            Visibility="{Binding VisCounterBalRollingAmtDetail}"/>
+                                            Content="{x:Static lang:Lang.global_txtDetails}"
+                                            Visibility="{Binding VisCounterBalRollingAmtDetail}" />
                                     </StackPanel>
                                     <!--  本日轉碼數  -->
                                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
@@ -571,8 +779,8 @@
                                             Padding="5"
                                             Command="{Binding PopPageCommand}"
                                             CommandParameter="DAY"
-                                            Content="{x:Static lang:Lang.global_txtDetails}" 
-                                            Visibility="{Binding VisCounterBalRollingAmtDetail}"/>
+                                            Content="{x:Static lang:Lang.global_txtDetails}"
+                                            Visibility="{Binding VisCounterBalRollingAmtDetail}" />
                                     </StackPanel>
                                     <!--  本更轉碼數  -->
                                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
@@ -593,9 +801,8 @@
                                             Padding="5"
                                             Command="{Binding PopPageCommand}"
                                             CommandParameter="SHIFT"
-                                            Content="{x:Static lang:Lang.global_txtDetails}" 
-                                            Visibility="{Binding VisCounterBalRollingAmtDetail}"
-                                            />
+                                            Content="{x:Static lang:Lang.global_txtDetails}"
+                                            Visibility="{Binding VisCounterBalRollingAmtDetail}" />
                                     </StackPanel>
                                     <!--<StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                                 <TextBlock Text="{x:Static lang:Lang.txtChipTranBShift}" Style="{StaticResource RightAlignStyle}" Width="130" />
@@ -655,7 +862,8 @@
                                             Margin="0,0,0,5"
                                             Padding="5"
                                             Command="{Binding PrintAllSettleCommand}"
-                                            Content="{x:Static lang:Lang.global_btnPrintCounterAllSettle}" />
+                                            Content="{x:Static lang:Lang.global_btnPrintCounterAllSettle}"
+                                            Visibility="{Binding VisIsPokerBal, Converter={StaticResource InverseVisibilityConverter}}" />
                                         <!--  btn 列印轉碼細數表  -->
                                         <Button
                                             x:Name="btnPrintRollDtl"
@@ -663,7 +871,8 @@
                                             Margin="0,5,0,0"
                                             Padding="5"
                                             Command="{Binding PrintRollDtlCommand}"
-                                            Content="{x:Static lang:Lang.btnPrintRollDtl}" />
+                                            Content="{x:Static lang:Lang.btnPrintRollDtl}"
+                                            Visibility="{Binding VisIsPokerBal, Converter={StaticResource InverseVisibilityConverter}}" />
 
                                         <!--  btn 本月買碼表  -->
                                         <Button
@@ -703,7 +912,7 @@
                             <TextBlock VerticalAlignment="Center" Text="{x:Static lang:Lang.txtCounterBalBPlayRemark3}" />
                             <TextBlock VerticalAlignment="Center" Text="{x:Static lang:Lang.txtCounterBalBPlayRemark4}" />
                         </StackPanel>
-                        <StackPanel>
+                        <StackPanel Visibility="{Binding VisIsPokerBal, Converter={StaticResource InverseVisibilityConverter}}">
                             <StackPanel Orientation="Horizontal">
                                 <StackPanel>
                                     <Line
@@ -774,8 +983,7 @@
                             x:Name="spCurr"
                             Margin="0,10,0,5"
                             Orientation="Horizontal"
-                            Visibility="{Binding VisHiddenIsEasyBetShowType}"
-                            >
+                            Visibility="{Binding VisHiddenIsEasyBetShowType}">
                             <TextBlock
                                 Width="150"
                                 Style="{StaticResource RightAlignStyle}"
@@ -822,8 +1030,11 @@
                                         Command="{Binding ChipTranBShiftCommand}"
                                         Content="{x:Static lang:Lang.txtRptDtl}" />
                                 </StackPanel>
-                                <!--  本更電投存數卡  好E投隱藏-->
-                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal" Visibility="{Binding VisHiddenIsEasyBetShowType}">
+                                <!--  本更電投存數卡  好E投隱藏  -->
+                                <StackPanel
+                                    Margin="0,0,0,5"
+                                    Orientation="Horizontal"
+                                    Visibility="{Binding VisHiddenIsEasyBetShowType}">
                                     <TextBlock
                                         x:Name="lblCustChipTranShift"
                                         Width="150"

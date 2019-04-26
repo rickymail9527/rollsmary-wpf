@@ -21,10 +21,11 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
         string __testProcessID = null;
         DateTime __dtTestStartTime;
 
-        [TestFixtureSetUp]
+        [OneTimeSetUp]
         public void Setup() {
             try {
                 UnitTest.Data.Repository.InitRepository("ROLLSMARY");
+                UnitTest.Data.Repository.InitRepository("ROLLSMARYRPT");
 
                 if (__testCaseList == null) {
                     __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "CreditControl");
@@ -36,18 +37,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 if (__testresultlist == null)
                     __testresultlist = new List<TestResultDtlModel>();
 
-                if (__sGUIDForTestBatchNo == null)
-                    __sGUIDForTestBatchNo = Guid.NewGuid().ToString();
-
-                if (RollsMary.UnitTest.Global.Func.TestProcessID == "") {
-                    RollsMary.UnitTest.Global.Func.TestProcessID = Guid.NewGuid().ToString();
-                    __testProcessID = RollsMary.UnitTest.Global.Func.TestProcessID;
-                } else {
-                    __testProcessID = RollsMary.UnitTest.Global.Func.TestProcessID;
-                }
-
-
-                __dtTestStartTime = DateTime.Now;
+                RollsMary.UnitTest.Global.TestInfo.Init(ref __testProcessID, ref __sGUIDForTestBatchNo, ref __dtTestStartTime, "Rollsmary");
 
             } catch (System.Exception) {
 
@@ -67,16 +57,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlOverCreditMarkerResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlOverCreditMarker(JsonConvert.DeserializeObject<GetCreditControlOverCreditMarkerRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlOverCreditMarker(JsonConvert.DeserializeObject<GetCreditControlOverCreditMarkerRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlOverCreditMarkerResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -89,7 +81,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -109,16 +101,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCapitalTranDtl_ByCompResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCapitalTranDtl_ByComp(JsonConvert.DeserializeObject<GetCapitalTranDtl_ByCompRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCapitalTranDtl_ByComp(JsonConvert.DeserializeObject<GetCapitalTranDtl_ByCompRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCapitalTranDtl_ByCompResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -131,7 +125,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -151,16 +145,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgentCredit_AgentCodeInResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetAgentCredit_AgentCodeIn(JsonConvert.DeserializeObject<GetAgentCredit_AgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentCredit_AgentCodeIn(JsonConvert.DeserializeObject<GetAgentCredit_AgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentCredit_AgentCodeInResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -173,7 +169,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -193,16 +189,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAgentListByFilterSetResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAgentListByFilterSet(JsonConvert.DeserializeObject<GetCreditControlAgentListByFilterSetRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAgentListByFilterSet(JsonConvert.DeserializeObject<GetCreditControlAgentListByFilterSetRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAgentListByFilterSetResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -215,7 +213,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -235,16 +233,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlFilterSetResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlFilterSet(JsonConvert.DeserializeObject<GetCreditControlFilterSetRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlFilterSet(JsonConvert.DeserializeObject<GetCreditControlFilterSetRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlFilterSetResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -257,7 +257,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -277,16 +277,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlCreditSumResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlCreditSum(JsonConvert.DeserializeObject<GetCreditControlCreditSumRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlCreditSum(JsonConvert.DeserializeObject<GetCreditControlCreditSumRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlCreditSumResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -299,7 +301,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -319,16 +321,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgentCapitalResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetAgentCapital(JsonConvert.DeserializeObject<GetAgentCapitalRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentCapital(JsonConvert.DeserializeObject<GetAgentCapitalRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentCapitalResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -341,7 +345,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -361,16 +365,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgentCredit_AgentSummaryResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetAgentCredit_AgentSummary(JsonConvert.DeserializeObject<GetAgentCapitalRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentCredit_AgentSummary(JsonConvert.DeserializeObject<GetAgentCapitalRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentCredit_AgentSummaryResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -383,7 +389,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -403,16 +409,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgentSummary_MthInterestByCompResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetAgentSummary_MthInterestByComp(JsonConvert.DeserializeObject<GetAgentSummary_MthInterestByCompRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentSummary_MthInterestByComp(JsonConvert.DeserializeObject<GetAgentSummary_MthInterestByCompRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentSummary_MthInterestByCompResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -425,7 +433,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -445,16 +453,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgentFollowGroupDetail_CreditControlResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetAgentFollowGroupDetail(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByAgentCodeIn>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentFollowGroupDetail(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByAgentCodeIn>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentFollowGroupDetail_CreditControlResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -467,7 +477,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -487,16 +497,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgentSummary_BAmountByCurrCodeResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetAgentSummary_BAmountByCurrCode(JsonConvert.DeserializeObject<GetAgentSummary_BAmountByCurrCodeRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentSummary_BAmountByCurrCode(JsonConvert.DeserializeObject<GetAgentSummary_BAmountByCurrCodeRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentSummary_BAmountByCurrCodeResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -509,7 +521,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -528,16 +540,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgentSummary_HoldChipAmtByCurrCodeResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetAgentSummary_HoldChipAmtByCurrCode(JsonConvert.DeserializeObject<GetAgentSummary_HoldChipAmtByCurrCodeRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentSummary_HoldChipAmtByCurrCode(JsonConvert.DeserializeObject<GetAgentSummary_HoldChipAmtByCurrCodeRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentSummary_HoldChipAmtByCurrCodeResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -550,7 +564,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -570,16 +584,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgentSummary_CapitalTran_DtlResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetAgentSummary_CapitalTran_Dtl(JsonConvert.DeserializeObject<GetAgentSummary_CapitalTran_DtlRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentSummary_CapitalTran_Dtl(JsonConvert.DeserializeObject<GetAgentSummary_CapitalTran_DtlRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentSummary_CapitalTran_DtlResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -592,7 +608,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -612,16 +628,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetDocumentByRefRid_CreditResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetDocumentByRefRid(JsonConvert.DeserializeObject<GetDocumentByRefRidRt>(_t.wInputJson));
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetDocumentByRefRid(JsonConvert.DeserializeObject<GetDocumentByRefRidRt>(_t.wInputJson));
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetDocumentByRefRid_CreditResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -634,7 +652,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -654,16 +672,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAppointmentResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAppointment(JsonConvert.DeserializeObject<GetCreditControlAppointmentRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAppointment(JsonConvert.DeserializeObject<GetCreditControlAppointmentRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAppointmentResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -676,7 +696,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -696,16 +716,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetCreditControlAppointment_ByRowIDResult _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAppointment_ByRowID(JsonConvert.DeserializeObject<RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAppointment_ByRowID(JsonConvert.DeserializeObject<RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAppointment_ByRowIDResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -718,7 +740,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -738,16 +760,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetLyncsonReportResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetLyncsonReport(JsonConvert.DeserializeObject<GetLyncsonReportRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetLyncsonReport(JsonConvert.DeserializeObject<GetLyncsonReportRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetLyncsonReportResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -760,7 +784,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -780,16 +804,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetLyncsonReportLstResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetLyncsonReportLst(JsonConvert.DeserializeObject<GetLyncsonReportLstRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetLyncsonReportLst(JsonConvert.DeserializeObject<GetLyncsonReportLstRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetLyncsonReportLstResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -802,7 +828,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -822,16 +848,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetBFTranOutstanding_ByAgentCodeInResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetBFTranOutstanding_ByAgentCodeIn(JsonConvert.DeserializeObject<GetBFTranOutstanding_ByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetBFTranOutstanding_ByAgentCodeIn(JsonConvert.DeserializeObject<GetBFTranOutstanding_ByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBFTranOutstanding_ByAgentCodeInResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -844,7 +872,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -867,16 +895,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAgentListResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAgentList(JsonConvert.DeserializeObject<GetCreditControlAgentListRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAgentList(JsonConvert.DeserializeObject<GetCreditControlAgentListRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAgentListResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -889,7 +919,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -908,16 +938,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAgentListV2Result> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAgentListV2(JsonConvert.DeserializeObject<GetCreditControlAgentListV2Rt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAgentListV2(JsonConvert.DeserializeObject<GetCreditControlAgentListV2Rt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAgentListV2Result), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -930,7 +962,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -950,16 +982,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAgentContactHistoryResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAgentContactHistory(JsonConvert.DeserializeObject<GetCreditControlAgentContactHistoryRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAgentContactHistory(JsonConvert.DeserializeObject<GetCreditControlAgentContactHistoryRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAgentContactHistoryResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -972,7 +1006,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -992,16 +1026,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAgentContactHistoryV2Result> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAgentContactHistoryV2(JsonConvert.DeserializeObject<GetCreditControlAgentContactHistoryV2Rt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAgentContactHistoryV2(JsonConvert.DeserializeObject<GetCreditControlAgentContactHistoryV2Rt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAgentContactHistoryV2Result), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1014,7 +1050,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1034,16 +1070,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAgentContactPersonResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAgentContactPerson(JsonConvert.DeserializeObject<GetCreditControlAgentContactPersonRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAgentContactPerson(JsonConvert.DeserializeObject<GetCreditControlAgentContactPersonRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAgentContactPersonResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1056,7 +1094,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1076,16 +1114,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAgentIOUOutstandingResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAgentIOUOutstanding(JsonConvert.DeserializeObject<GetCreditControlAgentIOUOutstandingRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAgentIOUOutstanding(JsonConvert.DeserializeObject<GetCreditControlAgentIOUOutstandingRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAgentIOUOutstandingResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1098,7 +1138,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1118,16 +1158,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAgentDocumentResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAgentDocument(JsonConvert.DeserializeObject<GetCreditControlAgentDocumentRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAgentDocument(JsonConvert.DeserializeObject<GetCreditControlAgentDocumentRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAgentDocumentResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1140,7 +1182,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1160,16 +1202,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetCreditControlContact_ByRowIDResult _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlContact_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlContact_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlContact_ByRowIDResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1182,7 +1226,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1202,16 +1246,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetCreditControlContact_ByAgentCodeInResult _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlContact_ByAgentCodeIn(JsonConvert.DeserializeObject<GetCreditControlContact_ByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlContact_ByAgentCodeIn(JsonConvert.DeserializeObject<GetCreditControlContact_ByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlContact_ByAgentCodeInResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1224,7 +1270,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1244,16 +1290,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControl_AgentCreditResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControl_AgentCredit(JsonConvert.DeserializeObject<GetCreditControl_AgentCreditRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControl_AgentCredit(JsonConvert.DeserializeObject<GetCreditControl_AgentCreditRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControl_AgentCreditResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1266,7 +1314,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1286,16 +1334,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAgentIOUReturnResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAgentIOUReturn(JsonConvert.DeserializeObject<GetCreditControlAgentIOUOutstandingRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAgentIOUReturn(JsonConvert.DeserializeObject<GetCreditControlAgentIOUOutstandingRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAgentIOUReturnResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1308,7 +1358,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1327,16 +1377,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlBookmarkResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlBookmark(JsonConvert.DeserializeObject<GetCreditControlBookmarkRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlBookmark(JsonConvert.DeserializeObject<GetCreditControlBookmarkRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlBookmarkResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1349,7 +1401,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1369,16 +1421,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAgentStoreResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAgentStore(JsonConvert.DeserializeObject<GetCreditControlAgentIOUOutstandingRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAgentStore(JsonConvert.DeserializeObject<GetCreditControlAgentIOUOutstandingRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAgentStoreResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1391,7 +1445,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1411,16 +1465,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAgent_PenaltyResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAgent_Penalty(JsonConvert.DeserializeObject<GetCreditControlAgent_PenaltyRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAgent_Penalty(JsonConvert.DeserializeObject<GetCreditControlAgent_PenaltyRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAgent_PenaltyResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1433,7 +1489,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1453,16 +1509,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControl_FreezeResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControl_Freeze(JsonConvert.DeserializeObject<GetCreditControl_FreezeRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControl_Freeze(JsonConvert.DeserializeObject<GetCreditControl_FreezeRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControl_FreezeResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1475,7 +1533,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1495,16 +1553,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControl_FreezeV2Result> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControl_FreezeV2(JsonConvert.DeserializeObject<GetCreditControl_FreezeRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControl_FreezeV2(JsonConvert.DeserializeObject<GetCreditControl_FreezeRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControl_FreezeV2Result), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1517,7 +1577,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1537,16 +1597,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControl_FreezeDtlResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControl_FreezeDtl(JsonConvert.DeserializeObject<GetCreditControl_FreezeDtlRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControl_FreezeDtl(JsonConvert.DeserializeObject<GetCreditControl_FreezeDtlRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControl_FreezeDtlResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1559,7 +1621,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1579,16 +1641,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAssessResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAssess(JsonConvert.DeserializeObject<GetCreditControlAssessRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAssess(JsonConvert.DeserializeObject<GetCreditControlAssessRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAssessResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1601,7 +1665,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1621,16 +1685,17 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAssessV2Result> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAssessV2(JsonConvert.DeserializeObject<GetCreditControlAssessV2Rt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAssessV2(JsonConvert.DeserializeObject<GetCreditControlAssessV2Rt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAssessV2Result), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1643,7 +1708,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1663,16 +1728,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetCreditControlAssess_ByRowIDResult _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAssess_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAssess_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAssess_ByRowIDResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1685,7 +1752,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1705,16 +1772,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAgentResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAgent(JsonConvert.DeserializeObject<GetCreditControlAgentRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAgent(JsonConvert.DeserializeObject<GetCreditControlAgentRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAgentResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1727,7 +1796,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1747,16 +1816,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControl_AgentAuthResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControl_AgentAuth(JsonConvert.DeserializeObject<GetCreditControl_AgentAuthRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControl_AgentAuth(JsonConvert.DeserializeObject<GetCreditControl_AgentAuthRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControl_AgentAuthResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1769,7 +1840,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1789,16 +1860,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControl_BAmountByCurrCodeResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControl_BAmountByCurrCode(JsonConvert.DeserializeObject<GetCreditControl_BAmountByCurrCodeRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControl_BAmountByCurrCode(JsonConvert.DeserializeObject<GetCreditControl_BAmountByCurrCodeRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControl_BAmountByCurrCodeResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1811,7 +1884,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1831,16 +1904,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControl_AmountByCurrCodeResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControl_AmountByCurrCode(JsonConvert.DeserializeObject<GetCreditControl_AmountByCurrCodeRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControl_AmountByCurrCode(JsonConvert.DeserializeObject<GetCreditControl_AmountByCurrCodeRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControl_AmountByCurrCodeResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1853,7 +1928,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1873,16 +1948,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControl_HoldChipAmtByCurrCodeResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControl_HoldChipAmtByCurrCode(JsonConvert.DeserializeObject<GetCreditControl_HoldChipAmtByCurrCodeRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControl_HoldChipAmtByCurrCode(JsonConvert.DeserializeObject<GetCreditControl_HoldChipAmtByCurrCodeRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControl_HoldChipAmtByCurrCodeResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1895,7 +1972,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1915,16 +1992,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControl_ChipTran_DtlResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControl_ChipTran_Dtl(JsonConvert.DeserializeObject<GetCreditControl_ChipTran_DtlRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControl_ChipTran_Dtl(JsonConvert.DeserializeObject<GetCreditControl_ChipTran_DtlRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControl_ChipTran_DtlResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1937,7 +2016,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1957,16 +2036,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControl_CapitalTran_DtlResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControl_CapitalTran_Dtl(JsonConvert.DeserializeObject<GetCreditControl_CapitalTran_DtlRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControl_CapitalTran_Dtl(JsonConvert.DeserializeObject<GetCreditControl_CapitalTran_DtlRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControl_CapitalTran_DtlResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -1979,7 +2060,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -1999,16 +2080,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControl_CommDtlResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControl_CommDtl(JsonConvert.DeserializeObject<GetCreditControl_CommDtlRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControl_CommDtl(JsonConvert.DeserializeObject<GetCreditControl_CommDtlRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControl_CommDtlResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2021,7 +2104,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2041,16 +2124,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetChipTranResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetChipTran(JsonConvert.DeserializeObject<GetChipTranRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetChipTran(JsonConvert.DeserializeObject<GetChipTranRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetChipTranResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2063,7 +2148,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2083,16 +2168,17 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAgent_UpLvlResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAgent_UpLvl(JsonConvert.DeserializeObject<GetCreditControlAgent_UpLvlRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAgent_UpLvl(JsonConvert.DeserializeObject<GetCreditControlAgent_UpLvlRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAgent_UpLvlResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2105,7 +2191,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2125,16 +2211,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAgent_UpLvl_AgentLevelResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAgent_UpLvl_AgentLevel(JsonConvert.DeserializeObject<GetCreditControlAgent_UpLvl_AgentLevelRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAgent_UpLvl_AgentLevel(JsonConvert.DeserializeObject<GetCreditControlAgent_UpLvl_AgentLevelRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAgent_UpLvl_AgentLevelResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2147,7 +2235,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2167,16 +2255,17 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAgent_UpLvl_DtlResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAgent_UpLvl_Dtl(JsonConvert.DeserializeObject<GetCreditControlAgent_UpLvl_DtlRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAgent_UpLvl_Dtl(JsonConvert.DeserializeObject<GetCreditControlAgent_UpLvl_DtlRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAgent_UpLvl_DtlResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2189,7 +2278,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2209,16 +2298,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetMonthlyInterestResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetMonthlyInterest(JsonConvert.DeserializeObject<GetMonthlyInterestRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetMonthlyInterest(JsonConvert.DeserializeObject<GetMonthlyInterestRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetMonthlyInterestResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2231,7 +2322,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2251,16 +2342,17 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAgentRollingResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAgentRolling(JsonConvert.DeserializeObject<GetCreditControlAgentRollingRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAgentRolling(JsonConvert.DeserializeObject<GetCreditControlAgentRollingRt>(_t.wInputJson), ref _rtnMsg);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAgentRollingResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2273,7 +2365,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2293,16 +2385,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlMarkerDtlResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlMarkerDtl(JsonConvert.DeserializeObject<GetCreditControlMarkerDtlRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlMarkerDtl(JsonConvert.DeserializeObject<GetCreditControlMarkerDtlRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlMarkerDtlResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2315,7 +2409,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2335,16 +2429,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlMarkerSummaryResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlMarkerSummary(JsonConvert.DeserializeObject<GetCreditControlMarkerSummaryRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlMarkerSummary(JsonConvert.DeserializeObject<GetCreditControlMarkerSummaryRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlMarkerSummaryResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2357,7 +2453,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2377,16 +2473,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlMarkerSummaryDtlResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlMarkerSummaryDtl(JsonConvert.DeserializeObject<GetCreditControlMarkerSummaryDtlRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlMarkerSummaryDtl(JsonConvert.DeserializeObject<GetCreditControlMarkerSummaryDtlRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlMarkerSummaryDtlResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2399,7 +2497,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2419,16 +2517,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlMarkerReturnProportionChartResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlMarkerReturnProportionChart(JsonConvert.DeserializeObject<GetCreditControlMarkerReturnProportionChartRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlMarkerReturnProportionChart(JsonConvert.DeserializeObject<GetCreditControlMarkerReturnProportionChartRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlMarkerReturnProportionChartResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2441,7 +2541,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2461,16 +2561,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlMarkerReturnExpireDtlProportionChartResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlMarkerReturnExpireDtlProportionChart(JsonConvert.DeserializeObject<GetCreditControlMarkerReturnExpireDtlProportionChartRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlMarkerReturnExpireDtlProportionChart(JsonConvert.DeserializeObject<GetCreditControlMarkerReturnExpireDtlProportionChartRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlMarkerReturnExpireDtlProportionChartResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2483,7 +2585,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2503,16 +2605,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlMarkerReturnChartResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlMarkerReturnChart(JsonConvert.DeserializeObject<GetCreditControlMarkerReturnChartRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlMarkerReturnChart(JsonConvert.DeserializeObject<GetCreditControlMarkerReturnChartRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlMarkerReturnChartResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2525,7 +2629,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2546,16 +2650,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     List<GetCreditControl_AllIOUTraceResult> _rtnList = null;
                     try {
                         GetCreditControl_AllIOUTraceRt _rt = JsonConvert.DeserializeObject<GetCreditControl_AllIOUTraceRt>(_t.wInputJson);
-                        _rtnList = __info.GetCreditControl_AllIOUTrace(_rt.pAgentCodeIn, _rt.pDnAgentCodeIn, _rt.pShow2ndShareIOU, _rt.pStartDateTime, _rt.pIncludeTraceType, _rt.bSort, _rt.bPageSize, _rt.bPageNum, ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControl_AllIOUTrace(_rt.pAgentCodeIn, _rt.pDnAgentCodeIn, _rt.pShow2ndShareIOU, _rt.pStartDateTime, _rt.pIncludeTraceType, _rt.bSort, _rt.bPageSize, _rt.bPageNum, ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControl_AllIOUTraceResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2568,7 +2674,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2589,16 +2695,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     List<GetCreditControlCustWinLossTranListResult> _rtnList = null;
                     try {
                         GetCreditControlCustWinLossTranListRt _rt = JsonConvert.DeserializeObject<GetCreditControlCustWinLossTranListRt>(_t.wInputJson);
-                        _rtnList = __info.GetCreditControlCustWinLossTranList(_rt.pAgentCodeIn, _rt.pLineGrp, _rt.pStartDate, _rt.pEndDate, _rt.pPlayType, _rt.pChipType, _rt.pIncludeDownLine, _rt.bSort, _rt.bPageSize, _rt.bPageNum, ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlCustWinLossTranList(_rt.pAgentCodeIn, _rt.pLineGrp, _rt.pStartDate, _rt.pEndDate, _rt.pPlayType, _rt.pChipType, _rt.pIncludeDownLine, _rt.bSort, _rt.bPageSize, _rt.bPageNum, ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlCustWinLossTranListResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2611,7 +2719,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2631,16 +2739,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlNotice_ByAgentCodeInResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlNotice_ByAgentCodeIn(JsonConvert.DeserializeObject<GetCreditControlNotice_ByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlNotice_ByAgentCodeIn(JsonConvert.DeserializeObject<GetCreditControlNotice_ByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlNotice_ByAgentCodeInResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2653,7 +2763,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2673,16 +2783,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlTmpCredit_ByAgentCodeInResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlTmpCredit_ByAgentCodeIn(JsonConvert.DeserializeObject<GetCreditControlTmpCredit_ByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlTmpCredit_ByAgentCodeIn(JsonConvert.DeserializeObject<GetCreditControlTmpCredit_ByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlTmpCredit_ByAgentCodeInResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2695,7 +2807,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2715,16 +2827,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlPenaltyProblem_ByAgentCodeInResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlPenaltyProblem_ByAgentCodeIn(JsonConvert.DeserializeObject<GetCreditControlPenaltyProblem_ByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlPenaltyProblem_ByAgentCodeIn(JsonConvert.DeserializeObject<GetCreditControlPenaltyProblem_ByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlPenaltyProblem_ByAgentCodeInResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2737,7 +2851,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2757,16 +2871,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetCreditControlTmpCredit_ByRowIDResult _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlTmpCredit_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlTmpCredit_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlTmpCredit_ByRowIDResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2779,7 +2895,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2799,16 +2915,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetCreditControlNotice_ByRowIDResult _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlNotice_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlNotice_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlNotice_ByRowIDResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2821,7 +2939,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2841,16 +2959,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetCreditControlPenaltyProblem_ByRowIDResult _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlPenaltyProblem_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlPenaltyProblem_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlPenaltyProblem_ByRowIDResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2863,7 +2983,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2883,16 +3003,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlNoticeDataResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlNoticeData(JsonConvert.DeserializeObject<GetCreditControlNoticeDataRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlNoticeData(JsonConvert.DeserializeObject<GetCreditControlNoticeDataRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlNoticeDataResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2905,7 +3027,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2925,16 +3047,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlLabelDisplay_ByAgentCodeInResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlLabelDisplay_ByAgentCodeIn(JsonConvert.DeserializeObject<GetCreditControlLabelDisplay_ByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlLabelDisplay_ByAgentCodeIn(JsonConvert.DeserializeObject<GetCreditControlLabelDisplay_ByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlLabelDisplay_ByAgentCodeInResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2947,7 +3071,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -2967,16 +3091,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlRollingChartResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlRollingChart(JsonConvert.DeserializeObject<GetCreditControlRollingChartRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlRollingChart(JsonConvert.DeserializeObject<GetCreditControlRollingChartRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlRollingChartResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -2989,7 +3115,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -3009,16 +3135,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAppointmentAnalysisResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAppointmentAnalysis(JsonConvert.DeserializeObject<GetCreditControlAppointmentAnalysisRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAppointmentAnalysis(JsonConvert.DeserializeObject<GetCreditControlAppointmentAnalysisRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAppointmentAnalysisResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -3031,7 +3159,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -3051,16 +3179,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlAppointmentAnalysisListResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlAppointmentAnalysisList(JsonConvert.DeserializeObject<GetCreditControlAppointmentAnalysisListRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAppointmentAnalysisList(JsonConvert.DeserializeObject<GetCreditControlAppointmentAnalysisListRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAppointmentAnalysisListResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -3073,7 +3203,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -3093,16 +3223,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlContactChartResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlContactChart(JsonConvert.DeserializeObject<GetCreditControlContactChartRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlContactChart(JsonConvert.DeserializeObject<GetCreditControlContactChartRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlContactChartResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -3115,7 +3247,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -3135,16 +3267,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlContactNoContactLstResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlContactNoContactLst(JsonConvert.DeserializeObject<GetCreditControlContactNoContactLstRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlContactNoContactLst(JsonConvert.DeserializeObject<GetCreditControlContactNoContactLstRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlContactNoContactLstResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -3157,7 +3291,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -3177,16 +3311,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<fnGetCurrListByDateResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCurrListByDate(ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCurrListByDate(ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(fnGetCurrListByDateResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -3199,7 +3335,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -3219,16 +3355,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlMarkerSumResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlMarkerSum(ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlMarkerSum(ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlMarkerSumResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -3241,7 +3379,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -3261,16 +3399,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlMarkerAnalysisResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlMarkerAnalysis(JsonConvert.DeserializeObject<GetCreditControlMarkerAnalysisRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlMarkerAnalysis(JsonConvert.DeserializeObject<GetCreditControlMarkerAnalysisRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlMarkerAnalysisResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -3283,7 +3423,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -3303,16 +3443,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlMarkerAnalysisChartResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlMarkerAnalysisChart(JsonConvert.DeserializeObject<GetCreditControlMarkerAnalysisChartRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlMarkerAnalysisChart(JsonConvert.DeserializeObject<GetCreditControlMarkerAnalysisChartRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlMarkerAnalysisChartResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -3325,7 +3467,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -3345,16 +3487,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControl_MthInterestByCompResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControl_MthInterestByComp(JsonConvert.DeserializeObject<GetCreditControl_MthInterestByCompRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControl_MthInterestByComp(JsonConvert.DeserializeObject<GetCreditControl_MthInterestByCompRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControl_MthInterestByCompResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -3367,7 +3511,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -3387,16 +3531,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControl_AgentSummaryResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControl_AgentSummary(JsonConvert.DeserializeObject<GetCreditControl_AgentSummaryRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControl_AgentSummary(JsonConvert.DeserializeObject<GetCreditControl_AgentSummaryRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControl_AgentSummaryResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -3409,7 +3555,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -3429,16 +3575,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlCapitalResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlCapital(JsonConvert.DeserializeObject<GetCreditControlCapitalRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlCapital(JsonConvert.DeserializeObject<GetCreditControlCapitalRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlCapitalResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -3451,7 +3599,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
@@ -3471,16 +3619,18 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCreditControlMaxCreditMarkerResult> _rtnList = null;
                     try {
-                        _rtnList = __info.GetCreditControlMaxCreditMarker(JsonConvert.DeserializeObject<GetCreditControlMaxCreditMarkerRt>(_t.wInputJson), ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false);
-                        __testresultlist.Add(_testResultDtlModel);
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlMaxCreditMarker(JsonConvert.DeserializeObject<GetCreditControlMaxCreditMarkerRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlMaxCreditMarkerResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true);
-                        __testresultlist.Add(_testResultDtlModel);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
@@ -3493,22 +3643,236 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
                 }
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into util.mUnitTest table for testing.";
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetAgentFollowTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentFollow")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentFollow").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetAgentFollowResult> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentFollow(JsonConvert.DeserializeObject<GetAgentFollowRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentFollowResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetAgentFollowDtl_ByAgentCodeInTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentFollowDtl_ByAgentCodeIn")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentFollowDtl_ByAgentCodeIn").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetAgentFollowDtl_ByAgentCodeInResult> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentFollowDtl_ByAgentCodeIn(JsonConvert.DeserializeObject<GetAgentFollowDtl_ByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentFollowDtl_ByAgentCodeInResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetCreditControlAgentFollowTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetCreditControlAgentFollow")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCreditControlAgentFollow").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetCreditControlAgentFollowResult> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAgentFollow(JsonConvert.DeserializeObject<GetCreditControlAgentFollowRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAgentFollowResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetCreditControlAgentFollowDtl_ByAgentCodeInTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetCreditControlAgentFollowDtl_ByAgentCodeIn")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCreditControlAgentFollowDtl_ByAgentCodeIn").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetCreditControlAgentFollowDtl_ByAgentCodeInResult> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCreditControlAgentFollowDtl_ByAgentCodeIn(JsonConvert.DeserializeObject<GetCreditControlAgentFollowDtl_ByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditControlAgentFollowDtl_ByAgentCodeInResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetTeamMemberList_CreditControlTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetTeamMemberList_CreditControl")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTeamMemberList_CreditControl").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetTeamMemberList_CreditControlResult> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetTeamMemberList_CreditControl(JsonConvert.DeserializeObject<GetTeamMemberList_CreditControlRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTeamMemberList_CreditControlResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
 
 
-
-
         /// <summary>
         /// This function will run after all selected test in this class is finished.
         /// </summary>
-        [NUnit.Framework.OneTimeTearDown]
+        [OneTimeTearDown]
         public void AfterAllTest() {
             //Save result to DB.
-            Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, System.Configuration.ConfigurationManager.ConnectionStrings["RollsMary.Data.Properties.Settings.RollsMaryRptConnectionString"].ConnectionString, __testProcessID);
+            Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount,
+                System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString, __testProcessID);
 
         }
     }

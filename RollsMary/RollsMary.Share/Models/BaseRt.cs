@@ -6,8 +6,10 @@ namespace RollsMary.Share.Models {
     public abstract class BaseRt {
 
         public BaseRt() {
-            if (Global.Variable.bIsTracing)
+            if (Global.Variable.bIsTracing) {
                 bTraceID = Global.Variable.TraceID;
+                bTraceRemark = Global.Variable.TraceRemark;
+            }
 
             bIp = Utils.GetLocalIPAddress();
 
@@ -84,5 +86,8 @@ namespace RollsMary.Share.Models {
         /// </summary>
         [DataMember]
         public string bClientRtDt { get; set; }
+
+        [DataMember]
+        public string bTraceRemark { get; set; }
     }
 }

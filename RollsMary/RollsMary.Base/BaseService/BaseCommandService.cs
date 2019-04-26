@@ -866,6 +866,11 @@ namespace RollsMary.Base.ViewModel {
             Messenger.Default.Send<BtnEnableMessage>(new BtnEnableMessage() { pbutton = "IsEnable" + pCommand.ToString() });
         }
 
+        public void SetCloseCommandEnable(bool isEnable) {
+            _Enable_CloseCommand = isEnable;
+            Messenger.Default.Send<BtnEnableMessage>(new BtnEnableMessage() { pbutton = "IsEnableCloseCommand" });
+        }
+
         public void Set_CommandVisibilty() {
             foreach (CommandLst command in Enum.GetValues(typeof(CommandLst))) {
                 Set_CommandVisibilty(command);

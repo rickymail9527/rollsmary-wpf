@@ -6,7 +6,6 @@ using RollsMary.TeleBet.Service;
 using RollsMary.TeleBet.TelebetService;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows;
 
 namespace RollsMary.TeleBet.ViewModel.Popup {
     public class PopupTelbWalletTranAmountInfoViewModel : ViewModelBase {
@@ -39,7 +38,7 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
 
         public override void Preload() {
             if (ParamIn != null) {
-                if(ParamIn.bType == "wWinLossAmount") {
+                if (ParamIn.bType == "wWinLossAmount") {
                     IsShowAmount = "N";
                     IsShowWinLossAmount = "Y";
                 } else {

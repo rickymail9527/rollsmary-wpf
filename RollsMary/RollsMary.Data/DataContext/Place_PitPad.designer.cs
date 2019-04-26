@@ -795,6 +795,13 @@ namespace RollsMary.Data.DataContext.PitPadContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLineGrp, pRowID, pCurrCode, pPageSize, pPageNum);
 			return ((ISingleResult<GetCustWinLoss_PLACEResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCustWinLossTranForLiveGameMember")]
+		public ISingleResult<GetCustWinLossTranForLiveGameMemberResult> GetCustWinLossTranForLiveGameMember([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustWinLossTranRID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCustWinLossTranRID);
+			return ((ISingleResult<GetCustWinLossTranForLiveGameMemberResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetFloorPlanResult
@@ -3220,7 +3227,7 @@ namespace RollsMary.Data.DataContext.PitPadContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -18338,7 +18345,7 @@ namespace RollsMary.Data.DataContext.PitPadContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -32260,6 +32267,8 @@ namespace RollsMary.Data.DataContext.PitPadContext
 		
 		private System.Nullable<long> _wAdmissionID;
 		
+		private string _wZoneCD;
+		
 		public GetCustWinLoss_PLACEResult()
 		{
 		}
@@ -33860,6 +33869,210 @@ namespace RollsMary.Data.DataContext.PitPadContext
 				if ((this._wAdmissionID != value))
 				{
 					this._wAdmissionID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wZoneCD", DbType="VarChar(10)")]
+		public string wZoneCD
+		{
+			get
+			{
+				return this._wZoneCD;
+			}
+			set
+			{
+				if ((this._wZoneCD != value))
+				{
+					this._wZoneCD = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCustWinLossTranForLiveGameMemberResult
+	{
+		
+		private long _RowID;
+		
+		private string _wZoneCD;
+		
+		private System.Nullable<long> _wAdmissionID;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode_Old;
+		
+		private string _wAgentCode;
+		
+		private string _wAgentCName;
+		
+		private System.Nullable<long> _wCustomerRid;
+		
+		private string _wTelbCustomerID;
+		
+		private string _wCustCName;
+		
+		public GetCustWinLossTranForLiveGameMemberResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wZoneCD", DbType="VarChar(10)")]
+		public string wZoneCD
+		{
+			get
+			{
+				return this._wZoneCD;
+			}
+			set
+			{
+				if ((this._wZoneCD != value))
+				{
+					this._wZoneCD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAdmissionID", DbType="BigInt")]
+		public System.Nullable<long> wAdmissionID
+		{
+			get
+			{
+				return this._wAdmissionID;
+			}
+			set
+			{
+				if ((this._wAdmissionID != value))
+				{
+					this._wAdmissionID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
+		public string wAgentCode_Old
+		{
+			get
+			{
+				return this._wAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wAgentCode_Old != value))
+				{
+					this._wAgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(50)")]
+		public string wAgentCName
+		{
+			get
+			{
+				return this._wAgentCName;
+			}
+			set
+			{
+				if ((this._wAgentCName != value))
+				{
+					this._wAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustomerRid", DbType="BigInt")]
+		public System.Nullable<long> wCustomerRid
+		{
+			get
+			{
+				return this._wCustomerRid;
+			}
+			set
+			{
+				if ((this._wCustomerRid != value))
+				{
+					this._wCustomerRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbCustomerID", DbType="VarChar(30)")]
+		public string wTelbCustomerID
+		{
+			get
+			{
+				return this._wTelbCustomerID;
+			}
+			set
+			{
+				if ((this._wTelbCustomerID != value))
+				{
+					this._wTelbCustomerID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustCName", DbType="NVarChar(30)")]
+		public string wCustCName
+		{
+			get
+			{
+				return this._wCustCName;
+			}
+			set
+			{
+				if ((this._wCustCName != value))
+				{
+					this._wCustCName = value;
 				}
 			}
 		}

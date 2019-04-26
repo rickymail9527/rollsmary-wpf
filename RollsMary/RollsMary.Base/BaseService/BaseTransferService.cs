@@ -15,7 +15,7 @@ namespace RollsMary.Base.ViewModel {
 
     public partial class ViewModelBase : GalaSoft.MvvmLight.ViewModelBase, IDisposable {
         Model.TransferCentreModel __pTCM;
-        public bool Set_Transfer(ref Model.TransferCentreModel pTCM, bool TryRun) {
+        public bool Set_Transfer(ref Model.TransferCentreModel pTCM, bool TryRun, bool pIsPrint = false) {
             BaseRepository __repository = new BaseRepository();
             //string _SMSType = "";
 
@@ -41,10 +41,11 @@ namespace RollsMary.Base.ViewModel {
             SetTransferCentreRp _u = Set_TransferCentre(_rt);
             if (_u.ErrCode == 0) {
                 pTCM.TransferCentreResult = new ObservableCollection<SetTransferCentreResult>(_u.wLst);
+
                 if (TryRun) {
 
                     //Try Run then Popup                    
-                    return CreatePopup(typeof(View.Popup.PopupTransferCentreView), "TRANSFERCENTRE", pTCM);
+                    return CreatePopup(typeof(View.Popup.PopupTransferCentreView), "TRANSFERCENTRE", pTCM, pActionType: pIsPrint ? ActionType.PRINT : ActionType.SAVE);
                 } else {
                     //Real Run then SMS
                     /**/

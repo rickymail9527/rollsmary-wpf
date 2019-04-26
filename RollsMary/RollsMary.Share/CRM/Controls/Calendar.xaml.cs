@@ -64,16 +64,20 @@ namespace RollsMary.Share.CRM.Controls {
         public DateTime SelectedYearMonth => (DateTime)this.GetValue(SelectedYearMonthProperty);
         public static readonly DependencyProperty SelectedYearMonthProperty = DependencyProperty.Register("SelectedYearMonth", typeof(DateTime), typeof(Calendar));
 
-        public DateTime? SelectedDate {
-            get { return (DateTime?)this.GetValue(SelectedDateProperty); }
+        public DateTime SelectedDate {
+            get { return (DateTime)this.GetValue(SelectedDateProperty); }
             set { this.SetValue(SelectedDateProperty, value); }
         }
         public static readonly DependencyProperty SelectedDateProperty = DependencyProperty.Register(
-            "SelectedDate", typeof(DateTime?), typeof(Calendar), new FrameworkPropertyMetadata((sender, e) => {
+            "SelectedDate", typeof(DateTime), typeof(Calendar), new FrameworkPropertyMetadata((sender, e) => {
                 var _calendar = sender as Calendar;
-                var _item = _calendar.Items?.FirstOrDefault(item => item.Date == (DateTime?)e.NewValue);
-                if (_item != null) {
-                    _calendar.SelectedItem = _item;
+                if (!_calendar.IsLoaded && ((DateTime)e.NewValue).Date == DateTime.MinValue.Date) {
+                    _calendar.SelectedDate = (DateTime)e.OldValue;
+                } else {
+                    var _item = _calendar.Items?.FirstOrDefault(item => item.Date == (DateTime)e.NewValue);
+                    if (_item != null) {
+                        _calendar.SelectedItem = _item;
+                    }
                 }
             }));
 
@@ -84,8 +88,8 @@ namespace RollsMary.Share.CRM.Controls {
         public static readonly DependencyProperty SelectedItemProperty = DependencyProperty.Register("SelectedItem", typeof(CalendarItem), typeof(Calendar), new FrameworkPropertyMetadata((sender, e) => {
             var _calendar = sender as Calendar;
             var _newValue = e.NewValue as CalendarItem;
-            if (_calendar?.IsLoaded == true && _newValue != null) {
-                _calendar.SelectedDate = _newValue?.Date;
+            if (_calendar.IsLoaded && _newValue != null) {
+                _calendar.SelectedDate = _newValue.Date;
             }
         }));
 
@@ -101,9 +105,6 @@ namespace RollsMary.Share.CRM.Controls {
                 var _calendar = sender as Calendar;
                 var _oldValue = e.OldValue as ReadOnlyObservableCollection<CalendarItem>;
                 var _newValue = e.NewValue as ReadOnlyObservableCollection<CalendarItem>;
-                if (_calendar != null && _calendar.IsLoaded) {
-                    _calendar.RaiseEvent(new RoutedPropertyChangedEventArgs<ReadOnlyObservableCollection<CalendarItem>>(_oldValue, _newValue, ItemsChangedEvent));
-                }
             }));
 
         public CalendarMode CalendarMode => (CalendarMode)this.GetValue(CalendarModeProperty);
@@ -141,16 +142,12 @@ namespace RollsMary.Share.CRM.Controls {
         }
         public static readonly DependencyProperty CalendarVisibilityProperty = DependencyProperty.Register("CalendarVisibility", typeof(Visibility), typeof(Calendar), new FrameworkPropertyMetadata(Visibility.Visible));
 
-
-        public event RoutedPropertyChangedEventHandler<ReadOnlyObservableCollection<CalendarItem>> ItemsChanged {
-            add { this.AddHandler(ItemsChangedEvent, value); }
-            remove { this.RemoveHandler(ItemsChangedEvent, value); }
-        }
-        public static readonly RoutedEvent ItemsChangedEvent = EventManager.RegisterRoutedEvent("ItemsChanged", RoutingStrategy.Direct, typeof(RoutedPropertyChangedEventHandler<ReadOnlyObservableCollection<CalendarItem>>), typeof(Calendar));
-
-
         static Calendar() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(Calendar), new FrameworkPropertyMetadata(typeof(Calendar)));
+        }
+
+        public Calendar() {
+            this.SetYearMonth(DateTime.Today);
         }
 
         public override void OnApplyTemplate() {
@@ -188,13 +185,6 @@ namespace RollsMary.Share.CRM.Controls {
             if (this.__yearOrMothsListBox != null) {
                 this.__yearOrMothsListBox.ItemContainerStyle = this.CalendarYearMonthStyle;
             }
-
-            this.SetYearMonth(DateTime.Today);
-            this.Loaded += Calendar_Loaded; ;
-        }
-
-        private void Calendar_Loaded(object sender, RoutedEventArgs e) {
-            this.RaiseEvent(new RoutedPropertyChangedEventArgs<ReadOnlyObservableCollection<CalendarItem>>(null, this.Items, ItemsChangedEvent));
         }
 
         private void DaysListBox_SelectionChanged(object sender, SelectionChangedEventArgs e) {
@@ -281,7 +271,8 @@ namespace RollsMary.Share.CRM.Controls {
         }
 
         private void UpdateMonth(DateTime yearMonth) {
-            this.__daysListBox.SelectionChanged -= DaysListBox_SelectionChanged;
+            if (this.__daysListBox != null)
+                this.__daysListBox.SelectionChanged -= DaysListBox_SelectionChanged;
 
             var dateTimes = new DateTime[42];
             var dt = new DateTime(yearMonth.Year, yearMonth.Month, 1);
@@ -304,7 +295,8 @@ namespace RollsMary.Share.CRM.Controls {
             this.SelectedItem = _selectedItem;
             this.SetValue(ItemsProperty, _items);
 
-            this.__daysListBox.SelectionChanged += DaysListBox_SelectionChanged;
+            if (this.__daysListBox != null)
+                this.__daysListBox.SelectionChanged += DaysListBox_SelectionChanged;
         }
 
         #region 內部類

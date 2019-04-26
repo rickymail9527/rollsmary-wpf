@@ -33,6 +33,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="CRM.DataTests">
+      <HintPath>..\CRM.DataTests\bin\Debug\CRM.DataTests.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <EmbedInteropTypes>True</EmbedInteropTypes>
@@ -42,13 +45,11 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>D:\software\Json110r2\Bin\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
-    <Reference Include="RollsMary.Data">
-      <HintPath>..\RollsMary.Data\bin\Debug\RollsMary.Data.dll</HintPath>
-    </Reference>
-    <Reference Include="RollsMary.DataTests">
-      <HintPath>..\RollsMary.DataTests\bin\Debug\RollsMary.DataTests.dll</HintPath>
+    <Reference Include="nunit.framework">
+      <HintPath>..\packages\NUnit.3.7.1\lib\net45\nunit.framework.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -65,6 +66,23 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="DBConfigForAll.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CRM.Data\CRM.Data.csproj">
+      <Project>{3556efa7-8cf2-47cf-a5c1-4a62e91b1f90}</Project>
+      <Name>CRM.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.DataTests\RollsMary.Data.Tests.csproj">
+      <Project>{30e726bc-168b-4bcc-8d7c-daf5adc422a8}</Project>
+      <Name>RollsMary.Data.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Data\RollsMary.Data.csproj">
+      <Project>{a3ad43ae-44fc-4ffd-949c-0dd2b51c7cf5}</Project>
+      <Name>RollsMary.Data</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

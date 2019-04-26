@@ -147,8 +147,7 @@
                     <Border Visibility="{Binding isVisbrdAccountType}">
                         <Border.Background>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                <GradientStop Offset="0" Color="#E51400" />
-                                <GradientStop Offset="0.5" Color="#D61300" />
+                                <GradientStop Offset="0.5" Color="{Binding wAccountTypeColorCode}" />
                             </LinearGradientBrush>
                         </Border.Background>
                         <TextBlock Text="{Binding wAccountType}" />

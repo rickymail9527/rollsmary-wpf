@@ -2,7 +2,7 @@
 using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Report {
-    class GetRptCounterLogRt : BaseListRt {
+    public class GetRptCounterLogRt : BaseListRt {
         [DataMember]
         public string pCounterRid { get; set; }
 

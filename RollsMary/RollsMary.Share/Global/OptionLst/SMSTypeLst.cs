@@ -54,7 +54,9 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_MONTH_END_SETTLE_REWARDS.ToString(), Title = Lang.txtMonthEndSettleRewardsSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_REWARDS.ToString(), Title = Lang.txtMonthEndSettleCanelRewardsSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SETTLE_TRAN_INSTANT.ToString(), Title = Lang.txtInstantSMS });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_TO.ToString(), Title = Lang.txtInstantSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_CANCEL.ToString(), Title = Lang.txtInstantCancelSMS });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_CANCEL_TO.ToString(), Title = Lang.txtInstantCancelSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_BECOMESHAREHOLDER.ToString(), Title = Lang.txtBecomeHolderSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_BONUSGIFT.ToString(), Title = Lang.txtBonusGiftSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_BONUSPOINTS.ToString(), Title = Lang.global_txtBonusPoint });
@@ -94,6 +96,13 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_VIP_BIRTHDAY.ToString(), Title = Lang.SMS_VIP_BIRTHDAY });
 
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_BIRTHDAY_REMINDER_FOLLOW.ToString(), Title = Lang.SMS_BIRTHDAY_REMINDER_FOLLOW });
+
+            //SUNERP SMS
+            _lst.Add(new Option() { Key = SMSTemplateType.MD_TRIP.ToString(), Title = "SUNERP" + Lang.txtMD_TripSMS });
+            _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_CHECKIN.ToString(), Title = "SUNERP" + Lang.txtOpenSMS });
+            _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_CHECKOUT.ToString(), Title = "SUNERP" + Lang.txtOutSMS });
+            _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_TRIP.ToString(), Title = "SUNERP" + Lang.txtSMS_TRIP });
+            _lst.Add(new Option() { Key = SMSTemplateType.TABLEROLL.ToString(), Title = "SUNERP" + Lang.txtRollWinLoss });
         }
 
         public static List<Option> Options {

@@ -9,7 +9,7 @@ namespace RollsMary.DataTests.Infos.Report {
         private List<TestCaseModel> __testCaseList = null;
         private ReportInfo __info = null;
 
-        [TestFixtureSetUp]
+        [OneTimeSetUp]
         public void Setup() {
             UnitTest.Data.Repository.InitRepository("ROLLSMARY");
 

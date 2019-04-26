@@ -10,7 +10,10 @@ namespace RollsMary.Data.RequestModels.VIP {
         public string pAgentCodeIn { get; set; }
 
         [DataMember]
-        public DateTime? pInDate { get; set; }
+        public DateTime? pFromDate { get; set; }
+
+        [DataMember]
+        public DateTime? pToDate { get; set; }
 
         [DataMember]
         public string pStatus { get; set; }

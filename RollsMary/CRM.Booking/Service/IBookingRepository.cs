@@ -335,9 +335,13 @@ namespace CRM.Booking.Service {
 
         GetDeptResponseRoomLstRp GetDeptResponseRoomLst(GetDeptResponseRoomLstRt pRt);
 
+        GetDeptReqRoomSummaryRp GetDeptReqRoomSummary(GetDeptReqRoomSummaryRt pRt);
+
         GetDeptRoomCalendarSummaryRp GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt);
 
         GetEventCalendarSummaryRp GetEventCalendarSummary(GetEventCalendarSummaryRt pRt);
+
+        GetDeptRoomWeekCalendarSummaryRp GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt);
 
         GetRollingAndWinLossForThreeMonthRp GetRollingAndWinLossForThreeMonth(GetRollingAndWinLossForThreeMonthRt pRt);
 
@@ -358,6 +362,8 @@ namespace CRM.Booking.Service {
         GetAgentPortraitForDeptRoomRp GetAgentPortraitForDeptRoom(GetAgentPortraitForDeptRoomRt pRt);
 
         SetSMSDeptResponseRoomRp SetSMSDeptResponseRoom(SetSMSDeptResponseRoomRt pRt);
+
+        GetDeptRoomActionLogByDeptRespRoomRidRp GetDeptRoomActionLogByDeptRespRoomRid(GetDeptRoomActionLogByDeptRespRoomRidRt pRt);
         #endregion
 
         #region Cash Transfer

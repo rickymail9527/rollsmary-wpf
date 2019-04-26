@@ -101,6 +101,8 @@ namespace RollsMary.Store.Service {
         Task<SCMv3TeleBetApprovalFundInCompleteRp> SCMv3TeleBetApprovalFundInCompleteAsync(SCMv3TeleBetApprovalFundInCompleteRt pRt);
 
         Task<SCMv3EasyBetApprovalFundInCompleteRp> SCMv3EasyBetApprovalFundInCompleteAsync(SCMv3EasyBetApprovalFundInCompleteRt pRt);
+
+        Task<SendOpTeleBetMonitoringSMSRp> SendOpTeleBetMonitoringSMSAsync(SendOpTeleBetMonitoringSMSRt pRt);
         #endregion "SUNERP"
     }
 }

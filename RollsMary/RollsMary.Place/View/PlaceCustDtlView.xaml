@@ -455,7 +455,8 @@
                                         Margin="0,0,3,0"
                                         AcceptsReturn="True"
                                         MaxLength="200"
-                                        Text="{Binding Path=CustWinLossData.wAdmissionID, Mode=TwoWay}" IsEnabled="False">
+                                        Text="{Binding Path=CustWinLossData.wAdmissionID, Mode=TwoWay}" 
+                                        IsEnabled="{Binding IsEnableAdmissionID}">
                                     </TextBox>
                                     <Button
                                         Command="{Binding CreateLiveGameAdmissionCommand}"
@@ -464,7 +465,8 @@
                                         Width="100"
                                         Style="{StaticResource ButtonStyle_Global}" 
                                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}" 
-                                        b:AdornerBehaviour.ShowAdorner="{Binding IsBusy2}"/>
+                                        b:AdornerBehaviour.ShowAdorner="{Binding IsBusy2}"
+                                        Visibility="{Binding ShowCreateLiveGameAdmission, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </StackPanel>
                                 <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCustRemark}" />

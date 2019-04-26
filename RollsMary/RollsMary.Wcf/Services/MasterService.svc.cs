@@ -1690,8 +1690,41 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
         #endregion
 
+        public GetRollingCentreSpecialSetLstRp GetRollingCentreSpecialSetLst(GetRollingCentreSpecialSetLstRt pRt) {
+            GetRollingCentreSpecialSetLstRp _rp = new GetRollingCentreSpecialSetLstRp();
+            string _msg = String.Empty;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.getRollingCentreSpecialSet(pRt, ref _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            }
+            catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public SetProcessRollingCentreSpecialSetRp SetProcessRollingCentreSpecialSet(SetProcessRollingCentreSpecialSetRt pRt) {
+            SetProcessRollingCentreSpecialSetRp _rtn = new SetProcessRollingCentreSpecialSetRp();
+            int? _errCode = 0;
+            string _msg = String.Empty;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rtn.wResult = _info.setProcessRollingCentreSpecialSet(pRt, ref _errCode, ref _msg).FirstOrDefault();
+                _rtn.msg = _msg;
+                _rtn.ErrCode = _errCode;
+            }
+            catch (Exception _ex) {
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rtn;
+        }
         #region sunerp UsrSMSTel
         public GetTeamTelByRidRp GetTeamTelByRid(GetTeamTelByRidRt pRt) {
             GetTeamTelByRidRp _rp = new GetTeamTelByRidRp();

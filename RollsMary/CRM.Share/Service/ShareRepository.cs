@@ -954,6 +954,12 @@ namespace CRM.Share.Service {
                 return client.GetPurchaseLotNoForShare(pRt);
             }
         }
+
+        public GetStockSalesRefNoForShareRp GetStockSalesRefNoForShare(GetStockSalesRefNoForShareRt pRt) {
+            using (var client = CreateClient()) {
+                return client.GetStockSalesRefNoForShare(pRt);
+            }
+        }
         #endregion
 
         #region get static AirportList
@@ -1028,6 +1034,18 @@ namespace CRM.Share.Service {
             }
 
             return response;
+        }
+
+        public GetServiceCounterDeptTel_ShareRp GetServiceCounterDeptTel(GetServiceCounterDeptTel_ShareRt pRt) {
+            GetServiceCounterDeptTel_ShareRp _rtn = new GetServiceCounterDeptTel_ShareRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetServiceCounterDeptTel(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
         }
         #endregion
     }

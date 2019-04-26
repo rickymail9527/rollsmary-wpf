@@ -34,5 +34,12 @@ namespace RollsMary.Data.RequestModels.Rolling {
         [DataMember]
         public string pIsEnableSCMv3 { get; set; }
 
+        /// <summary>
+        /// 2019-02-19 OP#25666 Feature [SCM] 因聯盟E城後晨麗只有一隻籌碼(E城碼)玩好E投及電投所以要在道具碼管理中加入(遊戲類)方便分開2個不同的遊戲。
+        /// 傳給阿fung那邊的API（/api/v3/admin/propZoneWallet/fundIn  & /api/V2/Rollex/PreFundInForZone）
+        /// </summary>
+        [DataMember]
+        public string pEPlayType { get; set; }
+
     }
 }

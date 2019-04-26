@@ -1377,6 +1377,9 @@ namespace RollsMary.Marker.MarkerService {
         private string pIsShowBPlay_BField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsSysTranField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLocationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1507,6 +1510,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((object.ReferenceEquals(this.pIsShowBPlay_BField, value) != true)) {
                     this.pIsShowBPlay_BField = value;
                     this.RaisePropertyChanged("pIsShowBPlay_B");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsSysTran {
+            get {
+                return this.pIsSysTranField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pIsSysTranField, value) != true)) {
+                    this.pIsSysTranField = value;
+                    this.RaisePropertyChanged("pIsSysTran");
                 }
             }
         }
@@ -3361,6 +3377,15 @@ namespace RollsMary.Marker.MarkerService {
         private decimal wPercentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wPokerCreditAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wPokerCreditAmtDiffField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wPokerCreditAmtOrgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4188,6 +4213,45 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.wPercentField.Equals(value) != true)) {
                     this.wPercentField = value;
                     this.RaisePropertyChanged("wPercent");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wPokerCreditAmt {
+            get {
+                return this.wPokerCreditAmtField;
+            }
+            set {
+                if ((this.wPokerCreditAmtField.Equals(value) != true)) {
+                    this.wPokerCreditAmtField = value;
+                    this.RaisePropertyChanged("wPokerCreditAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wPokerCreditAmtDiff {
+            get {
+                return this.wPokerCreditAmtDiffField;
+            }
+            set {
+                if ((this.wPokerCreditAmtDiffField.Equals(value) != true)) {
+                    this.wPokerCreditAmtDiffField = value;
+                    this.RaisePropertyChanged("wPokerCreditAmtDiff");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wPokerCreditAmtOrg {
+            get {
+                return this.wPokerCreditAmtOrgField;
+            }
+            set {
+                if ((this.wPokerCreditAmtOrgField.Equals(value) != true)) {
+                    this.wPokerCreditAmtOrgField = value;
+                    this.RaisePropertyChanged("wPokerCreditAmtOrg");
                 }
             }
         }
@@ -9972,6 +10036,9 @@ namespace RollsMary.Marker.MarkerService {
         private string CurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime PitDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal RatioField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -9988,6 +10055,9 @@ namespace RollsMary.Marker.MarkerService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string SysStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> TelebetTranDtlRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TranTypeField;
@@ -10265,6 +10335,19 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime PitDate {
+            get {
+                return this.PitDateField;
+            }
+            set {
+                if ((this.PitDateField.Equals(value) != true)) {
+                    this.PitDateField = value;
+                    this.RaisePropertyChanged("PitDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal Ratio {
             get {
                 return this.RatioField;
@@ -10338,6 +10421,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((object.ReferenceEquals(this.SysStatusField, value) != true)) {
                     this.SysStatusField = value;
                     this.RaisePropertyChanged("SysStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> TelebetTranDtlRID {
+            get {
+                return this.TelebetTranDtlRIDField;
+            }
+            set {
+                if ((this.TelebetTranDtlRIDField.Equals(value) != true)) {
+                    this.TelebetTranDtlRIDField = value;
+                    this.RaisePropertyChanged("TelebetTranDtlRID");
                 }
             }
         }
@@ -28472,6 +28568,9 @@ namespace RollsMary.Marker.MarkerService {
         private string wCageCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCanWithdrawField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wCashChipField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -28539,6 +28638,9 @@ namespace RollsMary.Marker.MarkerService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsInternalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsSysTranField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsTransferField;
@@ -28820,6 +28922,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((object.ReferenceEquals(this.wCageCodeInField, value) != true)) {
                     this.wCageCodeInField = value;
                     this.RaisePropertyChanged("wCageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCanWithdraw {
+            get {
+                return this.wCanWithdrawField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCanWithdrawField, value) != true)) {
+                    this.wCanWithdrawField = value;
+                    this.RaisePropertyChanged("wCanWithdraw");
                 }
             }
         }
@@ -29119,6 +29234,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.wIsInternalField.Equals(value) != true)) {
                     this.wIsInternalField = value;
                     this.RaisePropertyChanged("wIsInternal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsSysTran {
+            get {
+                return this.wIsSysTranField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsSysTranField, value) != true)) {
+                    this.wIsSysTranField = value;
+                    this.RaisePropertyChanged("wIsSysTran");
                 }
             }
         }
@@ -34436,13 +34564,16 @@ namespace RollsMary.Marker.MarkerService {
         private string wBorrowerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wCreditDayField;
+        private System.Nullable<int> wCreditDayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wCurDateTimeField;
+        private System.Nullable<System.DateTime> wCurDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDataTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wDaysPassedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wPendingAmountField;
@@ -34512,7 +34643,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wCreditDay {
+        public System.Nullable<int> wCreditDay {
             get {
                 return this.wCreditDayField;
             }
@@ -34525,7 +34656,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wCurDateTime {
+        public System.Nullable<System.DateTime> wCurDateTime {
             get {
                 return this.wCurDateTimeField;
             }
@@ -34546,6 +34677,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((object.ReferenceEquals(this.wDataTypeField, value) != true)) {
                     this.wDataTypeField = value;
                     this.RaisePropertyChanged("wDataType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wDaysPassed {
+            get {
+                return this.wDaysPassedField;
+            }
+            set {
+                if ((this.wDaysPassedField.Equals(value) != true)) {
+                    this.wDaysPassedField = value;
+                    this.RaisePropertyChanged("wDaysPassed");
                 }
             }
         }

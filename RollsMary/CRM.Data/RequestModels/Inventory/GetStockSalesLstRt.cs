@@ -20,6 +20,8 @@ namespace CRM.Data.RequestModels.Inventory {
         [DataMember]
         public string pSalesStatus { get; set; }
         [DataMember]
+        public string pRecipientAgentCodeIn { get; set; }
+        [DataMember]
         public string pAgentCodeIn { get; set; }
         [DataMember]
         public string pDepartmentCode { get; set; }

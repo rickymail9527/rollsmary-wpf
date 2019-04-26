@@ -679,6 +679,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             GridViewColumn _Col_CurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("CurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
             GridViewColumn _Col_Amount = new GridViewColumn { Header = Lang.global_txtAmount10k, DisplayMemberBinding = new Binding("Amount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
             GridViewColumn _Col_TelbBPlayRatio = new GridViewColumn { Header = Lang.txtBPlayRatio, DisplayMemberBinding = new Binding("TelbBPlayRatio") { StringFormat = ConstantString.STR_PERCENT_FORMAT_SHORT } };
+            GridViewColumn _col_RealAmount = new GridViewColumn { Header = Lang.txtAmountActual, DisplayMemberBinding = new Binding("RealAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
 
             switch (pFunctionCd) {
                 case "BPLAY_DTL":
@@ -695,6 +696,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                     if (pFlowCd == "EasyBetWallet") {
                         _GridView.Columns.Add(_Col_wEasyBetWalletRatioStr);
                     } else if (pFlowCd == "EasyBetWallet_V3") { //2018-11-14 R#52752  SCM V3 
+                        _GridView.Columns.Add(_Col_wEasyBetWalletRatioStr);
+                    } else if (pFlowCd == "SCMv3_EasyBet") {
                         _GridView.Columns.Add(_Col_wEasyBetWalletRatioStr);
                     }
                     break;
@@ -745,16 +748,15 @@ namespace RollsMary.Base.ViewModel.Popup {
                     //原來的"金額(萬)" 要改為 "點數(萬)",加上佔比例 20180509
                     _GridView.Columns.Add(_Col_wEasyBetWalletRatioAmount);
                     _GridView.Columns.Add(_Col_wEasyBetWalletRatio);
-
-
-
                     break;
                 case "SCMV3TELBAPPROVALINFO":
                     _GridView.Columns.Add(_Col_CustCName);
                     _GridView.Columns.Add(_Col_CurrCode);
                     _GridView.Columns.Add(_Col_Amount);
-                    _GridView.Columns.Add(_Col_TelbBPlayRatio);
-
+                    //2019-03-19 電投去掉佔成
+                    //_GridView.Columns.Add(_Col_TelbBPlayRatio);
+                    ////2019-03-19  Mary問題PART8.docx->3.左上角出碼確認想有埋實際金額(包括電投&好E投確認)
+                    _GridView.Columns.Add(_col_RealAmount);
                     break;
             }
 
@@ -824,7 +826,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                         //Set Title
                         //OP#17393  好E投錢包記錄 Dtl界面左邊部分增加一個綜合借貸(未回M)
-                        if ((item.Item2.wFlowCd == "EasyBetWallet" || item.Item2.wFlowCd == "EasyBetWallet_V3") && item.Item2.wFunctionCd == "MARKERDTLV2" && item.Item2.wParamField == "pAgentCodeIn") {
+                        if ((item.Item2.wFlowCd == "EasyBetWallet" || item.Item2.wFlowCd == "EasyBetWallet_V3" || item.Item2.wFlowCd == "SCMv3_EasyBet") && item.Item2.wFunctionCd == "MARKERDTLV2" && item.Item2.wParamField == "pAgentCodeIn") {
                             item.Item2.Title = Share.Utils.GetLangByKey("type" + item.Item2.wFunctionCd + "_Core") + Lang.txtUnReturnM;
                         } else {
                             item.Item2.Title = Share.Utils.GetLangByKey("type" + item.Item2.wFunctionCd + "_Core");
@@ -849,6 +851,11 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                             //Set new btn
                             if (__FlowParam.bActionType == ActionType.INSERT) {
+                                item.Item2.wCanNew = 'N';
+                            }
+
+                            //好E投錢包管理V3，如果已經被聯盟E城好E投出碼確認綁定了，不可以新增
+                            if (item.Item2.wFlowCd == "EasyBetWallet_V3" && __FlowParam.pTelebetTranDtlRowID > 0 && item.Item2.wCanNew == 'Y') {//好E投錢包管理V3，如果已經
                                 item.Item2.wCanNew = 'N';
                             }
                         }

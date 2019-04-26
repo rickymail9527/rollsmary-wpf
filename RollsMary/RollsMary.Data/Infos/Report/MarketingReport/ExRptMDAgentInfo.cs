@@ -453,7 +453,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 //見客接觸歷史
                 _startRow++;
-                _ws.Cells["B" + _startRow].Value = Lang.txtPart6_MeetCustomerHistory;
+                _ws.Cells["B" + _startRow].Value = Lang.txtPart7_MeetCustomerHistory;
                 FormatHeader(_ws, _startRow);
                 _startRow++;
                 _ws.Cells["B" + _startRow].Value = Lang.txtMeetCustomerHistory;
@@ -501,7 +501,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 //推薦詳述
                 _startRow++;
-                _ws.Cells["B" + _startRow].Value = Lang.txtPart7_RecommendDesc;
+                _ws.Cells["B" + _startRow].Value = Lang.txtPart8_RecommendDesc;
                 FormatHeader(_ws, _startRow);
                 _startRow++;
 

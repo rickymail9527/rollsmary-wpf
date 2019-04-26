@@ -1648,6 +1648,10 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     return RollsMary.Share.Resources.Lang.txtAu_Yacht;
                 case "AU_SUN_TRIP":
                     return RollsMary.Share.Resources.Lang.txtAu_Sun_Trip;
+                case "AU_WALLET":
+                    return RollsMary.Share.Resources.Lang.txtAu_Wallet;
+                case "AU_CHECK_POINT":
+                    return RollsMary.Share.Resources.Lang.txtAu_Check_Point;
                 default:
                     return code;
             }
@@ -1868,7 +1872,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             if (_v2rp.msg == "OK" && _v2rp.wRecordCount > 0) {
                 this.GetAgentAccountTypeTranV2List = _v2rp.wLst.ToList();
                 _UcPagerVM.PageSize = 4;
-                _UcPagerVM.RecordCount = _v2rp.wLst.FirstOrDefault().wRecordCount ?? 0;
+                _UcPagerVM.RecordCount = _v2rp.wLst.FirstOrDefault().wRecordCount;
 
                 if (_UcPagerVM.PageNum == 1) {
                     wKeepExpireTxt = Lang.txtExpireTo + _v2rp.wLst.OrderByDescending(l => l.wUpdDt).First().wValidDate.ToString(ConstantString.STR_DATE);

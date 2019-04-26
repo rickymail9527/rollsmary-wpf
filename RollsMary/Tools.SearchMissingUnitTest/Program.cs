@@ -7,7 +7,7 @@ namespace MissingUnitTestCases {
             Console.WriteLine("Getting Data,please wait...");
             getMissingCase.GetMissingUnitTestList();
             //getMissingCase.ExportToExcel();
-            Console.WriteLine("The data has been exported to  Excel.Press Any Key To Exit...");
+            Console.WriteLine("The data has been exported to  Excel/DB.Press Any Key To Exit...");
             Console.ReadKey();
         }
     }

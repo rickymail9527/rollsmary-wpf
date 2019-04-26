@@ -1378,6 +1378,7 @@
   </Function>
   <Function Name="spq.GetSMSPurchase_Reminder" Method="GetSMSPurchase_Reminder">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pSendType" Type="System.Int32" DbType="Int" />
     <Parameter Name="pGuid" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
     <ElementType Name="GetSMSPurchase_ReminderResult">
@@ -1392,6 +1393,8 @@
       <Column Name="wNotifier" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="wTelephone" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
       <Column Name="wStoreWarehouse_TW" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wSendType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wStoreWarehouse_Tel" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

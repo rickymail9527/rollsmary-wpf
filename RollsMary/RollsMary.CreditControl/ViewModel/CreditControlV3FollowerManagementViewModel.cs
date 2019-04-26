@@ -20,6 +20,8 @@ namespace RollsMary.CreditControl.ViewModel {
 
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.CREDITCONTROLV3FOLLOWERMANAGEMENT;
+            ModuleTitle = Lang.typeCREDITCONTROLV3FOLLOWERMANAGEMENT_Core;
+            base.TitleName = Lang.typeCREDITCONTROLV3FOLLOWERMANAGEMENT_Core;
             //this.PropertyChanged += VMPropertyChanged;
             base.Set_ViewModel();
         }
@@ -31,6 +33,7 @@ namespace RollsMary.CreditControl.ViewModel {
                     ShowMessage(DialogType.Warning, Lang.msgNotSetClientURL);
                     return null;
                 }
+                //_winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "CreditControlV3Master");
                 _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "CreditControlV3");
                 _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
                 _winFormsBrowser.MenuHandler = new MenuHandler();

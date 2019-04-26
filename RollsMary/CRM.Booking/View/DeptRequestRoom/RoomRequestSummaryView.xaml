@@ -27,6 +27,9 @@
 
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
 
+            <!--  Converter  -->
+            <Comparison x:Key="LessThan" Operator="LessThan" />
+
             <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
             <BindingProxy x:Key="ExpandProxy" Value="{Binding RelativeSource={RelativeSource AncestorType=local:RoomRequestSummaryView}, Path=IsSummaryListVisible, Mode=TwoWay}" />
 
@@ -54,20 +57,13 @@
 
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
-            <DockPanel.Style>
-                <Style TargetType="{x:Type DockPanel}">
-                    <Style.Triggers>
-                        <MultiDataTrigger>
-                            <MultiDataTrigger.Conditions>
-                                <Condition Binding="{Binding IsBusy}" Value="True" />
-                                <Condition Binding="{Binding ShowBusyCtrl}" Value="True" />
-                                <Condition Binding="{Binding Source={StaticResource ExpandProxy}, Path=Value}" Value="True" />
-                            </MultiDataTrigger.Conditions>
-                            <Setter Property="b:AdornerBehaviour.ShowAdorner" Value="True" />
-                        </MultiDataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </DockPanel.Style>
+            <b:AdornerBehaviour.ShowAdorner>
+                <MultiBinding Converter="{MultiBooleanOperator}">
+                    <Binding Path="IsBusy" />
+                    <Binding Path="ShowBusyCtrl" />
+                    <Binding Source="{StaticResource ExpandProxy}" Path="Value" />
+                </MultiBinding>
+            </b:AdornerBehaviour.ShowAdorner>
             <DockPanel DockPanel.Dock="Top" Height="50" Background="{StaticResource Faded_LightBlue_FFB6C7DA}">
                 <ToggleButton IsChecked="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=TwoWay}" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Style="{StaticResource DropDownToggleButtonStyle}">
                     <Path Style="{StaticResource DropdownPathStyle}" />
@@ -76,7 +72,7 @@
                     x:Name="HotelLst"
                     DockPanel.Dock="Right"
                     Height="35"
-                    Width="150"
+                    Width="130"
                     Margin="5"
                     Background="White"
                     DisplayMember="Title"
@@ -89,7 +85,7 @@
                             <i:Interaction.Behaviors>
                                 <ei:ConditionBehavior>
                                     <ei:ConditionalExpression>
-                                        <ei:ComparisonCondition LeftOperand="{Binding ElementName=HotelLst, Path=IsDropDownOpen}" RightOperand="False"/>
+                                        <ei:ComparisonCondition LeftOperand="{Binding ElementName=HotelLst, Path=IsDropDownOpen}" RightOperand="False" />
                                     </ei:ConditionalExpression>
                                 </ei:ConditionBehavior>
                             </i:Interaction.Behaviors>
@@ -119,7 +115,7 @@
                 <ComboBox
                     DockPanel.Dock="Right"
                     Height="35"
-                    Width="150"
+                    Width="130"
                     Margin="5"
                     Background="White"
                     DisplayMemberPath="Title"
@@ -130,7 +126,7 @@
                     x:Name="RegionLst"
                     DockPanel.Dock="Right"
                     Height="35"
-                    Width="150"
+                    Width="130"
                     Margin="5"
                     Background="White"
                     DisplayMember="Title"
@@ -143,7 +139,7 @@
                             <i:Interaction.Behaviors>
                                 <ei:ConditionBehavior>
                                     <ei:ConditionalExpression>
-                                        <ei:ComparisonCondition LeftOperand="{Binding ElementName=RegionLst, Path=IsDropDownOpen}" RightOperand="False"/>
+                                        <ei:ComparisonCondition LeftOperand="{Binding ElementName=RegionLst, Path=IsDropDownOpen}" RightOperand="False" />
                                     </ei:ConditionalExpression>
                                 </ei:ConditionBehavior>
                             </i:Interaction.Behaviors>
@@ -167,16 +163,7 @@
                     </TextBlock.Text>
                 </TextBlock>
             </DockPanel>
-            <DockPanel MinHeight="500">
-                <DockPanel.Style>
-                    <Style TargetType="{x:Type DockPanel}">
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding Source={StaticResource ExpandProxy}, Path=Value}" Value="{x:False}">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </DockPanel.Style>
+            <DockPanel MinHeight="500" Visibility="{Binding Source={StaticResource ExpandProxy}, Path=Value, Converter={ValueToVisibility}, ConverterParameter='True'}">
                 <sdk:PageNavigator
                     DockPanel.Dock="Bottom"
                     Height="48"
@@ -256,15 +243,11 @@
                                     <ControlTemplate TargetType="{x:Type TreeListViewItem}">
                                         <Grid>
                                             <!--  Row Header Background  -->
-                                            <Rectangle Width="288" HorizontalAlignment="Left" Fill="{StaticResource Faded_LightBlue_FFEFF9FF}" />
+                                            <Rectangle Width="268" HorizontalAlignment="Left" Fill="{StaticResource Faded_LightBlue_FFEFF9FF}" />
                                             <DockPanel>
                                                 <Grid Height="48" DockPanel.Dock="Top">
                                                     <!--  分割線  -->
-                                                    <Rectangle
-                                                        x:Name="BaseLine"
-                                                        Height="1"
-                                                        VerticalAlignment="Bottom"
-                                                        Fill="{StaticResource Faded_Gray_FF8F8F8F}" />
+                                                    <Rectangle x:Name="BaseLine" Height="1" VerticalAlignment="Bottom" Fill="{StaticResource Faded_Gray_FF8F8F8F}" />
                                                     <!--  Selected Display  -->
                                                     <Rectangle
                                                         x:Name="SelectedRect"
@@ -344,7 +327,7 @@
                                             </Trigger>
                                             <Trigger Property="IsSelected" Value="True">
                                                 <Setter Property="BorderBrush" Value="{StaticResource Faded_Blue_FF347BCC}" />
-                                                <Setter Property="Background" Value=" #FFBEE2F8" />
+                                                <Setter Property="Background" Value="#FFBEE2F8" />
                                                 <Setter TargetName="PART_Header" Property="TextBlock.FontWeight" Value="Bold" />
                                                 <Setter TargetName="BaseLine" Property="Fill" Value="{x:Null}" />
                                             </Trigger>
@@ -373,68 +356,73 @@
                                 <DataTemplate />
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Width="240" skin:GridViewHeader.CanResizeColumn="False" DisplayMemberBinding="{Binding Title, Mode=OneWay}" />
-                        <GridViewColumn Width="80" Header="{x:Static lang:Lang.txtRoomAllotmentAmtTitle}">
+                        <GridViewColumn Width="220" skin:GridViewHeader.CanResizeColumn="False" DisplayMemberBinding="{Binding Title, Mode=OneWay}" />
+                        <GridViewColumn Width="60" Header="{x:Static lang:Lang.txtRoomAllotmentTitle}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock
-                                        FontSize="16"
-                                        Foreground="{StaticResource Faded_Black_FF3A3F4B}"
+                                        TextAlignment="Center"
+                                        Text="{Binding AllotmentQty, Mode=OneWay}"
                                         Style="{StaticResource {x:Type TextBlock}}"
-                                        Text="{Binding RoomAllotmentAmt, Mode=OneWay}"
-                                        TextAlignment="Center" />
+                                        FontSize="16"
+                                        Foreground="{StaticResource Faded_Black_FF3A3F4B}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Width="80" Header="{x:Static lang:Lang.txtRoomRequestAmtTitle}">
+                        <GridViewColumn Width="60" Header="{x:Static lang:Lang.txtRoomRequestTitle}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock FontSize="16" Text="{Binding RoomRequestAmt, Mode=OneWay}" TextAlignment="Center">
-                                        <TextBlock.Style>
-                                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
-                                                <Setter Property="Foreground" Value="{StaticResource Faded_Black_FF3A3F4B}" />
-                                                <Setter Property="ComparisonExtension.Result">
-                                                    <Setter.Value>
-                                                        <MultiBinding Converter="{Comparison Operator=LessThan}">
-                                                            <Binding Path="RoomAllotmentAmt" Mode="OneWay" />
-                                                            <Binding Path="RoomRequestAmt" Mode="OneWay" />
-                                                        </MultiBinding>
-                                                    </Setter.Value>
-                                                </Setter>
-                                                <Style.Triggers>
-                                                    <Trigger Property="ComparisonExtension.Result" Value="{x:True}">
-                                                        <Setter Property="Foreground" Value="{StaticResource Faded_Red_FFD74153}" />
-                                                    </Trigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </TextBlock.Style>
+                                    <TextBlock
+                                        TextAlignment="Center"
+                                        Text="{Binding RequestQty, Mode=OneWay}"
+                                        Style="{StaticResource {x:Type TextBlock}}"
+                                        FontSize="16"
+                                        Foreground="{Binding RelativeSource={RelativeSource Self}, Path=(ComparisonExtension.Result), Converter={ValueSelector TrueValue={StaticResource Faded_Red_FFD74153}, FalseValue={StaticResource Faded_Black_FF3A3F4B}}, ConverterParameter='True'}">
+                                        <ComparisonExtension.Result>
+                                            <MultiBinding Converter="{StaticResource LessThan}">
+                                                <Binding Path="AllotmentQty" Mode="OneWay" />
+                                                <Binding Path="RequestQty" Mode="OneWay" />
+                                            </MultiBinding>
+                                        </ComparisonExtension.Result>
                                     </TextBlock>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Width="80" Header="{x:Static lang:Lang.txtRoomCompletedAmtTitle}">
+                        <GridViewColumn Width="60" Header="{x:Static lang:Lang.txtRoomCompletedTitle}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock
-                                        FontSize="16"
-                                        Foreground="{StaticResource Faded_Black_FF3A3F4B}"
+                                        TextAlignment="Center"
+                                        Text="{Binding CompletedQty, Mode=OneWay}"
                                         Style="{StaticResource {x:Type TextBlock}}"
-                                        Text="{Binding RoomCompletedAmt, Mode=OneWay}"
-                                        TextAlignment="Center" />
+                                        FontSize="16"
+                                        Foreground="{StaticResource Faded_Black_FF3A3F4B}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Width="200">
+                        <!--<GridViewColumn Width="60" Header="{x:Static lang:Lang.txtRoomQueueTitle}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        TextAlignment="Center"
+                                        Text="{Binding QueueQty, Mode=OneWay}"
+                                        Style="{StaticResource {x:Type TextBlock}}"
+                                        FontSize="16"
+                                        Foreground="{StaticResource Faded_Black_FF3A3F4B}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>-->
+                        <GridViewColumn Width="180">
                             <GridViewColumn.Header>
-                                <Grid SnapsToDevicePixels="True">
+                                <Grid>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="0.9*" />
                                         <ColumnDefinition Width="16" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{x:Static lang:Lang.txtRoomRemainAmtTitle}" TextAlignment="Right" />
+                                    <TextBlock Grid.Column="0" Text="{x:Static lang:Lang.txtRoomRemainTitle}" TextAlignment="Right" />
                                     <TextBlock Grid.Column="1" Text="|" TextAlignment="Center" />
-                                    <TextBlock Grid.Column="2" Text="{x:Static lang:Lang.txtRoomUnCompletedAmtTitle}" TextAlignment="Left" />
+                                    <TextBlock Grid.Column="2" Text="{x:Static lang:Lang.txtRoomUnCompletedTitle}" TextAlignment="Left" />
                                 </Grid>
                             </GridViewColumn.Header>
                             <GridViewColumn.HeaderContainerStyle>
@@ -446,46 +434,39 @@
                                 <DataTemplate>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="0.9*" />
                                             <ColumnDefinition Width="16" />
                                             <ColumnDefinition Width="*" />
                                         </Grid.ColumnDefinitions>
                                         <TextBlock
-                                            Name="RoomRemainAmt"
+                                            Name="RoomBalanceQty"
                                             Grid.Column="0"
-                                            Text="{Binding RoomRemainAmt, Mode=OneWay}"
-                                            TextAlignment="Right">
-                                            <TextBlock.Style>
-                                                <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
-                                                    <Setter Property="Foreground" Value="{StaticResource Faded_Green_FF5BAA00}" />
-                                                    <Setter Property="ComparisonExtension.Result">
-                                                        <Setter.Value>
-                                                            <MultiBinding Converter="{Comparison Operator=LessThan}">
-                                                                <Binding Path="RoomAllotmentAmt" Mode="OneWay" />
-                                                                <Binding Path="RoomRequestAmt" Mode="OneWay" />
-                                                            </MultiBinding>
-                                                        </Setter.Value>
-                                                    </Setter>
-                                                    <Style.Triggers>
-                                                        <Trigger Property="ComparisonExtension.Result" Value="{x:True}">
-                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Red_FFD74153}" />
-                                                        </Trigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
+                                            TextAlignment="Right"
+                                            Text="{Binding BalanceQty, Mode=OneWay}"
+                                            Style="{StaticResource {x:Type TextBlock}}"
+                                            FontSize="16"
+                                            Foreground="{Binding RelativeSource={RelativeSource Self}, Path=(ComparisonExtension.Result), Converter={ValueSelector TrueValue={StaticResource Faded_Red_FFD74153}, FalseValue={StaticResource Faded_Green_FF5BAA00}}, ConverterParameter='True'}">
+                                            <ComparisonExtension.Result>
+                                                <MultiBinding Converter="{StaticResource LessThan}">
+                                                    <Binding Path="AllotmentQty" Mode="OneWay" />
+                                                    <Binding Path="RequestQty" Mode="OneWay" />
+                                                </MultiBinding>
+                                            </ComparisonExtension.Result>
                                         </TextBlock>
                                         <TextBlock
                                             Grid.Column="1"
-                                            Foreground="{Binding ElementName=RoomRemainAmt, Path=Foreground}"
-                                            Style="{StaticResource {x:Type TextBlock}}"
+                                            TextAlignment="Center"
                                             Text="|"
-                                            TextAlignment="Center" />
+                                            Style="{StaticResource {x:Type TextBlock}}"
+                                            FontSize="16"
+                                            Foreground="{Binding ElementName=RoomBalanceQty, Path=Foreground}" />
                                         <TextBlock
                                             Grid.Column="2"
-                                            Foreground="{Binding ElementName=RoomRemainAmt, Path=Foreground}"
+                                            TextAlignment="Left"
+                                            Text="{Binding UnCompletedQty, Mode=OneWay}"
                                             Style="{StaticResource {x:Type TextBlock}}"
-                                            Text="{Binding RoomUnCompletedAmt, Mode=OneWay}"
-                                            TextAlignment="Left" />
+                                            FontSize="16"
+                                            Foreground="{Binding ElementName=RoomBalanceQty, Path=Foreground}" />
                                     </Grid>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>

@@ -37,6 +37,7 @@ namespace RollsMary.Data.Infos.Report {
             string pMarketLevelType = "";
             string pRtnCur = "";
             string pAgentID = "";
+            string pAccountType = "";
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
@@ -62,17 +63,21 @@ namespace RollsMary.Data.Infos.Report {
             ////
             if (__valCollect["pAgentID"] is string) pAgentID = __valCollect["pAgentID"].ToString();
 
+            if (__valCollect["pAccountType"] is string) pAccountType = __valCollect["pAccountType"].ToString();
+
+            var _accountTypeLst = pAccountType.Split(',').ToList();
+
             string _templatePath = __currDirectory + "ExcelTemplate\\RptBusinessRolling.xlsx";
             ReportInfo _info = new ReportInfo();
 
             //_headerList = _info.GetRptBusinessRollingHeader(pAgentCodeIn, pLocationGrp, pCurrCode, pCompanies,
-            //																						pMthAddition, pYearMth, pVIP, pGolden, pNormal, pHolder,
-            //																						pRollingOperate, pRollingForeign, pMarketLevelType).ToList();
+            //                                                                                      pMthAddition, pYearMth, pVIP, pGolden, pNormal, pHolder,
+            //                                                                                      pRollingOperate, pRollingForeign, pMarketLevelType).ToList();
 
             //if (_headerList.Count != 0) {
             _sumList = _info.GetRptBusinessRollingSum(pAgentCodeIn, pLocationGrp, pCurrCode, pCompanies, pCages,
                                                                                                 pMthAddition, pYearMth, pVIP, pGolden, pNormal, pHolder,
-                                                                                                pRollingOperate, pRollingForeign, pMarketLevelType, pRtnCur).ToList();
+                                                                                                pRollingOperate, pRollingForeign, pMarketLevelType, pRtnCur, pAccountType).ToList();
             //}
 
             Dictionary<string, List<GetRptBusinessRollingSumResult>> _dict = new Dictionary<string, List<GetRptBusinessRollingSumResult>>();
@@ -135,6 +140,10 @@ namespace RollsMary.Data.Infos.Report {
                                   ((pGolden == 1) ? Lang.txtGoldenAcc + "," : "") +
                                   ((pNormal == 1) ? Lang.txtNormalAcc + "," : "") +
                                   ((pHolder == 1) ? Lang.global_txtAgentTypeShare + "," : "");
+
+                foreach (var _code in _accountTypeLst) {
+                    _accountTypeStr += (_accountTypeStr == "" ? "" : ",") + Share.Global.OptionLst.AgentAccountTypeLst.Options_All.Where(m => m.Key == _code).Select(s => s.Title).FirstOrDefault();
+                }
 
                 _filterWS.Cells["A1"].Value = __compGroupName + Lang.typeRBUSINESSRPT_Report;
                 _filterWS.Cells["B2"].Value = _info.GetRptFnLocationGrpCName(pLocationGrp);

@@ -150,7 +150,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 var _Task_AgentRelation = Task.Run(() => _info.GetRptMDAgentRelation(pAgentCodeIn, 'N').ToList());
                 var _Task_Credit = Task.Run(() => _info.GetAgentCreditV2(pAgentCodeIn).ToList());
-                var _Task_ALLMDDtl = Task.Run(() => _info.GetRptMDWinLossMthDtl(pAgentCodeIn, pShowSubLevel, pLocation).ToList());
+                var _Task_ALLMDDtl = Task.Run(() => _info.GetRptMDV4WinLossMthDtl(pAgentCodeIn, pShowSubLevel, pLocation).ToList());
                 //var _Task_MDDtl = Task.Run(() => _info.GetRptMDWinLossMthDtl_ByYear(pAgentCodeIn, pShowSubLevel, pLocation, pYear).ToList());
                 //var _Task_MDDtl2 = Task.Run(() => _info.GetRptMDWinLossMthDtl_ByYear(pAgentCodeIn, pShowSubLevel, pLocation, DateTime.Now.AddYears(-1).Year.ToString()).ToList());
                 //var _Task_CreditPreset = Task.Run(() => _info.GetAgentCreditPreset_AgentCodeIn(pAgentCodeIn).ToList());
@@ -212,7 +212,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 List<GetRptMDAgentRelationResult> LstAgentRelation = _Task_AgentRelation.Result;
                 List<GetAgentCredit_AgentCodeIn_V2Result> LstAgentCredit = _Task_Credit.Result;
-                List<GetRptMDWinLossMthDtlResult> AllLstMDDtl = _Task_ALLMDDtl.Result;
+                List<GetRptMDV4WinLossMthDtlResult> AllLstMDDtl = _Task_ALLMDDtl.Result;
                 //List<GetRptMDWinLossMthDtl_ByYearResult> LstMDDtl = _Task_MDDtl.Result;
                 //List<GetRptMDWinLossMthDtl_ByYearResult> LstMDDtl2 = _Task_MDDtl2.Result;
                 List<GetRptMDV4LabelResult> LstAgentLabel = _Task_MDLabel.Result;
@@ -3316,7 +3316,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
         }
 
-        private void GenSection5_1(string pPrintDate, string pShowSubLevel, string pRegion, ExcelWorksheet _ws, List<GetRptMDWinLossMthDtlResult> AllLstMDDtl) {
+        private void GenSection5_1(string pPrintDate, string pShowSubLevel, string pRegion, ExcelWorksheet _ws, List<GetRptMDV4WinLossMthDtlResult> AllLstMDDtl) {
 
             int CurrRow = 1;
             string _SubTitle = "";

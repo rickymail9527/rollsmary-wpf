@@ -136,5 +136,20 @@
         /// SUNPBX
         /// </summary>
         public const string SUNPBX = "SUNPBX";
+
+        /// <summary>
+        /// SMS_MTHINT 存款回贈
+        /// </summary>
+        public const string SMS_MTHINT = "SMS_MTHINT";
+
+        /// <summary>
+        /// SMS_SUN_MTHINT 存款回贈
+        /// </summary>
+        public const string SMS_SUN_MTHINT = "SMS_SUN_MTHINT";
+
+        /// <summary>
+        /// SUN_POKER
+        /// </summary>
+        public const string SUN_POKER = "SUN_POKER";
     }
 }

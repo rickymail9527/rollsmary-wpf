@@ -1,23 +1,47 @@
-﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcCustomerIDView"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:local="clr-namespace:RollsMary.Base.View"
-        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity">
-    <StackPanel Orientation="Horizontal" >
-        <TextBlock x:Name="txtCustomerCode" Text="{Binding wCustomerText,Mode=TwoWay}" Style="{StaticResource LabelStyle}"/>
-        <TextBox x:Name="tbCustomerCode" MaxLength="30" Text="{Binding wCustomerCode,Mode=TwoWay}" IsReadOnly="{Binding IsReadOnlyCustomer}" Style="{StaticResource TextBoxStyle}">
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.UserControls.UcCustomerIDView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:local="clr-namespace:RollsMary.Base.View">
+    <StackPanel Orientation="Horizontal">
+        <TextBlock
+            x:Name="txtCustomerCode"
+            Style="{StaticResource LabelStyle}"
+            Text="{Binding wCustomerText, Mode=TwoWay}" />
+        <TextBox
+            x:Name="tbCustomerCode"
+            IsReadOnly="{Binding IsReadOnlyCustomer}"
+            MaxLength="30"
+            Style="{StaticResource TextBoxStyle}"
+            Text="{Binding wCustomerCode, Mode=TwoWay}">
             <i:Interaction.Triggers>
                 <i:EventTrigger EventName="LostFocus">
                     <i:InvokeCommandAction Command="{Binding CustomerCode_LostFocusCommand}" />
                 </i:EventTrigger>
             </i:Interaction.Triggers>
             <TextBox.InputBindings>
-                <KeyBinding Key="Enter" Command="{Binding CustomerCode_LostFocusCommand}" CommandParameter="{Binding ElementName=tbCustomerCode, Path=Text}" />
+                <KeyBinding
+                    Key="Enter"
+                    Command="{Binding CustomerCode_LostFocusCommand}"
+                    CommandParameter="{Binding ElementName=tbCustomerCode, Path=Text}" />
             </TextBox.InputBindings>
         </TextBox>
-        <Button x:Name="btnLookupCustomer" Margin="5,0,0,0" Padding="2" Command="{Binding LookupCustomerCommand}" MinWidth="24" VerticalAlignment="Center" HorizontalAlignment="Center">
-            <Image Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" Width="18" />
+        <Button
+            x:Name="btnLookupCustomer"
+            MinWidth="24"
+            Margin="5,0,0,0"
+            Padding="2"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Command="{Binding LookupCustomerCommand}">
+            <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" />
         </Button>
-        <TextBox x:Name="tbCustomerCName" IsReadOnly="True" Text="{Binding wCustomerCName,Mode=TwoWay}" Margin="5,0,0,0" Style="{StaticResource TextBoxStyle}" />
+        <TextBox
+            x:Name="tbCustomerCName"
+            Margin="5,0,0,0"
+            IsReadOnly="True"
+            Style="{StaticResource TextBoxStyle}"
+            Text="{Binding wCustomerCName, Mode=TwoWay}" />
     </StackPanel>
 </local:BaseCore>

@@ -6,6 +6,7 @@ import { JSEncrypt } from "jsencrypt";
 
 import SfPageLock from "../../components/PageLock";
 import { pageLock, showAlert, hideAlert } from "../../actions/AlertServices";
+import strings from "../../constants/lang";
 
 class AuthRoutesContainers extends Component {
   componentDidMount() {
@@ -17,15 +18,15 @@ class AuthRoutesContainers extends Component {
     if (uncrypted) {
       this.setState({ sctoken: JSON.parse(uncrypted) });
 
-      console.log(JSON.parse(uncrypted));
-      console.log("=======================");
+      // console.log(JSON.parse(uncrypted));
+      // console.log("=======================");
 
       switch (JSON.parse(uncrypted).sys_function) {
         case "IVR_PARTIAL":
         case "SETAUTH":
         case "SETTRANSFERCENTRE":
-        case  "SET_AUTH_ACCESS":
-        case  "SET_AGENT_AUTH":
+        case "SET_AUTH_ACCESS":
+        case "SET_AGENT_AUTH":
           this.props.history.push("/AUTH_IVR_OTP" + this.props.location.search);
           break;
         case "QR_EXPENSE":
@@ -65,7 +66,7 @@ class AuthRoutesContainers extends Component {
 
   componentDidUpdate(prevProps, prevState) {
     if (this.props.pagelock === true) {
-      this.props.showAlert("", "發生錯誤，請返回並重新輸入。");
+      this.props.showAlert("", strings.errorOccur);
     }
   }
 
@@ -111,7 +112,7 @@ function mapStateToProps(state) {
 }
 
 function mapDispatchToProps(dispatch) {
-  return {
+  return { 
     pageLock: () => {
       dispatch(pageLock());
     },

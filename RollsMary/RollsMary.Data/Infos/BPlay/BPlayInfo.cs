@@ -128,6 +128,18 @@ namespace RollsMary.Data.Infos.BPlay {
             List<GetBPlayCommResult> _rtnList = null;
             try {
                 using (BPlayDataContext _dc = new BPlayDataContext()) {
+                    var aa = _dc.GetBPlayComm(pRt.pCompNo,
+                        pRt.bCageCodeIn,
+                        pRt.pCapitalType,
+                        pRt.pCustType,
+                        pRt.pAgentRatio,
+                        pRt.pCurDateTime,
+                        pRt.pChipCode,
+                        pRt.pCurrCode,
+                        pRt.pPlayType,
+                        pRt.pAgentCodeIn,
+                        pRt.pIsSecretPlay
+                        );
                     _rtnList = _dc.GetBPlayComm(pRt.pCompNo,
                         pRt.bCageCodeIn,
                         pRt.pCapitalType,
@@ -269,21 +281,38 @@ namespace RollsMary.Data.Infos.BPlay {
                     if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && _rtnLst != null && _rtnLst.Count > 0 && pRt.pBPlayModelExtend != null) {
                         if (pRt.pBPlayModelExtend.pFlowCd == "SCMv3_BPlay") {
                             using (DataContext.SUNERP.BPlaytContext.BPlayDataContext _sunerpDc = new DataContext.SUNERP.BPlaytContext.BPlayDataContext(SUNERPConnectionString)) {
-                                var tranDtl = _sunerpDc.GetTelebetTranDtlByRowID(pRt.pBPlayModelExtend.pTelebetTranDtlRowID).FirstOrDefault();
-                                if (tranDtl != null) {
-                                    SetProcessTelebetTranPlayTypeInfoRt rt = new SetProcessTelebetTranPlayTypeInfoRt();
-                                    rt.pLst = new List<TelebetTranPlayTypeInfo>();
-                                    rt.pLst.Add(new TelebetTranPlayTypeInfo {
-                                        AdmissionID = tranDtl.AdmissionID,
-                                        PlayType = "BPLAY",
-                                        RefNo = _rtnLst.Select(s => s.BPlayRefNo).FirstOrDefault(),
-                                        RecordState = "I"
-                                    });
+                                List<DataContext.SUNERP.BPlaytContext.GetTelebetTranPlayTypeInfoByTelebetTranDtlRIDResult> _playTypeInfoList = _sunerpDc.GetTelebetTranPlayTypeInfoByTelebetTranDtlRID(pRt.pBPlayModelExtend.pTelebetTranDtlRowID).ToList();
+                                if (_playTypeInfoList != null && _playTypeInfoList.Count > 0 && !_playTypeInfoList.Where(s => s.PlayType == "BPLAY" && s.RefNo == (_rtnLst.Select(t => t.BPlayRefNo).FirstOrDefault())).Any()) {//不存在才添加
+                                    DataContext.SUNERP.BPlaytContext.GetTelebetTranPlayTypeInfoByTelebetTranDtlRIDResult _playTypeInfo = _playTypeInfoList.FirstOrDefault();
+                                    if (_playTypeInfo != null) {
+                                        SetProcessTelebetTranPlayTypeInfoRt rt = new SetProcessTelebetTranPlayTypeInfoRt();
+                                        rt.pLst = new List<TelebetTranPlayTypeInfo>();
+                                        rt.pLst.Add(new TelebetTranPlayTypeInfo {
+                                            AdmissionID = _playTypeInfo.AdmissionID,
+                                            PlayType = "BPLAY",
+                                            RefNo = _rtnLst.Select(s => s.BPlayRefNo).FirstOrDefault(),
+                                            RecordState = "I"
+                                        });
 
-                                    XElement pXML = null;
-                                    string _pXMLStr = Transform.ToXML<TelebetTranPlayTypeInfo>(rt.pLst).InnerXml;
-                                    pXML = XElement.Parse(_pXMLStr);
-                                    _sunerpDc.SetProcessTelebetTranPlayTypeInfo(pXML, pRt.bMainCompNo, 0, "", 'N', ref pErrCode, ref pMsg);
+                                        XElement pXML = null;
+                                        string _pXMLStr = Transform.ToXML<TelebetTranPlayTypeInfo>(rt.pLst).InnerXml;
+                                        pXML = XElement.Parse(_pXMLStr);
+                                        _sunerpDc.SetProcessTelebetTranPlayTypeInfo(pXML, pRt.bMainCompNo, 0, "", 'N', ref pErrCode, ref pMsg);
+                                    }
+                                }
+
+                                if (_playTypeInfoList != null && _playTypeInfoList.Count > 0) {
+                                    //2019-03-18 封頂數需要call api:
+                                    try {
+                                        string _SCMEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
+                                        Api.RequestModels.MemberMaxWinLimitRt _rt = new Api.RequestModels.MemberMaxWinLimitRt();
+                                        _rt.admissionId = _playTypeInfoList[0].AdmissionID;
+                                        _rt.maxWinLimit = pRt.pBPlayTranDtl_Lst[0].wCapLimitAmt.Value;
+
+                                        Share.Utils.CallApi(_SCMEndPoint, "/api/v3/common/memberMaxWinLimit", _rt, 5000, Share.Utils.CallApiMethod.PUT);
+                                    } catch (Exception) {
+                                        //如果call api失敗之後不要影響原先的操作
+                                    }
                                 }
                             }
                         }

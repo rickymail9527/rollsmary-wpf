@@ -25,7 +25,7 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
         // Store the test start date time 
         DateTime __dtTestStartTime;
         string __sGUIDForTestBatchNo = null;
-
+        string __testProcessID = null;
 
         [OneTimeSetUp]
         public void Setup() {
@@ -35,9 +35,17 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
             ReportDataContext = new ReportDataContext(crmConnectionString);
             if (__testresultlist == null)
                 __testresultlist = new List<TestResultDtlModel>();
-            if (__sGUIDForTestBatchNo == null)
-                __sGUIDForTestBatchNo = Guid.NewGuid().ToString();
-            __dtTestStartTime = DateTime.Now;
+            //if (__sGUIDForTestBatchNo == null)
+            //    __sGUIDForTestBatchNo = Guid.NewGuid().ToString();
+
+            //if (RollsMary.UnitTest.Global.Func.TestProcessID == "") {
+            //    RollsMary.UnitTest.Global.Func.TestProcessID = Guid.NewGuid().ToString();
+            //    __testProcessID = RollsMary.UnitTest.Global.Func.TestProcessID;
+            //} else {
+            //    __testProcessID = RollsMary.UnitTest.Global.Func.TestProcessID;
+            //}
+            //__dtTestStartTime = DateTime.Now;
+            RollsMary.UnitTest.Global.TestInfo.Init(ref __testProcessID, ref __sGUIDForTestBatchNo, ref __dtTestStartTime, "CRM");
         }        
 
         [Test()]
@@ -112,7 +120,7 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
         public void AfterAllTest()
         {
             //Save result to DB.
-            Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, System.Configuration.ConfigurationManager.ConnectionStrings["CRM.Data.Properties.Settings.RollsMaryRptConnectionString"].ConnectionString);
+            Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString, __testProcessID);
         }
 
         GetRptBookingFerryResult[] GetRptBookingFerry(GetRptBookingFerryRt pRt, ref string pMsg)

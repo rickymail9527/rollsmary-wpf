@@ -169,5 +169,6 @@ namespace RollsMary.Share.Models {
         public string wMDAgentType { get; set; }
         public char wOpenSMSStatus { get; set; }
         public string wGuid { get; set; }
+        public System.Nullable<long> wAdmissionID { get; set; }
     }
 }

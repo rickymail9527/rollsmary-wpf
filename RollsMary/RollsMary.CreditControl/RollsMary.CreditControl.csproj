@@ -688,10 +688,6 @@
       <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
       <Name>Acs.Gz.ServiceModel</Name>
     </ProjectReference>
-    <ProjectReference Include="..\RollsMary.Agent\RollsMary.Agent.csproj">
-      <Project>{f659fc96-5008-4b2c-8f58-d648001b3493}</Project>
-      <Name>RollsMary.Agent</Name>
-    </ProjectReference>
     <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
       <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
       <Name>RollsMary.Base</Name>

@@ -324,6 +324,15 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
             }
         }
 
+        private CreditTabItemViewModel __UcCreditTabItemVM_MarkerT;
+        public CreditTabItemViewModel UcCreditTabItemVM_MarkerT {
+            get {
+                if (__UcCreditTabItemVM_MarkerT == null) {
+                    __UcCreditTabItemVM_MarkerT = new CreditTabItemViewModel();
+                }
+                return __UcCreditTabItemVM_MarkerT;
+            }
+        }
 
         #endregion UC Control
 
@@ -1696,6 +1705,7 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                     CreditControlService.GetAgentFollowRp _FollowRtn = await _Task_Follow;
                     GetAgentFollowDtl_ByAgentCodeInRp _FollowDtlRtn = await _Task_Follow_Dtl;
                     GetCreditControlAgentFollowDtl_ByAgentCodeInRp _CreditControlFollowDtlRtn = await _Task_CreditControl_Follow_Dtl;
+
                     CreditControlAgentFollower = "";
                     if (_CreditControlFollowDtlRtn.msg == "OK" && _CreditControlFollowDtlRtn.wLst != null && _CreditControlFollowDtlRtn.wLst.Count() > 0) {
                         foreach (var item in _CreditControlFollowDtlRtn.wLst) {
@@ -2014,6 +2024,7 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
             //UcCreditTabItemVM_Marker.Load_AgentContactDetail(pAgentCodeIn, CreditTabItemVisType.MarkerC);
             UcCreditTabItemVM_MarkerC.Load_AgentContactDetail(pAgentCodeIn, CreditTabItemVisType.MarkerC);
             UcCreditTabItemVM_MarkerM.Load_AgentContactDetail(pAgentCodeIn, CreditTabItemVisType.MarkerM);
+            UcCreditTabItemVM_MarkerT.Load_AgentContactDetail(pAgentCodeIn, CreditTabItemVisType.MarkerT);
         }
         #endregion
 

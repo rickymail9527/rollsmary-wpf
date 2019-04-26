@@ -95,6 +95,5 @@ namespace RollsMary.UnitTest.Global {
             }
         }
 
-        public static String TestProcessID = "";
     }
 }

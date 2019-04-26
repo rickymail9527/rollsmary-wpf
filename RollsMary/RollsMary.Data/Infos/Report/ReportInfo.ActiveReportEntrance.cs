@@ -120,6 +120,10 @@ namespace RollsMary.Data.Infos {
 
                     _rpt = new Report.OtherReport.RptMDWinLossV4(__valCollect);
                     break;
+                case "RMDWINLOSSRPTV5":
+
+                    _rpt = new Report.OtherReport.RptMDWinLossV5(__valCollect);
+                    break;
 
                 #region NoUse In Report
 

@@ -266,7 +266,7 @@
                                         <GridViewColumn Header="{x:Static lang:Lang.wTelbCreditAvaliable}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding wTelbCreditAvaliable,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource RightAlignStyle}"></TextBlock>
+                                                    <TextBlock Text="{Binding wTelbCreditAvaliable,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding wTelbNotifyAgent,Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='NO_NEED'}" Style="{StaticResource RightAlignStyle}"></TextBlock>
 
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>

@@ -137,13 +137,22 @@ namespace RollsMary.Share.CRM.Controls {
             set { this.SetValue(OptionTypeProperty, value); }
         }
 
-        private Func<Option, bool> __predicate;
-        public Func<Option, bool> Predicate {
+        private Func<Option, string, bool> __predicate;
+        public Func<Option, string, bool> Predicate {
             get { return __predicate; }
             set {
                 __predicate = value;
                 this.SetValue(ItemsProviderProperty, new OptionSuggestionProvider<Option>(this.ItemsSource, value));
             }
+        }
+
+        public static readonly DependencyProperty TextProperty = DependencyProperty.Register(nameof(Text), typeof(string), typeof(AutoCompleteTextBoxFilterItem), new FrameworkPropertyMetadata((sender, e) => {
+            var _item = sender as AutoCompleteTextBoxFilterItem;
+            _item.NotifyPropertyChanged(nameof(Text));
+        }));
+        public string Text {
+            get { return (string)this.GetValue(TextProperty); }
+            set { this.SetValue(TextProperty, value); }
         }
 
         public static readonly DependencyProperty SelectedItemProperty = DependencyProperty.Register(nameof(SelectedItem), typeof(Option), typeof(AutoCompleteTextBoxFilterItem), new FrameworkPropertyMetadata((sender, e) => {
@@ -184,9 +193,9 @@ namespace RollsMary.Share.CRM.Controls {
 
         class OptionSuggestionProvider<T> : ISuggestionProvider {
             private IEnumerable<T> __itemsSource;
-            private Func<T, bool> __predicate;
+            private Func<T, string, bool> __predicate;
 
-            public OptionSuggestionProvider(IEnumerable<T> itemsSource, Func<T, bool> predicate) {
+            public OptionSuggestionProvider(IEnumerable<T> itemsSource, Func<T, string, bool> predicate) {
                 this.__itemsSource = itemsSource;
                 this.__predicate = predicate;
             }
@@ -195,7 +204,7 @@ namespace RollsMary.Share.CRM.Controls {
                 if (string.IsNullOrWhiteSpace(filter))
                     return this.__itemsSource;
                 else
-                    return this.__itemsSource?.Where(item => __predicate?.Invoke(item) == true).ToArray();
+                    return this.__itemsSource?.Where(item => __predicate?.Invoke(item, filter) == true).ToArray();
             }
         }
     }
@@ -242,7 +251,7 @@ namespace RollsMary.Share.CRM.Controls {
 
     public enum OptionType {
         Key,
-        keyID
+        KeyID
     }
     #endregion
 

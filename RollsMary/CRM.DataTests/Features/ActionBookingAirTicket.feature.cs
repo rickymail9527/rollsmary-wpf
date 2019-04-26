@@ -30,6 +30,7 @@ namespace CRM.DataTests.Features
         private List<TestResultDtlModel> __testresultlist = null;
         DateTime __dtTestStartTime;
         string __sGUIDForTestBatchNo = null;
+        string __testProcessID = null;
 
 #line 1 "ActionBookingAirTicket.feature"
 #line hidden
@@ -39,9 +40,18 @@ namespace CRM.DataTests.Features
         {
             if (__testresultlist == null)
                 __testresultlist = new List<TestResultDtlModel>();
-            if (__sGUIDForTestBatchNo == null)
-                __sGUIDForTestBatchNo = Guid.NewGuid().ToString();
-            __dtTestStartTime = DateTime.Now;
+            //if (__sGUIDForTestBatchNo == null)
+            //    __sGUIDForTestBatchNo = Guid.NewGuid().ToString();
+
+            //if (RollsMary.UnitTest.Global.Func.TestProcessID == "") {
+            //    RollsMary.UnitTest.Global.Func.TestProcessID = Guid.NewGuid().ToString();
+            //    __testProcessID = RollsMary.UnitTest.Global.Func.TestProcessID;
+            //} else {
+            //    __testProcessID = RollsMary.UnitTest.Global.Func.TestProcessID;
+            //}
+
+            //__dtTestStartTime = DateTime.Now;
+            RollsMary.UnitTest.Global.TestInfo.Init(ref __testProcessID, ref __sGUIDForTestBatchNo, ref __dtTestStartTime, "CRM");
 
             testRunner = TechTalk.SpecFlow.TestRunnerManager.GetTestRunner();
             TechTalk.SpecFlow.FeatureInfo featureInfo = new TechTalk.SpecFlow.FeatureInfo(new System.Globalization.CultureInfo("en-US"), "ActionBookingAirTicket", null, ProgrammingLanguage.CSharp, ((string[])(null)));
@@ -51,7 +61,7 @@ namespace CRM.DataTests.Features
         [NUnit.Framework.OneTimeTearDownAttribute()]
         public virtual void FeatureTearDown()
         {
-            Func.SaveTestResult(__dtTestStartTime, __testresultlist, NUnit.Framework.TestContext.CurrentContext.Result.PassCount, NUnit.Framework.TestContext.CurrentContext.Result.FailCount, System.Configuration.ConfigurationManager.ConnectionStrings["CRM.Data.Properties.Settings.RollsMaryRptConnectionString"].ConnectionString);
+            Func.SaveTestResult(__dtTestStartTime, __testresultlist, NUnit.Framework.TestContext.CurrentContext.Result.PassCount, NUnit.Framework.TestContext.CurrentContext.Result.FailCount, System.Configuration.ConfigurationManager.ConnectionStrings["CRM.Data.Properties.Settings.RollsMaryRptConnectionString"].ConnectionString, __testProcessID);
 
             testRunner.OnFeatureEnd();
             testRunner = null;

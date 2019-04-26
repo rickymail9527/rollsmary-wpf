@@ -113,11 +113,13 @@ namespace RollsMary.Share.CRM.Skins {
                             });
                         }
                     } else if (e.Delta < 0) {
-                        if (parentScrollViewer.VerticalOffset < parentScrollViewer.ScrollableHeight) {
-                            parentScrollViewer?.RaiseEvent(new MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta) {
-                                RoutedEvent = UIElement.MouseWheelEvent,
-                                Source = sender
-                            });
+                        if (_sv.VerticalOffset == _sv.ScrollableHeight) {
+                            if (parentScrollViewer.VerticalOffset < parentScrollViewer.ScrollableHeight) {
+                                parentScrollViewer?.RaiseEvent(new MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta) {
+                                    RoutedEvent = UIElement.MouseWheelEvent,
+                                    Source = sender
+                                });
+                            }
                         }
                     }
                 }

@@ -581,6 +581,9 @@ namespace RollsMary.Settlement.ViewModel {
                 IsEnableMthSettle = cRp.wLst.Where(c => c.wType == "MTH_INSTANT").Select(s => s.wValue).FirstOrDefault() == "Y" ? true : false;
                 IsEnableHavePoint = false;
                 _isAgentHavePoint = cRp.wLst.Where(c => c.wType == "HAVE_POINT").Select(s => s.wValue).FirstOrDefault() == "Y" ? true : false;
+
+                if (cRp.wLst.Where(c => c.wType == "INST_CARD" && c.wLevel > 0).Count() > 0)
+                    AgentVM.wAgentCodeIn = cRp.wLst.Where(c => c.wType == "INST_CARD" && c.wLevel > 0).FirstOrDefault().wInstantCodeIn;
             }
 
             Is_CardInfo_Busy = false;
@@ -598,6 +601,7 @@ namespace RollsMary.Settlement.ViewModel {
                     VisSeachBtn = Visibility.Collapsed
                 };
             }
+            UcMthEndFxRateVM.IsEnableEdit = false;
             UcMthEndFxRateVM.wYear = YearMonthVM.YearMth.Substring(0, 4);
             UcMthEndFxRateVM.wMonth = YearMonthVM.YearMth.Substring(4, 2);
             UcMthEndFxRateVM.SearchCmd();

@@ -6,6 +6,14 @@
 
 4.Insert and update data:
 
+--UsrSMSGroup
+IF NOT EXISTS(SELECT 1 FROM dbo.mUsrSMSGroup WHERE wSMSType = 'SMS_SCMV3_TELB_WALLET')
+BEGIN
+	INSERT INTO dbo.mUsrSMSGroup(wCompNo, wSMSGrp, wSMSType, wType, wDesc, wSeq)
+	VALUES (0,'SMS_GRP_TELEBET','SMS_SCMV3_TELB_WALLET','AGENT',N'好E投錢包V3',1)
+END
+
+
 --SMS_SCMV3_TELB_WALLET
 IF NOT EXISTS(SELECT 1 FROM mSMSLexL1 WHERE wTemplateType = 'SMS_SCMV3_TELB_WALLET')
 BEGIN
@@ -28,7 +36,6 @@ INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wP
 INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  VALUES ( NULL,'SMS_SCMV3_TELB_WALLET','zh-TW',6,'w2TranTypeTemplate',NULL,'TelbWallet.wTranType == "CS"'
 ,'<wtxtELeague>
 <wtxtEasyBetCR>
-<wLineGrpCompCName>
 <wAgentCode_Display> <wAgentCName>
 <wtxtRatio>: <wAgentCode_Display><wRatioStr>  
 <wtxtReceivableAmt>:<wRealAmount> <wCurrCode>
@@ -42,7 +49,6 @@ INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wP
 <wtxtUpdDt>: <wUpdDt>
 <w2InquiryCall>','<wtxtELeague>
 <wtxtEasyBet>
-<wLineGrpCompCName>
 <wAgentCode_Display> <wAgentCName>
 <wtxtRatio>: <wAgentCode_Display><wRatioStr> 
 <wtxtThisTimeWallet>: <w2TranType> <wAmount> <wtxtPoint> <wCurrCode>

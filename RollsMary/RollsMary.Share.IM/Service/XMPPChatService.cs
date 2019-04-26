@@ -86,6 +86,7 @@ namespace RollsMary.Share.IM.Service {
             get {
                 return __isSessionConflict && __xmppClient?.XmppConnectionState == XmppConnectionState.Disconnected;
             }
+
         }
 
         private XMPPChatService() {
@@ -110,13 +111,14 @@ namespace RollsMary.Share.IM.Service {
         //    throw new NotImplementedException();
         //}
 
+        TaskCompletionSource<bool> loginResult = null;
         /// <summary>
         /// 登录XMPP service
         /// </summary>
         /// <param name="name"></param>
         /// <param name="password"></param>
-        public void Login(string name, string password) {
-
+        public Task<bool> Login(string name, string password) {
+            loginResult = new TaskCompletionSource<bool>();
             Jid jid = XMPPHelper.GetJid(name);
             __currentUser = jid;
             __xmppClient.Password = password;
@@ -133,10 +135,21 @@ namespace RollsMary.Share.IM.Service {
             __xmppClient.OnReadXml += __xmppClient_OnReadXml;
             __xmppClient.OnWriteXml += __xmppClient_OnWriteXml;
             __xmppClient.OnSaslStart += __xmppClient_OnSaslStart;
+            __xmppClient.OnIq += __xmppClient_OnIq;
             __userid = name;
             __xmppClient.Open();
-
+            return loginResult.Task;
             //Console.WriteLine("XMPP hashcode: " + __xmppClient.GetHashCode());
+        }
+
+        private void __xmppClient_OnIq(object sender, IQ iq) {
+            if (iq.FirstChild is agsXMPP.protocol.extensions.ping.Ping) {
+                Console.WriteLine("##responding server ping...");
+                iq.SwitchDirection();
+                iq.Type = IqType.result;
+                agsXMPP.protocol.extensions.ping.Ping ping = iq.Query as agsXMPP.protocol.extensions.ping.Ping;
+                __xmppClient.Send(iq);
+            }
         }
 
         private void __xmppClient_OnStreamError(object sender, agsXMPP.Xml.Dom.Element e) {
@@ -159,6 +172,10 @@ namespace RollsMary.Share.IM.Service {
             Console.WriteLine("RECV: " + xml);
         }
 
+        public void ResetSessionConflict() {
+            __isSessionConflict = false;
+        }
+
 
         public void Logout() {
             __roomInChating.Clear();
@@ -170,6 +187,7 @@ namespace RollsMary.Share.IM.Service {
             __xmppClient.OnReadXml -= __xmppClient_OnReadXml;
             __xmppClient.OnWriteXml -= __xmppClient_OnWriteXml;
             __xmppClient.OnSaslStart -= __xmppClient_OnSaslStart;
+            __xmppClient.OnIq -= __xmppClient_OnIq;
             __xmppClient.Close();
             __instance = null;
 
@@ -399,6 +417,7 @@ namespace RollsMary.Share.IM.Service {
                     xdata.Type = agsXMPP.protocol.x.data.XDataFormType.submit;
                     xdata.AddField(new Field("FORM_TYPE", "roomconfig", FieldType.Hidden)).SetValue("http://jabber.org/protocol/muc#roomconfig");
                     xdata.AddField(new Field("muc#roomconfig_persistentroom", "persistentroom", FieldType.Boolean)).SetValue("1");
+                    //xdata.AddField(new Field("muc#roomconfig_passwordprotectedroom", "Password Required to Enter?", FieldType.Boolean)).SetValue("1");
                     //data.AddField("muc#roomconfig_roomname", "roomname", FieldType.TextSingle).SetValue("TestRoom In 0409");
                     //data.AddField("muc#roomconfig_roomdesc", "roomname", FieldType.TextSingle).SetValue("TestRoom In 0409");
 
@@ -423,8 +442,35 @@ namespace RollsMary.Share.IM.Service {
         }
 
         void IqCB(object sender, IQ iq, object data) {
+            //If the room creation fails because the specified room configuration options violate one or more service policies
+            //(e.g., because the password for a password-protected room is blank),
+            //the service MUST return a <not-acceptable/> error.
+            //If the room owner cancels the initial configuration, the service MUST destroy the room,
+            //making sure to send unavailable presence to the room owner
+            //create room failed, cancel creation
+            if (iq.Error != null && iq.Error.Code == ErrorCode.NotAcceptable) {
+                if (__roomInChating.ContainsKey(__roomJid.ToString())) {
+                    byte v = 0;
+                    __roomInChating.TryRemove(__roomJid.ToString(), out v);
+                    __xmppClient.MessageGrabber.Remove(__roomJid);
+                    __xmppClient.PresenceGrabber.Remove(__roomJid);
+                }
 
+                var mamiq = new IQ() {
+                    Type = IqType.set,
+                    To = __roomJid
+                };
+
+                agsXMPP.protocol.x.data.Data xdata = new agsXMPP.protocol.x.data.Data();
+                xdata.Type = agsXMPP.protocol.x.data.XDataFormType.cancel;
+                mamiq.Query = new agsXMPP.Xml.Dom.Element() { TagName = "query", Namespace = @"http://jabber.org/protocol/muc#owner" };
+                mamiq.Query.AddChild(xdata);
+                mamiq.GenerateId();
+                __xmppClient.IqGrabber.SendIq(mamiq, new IqCB(IqCB2));
+            }
         }
+
+        void IqCB2(object sender, IQ iq, object data) { }
 
         //group chat
         private void MessageCallback(object sender, agsXMPP.protocol.client.Message msg, object data) {
@@ -517,7 +563,7 @@ namespace RollsMary.Share.IM.Service {
 
                 __userid = null;
             }
-
+            loginResult?.TrySetResult(false);
             ////if (OnAuthError != null) {
             ////    OnAuthError("Auth failure");
             ////}
@@ -527,6 +573,7 @@ namespace RollsMary.Share.IM.Service {
         private void __xmppClient_OnLogin(object sender) {
             __isAuth = true;
             __isSessionConflict = false;
+            loginResult?.TrySetResult(true);
         }
 
         IMChatRepository repository = new IMChatRepository();

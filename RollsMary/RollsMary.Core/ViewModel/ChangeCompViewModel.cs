@@ -265,6 +265,7 @@ namespace RollsMary.Core.ViewModel {
                 _CoreSysInfoService.GetTranLogTable();
                 _CoreSysInfoService.GetSysTableType();
                 _CoreSysInfoService.GetRollCombo(pCompNo);
+                _CoreSysInfoService.GetAllRollCombo();
                 _CoreSysInfoService.GetLineGrpUsr();
                 _CoreSysInfoService.GetAddressList();
             }

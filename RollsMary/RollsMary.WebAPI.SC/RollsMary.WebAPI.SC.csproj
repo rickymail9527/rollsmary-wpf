@@ -126,9 +126,11 @@
     <Compile Include="Models\RequestModel\SC_GetAdviceAndReqRt.cs" />
     <Compile Include="Models\RequestModel\SC_GetAdviceTypeRt.cs" />
     <Compile Include="Models\RequestModel\SC_GetCompanyListRt.cs" />
+    <Compile Include="Models\RequestModel\SC_GetCompanyLstV2Rt.cs" />
     <Compile Include="Models\RequestModel\SC_GetComplaintFollowByComplaintRidRt.cs" />
     <Compile Include="Models\RequestModel\SC_GetComplaintRt.cs" />
     <Compile Include="Models\RequestModel\SC_GetComplaintTypeAndChannelRt.cs" />
+    <Compile Include="Models\RequestModel\SC_GetCustomerLstRt.cs" />
     <Compile Include="Models\RequestModel\SC_GetDepartmentRt.cs" />
     <Compile Include="Models\RequestModel\SC_GetLookUpByTypeListRt.cs" />
     <Compile Include="Global.asax.cs">
@@ -220,6 +222,8 @@
     <None Include="DataContext\SUNERPApiSC.dbml.layout">
       <DependentUpon>SUNERPApiSC.dbml</DependentUpon>
     </None>
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Properties\PublishProfiles\RollsMary.WebAPI.SC.pubxml" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

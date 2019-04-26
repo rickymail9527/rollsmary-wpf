@@ -151,6 +151,14 @@ namespace RollsMary.TeleBet.ViewModel {
             }
             set { Set(() => IsTranTypeEnabled, ref _IsTranTypeEnabled, value); }
         }
+
+        bool _IsRatioEnabled = true;
+        public bool IsRatioEnabled {
+            get {
+                return _IsRatioEnabled;
+            }
+            set { Set(() => IsRatioEnabled, ref _IsRatioEnabled, value); }
+        }
         #endregion
 
         #region ICommand
@@ -333,7 +341,21 @@ namespace RollsMary.TeleBet.ViewModel {
                         TelebetWalletTranByRowID = _rp.wLst.FirstOrDefault();
                         TelebetWalletTranByRowID.RecordState = "U";
                         UcAgentCdVM.wAgentCodeIn = TelebetWalletTranByRowID.AgentCodeIn;
-                        IsTranTypeEnabled = IsEditEnabled = TelebetWalletTranByRowID.SysStatus == "C" ? false : true;
+                        IsRatioEnabled = IsTranTypeEnabled = IsEditEnabled = TelebetWalletTranByRowID.SysStatus == "C" ? false : true;
+
+                        //已經被聯盟E城好E投出碼確認綁定了，不可以直接在這裡修改
+                        if (IsFlow && FlowCd != "SCMv3_EasyBet" && TelebetWalletTranByRowID.TelebetTranDtlRID > 0) {
+                            IsRatioEnabled = IsTranTypeEnabled = IsEditEnabled = false;
+                        }
+
+                        if (IsFlow && FlowCd == "SCMv3_EasyBet" && ParamIn.bData is GetTelebetTranFundInRequestResult) {
+                            var _result = ParamIn.bData as GetTelebetTranFundInRequestResult;
+                            IsTranTypeEnabled = false;
+                            if (_result.RecType == "ADDCAPITAL") {//E城出碼加彩時不可以改Ratio
+                                IsRatioEnabled = false;
+                            }
+                        }
+
                         TelebetWalletTranByRowID.SetOrgValue();
 
                     } else {
@@ -358,13 +380,19 @@ namespace RollsMary.TeleBet.ViewModel {
                         TelebetWalletTranByRowID.CrtTimestamp = DateTime.UtcNow.AddHours(8);
                         TelebetWalletTranByRowID.RecordState = "I";
 
-                        if (ParamIn != null && ParamIn.bType == "SCMv3EasyBetApproval") {
+                        if (IsFlow && FlowCd == "SCMv3_EasyBet"&& ParamIn.bData is GetTelebetTranFundInRequestResult) {
                             var _result = ParamIn.bData as GetTelebetTranFundInRequestResult;
-                            UcAgentCdVM.wAgentCodeIn = TelebetWalletTranByRowID.AgentCodeIn = _result.wAgentCodeIn;
+                            UcAgentCdVM.wAgentCodeIn = TelebetWalletTranByRowID.AgentCodeIn = _result.AgentCodeIn;
                             TelebetWalletTranByRowID.Amount = _result.Amount;
                             TelebetWalletTranByRowID.CurrCode = _result.CurrCode;
-                            TelebetWalletTranByRowID.Ratio = _result.Ratio;
+                            if (TelebetWalletTranByRowID.RatioLst.Where(s => s.Key == _result.TelbBPlayRatio.ToString()).Any()) {
+                                TelebetWalletTranByRowID.Ratio = _result.TelbBPlayRatio;//佔成要用電投客人的預設值
+                            }
+                            
                             IsTranTypeEnabled = false;
+                            if(_result.RecType == "ADDCAPITAL") {//E城出碼加彩時不可以改Ratio
+                                IsRatioEnabled = false;
+                            }
 
                         } else {
                             TelebetWalletTranByRowID.CurrCode = CurrCodeLst.Select(s => s.Key).FirstOrDefault();
@@ -385,12 +413,25 @@ namespace RollsMary.TeleBet.ViewModel {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
 
                 }
+
+                //已經被聯盟E城好E投出碼確認綁定了，不可以Save
+                if (IsFlow && FlowCd != "SCMv3_EasyBet" && TelebetWalletTranByRowID.TelebetTranDtlRID > 0) {
+                    Set_CommandEnable(CommandLst.SaveCommand, false);
+                } else {
+                    Set_CommandEnable(CommandLst.SaveCommand, true, false);
+                }
+                ReBinding_Command(CommandLst.SaveCommand);
             } finally {
                 IsBusy = false;
             }
         }
 
         private async void SetProcessTelebetWalletTran() {
+            if (IsFlow && FlowCd == "SCMv3_EasyBet" && ParamIn != null && ParamIn.bData is GetTelebetTranFundInRequestResult && TelebetWalletTranByRowID.RecordState == "I") {
+                GetTelebetTranFundInRequestResult _result = ParamIn.bData as GetTelebetTranFundInRequestResult;
+                TelebetWalletTranByRowID.TelebetTranDtlRID = _result.RowID;
+            }
+
             List<GetTelebetWalletTranByRowIDResult> _lst = new List<GetTelebetWalletTranByRowIDResult>();
             _lst.Add(TelebetWalletTranByRowID);
             SetProcessTelebetWalletTranRt _rt = new SetProcessTelebetWalletTranRt() {
@@ -457,8 +498,7 @@ namespace RollsMary.TeleBet.ViewModel {
                     bActionType = ActionType.EDIT,
                     pAgentCodeIn = __ucAgentCdVM.wAgentCodeIn,
                     pTelebetWalletRowID = TelebetWalletTranByRowID.RowID,
-                    bType = _type,
-                    pTelebetTranDtlRowID = _telebetTranDtlRowID
+                    pTelebetTranDtlRowID = TelebetWalletTranByRowID.TelebetTranDtlRID ?? 0
                 }, false//!(PageActionType == ActionType.INSERT)
                 , _SpNextSeq);
             }
@@ -637,12 +677,13 @@ namespace RollsMary.TeleBet.ViewModel {
                     if (!string.IsNullOrEmpty(__ucAgentCdVM.wAgentCodeIn) && __ucAgentCdVM.wIsEnabled) {
                         Messenger.Default.Send(new TelbWalletTranToFlowModelMessage {
                             pFlowModel = new FlowModel() {
-                                bFlowCd = "EasyBetWallet_V3",//2018-11-14 R#52752  SCM V3 
+                                bFlowCd = FlowCd,//2018-11-14 R#52752  SCM V3 
                                 pTelebetWalletRowID = RowID,
                                 pAgentCodeIn = __ucAgentCdVM.wAgentCodeIn,
                                 bCompNo = LoginInfo.wCompNo,
                                 bCageCodeIn = LoginInfo.wCageCodeIn,
-                                bActionType = ParamIn.bActionType
+                                bActionType = ParamIn.bActionType,
+                                pTelebetTranDtlRowID = IsFlow && FlowCd != "SCMv3_EasyBet" ? (TelebetWalletTranByRowID.TelebetTranDtlRID?? 0):0 //判斷是否已經被聯盟E城好E投出碼確認綁定了，如果綁定了左手邊的新增button不可用
                             }
 
                         });

@@ -132,6 +132,9 @@
                             b:GridViewSort.PropertyName="CrtTimestamp"
                             DisplayMemberBinding="{Binding CrtTimestamp, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
                             Header="{x:Static lang:Lang.wCurDateTime}" />
+                        <GridViewColumn
+                            DisplayMemberBinding="{Binding PitDate, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
+                            Header="{x:Static lang:Lang.txtPlaceDate}" />
                         <GridViewColumn CellTemplate="{StaticResource Template_SUNERP_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
                         <GridViewColumn DisplayMemberBinding="{Binding TranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbAgentWalletTranTypeLst.Options}}" Header="{x:Static lang:Lang.txtServiceType}" />
                         <GridViewColumn DisplayMemberBinding="{Binding ActionType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbAgentWalletActionTypeLst.Options}}" Header="{x:Static lang:Lang.wAction}" />

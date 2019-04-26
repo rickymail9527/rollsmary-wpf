@@ -537,7 +537,7 @@ namespace RollsMary.Data.Infos.CreditControl {
             List<GetChipTranResult> _rtnList = new List<GetChipTranResult>();
             try {
                 using (CreditControlDataContext _dc = new CreditControlDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetChipTran(pRt.pAgentCodeIn, pRt.pAgentCName, pRt.bUserLineGrp, pRt.pLocation, pRt.pLocationGrp, pRt.pCompNo, pRt.pCageCodeIn, pRt.pCurrCode, pRt.pFmDate, pRt.pToDate, pRt.pType, pRt.pTranType, pRt.pStatus, pRt.pDepositor, pRt.pIsInternal, pRt.pIsIncForeignGrp, pRt.pIsShowBPlay_B, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetChipTran(pRt.pAgentCodeIn, pRt.pAgentCName, pRt.bUserLineGrp, pRt.pLocation, pRt.pLocationGrp, pRt.pCompNo, pRt.pCageCodeIn, pRt.pCurrCode, pRt.pFmDate, pRt.pToDate, pRt.pType, pRt.pTranType, pRt.pStatus, pRt.pDepositor, pRt.pIsInternal, pRt.pIsIncForeignGrp, pRt.pIsShowBPlay_B, pRt.bSort, pRt.bPageNum, pRt.bPageSize, pRt.pIsSysTran).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -1463,7 +1463,7 @@ namespace RollsMary.Data.Infos.CreditControl {
             }
         }
 
-        public GetCreditControlAppointment_ByRowIDResult GetCreditControlAppointment_ByRowID(RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+        public GetCreditControlAppointment_ByRowIDResult GetCreditControlAppointment_ByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
             GetCreditControlAppointment_ByRowIDResult _rtn = null;
             try {
                 using (CreditControlDataContext _dc = new CreditControlDataContext(connectionString_rpt)) {

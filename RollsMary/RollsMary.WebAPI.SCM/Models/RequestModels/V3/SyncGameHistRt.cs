@@ -9,6 +9,8 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels.V3 {
     }
 
     public class SyncGameHistDataModel {
+        [JsonProperty(PropertyName = "action")]
+        public string Action { get; set; }
 
         [JsonProperty(PropertyName = "zoneCd")]
         public string ZoneCd { get; set; }
@@ -33,20 +35,8 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels.V3 {
         [JsonProperty(PropertyName = "cashChipAmt")]
         public decimal CashChipAmt { get; set; }
 
-        [JsonProperty(PropertyName = "cashChipBFBalanceAmt")]
-        public decimal CashChipBalBfAmt { get; set; }
-
-        [JsonProperty(PropertyName = "cashChipBalanceAmt")]
-        public decimal CashChipBalAmt { get; set; }
-
         [JsonProperty(PropertyName = "NNChipAmt")]
         public decimal NNChipAmt { get; set; }
-
-        [JsonProperty(PropertyName = "NNChipBFBalanceAmt")]
-        public decimal NNChipBalBfAmt { get; set; }
-
-        [JsonProperty(PropertyName = "NNChipBalanceAmt")]
-        public decimal NNChipBalAmt { get; set; }
 
         [JsonProperty(PropertyName = "switchZoneCount")]
         public int SwitchZoneCount { get; set; }

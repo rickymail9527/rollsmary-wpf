@@ -266,6 +266,11 @@ namespace RollsMary.TeleBet.ViewModel {
         public override void Preload() {
             IsEastBetNewFlow = SysInfo.GetLoginInfoSysParam("IS_EASYBET_V2", "");
             HideColumns = IsEastBetNewFlow == "Y" ? "3" : "";
+
+            string IsEnableSCMv3= SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "");
+            if (IsEnableSCMv3 == "Y") {
+                HideColumns = string.IsNullOrEmpty(HideColumns) ? "1" : ("1," + HideColumns);
+            }
             //if (ParamIn != null && ParamIn.bRt != null) {
             if (ParamIn != null) {
                 switch (ParamIn.bFunctionCd) {
@@ -702,7 +707,7 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            Run_SearchCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
         #endregion
     }

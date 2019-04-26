@@ -111,6 +111,7 @@
                                                     Margin="2,5,2,0"
                                                     HorizontalAlignment="Center"
                                                     VerticalContentAlignment="Center"
+                                                    IsEnabled="{Binding wIsEnableEdit}"
                                                     Text="{Binding wFxRateDivide, Mode=TwoWay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SIXZERO}}" />
                                             </StackPanel>
                                         </DataTemplate>
@@ -140,6 +141,7 @@
                                                     Margin="2,5,2,0"
                                                     HorizontalAlignment="Center"
                                                     VerticalContentAlignment="Center"
+                                                    IsEnabled="{Binding wIsEnableEdit}"
                                                     Text="{Binding wFxRateDivideDaily, Mode=TwoWay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SIXZERO}}" />
                                             </StackPanel>
                                         </DataTemplate>

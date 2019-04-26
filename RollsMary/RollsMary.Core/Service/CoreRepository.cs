@@ -651,18 +651,7 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
-        public async Task<GetCRMLookUpRp> GetCRMLookUp(GetCRMLookUpRt pRt) {
-            GetCRMLookUpRp _rtn = new GetCRMLookUpRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetCRMLookUpAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
+        //服務端已刪除該方法，這裡去掉
         public GetServiceCounterRp GetServiceCounter() {
             GetServiceCounterRp _rtn = new GetServiceCounterRp();
             using (var _client = CreateClient()) {
@@ -811,6 +800,18 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
+        public async Task<GetPitRequestCountRp> GetPitRequestCount(GetPitRequestCountRt pRt) {
+            GetPitRequestCountRp _rtnList = new GetPitRequestCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = await _client.GetPitRequestCountAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
+
         public async Task<GetTelebetTranFundInRequestCountRp> GetTelebetTranFundInRequestCountAsync(GetTelebetTranFundInRequestCountRt pRt) {
             GetTelebetTranFundInRequestCountRp _rtn = new GetTelebetTranFundInRequestCountRp();
             using (var _client = CreateClient()) {
@@ -836,5 +837,45 @@ namespace RollsMary.Core.Service {
 
             return _rtn;
         }
+
+        public async Task<GetALLRollComboRp> GetALLRollCombo() {
+            GetALLRollComboRp _rtn = new GetALLRollComboRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetALLRollComboAsync();
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public GetPokerCompanyLstRp GetPokerCompanyLst() {
+            GetPokerCompanyLstRp _rtn = new GetPokerCompanyLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPokerCompanyLst();
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetPokerTranCentreCountRp> GetPokerTranCentreCountAsync(GetPokerTranCentreCountRt pRt) {
+            GetPokerTranCentreCountRp _rtn = new GetPokerTranCentreCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerTranCentreCountAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
     }
 }

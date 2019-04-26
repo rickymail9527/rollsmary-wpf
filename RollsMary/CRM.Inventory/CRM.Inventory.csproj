@@ -132,8 +132,6 @@
     <Compile Include="ViewModel\StockMovementDtlViewModel.cs" />
     <Compile Include="ViewModel\StockAdjustmentItemDtlViewModel.cs" />
     <Compile Include="ViewModel\StockAdjustmentLotNoDtlViewModel.cs" />
-    <Compile Include="ViewModel\StockSalesLotNoDtlViewModel.cs" />
-    <Compile Include="ViewModel\StockSalesItemDtlViewModel.cs" />
     <Compile Include="ViewModel\StockMovementItemDtlViewModel.cs" />
     <Compile Include="ViewModel\StockMovementLotNoDtlViewModel.cs" />
     <Compile Include="ViewModel\StockSalesDtlViewModel.cs" />
@@ -179,12 +177,6 @@
     </Compile>
     <Compile Include="View\StockAdjustmentLotNoDtlView.xaml.cs">
       <DependentUpon>StockAdjustmentLotNoDtlView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\StockSalesLotNoDtlView.xaml.cs">
-      <DependentUpon>StockSalesLotNoDtlView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\StockSalesItemDtlView.xaml.cs">
-      <DependentUpon>StockSalesItemDtlView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\StockMovementItemDtlView.xaml.cs">
       <DependentUpon>StockMovementItemDtlView.xaml</DependentUpon>
@@ -534,14 +526,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\StockAdjustmentLotNoDtlView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="View\StockSalesLotNoDtlView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="View\StockSalesItemDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -1011,24 +1011,6 @@
       <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetSMSPurchase_Reminder" Method="GetSMSPurchase_Reminder">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pGuid" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
-    <ElementType Name="GetSMSPurchase_ReminderResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
-      <Column Name="wYear" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wMonth" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wServiceCounterName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wServiceCounterTel" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wNotifier" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wTelephone" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
-      <Column Name="wStoreWarehouse_TW" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetSMSDeptRespRoomRemind" Method="GetSMSDeptRespRoomRemind">
     <Parameter Name="pDeptRespRoomRid" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
@@ -1049,6 +1031,27 @@
       <Column Name="wUpdDt" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
       <Column Name="wStaffName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wStaffTel" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSPurchase_Reminder" Method="GetSMSPurchase_Reminder">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pSendType" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pGuid" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetSMSPurchase_ReminderResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wYear" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMonth" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wServiceCounterName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wServiceCounterTel" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wNotifier" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wTelephone" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wStoreWarehouse_TW" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wSendType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wStoreWarehouse_Tel" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

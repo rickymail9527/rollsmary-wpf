@@ -83,6 +83,9 @@ namespace RollsMary.Store.ViewModel {
                             pParentPanel = ParentPanel.NormalPanel,
                             pCheckBox_Text = Lang.txtIsForeignGrp
                         });
+
+
+                        _spvm.UcCompanyVM.IsShowHideCurrCode = true;
                     }
                 }
             }

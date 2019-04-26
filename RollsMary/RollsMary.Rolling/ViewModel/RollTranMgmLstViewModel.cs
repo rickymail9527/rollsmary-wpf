@@ -602,9 +602,9 @@ namespace RollsMary.Rolling.ViewModel {
 
                 wCanEditTableCheckOut = true,
                 wRollingKey = pRecord.wRollingKey ?? 0,
-                wTableCheckOutAmt = pRecord.wTableCheckOutAmt,
-                wTips = pRecord.wTips,
-                wWinLoss = pRecord.wWinLoss,
+                wTableCheckOutAmt = pRecord.wTableCheckOutAmt.Value,
+                wTips = pRecord.wTips.Value,
+                wWinLoss = pRecord.wWinLoss.Value,
 
 
             }, true);

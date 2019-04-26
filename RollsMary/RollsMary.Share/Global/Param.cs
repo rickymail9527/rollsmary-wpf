@@ -119,6 +119,8 @@ namespace RollsMary.Share.Global {
         public static EndpointAddress EMIEndpointAddress { get { return new EndpointAddress(Global.SysInfo.STR_ENDPOINT + "EMIService.svc"); } }
 
         public static EndpointAddress MarketingEndpointAddress { get { return new EndpointAddress(Global.SysInfo.STR_ENDPOINT + "MarketingService.svc"); } }
+
+        public static EndpointAddress PokerEndpointAddress { get { return new EndpointAddress(Global.SysInfo.STR_ENDPOINT + "PokerService.svc"); } }
         public static EndpointAddress VIPEndpointAddress { get { return new EndpointAddress(Global.SysInfo.STR_ENDPOINT + "VIPService.svc"); } }
 
         #region Operate

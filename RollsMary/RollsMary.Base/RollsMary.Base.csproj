@@ -192,6 +192,7 @@
     <Compile Include="Helpers\DatePickerCalendar.cs" />
     <Compile Include="Helpers\DatePickerDateFormat.cs" />
     <Compile Include="Helpers\DropdownButtonHelper.cs" />
+    <Compile Include="Helpers\GetPrintOutFieldTemplate.cs" />
     <Compile Include="Helpers\PwdBoxHelper.cs" />
     <Compile Include="Helpers\ShortSearchPanelDataTemplateSelector.cs" />
     <Compile Include="Helpers\WaterMarkTextHelper.cs" />
@@ -199,10 +200,12 @@
     <Compile Include="Model\CRMBarScheduleLst.cs" />
     <Compile Include="Model\CRMBarScheduleTableLst.cs" />
     <Compile Include="Model\CRMUploadFileModel.cs" />
+    <Compile Include="Model\Extend\SetTransferCentreResult.cs" />
     <Compile Include="Model\Extend\GetAgentLabelResult.cs" />
     <Compile Include="Model\Extend\GetAgentRemarkHisForAgentSummayResult.cs" />
     <Compile Include="Model\Extend\GetIVRActionVerifyRequestDtlResult.cs" />
     <Compile Include="Model\Extend\GetMDAgentList_MDD_V2Result.cs" />
+    <Compile Include="Model\Extend\GetMthEndFxRateResult.cs" />
     <Compile Include="Model\Extend\GetUsrSMSTel_ByAgentCodeInResult.cs" />
     <Compile Include="Model\Extend\SUNCRM_GetAgentType_tagsResult.cs" />
     <Compile Include="Model\Extend\GetFunctionSearchPanelResult.cs" />
@@ -239,6 +242,7 @@
     <Compile Include="Model\Messages\UcMDMonthScheduleStartTimeChangedMessage.cs" />
     <Compile Include="Model\Messages\UpdateTelebetTranFundInRequestCountMessage.cs" />
     <Compile Include="Model\Messages\UpdateTelebetTranListCountMessage.cs" />
+    <Compile Include="Model\Messages\UpdatePitRequestCountMessage.cs" />
     <Compile Include="Model\Messages\WeekSchedulerSelectionChangedMessage.cs" />
     <Compile Include="Model\Messages\WeekSchedulerDblClickSelectedMessage.cs" />
     <Compile Include="Model\Messages\MthSchedulerDblClickSelectedMessage.cs" />
@@ -388,6 +392,7 @@
     <Compile Include="ViewModel\MvvmObserver.cs" />
     <Compile Include="ViewModel\PopupIVRDirectCallViewModel.cs" />
     <Compile Include="ViewModel\Popup\CountDownViewModel.cs" />
+    <Compile Include="ViewModel\Popup\NotifyMessageBoxViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopCustomerRemarkViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAddressViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupCRMUploadFileViewModel.cs" />
@@ -475,7 +480,9 @@
     <Compile Include="ViewModel\UserControls\UcAgentLabelViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAgentCRMListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAgentLabelListViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAmount_DepositTypeViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcComboCheckBoxViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCompanyViewModelV2.cs" />
     <Compile Include="ViewModel\UserControls\UcCRMCreditDescViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcListV2ViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcCRMDataSummaryByPeriodViewModel.cs" />
@@ -535,6 +542,9 @@
     <Compile Include="View\BaseCore.cs" />
     <Compile Include="View\Popup\CountDownView.xaml.cs">
       <DependentUpon>CountDownView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\NotifyMessageBoxView.xaml.cs">
+      <DependentUpon>NotifyMessageBoxView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupAddressView.xaml.cs">
       <DependentUpon>PopupAddressView.xaml</DependentUpon>
@@ -665,6 +675,10 @@
     <Page Include="Skins\Agent\CRMCreditSummaryTemplates.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\NotifyMessageBoxView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Popup\PopupIVRActionVerifyRequestView.xaml">
       <SubType>Designer</SubType>
@@ -824,6 +838,9 @@
     <Compile Include="View\UserControls\CRM\UcDateRangeView.xaml.cs">
       <DependentUpon>UcDateRangeView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\UcPrintLayoutView.xaml.cs">
+      <DependentUpon>UcPrintLayoutView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\Schedule\UcDayScheduleView.xaml.cs">
       <DependentUpon>UcDayScheduleView.xaml</DependentUpon>
     </Compile>
@@ -869,6 +886,9 @@
     <Compile Include="View\UserControls\UcAgentLabelView.xaml.cs">
       <DependentUpon>UcAgentLabelView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\UcAmount_DepositTypeView.xaml.cs">
+      <DependentUpon>UcAmount_DepositTypeView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\UcBusyCtrl.xaml.cs">
       <DependentUpon>UcBusyCtrl.xaml</DependentUpon>
     </Compile>
@@ -877,6 +897,9 @@
     </Compile>
     <Compile Include="View\UserControls\UcComboCheckBoxView.xaml.cs">
       <DependentUpon>UcComboCheckBoxView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCompanyViewV2.xaml.cs">
+      <DependentUpon>UcCompanyViewV2.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcCRMCreditDescView.xaml.cs">
       <DependentUpon>UcCRMCreditDescView.xaml</DependentUpon>
@@ -1327,6 +1350,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\UserControls\UcPrintLayoutView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\UserControls\Schedule\UcDayScheduleView.xaml">
       <SubType>Designer</SubType>
       <Generator>XamlIntelliSenseFileGenerator</Generator>
@@ -1355,7 +1382,15 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\UserControls\UcAmount_DepositTypeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\UserControls\UcComboCheckBoxView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcCompanyViewV2.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1850,6 +1885,9 @@
     <None Include="Service References\BaseService\BaseService231.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\BaseService\BaseService232.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\BaseService\BaseService233.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1928,9 +1966,6 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCustomerList_ByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCustWLSettleInstantRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentExpensesRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1953,9 +1988,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentInfoForRollingUCRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentIOURp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentLabelMDRp.datasource">
@@ -2018,12 +2050,6 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentRemarkHistoryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentRollingFlowRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentRollRankRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentScheduleRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -2073,9 +2099,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentTripListByRollInTimeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentTypeCRMDashRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentType_tagsRp.datasource">
@@ -2249,6 +2272,9 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetNameCardRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetPreviewPrintOutInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetPrintoutAlignLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -2283,6 +2309,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetTransferAllTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetTransferAllTran_PrintRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetUserRp.datasource">

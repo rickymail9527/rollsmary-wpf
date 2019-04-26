@@ -111,7 +111,7 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["K" + _rowNumStr].Value = (item.wTableCheckOutAmt == 0) ? 0 : item.wTableCheckOutAmt / _sBase;
                             _ws.Cells["L" + _rowNumStr].Value = (item.wWinLoss == 0) ? 0 : item.wWinLoss / _sBase;
                             _ws.Cells["M" + _rowNumStr].Value = (item.wTips == 0) ? 0 : item.wTips / _sBase;
-                            _ws.Cells["N" + _rowNumStr].Value = (item.wWinLoss == 0) ? 0 : (item.wWinLoss + (item.wTips == 0 ? 0 : item.wTips)) / _sBase;
+                            _ws.Cells["N" + _rowNumStr].Value = (item.wWinLoss == 0) ? 0 : (item.wWinLoss + (item.wTips == 0 ? 0 : item.wTips) + (item.wWinLoss == 0 ? 0 : item.wWinLoss)) / _sBase;
 
                             _ws.Cells["O" + _rowNumStr].Value = (item.wRolling == 0) ? 0 : item.wRolling / _sBase;
                             _ws.Cells["P" + _rowNumStr].Value = item.wCommRate;

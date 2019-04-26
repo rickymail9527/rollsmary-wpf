@@ -7,5 +7,8 @@ namespace RollsMary.Data.RequestModels.Enquiry {
 
         [DataMember]
         public long? pRefRowID { get; set; }
+
+        [DataMember]
+        public string pSource { get; set; }
     }
 }

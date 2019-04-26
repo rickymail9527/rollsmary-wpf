@@ -1347,13 +1347,10 @@ namespace RollsMary.Agent.ViewModel {
         private List<Option> __agentAccountTypeLst;
         public List<Option> AgentAccountTypeLst {
             //OP#12731 - 代理,玩家及股東級別
-            //20180130 - 將不會上Live因此Comment
-            //get { return __agentAccountTypeLst; }
-            //set {
-            //    Set(() => AgentAccountTypeLst, ref __agentAccountTypeLst, value);
-            //}
-            get {
-                return Share.Global.OptionLst.AgentAccountTypeLst.Options_All.ToList();
+            get { return __agentAccountTypeLst; }
+            set
+            {
+                Set(() => AgentAccountTypeLst, ref __agentAccountTypeLst, value);
             }
         }
 
@@ -1828,8 +1825,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public bool IsEnableAccountType {
-            //OP#12731 - 代理,玩家及股東級別
-            //20180130 - 將不會上Live因此Comment
+            //OP#12731 - 代理,玩家及股東級別            
             //get { return LoginInfo.RoleFunctionList.Any(r => r.wActionType == "ACCTYPE" && r.wFunctionCd == "AGENTDTL"); }
             get { return true; }
         }
@@ -3071,7 +3067,7 @@ namespace RollsMary.Agent.ViewModel {
                     wAgentLevel = __thisLv,
                     wRelateAgentCodeIn = "",
                     wAccountType = "1",
-                    //wAccountType = "G01",
+                    //wAccountType = "N01",
                     wStoreLock = 'N',
                     wStoreNegative = 'N',
                     wStoreNoInt = "N",
@@ -3663,6 +3659,10 @@ namespace RollsMary.Agent.ViewModel {
                                         AgentAuthAccessResult.wAu_Wallet = true;
                                         break;
 
+                                    case "AU_CHECK_POINT":
+                                        AgentAuthAccessResult.wAu_Check_Point = true;
+                                        break;
+
 
                                 }
                             }
@@ -4197,12 +4197,12 @@ namespace RollsMary.Agent.ViewModel {
                         wAccountTypeFm = __wAccountType_Org == null ? string.Empty : __wAccountType_Org,
                         wAccountTypeTo = AgentDtlResult.wAccountType,
                         wUpdBy = base.UpdateUserRid ?? 0,
-                        wUpdDt = DateTime.UtcNow.AddHours(8),
-                        wKeyAmt = 0,
+                        wUpdDt = DateTime.UtcNow.AddHours(8),                        
                         wStatus = '-',
-                        wCheckInCount = 0,
-                        wRollingAmt = 0,
-                        wCapitalAmt = 0,
+                        wNormalCount = 0,
+                        wStarCount = 0,
+                        wKingCount = 0,
+                        wRollingAmt = 0,                        
                         wIsManual = 'Y'
                     };
 
@@ -4494,6 +4494,13 @@ namespace RollsMary.Agent.ViewModel {
                                         wUpdDt = _updDt
                                     });
 
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_CHECK_POINT",
+                                        wValue = AgentAuthAccessResult.wAu_Check_Point ? 'Y' : 'N',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
                                     SetAgentAuthAccessRt _tempRt = new SetAgentAuthAccessRt() { pData = _tempAgentAuthAccessLstResult.ToArray(), bMainCompNo = LoginInfo.wCompMainNo };
                                     SetBaseRp _tempRp = await _repository.SetAgentAuthAccess(_tempRt);
                                     if (_tempRp.msg == "OK") {
@@ -4676,9 +4683,9 @@ namespace RollsMary.Agent.ViewModel {
                             if (CompareIsTelChange(_oldAgent.wTel, _newAgent.wTel)) {
                                 _contentChangeStr += "<wtxtAgentTel> \r\n<wtxtFr> " + _oldAgent.wTel + " <wtxtChangeTo> " + _newAgent.wTel + Environment.NewLine;
                             }
-                            if (CompareIsTelChange(_oldAgent.wTelSMS, _newAgent.wTelSMS)) {
-                                _contentChangeStr += "<wtxtAgentTelSMS> \r\n<wtxtFr> " + _oldAgent.wTelSMS + " <wtxtChangeTo> " + _newAgent.wTelSMS + Environment.NewLine;
-                            }
+                            //if (CompareIsTelChange(_oldAgent.wTelSMS, _newAgent.wTelSMS)) {
+                            //    _contentChangeStr += "<wtxtAgentTelSMS> \r\n<wtxtFr> " + _oldAgent.wTelSMS + " <wtxtChangeTo> " + _newAgent.wTelSMS + Environment.NewLine;
+                            //}
 
 
 
@@ -4825,6 +4832,7 @@ namespace RollsMary.Agent.ViewModel {
                                 _oldExpAuthAction += __orgAgentAuthAccess.wAu_Yacht ? "<wtxtAu_Yacht>、" : "";
                                 _oldExpAuthAction += __orgAgentAuthAccess.wAu_Sun_Trip ? "<wtxtAu_Sun_Trip>、" : "";
                                 _oldExpAuthAction += __orgAgentAuthAccess.wAu_Wallet ? "<wtxtAu_Wallet>、" : "";
+                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Check_Point ? "<txtAu_Check_Point>、" : "";
                                 _oldExpAuthAction += __orgAgentExt.wAuRemark == 'Y' ? ("<wtxtAu_Remark>-" + __orgAgentExt.wAuRemarkValue + "、") : "";
 
                                 _newExpAuthAction += AgentAuthAccessResult.wAu_Room ? "<wtxtAu_Room>、" : "";
@@ -4843,6 +4851,7 @@ namespace RollsMary.Agent.ViewModel {
                                 _newExpAuthAction += AgentAuthAccessResult.wAu_Yacht ? "<wtxtAu_Yacht>、" : "";
                                 _newExpAuthAction += AgentAuthAccessResult.wAu_Sun_Trip ? "<wtxtAu_Sun_Trip>、" : "";
                                 _newExpAuthAction += AgentAuthAccessResult.wAu_Wallet ? "<wtxtAu_Wallet>、" : "";
+                                _newExpAuthAction += AgentAuthAccessResult.wAu_Check_Point ? "<txtAu_Check_Point>、" : "";
                                 _newExpAuthAction += AgentExtResult.wAuRemark == 'Y' ? ("<wtxtAu_Remark>-" + AgentExtResult.wAuRemarkValue + "、") : "";
 
 
@@ -5688,7 +5697,6 @@ namespace RollsMary.Agent.ViewModel {
 
         private void OnAgentType_Agent_SelectionChangedCommand() {
             //OP#12731 - 代理,玩家及股東級別
-            //20180130 - 將不會上Live因此Comment
             //if (AgentAccountTypeLst != null && AgentAccountTypeLst.Count() > 0 && !IsShareAgent) {
             //    LoadAgentAccountTypeLst();
             //}
@@ -5696,7 +5704,6 @@ namespace RollsMary.Agent.ViewModel {
 
         private void LoadAgentAccountTypeLst() {
             //OP#12731 - 代理,玩家及股東級別
-            //20180130 - 將不會上Live因此Comment
             //if (IsShareAgent) {
             //    AgentAccountTypeLst = Share.Global.OptionLst.AgentAccountTypeLst.ShareOptions;
             //} else {

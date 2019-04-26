@@ -76,9 +76,10 @@ namespace RollsMary.BPlay.ViewModel {
                 PageActionType = ActionType.INSERT;
             }
             if (ParamIn != null) {
-                if (!string.IsNullOrEmpty(ParamIn.bRefNo) && ((BPlayModel)ParamIn).bFlowCd == "TelebetB_V2") {
+                if (!string.IsNullOrEmpty(ParamIn.bRefNo) && (((BPlayModel)ParamIn).bFlowCd == "TelebetB_V2" || ((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay")) {
                     PageActionType = ActionType.EDIT;
                 }
+
             }
             RaisePropertyChanged("RollComboSource");
 
@@ -357,15 +358,16 @@ namespace RollsMary.BPlay.ViewModel {
                 if (value.wExchangeStatus == 'Y') {
                     IsEnabled_ExChangeStatus = BPlayStatusType.EXCHANGESTATUS_Off;
                 }
-                if (value.wGameSite != LoginInfo.wCompNo) {
+                IsEnabled_ExchangeBtn = true;
+                if (value.wGameSite != LoginInfo.wCompNo) { // && !(IsFlow && ((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay") //E城出碼電投部分跨館已經需要在開數場館出現，其他場館入來只能看，不能改
                     IsEnabled = BPlayStatusType.VIEW;
                     IsEnabled_ExChangeStatus = BPlayStatusType.VIEW;
                     Set_CommandEnable(CommandLst.SaveCommand, false);
                     Set_CommandEnable(CommandLst.SavePrintCommand, false);
                     IsEnabled_ExchangeBtn = false;
                 }
-
-                if (((BPlayModel)ParamIn).wFmFunctionCd == "TELEBETTRANLST" || value.wTelebetTranDtlRowID != null) {
+                //2019-02-20 如果是電投的B單 不能在B數裡按交易（直接在B數Menu->B數管理） wChipCode == "TB"
+                if (((BPlayModel)ParamIn).wFmFunctionCd == "TELEBETTRANLST" || ((BPlayModel)ParamIn).wFmFunctionCd == "SCMV3TELBTRANLST" || value.wTelebetTranDtlRowID != null || value.wIsTelebetTranV3 == "Y") {
                     IsEnabled_ExchangeBtn = false;
                 }
             }
@@ -378,13 +380,36 @@ namespace RollsMary.BPlay.ViewModel {
             set {
                 Set(() => IsEnabled, ref __IsEnabled, value);
                 UcAgentVM.wIsEnabled = value == BPlayStatusType.NEW;
+                if (IsFlow && FlowCd == "SCMv3_BPlay" && __IsEnabled == BPlayStatusType.NEW) {//如果是E城出碼的確認的B數，DISABLE 凍結柴金額後面的選擇
+                    IsEnabled_MaxIOUHoldAmt = BPlayStatusType.VIEW;
+                    IsEnabled_RollSourceListBox = BPlayStatusType.VIEW;
+                } else {
+                    IsEnabled_MaxIOUHoldAmt = __IsEnabled;
+                    IsEnabled_RollSourceListBox = __IsEnabled;
+                }
+            }
+        }
+
+        private BPlayStatusType __IsEnabled_MaxIOUHoldAmt = BPlayStatusType.VIEW;
+        public BPlayStatusType IsEnabled_MaxIOUHoldAmt {
+            get { return __IsEnabled_MaxIOUHoldAmt; }
+            set {
+                Set(() => IsEnabled_MaxIOUHoldAmt, ref __IsEnabled_MaxIOUHoldAmt, value);
+            }
+        }
+
+        private BPlayStatusType __IsEnabled_RollSourceListBox = BPlayStatusType.VIEW;
+        public BPlayStatusType IsEnabled_RollSourceListBox {
+            get { return __IsEnabled_RollSourceListBox; }
+            set {
+                Set(() => IsEnabled_RollSourceListBox, ref __IsEnabled_RollSourceListBox, value);
             }
         }
 
         private BPlayStatusType __IsEnabled_ExChangeStatus = BPlayStatusType.EXCHANGESTATUS_On;
         public BPlayStatusType IsEnabled_ExChangeStatus { get { return __IsEnabled_ExChangeStatus; } set { Set(() => IsEnabled_ExChangeStatus, ref __IsEnabled_ExChangeStatus, value); } }
 
-        private bool __IsEnabled_ExchangeBtn = true;
+        private bool __IsEnabled_ExchangeBtn = false;
         public bool IsEnabled_ExchangeBtn { get { return __IsEnabled_ExchangeBtn; } set { Set(() => IsEnabled_ExchangeBtn, ref __IsEnabled_ExchangeBtn, value); } }
 
         private bool __VisSecondCurr = false;
@@ -538,6 +563,19 @@ namespace RollsMary.BPlay.ViewModel {
                 }
             }
         }
+
+        public char _wExchangeStatus;
+        public char wExchangeStatus {
+            get { return _wExchangeStatus; }
+            set {
+                if (_afterload_Data) {
+                    Check_ActionCodeProcess("UPDATE", new ModelBase() { bActionType = ActionType.UPDATE }, ViewModelCode.BPLAY_DTL);
+                    value = BPlayTranDtlData.wExchangeStatus ?? 'N';
+                }
+                Set(() => wExchangeStatus, ref _wExchangeStatus, value);
+            }
+        }
+
         #endregion
 
         #region Ratio
@@ -732,7 +770,7 @@ namespace RollsMary.BPlay.ViewModel {
                     break;
                 case "wTableCheckOutAmt":
                     Cal_WinLoss();
-                    if (((BPlayModel)ParamIn).wFmFunctionCd == "TELEBETTRANLST") {
+                    if (((BPlayModel)ParamIn).wFmFunctionCd == "TELEBETTRANLST" || ((BPlayModel)ParamIn).wFmFunctionCd == "SCMV3TELBTRANLST") {
                         BPlayTranDtlData.wStoreLocal = 0;
                     } else {
                         BPlayTranDtlData.wStoreLocal = BPlayTranDtlData.wTableCheckOutAmt ?? 0;
@@ -764,10 +802,25 @@ namespace RollsMary.BPlay.ViewModel {
                     break;
                 case "wCommRate":
                 case "wDrinkRate":
+                case "wRewardCommRate":
                     if (!_afterCommRateInit) {
                         SetCommRateHistory(false);
                     }
                     break;
+            }
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            try {
+                switch (pFunctionCd) {
+                    case ViewModelCode.BPLAY_DTL:
+                        if (pActionType == "UPDATE") {
+                            BPlayTranDtlData.wExchangeStatus = (BPlayTranDtlData.wExchangeStatus == 'Y' ? 'N' : 'Y');
+                        }
+                        break;
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
             }
         }
 
@@ -902,10 +955,11 @@ namespace RollsMary.BPlay.ViewModel {
 
                             RollComboSource = SysInfo.RollCombo.Where(q => q.wCompNo == BPlayTranDtlData.wGameSite && q.wShowType == "B" && (BPlayTranDtlData.wPlayType == q.wPlayType || string.IsNullOrEmpty(q.wPlayType))).ToList();
                             wRollCombo = BPlayTranDtlData.wChipCode + "|" + BPlayTranDtlData.wCustCurrCode;
+                            wExchangeStatus = BPlayTranDtlData.wExchangeStatus ?? 'N';
 
                             wTelebetTranDtlRowID = BPlayTranDtlData.wTelebetTranDtlRowID ?? 0;
                             //電投V2 再存入做B數加彩自動跳
-                            if (((BPlayModel)ParamIn).bFlowCd == "TelebetB_V2") {
+                            if (IsFlow && (((BPlayModel)ParamIn).bFlowCd == "TelebetB_V2" || ((((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay") && (((BPlayModel)ParamIn).wIsAddCapital == "Y")))) {//E城出碼電投部分加彩自動跳
                                 BPlayTranDtlData.wStatusBPlay = "5";
                                 wTelebetTranDtlRowID = ((BPlayModel)ParamIn).wTelebetTranDtlRowID;
                                 BPlayTranDtlData.wCapitalTemp = ((BPlayModel)ParamIn).wAmount;
@@ -1074,6 +1128,10 @@ namespace RollsMary.BPlay.ViewModel {
                 if (RollComboSource.Where(q => q.wCurrCode == ((BPlayModel)ParamIn).wCurrCode).Count() > 0) {
                     wRollCombo = RollComboSource.Where(q => q.wCurrCode == ((BPlayModel)ParamIn).wCurrCode).FirstOrDefault().wRollCombo;
                 }
+            }
+
+            if (IsFlow && FlowCd == "SCMv3_BPlay" && RollComboSource.Count > 0 && RollComboSource.Where(q => (q.wCurrCode == BPlayTranDtlData.wCurrCode || string.IsNullOrEmpty(BPlayTranDtlData.wCurrCode)) && q.wChipCode == ((BPlayModel)ParamIn).wChipCode).Count() > 0) {
+                wRollCombo = RollComboSource.Where(q => (q.wCurrCode == BPlayTranDtlData.wCurrCode || string.IsNullOrEmpty(BPlayTranDtlData.wCurrCode)) && q.wChipCode == ((BPlayModel)ParamIn).wChipCode).FirstOrDefault().wRollCombo;
             }
 
             ////set default
@@ -1334,7 +1392,10 @@ namespace RollsMary.BPlay.ViewModel {
             }
 
             if (BPlayTranDtlData.wTelebetTranDtlRowID != null || wTelebetTranDtlRowID != 0) {
-                if (BPlayTranDtlData.wIsSecretPlay == 'Y') {
+                //2019-03-10 R#56561 Fix 電投玩法的B數出現 Warn “好E投B數單不能偷食”
+                //電投玩法的B數去掉這個Warn
+                bool _isSCMV3BPlay = IsFlow && FlowCd == "SCMv3_BPlay";
+                if (BPlayTranDtlData.wIsSecretPlay == 'Y' && !_isSCMV3BPlay) {
                     ShowMessage(DialogType.Caution, Lang.msgBPlayEasyBetCannotSecretPlay);
                     return false;
                 }
@@ -1390,9 +1451,9 @@ namespace RollsMary.BPlay.ViewModel {
 
             BPlayModelExtend bExt = null;
             if (IsFlow) {
-                if (((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay" && PageActionType == ActionType.INSERT) {
+                if (((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay") { //&& PageActionType == ActionType.INSERT) {   //2019-03-18 後面有判斷，update也要處理
                     bExt = new BPlayModelExtend() {
-                        pTelebetTranDtlRowID = wTelebetTranDtlRowID,
+                        pTelebetTranDtlRowID = ((BPlayModel)ParamIn).wTelebetTranDtlRowID,
                         pFlowCd = "SCMv3_BPlay"
                     };
                 }
@@ -1564,7 +1625,9 @@ namespace RollsMary.BPlay.ViewModel {
                         //2017-02-03 偷食拎月結佣金 
                         BPlayTranDtlData.wCommRate = _u.wLst.FirstOrDefault().wCommRate;
                         BPlayTranDtlData.wDrinkRate = _u.wLst.FirstOrDefault().wConsumeRate;
+                        BPlayTranDtlData.wRewardCommRate = _u.wLst.FirstOrDefault().wRewardCommRate;
                     } else {
+
                         //偷食...食津變佣金
                         if (BPlayTranDtlData.wIsSecretPlay == 'Y') {
                             BPlayTranDtlData.wCommRate = _u.wLst.FirstOrDefault().wCommRate + _u.wLst.FirstOrDefault().wConsumeRate;
@@ -1573,6 +1636,7 @@ namespace RollsMary.BPlay.ViewModel {
                             BPlayTranDtlData.wCommRate = _u.wLst.FirstOrDefault().wCommRate;
                             BPlayTranDtlData.wDrinkRate = _u.wLst.FirstOrDefault().wConsumeRate;
                         }
+                        BPlayTranDtlData.wRewardCommRate = _u.wLst.FirstOrDefault().wRewardCommRate;
                     }
 
 
@@ -1584,6 +1648,7 @@ namespace RollsMary.BPlay.ViewModel {
                 } else {
                     BPlayTranDtlData.wCommRate = 0;
                     BPlayTranDtlData.wDrinkRate = 0;
+                    BPlayTranDtlData.wRewardCommRate = 0;
 
                     BPlayTranDtlData.wForeignType = 'N';
                     BPlayTranDtlData.wForeignCommRate = 0;
@@ -1834,7 +1899,9 @@ namespace RollsMary.BPlay.ViewModel {
                 if (CommRateHistory == null || string.IsNullOrEmpty(pRefNo))
                     return;
 
-                if (CommRateHistory.wCommRateFrom == CommRateHistory.wCommRateTo && CommRateHistory.wDrinkRateFrom == CommRateHistory.wDrinkRateTo)
+                if (CommRateHistory.wCommRateFrom == CommRateHistory.wCommRateTo
+                    && CommRateHistory.wDrinkRateFrom == CommRateHistory.wDrinkRateTo
+                    && CommRateHistory.wRewardCommRateFrom == CommRateHistory.wRewardCommRateTo)
                     return;
 
                 CommRateHistory.RowID = 0;
@@ -1863,9 +1930,12 @@ namespace RollsMary.BPlay.ViewModel {
                 CommRateHistory.wCommRateTo = BPlayTranDtlData.wCommRate;
                 CommRateHistory.wDrinkRateFrom = BPlayTranDtlData.wDrinkRate;
                 CommRateHistory.wDrinkRateTo = BPlayTranDtlData.wDrinkRate;
+                CommRateHistory.wRewardCommRateFrom = BPlayTranDtlData.wRewardCommRate;
+                CommRateHistory.wRewardCommRateTo = BPlayTranDtlData.wRewardCommRate;
             } else {
                 CommRateHistory.wCommRateTo = BPlayTranDtlData.wCommRate;
                 CommRateHistory.wDrinkRateTo = BPlayTranDtlData.wDrinkRate;
+                CommRateHistory.wRewardCommRateTo = BPlayTranDtlData.wRewardCommRate;
             }
         }
 
@@ -2094,6 +2164,7 @@ namespace RollsMary.BPlay.ViewModel {
                 ,"wCommRate"
                 ,"wDrinkRate"
                 ,"BtnRatio_Add"
+                ,"wRewardCommRate"
 
                 //水錢
                 ,"InOut_Del"
@@ -2174,6 +2245,7 @@ namespace RollsMary.BPlay.ViewModel {
                 ,"wCommRate"
                 ,"wDrinkRate"
                 ,"BtnRatio_Add"
+                ,"wRewardCommRate"
 
                 //水錢
                 ,"InOut_Del"
@@ -2450,6 +2522,7 @@ namespace RollsMary.BPlay.ViewModel {
                 ,"wCommRate"
                 ,"wDrinkRate"
                 ,"BtnRatio_Add"
+                ,"wRewardCommRate"
 
                 //水錢
                 ,"InOut_Del"
@@ -2535,6 +2608,7 @@ namespace RollsMary.BPlay.ViewModel {
                 ,"wCommRate"
                 ,"wDrinkRate"
                 ,"BtnRatio_Add"
+                ,"wRewardCommRate"
 
                 //水錢
                 ,"InOut_Del"

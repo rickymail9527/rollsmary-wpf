@@ -117,6 +117,7 @@ namespace RollsMary.WebAPICRM.Controllers.V1 {
                     _rtn.IsShareholder = (_info.wIsShare ?? 'N').ToString();
                     _rtn.AgentName = _info.wAgentCName;
                     _rtn.AccountType = _info.wAccountType;
+                    _rtn.AgentTiers = _info.wAgentTiers;
                     _rtn.AgentType = _info.wAgentType;
                     _rtn.LevelType = _info.wLevelType;
                     // _rtn.Type = "玩" + (_info.wRatioGambler ?? 0).ToString() + "% | " + ((_info.wRatioGambler ?? 0) == 0 ? 0 : 100 - (_info.wRatioGambler ?? 0)).ToString() + "%代";

@@ -71,6 +71,9 @@
         public const string PLACE_MDCONTACTNOTES = "PLACE_MDCONTACTNOTES";
         public const string PLACEV2MEETUP = "PLACEV2MEETUP";
         public const string PLACEV2TRAVEL = "PLACEV2TRAVEL";
+        public const string CEFSHARP = "CefSharpTest";
+        public const string CEFPITREGISTER = "CefPitRegister";
+        public const string CEFPITSUPPORT = "CEFPITSUPPORT";
         public const string EDITROUTEMACHINEBETTING = "EDITROUTEMACHINEBETTING";
         public const string EDITROUTEMACHINEBETTINGDTL = "EDITROUTEMACHINEBETTINGDTL";
 
@@ -269,6 +272,7 @@
         public const string SPECIALDISCOUNTAGENTCATEGORYDTL = "SPECIALDISCOUNTAGENTCATEGORYDTL";
         public const string COMPANY_PUBLIC_IP = "COMPANY_PUBLIC_IP";
         public const string COMPANYGPS = "COMPANYGPS";
+        public const string ROLLINGCENTRESPECIALSETLST = "ROLLINGCENTRESPECIALSETLST";
 
         //User Control
         public const string USRDTL = "USRDTL";
@@ -357,6 +361,9 @@
         //2018-08-13好E投櫃數表
         public const string COUNTERBAL_EASYBET = "COUNTERBAL_EASYBET";
 
+        //Poker櫃數表
+        public const string COUNTERBAL_POKER = "COUNTERBAL_POKER";
+
         public const string BPLAY_LST = "BPLAY_LST";
         public const string BPLAY_DTL = "BPLAY_DTL";
         public const string BPLAY_SETTING = "BPLAY_SETTING";
@@ -381,6 +388,18 @@
         public const string CUSTCHIPTRANTBSHIFT = "CUSTCHIPTRANTBSHIFT";
         public const string ROLLTRANTBLST = "ROLLTRANTBLST";
         public const string COUNTERBALROLLINGAMT = "COUNTERBALROLLINGAMT";
+        public const string ROLLCENTERLST = "ROLLCENTERLST";
+        public const string ROLLCENTERDTL = "ROLLCENTERDTL";
+        public const string PITREQUESTLST = "PITREQUESTLST";
+        public const string POPUPPITREQUESTREMARK = "POPUPPITREQUESTREMARK";
+
+        //public const string POPROLLINGOUTSIDE = "POPROLLINGOUTSIDE";
+        public const string POPROLLINGCHIPI = "POPROLLINGCHIPI";
+        public const string POPROLLINGICR = "POPROLLINGICR";
+        public const string POPROLLINGEXCHANGE = "POPROLLINGEXCHANGE";
+        public const string POPROLLINGEXCHANGEDTL = "POPROLLINGEXCHANGEDTL";
+        public const string POPROLLINGRTN = "POPROLLINGRTN";
+        public const string POPROLLINGTIPS = "POPROLLINGTIPS";
 
         //Store
         public const string CHIPTRAN_B_LST = "CHIPTRAN_B_LST";
@@ -589,6 +608,11 @@
         public const string POPUPCUSTOMER = "POPUPCUSTOMER";
         public const string SETTLEOUTLINEITEMSETLST = "SETTLEOUTLINEITEMSETLST";
         public const string SETTLETRANCOMPLEXLST_DICJ = "SETTLETRANCOMPLEXLST_DICJ";
+
+
+        public const string AGENTWYNNPOINTSPECIALSETLST = "AGENTWYNNPOINTSPECIALSETLST";
+        public const string AGENTWYNNPOINTSPECIALSETDTL = "AGENTWYNNPOINTSPECIALSETDTL";
+
         //SMSENQUIRY
         //SMS查詢-add
         public const string SMSENQUIRY = "SMSENQUIRY";
@@ -1085,6 +1109,7 @@
         public const string RETURNMCOMMISSIONSETTING_USR = "RETURNMCOMMISSIONSETTING_USR";
         public const string KPIRETURNMCOMMISSIONSETTING = "KPIRETURNMCOMMISSIONSETTING";
         public const string MDPERIODFOLLOW = "MDPERIODFOLLOW";
+        public const string POPUPMDAGENTCOMPINFO = "POPUPMDAGENTCOMPINFO";
 
 
         //VIP
@@ -1194,6 +1219,22 @@
         public const string VIPPERSONLST = "VIPPERSONLST";
         public const string VIPPERSONDTL = "VIPPERSONDTL";
 
+        //Poker
+        public const string POKERLST = "POKERLST";
+        public const string POKERDTL = "POKERDTL";
+        public const string POPUPPOKERINSURANCETRAN = "POPUPPOKERINSURANCETRAN";
+        public const string POPUPPOKERINSURANCEBETTING = "POPUPPOKERINSURANCEBETTING";
+        public const string POPUPPOKERPLAYEREND = "POPUPPOKERPLAYEREND";
+        public const string POKERAPPROVELST = "POKERAPPROVELST";
+        public const string POPUPPOKERPLAYERADDCAPITAL = "POPUPPOKERPLAYERADDCAPITAL";
+        public const string POPUPPOKERINSURANCEADDCAPITAL = "POPUPPOKERINSURANCEADDCAPITAL";
+        public const string POPUPPOKERPLAYERDTL = "POPUPPOKERPLAYERDTL";
+        public const string POKERCENTREDTL = "POKERCENTREDTL";
+        public const string POKERCENTRCONFIRM = "POKERCENTRCONFIRM";
+        public const string POKERCOMMRATESET = "POKERCOMMRATESET";
+        public const string POKERRATIOVIEW = "POKERRATIOVIEW";
+
+
         // KPI
         public const string KPICOMMSETLST = "KPICOMMSETLST";
         public const string KPICOMMSETDTL = "KPICOMMSETDTL";
@@ -1229,5 +1270,17 @@
 
         //電投轉碼調整確認
         public const string POPUPSCMV3TELEBETADJUSTROLLINGCONFIRM = "POPUPSCMV3TELEBETADJUSTROLLINGCONFIRM";
+
+        //電投記錄管理，右手邊List的詳情button popup
+        public const string POPUPSCMV3TELEBETTRANDTLTRANSFERALLTRAN = "POPUPSCMV3TELEBETTRANDTLTRANSFERALLTRAN";
+
+        //電投記錄管理,點數Popup
+        public const string POPUPSCMV3TELEBETGAMEHIST = "POPUPSCMV3TELEBETGAMEHIST";
+
+        //電投記錄管理,轉碼數Popup
+        public const string POPUPSCMV3TELEBETGAMEROLLINGHIST = "POPUPSCMV3TELEBETGAMEROLLINGHIST";
+
+        //電投記錄管理,上下數Popup
+        public const string POPUPSCMV3TELEBETTRANCHECKOUT = "POPUPSCMV3TELEBETTRANCHECKOUT";
     }
 }

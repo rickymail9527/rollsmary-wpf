@@ -196,18 +196,18 @@ namespace RollsMary.Queue.DataContext
 			return ((ISingleResult<GetAgentAuthTelByCodeInResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSPurchase_Reminder")]
-		public ISingleResult<GetSMSPurchase_ReminderResult> GetSMSPurchase_Reminder([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pGuid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLangCd)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pGuid, pLangCd);
-			return ((ISingleResult<GetSMSPurchase_ReminderResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSDeptRespRoomRemind")]
 		public ISingleResult<GetSMSDeptRespRoomRemindResult> GetSMSDeptRespRoomRemind([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pDeptRespRoomRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptRespRoomRid, pLangCd);
 			return ((ISingleResult<GetSMSDeptRespRoomRemindResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSPurchase_Reminder")]
+		public ISingleResult<GetSMSPurchase_ReminderResult> GetSMSPurchase_Reminder([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pSendType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pGuid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pSendType, pGuid, pLangCd);
+			return ((ISingleResult<GetSMSPurchase_ReminderResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -16103,212 +16103,6 @@ namespace RollsMary.Queue.DataContext
 		}
 	}
 	
-	public partial class GetSMSPurchase_ReminderResult
-	{
-		
-		private long _RowID;
-		
-		private string _wAgentCodeIn;
-		
-		private string _wAgentCode;
-		
-		private System.Nullable<int> _wYear;
-		
-		private string _wMonth;
-		
-		private System.Nullable<int> _wDay;
-		
-		private string _wServiceCounterName;
-		
-		private string _wServiceCounterTel;
-		
-		private string _wNotifier;
-		
-		private string _wTelephone;
-		
-		private string _wStoreWarehouse_TW;
-		
-		public GetSMSPurchase_ReminderResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(4000)")]
-		public string wAgentCode
-		{
-			get
-			{
-				return this._wAgentCode;
-			}
-			set
-			{
-				if ((this._wAgentCode != value))
-				{
-					this._wAgentCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYear", DbType="Int")]
-		public System.Nullable<int> wYear
-		{
-			get
-			{
-				return this._wYear;
-			}
-			set
-			{
-				if ((this._wYear != value))
-				{
-					this._wYear = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMonth", DbType="VarChar(30)")]
-		public string wMonth
-		{
-			get
-			{
-				return this._wMonth;
-			}
-			set
-			{
-				if ((this._wMonth != value))
-				{
-					this._wMonth = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDay", DbType="Int")]
-		public System.Nullable<int> wDay
-		{
-			get
-			{
-				return this._wDay;
-			}
-			set
-			{
-				if ((this._wDay != value))
-				{
-					this._wDay = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wServiceCounterName", DbType="NVarChar(MAX)")]
-		public string wServiceCounterName
-		{
-			get
-			{
-				return this._wServiceCounterName;
-			}
-			set
-			{
-				if ((this._wServiceCounterName != value))
-				{
-					this._wServiceCounterName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wServiceCounterTel", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wServiceCounterTel
-		{
-			get
-			{
-				return this._wServiceCounterTel;
-			}
-			set
-			{
-				if ((this._wServiceCounterTel != value))
-				{
-					this._wServiceCounterTel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNotifier", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wNotifier
-		{
-			get
-			{
-				return this._wNotifier;
-			}
-			set
-			{
-				if ((this._wNotifier != value))
-				{
-					this._wNotifier = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelephone", DbType="VarChar(100) NOT NULL", CanBeNull=false)]
-		public string wTelephone
-		{
-			get
-			{
-				return this._wTelephone;
-			}
-			set
-			{
-				if ((this._wTelephone != value))
-				{
-					this._wTelephone = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStoreWarehouse_TW", DbType="NVarChar(MAX)")]
-		public string wStoreWarehouse_TW
-		{
-			get
-			{
-				return this._wStoreWarehouse_TW;
-			}
-			set
-			{
-				if ((this._wStoreWarehouse_TW != value))
-				{
-					this._wStoreWarehouse_TW = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetSMSDeptRespRoomRemindResult
 	{
 		
@@ -16600,6 +16394,248 @@ namespace RollsMary.Queue.DataContext
 				if ((this._wStaffTel != value))
 				{
 					this._wStaffTel = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSPurchase_ReminderResult
+	{
+		
+		private long _RowID;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode;
+		
+		private System.Nullable<int> _wYear;
+		
+		private string _wMonth;
+		
+		private System.Nullable<int> _wDay;
+		
+		private string _wServiceCounterName;
+		
+		private string _wServiceCounterTel;
+		
+		private string _wNotifier;
+		
+		private string _wTelephone;
+		
+		private string _wStoreWarehouse_TW;
+		
+		private System.Nullable<int> _wSendType;
+		
+		private string _wStoreWarehouse_Tel;
+		
+		public GetSMSPurchase_ReminderResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(4000)")]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYear", DbType="Int")]
+		public System.Nullable<int> wYear
+		{
+			get
+			{
+				return this._wYear;
+			}
+			set
+			{
+				if ((this._wYear != value))
+				{
+					this._wYear = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMonth", DbType="VarChar(30)")]
+		public string wMonth
+		{
+			get
+			{
+				return this._wMonth;
+			}
+			set
+			{
+				if ((this._wMonth != value))
+				{
+					this._wMonth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDay", DbType="Int")]
+		public System.Nullable<int> wDay
+		{
+			get
+			{
+				return this._wDay;
+			}
+			set
+			{
+				if ((this._wDay != value))
+				{
+					this._wDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wServiceCounterName", DbType="NVarChar(MAX)")]
+		public string wServiceCounterName
+		{
+			get
+			{
+				return this._wServiceCounterName;
+			}
+			set
+			{
+				if ((this._wServiceCounterName != value))
+				{
+					this._wServiceCounterName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wServiceCounterTel", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wServiceCounterTel
+		{
+			get
+			{
+				return this._wServiceCounterTel;
+			}
+			set
+			{
+				if ((this._wServiceCounterTel != value))
+				{
+					this._wServiceCounterTel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNotifier", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wNotifier
+		{
+			get
+			{
+				return this._wNotifier;
+			}
+			set
+			{
+				if ((this._wNotifier != value))
+				{
+					this._wNotifier = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelephone", DbType="VarChar(100) NOT NULL", CanBeNull=false)]
+		public string wTelephone
+		{
+			get
+			{
+				return this._wTelephone;
+			}
+			set
+			{
+				if ((this._wTelephone != value))
+				{
+					this._wTelephone = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStoreWarehouse_TW", DbType="NVarChar(MAX)")]
+		public string wStoreWarehouse_TW
+		{
+			get
+			{
+				return this._wStoreWarehouse_TW;
+			}
+			set
+			{
+				if ((this._wStoreWarehouse_TW != value))
+				{
+					this._wStoreWarehouse_TW = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSendType", DbType="Int")]
+		public System.Nullable<int> wSendType
+		{
+			get
+			{
+				return this._wSendType;
+			}
+			set
+			{
+				if ((this._wSendType != value))
+				{
+					this._wSendType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStoreWarehouse_Tel", DbType="NVarChar(MAX)")]
+		public string wStoreWarehouse_Tel
+		{
+			get
+			{
+				return this._wStoreWarehouse_Tel;
+			}
+			set
+			{
+				if ((this._wStoreWarehouse_Tel != value))
+				{
+					this._wStoreWarehouse_Tel = value;
 				}
 			}
 		}

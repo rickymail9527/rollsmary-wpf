@@ -102,8 +102,6 @@ namespace RollsMary.Core.Service {
 
         Task<GetDepartmentRp> GetDepartment();
 
-        Task<GetCRMLookUpRp> GetCRMLookUp(GetCRMLookUpRt pRt);
-
         GetCRMDBLookupRp GetCRMDBLookUp(GetCRMDBLookupRt pRt);
 
         GetServiceCounterRp GetServiceCounter();
@@ -130,8 +128,15 @@ namespace RollsMary.Core.Service {
 
         GetAppSIPTelInfoBySIPNumberRp GetAppSIPTelInfoBySIPNumber(GetAppSIPTelInfoBySIPNumberRt pRt);
 
+        Task<GetPitRequestCountRp> GetPitRequestCount(GetPitRequestCountRt pRt);
+
         Task<GetTelebetTranFundInRequestCountRp> GetTelebetTranFundInRequestCountAsync(GetTelebetTranFundInRequestCountRt pRt);
 
         Task<GetTelebetTranListCountRp> GetTelebetTranListCountAsync(GetTelebetTranListCountRt pRt);
+
+        Task<GetALLRollComboRp> GetALLRollCombo();
+        GetPokerCompanyLstRp GetPokerCompanyLst();
+
+        Task<GetPokerTranCentreCountRp> GetPokerTranCentreCountAsync(GetPokerTranCentreCountRt pRt);
     }
 }

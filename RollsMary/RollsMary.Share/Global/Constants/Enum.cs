@@ -1298,6 +1298,9 @@ namespace RollsMary.Share.Global.Constants {
 
         GROUPM_DEPOSIT,
         GROUPM_WITHDRAWAL,
+
+        ROLLING,
+        REQUEST
     }
 
     public enum IVRType {
@@ -1431,6 +1434,7 @@ namespace RollsMary.Share.Global.Constants {
         Marker,
         MarkerC,
         MarkerM,
+        MarkerT,
         Other
     }
 

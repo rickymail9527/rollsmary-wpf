@@ -215,6 +215,7 @@
     <Compile Include="Infos\Inventory\InventoryInfo.cs" />
     <Compile Include="Infos\Log\LogInfo.cs" />
     <Compile Include="Infos\Marketing\MarketingInfo.cs" />
+    <Compile Include="Infos\Report\ExcelReport\CorpEventReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\DeptRequestRoomSummaryReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\GiftReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\StockMovementReport.cs" />
@@ -329,11 +330,14 @@
     <Compile Include="RequestModels\Booking\GetDeptReqRoomHotelDailyLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptReqRoomLogByRowIdRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptReqRoomLogLstRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptReqRoomSummaryRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRequestRoomLstByAgentCodeRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRequestRoomLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptResponseRoomLstRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptRoomActionLogByDeptRespRoomRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomCalendarSummaryRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomRequestHotelLstRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptRoomWeekCalendarSummaryRt.cs" />
     <Compile Include="RequestModels\Booking\GetEventCalendarSummaryRt.cs" />
     <Compile Include="RequestModels\Booking\GetExpenseSubtypeRt.cs" />
     <Compile Include="RequestModels\Booking\GetExpenseTypeRt.cs" />
@@ -375,6 +379,7 @@
     <Compile Include="RequestModels\Inventory\GetStockMovementReportRt.cs" />
     <Compile Include="RequestModels\Inventory\GetStockSalesItemLstByAgentRt.cs" />
     <Compile Include="RequestModels\Inventory\GetStockSalesReportRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetCorpEventReportRt.cs" />
     <Compile Include="RequestModels\Marketing\GetRoomBookingRefNoForMarketingRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentLstByAngentCodeLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEventCodeListRt.cs" />
@@ -659,10 +664,12 @@
     <Compile Include="RequestModels\Share\GetAgentSMSPreferenceRt.cs" />
     <Compile Include="RequestModels\Share\GetEventCodeList_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetFollowUsrToSunPeopleRt.cs" />
+    <Compile Include="RequestModels\Share\GetServiceCounterDeptTel_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSLangByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSSendToSunPeopleForInventoryRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSSendToSunPeopleRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSTemplateByPrefix_ShareRt.cs" />
+    <Compile Include="RequestModels\Share\GetStockSalesRefNoForShareRt.cs" />
     <Compile Include="RequestModels\Share\GetTaskSheetType_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetTaskSheetUsrLstRt.cs" />
     <Compile Include="RequestModels\Share\GetTravelAgencyList_ShareRt.cs" />

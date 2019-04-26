@@ -3913,10 +3913,13 @@ namespace RollsMary.VIP.VIPService {
         private System.Nullable<int> pCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pInDateField;
+        private System.Nullable<System.DateTime> pFromDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pToDateField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
@@ -3945,14 +3948,14 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pInDate {
+        public System.Nullable<System.DateTime> pFromDate {
             get {
-                return this.pInDateField;
+                return this.pFromDateField;
             }
             set {
-                if ((this.pInDateField.Equals(value) != true)) {
-                    this.pInDateField = value;
-                    this.RaisePropertyChanged("pInDate");
+                if ((this.pFromDateField.Equals(value) != true)) {
+                    this.pFromDateField = value;
+                    this.RaisePropertyChanged("pFromDate");
                 }
             }
         }
@@ -3966,6 +3969,19 @@ namespace RollsMary.VIP.VIPService {
                 if ((object.ReferenceEquals(this.pStatusField, value) != true)) {
                     this.pStatusField = value;
                     this.RaisePropertyChanged("pStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pToDate {
+            get {
+                return this.pToDateField;
+            }
+            set {
+                if ((this.pToDateField.Equals(value) != true)) {
+                    this.pToDateField = value;
+                    this.RaisePropertyChanged("pToDate");
                 }
             }
         }
@@ -4001,7 +4017,13 @@ namespace RollsMary.VIP.VIPService {
     public partial class GetVIPRealTimeWorkRecordListRt : RollsMary.VIP.VIPService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> pCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pFromDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLocationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> pTeamRidField;
@@ -4013,6 +4035,19 @@ namespace RollsMary.VIP.VIPService {
         private System.Nullable<long> pUsrRidField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> pFromDate {
             get {
                 return this.pFromDateField;
@@ -4021,6 +4056,19 @@ namespace RollsMary.VIP.VIPService {
                 if ((this.pFromDateField.Equals(value) != true)) {
                     this.pFromDateField = value;
                     this.RaisePropertyChanged("pFromDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLocation {
+            get {
+                return this.pLocationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLocationField, value) != true)) {
+                    this.pLocationField = value;
+                    this.RaisePropertyChanged("pLocation");
                 }
             }
         }

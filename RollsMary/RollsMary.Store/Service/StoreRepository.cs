@@ -697,6 +697,16 @@ namespace RollsMary.Store.Service {
                 }
             }
         }
-    #endregion
+
+        public async Task<SendOpTeleBetMonitoringSMSRp> SendOpTeleBetMonitoringSMSAsync(SendOpTeleBetMonitoringSMSRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return await _client.SendOpTeleBetMonitoringSMSAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+        }
+        #endregion
     }
 }

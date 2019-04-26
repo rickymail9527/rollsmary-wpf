@@ -22,6 +22,7 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
         // Store the test start date time 
         DateTime __dtTestStartTime;
         string __sGUIDForTestBatchNo = null;
+        string __testProcessID = null;     
 
         [OneTimeSetUp]
         public void Setup() {
@@ -32,15 +33,64 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
 
             if (__testresultlist == null)
                 __testresultlist = new List<TestResultDtlModel>();
-            if (__sGUIDForTestBatchNo == null)
-                __sGUIDForTestBatchNo = Guid.NewGuid().ToString();
-            __dtTestStartTime = DateTime.Now;
+            //if (__sGUIDForTestBatchNo == null)
+            //    __sGUIDForTestBatchNo = Guid.NewGuid().ToString();
 
+            //if (RollsMary.UnitTest.Global.Func.TestProcessID == "") {
+            //    RollsMary.UnitTest.Global.Func.TestProcessID = Guid.NewGuid().ToString();
+            //    __testProcessID = RollsMary.UnitTest.Global.Func.TestProcessID;
+            //} else {
+            //    __testProcessID = RollsMary.UnitTest.Global.Func.TestProcessID;
+            //}
+
+            //__dtTestStartTime = DateTime.Now;
+            RollsMary.UnitTest.Global.TestInfo.Init(ref __testProcessID, ref __sGUIDForTestBatchNo, ref __dtTestStartTime, "CRM");
         }
 
         [Test()]
         public void AdditionalExpensesReportTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "AdditionalExpensesReport")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "AdditionalExpensesReport").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetRptAdditionalExpensesResult> _rtnList = null;
+                    
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType))
+                            _rtnList = GetRptAdditionalExpenses(JsonConvert.DeserializeObject<GetRptAdditionalExpensesRt>(_t.wInputJson), ref _rtnMsg).ToList();
 
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptAdditionalExpensesResult), __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+            /*
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "AdditionalExpensesReport").ToList();
             int iTestCaseSeqNo = 0;
             foreach (TestCaseModel _t in _tcl) {
@@ -77,7 +127,7 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
             }
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-
+            */
 
             //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetRptAdditionalExpensesResult)),
             //   RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetRptAdditionalExpenses", "CRM"), new List<string>());
@@ -107,7 +157,7 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
         [NUnit.Framework.OneTimeTearDown]
         public void AfterAllTest() {
             //Save result to DB.
-            Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, System.Configuration.ConfigurationManager.ConnectionStrings["CRM.Data.Properties.Settings.RollsMaryRptConnectionString"].ConnectionString);
+            Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString, __testProcessID);
         }
 
 

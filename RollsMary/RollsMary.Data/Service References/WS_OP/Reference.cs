@@ -8271,6 +8271,8 @@ namespace RollsMary.Data.WS_OP {
         
         private string bClientRtDtField;
         
+        private string bTraceRemarkField;
+        
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=0)]
         public string bTraceID {
@@ -8460,6 +8462,18 @@ namespace RollsMary.Data.WS_OP {
             set {
                 this.bClientRtDtField = value;
                 this.RaisePropertyChanged("bClientRtDt");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=16)]
+        public string bTraceRemark {
+            get {
+                return this.bTraceRemarkField;
+            }
+            set {
+                this.bTraceRemarkField = value;
+                this.RaisePropertyChanged("bTraceRemark");
             }
         }
         

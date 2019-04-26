@@ -147,12 +147,15 @@
     <Compile Include="ResponseModels\Booking\GetDeptReqRoomHotelDailyLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptReqRoomLogByRowIdRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptReqRoomLogLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptReqRoomSummaryRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRequestRoomLstByAgentCodeRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRequestRoomLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRequestRoomReportRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptResponseRoomLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptRoomActionLogByDeptRespRoomRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRoomCalendarSummaryRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRoomRequestHotelLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptRoomWeekCalendarSummaryRp.cs" />
     <Compile Include="ResponseModels\Booking\GetEventCalendarSummaryRp.cs" />
     <Compile Include="ResponseModels\Booking\GetExpenseSubtypeRp.cs" />
     <Compile Include="ResponseModels\Booking\GetExpenseTypeRp.cs" />
@@ -164,7 +167,6 @@
     <Compile Include="ResponseModels\Booking\GetHotelRequestPriorityHotelsRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRoomRequestSummaryLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetHotelRoomRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetHotelRp.cs" />
     <Compile Include="ResponseModels\Booking\GeTicketCollectionPointRp.cs" />
     <Compile Include="ResponseModels\Booking\GetPassengerDuplicateValuesRp.cs" />
     <Compile Include="ResponseModels\Booking\GetPassengerTravelDocsRp.cs" />
@@ -349,6 +351,7 @@
     <Compile Include="ResponseModels\Marketing\GetAgentPreferenceRp.cs" />
     <Compile Include="ResponseModels\Booking\GetCashTransferLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAdviceRefNoLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetCorpEventReportRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetDocumentByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetEventCodeListRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetRptGiftRp.cs" />
@@ -429,6 +432,7 @@
     <Compile Include="ResponseModels\Report\GetTravelAgencyList_ReportRp.cs" />
     <Compile Include="ResponseModels\Share\GetAgentAuthTelByCodeInRp.cs" />
     <Compile Include="ResponseModels\Share\GetPurchaseLotNoForShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetServiceCounterDeptTel_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetSMSAdditionalExpensesBookingRp.cs" />
     <Compile Include="ResponseModels\Share\GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetAirportListForShareRp.cs" />
@@ -462,6 +466,7 @@
     <Compile Include="ResponseModels\Share\GetSMSSendToSunPeopleRp.cs" />
     <Compile Include="ResponseModels\Share\GetSMSTemplateByPrefix_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetSMSHistory_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetStockSalesRefNoForShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetTaskSheetType_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetTaskSheetUsrLstRp.cs" />
     <Compile Include="ResponseModels\Share\GetTaskSheetUsr_ShareRp.cs" />

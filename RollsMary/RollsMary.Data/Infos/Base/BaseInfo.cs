@@ -31,7 +31,7 @@ namespace RollsMary.Data.Infos.Base {
         private string connectionString_CreditSummary = RollsMary.Data.Properties.Settings.Default.RollsMaryCreditSummaryConnectionString;
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
-        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+        private string connectionString_sunerp = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
 
         public List<GetCheckActionAuthorityResult> GetCheckActionAuthority(GetCheckActionAuthorityRt pRt, ref string pMsg) {
             List<GetCheckActionAuthorityResult> _rtnList = null;
@@ -359,6 +359,21 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public List<GetTransferAllTran_PrintResult> GetTransferAllTran_Print(GetByGUIDRt pRt, ref string pMsg) {
+            List<GetTransferAllTran_PrintResult> _rtnList = new List<GetTransferAllTran_PrintResult>();
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _rtnList = _dc.GetTransferAllTran_Print(pRt.pGuid).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTransferAllTran_Print", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetIOUTran_Base_GroupIOUResult> GetIOUTran_Base_GroupIOU(GetIOUTran_Base_GroupIOURt pRt, ref string pMsg) {
             List<GetIOUTran_Base_GroupIOUResult> _rtnList = new List<GetIOUTran_Base_GroupIOUResult>();
             try {
@@ -674,10 +689,11 @@ namespace RollsMary.Data.Infos.Base {
         public void WriteRequestLog(WriteRequestLogRt pRt) {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
-                    _dc.WriteRequestLog(pRt.pDBName, pRt.pIISName, pRt.pThreadID, pRt.pType, pRt.pModuleName, pRt.pOperateName, pRt.pParams, (Int64)pRt.pTimeSpent.TotalMilliseconds, pRt.pDataLength, pRt.pTimeSpent, pRt.pTraceID, pRt.pIP, DateTime.Parse(pRt.bClientRtDt));
+                    _dc.WriteRequestLog(pRt.pDBName, pRt.pIISName, pRt.pThreadID, pRt.pType, pRt.pModuleName, pRt.pOperateName, pRt.pParams, (Int64)pRt.pTimeSpent.TotalMilliseconds, pRt.pDataLength, pRt.pTimeSpent,
+                        pRt.pTraceID, pRt.pIP, DateTime.Parse(pRt.bClientRtDt), pRt.pTraceRemark);
                 }
-            } catch (Exception ex) {
-
+            } catch (Exception _ex) {
+                //throw new Exception(_ex.Message);
             }
         }
 
@@ -1319,15 +1335,17 @@ namespace RollsMary.Data.Infos.Base {
             return _rtn;
         }
 
-        public List<GetFoodDrinkBalSummaryResult> GetFoodDrinkBalSummary(GetFoodDrinkBalSummaryRt pRt, ref int? ErrCode, ref string pMsg) {
+        public List<GetFoodDrinkBalSummaryResult> GetFoodDrinkBalSummary(GetFoodDrinkBalSummaryRt pRt, ref int? ErrCode, ref string pMsg, bool pIsUnitTestMode = false) {
             List<GetFoodDrinkBalSummaryResult> _rtn = new List<GetFoodDrinkBalSummaryResult>();
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
-                    //Call Month end sp to calculate
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _dc.SetMthEndInfo(pRt.pCompNo, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pTranType,
-                                        pRt.pIsSummary, pRt.pCreateRec, pRt.pTryRunMode, pRt.pLocationGrp, pRt.pGlobalPointFxRate,
-                                        pRt.pFxRate_ForeignToHKD, null, pRt.pUpdBy, ref ErrCode, ref pMsg);
+                    if (pIsUnitTestMode == false) {
+                        //Call Month end sp to calculate
+                        _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                        _dc.SetMthEndInfo(pRt.pCompNo, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pTranType,
+                                            pRt.pIsSummary, pRt.pCreateRec, pRt.pTryRunMode, pRt.pLocationGrp, pRt.pGlobalPointFxRate,
+                                            pRt.pFxRate_ForeignToHKD, null, pRt.pUpdBy, ref ErrCode, ref pMsg);
+                    }
 
                     using (BaseDataContext _dc_rpt = new BaseDataContext(connectionString_rpt)) {
                         //Get Data from eSettleTran_TryRun
@@ -1344,18 +1362,21 @@ namespace RollsMary.Data.Infos.Base {
             return _rtn;
         }
 
-        public List<GetFoodDrinkBalSummary_V2Result> GetFoodDrinkBalSummary_V2(GetFoodDrinkBalSummary_V2Rt pRt, ref int? ErrCode, ref string pMsg) {
+        public List<GetFoodDrinkBalSummary_V2Result> GetFoodDrinkBalSummary_V2(GetFoodDrinkBalSummary_V2Rt pRt, ref int? ErrCode, ref string pMsg, bool pIsUnitTestMode = false) {
             List<GetFoodDrinkBalSummary_V2Result> _rtn = new List<GetFoodDrinkBalSummary_V2Result>();
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     int _timeout = _dc.CommandTimeout;
-                    //Call Month end sp to calculate
-                    _dc.CommandTimeout = 600;
-                    _dc.SetMthEndInfo(pRt.pCompNo, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pTranType,
-                                        pRt.pIsSummary, pRt.pCreateRec, pRt.pTryRunMode, pRt.pLocationGrp, pRt.pGlobalPointFxRate,
-                                        pRt.pFxRate_ForeignToHKD, null, pRt.pUpdBy, ref ErrCode, ref pMsg);
 
-                    _dc.CommandTimeout = _timeout;
+                    if (pIsUnitTestMode == false) {
+                        //Call Month end sp to calculate
+                        _dc.CommandTimeout = 600;
+                        _dc.SetMthEndInfo(pRt.pCompNo, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pTranType,
+                                            pRt.pIsSummary, pRt.pCreateRec, pRt.pTryRunMode, pRt.pLocationGrp, pRt.pGlobalPointFxRate,
+                                            pRt.pFxRate_ForeignToHKD, null, pRt.pUpdBy, ref ErrCode, ref pMsg);
+
+                        _dc.CommandTimeout = _timeout;
+                    }
 
                     //Get Data from eSettleTran_TryRun
                     _rtn = _dc.GetFoodDrinkBalSummary_V2(pRt.pYearMth, pRt.pAgentCodeIn).ToList();
@@ -1411,8 +1432,8 @@ namespace RollsMary.Data.Infos.Base {
 
                     _dc.SetMthEndInfo(10, pRt.pYearMth, pRt.pAgentCodeIn, "", "H", "N", "N", "1", "", 0, 0, null, 1000000000, ref ErrCode, ref pMsg);
                     //_dc.SetMthEndInfo(pRt.pCompNo, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pTranType,
-                    //					pRt.pIsSummary, pRt.pCreateRec, pRt.pTryRunMode, pRt.pLocationGrp, pRt.pGlobalPointFxRate,
-                    //					pRt.pFxRate_ForeignToHKD, null, pRt.pUpdBy, ref ErrCode, ref pMsg);
+                    //                  pRt.pIsSummary, pRt.pCreateRec, pRt.pTryRunMode, pRt.pLocationGrp, pRt.pGlobalPointFxRate,
+                    //                  pRt.pFxRate_ForeignToHKD, null, pRt.pUpdBy, ref ErrCode, ref pMsg);
                     using (BaseDataContext _dc_rpt = new BaseDataContext(connectionString_rpt)) {
                         _dc_rpt.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                         _rtn = _dc_rpt.GetAgentPointAndCommByYearMth(pRt.pAgentCodeIn, pRt.pYearMth).ToList();
@@ -1511,65 +1532,65 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
-        public List<GetAgentRollRankResult> GetAgentRollRank(GetAgentRollRankRt pRt, ref string pMsg) {
-            List<GetAgentRollRankResult> _rtnList = null;
-            try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetAgentRollRank(pRt.pAgentCodeIn, pRt.pEndMonth, pRt.pEndYear, pRt.pNumOfMonth).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                //AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //public List<GetAgentRollRankResult> GetAgentRollRank(GetAgentRollRankRt pRt, ref string pMsg) {
+        //    List<GetAgentRollRankResult> _rtnList = null;
+        //    try {
+        //        using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+        //            _rtnList = _dc.GetAgentRollRank(pRt.pAgentCodeIn, pRt.pEndMonth, pRt.pEndYear, pRt.pNumOfMonth).ToList();
+        //        }
+        //        pMsg = "OK";
+        //        return _rtnList;
+        //    } catch (System.Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        //AcsUtils.WriteEvtLog("", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
-        public List<GetAgentRollingFlowResult> GetAgentRollingFlow(GetAgentRollingFlowRt pRt, ref string pMsg) {
-            List<GetAgentRollingFlowResult> _rtnList = null;
-            try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetAgentRollingFlow(pRt.pAgentCodeIn, pRt.pEndMonth, pRt.pEndYear, pRt.pNumOfMonth).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                //AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //public List<GetAgentRollingFlowResult> GetAgentRollingFlow(GetAgentRollingFlowRt pRt, ref string pMsg) {
+        //    List<GetAgentRollingFlowResult> _rtnList = null;
+        //    try {
+        //        using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+        //            _rtnList = _dc.GetAgentRollingFlow(pRt.pAgentCodeIn, pRt.pEndMonth, pRt.pEndYear, pRt.pNumOfMonth).ToList();
+        //        }
+        //        pMsg = "OK";
+        //        return _rtnList;
+        //    } catch (System.Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        //AcsUtils.WriteEvtLog("", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
-        public List<GetAgentCustWLSettleInstantResult> GetAgentCustWLSettleInstant(GetAgentCustWLSettleInstantRt pRt, ref string pMsg) {
-            List<GetAgentCustWLSettleInstantResult> _rtnList = null;
-            try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetAgentCustWLSettleInstant(pRt.pAgentCodeIn, pRt.pMonth, pRt.pYear).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                //AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //public List<GetAgentCustWLSettleInstantResult> GetAgentCustWLSettleInstant(GetAgentCustWLSettleInstantRt pRt, ref string pMsg) {
+        //    List<GetAgentCustWLSettleInstantResult> _rtnList = null;
+        //    try {
+        //        using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+        //            _rtnList = _dc.GetAgentCustWLSettleInstant(pRt.pAgentCodeIn, pRt.pMonth, pRt.pYear).ToList();
+        //        }
+        //        pMsg = "OK";
+        //        return _rtnList;
+        //    } catch (System.Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        //AcsUtils.WriteEvtLog("", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
-        public List<GetAgentIOUResult> GetAgentIOU(GetAgentIOURt pRt, ref string pMsg) {
-            List<GetAgentIOUResult> _rtnList = null;
-            try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetAgentIOU(pRt.pAgentCodeIn, pRt.pYearMonth, pRt.pShowSubLevel).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                //AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //public List<GetAgentIOUResult> GetAgentIOU(GetAgentIOURt pRt, ref string pMsg) {
+        //    List<GetAgentIOUResult> _rtnList = null;
+        //    try {
+        //        using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+        //            _rtnList = _dc.GetAgentIOU(pRt.pAgentCodeIn, pRt.pYearMonth, pRt.pShowSubLevel).ToList();
+        //        }
+        //        pMsg = "OK";
+        //        return _rtnList;
+        //    } catch (System.Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        //AcsUtils.WriteEvtLog("", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
         //public List<GetAgentCreditResult> GetAgentCredit(GetAgentCreditRt pRt, ref string pMsg)
         //{
@@ -1591,20 +1612,20 @@ namespace RollsMary.Data.Infos.Base {
         //    }
         //}
 
-        public List<GetAgentTypeCRMDashResult> GetAgentTypeCRMDash(GetAgentTypeCRMDashRt pRt, ref string pMsg) {
-            List<GetAgentTypeCRMDashResult> _rtnList = null;
-            try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetAgentTypeCRMDash(pRt.pAgentCodeIn, pRt.pEndMonth, pRt.pEndYear, pRt.pNumOfMonth).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                //AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //public List<GetAgentTypeCRMDashResult> GetAgentTypeCRMDash(GetAgentTypeCRMDashRt pRt, ref string pMsg) {
+        //    List<GetAgentTypeCRMDashResult> _rtnList = null;
+        //    try {
+        //        using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+        //            _rtnList = _dc.GetAgentTypeCRMDash(pRt.pAgentCodeIn, pRt.pEndMonth, pRt.pEndYear, pRt.pNumOfMonth).ToList();
+        //        }
+        //        pMsg = "OK";
+        //        return _rtnList;
+        //    } catch (System.Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        //AcsUtils.WriteEvtLog("", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
         #endregion CRM
 
@@ -2960,10 +2981,25 @@ namespace RollsMary.Data.Infos.Base {
             return pTargetStr;
         }
 
+        public List<GetPreviewPrintOutInfoResult> GetPreviewPrintOutInfo(GetPreviewPrintOutInfoRt pRt, ref string pMsg) {
+            List<GetPreviewPrintOutInfoResult> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _rtnList = _dc.GetPreviewPrintOutInfo(pRt.pAgentCodeIn, pRt.bMainCompNo, pRt.bMainCageCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<DataContext.SUNERP.BaseContext.GetDocumentByCategoryDocTypeResult> GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt, ref string pMsg) {
             List<DataContext.SUNERP.BaseContext.GetDocumentByCategoryDocTypeResult> _rtnList = null;
             try {
-                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(SUNERPConnectionString)) {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
                     _rtnList = _dc.GetDocumentByCategoryDocType(pRt.pRefRID, pRt.pCategory, pRt.pDocType, pRt.pSizeType, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
@@ -2977,7 +3013,7 @@ namespace RollsMary.Data.Infos.Base {
 
         public void SetProcessTelebetTranDtlFundInRef(SetProcessTelebetTranDtlFundInRefRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
-                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(SUNERPConnectionString)) {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
                     XElement pXMLHdr = null;
                     string _pXMLHdrStr = Transform.ToXML<TelebetTranDtlFundInRef>(pRt.pLst).InnerXml;
                     pXMLHdr = XElement.Parse(_pXMLHdrStr);
@@ -3000,7 +3036,7 @@ namespace RollsMary.Data.Infos.Base {
 
             List<DataContext.SUNERP.BaseContext.GetTelebetTranDtlByRowIDResult> _rtnList = null;
             try {
-                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(SUNERPConnectionString)) {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
                     _rtnList = _dc.GetTelebetTranDtlByRowID(pTelebetTranRowID).ToList();
                     pMsg = "OK";
                 }
@@ -3040,7 +3076,7 @@ namespace RollsMary.Data.Infos.Base {
 
             List<DataContext.SUNERP.BaseContext.GetAgentProfileOthers_ByAgentCodeInResult> _rtnList = null;
             try {
-                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(SUNERPConnectionString)) {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
                     _rtnList = _dc.GetAgentProfileOthers_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
                     pMsg = "OK";
                 }
@@ -3049,6 +3085,22 @@ namespace RollsMary.Data.Infos.Base {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetAgentProfileOthers_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetPokerTranCentreResponse(SetPokerTranCentreResponseRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _dc.SetPokerTranCentreResponse(pRt.pRowID, pRt.pUUID, pRt.pRecType, pRt.bMainCompNo, 0, "", ref pErrCode, ref pMsg);
+
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetPokerTranCentreResponse", _ex);
                 throw new Exception(_ex.Message);
             }
         }

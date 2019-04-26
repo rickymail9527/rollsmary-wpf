@@ -11,7 +11,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
         static RateTypeOption() {
             __lst.Add(new Option() { Key = "D", Title = Lang.txtcurrRate });
-            __lst.Add(new Option() { Key = "M", Title = Lang.txtCompRateCurrCode });
+            __lst.Add(new Option() { Key = "M", Title = Lang.global_txtMonthRate });
 
 
         }

@@ -221,25 +221,92 @@
                     Foreground="Red"
                     Text="{Binding TotalLossValStr}" />
                 <!--<TextBlock x:Name="tbTotLossVal" Text="{Binding TotalLossVal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" FontWeight="Bold" FontSize="12" Foreground="Red" VerticalAlignment="Center" />-->
-                <TextBlock
-                    Margin="10,0,0,0"
-                    VerticalAlignment="Center"
-                    Text="{x:Static lang:Lang.global_txtNumberOfCustomer}" />
-                <TextBlock
-                    VerticalAlignment="Center"
-                    FontWeight="Bold"
-                    Text="{Binding txtNumberOfCustomer}" />
-                <TextBlock VerticalAlignment="Center" Text="(" />
-                <TextBlock
-                    VerticalAlignment="Center"
-                    Foreground="Green"
-                    Text="{Binding txtNumberOfCustomerIn}" />
-                <TextBlock VerticalAlignment="Center" Text="," />
-                <TextBlock
-                    VerticalAlignment="Center"
-                    Foreground="Red"
-                    Text="{Binding txtNumberOfCustomerOut}" />
-                <TextBlock VerticalAlignment="Center" Text=")" />
+                <StackPanel Orientation="Vertical">
+                    <StackPanel Orientation="Horizontal">
+                        <!--全日人客數-->
+                        <TextBlock 
+                            Margin="10,0,0,0"
+                            VerticalAlignment="Center"
+                            Text="{x:Static lang:Lang.global_txtNumberOfCustomer}" />
+                        <TextBlock 
+                            VerticalAlignment="Center"
+                            FontWeight="Bold"
+                            Text="{Binding txtNumberOfCustomer}" />
+                        <TextBlock VerticalAlignment="Center" Text="(" />
+                        <TextBlock 
+                            VerticalAlignment="Center"
+                            Foreground="Green"
+                            Text="{Binding txtNumberOfCustomerIn}" />
+                        <TextBlock VerticalAlignment="Center" Text="," />
+                        <TextBlock 
+                            VerticalAlignment="Center"
+                            Foreground="Red"
+                            Text="{Binding txtNumberOfCustomerOut}" />
+                        <TextBlock  VerticalAlignment="Center" Text=")" />
+                        <!--電投人客數-->
+                        <TextBlock 
+                            Margin="10,0,0,0"
+                            VerticalAlignment="Center"
+                            Text="{x:Static lang:Lang.global_txtNumberOfTelbet}" />
+                        <TextBlock 
+                            VerticalAlignment="Center"
+                            FontWeight="Bold"
+                            Text="{Binding txtNumberOfTelbet}" />
+                        <TextBlock VerticalAlignment="Center" Text="(" />
+                        <TextBlock 
+                            VerticalAlignment="Center"
+                            Foreground="Green"
+                            Text="{Binding txtNumberOfTelbetIn}" />
+                        <TextBlock VerticalAlignment="Center" Text="," />
+                        <TextBlock 
+                            VerticalAlignment="Center"
+                            Foreground="Red"
+                            Text="{Binding txtNumberOfTelbetOut}" />
+                        <TextBlock  VerticalAlignment="Center" Text=")" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <!--現場人客數-->
+                        <TextBlock 
+                            Margin="10,0,0,0"
+                            VerticalAlignment="Center"
+                            Text="{x:Static lang:Lang.global_txtNumberOfLiveSum}" />
+                        <TextBlock 
+                            VerticalAlignment="Center"
+                            FontWeight="Bold"
+                            Text="{Binding txtNumberOfLive}" />
+                        <TextBlock VerticalAlignment="Center" Text="(" />
+                        <TextBlock 
+                            VerticalAlignment="Center"
+                            Foreground="Green"
+                            Text="{Binding txtNumberOfLiveIn}" />
+                        <TextBlock VerticalAlignment="Center" Text="," />
+                        <TextBlock xml:space="preserve"
+                            VerticalAlignment="Center"
+                            Foreground="Red"
+                            Text="{Binding txtNumberOfliveOut}" />
+                        <TextBlock  VerticalAlignment="Center" Text=")" />
+                        <!--好e投人客數-->
+                        <TextBlock 
+                            Margin="10,0,0,0"
+                            VerticalAlignment="Center"
+                            Text="{x:Static lang:Lang.global_txtNumberOfEasyBet}"/>
+                        <TextBlock 
+                            VerticalAlignment="Center"
+                            FontWeight="Bold"
+                            Text="{Binding txtNumberOfEasyBet}" />
+                        <TextBlock VerticalAlignment="Center" Text="(" />
+                        <TextBlock 
+                            VerticalAlignment="Center"
+                            Foreground="Green"
+                            Text="{Binding txtNumberOfEasyBetIn}" />
+                        <TextBlock VerticalAlignment="Center" Text="," />
+                        <TextBlock 
+                            VerticalAlignment="Center"
+                            Foreground="Red"
+                            Text="{Binding txtNumberOfEasyBetOut}" />
+                        <TextBlock  VerticalAlignment="Center" Text=")" />
+                    </StackPanel>
+                </StackPanel>
             </StackPanel>
         </StackPanel>
         <AdornerDecorator>
@@ -608,8 +675,7 @@
                                                 <Border Margin="0,0,3,0">
                                                     <Border.Background>
                                                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                            <GradientStop Offset="0" Color="#E51400" />
-                                                            <GradientStop Offset="0.5" Color="#D61300" />
+                                                            <GradientStop Offset="0.5" Color="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}" />
                                                         </LinearGradientBrush>
                                                     </Border.Background>
                                                     <TextBlock Text="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
@@ -725,6 +791,7 @@
                                 </GridViewColumn>
                                 <GridViewColumn DisplayMemberBinding="{Binding wTableFollowByCName}" Header="{x:Static lang:Lang.txtTableFollower}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wAdmissionID}" Header="{x:Static lang:Lang.txtSession}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wIsUsedRouteMachine, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:YesNoOptLst.Options}}" Header="{x:Static lang:Lang.global_txtGunnerMachine}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.global_txtStatus}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>

@@ -72,6 +72,7 @@
     <Reference Include="PresentationFramework" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Model\Extend\GetAgentChipsByCageResult.cs" />
     <Compile Include="Model\GetChipIIOURefNo_ByAgentAllResult.cs" />
     <Compile Include="Model\GetChipIIOURefNo_ByAgentResult.cs" />
     <Compile Include="Model\GetGroupMarkerInfo_ByAgentResult.cs" />
@@ -348,6 +349,9 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SCMv3TeleBetApprovalFundInCompleteRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.SendOpTeleBetMonitoringSMSRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetBaseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -392,6 +396,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\StoreService\StoreService121.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\StoreService\StoreService122.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\StoreService\StoreService2.xsd">

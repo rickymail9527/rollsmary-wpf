@@ -2446,6 +2446,7 @@ namespace RollsMary.WebAPI.UO.Controllers.V1 {
                         _rtn.gender = _result.wSex.ToString();
                         _rtn.account_type_code_TT = _result.wAccountTypeCode_TT;
                         _rtn.account_type_code = _result.wAccountTypeCode;
+                        _rtn.agent_tiers = _result.wAgentTiers;
                         _rtn.account_type = _result.wAccountType;
                         _rtn.create_date = _result.wCreateDate;
                         _rtn.phone_no = _result.wTel;

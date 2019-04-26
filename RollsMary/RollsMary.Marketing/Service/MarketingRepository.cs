@@ -1027,6 +1027,18 @@ namespace RollsMary.Marketing.Service {
             return _rp;
         }
 
+        public GetEAgentMDLstRp GetEAgentMDLst(GetEAgentMDLstRt pRt) {
+            GetEAgentMDLstRp _rp = new GetEAgentMDLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = _client.GetEAgentMDLst(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
         public async Task<GetEAgentMDInfoRp> GetEAgentMDInfoAsync(GetEAgentMDInfoRt pRt) {
             GetEAgentMDInfoRp _rp = new GetEAgentMDInfoRp();
             using (var _client = CreateClient()) {
@@ -1436,5 +1448,18 @@ namespace RollsMary.Marketing.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetEAgentMDCompInfoByRowIDRp> GetEAgentMDCompInfo_ByRowIDAsync(long RowID) {
+            GetEAgentMDCompInfoByRowIDRp _rp = new GetEAgentMDCompInfoByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetEAgentMDCompInfo_ByRowIDAsync(new GetByRowIdRt() { RowID = RowID });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
     }
 }

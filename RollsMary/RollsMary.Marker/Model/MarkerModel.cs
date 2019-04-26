@@ -37,5 +37,16 @@ namespace RollsMary.Marker.Model {
 
         public long wTelebetWalletRowID { get; set; }
 
+
+        /// <summary>
+        /// FOR ROLLING CENTRE (FLOWSET)
+        /// </summary>
+        public string wRollingBatchGuid { get; set; }
+        public string wRollingCentreRefNo { get; set; }
+        public string wRollingCentrePlayType { get; set; }
+        public string wRollingAgentCodeIn { get; set; }
+
+        public TransferRollingModel RollingDtl { get; set; }
+
     }
 }

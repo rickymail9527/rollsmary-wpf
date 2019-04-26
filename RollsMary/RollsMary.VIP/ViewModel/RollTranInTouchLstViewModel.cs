@@ -1,5 +1,6 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
@@ -25,7 +26,7 @@ namespace RollsMary.VIP.ViewModel {
             //Clean all the vm which u use in this vm
 
             UcAgentVM.Cleanup();
-            UcDateVM.Cleanup();
+            UcDateTimePeriodVM.Cleanup();
 
             base.Cleanup();
 
@@ -68,25 +69,47 @@ namespace RollsMary.VIP.ViewModel {
         //}
 
 
-        private UcDateViewModel _UcDateVM;
+        //private UcDateViewModel _UcDateVM;
 
-        public UcDateViewModel UcDateVM {
+        //public UcDateViewModel UcDateVM {
+        //    get {
+        //        if (_UcDateVM == null) {
+        //            _UcDateVM = new UcDateViewModel();
+        //            _UcDateVM.IsShowDate = true;
+        //            // _UcDateVM.wDate = LoginInfo.wPlaceDate;
+        //            _UcDateVM.wDate = DateTime.Now.Date;
+        //            //_UcAgentVM.vis
+        //            //_UcDateVM.wDateText = Lang.wInDateTime + " : ";
+        //            _UcDateVM.IsShowDateText = false;
+        //            // _UcDateVM.DatePickerDisplayDateStart = DateTime.Now;
+        //        }
+        //        return _UcDateVM;
+        //    }
+        //    set {
+        //        Set(() => UcDateVM, ref _UcDateVM, value);
+        //    }
+        //}
+
+        private UcDateTimePeriodViewModel _UcDateTimePeriodVM;
+        public UcDateTimePeriodViewModel UcDateTimePeriodVM {
             get {
-                if (_UcDateVM == null) {
-                    _UcDateVM = new UcDateViewModel();
-                    _UcDateVM.IsShowDate = true;
-                    // _UcDateVM.wDate = LoginInfo.wPlaceDate;
-                    _UcDateVM.wDate = DateTime.Now.Date;
-                    //_UcAgentVM.vis
-                    //_UcDateVM.wDateText = Lang.wInDateTime + " : ";
-                    _UcDateVM.IsShowDateText = false;
-                    // _UcDateVM.DatePickerDisplayDateStart = DateTime.Now;
+                if (_UcDateTimePeriodVM == null) {
+
+                    _UcDateTimePeriodVM = new UcDateTimePeriodViewModel();
+                    _UcDateTimePeriodVM.IsShowTime = false;
+                    _UcDateTimePeriodVM.IsShowDateShift = false;
+                    //UcDateTimePeriodVM.wFmDate = UcDateTimePeriodVM.wToDate = null;
+                    UcDateTimePeriodVM.wFmDate = UcDateTimePeriodVM.wToDate = DateTime.Now;
+                    UcDateTimePeriodVM.VisTxtDate = Visibility.Collapsed;
+                    UcDateTimePeriodVM.txtDate = Lang.txtDateOption + ":";
+
+
+
                 }
-                return _UcDateVM;
+
+                return _UcDateTimePeriodVM;
             }
-            set {
-                Set(() => UcDateVM, ref _UcDateVM, value);
-            }
+            set { Set(() => UcDateTimePeriodVM, ref _UcDateTimePeriodVM, value); }
         }
 
 
@@ -323,7 +346,8 @@ namespace RollsMary.VIP.ViewModel {
         public override void Run_ResetCommand() {
             // Cleanup();
             UcAgentVM = null;
-            UcDateVM = null;
+            //UcDateVM = null;
+            UcDateTimePeriodVM = null;
             wSelectedInTouchStatus = "";
             wCompanyValue = "0";
 
@@ -377,14 +401,16 @@ namespace RollsMary.VIP.ViewModel {
                     _rt = new GetRollTranInTouchLstRt() {
                         pCompNo = int.Parse(wCompanyValue),
                         pAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                        pInDate = UcDateVM.wDate,
+                        pFromDate = UcDateTimePeriodVM.wFmDate,
+                        pToDate = UcDateTimePeriodVM.wToDate,
                         pStatus = string.IsNullOrEmpty(wSelectedInTouchStatus) ? null : wSelectedInTouchStatus
                     };
                 } else {
                     _rt = new GetRollTranInTouchLstRt() {
                         pCompNo = 0,
                         pAgentCodeIn = null,
-                        pInDate = null,
+                        pFromDate = DateTime.Today,
+                        pToDate = DateTime.Today,
                         pStatus = null
                     };
                 }
@@ -455,11 +481,12 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         private void OnExportCommand() {
-            String strExtend = string.Format("pReport={0}&pCompNo={1}&pAgentCodeIn={2}&pInDate={3}&pStatus={4}",
+            String strExtend = string.Format("pReport={0}&pCompNo={1}&pAgentCodeIn={2}&pFromDate={3}&pToDate={4}&pStatus={5}",
                                              "ROLLTRANINTOUCHRPT",
                                              wCompanyValue,
                                              UcAgentVM.wAgentCodeIn,
-                                             UcDateVM.wDate == LoginInfo.wPlaceDate ? DateTime.MinValue : UcDateVM.wDate,
+                                             Utils.DateTimeToString(UcDateTimePeriodVM.wFmDate == LoginInfo.wPlaceDate ? DateTime.MinValue : UcDateTimePeriodVM.wFmDate, ConstantString.STR_DATE),
+                                             Utils.DateTimeToString(UcDateTimePeriodVM.wToDate == LoginInfo.wPlaceDate ? DateTime.MinValue : UcDateTimePeriodVM.wToDate, ConstantString.STR_DATE),
                                              string.IsNullOrEmpty(wSelectedInTouchStatus) ? null : wSelectedInTouchStatus
                                              );
 
@@ -819,4 +846,3 @@ namespace RollsMary.VIP.ViewModel {
 
 
 }
-

@@ -15,11 +15,21 @@ namespace RollsMary.CreditControl.Helper {
         }
 
         public void showSuccessMessage() {
-            __callbackVM.ShowMessage(Share.Global.Constants.DialogType.Information, Lang.global_msgSuccess);
+            GalaSoft.MvvmLight.Threading.DispatcherHelper.UIDispatcher.Invoke(() => {
+                __callbackVM.ShowMessage(Share.Global.Constants.DialogType.Information, Lang.global_msgSuccess);
+            });
         }
 
         public void showSaveFailMessage(string errmsg) {
-            __callbackVM.ShowMessage(Share.Global.Constants.DialogType.Error, Lang.global_msgFail + "," + errmsg);
+            GalaSoft.MvvmLight.Threading.DispatcherHelper.UIDispatcher.Invoke(() => {
+                __callbackVM.ShowMessage(Share.Global.Constants.DialogType.Error, Lang.global_msgFail + "," + errmsg);
+            });
+        }
+
+        public void showErrorMessage(string errmsg) {
+            GalaSoft.MvvmLight.Threading.DispatcherHelper.UIDispatcher.Invoke(() => {
+                __callbackVM.ShowMessage(Share.Global.Constants.DialogType.Error, errmsg);
+            });
         }
 
         //public void PassObjectToMary(object test) {

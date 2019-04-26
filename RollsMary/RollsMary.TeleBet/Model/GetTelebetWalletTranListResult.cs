@@ -15,6 +15,7 @@ namespace RollsMary.TeleBet.TelebetService {
 
         private decimal _RatioAmount;
         public decimal RatioAmount {
+
             get {
                 return Math.Round(Amount * (100 - Ratio) / 100, 2);
             }

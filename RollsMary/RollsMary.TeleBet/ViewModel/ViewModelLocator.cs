@@ -42,6 +42,10 @@ namespace RollsMary.TeleBet.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetTranPlayTypeInfoViewModel>();
                 SimpleIoc.Default.Register<SCMv3TelebetAdjustRollingViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetAdjustRollingConfirmViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetTranDtlTransferAllTranViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetGameHistViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupSCMv3TeleBetGameRollingHistViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetTranCheckOutViewModel>();
             } else {
                 SimpleIoc.Default.Register<TeleBet.Service.ITelebetRepository, TeleBet.Service.TelebetRepository>();
                 SimpleIoc.Default.Register<Popup.PopupTelebetCustLogDtlViewModel>();
@@ -75,6 +79,10 @@ namespace RollsMary.TeleBet.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetTranPlayTypeInfoViewModel>();
                 SimpleIoc.Default.Register<SCMv3TelebetAdjustRollingViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetAdjustRollingConfirmViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetTranDtlTransferAllTranViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetGameHistViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupSCMv3TeleBetGameRollingHistViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetTranCheckOutViewModel>();
             }
 
         }
@@ -296,6 +304,34 @@ namespace RollsMary.TeleBet.ViewModel {
             return _vm;
         }
 
+        public static Popup.PopupSCMv3TelebetTranDtlTransferAllTranViewModel PopupSCMv3TelebetTranDtlTransferAllTran(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupSCMv3TelebetTranDtlTransferAllTranViewModel>(pKey);
+            Popup.PopupSCMv3TelebetTranDtlTransferAllTranViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupSCMv3TelebetTranDtlTransferAllTranViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupSCMv3TelebetGameHistViewModel PopupSCMv3TelebetGameHist(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupSCMv3TelebetGameHistViewModel>(pKey);
+            Popup.PopupSCMv3TelebetGameHistViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupSCMv3TelebetGameHistViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupSCMv3TeleBetGameRollingHistViewModel PopupSCMv3TeleBetGameRollingHist(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupSCMv3TeleBetGameRollingHistViewModel>(pKey);
+            Popup.PopupSCMv3TeleBetGameRollingHistViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupSCMv3TeleBetGameRollingHistViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupSCMv3TelebetTranCheckOutViewModel PopupSCMv3TelebetTranCheckOut(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupSCMv3TelebetTranCheckOutViewModel>(pKey);
+            Popup.PopupSCMv3TelebetTranCheckOutViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupSCMv3TelebetTranCheckOutViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Popup.PopupTelebetCustLogDtlViewModel>();
             SimpleIoc.Default.Unregister<CustChipTranDtlViewModel>();
@@ -327,6 +363,10 @@ namespace RollsMary.TeleBet.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupSCMv3TelebetTranPlayTypeInfoViewModel>();
             SimpleIoc.Default.Unregister<SCMv3TelebetAdjustRollingViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupSCMv3TelebetAdjustRollingConfirmViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupSCMv3TelebetTranDtlTransferAllTranViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupSCMv3TelebetGameHistViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupSCMv3TeleBetGameRollingHistViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupSCMv3TelebetTranCheckOutViewModel>();
         }
 
     }

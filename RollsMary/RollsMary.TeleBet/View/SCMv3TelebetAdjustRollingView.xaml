@@ -32,6 +32,12 @@
                     <uc:UcDateShiftView DataContext="{Binding UcDateShiftVM}"/>
                     <uc:UcAgentView DataContext="{Binding UcAgentCdVM}"/>
                     <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{x:Static lang:Lang.wChipCode}" Style="{StaticResource LabelStyle}" />
+                        <b:ListBoxEx ItemsSource="{x:Static opt:SCMV3ChipCodeTypeOptLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" 
+                                Width="240" Margin="5,0,0,0"
+                                  SelectedValue="{Binding ChipCode}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
                         <TextBlock Text="{x:Static lang:Lang.wRolling_10K}" Style="{StaticResource LabelStyle}" />
                         <TextBox
                                 Width="100"

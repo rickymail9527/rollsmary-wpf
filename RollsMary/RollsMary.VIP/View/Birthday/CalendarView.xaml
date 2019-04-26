@@ -10,7 +10,7 @@
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:sdk="clr-namespace:RollsMary.Share.CRM.Controls;assembly=RollsMary.Share"
     xmlns:crm_util="clr-namespace:RollsMary.Share.CRM.Helper;assembly=RollsMary.Share"
-    x:Name="Calendar"
+    x:Name="VIPCalendar"
     crm_util:Visual.AncestorName="RootGrid">
     <UserControl.Resources>
         <ResourceDictionary>
@@ -75,15 +75,18 @@
                     </ToggleButton>
                     <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding SelectedRegion.Title}" />
                 </DockPanel>
-                <sdk:Calendar SelectedDate="{Binding SelectedDate, Mode=OneWayToSource}">
+                <sdk:Calendar x:Name="Calendar" SelectedDate="{Binding SelectedDate, Mode=OneWayToSource}">
                     <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="ItemsChanged">
-                            <ei:CallMethodAction MethodName="Calendar_ItemsChanged" TargetObject="{Binding}" />
+                        <i:EventTrigger EventName="Loaded">
+                            <i:CallMethodAction MethodName="Calendar_ItemsChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=Calendar, Path=Items}"/>
                         </i:EventTrigger>
+                        <ei:PropertyChangedTrigger Binding="{Binding ElementName=Calendar, Path=Items}">
+                            <i:CallMethodAction MethodName="Calendar_ItemsChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=Calendar, Path=Items}"/>
+                        </ei:PropertyChangedTrigger>
                     </i:Interaction.Triggers>
                     <sdk:Calendar.Resources>
                         <!--  此句一定要放在這裡，否則ListBoxItem會找不到  -->
-                        <BindingProxy x:Key="RootGridProxy" Value="{Binding ElementName=Calendar, Path=(crm_util:Visual.Ancestor), Mode=OneWay}" />
+                        <BindingProxy x:Key="RootGridProxy" Value="{Binding ElementName=VIPCalendar, Path=(crm_util:Visual.Ancestor), Mode=OneWay}" />
 
                         <Style TargetType="{x:Type sdk:Calendar}">
                             <Setter Property="CalendarDayStyle">

@@ -137,6 +137,7 @@
     <Compile Include="Model\QuickTranRequestChangeModel.cs" />
     <Compile Include="Model\CustExtRollRequestChangeModel.cs" />
     <Compile Include="Model\CustomerTelebetLogChangeModel.cs" />
+    <Compile Include="Model\SUNERP\PitNotificationCountModel.cs" />
     <Compile Include="Model\SUNERP\SUNERPDataAnalyseBaseModel.cs" />
     <Compile Include="Model\SUNERP\SUNERPDataAnalyseCountModel.cs" />
     <Compile Include="Model\UserSettingsChangeModel.cs" />

@@ -1785,5 +1785,21 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetEAgentMDCompInfoByRowIDRp GetEAgentMDCompInfo_ByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt) {
+            GetEAgentMDCompInfoByRowIDRp _rp = new GetEAgentMDCompInfoByRowIDRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wResult = _info.GetEAgentMDCompInfo_ByRowID(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
     }
 }

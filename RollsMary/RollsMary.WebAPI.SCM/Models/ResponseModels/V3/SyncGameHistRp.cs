@@ -24,7 +24,6 @@ namespace RollsMary.WebAPI.SCM.Models.ResponseModels.V3 {
 
         public string BetResult { get; set; }
 
-
         public decimal WinlossAmt { get; set; }
         public decimal CashChipAmt { get; set; }
 

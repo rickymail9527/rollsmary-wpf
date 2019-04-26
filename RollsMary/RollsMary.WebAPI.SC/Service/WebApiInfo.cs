@@ -1151,8 +1151,8 @@ namespace RollsMary.WebAPI.SC.Service {
                 throw new Exception(_ex.Message);
             }
         }
-		
-		public List<GetCompany_ByCompNoResult> GetCompany_ByCompNo(int pCompNo, ref string pMsg) {
+
+        public List<GetCompany_ByCompNoResult> GetCompany_ByCompNo(int pCompNo, ref string pMsg) {
             List<GetCompany_ByCompNoResult> _rtnList = null;
             try {
                 using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString_api)) {
@@ -1166,6 +1166,35 @@ namespace RollsMary.WebAPI.SC.Service {
                 throw new Exception(_ex.Message);
             }
 
+        }
+
+        public List<SetApiAuthLogResult> SetApiAuthLog(long pRequestID, string pProcessID, string pQueryStr, ref int? pErrCode, ref string pMsg) {
+            List<SetApiAuthLogResult> _rtnList = new List<SetApiAuthLogResult>();
+            try {
+                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString)) {
+                    _rtnList = _dc.SetApiAuthLog(pRequestID, pProcessID, pQueryStr, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetApiAuthLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
+
+        public void SetNotifyUrlLog(string pQueryStr, string pPostData, string pResponse, long pReferRID) {
+            try {
+                WriteApiLog(99, "NotifyUrl", pQueryStr, pPostData, "I", "SC", pResponse, pReferRID, "C");
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetNotifyUrlLog", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
     }
 }

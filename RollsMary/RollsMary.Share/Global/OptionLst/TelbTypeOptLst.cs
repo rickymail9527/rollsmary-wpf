@@ -24,7 +24,8 @@ namespace RollsMary.Share.Global.OptionLst {
             __lstV2.Add(new Option() { Key = "FUND_OUT", Title = Lang.txtFundOut });
             __lstV2.Add(new Option() { Key = "FUND_OUT_PROCESS", Title = Lang.txtFundOutProcess });
 
-            __lstV3.Add(new Option() { Key = "FUND_IN_REQUEST", Title = Lang.txtTelbActionType_FUND_IN });
+            __lstV3.Add(new Option() { Key = "FUND_IN", Title = Lang.txtTelbActionType_FUND_IN });
+            __lstV3.Add(new Option() { Key = "FUND_IN_REQUEST", Title = Lang.txtTelbActionType_FUND_IN_REQUEST });
             __lstV3.Add(new Option() { Key = "FUND_OUT_REQUEST", Title = Lang.txtTelbActionType_FUND_OUT_REQUEST });
             __lstV3.Add(new Option() { Key = "FUND_OUT_SUCCESS", Title = Lang.txtTelbActionType_FUND_OUT_SUCCESS });
             __lstV3.Add(new Option() { Key = "PLAY_EXIT", Title = Lang.txtTelbActionType_PLAY_EXIT });
@@ -32,6 +33,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lstV3.Add(new Option() { Key = "TRANSFER_FUND_OUT", Title = Lang.txtTelbActionType_TRANSFER_FUND_OUT });
             __lstV3.Add(new Option() { Key = "EXCHANGE", Title = Lang.txtTelbActionType_EXCHANGE });
             __lstV3.Add(new Option() { Key = "ROLLBACK_EXCHANGE", Title = Lang.txtTelbActionType_ROLLBACK_EXCHANGE });
+            __lstV3.Add(new Option() { Key = "ROLLING", Title = Lang.txtTelbActionType_ROLLING });
         }
 
         public static List<Option> Options { get { return __lst; } }

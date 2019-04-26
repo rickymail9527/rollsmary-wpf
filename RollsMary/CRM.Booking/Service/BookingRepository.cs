@@ -649,12 +649,21 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetDeptResponseRoomLst(pRt));
         }
 
+        public GetDeptReqRoomSummaryRp GetDeptReqRoomSummary(GetDeptReqRoomSummaryRt pRt) {
+            return this.Invoke(_client => _client.GetDeptReqRoomSummary(pRt));
+        }
+
         public GetDeptRoomCalendarSummaryRp GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt) {
             return this.Invoke(_client => _client.GetDeptRoomCalendarSummary(pRt));
         }
 
         public GetEventCalendarSummaryRp GetEventCalendarSummary(GetEventCalendarSummaryRt pRt) {
             return this.Invoke(_client => _client.GetEventCalendarSummary(pRt));
+        }
+
+
+        public GetDeptRoomWeekCalendarSummaryRp GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt) {
+            return this.Invoke(_client => _client.GetDeptRoomWeekCalendarSummary(pRt));
         }
 
         public GetRollingAndWinLossForThreeMonthRp GetRollingAndWinLossForThreeMonth(GetRollingAndWinLossForThreeMonthRt pRt) {
@@ -695,6 +704,10 @@ namespace CRM.Booking.Service {
 
         public SetSMSDeptResponseRoomRp SetSMSDeptResponseRoom(SetSMSDeptResponseRoomRt pRt) {
             return this.Invoke(_client => _client.SetSMSDeptResponseRoom(pRt));
+        }
+
+        public GetDeptRoomActionLogByDeptRespRoomRidRp GetDeptRoomActionLogByDeptRespRoomRid(GetDeptRoomActionLogByDeptRespRoomRidRt pRt) {
+            return this.Invoke(_client => _client.GetDeptRoomActionLogByDeptRespRoomRid(pRt));
         }
         #endregion
 

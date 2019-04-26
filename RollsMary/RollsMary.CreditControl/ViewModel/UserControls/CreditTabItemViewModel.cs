@@ -50,6 +50,13 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
         }
 
 
+        private ObservableCollection<GetCreditControlMarkerSummaryResult> __CreditControlMarkerTypeT_Summary = new ObservableCollection<GetCreditControlMarkerSummaryResult>();
+        public ObservableCollection<GetCreditControlMarkerSummaryResult> CreditControlMarkerTypeT_Summary {
+            get { return __CreditControlMarkerTypeT_Summary; }
+            set { Set(() => CreditControlMarkerTypeT_Summary, ref __CreditControlMarkerTypeT_Summary, value); }
+        }
+
+
         //<!--聯絡記錄-->
         private ObservableCollection<GetCreditControlAgentContactHistoryV2Result> __ContactHistoryData;
         public ObservableCollection<GetCreditControlAgentContactHistoryV2Result> ContactHistoryData {
@@ -71,13 +78,23 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
         public string __MarkerTabTypeM_Header = string.Format("{0}{1}{2}{3}", LoginInfo.wYearMth.Substring(0, 4), Lang.txtCutoff, LoginInfo.wYearMth.Substring(4, 2), Lang.wMontly + Lang.txtMarkerReturnTypeM);
         public string MarkerTabTypeM_Header { get { return __MarkerTabTypeM_Header; } set { Set(() => MarkerTabTypeM_Header, ref __MarkerTabTypeM_Header, string.Format("{0}{1}{2}{3}", LoginInfo.wYearMth.Substring(0, 4), Lang.txtCutoff, LoginInfo.wYearMth.Substring(4, 2), Lang.wMontly + Lang.txtMarkerReturnTypeM)); } }
-
-
+        
         private string __wReturMarkerSUM_M = "";
         public string wReturMarkerSUM_M { get { return __wReturMarkerSUM_M; } set { Set(() => wReturMarkerSUM_M, ref __wReturMarkerSUM_M, value); } }
 
         private string __wReturnPenaltySUM_M = "";
         public string wReturnPenaltySUM_M { get { return __wReturnPenaltySUM_M; } set { Set(() => wReturnPenaltySUM_M, ref __wReturnPenaltySUM_M, value); } }
+
+        public string __MarkerTabTypeT_Header = string.Format("{0}{1}{2}{3}", LoginInfo.wYearMth.Substring(0, 4), Lang.txtCutoff, LoginInfo.wYearMth.Substring(4, 2), Lang.wMontly + Lang.txtMarkerReturnTypeT);
+        public string MarkerTabTypeT_Header { get { return __MarkerTabTypeT_Header; } set { Set(() => MarkerTabTypeT_Header, ref __MarkerTabTypeT_Header, string.Format("{0}{1}{2}{3}", LoginInfo.wYearMth.Substring(0, 4), Lang.txtCutoff, LoginInfo.wYearMth.Substring(4, 2), Lang.wMontly + Lang.txtMarkerReturnTypeT)); } }
+
+        private string __wReturMarkerSUM_T = "";
+        public string wReturMarkerSUM_T { get { return __wReturMarkerSUM_T; } set { Set(() => wReturMarkerSUM_T, ref __wReturMarkerSUM_T, value); } }
+
+        private string __wReturnPenaltySUM_T = "";
+        public string wReturnPenaltySUM_T { get { return __wReturnPenaltySUM_T; } set { Set(() => wReturnPenaltySUM_T, ref __wReturnPenaltySUM_T, value); } }
+
+
 
         private GetCreditControlAgentResult __CreditControlAgent;
         public GetCreditControlAgentResult CreditControlAgent {
@@ -168,6 +185,9 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
         private Visibility __MarkerReturnMVis = Visibility.Visible;
         public Visibility MarkerReturnMVis { get { return __MarkerReturnMVis; } set { Set(() => MarkerReturnMVis, ref __MarkerReturnMVis, value); } }
 
+        private Visibility __MarkerReturnTVis = Visibility.Visible;
+        public Visibility MarkerReturnTVis { get { return __MarkerReturnTVis; } set { Set(() => MarkerReturnTVis, ref __MarkerReturnTVis, value); } }
+
         private Visibility __MarkerReturnInfoVis = Visibility.Visible;
         public Visibility MarkerReturnInfoVis { get { return __MarkerReturnInfoVis; } set { Set(() => MarkerReturnInfoVis, ref __MarkerReturnInfoVis, value); } }
 
@@ -179,6 +199,9 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
         private bool __MarkerReturnCIsSelected = true;
         public bool MarkerReturnCIsSelected { get { return __MarkerReturnCIsSelected; } set { Set(() => MarkerReturnCIsSelected, ref __MarkerReturnCIsSelected, value); } }
+
+        private bool __MarkerReturnTIsSelected = true;
+        public bool MarkerReturnTIsSelected { get { return __MarkerReturnTIsSelected; } set { Set(() => MarkerReturnTIsSelected, ref __MarkerReturnTIsSelected, value); } }
 
         private Visibility __OtherVis = Visibility.Visible;
         public Visibility OtherVis { get { return __OtherVis; } set { Set(() => OtherVis, ref __OtherVis, value); } }
@@ -195,12 +218,14 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                     MarkerReturnVis = Visibility.Visible;
                     MarkerReturnCVis = Visibility.Visible;
                     MarkerReturnMVis = Visibility.Visible;
+                    MarkerReturnTVis = Visibility.Visible;
                     MarkerReturnInfoVis = Visibility.Visible;
                     OtherVis = Visibility.Visible;
 
                     MarkerReturnIsSelected = true;
-                    MarkerReturnCIsSelected = true;
+                    MarkerReturnCIsSelected = false;
                     MarkerReturnMIsSelected = false;
+                    MarkerReturnTIsSelected = false;
                     OtherIsSelected = false;
                     break;
 
@@ -208,12 +233,14 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                     MarkerReturnVis = Visibility.Visible;
                     MarkerReturnCVis = Visibility.Visible;
                     MarkerReturnMVis = Visibility.Visible;
+                    MarkerReturnTVis = Visibility.Visible;
                     MarkerReturnInfoVis = Visibility.Visible;
                     OtherVis = Visibility.Collapsed;
 
                     MarkerReturnIsSelected = true;
-                    MarkerReturnCIsSelected = true;
+                    MarkerReturnCIsSelected = false;
                     MarkerReturnMIsSelected = false;
+                    MarkerReturnTIsSelected = false;
                     OtherIsSelected = false;
                     break;
 
@@ -221,12 +248,14 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                     MarkerReturnVis = Visibility.Collapsed;
                     MarkerReturnCVis = Visibility.Visible;
                     MarkerReturnMVis = Visibility.Collapsed;
+                    MarkerReturnTVis = Visibility.Collapsed;
                     MarkerReturnInfoVis = Visibility.Collapsed;
                     OtherVis = Visibility.Collapsed;
 
                     MarkerReturnIsSelected = false;
                     MarkerReturnCIsSelected = true;
                     MarkerReturnMIsSelected = false;
+                    MarkerReturnTIsSelected = false;
                     OtherIsSelected = false;
                     break;
 
@@ -234,12 +263,28 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                     MarkerReturnVis = Visibility.Collapsed;
                     MarkerReturnCVis = Visibility.Collapsed;
                     MarkerReturnMVis = Visibility.Visible;
+                    MarkerReturnTVis = Visibility.Collapsed;
                     MarkerReturnInfoVis = Visibility.Collapsed;
                     OtherVis = Visibility.Collapsed;
 
                     MarkerReturnIsSelected = false;
                     MarkerReturnCIsSelected = false;
                     MarkerReturnMIsSelected = true;
+                    MarkerReturnTIsSelected = false;
+                    OtherIsSelected = false;
+                    break;
+                case CreditTabItemVisType.MarkerT:
+                    MarkerReturnVis = Visibility.Collapsed;
+                    MarkerReturnCVis = Visibility.Collapsed;
+                    MarkerReturnMVis = Visibility.Collapsed;
+                    MarkerReturnTVis = Visibility.Visible;
+                    MarkerReturnInfoVis = Visibility.Collapsed;
+                    OtherVis = Visibility.Collapsed;
+
+                    MarkerReturnIsSelected = false;
+                    MarkerReturnCIsSelected = false;
+                    MarkerReturnMIsSelected =false;
+                    MarkerReturnTIsSelected = true;
                     OtherIsSelected = false;
                     break;
 
@@ -247,12 +292,14 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                     MarkerReturnVis = Visibility.Collapsed;
                     MarkerReturnCVis = Visibility.Collapsed;
                     MarkerReturnMVis = Visibility.Collapsed;
+                    MarkerReturnTVis = Visibility.Collapsed;
                     MarkerReturnInfoVis = Visibility.Visible;
                     OtherVis = Visibility.Visible;
 
                     MarkerReturnIsSelected = false;
                     MarkerReturnCIsSelected = false;
                     MarkerReturnMIsSelected = false;
+                    MarkerReturnTIsSelected = false;
                     OtherIsSelected = true;
                     break;
             }
@@ -270,6 +317,10 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
             if (pTabItem == CreditTabItemVisType.All || pTabItem == CreditTabItemVisType.MarkerM) {
                 Load_MarkerTypeM_Summary(pAgentCodeIn); // M還M
+            }
+
+            if (pTabItem == CreditTabItemVisType.All || pTabItem == CreditTabItemVisType.MarkerT) {
+                Load_MarkerTypeT_Summary(pAgentCodeIn); // M還M
             }
 
             if (pTabItem == CreditTabItemVisType.All || pTabItem == CreditTabItemVisType.Other) {
@@ -314,6 +365,23 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                     wReturnPenaltySUM_M = Func.GetValueByBase(CreditControlMarkerTypeM_Summary.Sum(s => s.wPenaltyHKD) ?? 0).ToString(ConstantString.STR_AMT_FORMAT) + Lang.global_txtTenk;
                 } else {
                     CreditControlMarkerTypeM_Summary = null;
+                }
+            } finally {
+                IsMarkerStatusBusy = false;
+            }
+        }
+
+        public async void Load_MarkerTypeT_Summary(string pAgentCodeIn) {
+            try {
+                IsMarkerStatusBusy = true;
+                GetCreditControlMarkerSummaryRp _u = await _repository.GetCreditControlMarkerSummaryAsync(new GetCreditControlMarkerSummaryRt() { pAgentCodeIn = pAgentCodeIn, pReturnType = "T" });
+
+                if (_u.wRecordCount > 0) {
+                    CreditControlMarkerTypeT_Summary = new ObservableCollection<GetCreditControlMarkerSummaryResult>(_u.wLst);
+                    wReturMarkerSUM_T = Func.GetValueByBase(CreditControlMarkerTypeT_Summary.Sum(s => s.wAmountHKD) ?? 0).ToString(ConstantString.STR_AMT_FORMAT) + Lang.global_txtTenk;
+                    wReturnPenaltySUM_T = Func.GetValueByBase(CreditControlMarkerTypeT_Summary.Sum(s => s.wPenaltyHKD) ?? 0).ToString(ConstantString.STR_AMT_FORMAT) + Lang.global_txtTenk;
+                } else {
+                    CreditControlMarkerTypeT_Summary = null;
                 }
             } finally {
                 IsMarkerStatusBusy = false;
@@ -437,12 +505,16 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
                 case "IOUC_Detial":
                 case "IOUM_Detial":
+                case "IOUT_Detial":
                 case "Pop_ReturnMarker_C":
                 case "Pop_ReturnMarker_M":
+                case "Pop_ReturnMarker_T":
                 case "Pop_ReturnPenalty_C":
                 case "Pop_ReturnPenalty_M":
+                case "Pop_ReturnPenalty_T":
                 case "Pop_ReturnAll_C":
                 case "Pop_ReturnAll_M":
+                case "Pop_ReturnAll_T":
                 case "ContactHistory":
                 case "ContactMthordAndMeetingHistory":
                 case "NoticeHistory":
@@ -494,9 +566,34 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
             #endregion
 
+            string _pReturnType = "C";
+
+            switch (_pPage) {
+                case "IOUM_Detial":
+                case "Pop_ReturnMarker_M":
+                case "Pop_ReturnPenalty_M":
+                case "Pop_ReturnAll_M":
+                    _pReturnType = "M";
+                    break;
+                case "IOUT_Detial":
+                case "Pop_ReturnMarker_T":
+                case "Pop_ReturnPenalty_T":
+                case "Pop_ReturnAll_T":
+                    _pReturnType = "T";
+                    break;
+                case "IOUC_Detial":
+                case "Pop_ReturnMarker_C":
+                case "Pop_ReturnPenalty_C":
+                case "Pop_ReturnAll_C":
+                default:
+                    _pReturnType = "C";
+                    break;
+            }
+
             switch (_pPage) {
                 case "IOUC_Detial":
                 case "IOUM_Detial":
+                case "IOUT_Detial":
                     #region "IOUM_Detial"
                     _GridView.Columns.Add(_Col_wType);
                     _GridView.Columns.Add(_Col_wTranType_IOU);
@@ -509,10 +606,11 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                     _GridView.Columns.Add(_Col_wOutstanding);
                     _GridView.Columns.Add(_Col_wReturnType);
 
+
                     GetCreditControlMarkerDtlRp __PopupMarkerDtl_M_Rp =
                         _repository.GetCreditControlMarkerDtl(new GetCreditControlMarkerDtlRt() {
                             pAgentCodeIn = _SelectedAgentCodeIn,
-                            pReturnType = _pPage == "IOUC_Detial" ? "C" : "M",
+                            pReturnType = _pReturnType,
                             bPageNum = 1,
                             bPageSize = 20
                         });
@@ -536,16 +634,19 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
                 case "Pop_ReturnMarker_C":
                 case "Pop_ReturnMarker_M":
+                case "Pop_ReturnMarker_T":
                     #region "Pop_ReturnMarker"
                     _GridView.Columns.Add(_Col_wDate);
                     _GridView.Columns.Add(_Col_wRefNo);
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wReturMarker);
+                    _GridView.Columns.Add(_Col_wReturnType);
+
 
                     GetCreditControlMarkerSummaryDtlRp __PopupMarkerSummaryDtlMarkerRp =
                         _repository.GetCreditControlMarkerSummaryDtl(new GetCreditControlMarkerSummaryDtlRt() {
                             pAgentCodeIn = _SelectedAgentCodeIn,
-                            pReturnType = _pPage == "Pop_ReturnMarker_C" ? "C" : "M",
+                            pReturnType = _pReturnType,
                             pCurrCode = ((GetCreditControlMarkerSummaryResult)_pRecord).wCurrCode,
                             pDate = ((GetCreditControlMarkerSummaryResult)_pRecord).wDate
                         });
@@ -569,16 +670,18 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
                 case "Pop_ReturnPenalty_C":
                 case "Pop_ReturnPenalty_M":
+                case "Pop_ReturnPenalty_T":
                     #region "Pop_ReturnPenalty"
                     _GridView.Columns.Add(_Col_wDate);
                     _GridView.Columns.Add(_Col_wRefNo);
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wReturnPenalty);
+                    _GridView.Columns.Add(_Col_wReturnType);
 
                     GetCreditControlMarkerSummaryDtlRp __PopupMarkerSummaryDtlPenaltyRp =
                         _repository.GetCreditControlMarkerSummaryDtl(new GetCreditControlMarkerSummaryDtlRt() {
                             pAgentCodeIn = _SelectedAgentCodeIn,
-                            pReturnType = _pPage == "Pop_ReturnPenalty_C" ? "C" : "M",
+                            pReturnType = _pReturnType,
                             pCurrCode = ((GetCreditControlMarkerSummaryResult)_pRecord).wCurrCode,
                             pDate = ((GetCreditControlMarkerSummaryResult)_pRecord).wDate
                         });
@@ -602,16 +705,18 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
                 case "Pop_ReturnAll_C":
                 case "Pop_ReturnAll_M":
+                case "Pop_ReturnAll_T":
                     #region "Pop_ReturnAll"
                     _GridView.Columns.Add(_Col_wDate);
                     _GridView.Columns.Add(_Col_wRefNo);
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wPaidAmt);
+                    _GridView.Columns.Add(_Col_wReturnType);
 
                     GetCreditControlMarkerSummaryDtlRp __PopupMarkerSummaryDtlAllRp =
                         _repository.GetCreditControlMarkerSummaryDtl(new GetCreditControlMarkerSummaryDtlRt() {
                             pAgentCodeIn = _SelectedAgentCodeIn,
-                            pReturnType = _pPage == "Pop_ReturnAll_C" ? "C" : "M",
+                            pReturnType = _pReturnType,
                             pCurrCode = ((GetCreditControlMarkerSummaryResult)_pRecord).wCurrCode,
                             pDate = ((GetCreditControlMarkerSummaryResult)_pRecord).wDate
                         });

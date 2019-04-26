@@ -216,6 +216,8 @@ namespace RollsMary.Marker.ViewModel {
                 _tranType = "SR";
             else if (_data.wTranType == "CIO")
                 _tranType = "CIR";
+            else if (_data.wTranType == "PO")
+                _tranType = "PR";
 
             //           
             if (_data.wIOUType == "CH") {
@@ -479,6 +481,17 @@ namespace RollsMary.Marker.ViewModel {
                 Run_CloseCommand();
                 return;
             }
+
+            //OP#25936,Poker 退碼
+            if (ParamIn.bType == ViewModelCode.POKERCENTREDTL) {
+                if (pTCM.pTME == null) {
+                    pTCM.pTME = new TransferModelExtend();
+                }
+                pTCM.pTME.FlowCd = ViewModelCode.POKERCENTREDTL;
+                pTCM.pTME.PokerTranCentreRowID = ParamIn.bRowID;
+                pTCM.pTME.RecType = ParamIn.bMsg;
+            }
+
             bool _RtnResult = Set_Transfer(ref pTCM, true);
             if (_RtnResult) {
 
@@ -693,7 +706,7 @@ namespace RollsMary.Marker.ViewModel {
                         });
 
                         wPenaltyRtnAmount = item.wTTLPenalty;
-                        UcAmountVM.wAmount = item.wTTLPendingAmount;
+                        UcAmountVM.wAmount = ParamIn.bType == ViewModelCode.POKERCENTREDTL ? 0: item.wTTLPendingAmount;   //OP#25936,Poker 退碼,wAmount 默認0
 
 
                         __MaxPendingAmount = item.wTTLPendingAmount;

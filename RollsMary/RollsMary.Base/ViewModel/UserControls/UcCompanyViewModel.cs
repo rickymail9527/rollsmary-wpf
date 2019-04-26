@@ -202,6 +202,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private bool __isShowBPlayCompany = false;
         public bool IsShowBPlayCompany { get { return __isShowBPlayCompany; } set { Set(() => IsShowBPlayCompany, ref __isShowBPlayCompany, value); } }
 
+        private bool __IsShowHideCurrCode = false;
+        public bool IsShowHideCurrCode { get { return __IsShowHideCurrCode; } set { Set(() => IsShowHideCurrCode, ref __IsShowHideCurrCode, value); } }
+
         private bool __isEnabled = true;
         public bool wIsEnabled {
             get { return __isEnabled; }
@@ -222,6 +225,15 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set {
                 Set(() => IsBPlayCompany, ref __isBPlayCompany, value);
                 RaisePropertyChanged("CompanyResult");
+            }
+        }
+
+        private bool __IsHideCurrCode = false;
+        public bool IsHideCurrCode {
+            get { return __IsHideCurrCode; }
+            set {
+                Set(() => IsHideCurrCode, ref __IsHideCurrCode, value);
+                RaisePropertyChanged("CurrCodeResult");
             }
         }
 
@@ -249,7 +261,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public Visibility VisBComp {
             get { return IsShowBPlayCompany ? Visibility.Visible : Visibility.Collapsed; }
         }
-
+        public Visibility VisHideCurrCode {
+            get { return IsShowHideCurrCode ? Visibility.Visible : Visibility.Collapsed; }
+        }
+        
         private Visibility __visComp = Visibility.Collapsed;
         public Visibility VisComp {
             get { return __visComp; }
@@ -523,11 +538,13 @@ namespace RollsMary.Base.ViewModel.UserControls {
                         }
                         //VisCurrCode = Visibility.Visible;
                         if (IsShowDropDownComp) {
+                            if (!IsHideCurrCode) { 
                             if (!IsShowAllCurrency) {
                                 __currCodeResult = Share.Global.OptionLst.CurrCodeLst.Options.Where(q => UcCompanyLst.Where(c => c.wCompNo == wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.Key)).ToList();
                             } else {
                                 __currCodeResult = Share.Global.OptionLst.CurrCodeLst.OptionsAll.Where(q => UcCompanyLst.Where(c => c.wCompNo == wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.Key)).ToList();
                             }
+                        } else { __currCodeResult = Share.Global.OptionLst.CurrCodeLst.Options.ToList(); }
                             //wCurrCode = UcCompanyLst.Where(c => c.wCompNo == wCompNo).FirstOrDefault().wCurrCode;
                         } else {
                             __currCodeResult = new List<Option>();
@@ -784,7 +801,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     _lst.Add(new ShortSearchPanelItemModel() { ItemTitle = "", ItemValue = Lang.txtBComp });
                 }
             }
-
+            if (VisHideCurrCode == Visibility.Visible) {
+                if (IsHideCurrCode) {
+                    _lst.Add(new ShortSearchPanelItemModel() { ItemTitle = "", ItemValue = Lang.txtBComp });
+                }
+            }
             if (VisCurrCode == Visibility.Visible) {
                 string _desc = CurrCodeResult == null ? null : CurrCodeResult.Where(s => s.Key == wCurrCode).Select(s => s.Title).FirstOrDefault();
                 _lst.Add(new ShortSearchPanelItemModel() { ItemTitle = Lang.global_txtCurrency, ItemValue = _desc });

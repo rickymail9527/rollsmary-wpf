@@ -543,25 +543,30 @@ namespace RollsMary.Base.ViewModel {
             GetAgentLabelRp _u = await _Task_agentlabel;
             GetAgentLabelMDRp _umd = await _Task_agentlabelMD;
 
-            List<GetAgentLabelResult> _aglst = _u.wLst.ToList();
+            if (_u.msg == "OK" && _umd.msg == "OK") {
+                List<GetAgentLabelResult> _aglst = _u.wLst.ToList();
 
-            if (_umd.wRecordCount > 0 && _umd.wLst.Where(q => q.wLabel == "HIGHLY_VALUED").Count() > 0) {
-                var hv = _umd.wLst.Where(q => q.wLabel == "HIGHLY_VALUED").FirstOrDefault();
+                if (_umd.wRecordCount > 0 && _umd.wLst.Where(q => q.wLabel == "HIGHLY_VALUED").Count() > 0) {
+                    var hv = _umd.wLst.Where(q => q.wLabel == "HIGHLY_VALUED").FirstOrDefault();
 
-                _aglst.Add(new GetAgentLabelResult() {
-                    wAgentCodeIn = wAgentCodeIn,
-                    wLabel = hv.wLabel,
-                    wColorA = hv.wColorA,
-                    wColorB = hv.wColorB,
-                    wSeq = 10000,
-                    wTitle = hv.wTitle,
-                    wTextColor = hv.wTextColor
+                    _aglst.Add(new GetAgentLabelResult() {
+                        wAgentCodeIn = wAgentCodeIn,
+                        wLabel = hv.wLabel,
+                        wColorA = hv.wColorA,
+                        wColorB = hv.wColorB,
+                        wSeq = 10000,
+                        wTitle = hv.wTitle,
+                        wTextColor = hv.wTextColor
 
-                });
-            }
+                    });
+                }
 
-            if (_aglst.Count() > 0 || AgentRemarkList.Length > 0) {
-                CreatePopup(typeof(PopupRemarkView), string.Empty, new ModelBase() { bData = new AgentRemarkPopupMessage() { AgentRemarkHisLst = AgentRemarkList.ToList(), AgentLabelList = _aglst }, bAgentCodeIn = wAgentCodeIn });
+                if (_aglst.Count() > 0 || AgentRemarkList.Length > 0) {
+                    CreatePopup(typeof(PopupRemarkView), string.Empty, new ModelBase() { bData = new AgentRemarkPopupMessage() { AgentRemarkHisLst = AgentRemarkList.ToList(), AgentLabelList = _aglst }, bAgentCodeIn = wAgentCodeIn });
+                }
+            } else {
+                var msg = (_u.msg == "OK" ? "" : _u.msg) + "  " + (_umd.msg == "OK" ? "" : _umd.msg);
+                ShowMessage(DialogType.Error, msg);
             }
         }
 

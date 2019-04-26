@@ -143,7 +143,7 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
             try {
                 IsBusy = true;
                 List<GetTelebetTranPlayTypeInfoListResult> _setListResult = new List<GetTelebetTranPlayTypeInfoListResult>();
-
+                bool _isCallOperationMonitorTableApi = false;
                 if (TelebetTranPlayTypeInfoListResult.Where(s => s.PlayType == "OPERATE").Any()) {
                     GetTelebetTranPlayTypeInfoListResult _tempOperateResult = TelebetTranPlayTypeInfoListResult.Where(s => s.PlayType == "OPERATE").FirstOrDefault();
 
@@ -164,6 +164,7 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
                         RecordState = "I",
                         SysStatus = 'O'
                     });
+                    _isCallOperationMonitorTableApi = true;
                 }
 
                 if (TelebetTranPlayTypeInfoListResult.Where(s => s.PlayType == "BPLAY").Any()) {
@@ -189,7 +190,8 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
                 }
 
                 SetProcessTelebetTranPlayTypeInfoRt _rt = new SetProcessTelebetTranPlayTypeInfoRt() {
-                    pData = _setListResult.ToArray()
+                    pData = _setListResult.ToArray(),
+                    pIsCallOperationMonitorTableApi = _isCallOperationMonitorTableApi
                 };
                 SetProcessTelebetTranPlayTypeInfoRp _rtn = await __repository.SetProcessTelebetTranPlayTypeInfoAsync(_rt);
                 if (_rtn.msg == "OK") {

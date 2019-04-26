@@ -46,6 +46,13 @@ export const PostVerify = KeyMirror ({
   POST_VERIFY_DATA_FAIL: null,
 });
 
+export const PostLog = KeyMirror ({
+  POST_LOG_DATA_RETRY: null,
+  POST_LOG_DATA_REQUEST: null,
+  POST_LOG_DATA_SUCCESS: null,
+  POST_LOG_DATA_FAIL: null,
+});
+
 export const GetAgentInfo = KeyMirror ({
   GET_AGENT_INFO: null,
   GET_AGENT_INFO_REQUEST: null,

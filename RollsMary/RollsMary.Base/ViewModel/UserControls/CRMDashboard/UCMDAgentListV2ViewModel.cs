@@ -147,25 +147,36 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             }
         }
 
-        private ICommand __AppointDinnerCommand;
-        public ICommand AppointDinnerCommand {
+        //private ICommand __AppointDinnerCommand;
+        //public ICommand AppointDinnerCommand {
+        //    get {
+        //        if (__AppointDinnerCommand == null) {
+        //            __AppointDinnerCommand = new RelayCommand<object>((param) => OnAppointDinnerCommand(param));
+        //        }
+        //        return __AppointDinnerCommand;
+        //    }
+        //}
+
+        private ICommand __EditMDAgentCommand;
+        public ICommand EditMDAgentCommand {
             get {
-                if (__AppointDinnerCommand == null) {
-                    __AppointDinnerCommand = new RelayCommand<object>((param) => OnAppointDinnerCommand(param));
+                if (__EditMDAgentCommand == null) {
+                    __EditMDAgentCommand = new RelayCommand<object>((param) => OnEditMDAgent(param));
                 }
-                return __AppointDinnerCommand;
+                return __EditMDAgentCommand;
             }
         }
 
-        private ICommand __AddAppointDinnerCommand;
-        public ICommand AddAppointDinnerCommand {
-            get {
-                if (__AddAppointDinnerCommand == null) {
-                    __AddAppointDinnerCommand = new RelayCommand<object>((param) => AddAppointDinnerCommandAction());
-                }
-                return __AddAppointDinnerCommand;
-            }
-        }
+
+        //private ICommand __AddAppointDinnerCommand;
+        //public ICommand AddAppointDinnerCommand {
+        //    get {
+        //        if (__AddAppointDinnerCommand == null) {
+        //            __AddAppointDinnerCommand = new RelayCommand<object>((param) => AddAppointDinnerCommandAction());
+        //        }
+        //        return __AddAppointDinnerCommand;
+        //    }
+        //}
 
         private ICommand __GiftManageCommand;
         public ICommand GiftManageCommand {
@@ -564,11 +575,24 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             CreatePopup_ContactTranLstView(AgentResult.wAgentCodeIn);
         }
 
-        private void OnAppointDinnerCommand(object pRecord) {
+        //private void OnAppointDinnerCommand(object pRecord) {
+        //    GetMDAgentList_MDD_V2Result AgentResult = (GetMDAgentList_MDD_V2Result)pRecord;
+        //    CreatePopup_AgentAppointDinnerView(AgentResult);
+        //}
+
+        private void OnEditMDAgent(object pRecord) {
             GetMDAgentList_MDD_V2Result AgentResult = (GetMDAgentList_MDD_V2Result)pRecord;
-            CreatePopup_AgentAppointDinnerView(AgentResult);
+            Check_ActionCodeProcess("INSERT", new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0, bAgentCodeIn = AgentResult.wAgentCodeIn }, "MDAGENTINFODTL");
         }
 
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            switch (pFunctionCd) {
+                case ViewModelCode.MDAGENTINFODTL:
+                    CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bActionType = ActionType.INSERT, bAgentCodeIn = pParam.bAgentCodeIn }, ActionType.INSERT);
+                    break;
+            }
+        }
         private void AddAppointDinnerCommandAction() {
             CreatePopup_AgentAppointDinnerView();
         }

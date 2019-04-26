@@ -100,6 +100,7 @@ namespace RollsMary.Core {
         }
 
         private IHubProxy _crmHubProxy;
+        private IHubProxy _sunerpHubProxy;
 
         private void StartListener(string pCompNo) {
             if (__connection != null && __connection.State == ConnectionState.Connected)
@@ -140,6 +141,7 @@ namespace RollsMary.Core {
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetTranFundInRequestCount", OnUpdateTelebetTranFundInRequestCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetTranListCount", OnUpdateTelebetTranListCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetV2Count", OnUpdateTelebetV2Count);
+                __proxy.On<string, int, DateTime, char?, string>("pushUpdatePitRequestCount", OnUpdatePitRequestCount);
                 __proxy.On<string, char>("pushRollsMaryVersion", OnPushRollsMaryVersion);
                 __proxy.On<string, string>("pushIVRActionVerifyRequestData", OnPushIVRActionVerifyRequestData);
                 __proxy.On<string, string>("pushDeviceData", OnPushDeviceData);
@@ -152,6 +154,7 @@ namespace RollsMary.Core {
 
                 _crmHubProxy = __connection.CreateHubProxy("CRMHub");
                 _crmHubProxy.On<string, string>("PushCRMDataChanged", OnCRMDataChanged);
+
 
                 LogConn("###Connect SignalR " + (SysInfo.mSysTable.Where(w => w.wItemCode == "SIGNAL_R_URL").Select(s => s.wValue).FirstOrDefault() ?? "") + ", group=" + pCompNo + _channelStr);
                 __connection.Start();
@@ -347,6 +350,19 @@ namespace RollsMary.Core {
             });
 
             OnPushMessage(new UpdateTelebetV2CountMessage {
+                Type = pType,
+                Count = pCount,
+                UpdByName = pUpdByName
+            });
+        }
+
+        private static void OnUpdatePitRequestCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {
+            Messenger.Default.Send(new UpdatePitRequestCountMessage {
+                Type = pType,
+                Count = pCount
+            });
+
+            OnPushMessage(new UpdatePitRequestCountMessage {
                 Type = pType,
                 Count = pCount,
                 UpdByName = pUpdByName
