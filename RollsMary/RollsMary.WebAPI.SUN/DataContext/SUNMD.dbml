@@ -1058,4 +1058,33 @@
       <Column Name="wCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNMD_GetComplaintRequestListV2" Method="SUNMD_GetComplaintRequestListV2">
+    <Parameter Name="pADAccount" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pIncludeReaded" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_GetComplaintRequestListV2Result">
+      <Column Name="wValue" Type="System.Xml.Linq.XElement" DbType="Xml" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetAssistantMonitorSummaryV2" Method="SUNMD_GetAssistantMonitorSummaryV2">
+    <Parameter Name="pADAccount" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pFigureXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_GetAssistantMonitorSummaryV2Result">
+      <Column Name="wFunction" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNMD_SetAssistantMonitorReadRecordV2" Method="SUNMD_SetAssistantMonitorReadRecordV2">
+    <Parameter Name="pADAccount" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pReadAll" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_SetAssistantMonitorReadRecordV2Result">
+      <Column Name="" Member="Column1" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
