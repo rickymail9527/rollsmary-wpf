@@ -1,0 +1,31 @@
+﻿1.[SUNERP].[spq].[GetTelebetTranPlayTypeInfoByTelebetTranDtlRID]
+2.update mFlowSet
+UPDATE RollsMary.dbo.mFlowSet
+SET wQueryForNew = N'DECLARE @sBPlayRefNo NVARCHAR(15), 
+		@sBPlayRowID BIGINT, 
+		@sBPlayTranRID BIGINT
+
+SELECT TOP 1 @sBPlayRefNo = ebt.wRefNo, @sBPlayRowID = ebtd.RowID, @sBPlayTranRID = ebt.RowID
+FROM SUNERP.dbo.TelebetTranDtl ttd
+INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo ttpti ON ttpti.AdmissionID = ttd.AdmissionID AND ttpti.PlayType = ''BPLAY'' AND ttpti.RefNo <> ''''
+INNER JOIN dbo.eBPlayTran ebt ON ebt.wRefNo = ttpti.RefNo 
+INNER JOIN dbo.eBPlayTranDtl ebtd ON ebtd.wBPlayTranRID = ebt.RowID
+WHERE ttd.RowID = @pTelebetTranDtlRowID AND
+	  ttd.ActionType = ''FUND_IN_REQUEST''
+
+SELECT  wFunctionCd = ''BPLAY_DTL'',
+	bAgentCodeIn = tt.AgentCodeIn,
+	wCustomerRID = tt.CustomerRID, 
+	ttd.Amount AS wAmount,
+	tt.CurrCode AS wCurrCode,
+	tt.CompNo AS wCompNo,
+	ttd.RowID AS wTelebetTranDtlRowID,
+	@sBPlayRefNo AS wRefNo,
+	@sBPlayRowID AS bRowID,
+	@sBPlayTranRID AS wBPlayTranRID
+FROM SUNERP.dbo.TelebetTran tt
+INNER JOIN SUNERP.dbo.TelebetTranDtl ttd ON ttd.AdmissionID = tt.AdmissionID
+WHERE ttd.RowID = @pTelebetTranDtlRowID
+AND ttd.ActionType = ''FUND_IN_REQUEST'''
+WHERE wFlowCd = 'SCMv3_BPlay' AND
+	  wFunctionCd = 'BPLAY_DTL'

@@ -1,0 +1,2 @@
+﻿1.[RollsMary].[spq].[GetCustWinLossTranByComp] 
+2.[RollsMary].[spq].[GetCustWinLossTranByCompV2]

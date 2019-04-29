@@ -1,0 +1,17 @@
+CREATE TABLE [dbo].[eSMSMessage]
+(
+[RowID] [bigint] NOT NULL,
+[wRefRowID] [bigint] NOT NULL,
+[wLang] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eSMSMessa__wLang__0E7913B7] DEFAULT (''),
+[wMessage] [nvarchar] (4000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wArchive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eSMSMessa__wArch__7A4E5890] DEFAULT ('N')
+) ON [PRIMARY]
+WITH
+(
+DATA_COMPRESSION = PAGE
+)
+GO
+ALTER TABLE [dbo].[eSMSMessage] ADD CONSTRAINT [PK_eSMSMessage_1] PRIMARY KEY NONCLUSTERED  ([RowID]) ON [PRIMARY]
+GO
+CREATE CLUSTERED INDEX [IdxC_eSMSMessage_01_wRefRowID] ON [dbo].[eSMSMessage] ([wRefRowID], [wLang]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+GO

@@ -1,0 +1,395 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [spa].[SetProcessMDAgentFollowMovement](
+/*
+	版面:新代理跟進管理 Update
+
+	DECLARE @xml XML, @pErrMsg nvarchar(200),@pRtnAgentFollowMovementRid BIGINT
+	SET @xml = CONVERT(XML,N'<DataSet><Record RowID="0" wCreateDate="2017-11-23 17:00" wCreateBy="1" wStatus="C" wApproveStatus="S" wUpdBy="1" RecordState="I"/></DataSet>');
+	EXEC [spa].[SetProcessMDAgentFollowMovement] @xml,10,0,'','Y',@pRtnAgentFollowMovementRid output,'',@pErrMsg output;
+	SELECT  @pRtnAgentFollowMovementRid AS RowID,  @pErrMsg AS wErrMsg
+	select *  from dbo.eAgentFollowMovement where RowID = @pRtnAgentFollowMovementRid
+
+*/
+	@pXML  XML,
+	@pMainCompNo INT = 10,
+	@pTestMode INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
+	@pNonceToken VARCHAR(64) ,
+	@pReturnResultSet CHAR(1) = 'N',
+	@pRtnAgentFollowMovementRid  BIGINT OUTPUT,--eAgentFollowMovement.RowID
+	@pErrCode INT = 0 OUTPUT ,
+    @pErrMsg NVARCHAR(200) OUTPUT
+)
+AS
+BEGIN
+ 	SET NOCOUNT ON;
+	SET XACT_ABORT ON;
+    SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+	
+    DECLARE @sThisTableName VARCHAR(50) = 'eAgentFollowMovement' ,
+        @sBeginTranCount	INT = 0 ,
+        @sDocHandle			INT,
+        @sRecCount			INT = 0,
+	    @sRuningIndex		INT = 1,
+		@sLoopStart			INT	= 1,
+		@sNow				DATETIME2 = dbo.fnUTC8Now(),
+		--Param
+		@pRowID			  bigint,
+		@pCreateDate  datetime2(7),
+		@pCreateBy    bigint,
+		@pStatus	  char(1),
+		@pApproveStatus char(1),
+		@pUpdDt       datetime2(7),
+		@pUpdBy		  bigint,
+		@pRecordState  VARCHAR(1);
+
+	DECLARE @rtnRidTable AS TABLE(
+			RowID  BIGINT
+		);
+
+	SET @sBeginTranCount = @@trancount;
+    SELECT  @pErrCode = 0 ,
+            @pErrMsg = '';
+    
+    EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+
+	SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY wUpdDt ) ,
+            *
+    INTO    #sDs_Movement
+    FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
+	WITH (	RowID bigint,
+			wCreateDate datetime2(7) ,
+			wCreateBy bigint,
+			wStatus char(1) ,
+			wApproveStatus char(1),
+			wExportPDFVersion varchar(20) ,
+			wExportPDFDate datetime2(7) ,
+			wExportPDFBy bigint ,
+			wUpdDt datetime2(7),
+			wUpdBy bigint,
+			RecordState VARCHAR(1)
+	);
+
+
+	BEGIN TRY	                
+		IF @sBeginTranCount = 0
+			BEGIN
+				BEGIN TRAN;
+			END;
+
+		SELECT @sRecCount = COUNT(1) FROM #sDs_Movement;
+		IF @sRecCount > 1
+		BEGIN
+			SET @pErrCode = 1001;
+			SET @pErrMsg = N'@pXML只能傳一條Record';
+			RAISERROR(@pErrMsg,16,1);
+		END
+		ELSE IF @sRecCount = 0
+		BEGIN
+			SET @pErrCode = 1002;
+			SET @pErrMsg = N'@pXML沒有Record';
+			RAISERROR(@pErrMsg,16,1);	
+		END
+
+		SELECT @pRowID = RowID,@pCreateDate = wCreateDate, @pCreateBy = wCreateBy, @pStatus = wStatus, @pApproveStatus = wApproveStatus, @pUpdDt = wUpdDt, @pUpdBy = wUpdBy, @pRecordState = RecordState
+			FROM #sDs_Movement;
+
+		--修改或刪除時的Check
+		IF @pRecordState IN('U','D') 
+		BEGIN
+			IF ISNULL(@pRowID,0) <= 0
+			BEGIN
+				SET @pErrCode = 1003;
+				SET @pErrMsg = N'修改或刪除時,RowID的值不能為0';
+				RAISERROR(@pErrMsg,16,1);	
+			END
+			ELSE IF(NOT EXISTS(SELECT  1 FROM dbo.eAgentFollowMovement WHERE RowID = @pRowID))
+			BEGIN
+				SET @pErrCode = 1004;
+				SET @pErrMsg = N'修改或刪除的Record不存在';
+				RAISERROR(@pErrMsg,16,1);	
+			END
+			--ELSE IF (SELECT TOP 1 wStatus FROM dbo.eAgentFollowMovement WHERE RowID = @pRowID) IN('T','C') --狀態= 停用 / 完成 不能修改任何內容.
+			--BEGIN
+
+			--	SET @pErrCode = 1020;
+			--	SET @pErrMsg = N'狀態= 停用 / 完成 不能修改任何內容';
+			--	RAISERROR(@pErrMsg,16,1);
+			--END
+		END
+
+		IF(EXISTS(SELECT 1 FROM dbo.eAgentFollowMovement WHERE wStatus IN('A','P') AND RowID <> @pRowID))
+		BEGIN
+					/*重要, 臨時去掉用於Demo, 不要PUSH到V2db 2017.11.28 SIMON*/
+			--SET @pErrCode = 1005;
+			--SET @pErrMsg = N'已經有一條管理記錄正在處理中(有效/處理中),不能同時處理兩條, 要將之前一條記錄完成.'
+			--RAISERROR(@pErrMsg,16,1);	
+			PRINT('')
+		END
+		IF @pStatus = 'P' 
+		BEGIN
+			IF @pApproveStatus = 'S' 
+			BEGIN
+				SET @pStatus = 'C'
+			END
+			ELSE IF @pApproveStatus = 'R'
+			BEGIN
+			  SET @pStatus = 'A' ;
+			  SET @pApproveStatus = null;
+			END
+		END
+
+		IF @pRecordState = 'I'
+		BEGIN
+			SET @pRowID = 0;
+			EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @pRowID OUTPUT
+			UPDATE #sDs_Movement SET RowID = @pRowID ;
+
+			INSERT INTO dbo.eAgentFollowMovement(RowID ,
+						wCreateDate  ,
+						wCreateBy ,
+						wStatus  ,
+						wApproveStatus ,
+						wExportPDFVersion  ,
+						wExportPDFDate  ,
+						wExportPDFBy ,
+						wUpdDt ,
+						wUpdBy )
+			VALUES(@pRowID, ISNULL(@pCreateDate,GETDATE()), ISNULL(@pCreateBy,@pUpdBy),@pStatus, @pApproveStatus, NULL,NULL,NULL, @sNow, @pUpdBy);
+
+		END
+		ELSE IF @pRecordState = 'U'
+		BEGIN
+			UPDATE dbo.eAgentFollowMovement
+				SET wCreateDate = @pCreateDate, wStatus = @pStatus, wApproveStatus = @pApproveStatus, wUpdBy = @pUpdBy, wUpdDt = @sNow
+				WHERE RowID = @pRowID;
+
+			IF @pStatus = 'C' AND @pApproveStatus = 'S'
+			BEGIN
+				/* wStatus  = C & wApproveStatus  = S 時, 
+				-- 要將eAgentFollowMovementDtl的信息寫入到mAgentFollow & mAgentFollowDtl
+				*********未完成**********
+				Relate: mAgentFollow, mAgentFollowDtl, mAgent, mUsr, mTeam
+				Step1:有mAgentFollowDtl的eAgentFollowMovementDtl.wAgentFollowDtlRid >0
+				Step2:再從dbo.fnGetMDAgentLst()找出市場部未有Follow的eAgentFollowMovementDtl.wAgentFollowDtlRid = 0
+				*/
+				--Step1:有mAgentFollowDtl的eAgentFollowMovementDtl.wAgentFollowDtlRid >0
+				--U/D
+				--eAgentFollowMovementDtl->改了wUsrRid
+				SELECT
+						wRowNum = ROW_NUMBER() OVER(ORDER BY RowID), 
+							dtl.*
+						INTO #sDs_MovementDtl
+						  FROM eAgentFollowMovementDtl AS dtl
+						  WHERE wAgentFollowMovementRid = @pRowID;
+				SELECT @sRecCount = COUNT(*) FROM #sDs_MovementDtl;
+				SET @sLoopStart = 1;
+				
+				DECLARE @sHdrTableName	 VARCHAR(50) = 'mAgentFollow', -- For RowID
+						@sDtlTableName	 VARCHAR(50) = 'mAgentFollowDtl',
+						@sAction CHAR(1),
+						@sAgentFollowDtlRid BIGINT,
+						@sDtlStatus   CHAR(1),
+						@sAgentCodeIn  VARCHAR(14),
+						@sTeamRid_org  BIGINT,
+						@sUsrRid_org	BIGINT,
+						@sTeamRid  BIGINT ,
+						@sUsrRid BIGINT,
+						@sHdrRowID		 BIGINT		 = 0,
+						@sDtlRowID		 BIGINT      = 0;
+
+				WHILE(@sLoopStart < = @sRecCount)
+				BEGIN
+					SELECT @sAction = wAction,  @sAgentFollowDtlRid = wAgentFollowDtlRid, @sAgentCodeIn = wAgentCodeIn, 
+							@sDtlStatus  =  CASE WHEN ISNULL(wUsrRid,'') =  0 OR wAction = 'D' THEN 'T' ELSE 'A' END , 
+							@sTeamRid_org = wTeamRid_org, @sUsrRid_org = wUsrRid_org, @sTeamRid = wTeamRid, @sUsrRid = wUsrRid FROM #sDs_MovementDtl WHERE wRowNum = @sLoopStart;
+
+					SET @sHdrRowID = 0;
+
+					IF(ISNULL(@sAgentFollowDtlRid,0) = 0) OR ISNULL(@sTeamRid,0) <> ISNULL(@sTeamRid_org,0)
+					BEGIN
+						PRINT(N'NEW ')
+						--新增mAgentFollow/取得
+							IF (ISNULL(@sAction,'') <> 'D' AND NOT EXISTS(SELECT 1 FROM dbo.mAgentFollowDtl AS mafd INNER JOIN
+										dbo.mAgentFollow AS maf ON mafd.wAgentFollowRid = maf.RowID WHERE maf.wAgentCodeIn = @sAgentCodeIn AND mafd.wStatus = 'A' AND maf.wTeamRid = @sTeamRid AND maf.wStatus = 'A'))
+							BEGIN
+
+								EXEC spa.GetRowId @pMainCompNo, @sHdrTableName, @sHdrRowID OUTPUT;
+								INSERT INTO dbo.mAgentFollow(
+									RowID,
+									wCurDateTime,
+									wAgentCodeIn,
+									wDeptRid,
+									wTeamRid,
+									wStatus,
+									wUpdBy,
+									wUpdDt,
+									wYearMth,
+									wOrgRID
+								)
+								SELECT 	@sHdrRowID,
+									@sNow,
+									dtl.wAgentCodeIn,
+									t.wDeptRid,
+									wTeamRid,
+									'A',
+									dtl.wUpdBy,
+									@sNow,
+									wYearMth,
+									@sHdrRowID
+									FROM #sDs_MovementDtl AS dtl INNER JOIN
+										 dbo.mTeam AS t ON dtl.wTeamRid = t.RowID	 
+									WHERE wRowNum = @sLoopStart ;
+							END
+							ELSE
+							BEGIN
+								SELECT @sHdrRowID = maf.RowID FROM  dbo.mAgentFollowDtl AS mafd INNER JOIN
+										dbo.mAgentFollow AS maf ON mafd.wAgentFollowRid = maf.RowID WHERE maf.wAgentCodeIn = @sAgentCodeIn AND mafd.wStatus = 'A' AND maf.wTeamRid = @sTeamRid AND maf.wStatus = 'A';
+							END
+	
+
+					END
+
+					IF @sAgentFollowDtlRid > 0 --有数据的
+					BEGIN
+					   --Update mAgentFollowDtl(wUsrRid, wStatus wIsMainInChange)
+
+						UPDATE afd
+							SET wUsrRid = afmd.wUsrRid, wStatus = @sDtlStatus,wIsMainInCharge =afmd.wIsMainInCharge
+							FROM dbo.mAgentFollowDtl AS afd INNER JOIN
+								  #sDs_MovementDtl AS afmd ON afd.RowID = afmd.wAgentFollowDtlRid
+							WHERE afmd.wRowNum = @sLoopStart AND  ISNULL(afmd.wUsrRid,0) <> 0  AND afmd.wIsMainInCharge IS NOT NULL;
+						
+						--Check一下是否要新增mAgentFollow
+						--Update dbo.mAgentFollow(wTeamRid&wDeptRid,  wStatus)
+						IF ISNULL(@sTeamRid,0) > 0 AND @sTeamRid <> @sTeamRid_org
+						BEGIN
+							IF (@sHdrRowID > 0) --有更改過wAgentFollowRid
+							BEGIN						
+								UPDATE afd
+									SET wAgentFollowRid = @sHdrRowID,wUpdBy = afmd.wUpdBy, wUpdDt = @sNow
+									FROM dbo.mAgentFollowDtl AS afd INNER JOIN
+										  #sDs_MovementDtl AS afmd ON afd.RowID = afmd.wAgentFollowDtlRid
+									WHERE afmd.wRowNum = @sLoopStart;
+							END
+						END
+						ELSE IF ISNULL(@sTeamRid,0) =  0
+						BEGIN
+								UPDATE afd
+									SET wStatus = 'T',wUpdBy = afmd.wUpdBy, wUpdDt = @sNow
+									FROM dbo.mAgentFollowDtl AS afd INNER JOIN
+										  #sDs_MovementDtl AS afmd ON afd.RowID = afmd.wAgentFollowDtlRid
+									WHERE afmd.wRowNum = @sLoopStart;
+						END
+
+						
+					END
+					ELSE IF(ISNULL(@sAgentFollowDtlRid,0) = 0) AND ISNULL(@sAction,'') <> 'D'  --新增
+					BEGIN 
+											
+							EXEC spa.GetRowId @pMainCompNo, @sDtlTableName, @sDtlRowID OUTPUT;
+							INSERT INTO dbo.mAgentFollowDtl(
+								RowID,
+								wAgentFollowRid,
+								wUsrRid,
+								wStatus,
+								wUpdBy,
+								wUpdDt,
+								wYearMth,
+								wOrgRID,
+								wIsMainInCharge)
+							 SELECT @sDtlRowID, @sHdrRowID, wUsrRid ,'A',@pUpdBy, @sNow,'',@sDtlRowID,dtl.wIsMainInCharge
+									FROM #sDs_MovementDtl AS dtl
+									WHERE dtl.wRowNum = @sLoopStart;
+
+						PRINT('')
+					END
+					--eAgentFollowMovement->改了
+				
+					PRINT('');
+					SET @sLoopStart = @sLoopStart + 1;
+				END
+			END
+
+		END
+		ELSE IF @pRecordState = 'T'
+		BEGIN
+			UPDATE dbo.eAgentFollowMovement
+				SET wStatus = 'T', wUpdBy = @pUpdBy, wUpdDt = @sNow
+				WHERE RowID = @pRowID;
+		END
+		ELSE 
+		BEGIN
+			SET @pErrCode = 1020;
+			SET @pErrMsg = CONCAT(N'@pRecordState=',@pRecordState);
+		END
+
+		--返回值
+		SELECT @pRtnAgentFollowMovementRid = @pRowID;
+
+
+
+		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
+			IF @pTestMode = 1 BEGIN
+				ROLLBACK;
+			END
+			ELSE BEGIN
+				COMMIT;
+			END
+		END
+
+		IF @pReturnResultSet = 'Y'
+		BEGIN
+			SELECT RowID
+				FROM #sDs_Movement;
+		END
+
+	 END TRY
+	 BEGIN CATCH
+		DECLARE 
+			@sErrorNum INT, 
+			@sCatchErrorMessage NVARCHAR(4000), 
+			@xstate INT,
+			@sProcedureName VARCHAR(100),
+			@sRtnCodeLog INT,
+			@sErrMessageLog NVARCHAR(4000)
+	        
+		SELECT 
+			@sErrorNum = ERROR_NUMBER(), 
+			@sCatchErrorMessage = ERROR_MESSAGE(), 
+			@xstate = XACT_STATE(), 
+			@sProcedureName = OBJECT_NAME(@@PROCID)
+			
+		IF ISNULL(@pErrCode, 0) = 0 BEGIN
+			SET @pErrCode = 999;
+		END
+		SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+		--PRINT(@pErrMsg)
+			
+		IF @sBeginTranCount = 0 BEGIN
+			-- transaction created within this sp
+			IF  (@xstate = 1 OR @xstate = -1) 
+			BEGIN
+				ROLLBACK;
+			END
+			-- Write Log
+	  		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+		END
+		ELSE
+		BEGIN
+			RAISERROR(@pErrMsg,16, 1);
+		END
+	        
+
+			
+	END CATCH
+	
+	EXEC sp_xml_removedocument @sDocHandle;
+
+	IF OBJECT_ID('tempdb..#sDs_Movement') IS NOT NULL 
+		DROP TABLE #sDs_Movement
+END
+
+GO

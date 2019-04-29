@@ -1,0 +1,25 @@
+﻿IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'GOOGLE_TRANSLATE_API_URL')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('GOOGLE_TRANSLATE_API_URL', -- wItemCode - varchar(50)
+	         N'Google Translate api url', -- wDesc - nvarchar(100)
+	         N'https://translation.googleapis.com/language/translate/v2', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'GOOGLE_TRANSLATE_API_KEY')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('GOOGLE_TRANSLATE_API_KEY', -- wItemCode - varchar(50)
+	         N'Google Translate api license key', -- wDesc - nvarchar(100)
+	         N'AIzaSyCN4zJ7S49pvFc_eJuoXcGgDj9E9jIKm40', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
+END
