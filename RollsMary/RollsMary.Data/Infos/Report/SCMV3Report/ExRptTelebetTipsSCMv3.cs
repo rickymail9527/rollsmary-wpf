@@ -50,20 +50,21 @@ namespace RollsMary.Data.Infos.Report {
                         int _StartRow = 6;
                         ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                         List<GetRptTelebetTipsResult> _datalst = _itemLst.Value;
-                        _ALChars = "J".ToCharArray();
+                        _ALChars = "K".ToCharArray();
                         foreach (GetRptTelebetTipsResult item in _datalst) {
                             _ws.Cells["A" + _StartRow].Value = item.TranDateTime.ToString(ConstantString.STR_DATETIME);
                             _ws.Cells["B" + _StartRow].Value = item.PitDate.ToString(ConstantString.STR_DATE);
-                            _ws.Cells["C" + _StartRow].Value = item.AgentCode_Display;
-                            _ws.Cells["D" + _StartRow].Value = item.AgentCName;
-                            _ws.Cells["E" + _StartRow].Value = item.CurrCode;
-                            _ws.Cells["F" + _StartRow].Value = item.Ratio;
-                            _ws.Cells["G" + _StartRow].Value = item.AdmissionID;
-                            _ws.Cells["H" + _StartRow].Value = item.TelbTranVerType;
-                            _ws.Cells["I" + _StartRow].Value = item.TelbCustomerID;
-                            _ws.Cells["J" + _StartRow].Value = ((item.Tips ?? 0) / (decimal)10000.0);
-                            _ws.Cells["K" + _StartRow].Value = item.UpdByCName;
-                            _ws.Cells["G" + _StartRow].Style.NumberFormat = "###0";
+                            _ws.Cells["C" + _StartRow].Value = item.CageCName;
+                            _ws.Cells["D" + _StartRow].Value = item.AgentCode_Display;
+                            _ws.Cells["E" + _StartRow].Value = item.AgentCName;
+                            _ws.Cells["F" + _StartRow].Value = item.CurrCode;
+                            _ws.Cells["G" + _StartRow].Value = item.Ratio;
+                            _ws.Cells["H" + _StartRow].Value = item.AdmissionID;
+                            _ws.Cells["I" + _StartRow].Value = item.TelbTranVerType;
+                            _ws.Cells["J" + _StartRow].Value = item.TelbCustomerID;
+                            _ws.Cells["K" + _StartRow].Value = ((item.Tips ?? 0) / (decimal)10000.0);
+                            _ws.Cells["L" + _StartRow].Value = item.UpdByCName;
+                            _ws.Cells["H" + _StartRow].Style.NumberFormat = "###0";
                             foreach (char _c in _ALChars) {
                                 _ws.Cells[_c + _StartRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                                 _ws.Cells[_c + _StartRow].Style.NumberFormat = "#,##0;-#,##0";

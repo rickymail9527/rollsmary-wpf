@@ -2264,6 +2264,8 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 		
 		private System.DateTime _PitDate;
 		
+		private string _CageCName;
+		
 		private string _AgentCode_Display;
 		
 		private string _AgentCName;
@@ -2314,6 +2316,22 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 				if ((this._PitDate != value))
 				{
 					this._PitDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string CageCName
+		{
+			get
+			{
+				return this._CageCName;
+			}
+			set
+			{
+				if ((this._CageCName != value))
+				{
+					this._CageCName = value;
 				}
 			}
 		}
