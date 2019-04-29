@@ -4106,7 +4106,7 @@
         x:Key="ButtonStyle_ListView_AppointDinner"
         BasedOn="{StaticResource {x:Type Button}}"
         TargetType="Button">
-        <Setter Property="ToolTip" Value="{x:Static lang:Lang.txtMDAGENTCOMPINFO}" />
+        <Setter Property="ToolTip" Value="{x:Static lang:Lang.RptMDAGENTINFODTL}" />
         <Setter Property="MinWidth" Value="30" />
         <Setter Property="MinHeight" Value="30" />
         <Setter Property="BorderThickness" Value="0" />

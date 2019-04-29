@@ -2021,10 +2021,25 @@ namespace RollsMary.Marketing.ViewModel {
         private void __ucAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "wAgentCodeIn") {
                 if (!string.IsNullOrEmpty(__ucAgentVM.wAgentCodeIn)) {
+                    GetEAgentMDLstRp _rp2 = new GetEAgentMDLstRp();
+                    _rp2 = _repository.GetEAgentMDLst(new GetEAgentMDLstRt {
+                        pRefNo = "",
+                        pAgentCodeIn = __ucAgentVM.wAgentCodeIn,
+                        pAgentCName = "",
+                        pTeamRid = 0,
+                        pUsrRid = 0,
+                        pIDNo = "",
+                        pIsAgent = ""
+                    });
+                    if (_rp2.msg == "OK" && _rp2.wLst.Count() > 0) {
+                        AgentLevel = (string)(new OptionConverter().Convert(_rp2.wLst.FirstOrDefault().wAgentLevel, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options_All, null));
+                        AgentType = (string)(new OptionConverter().Convert(_rp2.wLst.FirstOrDefault().wAgentType, new AgentGamblersOptLst().GetType(), AgentGamblersOptLst.Options, null));
+                        __ucAgentVM.wIsEnabled = false;
+                    }
 
-                    if (!string.IsNullOrEmpty(__ucAgentVM.wAccountType))
+                    if (!string.IsNullOrEmpty(__ucAgentVM.wAccountType) && _rp2.wLst.Count() == 0)
                         AgentLevel = __ucAgentVM.wAccountType;
-                    if (!string.IsNullOrEmpty(__ucAgentVM.wAgentType))
+                    if (!string.IsNullOrEmpty(__ucAgentVM.wAgentType) && _rp2.wLst.Count() == 0)
                         AgentType = __ucAgentVM.wAgentType;
 
                     //GetAgentTypeIdentityLst(__ucAgentVM.wAgentCodeIn);
@@ -2595,6 +2610,8 @@ namespace RollsMary.Marketing.ViewModel {
                     pIDNo = pIDNo
 
                 });
+
+
                 if (_rp != null) {
                     if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                         GetEAgentLastRecordResult _Lst = _rp.wLst.FirstOrDefault();
@@ -2607,6 +2624,7 @@ namespace RollsMary.Marketing.ViewModel {
                         //UcTeamMemberVM.SelectedTeam = UcDepartmentVM.TeamResult.Where(x => x.RowID == _Lst.wTeamRid).FirstOrDefault();
                         //UcTeamMemberVM.SelectedTeamMember = UcTeamMemberVM.TeamMemberResult.Where(x => x.wUsrRID == _Lst.wFollowBy).FirstOrDefault();
                         //UcTeamMemberVM.wTeamMemberRid = _Lst.wFollowBy;
+
 
                         //AgentLevel = (string)(new OptionConverter().Convert(_Lst.wAgentLevel, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options_All, null));
                         //AgentType = (string)(new OptionConverter().Convert(_Lst.wAgentType, new AgentGamblersOptLst().GetType(), AgentGamblersOptLst.Options, null));
