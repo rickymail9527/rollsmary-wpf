@@ -638,7 +638,8 @@
                                 </Border>
                             </Border>
 
-                            <!--  戶口身份  -->
+                            <!--  戶口身份  --><!--
+                            
                             <Border
                                 Grid.Row="0"
                                 Grid.Column="2"
@@ -669,7 +670,7 @@
                             </Border>
 
 
-                            <!--  會員級別  -->
+                            --><!--  會員級別  --><!--
                             <Border
                                 Grid.Row="1"
                                 Grid.Column="0"
@@ -699,7 +700,7 @@
                                 </Border>
                             </Border>
 
-                            <!--  戶口特徵  -->
+                            --><!--  戶口特徵  --><!--
                             <Border
                                 Grid.Row="1"
                                 Grid.Column="2"
@@ -727,7 +728,7 @@
                                 </Border>
                             </Border>
 
-                            <!--  未有集團戶口  -->
+                            --><!--  未有集團戶口  --><!--
                             <Border
                                 Grid.Row="3"
                                 Grid.Column="0"
@@ -751,7 +752,7 @@
 
                             </Border>
 
-                            <!--  姓名  -->
+                            --><!--  姓名  --><!--
                             <Border
                                 Grid.Row="4"
                                 Grid.Column="0"
@@ -783,7 +784,7 @@
                                 </Border>
                             </Border>
 
-                            <!--  暱稱  -->
+                            --><!--  暱稱  --><!--
                             <Border
                                 Grid.Row="5"
                                 Grid.Column="0"
@@ -815,7 +816,7 @@
                                 </Border>
                             </Border>
 
-                            <!--  性別  -->
+                            --><!--  性別  --><!--
                             <Border
                                 Grid.Row="6"
                                 Grid.Column="0"
@@ -850,7 +851,7 @@
                                 </Border>
                             </Border>
 
-                            <!--  出生日期  -->
+                            --><!--  出生日期  --><!--
                             <Border
                                 Grid.Row="7"
                                 Grid.Column="0"
@@ -889,7 +890,7 @@
                                 </Border>
                             </Border>
 
-                            <!--  國藉  -->
+                            --><!--  國藉  -->
                             <!--<Border
                                 Grid.Row="8"
                                 Grid.Column="0"
@@ -912,7 +913,7 @@
 
                             </Border>-->
 
-                            <!--  證件號碼  -->
+                            <!--  證件號碼  --><!--
                             <Border
                                 Grid.Row="9"
                                 Grid.Column="0"
@@ -957,7 +958,7 @@
                                 </StackPanel>
                             </Border>
 
-                            <!--  證件到期日  -->
+                            --><!--  證件到期日  --><!--
                             <Border
                                 Grid.Row="10"
                                 Grid.Column="0"
@@ -996,7 +997,7 @@
                                 </Border>
                             </Border>
 
-                            <!--  語言  -->
+                            --><!--  語言  --><!--
                             <Border
                                 Grid.Row="11"
                                 Grid.Column="0"
@@ -1031,7 +1032,7 @@
                                 </Border>
                             </Border>
 
-                            <!--  聯絡電話  -->
+                            --><!--  聯絡電話  --><!--
                             <Border
                                 Grid.Row="12"
                                 Grid.Column="0"
@@ -1056,7 +1057,7 @@
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <StackPanel Orientation="Horizontal">
-                                        <!--<Button
+                                        --><!--<Button
                                         MinWidth="24"
                                         Margin="5,0"
                                         HorizontalAlignment="Right"
@@ -1067,7 +1068,7 @@
                                             Height="20"
                                             Margin="0"
                                             Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
-                                        </Button>-->
+                                        </Button>--><!--
                                         <StackPanel IsEnabled="False" Visibility="{Binding ShowAgentContact}">
                                             <uc:UcTelInputListView DataContext="{Binding UcTelInputVM}" />
                                         </StackPanel>
@@ -1086,7 +1087,7 @@
                                     </StackPanel>
                                 </Border>
                             </Border>
-                            <!--  緊急聯絡人電話  -->
+                            --><!--  緊急聯絡人電話  --><!--
                             <Border
                                 Grid.Row="13"
                                 Grid.Column="0"
@@ -1111,7 +1112,7 @@
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <StackPanel Orientation="Horizontal">
-                                        <!--<Button
+                                        --><!--<Button
                                         MinWidth="24"
                                         Margin="5,0"
                                         HorizontalAlignment="Right"
@@ -1123,7 +1124,7 @@
                                             Margin="0"
                                             Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
                                         </Button>
-                                        <uc:UcTelInputListView DataContext="{Binding UcUrgentTelInputVM}" />-->
+                                        <uc:UcTelInputListView DataContext="{Binding UcUrgentTelInputVM}" />--><!--
                                         <ComboBox
                                             DisplayMemberPath="wCNameAndDialCode"
                                             ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
@@ -1145,7 +1146,7 @@
                                     </StackPanel>
                                 </Border>
                             </Border>
-                            <!--  戶口照片  -->
+                            --><!--  戶口照片  --><!--
                             <Border
                                 Grid.Row="4"
                                 Grid.RowSpan="10"
@@ -1166,19 +1167,19 @@
                                             <uc:UcPhotoView DataContext="{Binding UcPhotoVM}" />
 
                                         </StackPanel>
-                                        <!--    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        --><!--    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                       <uc:UcPhotoView DataContext="{Binding UcMDPhotoVM}" />
 
 
 
-                                        </StackPanel>-->
+                                        </StackPanel>--><!--
 
 
                                     </StackPanel>
                                 </Border>
 
                             </Border>
-                            <!--  電子聯絡方式  -->
+                            --><!--  電子聯絡方式  --><!--
                             <Border
                                 Grid.Row="14"
                                 Grid.Column="0"
@@ -1310,7 +1311,7 @@
                                 </Border>
                             </Border>
 
-                            <!--  固定住址  -->
+                            --><!--  固定住址  --><!--
                             <Border
                                 Grid.Row="15"
                                 Grid.Column="0"
@@ -1336,11 +1337,11 @@
                                 Style="{StaticResource BorderStyle_RightBottom}">
 
                                 <StackPanel>
-                                    <!--  省/市/縣  -->
+                                    --><!--  省/市/縣  --><!--
                                     <StackPanel IsEnabled="{Binding AllowEditAgentInfo}">
                                         <uc:UcNationView DataContext="{Binding UcNationFixedAddressVM}" />
                                     </StackPanel>
-                                    <!--  街道名稱  -->
+                                    --><!--  街道名稱  -->
                                     <!--<StackPanel Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtStreetName}" Margin="5,0,0,0"/>
                                         <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding AgentDtlResult.wStreetCode, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}">
@@ -1368,7 +1369,7 @@
 
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtBlockNo}" Margin="0"/>
                                         <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding AgentDtlResult.wBlock, Mode=TwoWay}"/>
-                                    </StackPanel>-->
+                                    </StackPanel>--><!--
 
 
                                     <StackPanel Orientation="Horizontal">
@@ -1381,7 +1382,7 @@
                                             Style="{StaticResource TextBoxStyle}"
                                             Text="{Binding GetEAgentMDInfoRst.wAddress, Mode=TwoWay}" />
                                     </StackPanel>
-                                    <!--  郵政編碼  -->
+                                    --><!--  郵政編碼  --><!--
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock
                                             Margin="5,0,0,0"
@@ -1394,7 +1395,7 @@
 
 
                             </Border>
-                            <!--  戶口薄  -->
+                            --><!--  戶口薄  --><!--
                             <Border
                                 Grid.Row="16"
                                 Grid.Column="0"
@@ -1456,7 +1457,7 @@
                                         Text="{Binding GetEAgentMDInfoRst.wAccountBookRemark, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}" />
                                 </Border>
                             </Border>
-                            <!--  客人性格  -->
+                            --><!--  客人性格  --><!--
                             <Border
                                 Grid.Row="17"
                                 Grid.Column="0"
@@ -1480,14 +1481,14 @@
                                 Grid.Column="1"
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                    <!--<ComboBox
+                                    --><!--<ComboBox
                                         MinWidth="120"
                                         DisplayMemberPath="Title"
                                         ItemsSource="{Binding CustCharaLst}"
-                                        SelectedValuePath="Key" SelectedValue="{Binding AgentDtlResult.wLang1, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"/>-->
+                                        SelectedValuePath="Key" SelectedValue="{Binding AgentDtlResult.wLang1, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"/>--><!--
                                     <uc:UcListV2View DataContext="{Binding CustCharaLst}" />
                                 </Border>
-                            </Border>
+                            </Border>-->
 
 
                         </Grid>

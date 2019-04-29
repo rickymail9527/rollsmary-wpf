@@ -46,6 +46,8 @@
 
                         <GridViewColumn DisplayMemberBinding="{Binding wLocation, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LocationLst.Options}}" 
                                     Header="{x:Static lang:Lang.txtArea}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wTeamLocation, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LocationLst.Options}}" 
+                                    Header="{x:Static lang:Lang.txtTeamLocation}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipTypeOptLst.Options}}"
                                     Header="{x:Static lang:Lang.txtChipType}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wWinLossType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:KPIWinLossTypeLst.Options}}"  
