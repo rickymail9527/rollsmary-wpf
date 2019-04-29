@@ -1,0 +1,3 @@
+﻿CREATE SCHEMA [spq]
+    AUTHORIZATION [dbo];
+

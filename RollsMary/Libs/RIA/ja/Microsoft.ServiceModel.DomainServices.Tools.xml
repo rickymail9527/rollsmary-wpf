@@ -1,0 +1,366 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+	<assembly>
+		<name>Microsoft.ServiceModel.DomainServices.Tools</name>
+	</assembly>
+	<members>
+		<member name="N:Microsoft.ServiceModel.DomainServices.Tools">
+			<summary>WCF RIA Services クライアント コードの生成を管理する機能を提供します。</summary>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.CleanRiaClientFilesTask">
+			<summary><see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask"></see> クラスによって生成された WCF RIA Services クライアント ファイルや他のコード生成メタファイルを削除する機能を提供します。</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.CleanRiaClientFilesTask.#ctor">
+			<summary><see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CleanRiaClientFilesTask"></see> クラスのインスタンスを作成します。</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.CleanRiaClientFilesTask.ExecuteInternal">
+			<summary><see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask"></see> クラスによって生成されたクライアント ファイルおよびコード生成メタファイルを削除します。</summary>
+			<returns>クライアント ファイルを削除するタスクが正常に完了した場合は true。それ以外の場合は false。</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> クライアント コード生成に使用するオプションを保持します。</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.#ctor">
+			<summary><see cref="T:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions"></see> クラスのインスタンスを作成します。</summary>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.ClientFrameworkPath">
+			<summary>クライアントの対象となるフレームワークの完全パスを取得または設定します。</summary>
+			<returns>クライアントの対象となるフレームワークの完全パスを返します。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.ClientProjectPath">
+			<summary>クライアントのプロジェクト ファイルの完全パスを取得または設定します。</summary>
+			<returns>クライアントのプロジェクト ファイルの完全パスを格納している値。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.ClientRootNamespace">
+			<summary>ターゲット プロジェクトのルート名前空間を取得または設定します。</summary>
+			<returns>ターゲット プロジェクトのルート名前空間を格納している値。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.IsApplicationContextGenerationEnabled">
+			<summary>アプリケーション レベルのコード生成を実行するかどうかを示す値を取得または設定します。</summary>
+			<returns>アプリケーション レベルのコード生成を許可する場合は true。それ以外の場合は false。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.Language">
+			<summary>コード生成の言語を取得または設定します。</summary>
+			<returns>コード生成の言語を格納している値。現在サポートされている値は、"C#" または "VB" です。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.ServerProjectPath">
+			<summary>サーバーのプロジェクト ファイルの完全パスを取得または設定します。</summary>
+			<returns>サーバーのプロジェクト ファイルの完全パスを格納している値。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.ServerRootNamespace">
+			<summary>サーバー プロジェクトのルート名前空間を取得または設定します。</summary>
+			<returns>サーバー プロジェクトのルート名前空間を格納している値。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.UseFullTypeNames">
+			<summary>コード生成中に完全修飾型名を使用する必要があるかどうかを示す値を取得または設定します。</summary>
+			<returns>コード生成中に完全修飾型名を使用する必要がある場合は true。それ以外の場合は false。</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind">
+			<summary>クライアント プロジェクトとサーバー プロジェクト間でコード要素を共有する方法を指定する列挙体。</summary>
+		</member>
+		<member name="F:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind.NotShared">
+			<summary>プロジェクト間でコード要素が共有されないことを指定します。</summary>
+		</member>
+		<member name="F:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind.Shared">
+			<summary>プロジェクト間でコード要素が共有されることを指定します。</summary>
+		</member>
+		<member name="F:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind.SharedByReference">
+			<summary>両方のプロジェクトが参照しているアセンブリの同等の型を介してプロジェクト間でコード要素が共有されることを指定します。</summary>
+		</member>
+		<member name="F:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind.SharedBySource">
+			<summary>共通ソース ファイルを介してプロジェクト間でコード要素が共有されることを指定します。</summary>
+		</member>
+		<member name="F:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind.Unknown">
+			<summary>プロジェクト間でコード要素が共有されるかどうかを判断するために使用できる情報が不足していることを指定します。</summary>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask">
+			<summary>サーバーのエンティティおよびビジネス オブジェクトからクライアント プロキシ クラスを生成するカスタム MSBuild タスク。</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.#ctor">
+			<summary><see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask"></see> クラスのインスタンスを作成します。</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ExecuteInternal">
+			<summary>このタスクを実行するために MSBuild によって呼び出されます。</summary>
+			<returns>タスクが成功した場合は true。</returns>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.NormalizeProjectPaths">
+			<summary>入力されたプロジェクトのパスを完全パス名に変換するヘルパー メソッド。</summary>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ClientAssemblySearchPaths">
+			<summary>参照アセンブリの検索が必要な場合に、クライアント アセンブリの検索に使用されるパスを格納している値を取得または設定します。</summary>
+			<returns>クライアント アセンブリの検索に使用されるパスを格納している <see cref="T:Microsoft.Build.Framework.ITaskItem"></see> オブジェクトを返します。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ClientFrameworkPath">
+			<summary>クライアントの対象となるフレームワークの完全パスを取得または設定します。</summary>
+			<returns>クライアントの対象となるフレームワークの完全パスを返します。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ClientProjectRootNamespace">
+			<summary>クライアント プロジェクトのルート名前空間を取得または設定します。</summary>
+			<returns>クライアント プロジェクトのルート名前空間を格納している <see cref="T:System.String"></see> オブジェクトを返します。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ClientReferenceAssemblies">
+			<summary>サーバー アセンブリのビルドに使用される参照アセンブリの一覧を取得または設定します。</summary>
+			<returns>サーバー アセンブリのビルドに使用される参照アセンブリの一覧を格納している <see cref="T:Microsoft.Build.Framework.ITaskItem"></see> オブジェクトを返します。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ClientSourceFiles">
+			<summary>クライアント プロジェクトが使用するソース ファイルの一覧 (@(Compile) アイテム コレクション) を取得または設定します。</summary>
+			<returns>クライアント プロジェクトが使用するソース ファイルの一覧を格納している <see cref="T:Microsoft.Build.Framework.ITaskItem"></see> オブジェクトを返します。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.CodeGeneratorName">
+			<summary>使用するコード ジェネレーターの名前を取得または設定します。</summary>
+			<returns>使用するコード ジェネレーターの名前を格納している <see cref="T:System.String"></see> オブジェクトを返します。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.CopiedFiles">
+			<summary>クライアント プロジェクトにコピーされた共有ファイルの一覧を取得します。</summary>
+			<returns>クライアント プロジェクトにコピーされた共有ファイルの一覧を格納している <see cref="T:Microsoft.Build.Framework.ITaskItem"></see> オブジェクトを返します。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.GeneratedFiles">
+			<summary>このタスクによって作成されたコード ファイルの一覧を取得します。</summary>
+			<returns>このタスクによって作成されたコード ファイルの一覧を格納している <see cref="T:Microsoft.Build.Framework.ITaskItem"></see> オブジェクトを返します。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.IsClientApplication">
+			<summary>クライアント プロジェクトがアプリケーションであるかどうかを示す文字列形式のブール値を取得します。</summary>
+			<returns>クライアント プロジェクトがアプリケーションであるかどうかを示すブール値を格納している <see cref="T:System.String"></see> オブジェクトを返します。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.Language">
+			<summary>クライアント プロキシを生成する言語を取得または設定します。</summary>
+			<returns>クライアント プロキシを生成する言語を格納している <see cref="T:System.String"></see> オブジェクトを返します。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.LinkedFiles">
+			<summary>ファイル リンクを介してサーバー プロジェクトと共有されるファイルの一覧を取得します。</summary>
+			<returns>ファイル リンクを介してサーバー プロジェクトと共有されるファイルの一覧を格納している <see cref="T:Microsoft.Build.Framework.ITaskItem"></see> オブジェクトを返します。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ServerAssemblies">
+			<summary>ビジネス オブジェクトを抽出するために分析するコア サーバー アセンブリの一覧を取得または設定します。</summary>
+			<returns>ビジネス オブジェクトを抽出するために分析するコア サーバー アセンブリの一覧を格納している <see cref="T:Microsoft.Build.Framework.ITaskItem"></see> オブジェクトを返します。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ServerProjectPath">
+			<summary>サーバーのプロジェクト ファイルへのパスを取得または設定します。</summary>
+			<returns>サーバーのプロジェクト ファイルへのパスを格納している <see cref="T:System.String"></see> オブジェクトを返します。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ServerReferenceAssemblies">
+			<summary>サーバー アセンブリのビルドに使用される参照アセンブリの一覧を取得または設定します。</summary>
+			<returns>サーバー アセンブリのビルドに使用される参照アセンブリの一覧を格納している <see cref="T:Microsoft.Build.Framework.ITaskItem"></see> オブジェクトを返します。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.SharedFiles">
+			<summary>サーバー プロジェクトからこのタスクによってコピーされたファイルの一覧を取得します。</summary>
+			<returns>サーバー プロジェクトからこのタスクによってコピーされたファイルの一覧を格納している <see cref="T:Microsoft.Build.Framework.ITaskItem"></see> オブジェクトを返します。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.UseFullTypeNames">
+			<summary>コード ジェネレーターが完全修飾型名を生成する必要があるかどうかを示す値を取得または設定します。</summary>
+			<returns>コード ジェネレーターが完全修飾型名を生成する必要があるかどうかを示す値を格納している <see cref="T:System.String"></see> オブジェクトを返します。</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute">
+			<summary><see cref="T:Microsoft.ServiceModel.DomainServices.Tools.IDomainServiceClientCodeGenerator"></see> をサポートするすべてのコード ジェネレーターに使用する属性。</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute.#ctor(System.String,System.String)">
+			<summary>指定した language をサポートする generatorName という名前のジェネレーターの <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute"></see> クラスの新しいインスタンスを初期化します。</summary>
+			<param name="language">このジェネレーターがサポートする言語。</param>
+			<param name="generatorName">このジェネレーターの名前。</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute.#ctor(System.Type,System.String)">
+			<summary>指定した language をサポートする generatorType で指定されるジェネレーター名の <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute"></see> クラスの新しいインスタンスを初期化します。</summary>
+			<param name="language">このジェネレーターがサポートする言語。</param>
+			<param name="generatorType">ジェネレーターの型。</param>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute.GeneratorName">
+			<summary>このジェネレーターの名前を取得します。</summary>
+			<returns>ジェネレーターの名前。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute.Language">
+			<summary>このコード ジェネレーターがサポートする言語を取得します。</summary>
+			<returns>このコード ジェネレーターがサポートする言語。</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost">
+			<summary>コード生成のためのホスト オブジェクト インターフェイスを定義します。</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost.GetMethodShareKind(System.String,System.String,System.Collections.Generic.IEnumerable{System.String})">
+			<summary>ソース プロジェクトの typeName で指定される型によって公開される methodName という名前のメソッドがターゲット プロジェクトからも参照できるかどうかを示す値を返します。</summary>
+			<returns>メソッドが共有されているかどうか、およびその方法を示す <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind"></see> のインスタンス。</returns>
+			<param name="methodName">メソッドの名前。</param>
+			<param name="parameterTypeNames">宣言される順でのメソッド パラメーターの <see cref="P:System.Type.AssemblyQualifiedName"></see> 名。</param>
+			<param name="typeName">ソース プロジェクトの <see cref="P:System.Type.AssemblyQualifiedName"></see>。</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost.GetPropertyShareKind(System.String,System.String)">
+			<summary>ソース プロジェクトの typeName で指定される型によって公開される propertyName という名前のプロパティがターゲット プロジェクトからも参照できるかどうかを示す値を返します。</summary>
+			<returns>プロパティが共有されているかどうか、およびその方法を示す <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind"></see> のインスタンス。</returns>
+			<param name="propertyName">プロパティの名前。</param>
+			<param name="typeName">ソース プロジェクトの <see cref="P:System.Type.AssemblyQualifiedName"></see>。</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost.GetTypeShareKind(System.String)">
+			<summary>ソース プロジェクトの typeName で指定される型がターゲット プロジェクトからも参照できるかどうかを示す値を返します。</summary>
+			<returns>型が共有されているかどうか、およびその方法を示す<see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind"></see> のインスタンス。</returns>
+			<param name="typeName">ソース プロジェクトの <see cref="P:System.Type.AssemblyQualifiedName"></see>。</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost.LogError(System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.Int32,System.Int32)">
+			<summary>ソースの場所に関する情報と共に、指定したメッセージをエラーとして記録します。</summary>
+			<param name="file">省略可能なエラーを格納しているファイルへのパス。</param>
+			<param name="subcategory">省略可能なエラーの種類の説明。</param>
+			<param name="message">エラーとして記録するメッセージ。</param>
+			<param name="helpKeyword">省略可能なヘルプ キーワード。</param>
+			<param name="errorCode">省略可能なエラー コード。</param>
+			<param name="endLineNumber">エラーの終了位置となる、file の 0 相対行番号。</param>
+			<param name="endColumnNumber">エラーの終了位置となる、file の 0 相対列番号。</param>
+			<param name="lineNumber">エラーの開始位置となる、file の 0 相対行番号。</param>
+			<param name="columnNumber">エラーの開始位置となる、file の 0 相対列番号。</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost.LogWarning(System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.Int32,System.Int32)">
+			<summary>ソースの場所に関する情報と共に、指定したメッセージを警告として記録します。</summary>
+			<param name="file">省略可能なエラーを格納しているファイルへのパス。</param>
+			<param name="errorCode">省略可能なエラー コード。</param>
+			<param name="subcategory">省略可能なエラーの種類の説明。</param>
+			<param name="message">エラーとして記録するメッセージ。</param>
+			<param name="helpKeyword">省略可能なヘルプ キーワード。</param>
+			<param name="columnNumber">エラーの開始位置となる、file の 0 相対列番号。</param>
+			<param name="endLineNumber">エラーの終了位置となる、file の 0 相対行番号。</param>
+			<param name="endColumnNumber">エラーの終了位置となる、file の 0 相対列番号。</param>
+			<param name="lineNumber">エラーの開始位置となる、file の 0 相対行番号。</param>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.ICodeGeneratorMetadata">
+			<summary>コード ジェネレーターのメタデータ インターフェイスを定義します。</summary>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ICodeGeneratorMetadata.GeneratorName">
+			<summary>コード ジェネレーターの名前を取得します。</summary>
+			<returns>コード ジェネレーターの名前。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ICodeGeneratorMetadata.Language">
+			<summary>コード ジェネレーターがサポートする言語を取得します。</summary>
+			<returns>コード ジェネレーターがサポートする言語。</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.IDomainServiceClientCodeGenerator">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see> インスタンスからクライアント コードを生成するコード ジェネレーターの共通インターフェイスを定義します。</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.IDomainServiceClientCodeGenerator.GenerateCode(Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost,System.Collections.Generic.IEnumerable{System.ServiceModel.DomainServices.Server.DomainServiceDescription},Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions)">
+			<summary>指定した domainServiceDescriptions のクライアント クラスのソース コードを生成します。</summary>
+			<returns>生成されたコード。エラーが発生した場合または実行する作業がなかった場合、この値は空または null になることがあります。</returns>
+			<param name="codeGenerationHost">コード生成をホストする <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost"></see> オブジェクト。</param>
+			<param name="options">コード生成に使用する <see cref="Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions"></see>。</param>
+			<param name="domainServiceDescriptions">コード生成を必要とする <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see> インスタンスのコレクション。</param>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.ILogger">
+			<summary>コード生成タスクでエラーを報告するために使用するインターフェイスを定義します。</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ILogger.LogError(System.String)">
+			<summary>指定したメッセージをエラーとして記録します。</summary>
+			<param name="message">記録するメッセージ。</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ILogger.LogMessage(System.String)">
+			<summary>指定したメッセージを情報として記録します。</summary>
+			<param name="message">記録するメッセージ。</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ILogger.LogWarning(System.String)">
+			<summary>指定したメッセージを警告として記録します。</summary>
+			<param name="message">記録するメッセージ。</param>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ILogger.HasLoggedErrors">
+			<summary>エラーが記録されたかどうかを示す値を取得します。</summary>
+			<returns>エラーが記録された場合は true。それ以外の場合は false。</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask">
+			<summary>クライアント コードの生成を管理するために WCF RIA Services によって使用される一般的なタスクの抽象基本クラス。</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.#ctor">
+			<summary><see cref="T:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask"></see> クラスのインスタンスを作成します。</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.DeleteCodeGenMetafileLists">
+			<summary>前のパスに書き込まれたファイルを追跡するために作成された階層リンク ファイルを削除します。</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.DeleteFolderIfEmpty(System.String)">
+			<summary>空の場合は指定したフォルダーを削除します。</summary>
+			<param name="folderPath">削除するフォルダーへの完全パス。</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.Execute">
+			<summary>製品インフラストラクチャが使用する一般タスクの実行エントリ ポイント メソッドを実装します。</summary>
+			<returns>正常に実行された場合は true。それ以外の場合は false。false は、警告またはエラーが記録されたことを示します。</returns>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.ExecuteInternal">
+			<summary>この基本クラスから呼び出された <see cref="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.Execute"></see> メソッドの実装。</summary>
+			<returns>正常に実行された場合は true。それ以外の場合は false。false は、警告またはエラーが記録されたことを示します。</returns>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.FilesPreviouslyWritten">
+			<summary>最後のコード生成パスによって以前に書き込まれた完全ファイル名のコレクションを返します。</summary>
+			<returns>完全ファイル名のコレクション。</returns>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.GetFullPathRelativeToDirectory(System.String,System.String)">
+			<summary>相対パスである可能性があるパスおよびルート ディレクトリを完全パスに解決します。</summary>
+			<returns>ファイルの完全パス名を返します。</returns>
+			<param name="fileName">相対パスまたは完全パスである可能性のあるファイルの名前。</param>
+			<param name="directory">ファイル名が相対パスである場合は、ルートとして使用するディレクトリの名前。</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.GetPathRelativeToProjectDirectory(System.String,System.String)">
+			<summary>ファイル パスがプロジェクト ディレクトリにある場合は、プロジェクト ディレクトリ以下の相対パスを返し、それ以外の場合は、元のファイル パスを返します。</summary>
+			<returns>プロジェクト ディレクトリ以下の相対パス。</returns>
+			<param name="fileName">完全なファイルのパス名。</param>
+			<param name="projectDirectoryPath">プロジェクトのディレクトリ パス。</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.LogError(System.String)">
+			<summary>指定したエラー メッセージを、このタスクに関連付けられているロガーに記録します。</summary>
+			<param name="message">記録するメッセージ。</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.LogError(System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.Int32,System.Int32)">
+			<summary>ソースの場所に関する情報と共に、指定したメッセージを警告として記録します。</summary>
+			<param name="file">省略可能なエラーを格納しているファイルへのパス。</param>
+			<param name="errorCode">省略可能なエラー コード。</param>
+			<param name="subcategory">省略可能なエラーの種類の説明。</param>
+			<param name="message">記録するメッセージ。</param>
+			<param name="helpKeyword">省略可能なヘルプ キーワード。</param>
+			<param name="columnNumber">エラーの開始位置となる、file の 0 相対列番号。</param>
+			<param name="endLineNumber">エラーの終了位置となる、file の 0 相対行番号。</param>
+			<param name="endColumnNumber">エラーの終了位置となる、file の 0 相対列番号。</param>
+			<param name="lineNumber">エラーの開始位置となる、file の 0 相対行番号。</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.LogMessage(System.String)">
+			<summary>指定した情報メッセージを、このタスクに関連付けられているロガーに記録します。</summary>
+			<param name="message">記録するメッセージ。</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.LogWarning(System.String)">
+			<summary>指定したメッセージを警告として記録します。</summary>
+			<param name="message">警告として記録するメッセージ。</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.LogWarning(System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.Int32,System.Int32)">
+			<summary>ソースの場所に関する情報と共に、指定したメッセージを警告として記録します。</summary>
+			<param name="file">省略可能なエラーを格納しているファイルへのパス。</param>
+			<param name="errorCode">省略可能なエラー コード。</param>
+			<param name="subcategory">省略可能なエラーの種類の説明。</param>
+			<param name="message">警告として記録するメッセージ。</param>
+			<param name="helpKeyword">省略可能なヘルプ キーワード。</param>
+			<param name="columnNumber">エラーの開始位置となる、file の 0 相対列番号。</param>
+			<param name="endLineNumber">エラーの終了位置となる、file の 0 相対行番号。</param>
+			<param name="endColumnNumber">エラーの終了位置となる、file の 0 相対列番号。</param>
+			<param name="lineNumber">エラーの開始位置となる、file の 0 相対行番号。</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.NormalizeProjectPaths">
+			<summary>入力されたプロジェクトのパスを完全パス名に変換します。</summary>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.ClientProjectDirectory">
+			<summary>このタスクを実行しているプロジェクトへの絶対パスを取得します。</summary>
+			<returns>このタスクを実行しているプロジェクトへの絶対パス。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.ClientProjectPath">
+			<summary>現在このタスクを実行しているクライアント プロジェクトへのパスを取得または設定します。</summary>
+			<returns>現在このタスクを実行しているクライアント プロジェクトへのパス。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.HasLoggedErrors">
+			<summary>エラーが記録されたかどうかを示す値を取得します。</summary>
+			<returns>エラーが記録された場合は true。それ以外の場合は false。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.LiveIntellisense">
+			<summary>これが実際のビルドで使用される成果物に影響しない Live IntelliSense 専用のビルドであるかどうかを示す値を取得または設定します。</summary>
+			<returns>これが Live IntelliSense 用のビルドである場合は true。それ以外の場合は false。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.OutputDirectory">
+			<summary>出力ディレクトリの絶対パスを取得します。</summary>
+			<returns>出力ディレクトリの絶対パス。</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.OutputPath">
+			<summary>補助的な一時ファイルが配置される位置へのパスを取得または設定します。</summary>
+			<returns>補助的な一時ファイルが配置される位置へのパス。</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.Pdb.SymStore.IMetadataImportPrivateComVisible">
+			<summary>このインターフェイスは、インフラストラクチャ上の理由でパブリックです。このインターフェイスは使用しないでください。</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.Pdb.SymStore.IMetadataImportPrivateComVisible.Placeholder">
+			<summary>このメソッドは、インフラストラクチャ上の理由でパブリックです。使用しないでください。</summary>
+		</member>
+	</members>
+</doc>

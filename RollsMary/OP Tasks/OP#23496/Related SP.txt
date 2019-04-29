@@ -1,0 +1,473 @@
+﻿1.[SUNERP].[spq].[GetTelebetTranFundInRequestByRowID]
+
+2.[SUNERP].[spa].[SetTelebetTranDtlFundInRef]
+
+3.[SUNERP].[spa].[SetProcessTelebetTranDtlFundInRef]
+
+4.[SUNERP].[spa].[SetTelebetTranPlayTypeInfo]
+
+5.[SUNERP].[spa].[SetProcessTelebetTranPlayTypeInfo]
+
+6.Insert data RollsMary:
+
+IF NOT EXISTS(SELECT 1  FROM dbo.mSysTable WHERE wItemCode = 'SCMV3_STORE_CARD')
+BEGIN
+  INSERT INTO dbo.mSysTable(wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+  SELECT 'SCMV3_STORE_CARD','分卡','3000028169','SYS',0,0,'' --轉賬戶口	
+END
+
+IF NOT EXISTS(SELECT 1 FROM  dbo.mFunction WHERE wFunctionCd = 'SCMV3TELBAPPROVALINFO') BEGIN
+   INSERT INTO dbo.mFunction(wFunctionCd, wParentCd, wNamespace, wActionType, wStatus, wDllName, wSort, wChkStaffCard, wChkActionCode, wChkAuthStaffCard, wChkAuthActionCode, wChkIVR, wIsKeepLog, wReqAgentLock, wDesc)
+   SELECT 'SCMV3TELBAPPROVALINFO','TELEBET_ROOT','RollsMary.TeleBet.View.SCMv3TelbApprovalInfoView','UPDATE','A','RollsMary.TeleBet.dll',0,'Y','N','N','N','N','N','N','SCMv3'
+END
+
+--wFlowCd = 'SCMv3_APlay';
+IF NOT EXISTS(SELECT * FROM dbo.mFlowSet WHERE wFlowCd = 'SCMv3_APlay')
+BEGIN
+   INSERT INTO dbo.mFlowSet(wFlowCd, wSeq, wFunctionCd, wCheckField, wCheckValue, wQuery, wDisplayModel, wParamField, wValueField, wCanNew, wParamInModel, wParamInField, wParamInDllName, wQueryForNew, wQueryForAlert, wNextStep)
+   SELECT 'SCMv3_APlay',1,'SCMV3TELBAPPROVALINFO',NULL,NULL,
+   'SELECT ttd.CrtTimestamp,
+		mc.wTelbCustomerID AS TelbCustomerID,
+		mc.wCustCName AS CustCName,
+		tt.CurrCode,
+		ttd.Amount,
+		mc.wTelbCreditType AS TelbCreditType,
+		mc.wTelbNotifyAgent AS TelbNotifyAgent,
+		mc.wTelbBPlayRatio AS TelbBPlayRatio,
+		mc.wStatus AS CustStatus,
+		ttd.UpdBy,
+		mu.wCName AS UpdByCName,
+		ttd.AdmissionID,
+		ttd.RefRID,
+		ttd.RowID
+	FROM SUNERP.dbo.TelebetTran tt
+	INNER JOIN SUNERP.dbo.TelebetTranDtl ttd
+		ON ttd.AdmissionID = tt.AdmissionID
+	INNER JOIN RollsMary.dbo.mCustomer mc
+		ON mc.RowID = tt.CustomerRID
+	LEFT JOIN RollsMary.dbo.mUsr mu
+		ON mu.RowID = tt.UpdBy
+	WHERE ttd.RowID = @pTelebetTranDtlRowID
+		AND ttd.TelbTranVer = 1
+		AND ttd.ActionType = ''FUND_IN''
+		AND ttd.SysStatus = ''O'''
+   ,'RollsMary.Base.Model.Flow.FlowSCMv3TelbApprovalModel','pTelebetTranDtlRowID','pTelebetTranDtlRowID','N','RollsMary.TeleBet.Model.SCMv3TelbApprovalModel','wTelebetTranDtlRowID=RowID','RollsMary.TeleBet.dll',NULL,NULL,2  UNION ALL 
+SELECT 'SCMv3_APlay',2,'MARKERDTLV2','bType','MARKER',
+   'SELECT bFunctionCd = ''MARKERDTLV2'',
+	bRowID = eit.RowID,
+	eit.wRefNo,
+	eit.wCurrCode,
+	eit.wAmount
+FROM SUNERP.dbo.TelebetTranDtl ttd 
+INNER JOIN SUNERP.dbo.TelebetTranDtlFundInRef ttr ON ttr.TelebetTranDtlRID = ttd.RowID 
+INNER JOIN dbo.eIOUTran eit ON ttr.UUID = eit.wGuid
+WHERE ttd.RowID = @pTelebetTranDtlRowID
+    AND eit.wStatus = ''O''
+	AND eit.wTranType IN (''CIO'', ''IO'', ''SO'')
+	AND eit.wIOUType = ''IOU''',
+   'RollsMary.Base.Model.Flow.FlowMarkerModel','pTelebetTranDtlRowID,pType','pTelebetTranDtlRowID,bType','Y','RollsMary.Marker.Model.MarkerModel','bRowID=bRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,bAgentCodeIn=bAgentCodeIn,wTelebetTranDtlRowID=wTelebetTranDtlRowID,wSessionID=wSessionID,wSessionIDStr=wSessionIDStr,wHoldAmt=wHoldAmt,wRollSource=wRollSource,wMaxIOUHoldAmt=wMaxIOUHoldAmt,bType=bType,wCustomerRID=wCustomerRID','RollsMary.Marker.dll'
+   ,'SELECT TOP 1 wFunctionCd = ''MARKERDTLV2'',
+	bAgentCodeIn = tt.AgentCodeIn,
+	tt.CurrCode AS wCurrCode,
+	ttd.Amount AS wAmount,
+	ttd.RowID,
+	ttd.RowID  AS wTelebetTranDtlRowID,
+	ttd.Amount  AS wHoldAmt,
+	@pType AS bType,
+	tt.CustomerRID AS wCustomerRID
+FROM SUNERP.dbo.TelebetTran tt
+INNER JOIN SUNERP.dbo.TelebetTranDtl ttd ON ttd.AdmissionID = tt.AdmissionID 
+WHERE ttd.RowID = @pTelebetTranDtlRowID'
+   ,NULL,3  UNION ALL
+SELECT 'SCMv3_APlay',3,'FINANCIAL_CENTRE',NULL,NULL,
+   'SELECT bFunctionCd = ''FINANCIAL_CENTRE'',
+	bRowID = ect.RowID,
+	ma.wAgentCode_Display,
+	ect.wCurrCode,
+	ect.wCashChip,
+	ect.wTranType
+FROM SUNERP.dbo.TelebetTranDtl tt
+INNER JOIN SUNERP.dbo.TelebetTranDtlFundInRef ttr  ON ttr.TelebetTranDtlRID = tt.RowID 
+INNER JOIN dbo.eChipTran ect
+	ON ect.wGuid = ttr.UUID
+LEFT JOIN dbo.mAgent ma
+	ON ma.wAgentCodeIn = ect.wAgentCodeIn
+WHERE tt.RowID = @pTelebetTranDtlRowID
+	AND ect.wIsInternal = ''N'''
+,'RollsMary.Base.Model.Flow.FlowFinancialCentreModel','pTelebetTranDtlRowID,pType','pTelebetTranDtlRowID,bType','Y','RollsMary.Base.Model.FinancialCentreModel','wTelebetTranDtlRowID=wTelebetTranDtlRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,bAgentCodeIn=bAgentCodeIn,wFinancialServiceType=wFinancialServiceType,wPropsChipAgentCodeIn=wPropsChipAgentCodeIn,wRemark=wRemark,wExtendSysRemark=wExtendSysRemark,bType=bType,wCustomerRID=wCustomerRID','RollsMary.Base.dll',
+N'DECLARE @sAgentCodeIn VARCHAR(14)
+
+SELECT @sAgentCodeIn = mst.wValue FROM dbo.mSysTable mst
+WHERE mst.wItemCode = ''SCMV3_STORE_CARD''
+
+SELECT TOP 1 bFunctionCd = ''FINANCIAL_CENTRE'',
+	tt.AgentCodeIn AS bAgentCodeIn,
+	@sAgentCodeIn  AS wPropsChipAgentCodeIn,
+	ttd.Amount AS wAmount,
+	tt.CurrCode AS wCurrCode,
+	ttd.CompNo AS wCompNo,
+	ttd.RowID AS wTelebetTranDtlRowID,
+	''TRANSFER'' AS wFinancialServiceType,
+	m.wAgentCode_Display + N'' 出碼確認存入'' AS wRemark,
+	N''[出碼確認]'' AS wExtendSysRemark,
+	@pType AS bType,
+	tt.CustomerRID AS wCustomerRID
+FROM SUNERP.dbo.TelebetTran tt
+INNER JOIN SUNERP.dbo.TelebetTranDtl ttd ON ttd.AdmissionID = tt.AdmissionID
+LEFT JOIN dbo.mAgent m ON m.wAgentCodeIn =  tt.AgentCodeIn
+WHERE ttd.RowID = @pTelebetTranDtlRowID',NULL,999  
+END
+
+--wFlowCd = 'SCMv3_BPlay';
+IF NOT EXISTS(SELECT * FROM dbo.mFlowSet WHERE wFlowCd = 'SCMv3_BPlay')
+BEGIN
+   INSERT INTO dbo.mFlowSet(wFlowCd, wSeq, wFunctionCd, wCheckField, wCheckValue, wQuery, wDisplayModel, wParamField, wValueField, wCanNew, wParamInModel, wParamInField, wParamInDllName, wQueryForNew, wQueryForAlert, wNextStep)
+ SELECT 'SCMv3_BPlay',1,'SCMV3TELBAPPROVALINFO',NULL,NULL,
+   'SELECT ttd.CrtTimestamp,
+		mc.wTelbCustomerID AS TelbCustomerID,
+		mc.wCustCName AS CustCName,
+		tt.CurrCode,
+		ttd.Amount,
+		mc.wTelbCreditType AS TelbCreditType,
+		mc.wTelbNotifyAgent AS TelbNotifyAgent,
+		mc.wTelbBPlayRatio AS TelbBPlayRatio,
+		mc.wStatus AS CustStatus,
+		ttd.UpdBy,
+		mu.wCName AS UpdByCName,
+		ttd.AdmissionID,
+		ttd.RefRID,
+		ttd.RowID
+	FROM SUNERP.dbo.TelebetTran tt
+	INNER JOIN SUNERP.dbo.TelebetTranDtl ttd
+		ON ttd.AdmissionID = tt.AdmissionID
+	INNER JOIN RollsMary.dbo.mCustomer mc
+		ON mc.RowID = tt.CustomerRID
+	LEFT JOIN RollsMary.dbo.mUsr mu
+		ON mu.RowID = tt.UpdBy
+	WHERE ttd.RowID = @pTelebetTranDtlRowID
+		AND ttd.TelbTranVer = 1
+		AND ttd.ActionType = ''FUND_IN''
+		AND ttd.SysStatus = ''O'''
+   ,'RollsMary.Base.Model.Flow.FlowSCMv3TelbApprovalModel','pTelebetTranDtlRowID','pTelebetTranDtlRowID','N','RollsMary.TeleBet.Model.SCMv3TelbApprovalModel','wTelebetTranDtlRowID=RowID','RollsMary.TeleBet.dll',NULL,NULL,2  UNION ALL 
+
+SELECT 'SCMv3_BPlay',2,'BPLAY_DTL',NULL,NULL,
+   'SELECT bFunctionCd = ''BPLAY_DTL'',
+	bRowID = btd.RowID,
+	wBPlayTranRID = bt.RowID,
+	bt.wRefNo,
+	btd.wSeqNo,
+	btd.wStatusBPlay,
+	ttd.Amount AS wAmount,
+	ttd.RowID AS wTelebetTranDtlRowID
+FROM dbo.eBPlayTran bt
+INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo ttp ON  ttp.RefNo =bt.wRefNo
+INNER JOIN SUNERP.dbo.TelebetTranDtl ttd ON ttd.AdmissionID = ttp.AdmissionID
+INNER JOIN dbo.eBPlayTranDtl btd ON bt.RowID = btd.wBPlayTranRID
+WHERE ttd.RowID = @pTelebetTranDtlRowID
+ORDER BY btd.wSeqNo DESC',
+   'RollsMary.Base.Model.Flow.FlowBPlayModel','pTelebetTranDtlRowID','pTelebetTranDtlRowID','Y','RollsMary.Share.Models.BPlayModel','bRefNo=wRefNo,bRowID=bRowID,pBPlayTranRID=wBPlayTranRID,bAgentCodeIn=bAgentCodeIn,wCustomerRID=wCustomerRID,wAmount=wAmount,wCurrCode=wCurrCode,wCompNo=wCompNo,wTelebetTranDtlRowID=wTelebetTranDtlRowID','RollsMary.Share.dll',
+   'SELECT  wFunctionCd = ''BPLAY_DTL'',
+	bAgentCodeIn = tt.AgentCodeIn,
+	wCustomerRID = tt.CustomerRID, 
+	ttd.Amount AS wAmount,
+	tt.CurrCode AS wCurrCode,
+	tt.CompNo AS wCompNo,
+	ttd.RowID AS wTelebetTranDtlRowID
+FROM SUNERP.dbo.TelebetTran tt
+INNER JOIN SUNERP.dbo.TelebetTranDtl ttd ON ttd.AdmissionID = tt.AdmissionID
+WHERE ttd.RowID = @pTelebetTranDtlRowID
+AND ttd.ActionType = ''FUND_IN''',
+   NULL,3  UNION ALL
+
+SELECT 'SCMv3_BPlay',3,'FINANCIAL_CENTRE','pCapitalType,pBPlayRollSource,pRateType','C,,D'
+   ,'SELECT bFunctionCd = ''FINANCIAL_CENTRE'', bRowID = ect.RowID, ma.wAgentCode_Display, ect.wCurrCode, ect.wCashChip, ect.wTranType 
+FROM dbo.eChipTran ect (NOLOCK)
+INNER JOIN dbo.eChipTranMapping ectm ON ectm.wChipTranRid = ect.RowID
+INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = ect.wAgentCodeIn
+WHERE ectm.wRefNo = @pBPlayRefNo
+AND ect.wStatus = ''O'''
+   ,'RollsMary.Base.Model.Flow.FlowFinancialCentreModel','pBPlayRefNo','pBPlayRefNo','Y','RollsMary.Base.Model.FinancialCentreModel','bRowID=bRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,wBPlayRefNo=wBPlayRefNo,bAgentCodeIn=bAgentCodeIn,wCustomerRID=wCustomerRID,wRemark=wRemark,wFinancialServiceType=wFinancialServiceType,wBPlayRowID=wBPlayRowID,wTelebetTranDtlRowID=wTelebetTranDtlRowID','RollsMary.Base.dll'
+   ,'DECLARE @pRemark NVARCHAR(100) = ''''
+
+SELECT @pRemark = bt.wRefNo + N'' <Ratio>'' + CONVERT(VARCHAR(10),CONVERT(REAL,bta.wRatio)) + ''%'' FROM eBPlayTranAgent bta
+INNER JOIN dbo.eBPlayTran bt
+ON bta.wBPlayTranRID = bt.RowID
+AND bta.wAgentCodeIn = bt.wAgentCodeIn
+WHERE bt.wRefNo = @pBPlayRefNo
+AND bta.wRatio > 0
+
+SELECT 
+wFunctionCd = ''FINANCIAL_CENTRE'', 
+wFinancialServiceType = ''WITHDRAWAL'',
+bAgentCodeIn = bt.wAgentCodeIn,
+wPropsChipAgentCodeIn = bt.wAgentCodeIn, 
+wBPlayRowID = bt.RowID,
+wBPlayRefNo = bt.wRefNo,
+wCustomerRID = bt.wCustomerRID , 
+wAmount = MAX(bt.wCapital) * ISNULL(btd.wCapitalFxRate,''1'') * ISNULL(btd.wCustFxRate,''1'') / ISNULL(btd.wCapitalFxRateDiv,''1'') / ISNULL(btd.wCustFxRateDiv,''1''), 
+bt.wCurrCode,
+@pRemark AS wRemark,
+ttd.RowID AS wTelebetTranDtlRowID
+FROM dbo.eBPlayTran bt 
+INNER JOIN dbo.eBPlayTranDtl btd ON bt.RowID = btd.wBPlayTranRID
+INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo tp ON tp.RefNo = bt.wRefNo
+INNER JOIN SUNERP.dbo.TelebetTranDtl ttd ON ttd.AdmissionID = tp.AdmissionID AND ttd.ActionType = ''FUND_IN''
+WHERE wRefNo = @pBPlayRefNo 
+GROUP BY bt.wRefNo,bt.wAgentCodeIn,bt.wCustomerRID,bt.wCurrCode,bt.wIsMaxIOU,bt.wMaxIOUHoldAmt,bt.wCapLimitAmt,btd.wCapitalFxRate,btd.wCustFxRate,btd.wCapitalFxRateDiv,btd.wCustFxRateDiv,bt.RowID,ttd.RowID'
+   ,';WITH cteCt AS (
+SELECT wAmount = SUM(wAmount),wCurrCode,wBPlayRefNo FROM eCapitalTran WHERE wBPlayRefNo = @pBPlayRefNo AND wStatus = ''O'' AND wTranType = ''CS'' AND wType = ''H'' 
+GROUP BY wCurrCode,wBPlayRefNo
+)
+
+SELECT wCount = COUNT(*) FROM dbo.eBPlayTran bt INNER JOIN cteCt ct ON bt.wRefNo = ct.wBPlayRefNo AND bt.wCurrCode = ct.wCurrCode
+WHERE  ct.wAmount  >=  bt.wCapital'
+   ,4   UNION ALL
+-- 4.1
+SELECT 'SCMv3_BPlay',4,'CAPITALTRAN_H_DTL','pCapitalType,pCapLimit,pRateType','C,N,D',
+'SELECT bFunctionCd = ''CAPITALTRAN_H_DTL'', bRowID = RowID, wRefNo, wCurrCode, wAmount FROM dbo.eCapitalTran WHERE wBPlayRefNo = @pBPlayRefNo AND wStatus = ''O'' AND wTranType = ''CS'' AND wType = ''H'''
+,'RollsMary.Base.Model.Flow.FlowCapitalModel','pBPlayRefNo','pBPlayRefNo','Y','RollsMary.Store.Model.CapitalModel','bRowID=bRowID,bFunctionCd=bFunctionCd,wHoldAmt=wHoldAmt,wCurrCode=wCurrCode,wBPlayRefNo=wBPlayRefNo,bAgentCodeIn=bAgentCodeIn,wCustomerRID=wCustomerRID,wRemark=wRemark,wTelebetTranDtlRowID=wTelebetTranDtlRowID','RollsMary.Store.dll'
+,'DECLARE @pRemark NVARCHAR(100) = ''''
+
+SELECT @pRemark = bt.wRefNo + N'' <Ratio>'' + CONVERT(VARCHAR(10),CONVERT(REAL,bta.wRatio)) + ''%'' FROM eBPlayTranAgent bta
+INNER JOIN dbo.eBPlayTran bt
+ON bta.wBPlayTranRID = bt.RowID
+AND bta.wAgentCodeIn = bt.wAgentCodeIn
+WHERE bt.wRefNo = @pBPlayRefNo
+AND bta.wRatio > 0
+
+SELECT wFunctionCd = ''CAPITALTRAN_H_DTL'', wBPlayRefNo = bt.wRefNo, bAgentCodeIn = bt.wAgentCodeIn, wCustomerRID = bt.wCustomerRID , wHoldAmt = 
+CASE WHEN ISNULL(bt.wIsMaxIOU,''N'') = ''Y'' THEN bt.wMaxIOUHoldAmt WHEN bt.wCapLimitAmt > 0 THEN bt.wCapLimitAmt ELSE 
+MAX(bt.wCapital) * ISNULL(btd.wCapitalFxRate,''1'') * ISNULL(btd.wCustFxRate,''1'') / ISNULL(btd.wCapitalFxRateDiv,''1'') / ISNULL(btd.wCustFxRateDiv,''1'') END, bt.wCurrCode
+, @pRemark AS wRemark,ttd.RowID AS wTelebetTranDtlRowID
+FROM dbo.eBPlayTran bt INNER JOIN dbo.eBPlayTranDtl btd ON bt.RowID = btd.wBPlayTranRID
+INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo tp ON tp.RefNo = bt.wRefNo
+INNER JOIN SUNERP.dbo.TelebetTranDtl ttd ON ttd.AdmissionID = tp.AdmissionID AND ttd.ActionType = ''FUND_IN''
+WHERE wRefNo = @pBPlayRefNo 
+GROUP BY bt.wRefNo,bt.wAgentCodeIn,bt.wCustomerRID,bt.wCurrCode,bt.wIsMaxIOU,bt.wMaxIOUHoldAmt,bt.wCapLimitAmt,btd.wCapitalFxRate,btd.wCustFxRate,btd.wCapitalFxRateDiv,btd.wCustFxRateDiv,ttd.RowID'
+,';WITH cteCt AS (
+SELECT wAmount = SUM(wAmount),wCurrCode,wBPlayRefNo FROM eCapitalTran WHERE wBPlayRefNo = @pBPlayRefNo AND wStatus = ''O'' AND wTranType = ''CS'' AND wType = ''H'' 
+GROUP BY wCurrCode,wBPlayRefNo
+)
+
+SELECT wCount = COUNT(*) FROM dbo.eBPlayTran bt INNER JOIN cteCt ct ON bt.wRefNo = ct.wBPlayRefNo AND bt.wCurrCode = ct.wCurrCode
+WHERE  ct.wAmount  >=  bt.wCapital',5  UNION ALL
+-- 4.2
+SELECT 'SCMv3_BPlay',4,'CAPITALTRAN_H_DTL','pCapLimit,pRateType','Y,D',
+'SELECT bFunctionCd = ''CAPITALTRAN_H_DTL'', bRowID = RowID, wRefNo, wCurrCode, wAmount FROM dbo.eCapitalTran WHERE wBPlayRefNo = @pBPlayRefNo AND wStatus = ''O'' AND wTranType = ''CS'' AND wType = ''H'''
+,'RollsMary.Base.Model.Flow.FlowCapitalModel','pBPlayRefNo','pBPlayRefNo','Y','RollsMary.Store.Model.CapitalModel','bRowID=bRowID,bFunctionCd=bFunctionCd,wHoldAmt=wHoldAmt,wCurrCode=wCurrCode,wBPlayRefNo=wBPlayRefNo,bAgentCodeIn=bAgentCodeIn,wCustomerRID=wCustomerRID,wRemark=wRemark,wTelebetTranDtlRowID=wTelebetTranDtlRowID','RollsMary.Store.dll'
+,'DECLARE @pRemark NVARCHAR(100) = ''''
+
+SELECT @pRemark = bt.wRefNo + N'' <Ratio>'' + CONVERT(VARCHAR(10),CONVERT(REAL,bta.wRatio)) + ''%'' FROM eBPlayTranAgent bta
+INNER JOIN dbo.eBPlayTran bt
+ON bta.wBPlayTranRID = bt.RowID
+AND bta.wAgentCodeIn = bt.wAgentCodeIn
+WHERE bt.wRefNo = @pBPlayRefNo
+AND bta.wRatio > 0
+
+SELECT wFunctionCd = ''CAPITALTRAN_H_DTL'', wBPlayRefNo = bt.wRefNo, bAgentCodeIn = bt.wAgentCodeIn, wCustomerRID = bt.wCustomerRID , wHoldAmt = 
+CASE WHEN ISNULL(bt.wIsMaxIOU,''N'') = ''Y'' THEN bt.wMaxIOUHoldAmt WHEN bt.wCapLimitAmt > 0 THEN bt.wCapLimitAmt ELSE 
+MAX(bt.wCapital) * ISNULL(btd.wCapitalFxRate,''1'') * ISNULL(btd.wCustFxRate,''1'') / ISNULL(btd.wCapitalFxRateDiv,''1'') / ISNULL(btd.wCustFxRateDiv,''1'') END, bt.wCurrCode
+, @pRemark AS wRemark,ttd.RowID AS wTelebetTranDtlRowID
+FROM dbo.eBPlayTran bt INNER JOIN dbo.eBPlayTranDtl btd ON bt.RowID = btd.wBPlayTranRID
+INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo tp ON tp.RefNo = bt.wRefNo
+INNER JOIN SUNERP.dbo.TelebetTranDtl ttd ON ttd.AdmissionID = tp.AdmissionID AND ttd.ActionType = ''FUND_IN''
+WHERE wRefNo = @pBPlayRefNo 
+GROUP BY bt.wRefNo,bt.wAgentCodeIn,bt.wCustomerRID,bt.wCurrCode,bt.wIsMaxIOU,bt.wMaxIOUHoldAmt,bt.wCapLimitAmt,btd.wCapitalFxRate,btd.wCustFxRate,btd.wCapitalFxRateDiv,btd.wCustFxRateDiv,ttd.RowID'
+,';WITH cteCt AS (
+SELECT wAmount = SUM(wAmount),wCurrCode,wBPlayRefNo FROM eCapitalTran WHERE wBPlayRefNo = @pBPlayRefNo AND wStatus = ''O'' AND wTranType = ''CS'' AND wType = ''H'' 
+GROUP BY wCurrCode,wBPlayRefNo
+)
+
+SELECT wCount = COUNT(*) FROM dbo.eBPlayTran bt INNER JOIN cteCt ct ON bt.wRefNo = ct.wBPlayRefNo AND bt.wCurrCode = ct.wCurrCode
+WHERE  ct.wAmount  >=  bt.wCapital',5  UNION ALL
+-- 4.3
+SELECT 'SCMv3_BPlay',4,'CAPITALTRAN_H_DTL','pCapitalType,pCapLimit,pRateType','CM,N,D',
+'SELECT bFunctionCd = ''CAPITALTRAN_H_DTL'', bRowID = RowID, wRefNo, wCurrCode, wAmount FROM dbo.eCapitalTran WHERE wBPlayRefNo = @pBPlayRefNo AND wStatus = ''O'' AND wTranType = ''CS'' AND wType = ''H'''
+,'RollsMary.Base.Model.Flow.FlowCapitalModel','pBPlayRefNo','pBPlayRefNo','Y','RollsMary.Store.Model.CapitalModel','bRowID=bRowID,bFunctionCd=bFunctionCd,wHoldAmt=wHoldAmt,wCurrCode=wCurrCode,wBPlayRefNo=wBPlayRefNo,bAgentCodeIn=bAgentCodeIn,wCustomerRID=wCustomerRID,wRemark=wRemark,wTelebetTranDtlRowID=wTelebetTranDtlRowID','RollsMary.Store.dll'
+,'DECLARE @pRemark NVARCHAR(100) = ''''
+
+SELECT @pRemark = bt.wRefNo + N'' <Ratio>'' + CONVERT(VARCHAR(10),CONVERT(REAL,bta.wRatio)) + ''%'' FROM eBPlayTranAgent bta
+INNER JOIN dbo.eBPlayTran bt
+ON bta.wBPlayTranRID = bt.RowID
+AND bta.wAgentCodeIn = bt.wAgentCodeIn
+WHERE bt.wRefNo = @pBPlayRefNo
+AND bta.wRatio > 0
+
+SELECT wFunctionCd = ''CAPITALTRAN_H_DTL'', wBPlayRefNo = bt.wRefNo, bAgentCodeIn = bt.wAgentCodeIn, wCustomerRID = bt.wCustomerRID , wHoldAmt = 
+CASE WHEN ISNULL(bt.wIsMaxIOU,''N'') = ''Y'' THEN bt.wMaxIOUHoldAmt WHEN bt.wCapLimitAmt > 0 THEN bt.wCapLimitAmt ELSE 
+MAX(bt.wCapital) * ISNULL(btd.wCapitalFxRate,''1'') * ISNULL(btd.wCustFxRate,''1'') / ISNULL(btd.wCapitalFxRateDiv,''1'') / ISNULL(btd.wCustFxRateDiv,''1'') END, bt.wCurrCode
+, @pRemark AS wRemark,ttd.RowID AS wTelebetTranDtlRowID
+FROM dbo.eBPlayTran bt INNER JOIN dbo.eBPlayTranDtl btd ON bt.RowID = btd.wBPlayTranRID
+INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo tp ON tp.RefNo = bt.wRefNo
+INNER JOIN SUNERP.dbo.TelebetTranDtl ttd ON ttd.AdmissionID = tp.AdmissionID AND ttd.ActionType = ''FUND_IN''
+WHERE wRefNo = @pBPlayRefNo 
+GROUP BY bt.wRefNo,bt.wAgentCodeIn,bt.wCustomerRID,bt.wCurrCode,bt.wIsMaxIOU,bt.wMaxIOUHoldAmt,bt.wCapLimitAmt,btd.wCapitalFxRate,btd.wCustFxRate,btd.wCapitalFxRateDiv,btd.wCustFxRateDiv,ttd.RowID'
+,';WITH cteCt AS (
+SELECT wAmount = SUM(wAmount),wCurrCode,wBPlayRefNo FROM eCapitalTran WHERE wBPlayRefNo = @pBPlayRefNo AND wStatus = ''O'' AND wTranType = ''CS'' AND wType = ''H'' 
+GROUP BY wCurrCode,wBPlayRefNo
+)
+
+SELECT wCount = COUNT(*) FROM dbo.eBPlayTran bt INNER JOIN cteCt ct ON bt.wRefNo = ct.wBPlayRefNo AND bt.wCurrCode = ct.wCurrCode
+WHERE  ct.wAmount  >=  bt.wCapital',5  UNION ALL
+-- 5.1
+SELECT 'SCMv3_BPlay',5,'MARKERDTLV2','pCapitalType','I','SELECT bFunctionCd = ''MARKERDTLV2'', bRowID = RowID, wRefNo, wCurrCode, wAmount FROM dbo.eioutran WHERE wBPlayRefNo = @pBPlayRefNo AND wStatus = ''O'' AND wTranType IN (''CIO'',''IO'',''SO'') AND wIOUType = ''IOU'''
+,'RollsMary.Base.Model.Flow.FlowMarkerModel','pBPlayRefNo','pBPlayRefNo','Y','RollsMary.Marker.Model.MarkerModel','bRowID=bRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,wBPlayRefNo=wBPlayRefNo,bAgentCodeIn=bAgentCodeIn,wCustomerRID=wCustomerRID,wHoldAmt=wHoldAmt,wRollSource=wRollSource,wRateType=wRateType,wSourceCurrCode=wSourceCurrCode,wCapitalType=wCapitalType','RollsMary.Marker.dll'
+,'SELECT wFunctionCd = ''MARKERDTLV2'', wBPlayRefNo = bt.wRefNo, 
+bAgentCodeIn = bt.wAgentCodeIn, wCustomerRID = bt.wCustomerRID , wAmount = btd.wRollAmount, wCurrCode = btd.wCapitalCurrCode, wHoldAmt = 
+CASE WHEN ISNULL(bt.wIsMaxIOU,''N'') = ''Y'' THEN (btd.wRollAmount * (100 - ISNULL(bpta.wRatio,0)) / 100)   WHEN bt.wCapLimitAmt > 0 THEN bt.wCapLimitAmt ELSE 
+MAX(bt.wCapital) * ISNULL(btd.wCapitalFxRate,''1'') * ISNULL(btd.wCustFxRate,''1'') / ISNULL(btd.wCapitalFxRateDiv,''1'') / ISNULL(btd.wCustFxRateDiv,''1'') END,
+bt.wRollSource,bt.wRateType,bt.wSourceCurrCode,btd.wCapitalType
+FROM dbo.eBPlayTran bt 
+INNER JOIN dbo.eBPlayTranDtl btd
+ON bt.RowID = btd.wBPlayTranRID
+INNER JOIN dbo.eBPlayTranAgent bpta
+ON bpta.wBPlayTranRID = btd.wBPlayTranRID
+AND bpta.wAgentCodeIn = bt.wAgentCodeIn
+WHERE wRefNo = @pBPlayRefNo
+GROUP BY bt.wRefNo,bt.wAgentCodeIn,bt.wCustomerRID,bt.wCurrCode, btd.wCapitalCurrCode,btd.wRollAmount,
+bt.wIsMaxIOU,bt.wMaxIOUHoldAmt,bt.wCapLimitAmt,btd.wCapitalFxRate,btd.wCustFxRate,btd.wCapitalFxRateDiv,btd.wCustFxRateDiv,bt.wRollSource,
+bpta.wBPlayTranRID,bpta.wAgentCodeIn,bpta.wRatio,bt.wRateType,bt.wSourceCurrCode,btd.wCapitalType'
+,';WITH cteIOU AS (
+SELECT wAmount = SUM(wAmount),wCurrCode,wBPlayRefNo FROM dbo.eIOUTran WHERE wBPlayRefNo = @pBPlayRefNo AND wStatus = ''O'' AND wIOUType = ''IOU''
+GROUP BY wCurrCode,wBPlayRefNo
+)
+
+SELECT wCount = COUNT(*) FROM dbo.eBPlayTran bt INNER JOIN cteIOU iou ON bt.wRefNo = iou.wBPlayRefNo AND bt.wCurrCode = iou.wCurrCode
+WHERE  iou.wAmount  >=  bt.wCapital',999 UNION ALL
+-- 5.2
+SELECT 'SCMv3_BPlay',5,'MARKERDTLV2','pCapitalType','CM','SELECT bFunctionCd = ''MARKERDTLV2'', bRowID = RowID, wRefNo, wCurrCode, wAmount FROM dbo.eioutran WHERE wBPlayRefNo = @pBPlayRefNo AND wStatus = ''O'' AND wTranType IN (''CIO'',''IO'',''SO'') AND wIOUType = ''IOU'''
+,'RollsMary.Base.Model.Flow.FlowMarkerModel','pBPlayRefNo','pBPlayRefNo','Y','RollsMary.Marker.Model.MarkerModel','bRowID=bRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,wBPlayRefNo=wBPlayRefNo,bAgentCodeIn=bAgentCodeIn,wCustomerRID=wCustomerRID,wHoldAmt=wHoldAmt,wRollSource=wRollSource,wRateType=wRateType,wSourceCurrCode=wSourceCurrCode,wCapitalType=wCapitalType','RollsMary.Marker.dll'
+,'SELECT wFunctionCd = ''MARKERDTLV2'', wBPlayRefNo = bt.wRefNo, 
+bAgentCodeIn = bt.wAgentCodeIn, wCustomerRID = bt.wCustomerRID , wAmount = btd.wRollAmount, wCurrCode = btd.wCapitalCurrCode, wHoldAmt = 
+CASE WHEN ISNULL(bt.wIsMaxIOU,''N'') = ''Y'' THEN (btd.wRollAmount * (100 - ISNULL(bpta.wRatio,0)) / 100)   WHEN bt.wCapLimitAmt > 0 THEN bt.wCapLimitAmt ELSE 
+MAX(bt.wCapital) * ISNULL(btd.wCapitalFxRate,''1'') * ISNULL(btd.wCustFxRate,''1'') / ISNULL(btd.wCapitalFxRateDiv,''1'') / ISNULL(btd.wCustFxRateDiv,''1'') END,
+bt.wRollSource,bt.wRateType,bt.wSourceCurrCode,btd.wCapitalType
+FROM dbo.eBPlayTran bt 
+INNER JOIN dbo.eBPlayTranDtl btd
+ON bt.RowID = btd.wBPlayTranRID
+INNER JOIN dbo.eBPlayTranAgent bpta
+ON bpta.wBPlayTranRID = btd.wBPlayTranRID
+AND bpta.wAgentCodeIn = bt.wAgentCodeIn
+WHERE wRefNo = @pBPlayRefNo
+GROUP BY bt.wRefNo,bt.wAgentCodeIn,bt.wCustomerRID,bt.wCurrCode, btd.wCapitalCurrCode,btd.wRollAmount,
+bt.wIsMaxIOU,bt.wMaxIOUHoldAmt,bt.wCapLimitAmt,btd.wCapitalFxRate,btd.wCustFxRate,btd.wCapitalFxRateDiv,btd.wCustFxRateDiv,bt.wRollSource,
+bpta.wBPlayTranRID,bpta.wAgentCodeIn,bpta.wRatio,bt.wRateType,bt.wSourceCurrCode,btd.wCapitalType'
+,';WITH cteIOU AS (
+SELECT wAmount = SUM(wAmount),wCurrCode,wBPlayRefNo FROM dbo.eIOUTran WHERE wBPlayRefNo = @pBPlayRefNo AND wStatus = ''O'' AND wIOUType = ''IOU''
+GROUP BY wCurrCode,wBPlayRefNo
+)
+
+SELECT wCount = COUNT(*) FROM dbo.eBPlayTran bt INNER JOIN cteIOU iou ON bt.wRefNo = iou.wBPlayRefNo AND bt.wCurrCode = iou.wCurrCode
+WHERE  iou.wAmount  >=  bt.wCapital',999 UNION ALL
+-- 5.3
+SELECT 'SCMv3_BPlay',5,'MARKERDTLV2','pCapitalType','S','SELECT bFunctionCd = ''MARKERDTLV2'', bRowID = RowID, wRefNo, wCurrCode, wAmount FROM dbo.eioutran WHERE wBPlayRefNo = @pBPlayRefNo AND wStatus = ''O'' AND wTranType IN (''CIO'',''IO'',''SO'') AND wIOUType = ''IOU'''
+,'RollsMary.Base.Model.Flow.FlowMarkerModel','pBPlayRefNo','pBPlayRefNo','Y','RollsMary.Marker.Model.MarkerModel','bRowID=bRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,wBPlayRefNo=wBPlayRefNo,bAgentCodeIn=bAgentCodeIn,wCustomerRID=wCustomerRID,wHoldAmt=wHoldAmt,wRollSource=wRollSource,wRateType=wRateType,wSourceCurrCode=wSourceCurrCode,wCapitalType=wCapitalType','RollsMary.Marker.dll'
+,'SELECT wFunctionCd = ''MARKERDTLV2'', wBPlayRefNo = bt.wRefNo, 
+bAgentCodeIn = bt.wAgentCodeIn, wCustomerRID = bt.wCustomerRID , wAmount = btd.wRollAmount, wCurrCode = btd.wCapitalCurrCode, wHoldAmt = 
+CASE WHEN ISNULL(bt.wIsMaxIOU,''N'') = ''Y'' THEN (btd.wRollAmount * (100 - ISNULL(bpta.wRatio,0)) / 100)   WHEN bt.wCapLimitAmt > 0 THEN bt.wCapLimitAmt ELSE 
+MAX(bt.wCapital) * ISNULL(btd.wCapitalFxRate,''1'') * ISNULL(btd.wCustFxRate,''1'') / ISNULL(btd.wCapitalFxRateDiv,''1'') / ISNULL(btd.wCustFxRateDiv,''1'') END,
+bt.wRollSource,bt.wRateType,bt.wSourceCurrCode,btd.wCapitalType
+FROM dbo.eBPlayTran bt 
+INNER JOIN dbo.eBPlayTranDtl btd
+ON bt.RowID = btd.wBPlayTranRID
+INNER JOIN dbo.eBPlayTranAgent bpta
+ON bpta.wBPlayTranRID = btd.wBPlayTranRID
+AND bpta.wAgentCodeIn = bt.wAgentCodeIn
+WHERE wRefNo = @pBPlayRefNo
+GROUP BY bt.wRefNo,bt.wAgentCodeIn,bt.wCustomerRID,bt.wCurrCode, btd.wCapitalCurrCode,btd.wRollAmount,
+bt.wIsMaxIOU,bt.wMaxIOUHoldAmt,bt.wCapLimitAmt,btd.wCapitalFxRate,btd.wCustFxRate,btd.wCapitalFxRateDiv,btd.wCustFxRateDiv,bt.wRollSource,
+bpta.wBPlayTranRID,bpta.wAgentCodeIn,bpta.wRatio,bt.wRateType,bt.wSourceCurrCode,btd.wCapitalType'
+,';WITH cteIOU AS (
+SELECT wAmount = SUM(wAmount),wCurrCode,wBPlayRefNo FROM dbo.eIOUTran WHERE wBPlayRefNo = @pBPlayRefNo AND wStatus = ''O'' AND wIOUType = ''IOU''
+GROUP BY wCurrCode,wBPlayRefNo
+)
+
+SELECT wCount = COUNT(*) FROM dbo.eBPlayTran bt INNER JOIN cteIOU iou ON bt.wRefNo = iou.wBPlayRefNo AND bt.wCurrCode = iou.wCurrCode
+WHERE  iou.wAmount  >=  bt.wCapital',999 UNION ALL
+-- 5.4
+SELECT 'SCMv3_BPlay',5,'MARKERDTLV2','pCapitalType','M','SELECT bFunctionCd = ''MARKERDTLV2'', bRowID = RowID, wRefNo, wCurrCode, wAmount FROM dbo.eioutran WHERE wBPlayRefNo = @pBPlayRefNo AND wStatus = ''O'' AND wTranType IN (''CIO'',''IO'',''SO'') AND wIOUType = ''IOU'''
+,'RollsMary.Base.Model.Flow.FlowMarkerModel','pBPlayRefNo','pBPlayRefNo','Y','RollsMary.Marker.Model.MarkerModel','bRowID=bRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,wBPlayRefNo=wBPlayRefNo,bAgentCodeIn=bAgentCodeIn,wCustomerRID=wCustomerRID,wHoldAmt=wHoldAmt,wRollSource=wRollSource,wRateType=wRateType,wSourceCurrCode=wSourceCurrCode,wCapitalType=wCapitalType','RollsMary.Marker.dll'
+,'SELECT wFunctionCd = ''MARKERDTLV2'', wBPlayRefNo = bt.wRefNo, 
+bAgentCodeIn = bt.wAgentCodeIn, wCustomerRID = bt.wCustomerRID , wAmount = btd.wRollAmount, wCurrCode = btd.wCapitalCurrCode, wHoldAmt = 
+CASE WHEN ISNULL(bt.wIsMaxIOU,''N'') = ''Y'' THEN (btd.wRollAmount * (100 - ISNULL(bpta.wRatio,0)) / 100)   WHEN bt.wCapLimitAmt > 0 THEN bt.wCapLimitAmt ELSE 
+MAX(bt.wCapital) * ISNULL(btd.wCapitalFxRate,''1'') * ISNULL(btd.wCustFxRate,''1'') / ISNULL(btd.wCapitalFxRateDiv,''1'') / ISNULL(btd.wCustFxRateDiv,''1'') END,
+bt.wRollSource,bt.wRateType,bt.wSourceCurrCode,btd.wCapitalType
+FROM dbo.eBPlayTran bt 
+INNER JOIN dbo.eBPlayTranDtl btd
+ON bt.RowID = btd.wBPlayTranRID
+INNER JOIN dbo.eBPlayTranAgent bpta
+ON bpta.wBPlayTranRID = btd.wBPlayTranRID
+AND bpta.wAgentCodeIn = bt.wAgentCodeIn
+WHERE wRefNo = @pBPlayRefNo
+GROUP BY bt.wRefNo,bt.wAgentCodeIn,bt.wCustomerRID,bt.wCurrCode, btd.wCapitalCurrCode,btd.wRollAmount,
+bt.wIsMaxIOU,bt.wMaxIOUHoldAmt,bt.wCapLimitAmt,btd.wCapitalFxRate,btd.wCustFxRate,btd.wCapitalFxRateDiv,btd.wCustFxRateDiv,bt.wRollSource,
+bpta.wBPlayTranRID,bpta.wAgentCodeIn,bpta.wRatio,bt.wRateType,bt.wSourceCurrCode,btd.wCapitalType'
+,';WITH cteIOU AS (
+SELECT wAmount = SUM(wAmount),wCurrCode,wBPlayRefNo FROM dbo.eIOUTran WHERE wBPlayRefNo = @pBPlayRefNo AND wStatus = ''O'' AND wIOUType = ''IOU''
+GROUP BY wCurrCode,wBPlayRefNo
+)
+
+SELECT wCount = COUNT(*) FROM dbo.eBPlayTran bt INNER JOIN cteIOU iou ON bt.wRefNo = iou.wBPlayRefNo AND bt.wCurrCode = iou.wCurrCode
+WHERE  iou.wAmount  >=  bt.wCapital',999 UNION ALL
+-- 5.5
+SELECT 'SCMv3_BPlay',5,'MARKERDTLV2','pCapitalType,pRateType','C,M','SELECT bFunctionCd = ''MARKERDTLV2'', bRowID = RowID, wRefNo, wCurrCode, wAmount FROM dbo.eioutran WHERE wBPlayRefNo = @pBPlayRefNo AND wStatus = ''O'' AND wTranType IN (''CIO'',''IO'',''SO'') AND wIOUType = ''IOU'''
+,'RollsMary.Base.Model.Flow.FlowMarkerModel','pBPlayRefNo','pBPlayRefNo','Y','RollsMary.Marker.Model.MarkerModel','bRowID=bRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,wBPlayRefNo=wBPlayRefNo,bAgentCodeIn=bAgentCodeIn,wCustomerRID=wCustomerRID,wHoldAmt=wHoldAmt,wRollSource=wRollSource,wRateType=wRateType,wSourceCurrCode=wSourceCurrCode,wCapitalType=wCapitalType','RollsMary.Marker.dll'
+,'SELECT wFunctionCd = ''MARKERDTLV2'', wBPlayRefNo = bt.wRefNo, 
+bAgentCodeIn = bt.wAgentCodeIn, wCustomerRID = bt.wCustomerRID , wAmount = btd.wRollAmount, wCurrCode = btd.wCapitalCurrCode, wHoldAmt = 
+CASE WHEN ISNULL(bt.wIsMaxIOU,''N'') = ''Y'' THEN (btd.wRollAmount * (100 - ISNULL(bpta.wRatio,0)) / 100)   WHEN bt.wCapLimitAmt > 0 THEN bt.wCapLimitAmt ELSE 
+MAX(bt.wCapital) * ISNULL(btd.wCapitalFxRate,''1'') * ISNULL(btd.wCustFxRate,''1'') / ISNULL(btd.wCapitalFxRateDiv,''1'') / ISNULL(btd.wCustFxRateDiv,''1'') END,
+bt.wRollSource,bt.wRateType,bt.wSourceCurrCode,btd.wCapitalType
+FROM dbo.eBPlayTran bt 
+INNER JOIN dbo.eBPlayTranDtl btd
+ON bt.RowID = btd.wBPlayTranRID
+INNER JOIN dbo.eBPlayTranAgent bpta
+ON bpta.wBPlayTranRID = btd.wBPlayTranRID
+AND bpta.wAgentCodeIn = bt.wAgentCodeIn
+WHERE wRefNo = @pBPlayRefNo
+GROUP BY bt.wRefNo,bt.wAgentCodeIn,bt.wCustomerRID,bt.wCurrCode, btd.wCapitalCurrCode,btd.wRollAmount,
+bt.wIsMaxIOU,bt.wMaxIOUHoldAmt,bt.wCapLimitAmt,btd.wCapitalFxRate,btd.wCustFxRate,btd.wCapitalFxRateDiv,btd.wCustFxRateDiv,bt.wRollSource,
+bpta.wBPlayTranRID,bpta.wAgentCodeIn,bpta.wRatio,bt.wRateType,bt.wSourceCurrCode,btd.wCapitalType'
+,';WITH cteIOU AS (
+SELECT wAmount = SUM(wAmount),wCurrCode,wBPlayRefNo FROM dbo.eIOUTran WHERE wBPlayRefNo = @pBPlayRefNo AND wStatus = ''O'' AND wIOUType = ''IOU''
+GROUP BY wCurrCode,wBPlayRefNo
+)
+
+SELECT wCount = COUNT(*) FROM dbo.eBPlayTran bt INNER JOIN cteIOU iou ON bt.wRefNo = iou.wBPlayRefNo AND bt.wCurrCode = iou.wCurrCode
+WHERE  iou.wAmount  >=  bt.wCapital',999 UNION ALL
+
+SELECT 'SCMv3_BPlay',6,'FINANCIAL_CENTRE',NULL,NULL
+,'SELECT bFunctionCd = ''FINANCIAL_CENTRE'',wFinancialServiceType = ''WITHDRAWAL'', pDisplayType = 4, bRowID = ect.RowID, ect.wRefNo, bAgentCodeIn = ect.wAgentCodeIn, ect.wCurrCode, ect.wCashChip
+FROM dbo.eChipTran ect (NOLOCK)
+INNER JOIN dbo.eChipTranMapping ectm ON ectm.wChipTranRid = ect.RowID
+WHERE ectm.wRefNo = @pBPlayRefNo
+AND ect.wType = ''I''
+AND ect.wTranType = ''CS''
+AND ect.wStatus = ''O'''
+,'RollsMary.Base.Model.Flow.FlowChipModel','pBPlayRefNo','pBPlayRefNo','Y','RollsMary.Base.Model.FinancialCentreModel','bRowID=bRowID,bFunctionCd=bFunctionCd,wCurrCode=wCurrCode,wBPlayRefNo=wBPlayRefNo,bAgentCodeIn=bAgentCodeIn,wCustomerRID=wCustomerRID,wRemark=wRemark,wFinancialServiceType=wFinancialServiceType,pDisplayType=pDisplayType,wBPlayRowID=wBPlayRowID','RollsMary.Base.dll'
+,N'SELECT 
+wFunctionCd = ''FINANCIAL_CENTRE'', 
+wFinancialServiceType = ''DEPOSIT'',
+pDisplayType = 2,
+bAgentCodeIn = bt.wAgentCodeIn,
+wPropsChipAgentCodeIn = bt.wAgentCodeIn, 
+wBPlayRowID = bt.RowID,
+wBPlayRefNo = bt.wRefNo,
+wCustomerRID = bt.wCustomerRID, 
+bt.wCurrCode,
+CASE WHEN bt.wIsSecretPlay = ''Y'' THEN '''' ELSE bt.wRefNo END + N''暫存'' AS wRemark
+FROM dbo.eBPlayTran bt INNER JOIN dbo.eBPlayTranDtl btd
+ON bt.RowID = btd.wBPlayTranRID
+WHERE wRefNo = @pBPlayRefNo
+GROUP BY bt.wRefNo,bt.wAgentCodeIn,bt.wCustomerRID,bt.wCurrCode,btd.wCapitalFxRateDiv,btd.wCustFxRateDiv,bt.RowID,bt.wIsSecretPlay'
+,';WITH cteCt AS (
+SELECT wAmount = SUM(wAmount),wCurrCode,wBPlayRefNo FROM eCapitalTran WHERE wBPlayRefNo = @pBPlayRefNo AND wStatus = ''O'' AND wTranType = ''CS'' AND wType = ''H'' 
+GROUP BY wCurrCode,wBPlayRefNo
+)
+
+SELECT wCount = COUNT(*) FROM dbo.eBPlayTran bt INNER JOIN cteCt ct ON bt.wRefNo = ct.wBPlayRefNo AND bt.wCurrCode = ct.wCurrCode
+WHERE  ct.wAmount  >=  bt.wCapital',999
+
+END
+
+ 
+
