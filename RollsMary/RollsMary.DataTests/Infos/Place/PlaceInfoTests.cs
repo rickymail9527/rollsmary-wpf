@@ -2,6 +2,7 @@
 using NUnit.Framework;
 using RollsMary.Data.DataContext.Place_CRMContext;
 using RollsMary.Data.DataContext.PlaceContext;
+using RollsMary.Data.DataContext.SUNERP.PlaceContext;
 using RollsMary.Data.RequestModels.Place;
 using RollsMary.UnitTest;
 using RollsMary.UnitTest.Models;
@@ -274,10 +275,20 @@ namespace RollsMary.Data.Infos.Place.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    GetCustWinLossTran_MDAgentTypeResult _rtnList = null;
+                    GetCustWinLossTran_MDAgentTypeResult _result = null;
+                    List<GetCustWinLossTran_MDAgentTypeResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetCustWinLossTran_MDAgentType(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetCustWinLossTran_MDAgentType(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                            if (_result != null) {
+                                _rtnList = new List<GetCustWinLossTran_MDAgentTypeResult>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetCustWinLossTran_MDAgentTypeResult();
+                                _rtnList = new List<GetCustWinLossTran_MDAgentTypeResult>();
+                                _rtnList.Add(_result);
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCustWinLossTran_MDAgentTypeResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1246,11 +1257,20 @@ namespace RollsMary.Data.Infos.Place.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    GetTableDtl_ByRowIdResult _rtnList = null;
+                    GetTableDtl_ByRowIdResult _result = null;
+                    List<GetTableDtl_ByRowIdResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetTableDtl_ByRowId(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
-                            _rtnMsg = (_rtnMsg == "" ? "OK" : _rtnMsg);
+                            _result = __info.GetTableDtl_ByRowId(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                            if (_result != null) {
+                                _rtnList = new List<GetTableDtl_ByRowIdResult>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetTableDtl_ByRowIdResult();
+                                _rtnList = new List<GetTableDtl_ByRowIdResult>();
+                                _rtnList.Add(_result);
+                            }
+
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTableDtl_ByRowIdResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -2996,44 +3016,45 @@ namespace RollsMary.Data.Infos.Place.Tests {
 
         [Test()]
         public void SUNCRM_GetAgentInRightBarTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SUNCRM_GetAgentInRightBar")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SUNCRM_GetAgentInRightBar").ToList();
-                DateTime dtStart = DateTime.Now;
-                int iTestCaseSeqNo = 1;
-                string TestResult = "";
-                string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl) {
-                    string _rtnMsg = "";
-                    Stopwatch _sw = Stopwatch.StartNew();
-                    SUNCRM_GetAgentResult _rtnList = null;
-                    try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SUNCRM_GetAgentInRightBar(_t.wInputJson, ref _rtnMsg);
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNCRM_GetAgentResult), __testresultlist);
-                        //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail") {
-                            TestResult = "Fail";
-                            rtnMsg = _testResultDtlModel.wTestResultMessage;
-                        }
-                    } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
-                        //__testresultlist.Add(_testResultDtlModel);
-                        TestResult = "Fail";
-                        rtnMsg = _testResultDtlModel.wTestResultMessage;
-                    }
-                    iTestCaseSeqNo++;
-                }
-                if (TestResult == "Fail") {
-                    Assert.Fail(rtnMsg);
-                } else {
-                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-                }
-            } else {
-                Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
-                Assert.Fail(msg);
-            }
+            // Not In Use
+            //if (__testCaseList.Any(x => x.wFunctionName == "SUNCRM_GetAgentInRightBar")) {
+            //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SUNCRM_GetAgentInRightBar").ToList();
+            //    DateTime dtStart = DateTime.Now;
+            //    int iTestCaseSeqNo = 1;
+            //    string TestResult = "";
+            //    string rtnMsg = "";
+            //    foreach (TestCaseModel _t in _tcl) {
+            //        string _rtnMsg = "";
+            //        Stopwatch _sw = Stopwatch.StartNew();
+            //        SUNCRM_GetAgentResult _rtnList = null;
+            //        try {
+            //            if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+            //                _rtnList = __info.SUNCRM_GetAgentInRightBar(_t.wInputJson, ref _rtnMsg);
+            //            TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNCRM_GetAgentResult), __testresultlist);
+            //            //__testresultlist.Add(_testResultDtlModel);
+            //            if (_testResultDtlModel.wTestResult == "Fail") {
+            //                TestResult = "Fail";
+            //                rtnMsg = _testResultDtlModel.wTestResultMessage;
+            //            }
+            //        } catch (Exception _ex) {
+            //            TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+            //            //__testresultlist.Add(_testResultDtlModel);
+            //            TestResult = "Fail";
+            //            rtnMsg = _testResultDtlModel.wTestResultMessage;
+            //        }
+            //        iTestCaseSeqNo++;
+            //    }
+            //    if (TestResult == "Fail") {
+            //        Assert.Fail(rtnMsg);
+            //    } else {
+            //        Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+            //    }
+            //} else {
+            //    Stopwatch _sw = Stopwatch.StartNew();
+            //    string msg = "No insert record into qa.mUnitTest table for testing.";
+            //    __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+            //    Assert.Fail(msg);
+            //}
         }
 
 
@@ -3664,10 +3685,20 @@ namespace RollsMary.Data.Infos.Place.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    DataContext.SUNERP.PlaceContext.GetPitGamingInfoTotalAmtResult _rtnList = null;
+                    GetPitGamingInfoTotalAmtResult _result = null;
+                    List<GetPitGamingInfoTotalAmtResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetPitGamingInfoTotalAmt(JsonConvert.DeserializeObject<GetPitGamingInfoTotalAmtRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetPitGamingInfoTotalAmt(JsonConvert.DeserializeObject<GetPitGamingInfoTotalAmtRt>(_t.wInputJson), ref _rtnMsg);
+                            if (_result != null) {
+                                _rtnList = new List<GetPitGamingInfoTotalAmtResult>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetPitGamingInfoTotalAmtResult();
+                                _rtnList = new List<GetPitGamingInfoTotalAmtResult>();
+                                _rtnList.Add(_result);
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(DataContext.SUNERP.PlaceContext.GetPitGamingInfoTotalAmtResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

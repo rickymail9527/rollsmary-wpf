@@ -16,7 +16,7 @@ using System.Configuration;
 using System.Xml.Linq;
 using AcsFabric.Data.Helper;
 using System.Runtime.Serialization.Formatters.Binary;
-
+//test
 namespace RollsMary.UnitTest {
     public static class Func {
 
@@ -209,7 +209,7 @@ namespace RollsMary.UnitTest {
 
 
                 SqlConnection _sqlConn = new SqlConnection(sConnectionString);
-                SqlCommand _sqlCmd = new SqlCommand("spa.AddUnitTestResult", _sqlConn);
+                SqlCommand _sqlCmd = new SqlCommand("spa.UnitTest_AddTestResult", _sqlConn);
                 _sqlCmd.CommandType = CommandType.StoredProcedure;
                 _sqlCmd.Parameters.Clear();
                 _sqlCmd.Parameters.Add("@pXML", SqlDbType.Xml).Value = pXML.ToString();
@@ -299,9 +299,14 @@ namespace RollsMary.UnitTest {
 
             try {
                 if (pIsError) {
-                    // 如果已經知係 error, 就直接加入 Test Result
-                    _sMessage = pRtnMsg;
-                    _testResult = "Fail";
+                    if (IsSetUnitTestCase(pTestCase.wType) && pTestCase.wExpectTestResult == "Fail") {
+                        _sMessage = "Expected Case [Fail]";
+                        _testResult = "Pass";
+                    } else {
+                        // 如果已經知係 error, 就直接加入 Test Result
+                        _sMessage = pRtnMsg;
+                        _testResult = "Fail";
+                    }
 
                 } else {
                     if (IsStructureTestCase(pTestCase.wType)) {
@@ -336,7 +341,11 @@ namespace RollsMary.UnitTest {
                     } else if (IsBasicUnitTestCase(pTestCase.wType)) {
                         // Basic Check Case
                         if (pRtnMsg.ToUpper() == "OK" || pRtnList != null) {
+
                             _returnData = ""; // set to empty (no data compare, no need to store return data)
+
+                            // Preset Data
+                            // _returnData = JsonConvert.SerializeObject(pRtnList);
 
                             /* for testing
                             // Check Record Count
@@ -413,7 +422,7 @@ namespace RollsMary.UnitTest {
                             }
 
                             // Compare Result
-                            if (pTestCase.wResultJson != _returnData) {
+                            if (pTestCase.wResultJson != _returnData && _recordCountPass == true) {
                                 _testResult = "Fail";
                                 _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Result Compare Not Match";
                             }
@@ -422,6 +431,43 @@ namespace RollsMary.UnitTest {
                             if (_testResult != "Fail") {
                                 _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Compare Test case is passed";
                                 _testResult = "Pass";
+                            }
+                        } else {
+                            _testResult = "Fail";
+                            _sMessage = pRtnMsg;
+                        }
+
+                    } else if (IsSetUnitTestCase(pTestCase.wType)) {
+                        // Set Check Case
+                        if (pRtnList != null) {
+                            _returnData = ""; // set to empty (no data compare, no need to store return data)
+
+                            // method return OK or return list 有 record    
+                            if ((pTestCase.wMaxSec > 0 && (pSw.ElapsedMilliseconds / 1000) > pTestCase.wMaxSec)) {
+                                // check time limit exceed (timeout)
+                                _testResult = "Fail";
+                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + ((pTestCase.wMaxSec > 0 && (pSw.ElapsedMilliseconds * 1000) > pTestCase.wMaxSec) ? (" Time is longer than expected: " + (pSw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
+                            }
+
+                            // test case success
+                            if (_testResult != "Fail") {
+                                if (pRtnMsg == "OK" && pTestCase.wExpectTestResult == "") {
+                                    _sMessage = "Expected Case [Pass]: " + "Set Test case is passed.";
+                                    _testResult = "Pass";
+
+                                } else if (pRtnMsg != "OK" && pTestCase.wExpectTestResult.Trim() == "Fail") {
+                                    _sMessage = "Expected Case [Fail]: " + "Set Test case is passed.";
+                                    _testResult = "Pass";
+
+                                } else if (pRtnMsg == "OK" && pTestCase.wExpectTestResult.Trim() == "Fail") {
+                                    _sMessage = "Expected Case [Fail] but--> SP return passed";
+                                    _testResult = "Fail";
+
+                                } else {
+                                    _sMessage = "Unexpected Case : Set Test case is passed.";
+                                    _testResult = "Fail";
+                                }
+                                _sMessage += " (SP Return Error Code: " + pTestCase.wRtnErrCode.ToString() + " Error Message: " + pTestCase.wRtnMsg + ")";
                             }
                         } else {
                             _testResult = "Fail";
@@ -499,7 +545,14 @@ namespace RollsMary.UnitTest {
             }
             return _rtn;
         }
-
+        public static bool IsSetUnitTestCase(string pType) {
+            // check reponse time, sp runnable
+            bool _rtn = false;
+            if (pType == "SET_CHECK") {
+                _rtn = true;
+            }
+            return _rtn;
+        }
         public static bool IsCompareUnitTestCase(string pType) {
             // check reponse time, sp runnable, result match
             bool _rtn = false;

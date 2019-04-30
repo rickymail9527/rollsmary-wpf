@@ -59,8 +59,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ClassesTest.cs" />
+    <Compile Include="Model\CompareDtlModel.cs" />
+    <Compile Include="Model\CompareModel.cs" />
     <Compile Include="MissingTestCase.cs" />
+    <Compile Include="Model\MethodDtl.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

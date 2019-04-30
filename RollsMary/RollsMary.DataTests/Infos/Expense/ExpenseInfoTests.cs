@@ -851,10 +851,20 @@ namespace RollsMary.Data.Infos.Expense.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    GetAgentCardApplication_ByRowIDResult _rtnList = null;
+                    GetAgentCardApplication_ByRowIDResult _result = null;
+                    List<GetAgentCardApplication_ByRowIDResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetAgentCardApplication_ByRowId(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetAgentCardApplication_ByRowId(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                            if (_result != null) {
+                                _rtnList = new List<GetAgentCardApplication_ByRowIDResult>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetAgentCardApplication_ByRowIDResult();
+                                _rtnList = new List<GetAgentCardApplication_ByRowIDResult>();
+                                _rtnList.Add(_result);
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentCardApplication_ByRowIDResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

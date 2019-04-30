@@ -50,7 +50,9 @@ namespace RollsMary.Data.Infos.Poker {
 
 
                 }
-                pMsg = "OK";
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -73,7 +75,9 @@ namespace RollsMary.Data.Infos.Poker {
                     _rtnList = _dc.SetPokerTran(pPokerXML, pRt.pCompNo, 0, null, ref pErrCode, ref pMsg).ToList();
 
                 }
-                pMsg = "OK";
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -92,8 +96,6 @@ namespace RollsMary.Data.Infos.Poker {
                 using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
-
-
                     XElement pPokerXML = null;
                     string _pPokerXMLStr = Transform.ToXML<SetProcessPokerTranPokerItem>(pRt.PokerTranPokerItemLst).InnerXml;
                     pPokerXML = XElement.Parse(_pPokerXMLStr);
@@ -106,7 +108,9 @@ namespace RollsMary.Data.Infos.Poker {
                     _rtnList = _dc.SetProcessPokerTran(pPokerXML, pPlayerXML, 0, 0, null, ref pErrCode, ref pMsg).ToList();
 
                 }
-                pMsg = "OK";
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }                
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;

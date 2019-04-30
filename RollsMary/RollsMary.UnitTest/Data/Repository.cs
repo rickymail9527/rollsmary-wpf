@@ -15,6 +15,7 @@ namespace RollsMary.UnitTest.Data {
         static Repository() {
             __tableNameStr = ConfigurationManager.AppSettings["ROLLSMARY_UNIT_TEST_TABLE_NAME"];
             __testEnvironment = ConfigurationManager.AppSettings["TEST_ENVIRONMENT"];
+            UnitTest.Data.Repository.InitRepository("UNITTEST");
         }
 
         public static void InitRepository(string projectName) {
@@ -37,7 +38,7 @@ namespace RollsMary.UnitTest.Data {
             //set { __testEnvironment = value; }
         }
 
-        public static List<TestCaseModel> GetUnitTestQueryList(string version, string module, string projectName = "ROLLSMARY") {
+        public static List<TestCaseModel> GetUnitTestQueryList(string version, string module, string projectName = "UNITTEST") {
             List<TestCaseModel> _rsltList = new List<TestCaseModel>();
 
             using (SqlConnection _sqlConn = new SqlConnection(__connectionStrDict[projectName])) {

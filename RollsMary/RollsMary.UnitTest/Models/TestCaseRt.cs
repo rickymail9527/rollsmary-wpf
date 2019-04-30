@@ -18,5 +18,9 @@ namespace RollsMary.UnitTest.Models {
         public List<long> pDelCompRIDLst { get; set; }
         public bool pIsSMSResend { get; set; }
         public string pXMLFilterStr { get; set; }
+        public long? pEventRid { get; set; }
+        public string pLangCd { get; set; }
+        public long[] pXMLDeptReqRoom { get; set; }
+        public string pType { get; set; }
     }
 }
