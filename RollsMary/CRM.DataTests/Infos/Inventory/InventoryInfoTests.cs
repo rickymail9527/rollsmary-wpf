@@ -812,6 +812,94 @@ namespace CRM.Data.Infos.Inventory.Tests {
             }
         }
 
+        [Test]
+        public void GetPurchaseByLotNoTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetPurchaseByLotNo")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPurchaseByLotNo").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetPurchaseByLotNoResult> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType))
+                            _rtnList = __info.GetPurchaseByLotNo(JsonConvert.DeserializeObject<GetPurchaseByLotNoRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPurchaseByLotNoResult), __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test]
+        public void GetStockInventoryTotalLstTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetStockInventoryTotalLst")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetStockInventoryTotalLst").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetStockInventoryTotalLstResult> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType))
+                            _rtnList = __info.GetStockInventoryTotalLst(JsonConvert.DeserializeObject<GetStockInventoryTotalLstRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetStockInventoryTotalLstResult), __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
         [Test()]
         public void SetWarehouseTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetWarehouse").ToList();
@@ -2758,6 +2846,52 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 Assert.Fail(msg);
             }
         }
+
+        [Test()]
+        public void CheckIsStockEnoughTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "CheckIsStockEnough")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "CheckIsStockEnough").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    bool? _rtnList = null;                    
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);                            
+                            __info.CheckIsStockEnough(_rt.pRowID, _rt.pType, ref _rtnList);                            
+                        }
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
 
         //[Test()]
         //public void ActionInventoryStockSalesTest() {

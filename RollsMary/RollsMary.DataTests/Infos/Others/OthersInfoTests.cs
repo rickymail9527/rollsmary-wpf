@@ -582,10 +582,20 @@ namespace RollsMary.Data.Infos.Others.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    GetJunket_ByRowIDResult _rtnList = null;
+                    GetJunket_ByRowIDResult _result = null;
+                    List<GetJunket_ByRowIDResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetJunket_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetJunket_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                            if (_result != null) {
+                                _rtnList = new List<GetJunket_ByRowIDResult>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetJunket_ByRowIDResult();
+                                _rtnList = new List<GetJunket_ByRowIDResult>();
+                                _rtnList.Add(_result);
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetJunket_ByRowIDResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -758,10 +768,20 @@ namespace RollsMary.Data.Infos.Others.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    GetEvent_ByRowIDResult _rtnList = null;
+                    GetEvent_ByRowIDResult _result = null;
+                    List<GetEvent_ByRowIDResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetEvent_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetEvent_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                            if (_result != null) {
+                                _rtnList = new List<GetEvent_ByRowIDResult>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetEvent_ByRowIDResult();
+                                _rtnList = new List<GetEvent_ByRowIDResult>();
+                                _rtnList.Add(_result);
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetEvent_ByRowIDResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

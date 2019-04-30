@@ -1722,7 +1722,7 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetKPICommSet(pRt.pRowID, pRt.pYear, pRt.pMth, pRt.pDeptRID, pRt.pGroup, pRt.pAddRecord).ToList();
+                    _rtnList = _dc.GetKPICommSet(pRt.pRowID, pRt.pYear, pRt.pMth, pRt.pDeptRID, pRt.pGroup, pRt.pAddRecord, pRt.pTeamLocation).ToList();
 
                     foreach (GetKPICommSetResult rtn in _rtnList) {
                         rtn.wEnableEdit = false;

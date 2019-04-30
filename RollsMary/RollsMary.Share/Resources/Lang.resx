@@ -31358,4 +31358,7 @@
   <data name="txtRollSourceWithNNChip" xml:space="preserve">
     <value>泥碼不能與其他來源同時操作</value>
   </data>
+  <data name="txtTeamLocation" xml:space="preserve">
+    <value>組別地區</value>
+  </data>
 </root>

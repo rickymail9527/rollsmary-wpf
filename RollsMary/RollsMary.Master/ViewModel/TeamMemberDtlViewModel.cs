@@ -222,16 +222,16 @@ namespace RollsMary.Master.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtCRMTeam));
                 return false;
 
-            } else if (Team.wGroupID == null || string.IsNullOrEmpty(Team.wGroupID.Trim())) {
-                //Group ID is missing
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtTeam));
-                return false;
+                //} else if (Team.wGroupID == null || string.IsNullOrEmpty(Team.wGroupID.Trim())) {
+                //    //Group ID is missing
+                //    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtTeam));
+                //    return false;
 
-            } else if (SysInfo.Department.Where(s => s.RowID == Team.wDept).Select(s => s.wCode).FirstOrDefault().Equals("DEVELOP") && !MDTeamLst.Options.Any(s => s.Key == Team.wGroupID)) {
-                //Group ID is wrong.
-                Team.wGroupID = string.Empty;
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtTeam));
-                return false;
+            //} else if (SysInfo.Department.Where(s => s.RowID == Team.wDept).Select(s => s.wCode).FirstOrDefault().Equals("DEVELOP") && !MDTeamLst.Options.Any(s => s.Key == Team.wGroupID)) {
+            //    //Group ID is wrong.
+            //    Team.wGroupID = string.Empty;
+            //    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtTeam));
+            //    return false;
             } else if (UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count() == 0) {
                 //Group ID is missing
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtSunPeopleGrp));

@@ -3156,75 +3156,75 @@ namespace RollsMary.Marketing.ViewModel {
             }
 
 
-            if (AllowEditAgentInfo) {
+            //if (AllowEditAgentInfo) {
 
-                if (string.IsNullOrEmpty(GetEAgentMDInfoRst.wCName)) {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.global_txtName);
-                    return false;
-                }
+            //    if (string.IsNullOrEmpty(GetEAgentMDInfoRst.wCName)) {
+            //        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.global_txtName);
+            //        return false;
+            //    }
 
-                if (string.IsNullOrEmpty(GetEAgentMDInfoRst.wNickName)) {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.txtNickName);
-                    return false;
-                }
+            //    if (string.IsNullOrEmpty(GetEAgentMDInfoRst.wNickName)) {
+            //        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.txtNickName);
+            //        return false;
+            //    }
 
-                if (string.IsNullOrEmpty(GetEAgentMDInfoRst.wSex.ToString())) {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.wSex);
-                    return false;
-                }
+            //    if (string.IsNullOrEmpty(GetEAgentMDInfoRst.wSex.ToString())) {
+            //        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.wSex);
+            //        return false;
+            //    }
 
-                if (GetEAgentMDInfoRst.wBirthDate == null) {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.wBirthDate);
-                    return false;
-                }
+            //    if (GetEAgentMDInfoRst.wBirthDate == null) {
+            //        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.wBirthDate);
+            //        return false;
+            //    }
 
-                if (string.IsNullOrEmpty(AgentDialCode)) {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtContactNo + Lang.txtDial);
-                    return false;
+            //    if (string.IsNullOrEmpty(AgentDialCode)) {
+            //        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtContactNo + Lang.txtDial);
+            //        return false;
 
-                }
+            //    }
 
-                if (string.IsNullOrEmpty(GetAgentMDTel_Agent.wTel)) {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtContactNo + Lang.txtTel);
-                    return false;
+            //    if (string.IsNullOrEmpty(GetAgentMDTel_Agent.wTel)) {
+            //        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtContactNo + Lang.txtTel);
+            //        return false;
 
-                }
+            //    }
 
-                if (string.IsNullOrEmpty(UcNationFixedAddressVM.EnteredCountry.wCountryCode)) {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtFixedAddress + Lang.wNationality);
-                    return false;
-                }
+            //    if (string.IsNullOrEmpty(UcNationFixedAddressVM.EnteredCountry.wCountryCode)) {
+            //        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtFixedAddress + Lang.wNationality);
+            //        return false;
+            //    }
 
-            }
+            //}
 
             //if (string.IsNullOrEmpty(Apply1)) {
             //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.wCurrCName_AgentSummary + "1");
             //    return false;
             //}
 
-            if (string.IsNullOrEmpty(UrgentDialCode)) {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtUrgentContactNo + Lang.txtDial);
-                return false;
+            //if (string.IsNullOrEmpty(UrgentDialCode)) {
+            //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtUrgentContactNo + Lang.txtDial);
+            //    return false;
 
-            }
+            //}
 
-            if (string.IsNullOrEmpty(GetAgentMDTel_Urgent.wTel)) {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtUrgentContactNo + Lang.txtTel);
-                return false;
+            //if (string.IsNullOrEmpty(GetAgentMDTel_Urgent.wTel)) {
+            //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtUrgentContactNo + Lang.txtTel);
+            //    return false;
 
-            }
+            //}
 
-            if (string.IsNullOrEmpty(GetAgentMDTel_Urgent.wRelation)) {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtUrgentContactNo + Lang.txtRelation);
-                return false;
+            //if (string.IsNullOrEmpty(GetAgentMDTel_Urgent.wRelation)) {
+            //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtUrgentContactNo + Lang.txtRelation);
+            //    return false;
 
-            }
+            //}
 
-            if (string.IsNullOrEmpty(CustCharaLst.SelectItemStr)) {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtCharacter);
-                return false;
+            //if (string.IsNullOrEmpty(CustCharaLst.SelectItemStr)) {
+            //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtCharacter);
+            //    return false;
 
-            }
+            //}
 
             //if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wWorkInfo)) {
             //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtWorkingStatus);

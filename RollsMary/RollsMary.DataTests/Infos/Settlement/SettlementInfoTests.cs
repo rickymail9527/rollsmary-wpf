@@ -2,6 +2,7 @@
 using NUnit.Framework;
 using RollsMary.Data.DataContext.SettlementContext;
 using RollsMary.Data.RequestModels.Settlement;
+using RollsMary.Data.DataContext.SUNERP.SettlementDataContext;
 using RollsMary.UnitTest;
 using RollsMary.UnitTest.Models;
 using System;
@@ -186,10 +187,20 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    GetBonusPoints_ByRowIDResult _rtnList = null;
+                    GetBonusPoints_ByRowIDResult _result = null;
+                    List<GetBonusPoints_ByRowIDResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetBonusPoints_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetBonusPoints_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                            if (_result != null) {
+                                _rtnList = new List<GetBonusPoints_ByRowIDResult>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetBonusPoints_ByRowIDResult();
+                                _rtnList = new List<GetBonusPoints_ByRowIDResult>();
+                                _rtnList.Add(_result);
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBonusPoints_ByRowIDResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -714,10 +725,20 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    GetBFTranTransfer_ByRowIDResult _rtnList = null;
+                    GetBFTranTransfer_ByRowIDResult _result = null;
+                    List<GetBFTranTransfer_ByRowIDResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetBFTranTransfer_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetBFTranTransfer_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                            if (_result != null) {
+                                _rtnList = new List<GetBFTranTransfer_ByRowIDResult>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetBFTranTransfer_ByRowIDResult();
+                                _rtnList = new List<GetBFTranTransfer_ByRowIDResult>();
+                                _rtnList.Add(_result);
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBFTranTransfer_ByRowIDResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -3031,7 +3052,7 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
             }
         }
 
-       
+
         [Test()]
         public void GetSettleInstantInfoTest() {
             // Not In use In Live
@@ -3076,7 +3097,7 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
             //}
         }
 
-        
+
         [Test()]
         public void spqGetSettleInstantInfoTest() {
             // Not Use in Live
@@ -3297,7 +3318,7 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
             }
         }
 
-        
+
         [Test()]
         public void GetSettleInstantPrintOutV2Test() {
             // Not In Use In Live
@@ -4145,14 +4166,25 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    RollsMary.Data.DataContext.SUNERP.SettlementDataContext.GetAgentWynnPointSpecialSetByRowIDResult _rtnList = null;
+                    GetAgentWynnPointSpecialSetByRowIDResult _result = null;
+                    List<GetAgentWynnPointSpecialSetByRowIDResult> _rtnList = null;
+
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetAgentWynnPointSpecialSetByRowIDRp(JsonConvert.DeserializeObject<GetAgentWynnPointSpecialSetByRowIDRt>(_t.wInputJson));
-
-                            if (_rtnList == null)
+                            _result = __info.GetAgentWynnPointSpecialSetByRowIDRp(JsonConvert.DeserializeObject<GetAgentWynnPointSpecialSetByRowIDRt>(_t.wInputJson));
+                            if (_result == null)
                                 _rtnMsg = "OK";
+
+                            if (_result != null) {
+                                _rtnList = new List<GetAgentWynnPointSpecialSetByRowIDResult>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetAgentWynnPointSpecialSetByRowIDResult();
+                                _rtnList = new List<GetAgentWynnPointSpecialSetByRowIDResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(RollsMary.Data.DataContext.SUNERP.SettlementDataContext.GetAgentWynnPointSpecialSetByRowIDResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
