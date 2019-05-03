@@ -32,7 +32,5 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "user_action_code")]
         public string ActionCode { get; set; }
 
-        [JsonProperty(PropertyName = "amount")]
-        public decimal? Amount { get; set; }
     }
 }
