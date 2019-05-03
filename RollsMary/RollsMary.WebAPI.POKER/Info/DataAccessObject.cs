@@ -1138,6 +1138,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                         _rp.code = _errCode.ToString();
                         _rp.msg = _errMsg;
 
+                        /*
                         if (_rp.code == "0" && pRt.RecStage == "ACTIVE") {
                             //XElement pXMLPokerInsTranList = null;
                             XElement pXMLPokerInsRatioList = null;
@@ -1150,7 +1151,8 @@ namespace RollsMary.WebAPI.POKER.Info {
                             _lst = _dc.SetProcessPokerSettlement(0, pRt.PokaiAppRID, 0, pRt.InsBalanceChipAmt, pXMLPokerAgentList, pXMLPokerInsRatioList, 'S', 10, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
                             _rp.code = _errCode.ToString();
                             _rp.msg = _errMsg;
-                        }
+                        }*/
+
                     } else {
                         _rp.code = "200";
                         _rp.msg = "User action code fail";
