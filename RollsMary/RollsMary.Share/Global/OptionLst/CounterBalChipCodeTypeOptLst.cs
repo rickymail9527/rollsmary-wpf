@@ -60,10 +60,13 @@ namespace RollsMary.Share.Global.OptionLst {
                 __lst_org.Add(new Tuple<string, string, string, string>("philip02", "EC", "EAB", "33"));
                 __lst_org.Add(new Tuple<string, string, string, string>("viet01", "TB", "EAB", "51"));
                 __lst_org.Add(new Tuple<string, string, string, string>("camb01", "TB", "EAB", "52"));
+                //2019-03-17 新好E投碼只有30,34,43,, 2019-05-03 電投, 好E投加多一個場館:柬埔寨西港(CompNo = 54)
+                //   __lst_org.Add(new Tuple<string, string, string, string>("camb01", "TB", "EAB", "54"));
                 //2019-02-21   E城碼，新好E投碼
-                //2019-03-17 新好E投碼只有30,34,43
+                //camb01
                 __lst_org.Add(new Tuple<string, string, string, string>("philip02", "EC", "EAB", "34"));
                 __lst_org.Add(new Tuple<string, string, string, string>("philip02", "NEB", "EAB", "30,43"));
+                __lst_org.Add(new Tuple<string, string, string, string>("camb01", "EC", "EAB", "54"));
 
 
             }
