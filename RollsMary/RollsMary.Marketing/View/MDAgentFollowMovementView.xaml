@@ -1,0 +1,81 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Marketing.View.MDAgentFollowMovementView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
+    <DockPanel>
+        <TextBlock
+            DockPanel.Dock="Top"
+            Style="{StaticResource TextStyle_ModuleHeader}"
+            Text="{x:Static lang:Lang.typeMDAGENTFOLLOWMOVEMENT_Core}" />
+        <StackPanel DockPanel.Dock="Bottom">
+            <uc:UcPagerView
+                x:Name="pvMDAgentFollow"
+                HorizontalAlignment="Right"
+                DataContext="{Binding UcPagerVM}" />
+        </StackPanel>
+        <AdornerDecorator>
+            <b:ListViewEx
+                x:Name="lvMDAgentFollow"
+                VerticalAlignment="Stretch"
+                b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                b:GridViewSort.DataDetails="MDAgentFollow_LST|GetMDAgentFollowLst"
+                b:GridViewSort.DataSort="True"
+                b:GridViewSort.PagerObj="{Binding ElementName=pvMDAgentFollow}"
+                ItemsSource="{Binding MDAgentFollowMovementList}"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                SelectionMode="Single">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button
+                                        Command="{Binding Path=DataContext.EditGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                        CommandParameter="{Binding}"
+                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wCreateDate"
+                            DisplayMemberBinding="{Binding wCreateDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
+                            Header="{x:Static lang:Lang.wDate}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCreateCName}" Header="{x:Static lang:Lang.txtCreateCName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDAgentFollowStatusOptLst.Options}}" Header="{x:Static lang:Lang.global_txtStatus}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wApproveStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDAgentFollowApproveStatusOptLst.Options}}" Header="{x:Static lang:Lang.txtApproved}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wUpdDt"
+                            DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
+                            Header="{x:Static lang:Lang.wUpdDate}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" Header="{x:Static lang:Lang.global_txtUpdBy}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wExportPDFVersion}" Header="{x:Static lang:Lang.txtExportPDFVersion}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wExportPDFDate"
+                            DisplayMemberBinding="{Binding wExportPDFDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
+                            Header="{x:Static lang:Lang.txtExportPDFDate}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wExportPDFByCName}" Header="{x:Static lang:Lang.txtExportPDFByCName}" />
+
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

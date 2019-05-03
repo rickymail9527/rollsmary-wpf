@@ -1,0 +1,106 @@
+﻿1.sp: [RollsMary].[spa].[SetQueProcs]
+      [RollsMary].[spa].[GenIOUWarnOneDayToOverdue]
+      [RollsMary].[spa].[GenIOUWarnOneDayToOverdueSMS]
+      [RollsMary].[spq].[GetSMSIOUWarnOneDayToOverdue]
+
+
+2.table data:
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_IOUWARN_ONEDAYTOOVERDUE')
+BEGIN
+	INSERT INTO dbo.mSMSLexL1
+			( wSMSLex1Id ,
+			  wTemplateType ,
+			  wLang ,
+			  wRecipientType ,
+			  wTemplateDesc ,
+			  wTemplateValue
+			)
+	VALUES  ( NULL , -- wSMSLex1Id - int
+			  'SMS_IOUWARN_ONEDAYTOOVERDUE' , -- wTemplateType - varchar(50)
+			  'zh-TW' , -- wLang - varchar(10)
+			  5 , -- wRecipientType - int
+			  N'SMS Template - Place Customer Checkin For Gamblers' , -- wTemplateDesc - nvarchar(100)
+			  N'<wtxtIOUWarnOverdue>
+<wtxtAgentCodeIn>:[<wAgentCode_Display>](rollsmary://<wAgentCodeIn>)
+<wtxtAgentName>:<wAgentCName><w2AgentNickName><w2MDBoss>
+<wtxtIOURefNo>:<wIOURefNo>
+<wtxtAmount>:<wAmount><wtxtTenK><wCurrCode>
+<wtxtOutStanding>:<wOutstanding><wtxtTenK><wCurrCode>
+<wtxtDueDay>:<wDueDay>
+<wtxtLvlAgentCodeIn>:[<wLvlAgentCode_Display>](rollsmary://<wLvlAgentCodeIn>)
+<wtxtLvlAgentName>:<wLvlAgentCName><w2LvlAgentNickName><w2LvlMDBoss>
+<wtxtAgentFollow>:
+<wAgentFollowStr>'  -- wTemplateValue - nvarchar(4000)
+			)
+
+
+	INSERT INTO dbo.mSMSLexL2
+			( wSMSLex2Id ,
+			  wTemplateType ,
+			  wLang ,
+			  wRecipientType ,
+			  wTemplateName ,
+			  wPreCondition ,
+			  wIfCondition ,
+			  wIfTrueTemplateValue ,
+			  wIfFalseTemplateValue ,
+			  wL2FunctionCall ,
+			  wL3FormatCode ,
+			  wPostPrependText ,
+			  wPostAppendText ,
+			  wRemarks ,
+			  wIfTrueTemplateFunctionCall ,
+			  wIfFalseTemplateFunctionCall ,
+			  wFinalTemplateFunctionCall
+			)
+	VALUES   
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'wAgentCode_Display', N'' ,N'' ,N'' ,'' ,N'iouwarn.wAgentCode_Display' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'wAgentCodeIn', N'' ,N'' ,N'' ,'' ,N'iouwarn.wAgentCodeIn' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'wAgentCName', N'' ,N'' ,N'' ,'' ,N'iouwarn.wAgentCName' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'w2AgentNickName', N'' ,N'!string.IsNullOrEmpty(iouwarn.wAgentNickName)' ,N'(<wAgentNickName>)' ,'' ,N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'wAgentNickName', N'' ,N'' ,N'' ,'' ,N'(iouwarn.wAgentNickName)' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'w2MDBoss', N'!string.IsNullOrEmpty(iouwarn.wMDBOSS_CName)' ,N'!string.IsNullOrEmpty(iouwarn.wMDBOSS_NickName)' ,N'\r\n<wtxtMDBoss>: <wMDBOSS_CName>(<wMDBOSS_NickName>)' ,N'\r\n<wtxtMDBoss>: <wMDBOSS_CName>' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'wMDBOSS_CName', N'' ,N'' ,N'' ,'' ,N'iouwarn.wMDBOSS_CName' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'wMDBOSS_NickName', N'' ,N'' ,N'' ,'' ,N'iouwarn.wMDBOSS_NickName' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'wIOURefNo', N'' ,N'' ,N'' ,'' ,N'iouwarn.wRefNo' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'wAmount', N'' ,N'' ,N'' ,'' ,N'iouwarn.wAmountStr' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'wCurrCode', N'' ,N'' ,N'' ,'' ,N'iouwarn.wCurrCode' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'wOutstanding', N'' ,N'' ,N'' ,'' ,N'iouwarn.wOutstandingStr' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'wDueDay', N'' ,N'' ,N'' ,'' ,N'iouwarn.wDueDateStr' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'wLvlAgentCodeIn', N'' ,N'' ,N'' ,'' ,N'iouwarn.wLvlAgentCodeIn' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'wLvlAgentCode_Display', N'' ,N'' ,N'' ,'' ,N'iouwarn.wLvlAgentCode_Display' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'wLvlAgentCName', N'' ,N'' ,N'' ,'' ,N'iouwarn.wLvlAgentCName' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'w2LvlAgentNickName', N'' ,N'!string.IsNullOrEmpty(iouwarn.wLvlAgentNickName)' ,N'(<wLvlAgentNickName>)' ,'' ,N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'wLvlAgentNickName', N'' ,N'' ,N'' ,'' ,N'(iouwarn.wLvlAgentNickName)' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'w2LvlMDBoss', N'!string.IsNullOrEmpty(iouwarn.wLvlMDBOSS_CName)' ,N'!string.IsNullOrEmpty(iouwarn.wLvlMDBOSS_NickName)' ,N'\r\n<wtxtLvlMDBoss>: <wLvlMDBOSS_CName>(<wLvlMDBOSS_NickName>)' ,N'\r\n<wtxtLvlMDBoss>: <wLvlMDBOSS_CName>' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'wLvlMDBOSS_CName', N'' ,N'' ,N'' ,'' ,N'iouwarn.wLvlMDBOSS_CName' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'wLvlMDBOSS_NickName', N'' ,N'' ,N'' ,'' ,N'iouwarn.wLvlMDBOSS_NickName' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE' ,'zh-TW' ,5 , 'wAgentFollowStr', N'' ,N'' ,N'' ,'' ,N'iouwarn.wAgentFollowStr' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL)
+
+	INSERT INTO dbo.mSMSLexL3
+			( wSMSLex3Id ,
+			  wTemplateType ,
+			  wLang ,
+			  wRecipientType ,
+			  wTemplateName ,
+			  wTemplateDesc ,
+			  wValue
+			)
+	VALUES   (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE', 'zh-TW',1,N'txtIOUWarnOverdue', N'借款到期提示 - 繁體中文',N'借款到期提示'),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE', 'zh-TW',1,N'txtAgentCodeIn', N'戶口編號 - 繁體中文',N'戶口編號'),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE', 'zh-TW',1,N'txtAgentName', N'戶口名稱 - 繁體中文',N'戶口名稱'),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE', 'zh-TW',1,N'txtMDBoss', N'幕後老闆 - 繁體中文',N'幕後老闆'),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE', 'zh-TW',1,N'txtIOURefNo', N'借貸單號 - 繁體中文',N'借貸單號'),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE', 'zh-TW',1,N'txtAmount', N'金額 - 繁體中文',N'金額'),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE', 'zh-TW',1,N'txtTenK', N'萬 - 繁體中文',N'萬'),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE', 'zh-TW',1,N'txtOutStanding', N'尚欠 - 繁體中文',N'尚欠'),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE', 'zh-TW',1,N'txtDueDay', N'到期日 - 繁體中文',N'到期日'),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE', 'zh-TW',1,N'txtLvlAgentCodeIn', N'上線編號 - 繁體中文',N'上線編號'),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE', 'zh-TW',1,N'txtLvlAgentName', N'上線姓名 - 繁體中文',N'上線姓名'),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE', 'zh-TW',1,N'txtLvlMDBoss', N'上線幕後老闆 - 繁體中文',N'上線幕後老闆'),
+			 (NULL ,'SMS_IOUWARN_ONEDAYTOOVERDUE', 'zh-TW',1,N'txtAgentFollow', N'跟進人員/組別 - 繁體中文',N'跟進人員/組別')
+END
+
+
+3. 每一天的job裡面需要call sp:  [RollsMary].[spa].[GenIOUWarnOneDayToOverdueSMS]

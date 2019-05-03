@@ -1,0 +1,1253 @@
+﻿using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
+using RollsMary.Share;
+using RollsMary.Share.Helper;
+using RollsMary.Share.Resources;
+using RollsMary.WebAPI.POKER.DataContext;
+using RollsMary.WebAPI.POKER.Models;
+using RollsMary.WebAPI.POKER.Models.RequestModels;
+using RollsMary.WebAPI.POKER.Models.ResponseModels;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Web;
+using System.Xml.Linq;
+
+namespace RollsMary.WebAPI.POKER.Info {
+    public class DataAccessObject {
+        public string __cs = ConfigurationManager.ConnectionStrings["SUNERPConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPConnectionString"].ConnectionString;
+        public string __csMary = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
+        public ApiPokerMapping __mapping = new ApiPokerMapping();
+        private const string __publickey = "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCJO4Odze/jJZjjSS1nuyVVaVmN"
+                                        + "PyvgzRybqmWJIKLBvne3aPqA4cueqQJGW2+xURK7IWK7ki8qXV5+VuT2i0GJGUmF"
+                                        + "ekJoTkiEsFbi5CH2eLSzP5XgC3wnh7QFbR+J6w5wLf/2iqv9LgR6aGbd105M4jUD"
+                                        + "/istN+UaaS0xd5YEIQIDAQAB";
+        private const string __publickeyXML = "<RSAKeyValue><Modulus>zS4K2znCUwKSgckZQMoKh9bXOPYKelbU6Q4AxhDPWaZaSh9qY/RJ/7fBaUmSAhLMqjlDiBrtQd81DjhJ5bIypnSYGNA+i11LHDUGhCvVR5fM9gLkmsGMy/3McIicM+Jv5nzaYAb+zWX26hy2o7j0+al6/IPwyBGGTIU3dkNwUmU=</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>";
+
+        private const string __privatekey = "-----BEGIN RSA PRIVATE KEY-----"
+                                          + "MIICWwIBAAKBgFogNqhfnnZuVIZEbQCanLlFprWjg+H/O++VVvyyVy9uH+wkMP5P"
+                                          + "EOtlVmVoiNjAyRWBpVt2aedfMFn6Tk+MbhmTQ/RnNcjx1LEdSF9Zk9LbWEDmrlgq"
+                                          + "G1Ze8OzsSdRf8B7VZLBs6s7PAztu0WJnwfGS1N9uuWmkRAvjtvOX0/S3AgMBAAEC"
+                                          + "gYAg37kwJ1ikuE/KffEIlFzwU5CglplHeRMCrAWDvQWCPngUaYsZZ/uy8U7XRI8O"
+                                          + "CRwP5S9Msl+kzprTZzLjX0TVTg8T4Mnn6U38q0OLEaM5IRMmD+Wynv9oYtz7pLMq"
+                                          + "NAwekxbT6asuewyqQh4ifIDxaoiIxAmsb2DlQMfOIbxi2QJBAKbOMsmFgSFkrorB"
+                                          + "V3tVIZwwcoLqyhWv7UrhXNgsc4pufSgS5/IXJmzzzK321vkW3NMOXLOevOI9ehJv"
+                                          + "qFEkFA0CQQCKUW6O1mL1nBl58qn1X5JZDscV7B2H5SAgGAR9Slt6KlXay+jAZwt+"
+                                          + "LkK9zuBDOk4Jl+8L/ua0PVQ2NfJBs6bTAkBgGNLxflRSZKqZjaFUkEr4rICMI6+g"
+                                          + "puXSCdtvPsyhp926xImT0vp0MlBsuJRIlH9LqC6H3J98x2YYUPNrK5nRAkBMq+cE"
+                                          + "9oHUc7sLhiAADAIrq61f0YptEe1E3QtgCB+9EEqXBgD25ifQwgPtAwf9PAyV9Mpl"
+                                          + "c96eeoB7rFulX9hRAkEAjdqxIU+YTL41vrEZ2pCn3nWkf/9VRRZZejA3LFyUempA"
+                                          + "Aq6Hgnt7fkJZO1G4tA5T19XNzHjI3kaEq7YB+jo9Pg=="
+                                          + "-----END RSA PRIVATE KEY-----";
+
+        private const string __privateKeyXML = "<RSAKeyValue><Modulus>zS4K2znCUwKSgckZQMoKh9bXOPYKelbU6Q4AxhDPWaZaSh9qY/RJ/7fBaUmSAhLMqjlDiBrtQd81DjhJ5bIypnSYGNA+i11LHDUGhCvVR5fM9gLkmsGMy/3McIicM+Jv5nzaYAb+zWX26hy2o7j0+al6/IPwyBGGTIU3dkNwUmU=</Modulus><Exponent>AQAB</Exponent><P>93qSZ9gp38sNdxBUgXGiZhEDk4GyTtt7yVOPeI7ro+g1U0KHtbTggJYwNgy9/sYjYvhGWBQPVVcYsi+A5jJQMQ==</P><Q>1D6fOpf0d40qDMix/GHv1ezsvTnhdZroqPGXAGXL8032Pwzm1IV3soN3K9Zbi+5UKriG1fE6uk66VQbAfC1sdQ==</Q><DP>GzEznwdoanekLh30OxjiUDa0XuPUVMfXDSMKU6PYjnT4TwKzaKrMNDTMbVPvGGxq/PfsusbRfH4Kb6G6lxCWMQ==</DP><DQ>tQMXX6x69X7yLub3TQzls+gVW6jCjT9pT7SDGPa4gy+pZMqHDxcpJ5kRiNSPTP8czzaC4HGUqZI9Pgi9HurKhQ==</DQ><InverseQ>Xhr6yWWxdoKh/+Jib7KTjrWZ+QfXOTtCsP3niMW6i00dzS7IMqow992C//ZIT1wf/HxGWr2FSVyyrKY8Yn3fYg==</InverseQ><D>hd+506qPIWx3PVmCMaTiVBmY2iCnW4WWa+3oEVPchukk1mJDH67ALaqu9sy7CMFNau/sIT04exdxXbLafJXVt1w7/GkF3FraTd9RCETl9nhNzrCdVmMCIFOI1Yj7Rf0rUMtCFyjKYpHqjmSqK+nby0jolhQgkFoXJg5SKTeEg8E=</D></RSAKeyValue>";
+
+
+        //0.1 user_login
+        public CageLoginRp CageLogin(CageLoginRt pRt) {
+            CageLoginRp _rp = new CageLoginRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            _rp.code = "0";
+            _rp.msg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.LoginID) || string.IsNullOrEmpty(pRt.LoginPW)) {
+                _rp.code = "100";//(int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _rp.msg = "ERR_REQUIRED_ATTR_MISSING";//SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<POKER_ActionCageLoginResult> _lst = new List<POKER_ActionCageLoginResult>();
+                        POKER_ActionCageLoginResult _data = new POKER_ActionCageLoginResult();
+                        Hash _hash = new Hash(Hash.ServiceProviderEnum.SHA1);
+                        _hash.Salt = Lang.wSalt;
+                        _lst = _dc.POKER_ActionCageLogin(pRt.LoginID, _hash.Encrypt(pRt.LoginPW), ref _errCode, ref _errMsg).ToList();
+
+                        _rp.code = _errCode.ToString();
+                        _rp.msg = _errMsg;
+
+                        if (_lst.Any() && _errCode == 0) {
+                            _rp = _lst.FirstOrDefault().CastWithPropertyNames<CageLoginRp>();
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _rp.code = "999";
+                    _rp.msg = _ex.Message;
+                }
+            }
+
+            Logging("user_login", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            //InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        //0.2 player_login
+        public List<AgentLoginRp> AgentLogin(AgentLoginRt pRt) {
+            List<AgentLoginRp> _rp = new List<AgentLoginRp>();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    List<POKER_AgentLoginResult> _lst = new List<POKER_AgentLoginResult>();
+                    POKER_AgentLoginResult _data = new POKER_AgentLoginResult();
+                    Hash _hash = new Hash(Hash.ServiceProviderEnum.SHA1);
+                    _hash.Salt = Lang.wSalt;
+                    _lst = _dc.POKER_AgentLogin(pRt.AreaCode, pRt.PhoneNo, pRt.Password, ref _errCode, ref _errMsg).ToList();
+
+                    if (_lst.Any() && _errCode == 0) {
+                        //_rp = _lst.CastWithPropertyNames<List<AgentLoginRp>>();
+                        _rp = _lst.Select(s => s.CastWithPropertyNames<AgentLoginRp>()).ToList();
+                    }
+                }
+            } catch (Exception _ex) {
+
+            }
+
+            Logging("player_login", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            //InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        //0.3 test_encrypt
+        public EncryptRp TestEncrypt(EncryptRt pt) {
+            EncryptRp _rtn = new EncryptRp();
+            //Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+            //_rtn.Dencrypt = Share.Helper.API_Cryptography.Decrypt(__privatekey, pt.EncryptIVR);
+
+            RSACryptoServiceProvider _rsa = new RSACryptoServiceProvider();
+            //_rsa.FromXmlString(__publickeyXML);
+            //string pCypher = Convert.ToBase64String(_rsa.Encrypt(Encoding.UTF8.GetBytes(pt.EncryptIVR), true));
+
+
+            _rsa.FromXmlString(__privateKeyXML);
+            _rtn.Dencrypt = Encoding.UTF8.GetString(_rsa.Decrypt(Convert.FromBase64String(pt.EncryptIVR), false));
+
+            return _rtn;
+        }
+
+        //1.1 get_agent_profile
+        public GetAgentProfileRp GetAgentProfile(GetAgentProfileRt pRt) {
+            string _msg = "";
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+
+            GetAgentProfileRp _rtn = new GetAgentProfileRp();
+            _rtn.wDatetime = DateTime.UtcNow;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _rtn.wCode = 1000;
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    using (POKERDataContext _dc = new POKERDataContext(__csMary)) {
+                        POKER_GetAgentProfileResult _result = new POKER_GetAgentProfileResult();
+                        List<POKER_GetAgentProfileResult> _resultList = _dc.POKER_GetAgentProfile(pRt.pAgentCodeIn).ToList();
+                        List<TelItem> _telList = new List<TelItem>();
+                        if (_resultList.Count() > 0) {
+                            foreach (POKER_GetAgentProfileResult item in _resultList) {
+                                if ((!String.IsNullOrEmpty(item.wDialCode)) && (!String.IsNullOrEmpty(item.wTel))) {
+                                    _telList.Add(new TelItem() { wDialCode = item.wDialCode, wTel = item.wTel });
+                                }
+                            }
+                            _result = _resultList.FirstOrDefault();
+                            _rtn.wTelList = _telList;
+                            _rtn.wAgentCodeIn = String.IsNullOrEmpty(_result.wAgentCodeIn) ? "" : _result.wAgentCodeIn;
+                            _rtn.wTeamAgentCodeIn = String.IsNullOrEmpty(_result.wTeamAgentCode) ? "" : _result.wTeamAgentCode;
+                            _rtn.wAgentType = String.IsNullOrEmpty(_result.wAgentType) ? "" : _result.wAgentType;
+                            _rtn.wAgentCode_Display = String.IsNullOrEmpty(_result.wAgentCode_Display) ? "" : _result.wAgentCode_Display;
+                            _rtn.wAgentCode = String.IsNullOrEmpty(_result.wAgentCode) ? "" : _result.wAgentCode;
+                            _rtn.wAgentCode_old = String.IsNullOrEmpty(_result.wAgentCode_old) ? "" : _result.wAgentCode_old;
+                            _rtn.wAgentLevel = _result.wAgentLevel;
+                            _rtn.wAccountType = String.IsNullOrEmpty(_result.wAccountType) ? "" : _result.wAccountType;
+                            _rtn.wCName = String.IsNullOrEmpty(_result.wCName) ? "" : _result.wCName;
+                            _rtn.wEName = String.IsNullOrEmpty(_result.wEName) ? "" : _result.wEName;
+                            _rtn.wPokerNickName = String.IsNullOrEmpty(_result.wPokerNickName) ? "" : _result.wPokerNickName;
+                            _rtn.wSex = _result.wSex;
+                            _rtn.wIDType = String.IsNullOrEmpty(_result.wIDType) ? "" : _result.wIDType;
+                            _rtn.wIDNo = String.IsNullOrEmpty(_result.wIDNo) ? "" : _result.wIDNo;
+                            _rtn.wBirthDate = _result.wBirthDate;
+                            _rtn.wCreateDate = _result.wCreateDate;
+                            _rtn.wUpdDt = _result.wUpdDt;
+                            _rtn.wLocation = String.IsNullOrEmpty(_result.wLocation) ? "" : _result.wLocation;
+                            _rtn.wLang1 = String.IsNullOrEmpty(_result.wLang1) ? "" : _result.wLang1;
+                            _rtn.wIsActivatePoker = _result.wIsActivatePoker;
+                            _rtn.wPhoto = String.IsNullOrEmpty(_result.wPhoto) ? "" : _result.wPhoto;
+                        }
+
+                        _rtn.wCode = _errCode ?? 0;
+                        _rtn.wSuccess = _errCode == 0 ? true : false;
+                        _rtn.wMessage = _errCode == 0 ? "" : _msg;
+                    }
+                } catch (Exception _ex) {
+                    _rtn.wCode = 999;
+                    _rtn.wSuccess = false;
+                    _rtn.wMessage = _ex.Message;
+                }
+            }
+
+            Logging("get_agent_profile", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rtn), _errCode == 0 ? 200 : 400, 0);
+            return _rtn;
+        }
+
+        //1.2 get_team
+        public GetTeamRp GetTeam() {
+            string _msg = "";
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+
+            GetTeamRp _rtn = new GetTeamRp();
+            List<TeamItem> _teamList = new List<TeamItem>();
+            _rtn.wDatetime = DateTime.UtcNow;
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__csMary)) {
+                    List<POKER_GetTeamResult> _resultList = _dc.POKER_GetTeam().ToList();
+                    if (_resultList.Count() > 0) {
+                        foreach (POKER_GetTeamResult item in _resultList) {
+                            _teamList.Add(new TeamItem {
+                                wTeamAgentCodeIn = item.wTeamAgentCodeIn,
+                                wCName = item.wCName,
+                                wEName = item.wEName,
+                                wPokerNickName = item.wPokerNickName,
+                                wPhoto = item.wPhoto
+                            });
+                        }
+                    }
+                    _rtn.wLst = _teamList.Count() > 0 ? _teamList : null;
+                    _rtn.wCode = _errCode ?? 0;
+                    _rtn.wSuccess = _errCode == 0 ? true : false;
+                    _rtn.wMessage = _errCode == 0 ? "" : _msg;
+                }
+            } catch (Exception _ex) {
+                _rtn.wCode = 999;
+                _rtn.wSuccess = false;
+                _rtn.wMessage = _ex.Message;
+            }
+
+            Logging("get_team", _now, string.Empty, JsonConvert.SerializeObject(_rtn), _errCode == 0 ? 200 : 400, 0);
+            return _rtn;
+        }
+
+        //1.3 get_team_agent_list
+        public GetTeamAgentListRp GetTeamAgentList(GetTeamAgentListRt pRt) {
+            string _msg = "";
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            GetTeamAgentListRp _rtn = new GetTeamAgentListRp();
+            List<TeamAgentItem> _teamAgentList = new List<TeamAgentItem>();
+            _rtn.wDatetime = DateTime.UtcNow;
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _rtn.wCode = 1000;
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    using (POKERDataContext _dc = new POKERDataContext(__csMary)) {
+                        List<POKER_GetTeamAgentListResult> _resultList = _dc.POKER_GetTeamAgentList(pRt.pAgentCodeIn).ToList();
+                        if (_resultList.Count() > 0) {
+                            foreach (POKER_GetTeamAgentListResult item in _resultList) {
+                                _teamAgentList.Add(new TeamAgentItem {
+                                    wAgentCodeIn = item.wAgentCodeIn,
+                                    wCName = item.wCName,
+                                    wEName = item.wEName,
+                                    wPokerNickName = item.wPokerNickName,
+                                    wAgentLevel = item.wAgentLevel
+                                });
+                            }
+                        }
+                        _rtn.wLst = _teamAgentList.Count() > 0 ? _teamAgentList : null;
+                        _rtn.wCode = _errCode ?? 0;
+                        _rtn.wSuccess = _errCode == 0 ? true : false;
+                        _rtn.wMessage = _errCode == 0 ? "" : _msg;
+                    }
+                } catch (Exception _ex) {
+                    _rtn.wCode = 999;
+                    _rtn.wSuccess = false;
+                    _rtn.wMessage = _ex.Message;
+                }
+            }
+
+            Logging("get_team", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rtn), _errCode == 0 ? 200 : 400, 0);
+            return _rtn;
+        }
+
+        //1.4 get_poker_tran_lst
+        public GetPokerTranLstRp GetPokerTranLst(GetPokerTranLstRt pRt) {
+            string _msg = "";
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            GetPokerTranLstRp _rtn = new GetPokerTranLstRp();
+            List<PokerTranItem> _pokerTranList = new List<PokerTranItem>();
+            _rtn.wDatetime = DateTime.UtcNow;
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    List<GetPokerTranLstResult> _resultList = _dc.GetPokerTranLst("", "", 0, pRt.pFromPokerDate, pRt.pToPokerDate, "", pRt.pStatus).ToList();
+                    if (_resultList.Count() > 0) {
+                        foreach (GetPokerTranLstResult item in _resultList) {
+                            _pokerTranList.Add(new PokerTranItem {
+                                PokaiAppRID = item.PokaiAppRID,
+                                RefNo = item.RefNo,
+                                CompetitionRID = item.CompetitionRID,
+                                CompNo = item.CompNo,
+                                CompCName = item.CompCName,
+                                CompEName = item.CompEName,
+                                CageCodeIn = item.CageCodeIn,
+                                TableCName = item.TableCName,
+                                CurrCode = item.CurrCode,
+                                PokerDate = item.PokerDate,
+                                StartDT = item.StartDT,
+                                EndDT = item.EndDT ?? DateTime.MaxValue,
+                                BigBlind = item.BigBlind,
+                                SmallBlind = item.SmallBlind,
+                                MinCapital = item.MinCapital,
+                                EntryFee = item.EntryFee,
+                                RecStage = Convert.ToString(__mapping.ReturnToPokerOption("RecStage", item.RecStage, "PokerTran")),
+                                RecStage2 = Convert.ToString(__mapping.ReturnToPokerOption("RecStage2", item.RecStage, "PokerTran")),
+                                MinPlayer = item.MinPlayer,
+                                MaxPlayer = item.MaxPlayer,
+                                PrivacyJoin = Convert.ToString(__mapping.ReturnToPokerOption("PrivacyJoin", item.PrivacyJoin, "PokerTran")),
+                                PrivacyView = Convert.ToString(__mapping.ReturnToPokerOption("PrivacyView", item.PrivacyView, "PokerTran")),
+                                Remark = item.Remark,
+                                CrtByCName = item.CrtByCName,
+                                CrtTimestamp = item.CrtTimestamp,
+                                UpdBy = item.UpdBy,
+                                UpdByCName = item.UpdByCName,
+                                UpdDT = item.UpdDT
+                            });
+                        }
+                    }
+                    _rtn.wLst = _pokerTranList.Count() > 0 ? _pokerTranList : null;
+                    _rtn.wCode = _errCode ?? 0;
+                    _rtn.wSuccess = _errCode == 0 ? true : false;
+                    _rtn.wMessage = _errCode == 0 ? "" : _msg;
+                }
+            } catch (Exception _ex) {
+                _rtn.wCode = 999;
+                _rtn.wSuccess = false;
+                _rtn.wMessage = _ex.Message;
+            }
+
+            Logging("get_poker_tran_lst", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rtn), _errCode == 0 ? 200 : 400, 0);
+            return _rtn;
+        }
+
+        //1.5 get_poker_tran_agent_lst
+        public GetPokerTranAgentLstRp GetPokerTranAgentLst(GetPokerTranAgentLstRt pRt) {
+            string _msg = "";
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            GetPokerTranAgentLstRp _rtn = new GetPokerTranAgentLstRp();
+            List<PokerTranAgentItem> _pokerTranAgentList = new List<PokerTranAgentItem>();
+            _rtn.wDatetime = DateTime.UtcNow;
+            if (pRt.PokaiAppRID == null) {
+                _rtn.wCode = 1000;
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                        List<GetPokerTranAgentLstResult> _resultList = _dc.GetPokerTranAgentLst(pRt.PokaiAppRID, 0).ToList();
+                        if (_resultList.Count() > 0) {
+                            foreach (GetPokerTranAgentLstResult item in _resultList) {
+                                _pokerTranAgentList.Add(new PokerTranAgentItem {
+                                    PokerTranAgentRID = item.RowID,
+                                    PokaiAppPlayerRID = item.PokaiAppPlayerRID,
+                                    PokaiAppRID = item.PokaiAppRID,
+                                    AgentCodeIn = item.AgentCodeIn,
+                                    PokerNickName = item.PokerNickName,
+                                    CapitalAmt = item.CapitalAmt,
+                                    ChipAmt = item.ChipAmt,
+                                    TableChipAmt = item.TableChipAmt,
+                                    WinLossAmt = item.WinLossAmt,
+                                    StartDT = item.StartDT,
+                                    EndDT = item.EndDT,
+                                    RecStage = Convert.ToString(__mapping.ReturnToPokerOption("RecStage", item.RecStage, "PokerTranAgent")),
+                                    UpdByCName = item.UpdByCName,
+                                    UpdDT = item.UpdDT,
+                                    CompCommRate = item.CompCommRate,
+                                    AgentCommRate = item.AgentCommRate,
+                                    IsOwner = Convert.ToChar(__mapping.ReturnToPokerOption("IsOwner", item.IsOwner.ToString(), "PokerTranAgent")),
+                                    CrtTimestamp = item.CrtTimestamp,
+                                    CrtByCName = item.CrtByCName
+                                });
+                            }
+                        }
+                        _rtn.wLst = _pokerTranAgentList.Count() > 0 ? _pokerTranAgentList : null;
+                        _rtn.wCode = _errCode ?? 0;
+                        _rtn.wSuccess = _errCode == 0 ? true : false;
+                        _rtn.wMessage = _errCode == 0 ? "" : _msg;
+                    }
+                } catch (Exception _ex) {
+                    _rtn.wCode = 999;
+                    _rtn.wSuccess = false;
+                    _rtn.wMessage = _ex.Message;
+                }
+            }
+
+            Logging("get_poker_tran_agent_lst", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rtn), _errCode == 0 ? 200 : 400, 0);
+            return _rtn;
+        }
+
+        //1.6 get_poker_tran_dtl
+        public GetPokerTranDtlRp GetPokerTranDtl(GetPokerTranDtlRt pRt) {
+            string _msg = "";
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            GetPokerTranDtlRp _rtn = new GetPokerTranDtlRp();
+            List<PokerTranAgentItem> _pokerTranAgentList = new List<PokerTranAgentItem>();
+            List<PokerInsuranceTranItem> _pokerInsuranceTranList = new List<PokerInsuranceTranItem>();
+            List<PokerInsuranceRatioItem> _pokerInsuranceRatioList = new List<PokerInsuranceRatioItem>();
+            _rtn.wDatetime = DateTime.UtcNow;
+            if (pRt.PokaiAppRID == null) {
+                _rtn.wCode = 1000;
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                        GetPokerTran_ByRowIDResult _result = _dc.GetPokerTran_ByRowID(pRt.PokaiAppRID, 0).ToList().FirstOrDefault();
+                        List<GetPokerTranAgentLstResult> _resultLst = _dc.GetPokerTranAgentLst(pRt.PokaiAppRID, 0).ToList();
+                        List<GetPokerInsuranceTranResult> _resultLst1 = _dc.GetPokerInsuranceTran(pRt.PokaiAppRID, 0).ToList();
+                        List<GetPokerInsuranceRatioResult> _resultLst2 = _dc.GetPokerInsuranceRatio(pRt.PokaiAppRID, 0, 0, "").ToList();
+                        if (_result != null) {
+                            _rtn.PokaiAppRID = _result.PokaiAppRID;
+                            _rtn.CompetitionRID = _result.CompetitionRID;
+                            _rtn.RefNo = _result.RefNo;
+                            _rtn.CompNo = _result.CompNo;
+                            _rtn.CompCName = String.IsNullOrEmpty(_result.CompCName) ? "" : _result.CompCName;
+                            _rtn.CompEName = String.IsNullOrEmpty(_result.CompEName) ? "" : _result.CompEName;
+                            _rtn.CageCodeIn = String.IsNullOrEmpty(_result.CageCodeIn) ? "" : _result.CageCodeIn;
+                            _rtn.TableCName = String.IsNullOrEmpty(_result.TableCName) ? "" : _result.TableCName;
+                            _rtn.CurrCode = String.IsNullOrEmpty(_result.CurrCode) ? "" : _result.CurrCode;
+                            _rtn.PokerDate = _result.PokerDate;
+                            _rtn.StartDT = _result.StartDT == null ? DateTime.MinValue : _result.StartDT;
+                            _rtn.EndDT = _result.EndDT ?? DateTime.MaxValue;
+                            _rtn.BigBlind = _result.BigBlind;
+                            _rtn.SmallBlind = _result.SmallBlind;
+                            _rtn.MinCapital = _result.MinCapital;
+                            _rtn.EntryFee = _result.EntryFee;
+                            _rtn.RecStage = Convert.ToString(__mapping.ReturnToPokerOption("RecStage", _result.RecStage, "PokerTran"));
+                            _rtn.RecStage2 = Convert.ToString(__mapping.ReturnToPokerOption("RecStage2", _result.RecStage, "PokerTran"));
+                            _rtn.MinPlayer = _result.MinPlayer;
+                            _rtn.MaxPlayer = _result.MaxPlayer;
+                            _rtn.PrivacyJoin = Convert.ToString(__mapping.ReturnToPokerOption("PrivacyJoin", _result.PrivacyJoin, "PokerTran"));
+                            _rtn.PrivacyView = Convert.ToString(__mapping.ReturnToPokerOption("PrivacyView", _result.PrivacyView, "PokerTran"));
+                            _rtn.Remark = String.IsNullOrEmpty(_result.Remark) ? "" : _result.Remark;
+                            _rtn.CrtByCName = String.IsNullOrEmpty(_result.CrtByCName) ? "" : _result.CrtByCName;
+                            _rtn.CrtTimestamp = _result.CrtTimestamp;
+                            _rtn.UpdByCName = String.IsNullOrEmpty(_result.UpdByCName) ? "" : _result.UpdByCName;
+                            _rtn.UpdDT = _result.UpdDT;
+                        }
+                        if (_resultLst.Count() > 0) {
+                            foreach (GetPokerTranAgentLstResult item in _resultLst) {
+                                _pokerTranAgentList.Add(new PokerTranAgentItem {
+                                    PokerTranAgentRID = item.RowID,
+                                    PokaiAppPlayerRID = item.PokaiAppPlayerRID,
+                                    PokaiAppRID = item.PokaiAppRID,
+                                    AgentCodeIn = item.AgentCodeIn,
+                                    AgentCodeDisplay = item.AgentCode_Display,
+                                    AgentCName = item.Agent_CName,
+                                    PokerNickName = item.PokerNickName,
+                                    CapitalAmt = item.CapitalAmt,
+                                    ChipAmt = item.ChipAmt,
+                                    PendingAmt = item.PendingAmount ?? 0,
+                                    TableChipAmt = item.TableChipAmt,
+                                    WinLossAmt = item.WinLossAmt,
+                                    StartDT = item.StartDT,
+                                    EndDT = item.EndDT ?? DateTime.MaxValue,
+                                    RecStage = Convert.ToString(__mapping.ReturnToPokerOption("RecStage", item.RecStage, "PokerTranAgent")),
+                                    UpdByCName = item.UpdByCName,
+                                    UpdDT = item.UpdDT,
+                                    CompCommRate = item.CompCommRate,
+                                    AgentCommRate = item.AgentCommRate,
+                                    IsOwner = Convert.ToChar(__mapping.ReturnToPokerOption("IsOwner", item.IsOwner.ToString(), "PokerTranAgent")),
+                                    CrtTimestamp = item.CrtTimestamp,
+                                    CrtByCName = item.CrtByCName
+                                });
+                            }
+                        }
+                        if (_resultLst2.Count() > 0) {
+                            foreach (GetPokerInsuranceRatioResult item in _resultLst2) {
+                                _pokerInsuranceRatioList.Add(new PokerInsuranceRatioItem {
+                                    PokerInsTranRID = item.PokerInsTranRID,
+                                    AgentCodeIn = item.AgentCodeIn,
+                                    AgentCode_Display = item.AgentCode_Display,
+                                    Agent_CName = item.Agent_CName,
+                                    Agent_NickName = item.Agent_NickName,
+                                    PokerNickName = item.PokerNickName,
+                                    Ratio = item.Ratio
+                                });
+                            }
+                        }
+                        if (_resultLst1.Count() > 0) {
+                            foreach (GetPokerInsuranceTranResult item in _resultLst1) {
+                                _pokerInsuranceTranList.Add(new PokerInsuranceTranItem {
+                                    RowID = item.RowID,
+                                    SeqNo = item.SeqNo,
+                                    CapitalChipAmt = item.CapitalChipAmt,
+                                    PendingChipAmt = item.PendingAmt ?? 0,
+                                    BalChipAmt = item.BalChipAmt,
+                                    WinLossAmt = item.WinLossAmt,
+                                    StartDateTime = item.StartDT,
+                                    EndDateTime = item.EndDT == null ? DateTime.MaxValue : item.EndDT,
+                                    RecStatus = item.RecStatus,
+                                    UpdByCName = item.UpdByCName,
+                                    UpdDT = item.UpdDT,
+                                    InsuranceTranRatioList = _pokerInsuranceRatioList.Where(x => x.PokerInsTranRID == item.RowID).ToList()
+                                });
+                            }
+                        }
+                        _rtn.PlayList = _pokerTranAgentList.Count() > 0 ? _pokerTranAgentList : null;
+                        _rtn.InsuranceTranList = _pokerInsuranceTranList.Count() > 0 ? _pokerInsuranceTranList : null;
+                        _rtn.wCode = _errCode ?? 0;
+                        _rtn.wSuccess = _errCode == 0 ? true : false;
+                        _rtn.wMessage = _errCode == 0 ? "" : _msg;
+                    }
+                } catch (Exception _ex) {
+                    _rtn.wCode = 999;
+                    _rtn.wSuccess = false;
+                    _rtn.wMessage = _ex.Message;
+                }
+            }
+
+            Logging("get_poker_tran_dtl", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rtn), _errCode == 0 ? 200 : 400, 0);
+            return _rtn;
+        }
+
+        //1.7 get_comp
+        public GetCompRp GetComp() {
+            GetCompRp _rp = new GetCompRp();
+            List<CompItem> _compList = new List<CompItem>();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            _rp.code = "0";
+            _rp.msg = string.Empty;
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__csMary)) {
+                    _dc.CommandTimeout = 45;
+                    List<POKER_GetCompResult> _lst = new List<POKER_GetCompResult>();
+                    _lst = _dc.POKER_GetComp().ToList();
+                    _rp.code = _errCode.ToString();
+                    _rp.msg = _errMsg;
+                    if (_lst.Any() && _errCode == 0) {
+                        foreach (POKER_GetCompResult item in _lst) {
+                            _compList.Add(new CompItem {
+                                CageCodeIn = item.CageCodeIn,
+                                CageCName = item.CageCName,
+                                CageEName = item.CageEName,
+                                TableRowID = item.TableRowID,
+                                TableCName = item.TableCName,
+                                TableEName = item.TableEName,
+                                LocationCName = item.LocationCName,
+                                LocationEName = item.LocationEName
+                            });
+                        }
+                        _rp.CompList = _compList;
+                    }
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+
+            Logging("get_comp", _now, string.Empty, JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+
+        //1.8 set_process_poker_tran
+        public ResponseBaseModel SetProcessPokerTran(SetProcessPokerTranPokerRt pRt) {
+            ResponseBaseModel _rp = new ResponseBaseModel();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    XElement pXMLPoker = null;
+                    XElement pXMLPlayer = null;
+                    SetProcessPokerTranPokerItem __pokerTran = new SetProcessPokerTranPokerItem();
+                    List<SetProcessPokerTranPokerItem> __pokerTranList = new List<SetProcessPokerTranPokerItem>();
+                    if (pRt != null) {
+                        __pokerTran.PokaiAppRID = pRt.PokaiAppRID;
+                        __pokerTran.CompetitionRID = pRt.CompetitionRID;
+                        __pokerTran.CageCodeIn = pRt.CageCodeIn;
+                        __pokerTran.TableRID = pRt.TableRID;
+                        __pokerTran.CurrCode = pRt.CurrCode;
+                        __pokerTran.PokerDate = pRt.PokerDate;
+                        __pokerTran.StartDT = pRt.StartDT;
+                        __pokerTran.EndDT = pRt.EndDT;
+                        __pokerTran.MinCapital = pRt.MinCapital;
+                        __pokerTran.EntryFee = pRt.EntryFee;
+                        __pokerTran.SmallBlind = pRt.SmallBlind;
+                        __pokerTran.BigBlind = pRt.BigBlind;
+                        __pokerTran.MinPlayer = pRt.MinPlayer;
+                        __pokerTran.MaxPlayer = pRt.MaxPlayer;
+                        __pokerTran.RecStage = "OPEN";//Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", "RecStage2", pRt.RecStage, pRt.RecStage2, "PokerTran"));
+                        __pokerTran.GameType = Convert.ToString(__mapping.ReturnToSunerpOption("GameType", pRt.GameType, "PokerTran"));
+                        __pokerTran.PrivacyJoin = Convert.ToString(__mapping.ReturnToSunerpOption("PrivacyJoin", pRt.PrivacyJoin, "PokerTran"));
+                        __pokerTran.PrivacyView = Convert.ToString(__mapping.ReturnToSunerpOption("PrivacyView", pRt.PrivacyView, "PokerTran"));
+                        __pokerTran.CrtTimestamp = pRt.CrtTimestamp;
+                        __pokerTran.UpdDT = pRt.UpdDT;
+
+                        __pokerTranList.Add(__pokerTran);
+                        string _pXMLPokerStr = Transform.ToXML<SetProcessPokerTranPokerItem>(__pokerTranList).InnerXml;
+                        pXMLPoker = XElement.Parse(_pXMLPokerStr);
+                    }
+                    if (pRt.PokerTranPlayer != null) {
+                        string _pXMLPlayerStr = Transform.ToXML<SetProcessPokerTranPlayerItem>(pRt.PokerTranPlayer).InnerXml;
+                        pXMLPlayer = XElement.Parse(_pXMLPlayerStr);
+                    }
+                    List<SetProcessPokerTranResult> _lst = new List<SetProcessPokerTranResult>();
+                    _lst = _dc.SetProcessPokerTran(pXMLPoker, pXMLPlayer, 0, 0, null, ref _errCode, ref _errMsg).ToList();
+                    _rp.code = _errCode.ToString();
+                    _rp.msg = _errMsg;
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+
+            Logging("set_process_poker_tran", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+        public ResponseBaseModel SetPokerTran(SetProcessPokerTranPokerRt pRt) {
+            ResponseBaseModel _rp = new ResponseBaseModel();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    XElement pXMLPoker = null;
+                    SetProcessPokerTranPokerItem __pokerTran = new SetProcessPokerTranPokerItem();
+                    List<SetProcessPokerTranPokerItem> __pokerTranList = new List<SetProcessPokerTranPokerItem>();
+                    if (pRt != null) {
+                        __pokerTran.PokaiAppRID = pRt.PokaiAppRID;
+                        __pokerTran.CompetitionRID = pRt.CompetitionRID;
+                        __pokerTran.CageCodeIn = pRt.CageCodeIn;
+                        __pokerTran.TableRID = pRt.TableRID;
+                        __pokerTran.CurrCode = pRt.CurrCode;
+                        __pokerTran.PokerDate = pRt.PokerDate;
+                        __pokerTran.StartDT = pRt.StartDT;
+                        __pokerTran.EndDT = pRt.EndDT;
+                        __pokerTran.MinCapital = pRt.MinCapital;
+                        __pokerTran.EntryFee = pRt.EntryFee;
+                        __pokerTran.SmallBlind = pRt.SmallBlind;
+                        __pokerTran.BigBlind = pRt.BigBlind;
+                        __pokerTran.MinPlayer = pRt.MinPlayer;
+                        __pokerTran.MaxPlayer = pRt.MaxPlayer;
+                        __pokerTran.RecStage = Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", "RecStage2", pRt.RecStage, pRt.RecStage2, "PokerTran"));
+                        __pokerTran.GameType = Convert.ToString(__mapping.ReturnToSunerpOption("GameType", pRt.GameType, "PokerTran"));
+                        __pokerTran.PrivacyJoin = Convert.ToString(__mapping.ReturnToSunerpOption("PrivacyJoin", pRt.PrivacyJoin, "PokerTran"));
+                        __pokerTran.PrivacyView = Convert.ToString(__mapping.ReturnToSunerpOption("PrivacyView", pRt.PrivacyView, "PokerTran"));
+                        __pokerTran.CrtTimestamp = pRt.CrtTimestamp;
+                        __pokerTran.UpdDT = pRt.UpdDT;
+
+                        __pokerTranList.Add(__pokerTran);
+                        string _pXMLPokerStr = Transform.ToXML<SetProcessPokerTranPokerItem>(__pokerTranList).InnerXml;
+                        pXMLPoker = XElement.Parse(_pXMLPokerStr);
+                    }
+                    List<SetProcessPokerTranResult> _lst = new List<SetProcessPokerTranResult>();
+                    _lst = _dc.SetProcessPokerTran(pXMLPoker, null, 0, 0, null, ref _errCode, ref _errMsg).ToList();
+                    _rp.code = _errCode.ToString();
+                    _rp.msg = _errMsg;
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+
+            Logging("set_poker_tran", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+        public GenInsuranceRationRp GenInsuranceRatio(GenInsuranceRationRt pRt) {
+            GenInsuranceRationRp _rp = new GenInsuranceRationRp();
+            List<InsuranceRatioItem> _insuranceRatioList = new List<InsuranceRatioItem>();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            _rp.code = "0";
+            _rp.msg = string.Empty;
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    List<GenPokerInsuranceRatioResult> _lst = new List<GenPokerInsuranceRatioResult>();
+                    _lst = _dc.GenPokerInsuranceRatio(0, pRt.PokaiAppRID).ToList();
+                    _rp.code = _errCode.ToString();
+                    _rp.msg = _errMsg;
+                    if (_lst.Any() && _errCode == 0) {
+                        foreach (GenPokerInsuranceRatioResult item in _lst) {
+                            _insuranceRatioList.Add(new InsuranceRatioItem {
+                                AgentCodeIn = item.AgentCodeIn,
+                                AgentCode_Display = item.AgentCode_Display,
+                                Agent_CName = item.AgentCName,
+                                Agent_NickName = item.AgentNickName,
+                                PokerNickName = item.AgentPokerNickName,
+                                Ratio = item.Ratio
+                            });
+                        }
+                        _rp.InsuranceRatioList = _insuranceRatioList;
+                    }
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+
+            Logging("gen_insurance_ratio", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+        //2.9 set_poker_insurance_settlement
+        //2.2 set_poker_tran_agent_leave
+        //2.1 set_poker_tran_settlement
+        public ResponseBaseModel SetPokerSettlement(SetPokerSettlementRt pRt) {
+            ResponseBaseModel _rp = new ResponseBaseModel();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    GetUserInfoByActionCodeRt _actionCodeRt = new GetUserInfoByActionCodeRt();
+                    GetUserInfoByActionCodeRp _actionRp = new GetUserInfoByActionCodeRp();
+                    _actionCodeRt.pActionCode = pRt.ActionCode;
+                    _actionRp = GetUserInfoByActionCode(_actionCodeRt);
+
+                    if (_actionRp.UserRID != 0) {
+                        pRt.UpdBy = _actionRp.UserRID;
+                        //  XElement pXMLPokerInsTranList = null;
+                        XElement pXMLPokerInsRatioList = null;
+                        string _pXMLPokerInsRatioListStr = Transform.ToXML<poker_ins_ratio_list>(pRt.PokerInsRatioList).InnerXml;
+                        pXMLPokerInsRatioList = XElement.Parse(_pXMLPokerInsRatioListStr);
+
+                        XElement pXMLPokerAgentList = null;
+                        string _pXMLPokerAgentListStr = "";
+                        if (pRt.AgentList != null) {
+                            foreach (agent_list agentData in pRt.AgentList) {
+                                agentData.RecStage = Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", agentData.RecStage, "PokerTranAgent"));
+                            }
+
+                            _pXMLPokerAgentListStr = Transform.ToXML<agent_list>(pRt.AgentList).InnerXml;
+                            pXMLPokerAgentList = XElement.Parse(_pXMLPokerAgentListStr);
+                        }
+
+
+                        List<SetProcessPokerSettlementResult> _lst = new List<SetProcessPokerSettlementResult>();
+                        _lst = _dc.SetProcessPokerSettlement(0, pRt.PokaiAppRID, pRt.PokerInsTranRID, pRt.BalChipAmt, pXMLPokerAgentList, pXMLPokerInsRatioList, pRt.ActionType, 10, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
+                        _rp.code = _errCode.ToString();
+                        _rp.msg = _errMsg;
+                    }
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+
+            Logging("set_poker_tran_settlement", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+        public ResponseBaseModel SetPokerInsRatio(SetPokerInsRatioRt pRt) {
+            ResponseBaseModel _rp = new ResponseBaseModel();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    XElement pXMLPokerInsRatioList = null;
+                    string _pXMLPokerInsRatioListStr = Transform.ToXML<poker_ins_ratio_list>(pRt.PokerInsRatioList).InnerXml;
+                    pXMLPokerInsRatioList = XElement.Parse(_pXMLPokerInsRatioListStr);
+
+
+                    List<SetPokerInsRatioResult> _lst = new List<SetPokerInsRatioResult>();
+                    _lst = _dc.SetPokerInsRatio(pRt.PokerInsTranRID, pXMLPokerInsRatioList, 10, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
+                    _rp.code = _errCode.ToString();
+                    _rp.msg = _errMsg;
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+
+            Logging("set_poker_ins_ratio", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+
+        public ResponseBaseModel SetPokerTranAgentLeave(SetPokerSettlementRt pRt) {
+            ResponseBaseModel _rp = new ResponseBaseModel();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+
+                    XElement pXMLPokerAgentList = null;
+                    string _pXMLPokerAgentListStr = Transform.ToXML<agent_list>(pRt.AgentList).InnerXml;
+                    pXMLPokerAgentList = XElement.Parse(_pXMLPokerAgentListStr);
+
+
+                    XElement pXMLPokerInsRatioList = null;
+                    //List<SetPokerAgentLeaveResult> _lst = new List<SetPokerAgentLeaveResult>();
+                    //_lst = _dc.SetPokerAgentLeave(0, pRt.PokaiAppRID, pXMLPokerAgentList, 10, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
+
+
+                    List<SetProcessPokerSettlementResult> _lst = new List<SetProcessPokerSettlementResult>();
+                    _lst = _dc.SetProcessPokerSettlement(0, pRt.PokaiAppRID, pRt.PokerInsTranRID, pRt.BalChipAmt, pXMLPokerAgentList, pXMLPokerInsRatioList, pRt.ActionType, 10, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
+
+                    _rp.code = _errCode.ToString();
+                    _rp.msg = _errMsg;
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+
+            Logging("SetPokerTranAgentLeave", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+        //2.4 get_poker_ins_tran_dtl
+        public GetPokerInsTranDtlRp GetPokerInsTranDtl(GetPokerInsTranDtlRt pRt) {
+            GetPokerInsTranDtlRp _rp = new GetPokerInsTranDtlRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            _rp.code = "0";
+            _rp.msg = string.Empty;
+
+            if (pRt.PokerInsTranRID == null) {
+                _rp.code = "100";
+                _rp.msg = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+                        GetPokerInsuranceTranDtlResult _result = new GetPokerInsuranceTranDtlResult();
+                        _result = _dc.GetPokerInsuranceTranDtl(pRt.PokerInsTranRID, 0, "A").ToList().FirstOrDefault();
+                        List<InsuranceRatioItem> _insRatioLst = new List<InsuranceRatioItem>();
+                        List<GetPokerInsuranceRatioResult> _lst = new List<GetPokerInsuranceRatioResult>();
+                        _lst = _dc.GetPokerInsuranceRatio("", 0, pRt.PokerInsTranRID, "A").ToList();
+
+                        _rp.code = _errCode.ToString();
+                        _rp.msg = _errMsg;
+
+                        if (_result != null) {
+                            _rp = _result.CastWithPropertyNames<GetPokerInsTranDtlRp>();
+                            _rp.PokerInsTranDtlRID = _result.RowID;
+                        }
+                        foreach (GetPokerInsuranceRatioResult item in _lst) {
+                            _insRatioLst.Add(new InsuranceRatioItem {
+                                AgentCodeIn = item.AgentCodeIn,
+                                AgentCode_Display = item.AgentCode_Display,
+                                Agent_CName = item.Agent_CName,
+                                Agent_NickName = item.Agent_NickName,
+                                PokerNickName = item.PokerNickName,
+                                Ratio = item.Ratio,
+                            });
+                        }
+                        _rp.InsuranceRatioList = _insRatioLst;
+                    }
+                } catch (Exception _ex) {
+                    _rp.code = "999";
+                    _rp.msg = _ex.Message;
+                }
+
+            }
+
+            Logging("get_poker_ins_tran_dtl", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+        //2.5 get_poker_ins_tran_edit
+        public GetPokerInsTranEditRp GetPokerInsTranEdit(GetPokerInsTranEditRt pRt) {
+            GetPokerInsTranEditRp _rp = new GetPokerInsTranEditRp();
+            _rp.code = "0";
+            _rp.msg = string.Empty;
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    GetPokerInsuranceTran_ByInsTranRIDResult _result = new GetPokerInsuranceTran_ByInsTranRIDResult();
+                    _result = _dc.GetPokerInsuranceTran_ByInsTranRID(pRt.PokaiAppRID, pRt.PokerInsTranRID).ToList().FirstOrDefault();
+                    List<InsuranceRatioItem> _insRatioLst = new List<InsuranceRatioItem>();
+                    //List<GenPokerInsuranceRatioResult> _lst = new List<GenPokerInsuranceRatioResult>();
+                    //_lst = _dc.GenPokerInsuranceRatio(0, pRt.PokaiAppRID).ToList();
+                    List<GetPokerInsuranceRatioResult> _lst = new List<GetPokerInsuranceRatioResult>();
+                    _lst = _dc.GetPokerInsuranceRatio("", 0, pRt.PokerInsTranRID, "A").ToList();
+                    if (_result != null) {
+                        _rp.RowID = _result.RowID;
+                        _rp.SeqNo = _result.SeqNo;
+                        _rp.CapitalChipAmt = _result.CapitalChipAmt;
+                        _rp.SysBalChipAmt = _result.SysBalChipAmt;
+                        _rp.BalChipAmt = _result.BalChipAmt;
+                        _rp.WinLossAmt = _result.WinLossAmt;
+                        _rp.StartDT = _result.StartDT == null ? DateTime.MinValue : _result.StartDT;
+                        _rp.EndDT = _result.EndDT == null ? DateTime.MaxValue : _result.EndDT;
+                        _rp.RecStatus = _result.RecStatus;
+                        _rp.UpdByCName = _result.UpdByCName;
+                        _rp.UpdDT = _result.UpdDT;
+                        foreach (GetPokerInsuranceRatioResult item in _lst) {
+                            _insRatioLst.Add(new InsuranceRatioItem {
+                                AgentCodeIn = item.AgentCodeIn,
+                                AgentCode_Display = item.AgentCode_Display,
+                                Agent_CName = item.Agent_CName,
+                                Agent_NickName = item.Agent_NickName,
+                                PokerNickName = item.PokerNickName,
+                                Ratio = item.Ratio,
+                            });
+                        }
+                        _rp.InsuranceRatioList = _insRatioLst;
+                    }
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+
+            Logging("get_poker_ins_tran_edit", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+        //2.6 get_poker_end
+        public GetPokerEndRp GetPokerEnd(GetPokerEndRt pRt) {
+            GetPokerEndRp _rp = new GetPokerEndRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    GetPokerInsuranceTran_ByInsTranRIDResult _result = new GetPokerInsuranceTran_ByInsTranRIDResult();
+                    _result = _dc.GetPokerInsuranceTran_ByInsTranRID(pRt.PokaiAppRID, pRt.PokerInsTranRID).ToList().FirstOrDefault();
+                    List<InsuranceRatioItem> _insRatioLst = new List<InsuranceRatioItem>();
+                    List<GetPokerInsuranceRatioResult> _lst = new List<GetPokerInsuranceRatioResult>();
+                    _lst = _dc.GetPokerInsuranceRatio("", 0, pRt.PokerInsTranRID, "A").ToList();
+                    List<PokerTranAgentItem> _pokerTranAgentList = new List<PokerTranAgentItem>();
+                    List<GetPokerTranAgentLstResult> _resultLst = _dc.GetPokerTranAgentLst(pRt.PokaiAppRID, 0).Where(s => s.RecStage == "ACTIVE").ToList();
+                    if (_result != null) {
+                        _rp.RowID = _result.RowID;
+                        _rp.SeqNo = _result.SeqNo;
+                        _rp.CapitalChipAmt = _result.CapitalChipAmt;
+                        _rp.SysBalChipAmt = _result.SysBalChipAmt;
+                        _rp.BalChipAmt = _result.BalChipAmt;
+                        _rp.WinLossAmt = _result.WinLossAmt;
+                        _rp.StartDT = _result.StartDT == null ? DateTime.MinValue : _result.StartDT;
+                        _rp.EndDT = _result.EndDT == null ? DateTime.MaxValue : _result.EndDT;
+                        _rp.RecStatus = _result.RecStatus;
+                        _rp.UpdByCName = _result.UpdByCName;
+                        _rp.UpdDT = _result.UpdDT;
+                        foreach (GetPokerInsuranceRatioResult item in _lst) {
+                            _insRatioLst.Add(new InsuranceRatioItem {
+                                AgentCodeIn = item.AgentCodeIn,
+                                AgentCode_Display = item.AgentCode_Display,
+                                Agent_CName = item.Agent_CName,
+                                Agent_NickName = item.Agent_NickName,
+                                PokerNickName = item.PokerNickName,
+                                Ratio = item.Ratio,
+                            });
+                        }
+                        _rp.InsuranceRatioList = _insRatioLst;
+
+                        if (_resultLst.Count() > 0) {
+                            foreach (GetPokerTranAgentLstResult item in _resultLst) {
+                                _pokerTranAgentList.Add(new PokerTranAgentItem {
+                                    PokerTranAgentRID = item.RowID,
+                                    PokaiAppPlayerRID = item.PokaiAppPlayerRID,
+                                    PokaiAppRID = item.PokaiAppRID,
+                                    AgentCodeIn = item.AgentCodeIn,
+                                    AgentCodeDisplay = item.AgentCode_Display,
+                                    AgentCName = item.Agent_CName,
+                                    PokerNickName = item.PokerNickName,
+                                    CapitalAmt = item.CapitalAmt,
+                                    ChipAmt = item.ChipAmt,
+                                    PendingAmt = item.PendingAmount ?? 0,
+                                    TableChipAmt = item.TableChipAmt,
+                                    WinLossAmt = item.WinLossAmt,
+                                    StartDT = item.StartDT ?? DateTime.MinValue,
+                                    EndDT = item.EndDT ?? DateTime.MaxValue,
+                                    RecStage = Convert.ToString(__mapping.ReturnToPokerOption("RecStage", item.RecStage, "PokerTranAgent")),
+                                    UpdByCName = item.UpdByCName,
+                                    UpdDT = item.UpdDT,
+                                    CompCommRate = item.CompCommRate,
+                                    AgentCommRate = item.AgentCommRate,
+                                    IsOwner = Convert.ToChar(__mapping.ReturnToPokerOption("IsOwner", item.IsOwner.ToString(), "PokerTranAgent")),
+                                    CrtTimestamp = item.CrtTimestamp,
+                                    CrtByCName = item.CrtByCName
+                                });
+                            }
+                        }
+                        _rp.PokerTranAgentLst = _pokerTranAgentList;
+                    }
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+
+            Logging("get_poker_end", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+        //2.7 set_poker_ins_tran_dtl
+        public ResponseBaseModel SetPokerInsTranDtl(SetPokerInsTranDtlRt pRt) {
+            ResponseBaseModel _rp = new ResponseBaseModel();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            _rp.code = "0";
+            _rp.msg = string.Empty;
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    SetPokerInsuranceTranDtlResult _result = new SetPokerInsuranceTranDtlResult();
+                    GetUserInfoByActionCodeRt _actionCodeRt = new GetUserInfoByActionCodeRt();
+                    GetUserInfoByActionCodeRp _actionRp = new GetUserInfoByActionCodeRp();
+                    _actionCodeRt.pActionCode = pRt.ActionCode;
+                    _actionRp = GetUserInfoByActionCode(_actionCodeRt);
+
+                    List<GetPokerInsuranceTranDtlResult> _setDataLst = new List<GetPokerInsuranceTranDtlResult>();
+                    GetPokerInsuranceTranDtlResult _setData = new GetPokerInsuranceTranDtlResult();
+                    if (_actionRp.UserRID != 0) {
+                        _setData = pRt.CastWithPropertyNames<GetPokerInsuranceTranDtlResult>();
+                        _setData.UpdBy = _actionRp.UserRID;
+                        _setData.CardDetail = "";
+
+                        _setData.RowID = pRt.PokerInsTranDtlRID ?? 0;
+                        if (pRt.PokerInsTranDtlRID != 0 && pRt.PokerInsTranDtlRID != null) {
+                            _setData.RecordState = "U";
+                        } else {
+                            _setData.RecordState = "I";
+                            _setData.CrtBy = _actionRp.UserRID;
+                            _setData.RecStatus = 'A';
+                            _setData.RecStage = "PENDING";
+                        }
+
+                        if (pRt.IsCompensate == "Y") {
+                            _setData.RecStage = "COMPENSATE";
+                            _setData.Amount = _setData.InsuranceAmt * _setData.InsuranceRate * -1;
+                            _setData.RecStatus = 'T';
+                        } else if (pRt.IsCompensate == "N") {
+                            _setData.Amount = _setData.InsuranceAmt;
+                            _setData.RecStage = "INSURANCE";
+                            _setData.RecStatus = 'T';
+                        }
+                        _setDataLst.Add(_setData);
+
+                        XElement pXMLPokerInsuranceTranDtlList = null;
+                        string _pXMLPokerInsuranceTranDtlStr = Transform.ToXML<GetPokerInsuranceTranDtlResult>(_setDataLst).InnerXml;
+                        pXMLPokerInsuranceTranDtlList = XElement.Parse(_pXMLPokerInsuranceTranDtlStr);
+
+                        _result = _dc.SetPokerInsuranceTranDtl(pXMLPokerInsuranceTranDtlList, 10, 0, "", ref _errCode, ref _errMsg).ToList().FirstOrDefault();
+                        _rp.code = _errCode.ToString();
+                        _rp.msg = _errMsg;
+                    } else {
+                        _rp.code = "200";
+                        _rp.msg = "User action code fail";
+                    }
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+
+            Logging("set_poker_ins_tran_dtl", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+        //2.8 set_poker_add_capital_request
+        public ResponseBaseModel SetPokerAddCapitalRequest(SetPokerAddCapitalRequestRt pRt) {
+            ResponseBaseModel _rp = new ResponseBaseModel();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            _rp.code = "0";
+            _rp.msg = string.Empty;
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    SetProcessPokerAddCapitalRequestResult _result = new SetProcessPokerAddCapitalRequestResult();
+                    GetUserInfoByActionCodeRt _actionCodeRt = new GetUserInfoByActionCodeRt();
+                    GetUserInfoByActionCodeRp _actionRp = new GetUserInfoByActionCodeRp();
+                    _actionCodeRt.pActionCode = pRt.ActionCode;
+                    _actionRp = GetUserInfoByActionCode(_actionCodeRt);
+
+                    List<SetPokerAddCapitalRequestRt> _setDataLst = new List<SetPokerAddCapitalRequestRt>();
+                    pRt.AgentCommRate = 0;
+                    pRt.CompCommRate = 0;
+                    string _dencryptIVR = "";
+
+                    if (_actionRp.UserRID != 0 || ((pRt.RecStage == "I" || pRt.RecStage == "A" || pRt.RecStage == "R") && pRt.CapitalAmt == 0)) {
+                        if (pRt.Encryped == true && !string.IsNullOrEmpty(pRt.IVRPWD)) {
+                            RSACryptoServiceProvider _rsa = new RSACryptoServiceProvider();
+                            _rsa.FromXmlString(__privateKeyXML);
+                            _dencryptIVR = Encoding.UTF8.GetString(_rsa.Decrypt(Convert.FromBase64String(pRt.IVRPWD), false));
+                        } else {
+                            _dencryptIVR = pRt.IVRPWD;
+                        }
+
+                        Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                        _symCrpt.Salt = Share.Resources.DbLang.wSalt;
+
+                        if (string.IsNullOrEmpty(_dencryptIVR)) {
+                            pRt.IVRPWD = "";
+                        } else {
+                            pRt.IVRPWD = _symCrpt.Encrypt(_dencryptIVR);
+                        }
+
+                        if (_actionRp.UserRID != 0)
+                            pRt.UpdBy = _actionRp.UserRID;
+                        else
+                            pRt.UpdBy = 0;
+
+
+
+                        pRt.UUID = "";
+                        pRt.RecStage = Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", pRt.RecStage, "PokerTranAgent"));
+
+                        _setDataLst.Add(pRt);
+                        XElement pXMLPokerAddCapitalRequestList = null;
+                        string _pXMLPokerAddCapitalRequestStr = Transform.ToXML<SetPokerAddCapitalRequestRt>(_setDataLst).InnerXml;
+                        pXMLPokerAddCapitalRequestList = XElement.Parse(_pXMLPokerAddCapitalRequestStr);
+
+                        _result = _dc.SetProcessPokerAddCapitalRequest(pXMLPokerAddCapitalRequestList, 10, 0, "", ref _errCode, ref _errMsg).ToList().FirstOrDefault();
+                        _rp.code = _errCode.ToString();
+                        _rp.msg = _errMsg;
+
+                        /*
+                        if (_rp.code == "0" && pRt.RecStage == "ACTIVE") {
+                            //XElement pXMLPokerInsTranList = null;
+                            XElement pXMLPokerInsRatioList = null;
+                            //string _pXMLPokerInsRatioListStr = Transform.ToXML<poker_ins_ratio_list>(pRt.PokerInsRatioList).InnerXml;
+                            //pXMLPokerInsRatioList = XElement.Parse(_pXMLPokerInsRatioListStr);
+
+                            XElement pXMLPokerAgentList = null;
+
+                            List<SetProcessPokerSettlementResult> _lst = new List<SetProcessPokerSettlementResult>();
+                            _lst = _dc.SetProcessPokerSettlement(0, pRt.PokaiAppRID, 0, pRt.InsBalanceChipAmt, pXMLPokerAgentList, pXMLPokerInsRatioList, 'S', 10, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
+                            _rp.code = _errCode.ToString();
+                            _rp.msg = _errMsg;
+                        }*/
+
+                    } else {
+                        _rp.code = "200";
+                        _rp.msg = "User action code fail";
+                    }
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+
+            Logging("set_poker_add_capital_request", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+        public List<GetPokerPlayerSummaryRp> GetPokerPlayerSummary(GetPokerPlayerSummaryRt pRt) {
+            List<GetPokerPlayerSummaryRp> _rtn = new List<GetPokerPlayerSummaryRp>();
+            DateTime _now = DateTime.UtcNow;
+            string _errMsg = string.Empty;
+            int _errCode = 0;
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    List<POKER_GetPlayerSummaryResult> _lst = new List<POKER_GetPlayerSummaryResult>();
+                    POKER_GetPlayerSummaryResult _data = new POKER_GetPlayerSummaryResult();
+                    _lst = _dc.POKER_GetPlayerSummary(pRt.AgentCodeIn, pRt.FromDT).ToList();
+
+                    //_rp = _lst.CastWithPropertyNames<List<AgentLoginRp>>();
+                    _rtn = _lst.Select(s => s.CastWithPropertyNames<GetPokerPlayerSummaryRp>()).ToList();
+                }
+            } catch (Exception _ex) {
+                _errCode = 1;
+            }
+
+            Logging("get_poker_player_summary", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rtn), _errCode == 0 ? 200 : 400, 0);
+            //InspectError(_errCode, _errMsg);
+            return _rtn;
+        }
+
+        public GetUserInfoByActionCodeRp GetUserInfoByActionCode(GetUserInfoByActionCodeRt pRt) {
+            GetUserInfoByActionCodeRp _rp = new GetUserInfoByActionCodeRp();
+            DateTime _now = DateTime.UtcNow;
+            _rp.code = "0";
+            _rp.msg = string.Empty;
+            int? _errCode = 0;
+            string _errMsg = "";
+            if (pRt == null || string.IsNullOrEmpty(pRt.pActionCode)) {
+                _rp.code = "100";
+                _rp.msg = "missing action code";
+            } else {
+                try {
+                    using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                        _symCrpt.Salt = Lang.wSalt;
+
+                        List<GetUserInfoByActionCodeResult> _lst = new List<GetUserInfoByActionCodeResult>();
+                        _lst = _dc.GetUserInfoByActionCode(_symCrpt.Encrypt(pRt.pActionCode), ref _errCode, ref _errMsg).ToList();
+                        if (_lst.Any()) {
+                            _rp = _lst.FirstOrDefault().CastWithPropertyNames<GetUserInfoByActionCodeRp>();
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = 999;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetUserInfoByActionCode", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+        private void Logging(string pApiName, DateTime pRequestTimeUTC, string pRequestBody, string pResponseBody, decimal pResponseStatus, long pUserRid) {
+            if (ConfigurationManager.AppSettings["ElasticSearchEndPoint"] != null) {
+                string _elasticEndpoint = ConfigurationManager.AppSettings["ElasticSearchEndPoint"].ToString();
+                string _indexName = "rollsmary-webapi-poker-" + Utils.Now.ToString("yyyyMMdd");
+                Share.WebAPI.Models.APICallLoggingModel _log = new Share.WebAPI.Models.APICallLoggingModel() {
+                    RequestTimeUTC = pRequestTimeUTC,
+                    ClientIP = HttpContext.Current != null ? HttpContext.Current.Request.UserHostAddress : "",
+                    App = "POKER",
+                    Direction = Share.WebAPI.Models.LoggingDirection.IN,
+                    ApiName = pApiName,
+                    ClientRequestTime = new DateTime(1990, 1, 1),
+                    ResponseTimeUTC = DateTime.UtcNow,
+                    RequestBody = pRequestBody,
+                    ResponseStatus = pResponseStatus,
+                    ResponseBody = pResponseBody,
+                    UserRID = pUserRid
+                };
+
+                Share.WebAPI.Helper.Utils.ElasticLoggingApiCall(_elasticEndpoint, _indexName, _log);
+            }
+        }
+
+    }
+}
