@@ -470,7 +470,6 @@
     <Compile Include="RequestModels\Booking\SetTravelAgencyInvoiceRt.cs" />
     <Compile Include="RequestModels\Booking\SetUnitPriceAndCostByRowIdRt.cs" />
     <Compile Include="RequestModels\Booking\SetUpdateFerryHelicopterTicketsCostRt.cs" />
-    <Compile Include="RequestModels\Booking\SetVisaCollectionRt.cs" />
     <Compile Include="RequestModels\Booking\GetCheckInPassengerLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingCheckInServiceLstRt.cs" />
     <Compile Include="RequestModels\Global\BaseListRt.cs" />

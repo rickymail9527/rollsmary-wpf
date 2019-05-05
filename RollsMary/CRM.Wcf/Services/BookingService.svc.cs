@@ -851,18 +851,6 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
-
-        public SetVisaCollectionRp SetVisaCollection(SetVisaCollectionRt pRt, ActionType pType) {
-            var _rp = new SetVisaCollectionRp();
-            var _msg = string.Empty;
-            int? _errCode = 0;
-
-            _rp.wLst = this.Invoke(_info => _info.SetVisaCollection(pRt, pType, ref _errCode, ref _msg, 0), ref _msg);
-            _rp.ErrCode = _errCode;
-            _rp.msg = _msg;
-
-            return _rp;
-        }
         #endregion
 
         #region 旅遊套票

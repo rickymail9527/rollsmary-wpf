@@ -35,7 +35,7 @@ namespace CRM.DataTests.StepDefinitions {
         [Given(@"load AccountRelationshipsAnalysis List")]
         public void GivenLoadAccountRelationshipsAnalysisList() {
             var _rt = new GetAccountRelationshipAnalysisLstRt() {
-                pAgentCodeIn = "1000010181",
+                pAgentCodeIn = "1000010180",
                 pAgentLevel = 0,
                 bPageSize = 20,
                 bPageNum = 1

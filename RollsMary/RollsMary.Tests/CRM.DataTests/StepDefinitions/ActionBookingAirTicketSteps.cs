@@ -401,6 +401,17 @@ namespace CRM.DataTests.StepDefinitions {
             int? _errorCode = 0;
             __info.ActionBookingAirTicket(__actionBookingAirTicketResultData, ActionType.INSERT, ref __bookingRid, ref _errorCode, ref _msg);
             Assert.IsTrue(AcsUtils.IsOutputMessageOK(_msg, _errorCode), "ActionBookingAirTicket error: " + _msg);
+
+            var _rtGetBookingAirTicket = new GetBookingAirTicketByBookingRidRt();
+            _rtGetBookingAirTicket.pBookingRid = __bookingRid ?? 0;
+            var _rtnListBookingAirTicket = __info.GetBookingAirTicketByBookingRid(_rtGetBookingAirTicket, ref _msg);
+            if (_rtnListBookingAirTicket.Count == 0) {
+                Assert.Fail("Booking AirTicket cannot be found");
+            } else {
+                __actionBookingAirTicketResultData.pBookingAirTicketResult.RowID = _rtnListBookingAirTicket[0].RowID;
+                __actionBookingAirTicketResultData.pBookingAirTicketResult.wBookingRid = _rtnListBookingAirTicket[0].wBookingRid;
+                __actionBookingAirTicketResultData.pBookingAirTicketResult.wOldBookingStatus = __actionBookingAirTicketResultData.pBookingAirTicketResult.wOldBookingStatus ?? __actionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus;
+            }
         }
 
         private List<GetAirTicketRouteLstResult> GetAirTicketRouteLst() {
@@ -425,6 +436,7 @@ namespace CRM.DataTests.StepDefinitions {
                 wIsReturn = 'N',
                 wStatus = 'A',
                 wIsWaiting = 'N',
+                wIsDestination = 'N',
                 wType = BookingType.AIRTICKET.ToString()
             };
             //RollsMary.Share.Utils.CopyClassProperties(item, ref _result);

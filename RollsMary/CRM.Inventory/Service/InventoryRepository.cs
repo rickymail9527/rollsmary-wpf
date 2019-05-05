@@ -689,17 +689,7 @@ namespace CRM.Inventory.Service {
             }
             return _rtn;
         }
-        public SetStockMovementDtlRp SetStockMovementDtl(SetStockMovementDtlRt SetStockMovementDtlRt) {
-            SetStockMovementDtlRp _rtn = new SetStockMovementDtlRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.SetStockMovementDtl(SetStockMovementDtlRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
+
         public SetStockMovementItemRp SetStockMovementItem(SetStockMovementItemRt SetStockMovementItemRt) {
             SetStockMovementItemRp _rtn = new SetStockMovementItemRp();
             using (var _client = CreateClient()) {

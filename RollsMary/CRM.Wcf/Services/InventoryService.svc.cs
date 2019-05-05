@@ -510,23 +510,7 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
-        public SetStockAdjustmentDtlRp SetStockAdjustmentDtl(SetStockAdjustmentDtlRt pRt) {
-            SetStockAdjustmentDtlRp _rp = new SetStockAdjustmentDtlRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                InventoryInfo _info = new InventoryInfo();
-                _rp.wLst = _info.SetStockAdjustmentDtl(pRt, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
+
         public SetStockAdjustmentItemRp SetStockAdjustmentItem(SetStockAdjustmentItemRt pRt) {
             SetStockAdjustmentItemRp _rp = new SetStockAdjustmentItemRp();
             string _msg = String.Empty;
@@ -873,24 +857,6 @@ namespace CRM.Wcf.Services {
             try {
                 InventoryInfo _info = new InventoryInfo();
                 _rp.wLst = _info.SetStockMovement(pRt, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-
-        public SetStockMovementDtlRp SetStockMovementDtl(SetStockMovementDtlRt pRt) {
-            SetStockMovementDtlRp _rp = new SetStockMovementDtlRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                InventoryInfo _info = new InventoryInfo();
-                _rp.wLst = _info.SetStockMovementDtl(pRt, ref _ErrCode, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.ErrCode = _ErrCode;

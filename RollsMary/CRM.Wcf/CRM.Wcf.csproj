@@ -262,7 +262,6 @@
     <Compile Include="ResponseModels\Booking\SetTravelAgencyInvoiceRp.cs" />
     <Compile Include="ResponseModels\Booking\SetUnitPriceAndCostByRowIdRp.cs" />
     <Compile Include="ResponseModels\Booking\SetUpdateFerryHelicopterTicketsCostRp.cs" />
-    <Compile Include="ResponseModels\Booking\SetVisaCollectionRp.cs" />
     <Compile Include="ResponseModels\Booking\GetCheckInPassengerLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingCheckInServiceByTravelPkgRidRp.cs" />
     <Compile Include="ResponseModels\Global\BaseListRp.cs" />

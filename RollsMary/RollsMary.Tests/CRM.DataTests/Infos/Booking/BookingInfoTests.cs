@@ -1219,6 +1219,7 @@ namespace CRM.Data.Infos.Booking.Tests {
 
                 _rt.pBookingResult.RowID = iBookingRID ?? 0;
                 _rt.pBookingLeadingResult.RowID = _rtnListBookingLeading[0].RowID;
+                _rt.pBookingLeadingResult.wOldBookingStatus = _rtnListBookingLeading[0].wBookingStatus;
 
                 _rtnList = __info.ActionBookingLeading(_rt, ActionType.UPDATE, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iBookingShowID);
                 if (iErrorCode != 0) {
@@ -1447,6 +1448,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 }
 
                 _rt.pBookingTourResult.RowID = _rtnListBookingTour[0].RowID;
+                _rt.pBookingTourResult.wOldBookingStatus = _rtnListBookingTour[0].wBookingStatus;
                 _rt.pBookingTourResult.wRemark = "After Unit Test update";
 
                 _rtnList = __info.ActionBookingTour(_rt, ActionType.UPDATE, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iBookingTourID);
@@ -1970,6 +1972,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 }
                 _rt.pBookingResult.RowID = iBookingRowID ?? 0;
                 _rt.pBookingCheckInServiceResult.RowID = _rtnListBookingCheckInServiceByBookingRid[0].RowID;
+                _rt.pBookingCheckInServiceResult.wOldBookingStatus = _rtnListBookingCheckInServiceByBookingRid[0].wBookingStatus;
 
                 _rtnList = __info.ActionCheckInService(_rt, ActionType.UPDATE, _rt.pBookingCheckInServiceResult.wBookingRid, ref iErrorCode, ref _rtnMsg, ref iBookingRowID, ref iTicketCollRid, ref iCheckinServiceRid);
                 if (iErrorCode != 0) {
@@ -2275,6 +2278,7 @@ namespace CRM.Data.Infos.Booking.Tests {
 
                 _rt.pBookingResult.RowID = iBookingRID ?? 0;
                 _rt.pBookingPickUpResult.RowID = _rtnListBookingPickup[0].RowID;
+                _rt.pBookingPickUpResult.wOldBookingStatus = _rtnListBookingPickup[0].wBookingStatus;
 
                 _rtnList = __info.ActionBookingPickUp(_rt, ActionType.UPDATE, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iBookingPickupID);
                 if (iErrorCode != 0) {
@@ -2497,6 +2501,8 @@ namespace CRM.Data.Infos.Booking.Tests {
 
                 _rt.pBookingResult.RowID = iBookingID ?? 0;
                 _rt.pBookingHeliResult.RowID = _rtnListBookingHeli[0].RowID;
+                _rt.pBookingHeliResult.wOldBookingStatus = _rtnListBookingHeli[0].wBookingStatus;
+                _rt.pBookingHeliResult.wBookingRid = iBookingID ?? 0;
 
                 _rtnList = __info.ActionBookingHeli(_rt, ActionType.UPDATE, ref iBookingID, ref iErrorCode, ref _rtnMsg);
                 if (iErrorCode != 0) {
@@ -3399,8 +3405,10 @@ namespace CRM.Data.Infos.Booking.Tests {
 
                 _rt.pBookingPrivatePlaneResult.RowID = _rtnListBookingPrivatePlane[0].RowID;
 
-                _rt.pBookingResult.RowID = iBookingRID ?? 0;
-                _rt.pBookingPrivatePlaneResult.RowID = iBookingPrivatePlaneRID ?? 0;
+                _rt.pBookingResult.RowID = _rtnListBookingPrivatePlane[0].wBookingRid;
+                _rt.pBookingPrivatePlaneResult.RowID = _rtnListBookingPrivatePlane[0].RowID;
+                _rt.pBookingPrivatePlaneResult.wBookingRid = _rtnListBookingPrivatePlane[0].wBookingRid;
+                _rt.pBookingPrivatePlaneResult.wOldBookingStatus = _rtnListBookingPrivatePlane[0].wBookingStatus;
 
                 _rtnList = __info.ActionBookingPrivatePlane(_rt, ActionType.UPDATE, iBookingID, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iBookingPrivatePlaneRID);
                 if (iErrorCode != 0) {
@@ -3661,6 +3669,7 @@ namespace CRM.Data.Infos.Booking.Tests {
 
                 _rt.pBookingResult.RowID = iBookingRID ?? 0;
                 _rt.pBookingVisaResult.RowId = _rtnListBookingVisa[0].RowId;
+                _rt.pBookingVisaResult.wOldBookingStatus = _rtnListBookingVisa[0].wBookingStatus;
 
 
                 var _rtGetVisaCollection = new GetVisaCollectionRt();
@@ -3881,51 +3890,6 @@ namespace CRM.Data.Infos.Booking.Tests {
                 Assert.Fail(msg);
             }
         }
-
-        [Test]
-        public void SetVisaCollectionTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetVisaCollection").ToList();
-            if (_tcl.Count == 0)
-                Assert.Fail("There is no corresponding record");
-            int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl) {
-                iTestCaseSeqNo++;
-                string sMessage = "";
-                DateTime dtStart = DateTime.Now;
-                List<SetVisaCollectionResult> _rtnList;
-                string _rtnMsg = "";
-                int? _errCode = -1;
-                Stopwatch _sw = Stopwatch.StartNew();
-
-                using (TransactionScope scope = new TransactionScope()) {
-                    var list = JsonConvert.DeserializeObject<SetVisaCollectionRt>(_t.wInputJson);
-
-                    _rtnList = __info.SetVisaCollection(list, ActionType.INSERT, ref _errCode, ref _rtnMsg, list?.pLst?.FirstOrDefault().wBookingRid);
-                }
-
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
-                    // Create a test result object to list  
-                    sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
-                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                         TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
-
-                    Assert.Fail(sMessage);
-                }
-                sMessage = "Test case is passed";
-                __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                           TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
-
-            }
-
-            // As Stored Procuedure SetVisaCollection used temp table, the following function is not work.
-            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(SetVisaCollectionResult)),
-            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "SetVisaCollection", "CRM"), new List<string>());
-
-            //if (_mismatchColList.Count() > 0)
-            //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-        }
         #endregion
 
         #region 旅遊套票
@@ -3977,7 +3941,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 _rt.pBookingResult.RowID = iBookingRID ?? 0;
                 _rt.pBookingTravelPkgResult.RowID = _rtnListBookingTravelPackage[0].RowID;
                 _rt.pBookingTravelPkgResult.wRemark = "After UnitTest update";
-                _rt.pBookingTravelPkgResult.wOldBookingStatus = _rt.pBookingTravelPkgResult.wOldBookingStatus == null ? _rt.pBookingTravelPkgResult.wBookingStatus : _rt.pBookingTravelPkgResult.wOldBookingStatus;
+                _rt.pBookingTravelPkgResult.wOldBookingStatus = _rtnListBookingTravelPackage[0].wBookingStatus;
 
                 _rtnList = __info.ActionBookingTravelPackage(_rt, ActionType.UPDATE, ref iBookingRID, ref iTravelPackageRowID, ref iErrorCode, ref _rtnMsg);
                 if (iErrorCode != 0) {
@@ -6764,17 +6728,19 @@ namespace CRM.Data.Infos.Booking.Tests {
                 string rtnMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
-                    Stopwatch _sw = Stopwatch.StartNew();
+                    var _sw = Stopwatch.StartNew();
                     List<GetPersonTravelDocListResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
+                        if (Func.IsUnitTestCase(_t.wType)) {
+
                             _rtnList = __info.GetPersonTravelDocList(JsonConvert.DeserializeObject<GetPersonTravelDocListRt>(_t.wInputJson), ref _rtnMsg);
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPersonTravelDocListResult), __testresultlist);
+                            TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPersonTravelDocListResult), __testresultlist);
 
-                        if (_testResultDtlModel.wTestResult == "Fail") {
-                            TestResult = "Fail";
-                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                            if (_testResultDtlModel.wTestResult == "Fail") {
+                                TestResult = "Fail";
+                                rtnMsg = _testResultDtlModel.wTestResultMessage;
+                            }
                         }
                     } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
