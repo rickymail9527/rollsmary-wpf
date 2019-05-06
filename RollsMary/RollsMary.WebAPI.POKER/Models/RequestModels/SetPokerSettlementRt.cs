@@ -89,7 +89,7 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         public Decimal Ratio { get; set; }
 
         [JsonProperty(PropertyName = "record_state")]
-        public string Recordstate { get; set; }
+        public string RecordState { get; set; }
     }
 
 }

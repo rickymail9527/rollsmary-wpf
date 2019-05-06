@@ -733,9 +733,11 @@ namespace RollsMary.WebAPI.POKER.Info {
                         pRt.UpdBy = _actionRp.UserRID;
                         //  XElement pXMLPokerInsTranList = null;
                         XElement pXMLPokerInsRatioList = null;
-                        string _pXMLPokerInsRatioListStr = Transform.ToXML<poker_ins_ratio_list>(pRt.PokerInsRatioList).InnerXml;
-                        pXMLPokerInsRatioList = XElement.Parse(_pXMLPokerInsRatioListStr);
-
+                        string _pXMLPokerInsRatioListStr = "";
+                        if( pRt.PokerInsRatioList != null) { 
+                            _pXMLPokerInsRatioListStr = Transform.ToXML<poker_ins_ratio_list>(pRt.PokerInsRatioList).InnerXml;
+                            pXMLPokerInsRatioList = XElement.Parse(_pXMLPokerInsRatioListStr);
+                        }
                         XElement pXMLPokerAgentList = null;
                         string _pXMLPokerAgentListStr = "";
                         if (pRt.AgentList != null) {
