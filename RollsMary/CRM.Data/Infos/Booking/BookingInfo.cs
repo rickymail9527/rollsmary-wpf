@@ -1785,31 +1785,6 @@ namespace CRM.Data.Infos.Booking {
 
             return _lst;
         }
-
-        public List<SetVisaCollectionResult> SetVisaCollection(SetVisaCollectionRt pRt, ActionType type, ref int? pErrCode, ref string pMsg, long? pBookingRid) {
-            XElement pXML = null;
-            if (pRt.pLst?.Count > 0)
-                pXML = XElement.Parse(Transform.ToXML(pRt.pLst).InnerXml);
-
-            int? _errCode = 0;
-            var _msg = string.Empty;
-
-            var _lst = this.CRM_Invoke(_dc => _dc.SetVisaCollection(
-                pXML,
-                Utils.ParseActionType(type),
-                pRt.bMainCompNo,
-                pRt.bNonceToken,
-                'N',
-                pBookingRid,
-                ref _errCode,
-                ref _msg), pRt, ref _msg);
-
-            pErrCode = _errCode;
-            pMsg = _msg;
-
-            return _lst;
-        }
-
         #endregion
 
         #region 旅遊套票
@@ -2750,6 +2725,7 @@ namespace CRM.Data.Infos.Booking {
             XElement pXMLBooking = this.CastToXML(pRt.pBookingResult, "DataSet", "SetBookingResult");
 
             long? _bookingRoomRid = pBookingRoomRid;
+            long? _hotelChangeRid = default(long?);
             int? _errCode = 0;
             var _msg = string.Empty;
 
@@ -2761,6 +2737,7 @@ namespace CRM.Data.Infos.Booking {
                 pRt.bNonceToken,
                 pRt.pIsUpdateChangeCheckIn,
                 ref _bookingRoomRid,
+                ref _hotelChangeRid,
                 ref _errCode,
                 ref _msg
             ), pRt, ref _msg);

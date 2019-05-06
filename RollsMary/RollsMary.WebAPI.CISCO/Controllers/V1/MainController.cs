@@ -60,7 +60,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                         wAgentCodeIn = "",
                         wTelExt_In = model.tel_ext ?? "",
                         wTelExt_Out = model.tel_ext ?? "",
-                        wTelNo = model.tel_no,
+                        wTelNo = model.tel_no ?? "",
                         wType = "CALLER_DISPLAY",
                         wStatus = "",
                         wHasIVR = 'N'
