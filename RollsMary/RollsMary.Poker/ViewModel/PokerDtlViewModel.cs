@@ -526,8 +526,8 @@ namespace RollsMary.Poker.ViewModel {
 
 
             ModelBase _param = new ModelBase() {
-                bActionType = ActionType.EDIT,
-                bFunctionCd = ViewModelCode.POPUPPOKERINSURANCEBETTING, bRowID = pPokerTranRid
+                bActionType = ActionType.INSERT,
+                bFunctionCd = ViewModelCode.POPUPPOKERINSURANCEBETTING, bRowID = pPokerInsTranRid
             };
 
 

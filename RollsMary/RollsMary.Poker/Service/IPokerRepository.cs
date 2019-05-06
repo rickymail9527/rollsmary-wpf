@@ -27,6 +27,7 @@ namespace RollsMary.Poker.Service {
         Task<SetPokerTranCentreApprovalRp> SetPokerTranCentreApproval(SetPokerTranCentreApprovalRt pRt);
         Task<GenPokerCommRateRp> GenPokerCommRate(GenPokerCommRateRt pRt);
         Task<SetPokerCommSetRp> SetPokerCommSet(SetPokerCommSetRt pRt);
+        Task<SetPokerInsuranceTranDtlRp> SetPokerInsuranceTranDtl(SetPokerInsuranceTranDtlRt pRt);
 
 
     }
