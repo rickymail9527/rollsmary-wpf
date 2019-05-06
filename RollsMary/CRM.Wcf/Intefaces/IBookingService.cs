@@ -397,11 +397,6 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetVisaCollection")]
         GetVisaCollectionRp GetVisaCollection(GetVisaCollectionRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetVisaCollection")]
-        SetVisaCollectionRp SetVisaCollection(SetVisaCollectionRt pRt, ActionType pType);
         #endregion
 
         #region 旅遊套票

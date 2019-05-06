@@ -360,6 +360,7 @@ namespace RollsMary.Rolling.ViewModel {
                 if (value != null && value != _selectedRollTran) {
                     GetRollTranDtlListData(value.wTranNo);
                     if (!string.IsNullOrEmpty(value.wBatchGuid)) {
+                        wSetType = false;
                         VisRollingKey = Visibility.Collapsed;
                         VisAddCapital = Visibility.Collapsed;
                         curBatchGuid = value.wBatchGuid;
@@ -699,7 +700,7 @@ namespace RollsMary.Rolling.ViewModel {
 
         void UcAgentRollingInfoVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "wRollTranRolling" && !__skipCheckAddCapital) {
-                if (UcAgentRollingInfoVM.wRollTranRolling != decimal.Zero) {
+                if (UcAgentRollingInfoVM.wRollTranRolling != decimal.Zero || !string.IsNullOrEmpty(curBatchGuid)) {
                     wSetType = false;
                     IsRollingAmountFocus = false;
                     IsRollingAmountFocus = true;

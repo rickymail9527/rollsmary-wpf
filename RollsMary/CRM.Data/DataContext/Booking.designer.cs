@@ -456,16 +456,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 			return ((ISingleResult<GetShow_BookingResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.ActionHotelChangeCheckIn")]
-		public ISingleResult<ActionHotelChangeCheckInResult> ActionHotelChangeCheckIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLBooking, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Bit")] System.Nullable<bool> pIsUpdateChangeCheckIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pBookingRoomRowId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXMLBooking, pXML, pActionType, pMainCompNo, pNonceToken, pIsUpdateChangeCheckIn, pBookingRoomRowId, pErrCode, pErrMsg);
-			pBookingRoomRowId = ((System.Nullable<long>)(result.GetParameterValue(6)));
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(7)));
-			pErrMsg = ((string)(result.GetParameterValue(8)));
-			return ((ISingleResult<ActionHotelChangeCheckInResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.ActionRoomBookingDetails")]
 		public ISingleResult<ActionRoomBookingDetailsResult> ActionRoomBookingDetails([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLBooking, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLRoomBookingDetail, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLAdditionalExpense, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLPassengerDetail, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLPassengerTravelDoc, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLHotelCheckIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRoomBookingDetailRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pRoomBookingId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pBookingRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pSeqNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -1984,6 +1974,17 @@ namespace CRM.Data.DataContext.BookingDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptRespRoomRid, pLangCd);
 			return ((ISingleResult<GetDeptRoomActionLogByDeptRespRoomRidResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.ActionHotelChangeCheckIn")]
+		public ISingleResult<ActionHotelChangeCheckInResult> ActionHotelChangeCheckIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLBooking, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Bit")] System.Nullable<bool> pIsUpdateChangeCheckIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pBookingRoomRowId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pHotelChangeRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXMLBooking, pXML, pActionType, pMainCompNo, pNonceToken, pIsUpdateChangeCheckIn, pBookingRoomRowId, pHotelChangeRid, pErrCode, pErrMsg);
+			pBookingRoomRowId = ((System.Nullable<long>)(result.GetParameterValue(6)));
+			pHotelChangeRid = ((System.Nullable<long>)(result.GetParameterValue(7)));
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(8)));
+			pErrMsg = ((string)(result.GetParameterValue(9)));
+			return ((ISingleResult<ActionHotelChangeCheckInResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -9252,32 +9253,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._wRecordCount != value))
 				{
 					this._wRecordCount = value;
-				}
-			}
-		}
-	}
-	
-	public partial class ActionHotelChangeCheckInResult
-	{
-		
-		private long _RowId;
-		
-		public ActionHotelChangeCheckInResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowId", DbType="BigInt NOT NULL")]
-		public long RowId
-		{
-			get
-			{
-				return this._RowId;
-			}
-			set
-			{
-				if ((this._RowId != value))
-				{
-					this._RowId = value;
 				}
 			}
 		}
@@ -90130,6 +90105,32 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._wUpdBy != value))
 				{
 					this._wUpdBy = value;
+				}
+			}
+		}
+	}
+	
+	public partial class ActionHotelChangeCheckInResult
+	{
+		
+		private long _RowId;
+		
+		public ActionHotelChangeCheckInResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowId", DbType="BigInt NOT NULL")]
+		public long RowId
+		{
+			get
+			{
+				return this._RowId;
+			}
+			set
+			{
+				if ((this._RowId != value))
+				{
+					this._RowId = value;
 				}
 			}
 		}

@@ -230,17 +230,18 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                     _tempWS.Columns["H"].Width = 0;
                 }
 
-                if (pChipType == "A") {
-                    _tempWS.Cells["I" + _RowNumStr].Value = langDict["txtRollingAmt"];
-                    _tempWS.Cells["J" + _RowNumStr].Value = langDict["txtCashAmt"];
-                    _tempWS.Cells["K" + _RowNumStr].Value = langDict["txtShowShareCredit"];
-                    _tempWS.Cells["L" + _RowNumStr].Value = langDict["txtIOURoll"];
-                    _tempWS.Cells["M" + _RowNumStr].Value = langDict["txtCIOURoll"];
-                    _tempWS.Cells["N" + _RowNumStr].Value = langDict["txtMIOURoll"];
-                    _tempWS.Cells["O" + _RowNumStr].Value = langDict["txtUpdBy"];
-                    _tempWS.Cells["P" + _RowNumStr].Value = langDict["txtRemark"];
-                    _tempWS.Cells["Q" + _RowNumStr].Value = string.Empty;
-                } else {
+                // 2019-05-01 A數都照出B數單號碼, 因為偷食當A數, 要出埋俾佢地睇
+                //if (pChipType == "A") {
+                //    _tempWS.Cells["I" + _RowNumStr].Value = langDict["txtRollingAmt"];
+                //    _tempWS.Cells["J" + _RowNumStr].Value = langDict["txtCashAmt"];
+                //    _tempWS.Cells["K" + _RowNumStr].Value = langDict["txtShowShareCredit"];
+                //    _tempWS.Cells["L" + _RowNumStr].Value = langDict["txtIOURoll"];
+                //    _tempWS.Cells["M" + _RowNumStr].Value = langDict["txtCIOURoll"];
+                //    _tempWS.Cells["N" + _RowNumStr].Value = langDict["txtMIOURoll"];
+                //    _tempWS.Cells["O" + _RowNumStr].Value = langDict["txtUpdBy"];
+                //    _tempWS.Cells["P" + _RowNumStr].Value = langDict["txtRemark"];
+                //    _tempWS.Cells["Q" + _RowNumStr].Value = string.Empty;
+                //} else {
                     _ALChars = "JKLMNO".ToCharArray();
 
                     _tempWS.Cells["I" + _RowNumStr].Value = langDict["txtBRefNo"];
@@ -252,7 +253,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                     _tempWS.Cells["O" + _RowNumStr].Value = langDict["txtMIOURoll"];
                     _tempWS.Cells["P" + _RowNumStr].Value = langDict["txtUpdBy"];
                     _tempWS.Cells["Q" + _RowNumStr].Value = langDict["txtRemark"];
-                }
+                //}
 
                 foreach (KeyValuePair<string, List<GetRptRollingLstDtlResult>> _itemLst in _dict) {
                     ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
@@ -277,16 +278,17 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                         if (_ShowSettleCurrCode) {
                             _ws.Cells["H" + _rowNumStr].Value = item.wSettleCurrCode;
                         }
-                        if (pChipType == "A") {
-                            _ws.Cells["I" + _rowNumStr].Value = item.wRolling;
-                            _ws.Cells["J" + _rowNumStr].Value = item.wCashAmt;
-                            _ws.Cells["K" + _rowNumStr].Value = item.wCapitalAmt;
-                            _ws.Cells["L" + _rowNumStr].Value = item.wIOUAmt;
-                            _ws.Cells["M" + _rowNumStr].Value = item.wCIOUAmt;
-                            _ws.Cells["N" + _rowNumStr].Value = item.wMIOUAmt;
-                            _ws.Cells["O" + _rowNumStr].Value = pShowUsrId ? item.wUsrId : item.wUpdateUser;
-                            _ws.Cells["P" + _rowNumStr].Value = item.wRemark;
-                        } else {
+                        // 2019-05-01 A數都照出B數單號碼, 因為偷食當A數, 要出埋俾佢地睇
+                        //if (pChipType == "A") {
+                        //    _ws.Cells["I" + _rowNumStr].Value = item.wRolling;
+                        //    _ws.Cells["J" + _rowNumStr].Value = item.wCashAmt;
+                        //    _ws.Cells["K" + _rowNumStr].Value = item.wCapitalAmt;
+                        //    _ws.Cells["L" + _rowNumStr].Value = item.wIOUAmt;
+                        //    _ws.Cells["M" + _rowNumStr].Value = item.wCIOUAmt;
+                        //    _ws.Cells["N" + _rowNumStr].Value = item.wMIOUAmt;
+                        //    _ws.Cells["O" + _rowNumStr].Value = pShowUsrId ? item.wUsrId : item.wUpdateUser;
+                        //    _ws.Cells["P" + _rowNumStr].Value = item.wRemark;
+                        //} else {
                             _ws.Cells["I" + _rowNumStr].Value = item.wRefNoBPlay;
                             _ws.Cells["J" + _rowNumStr].Value = item.wRolling;
                             _ws.Cells["K" + _rowNumStr].Value = item.wCashAmt;
@@ -296,7 +298,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                             _ws.Cells["O" + _rowNumStr].Value = item.wMIOUAmt;
                             _ws.Cells["P" + _rowNumStr].Value = pShowUsrId ? item.wUsrId : item.wUpdateUser;
                             _ws.Cells["Q" + _rowNumStr].Value = item.wRemark;
-                        }
+                        //}
 
 
                         foreach (char _c in _ALChars) {
@@ -311,11 +313,12 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                     int _endRow = _rowNum;
                     if (_endRow > 0) {
                         CellRange crr = _ws.Rows[_endRow - 1].Cells;
-                        if (pChipType == "A") {
-                            crr["H"].Value = langDict["txtSum"] + ":";
-                        } else {
+                        // 2019-05-01 A數都照出B數單號碼, 因為偷食當A數, 要出埋俾佢地睇
+                        //if (pChipType == "A") {
+                        //    crr["H"].Value = langDict["txtSum"] + ":";
+                        //} else {
                             crr["I"].Value = langDict["txtSum"] + ":";
-                        }
+                        //}
                         foreach (char _c in _ALChars) {
                             crr[_c.ToString()].Formula = String.Format("=SUM(" + _c + "{0}:" + _c + "{1})", _startRowNum, _rowNum - 1);
                             crr[_c.ToString()].Style.NumberFormat = "#,###;-#,###";

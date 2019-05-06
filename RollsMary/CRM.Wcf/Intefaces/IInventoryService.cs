@@ -179,11 +179,6 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetStockAdjustmentDtl")]
-        SetStockAdjustmentDtlRp SetStockAdjustmentDtl(SetStockAdjustmentDtlRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetStockAdjustmentItem")]
         SetStockAdjustmentItemRp SetStockAdjustmentItem(SetStockAdjustmentItemRt pRt);
         #endregion
@@ -295,11 +290,6 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetStockMovement")]
         SetStockMovementRp SetStockMovement(SetStockMovementRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetStockMovementDtl")]
-        SetStockMovementDtlRp SetStockMovementDtl(SetStockMovementDtlRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

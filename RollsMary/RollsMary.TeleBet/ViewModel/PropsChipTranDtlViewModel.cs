@@ -60,8 +60,8 @@ namespace RollsMary.TeleBet.ViewModel {
             get { return __IsEnableSCMv3; }
             set { Set(() => IsEnableSCMv3, ref __IsEnableSCMv3, value); }
         }
-        //好E投場館 也是只有 卡卡灣, 晨2, OKADA
-        private const string __showEBListCompList = "30,34,43";
+        //好E投場館 也是只有 卡卡灣, 晨2, 柬埔寨西港,OKADA,2019-05-03 好E投加多一個場館:柬埔寨西港(CompNo = 54)
+        private const string __showEBListCompList = "30,34,43,54";
 
         private List<Option> __CompEPlayTypeLst = (__showEBListCompList.Contains(LoginInfo.wCompNo.ToString())) ? EPlayTypeLst.Options : EPlayTypeLst.Options_TB;
         public List<Option> CompEPlayTypeLst {
@@ -198,7 +198,7 @@ namespace RollsMary.TeleBet.ViewModel {
                         _selectChipCode = "TB";
                     }
                 }
-                if (LoginInfo.wCompNo == 33 || LoginInfo.wCompNo == 34) {
+                if (LoginInfo.wCompNo == 33 || LoginInfo.wCompNo == 34 || LoginInfo.wCompNo == 54) {
                     _selectChipCode = "EC";
                 }
 

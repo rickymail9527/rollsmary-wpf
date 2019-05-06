@@ -225,7 +225,7 @@ namespace RollsMary.Data.Infos.Place {
 
                     _rtn = _dc.GetTableDtl_ByRowId(pRt.RowID).FirstOrDefault();
                 }
-                pMsg = "";
+                pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg; ;
                 return _rtn;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
@@ -2905,7 +2905,7 @@ namespace RollsMary.Data.Infos.Place {
 
                     _rtn = _dc.GetCustWinLossTran_MDAgentType(pRt.RowID).FirstOrDefault();
                 }
-                pMsg = "";
+                pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg; ;
                 return _rtn;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
