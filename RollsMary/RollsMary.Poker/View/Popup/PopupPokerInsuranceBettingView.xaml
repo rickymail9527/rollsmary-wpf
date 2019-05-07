@@ -57,7 +57,13 @@
                             <sc:TextBoxEx
                                 Width="100"
                                 Margin="10,0,0,0"
-                                Text="{Binding PokerInsuranceTranDtlResult.InsuranceAmt, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                Text="{Binding PokerInsuranceTranDtlResult.InsuranceAmt, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="LostFocus">
+                                        <i:InvokeCommandAction Command="{Binding InsuranceAmtChgCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </sc:TextBoxEx>
                         </StackPanel>
                         <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
                             <TextBlock
@@ -70,7 +76,13 @@
                             <sc:TextBoxEx
                                 Width="100"
                                 Margin="10,0,0,0"
-                                Text="{Binding PokerInsuranceTranDtlResult.Outs}" />
+                                Text="{Binding PokerInsuranceTranDtlResult.Outs}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="LostFocus">
+                                        <i:InvokeCommandAction Command="{Binding CalOutRateCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </sc:TextBoxEx>
                         </StackPanel>
                         <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
                             <TextBlock
@@ -83,6 +95,7 @@
                             <sc:TextBoxEx
                                 Width="100"
                                 Margin="10,0,0,0"
+                                IsEnabled="False"
                                 Text="{Binding PokerInsuranceTranDtlResult.InsuranceRate}" />
                         </StackPanel>
                         <StackPanel Margin="0,5,0,5" Orientation="Horizontal">

@@ -31331,4 +31331,7 @@
   <data name="poker_missingInsCapital" xml:space="preserve">
     <value>沒有保險本金資料</value>
   </data>
+  <data name="poker_missingOuts" xml:space="preserve">
+    <value>Outs 輸入資料不正確</value>
+  </data>
 </root>

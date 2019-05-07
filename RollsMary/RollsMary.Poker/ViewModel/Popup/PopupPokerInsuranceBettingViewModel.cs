@@ -3,12 +3,14 @@ using RollsMary.Poker.PokerService;
 using RollsMary.Poker.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst.Poker;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
+
 namespace RollsMary.Poker.ViewModel.Popup {
     public class PopupPokerInsuranceBettingViewModel : RollsMary.Base.ViewModel.ViewModelBase {
         public override void Cleanup() {
@@ -20,8 +22,11 @@ namespace RollsMary.Poker.ViewModel.Popup {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopupPokerInsuranceBettingViewModel>(TypeKey);
         }
 
+
         #region private properties
         private PokerRepository __repositoryDb;
+
+
         #endregion
 
         #region Constructor
@@ -96,6 +101,27 @@ namespace RollsMary.Poker.ViewModel.Popup {
         #endregion
 
         #region command
+        private ICommand __CalOutRateCommand;
+        public ICommand CalOutRateCommand {
+            get {
+                if (__CalOutRateCommand == null) {
+                    __CalOutRateCommand = new RelayCommand(() => OnCalOutRatCommand());
+                }
+                return __CalOutRateCommand;
+            }
+        }
+
+        private ICommand __InsuranceAmtChgCommand;
+        public ICommand InsuranceAmtChgCommand {
+            get {
+                if (__InsuranceAmtChgCommand == null) {
+                    __InsuranceAmtChgCommand = new RelayCommand(() => OnAmtChgCommand());
+                }
+                return __InsuranceAmtChgCommand;
+            }
+        }
+
+
         private ICommand __AmtChgCommand;
         public ICommand AmtChgCommand {
             get {
@@ -113,6 +139,20 @@ namespace RollsMary.Poker.ViewModel.Popup {
             ModuleTitle = Lang.typePOKERINSURANCEBETTING_Core;
             this.TitleName = Lang.typePOKERINSURANCEBETTING_Core;
             base.Set_ViewModel();
+        }
+
+        private void OnCalOutRatCommand() {
+            if (PokerOutsRateOptLst.Options.Where(q => q.Key == PokerInsuranceTranDtlResult.Outs.ToString()).Select(q => q.Title).FirstOrDefault() == null) {
+                // ShowMessage(DialogType.Caution, Lang.poker_missingOuts);
+                PokerInsuranceTranDtlResult.Outs = 0;
+                PokerInsuranceTranDtlResult.InsuranceRate = 0;
+                UpdateWinLoss();
+            } else {
+                string Value = PokerOutsRateOptLst.Options.Where(q => q.Key == PokerInsuranceTranDtlResult.Outs.ToString()).Select(q => q.Title).FirstOrDefault() ?? "0";
+                decimal Rate = decimal.Parse(Value);
+                PokerInsuranceTranDtlResult.InsuranceRate = Rate;
+                UpdateWinLoss();
+            }
         }
 
         public override void Preload() {
