@@ -97,42 +97,45 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                         } else if (Convert.ToDouble(item.wGroupMthMultiple) < 6) {
                             _ws.Cells["F" + _currRow].Style.Font.Color = Color.Red;
                         }
-                        _ws.Cells["G" + _currRow].Value = (double)(item.wGroupShare ?? 0) / _sBase;
+                        _ws.Cells["G" + _currRow].Value = (double)(item.wGroupMthRollingMthInt ?? 0) / _sBase;
                         _ws.Cells["G" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
-                        _ws.Cells["H" + _currRow].Value = item.wGroupLstMthMultiple;
+
+                        _ws.Cells["H" + _currRow].Value = (double)(item.wGroupShare ?? 0) / _sBase;
+                        _ws.Cells["H" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                        _ws.Cells["I" + _currRow].Value = item.wGroupLstMthMultiple;
                         if (Convert.ToDouble(item.wGroupLstMthMultiple) == 0) {
-                            _ws.Cells["H" + _currRow].Style.FillPattern.SetSolid(ColorTranslator.FromHtml("#F2DCDB"));
+                            _ws.Cells["I" + _currRow].Style.FillPattern.SetSolid(ColorTranslator.FromHtml("#F2DCDB"));
                         } else if (Convert.ToDouble(item.wGroupLstMthMultiple) < 6) {
-                            _ws.Cells["H" + _currRow].Style.Font.Color = Color.Red;
+                            _ws.Cells["I" + _currRow].Style.Font.Color = Color.Red;
                         }
-                        _ws.Cells["I" + _currRow].Value = item.wGroupLstMthRanking ?? 0;
+                        _ws.Cells["J" + _currRow].Value = item.wGroupLstMthRanking ?? 0;
                         //if ((item.wManilaLstMthRanking ?? 0) > 100) {
                         //    _ws.Cells["J" + _currRow].Style.Font.Color = Color.Red;
                         //}
-                        _ws.Cells["J" + _currRow].Value = item.wGroupLstTwoMthMultiple;
+                        _ws.Cells["K" + _currRow].Value = item.wGroupLstTwoMthMultiple;
                         if (Convert.ToDouble(item.wGroupLstTwoMthMultiple) == 0) {
-                            _ws.Cells["J" + _currRow].Style.FillPattern.SetSolid(ColorTranslator.FromHtml("#F2DCDB"));
+                            _ws.Cells["K" + _currRow].Style.FillPattern.SetSolid(ColorTranslator.FromHtml("#F2DCDB"));
                         } else if (Convert.ToDouble(item.wGroupLstTwoMthMultiple) < 6) {
-                            _ws.Cells["J" + _currRow].Style.Font.Color = Color.Red;
+                            _ws.Cells["K" + _currRow].Style.Font.Color = Color.Red;
                         }
 
-                        _ws.Cells["K" + _currRow].Value = item.wGroupLstTwoMthRanking ?? 0;
+                        _ws.Cells["L" + _currRow].Value = item.wGroupLstTwoMthRanking ?? 0;
 
                         ////OP#15915  股東轉碼報表加入欄位 20180307
-                        _ws.Cells["L" + _currRow].Value = item.wOrgDividendsRate;
-                        _ws.Cells["L" + _currRow].Style.NumberFormat = "##0.00%";
-
-                        _ws.Cells["M" + _currRow].Value = item.wDividendsRate;
+                        _ws.Cells["M" + _currRow].Value = item.wOrgDividendsRate;
                         _ws.Cells["M" + _currRow].Style.NumberFormat = "##0.00%";
 
-                        _ws.Cells["N" + _currRow].Value = item.wExtraBonusRate;
+                        _ws.Cells["N" + _currRow].Value = item.wDividendsRate;
                         _ws.Cells["N" + _currRow].Style.NumberFormat = "##0.00%";
 
-
-                        _ws.Cells["O" + _currRow].Value = item.wRealDividendsRate;
+                        _ws.Cells["O" + _currRow].Value = item.wExtraBonusRate;
                         _ws.Cells["O" + _currRow].Style.NumberFormat = "##0.00%";
 
-                        _ws.Cells["P" + _currRow].Value = item.wGroupLstYearMthMultiple;
+
+                        _ws.Cells["P" + _currRow].Value = item.wRealDividendsRate;
+                        _ws.Cells["P" + _currRow].Style.NumberFormat = "##0.00%";
+
+                        _ws.Cells["Q" + _currRow].Value = item.wGroupLstYearMthMultiple;
                         //if ((item.wManilaLstTwoMthRanking ?? 0) > 100) {
                         //    _ws.Cells["L" + _currRow].Style.Font.Color = Color.Red;
                         //}
@@ -163,11 +166,17 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                     _ws.Cells["F" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                     _ws.Cells["F" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
 
-                    _ws.Cells["G" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupShare) ?? 0) / _sBase;
+                    _ws.Cells["G" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupMthRollingMthInt) ?? 0) / _sBase;
                     _ws.Cells["G" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
                     _ws.Cells["G" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells["G" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                     _ws.Cells["G" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
+
+                    _ws.Cells["H" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupShare) ?? 0) / _sBase;
+                    _ws.Cells["H" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                    _ws.Cells["H" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                    _ws.Cells["H" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells["H" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
 
 
                     //外線

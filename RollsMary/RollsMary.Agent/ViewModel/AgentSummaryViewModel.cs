@@ -4699,7 +4699,7 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case ViewModelCode.MDAGENTINFODTL:
-                    CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bActionType = ActionType.INSERT, bAgentCodeIn = AgentSummaryData.wAgentCodeIn }, ActionType.INSERT);
+                    CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn });
                     break;
             }
         }

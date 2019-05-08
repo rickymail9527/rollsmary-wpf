@@ -1,10 +1,10 @@
-﻿using RollsMary.Data.Infos.Report;
+﻿using Newtonsoft.Json;
+using RollsMary.Data.Infos.Report;
 using RollsMary.Data.Infos.SMS;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Queue.DataContext;
 using RollsMary.Queue.Model;
 using RollsMary.Share;
-using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
@@ -1778,6 +1778,7 @@ namespace RollsMary.Queue {
                 // transferAllTranLst = _u.wLst.ToList();
                 List<long> _excludeTranIDLst = new List<long>();
                 foreach (GetTransferAllTranResult _result in transferAllTranLst) {
+                    //var lineGrp = __info.GetLineGrpCompanyName(_result.wCompNo, "").FirstOrDefault();
                     chipBAmt = decimal.Zero;
                     long _RowIDForSetSMS = (long)_result.RowID;
                     Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
@@ -1850,8 +1851,14 @@ namespace RollsMary.Queue {
                         _smsModel.pGuid = pBatchNo;
                         _smsModel.SMSType = _SMSType;
                         // 2019-01-28下一行未實現（要處理） 這行要確認一下
-                        _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                        _smsModel.MainCompNo = _result.wCompNo;
                         _smsModel.ActionType = 'I';
+                        _smsModel.pDate = _result.wCurDateTime.Value;
+                        _smsModel.wAgentCodeIn = _result.wAgentCodeIn;
+                        _smsModel.wCurrCode = _result.wCurrCode;
+                        _smsModel.pCageCodeIn = _result.wCageCodeIn;
+                        //_smsModel.pCageCName = lineGrp?.wLineGrpCompCName;
+                        //_smsModel.pCageEName = lineGrp?.wLineGrpCompEName;
                         // 2019-01-28下一行未實現（要處理） 
                         //_smsModel.pUpdBy = UpdateUserRid;
 
@@ -1882,17 +1889,91 @@ namespace RollsMary.Queue {
                                                         // BaseSetSMS(smsModelList);
                     foreach (SetSMSModel _smsModel in smsModelList) {
                         string pMsg = "";
-                        SetTransferSMSRt pRt = new SetTransferSMSRt {
-                            pRowID = _smsModel.RowID,
-                            pSMSType = _smsModel.SMSType,
-                            pRowIDList = _smsModel.pRowIDList,
-                            bMainCompNo = _smsModel.MainCompNo
-                        };
-                        __info.SetTransferSMS(pRt, ref pMsg);
+                        //SetTransferSMSRt pRt = new SetTransferSMSRt {
+                        //    pRowID = _smsModel.RowID,
+                        //    pSMSType = _smsModel.SMSType,
+                        //   pRowIDList = _smsModel.pRowIDList,
+                        //    bMainCompNo = _smsModel.MainCompNo
+                        //};
+                        SetTransferSMSRt _smsRt = new SetTransferSMSRt();
+                        _smsRt = GenSetTransferSMSRt(_smsModel);
+                        __info.SetTransferSMS(_smsRt, ref pMsg);
                     }
                 }
             }
 
+        }
+
+        private SetTransferSMSRt GenSetTransferSMSRt(Share.Models.SMS.SetSMSModel model) {
+            string _SMSType = model.SMSType;
+            long _RowIDForSetSMS = (long)model.RowID;
+            SetTransferSMSRt _smsRt = new SetTransferSMSRt();
+            var lineGrp = __info.GetLineGrpCompanyName(model.MainCompNo, "").FirstOrDefault();
+
+            if (model.pSMSRecoveryModel != null && !string.IsNullOrEmpty(model.pSMSRecoveryModel?.wJsonRequest)) {
+                _smsRt = JsonConvert.DeserializeObject<SetTransferSMSRt>(model.pSMSRecoveryModel.wJsonRequest);
+                _smsRt.pSMSRecoveryModel = model.pSMSRecoveryModel;
+            } else {
+                _smsRt.pRowID = _RowIDForSetSMS;
+                _smsRt.pSMSType = model.SMSType;
+                _smsRt.pSMSDb = model.pSMSDb;
+                _smsRt.bMainCompNo = model.MainCompNo;
+                _smsRt.bActionType = 'I';
+                _smsRt.pAgentCodeIn = model.wAgentCodeIn;
+                _smsRt.pDate = model.pDate;
+                _smsRt.pTelNo = model.pTelNo;
+                _smsRt.pCurrCode = model.wCurrCode;
+                _smsRt.pData = model.pData;
+                _smsRt.pAgentUpdateModel = model.pAgnetUpdateModel;
+                _smsRt.pOperateCustStatusModel = model.pOperateCustStatusModel;
+                _smsRt.pCompNo = model.MainCompNo;
+                _smsRt.pLocation = "";
+                _smsRt.pCageCodeIn = model.pCageCodeIn;
+                _smsRt.pCageCName = lineGrp?.wLineGrpCompCName;
+                _smsRt.pCageEName = lineGrp?.wLineGrpCompEName;
+                _smsRt.pLineGrp = "";
+                _smsRt.pUpdBy = model.pUpdBy;
+                _smsRt.pSettleTranNo = model.pSettleTranNo;
+                _smsRt.pSendUpAgent = model.pSendUpAgent;
+                _smsRt.pRollTranID = model.pRollTranID;
+                _smsRt.pRefNoBPlay = model.pRefNoBPlay;
+                _smsRt.pIOUCompNo = model.MainCompNo;
+                _smsRt.pGuid = model.pGuid;
+                _smsRt.pRolling = model.pRolling;
+                _smsRt.pExtNo = model.pExtNo;
+                _smsRt.pPreviewMode = model.pPreviewMode;
+                _smsRt.pNotSendMode = model.pNotSendSMS;
+                _smsRt.wShift = lineGrp?.wShift?.ToString();
+                _smsRt.wIsVoid = model.pIsVoid ?? "N";
+                _smsRt.wActionType = model.ActionType;
+                //Out store limit
+                _smsRt.pToAgentCodeIn = model.pToAgentCodeIn;
+                _smsRt.pAuthBy = model.pAuthBy;
+                _smsRt.pStoreAmt = model.pStoreAmt;
+                _smsRt.pResult = model.pResult;
+                _smsRt.pTranType = model.pTranType;
+                _smsRt.pRemark = model.pRemark;
+                _smsRt.pPrevStatus = model.pPrevStatus;
+                _smsRt.pCustWinLossDiffStr = model.pCustWinLossDiffStr;
+                _smsRt.pSMSFirstRollFollowModel = model.pSMSFirstRollFollowModel;
+                _smsRt.pOrgSMSTel = model.pOrgSMSTel != null ? model.pOrgSMSTel : null;
+                _smsRt.pSMSAgentFollowUpdModel = model.pSMSAgentFollowUpdModel;
+                _smsRt.pSMSIOURejectModel = model.pSMSIOURejectModel;
+
+                _smsRt.pIsAddCapital = model.pIsAddCapital;
+                _smsRt.pIsPreStatusAddCap = model.pIsPreStatusAddCap;
+
+                _smsRt.pSMSSpecialAgentCategoryModel = model.pSMSSpecialAgentCategoryModel;
+                _smsRt.pTripTableName = model.pTripTableName;
+                _smsRt.pResend = model.pResend;
+                _smsRt.pFlowCd = model.pFlowCd;
+                _smsRt.pRollingCentreCashAmt = model.pRollingCentreCashAmt;
+
+                if (model.pRowIDList != null)
+                    _smsRt.pRowIDList = model.pRowIDList;
+            }
+
+            return _smsRt;
         }
 
         //R#56862,OP#26103,PitShift場面截更要call api:api/v3/common/zoneDayCutOff,通知SCM

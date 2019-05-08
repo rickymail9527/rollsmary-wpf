@@ -47,6 +47,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 _BFExpList = _BFExpList.OrderByDescending(od => od.wDate).ToList<GetExpTranByAgentCageResult>();
                 if (_BFExpList.Count() > 0) {
+                    string _curCode = "";
                     foreach (GetExpTranByAgentCageResult _rec in _BFExpList) {
                         if (!__isMacauTime) {
                             if (_rec.wCurDateTime != null) {
@@ -54,11 +55,11 @@ namespace RollsMary.Data.Infos.Report {
                                 ((DateTime)_rec.wCurDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wCurDateTime)) ? 1 : 0);
                             }
                         }
-
-                        if (_dict.ContainsKey(_rec.wCurCode)) {
-                            _dict[_rec.wCurCode].Add(_rec);
+                        _curCode = string.IsNullOrWhiteSpace(_rec.wCurCode) ? "" : _rec.wCurCode;
+                        if (_dict.ContainsKey(_curCode)) {
+                            _dict[_curCode].Add(_rec);
                         } else {
-                            _dict.Add(_rec.wCurCode, new List<GetExpTranByAgentCageResult>() { _rec });
+                            _dict.Add(_curCode, new List<GetExpTranByAgentCageResult>() { _rec });
                         }
                     }
                 }
@@ -75,7 +76,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 foreach (KeyValuePair<string, List<GetExpTranByAgentCageResult>> _itemLst in _dict) {
                     //if (_BFExpList.Count() > 0) {
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                     int _rowNum = _startRow;
                     string _rowNumStr = _rowNum.ToString();
 

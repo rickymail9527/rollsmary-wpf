@@ -1752,6 +1752,9 @@
   <data name="global_msgNegativeAmtAfterRolling" xml:space="preserve">
     <value>退碼後戶口轉碼為負數</value>
   </data>
+  <data name="global_msgNegativeAmtAfterRolling_DTL" xml:space="preserve">
+    <value>退碼後戶口轉碼為負數\r\n轉碼數:{0}萬 \r\n本場轉碼{1}萬 \r\n本廳本日轉碼{2}萬 \r\n本廳本月轉碼{3}萬</value>
+  </data>
   <data name="global_msgNoAvaibleFollower" xml:space="preserve">
     <value>沒有可用跟單員工</value>
   </data>
@@ -31187,7 +31190,22 @@
   <data name="txtSMSSCMv3TelebetAgentBuyPoint" xml:space="preserve">
     <value>電投買點</value>
   </data>
-  <data name="txtDeptRespRoomActionLog" xml:space="preserve">
+  <data name="typeStatus_F" xml:space="preserve">
+    <value>不批准</value>
+  </data>
+  <data name="typeRTELEBWALLETTRAN_REMAINAMOUNT_SCMV3_RPT_REPORT" xml:space="preserve">
+    <value>E城好E投結餘點報表</value>
+  </data>
+  <data name="txtRemainAmount" xml:space="preserve">
+    <value>結餘點報表(E城)</value>
+  </data>
+  <data name="txt_ExcludePropsChipAcct" xml:space="preserve">
+    <value>不包括柴戶口轉碼</value>
+  </data>
+  <data name="txtExcludePropsChipAcctRolling" xml:space="preserve">
+    <value>不包括柴戶口轉碼</value>
+  </data>
+  <data name="txtDeptRespRoomActionLog" xml:space="preserve">    
     <value>修改記錄</value>
   </data>
   <data name="txtUpdDateTimeTitle" xml:space="preserve">
@@ -31330,5 +31348,20 @@
   </data>
   <data name="poker_missingInsCapital" xml:space="preserve">
     <value>沒有保險本金資料</value>
+  </data>
+  <data name="typeRTELEBETTIPSSCMV3RPT_REPORT" xml:space="preserve">
+    <value>水錢(E城)報表</value>
+  </data>
+  <data name="txtAddNewMDAGENTINFODTL" xml:space="preserve">
+    <value>新增客戶背景資料報告</value>
+  </data>
+  <data name="txtRollSourceWithNNChip" xml:space="preserve">
+    <value>泥碼不能與其他來源同時操作</value>
+  </data>
+  <data name="txtTeamLocation" xml:space="preserve">
+    <value>組別地區</value>
+  </data>
+  <data name="poker_missingOuts" xml:space="preserve">
+    <value>Outs 輸入資料不正確</value>
   </data>
 </root>

@@ -142,7 +142,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
 
             if (UcCustomerVM == null || string.IsNullOrEmpty(UcCustomerVM.wCustCName)) {
-                ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wBorrower));
+                ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wCustCName));
                 return false;
             }
 

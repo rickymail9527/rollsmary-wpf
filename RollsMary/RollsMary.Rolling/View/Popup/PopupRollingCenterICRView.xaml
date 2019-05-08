@@ -74,7 +74,7 @@
                     <TextBlock
                         Margin="30,0,0,0"
                         Style="{StaticResource TextStyle_Data}"
-                        Text="{x:Static lang:Lang.txtCustCName}" />
+                        Text="{x:Static lang:Lang.txtWithdrawer}" />
                     <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" />
 
 

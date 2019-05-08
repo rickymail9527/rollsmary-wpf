@@ -3586,7 +3586,8 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                             pLocation = "",
                             bPageNum = 1,
                             bPageSize = int.MaxValue,
-                            bCageCodeIn = ""
+                            bCageCodeIn = "",
+                            pIsSysTran = "Y"
                         });
                     if (_PopChipTranRp.msg == "OK") {
                         if (_PopChipTranRp.wRecordCount > 0) {

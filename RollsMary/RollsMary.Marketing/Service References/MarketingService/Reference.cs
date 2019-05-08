@@ -27067,6 +27067,9 @@ namespace RollsMary.Marketing.MarketingService {
         private string wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTeamLocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -27275,6 +27278,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTeamLocation {
+            get {
+                return this.wTeamLocationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTeamLocationField, value) != true)) {
+                    this.wTeamLocationField = value;
+                    this.RaisePropertyChanged("wTeamLocation");
                 }
             }
         }
@@ -34470,6 +34486,9 @@ namespace RollsMary.Marketing.MarketingService {
         private long pRowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTeamLocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -34533,6 +34552,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.pRowIDField.Equals(value) != true)) {
                     this.pRowIDField = value;
                     this.RaisePropertyChanged("pRowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTeamLocation {
+            get {
+                return this.pTeamLocationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTeamLocationField, value) != true)) {
+                    this.pTeamLocationField = value;
+                    this.RaisePropertyChanged("pTeamLocation");
                 }
             }
         }

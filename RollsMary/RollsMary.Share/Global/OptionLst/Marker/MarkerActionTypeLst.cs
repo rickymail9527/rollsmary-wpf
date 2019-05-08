@@ -13,7 +13,7 @@ namespace RollsMary.Share.Global.OptionLst.Marker {
             _lst.Add(new Option() { Key = "HOLD_STORE", Title = Lang.typeMarkerActionType_HOLDSTORE });
             _lst.Add(new Option() { Key = "HOLD_COMM", Title = Lang.typeMarkerActionType_HOLDCOMM });
             _lst.Add(new Option() { Key = "HOLD_MAXIOU", Title = Lang.typeMarkerActionType_HOLDMAXIOU });
-            _lst.Add(new Option() { Key = "POKER", Title = Lang.typeMarkerActionType_POKER });
+            //_lst.Add(new Option() { Key = "POKER", Title = Lang.typeMarkerActionType_POKER });
 
         }
 

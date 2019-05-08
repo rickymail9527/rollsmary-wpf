@@ -67,8 +67,8 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" Header="{x:Static lang:Lang.global_txtSex}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wNationalityName}" Header="{x:Static lang:Lang.wNationality}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAgentType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}" Header="{x:Static lang:Lang.txtSystemIdentify}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wFollowByCName}" Header="{x:Static lang:Lang.txtFollower}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wTeamName}" Header="{x:Static lang:Lang.txtFollowerTeam}" />
+                            <!--   <GridViewColumn DisplayMemberBinding="{Binding wFollowByCName}" Header="{x:Static lang:Lang.txtFollower}" /> -->
+                            <!--   <GridViewColumn DisplayMemberBinding="{Binding wTeamName}" Header="{x:Static lang:Lang.txtFollowerTeam}" /> -->
                             <GridViewColumn DisplayMemberBinding="{Binding wEditCount}" Header="{x:Static lang:Lang.txtEditHistoryTime}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wIsMDAgent, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:YesNoOptLst.Options}}" Header="{x:Static lang:Lang.txtMDClient}" />
                             <!--    <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:IsApprovedOptLst.Options}}" Header="{x:Static lang:Lang.txtStatus}" /> -->

@@ -970,9 +970,9 @@
                                 Height="25"
                                 Source="/RollsMary.Share;Component/Resources/images/Marketing/icon_md_previous_over.png" />
                             <!--<Path Height="16" Stretch="Uniform" UseLayoutRounding="False"
-										  Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
-										  Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
-										  Data="{StaticResource ArrowUpGeometry}" />-->
+                                          Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                                          Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                                          Data="{StaticResource ArrowUpGeometry}" />-->
                         </DataTemplate>
                     </Setter.Value>
                 </Setter>
@@ -1154,21 +1154,21 @@
                 <Setter Property="BorderBrush" Value="{StaticResource TransparentBrush}" />
                 <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
                 <!--<Setter Property="Effect">
-					<Setter.Value>
-						<DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="1" BlurRadius="1" Opacity="0.5" />
-					</Setter.Value>
-				</Setter>-->
+                    <Setter.Value>
+                        <DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="1" BlurRadius="1" Opacity="0.5" />
+                    </Setter.Value>
+                </Setter>-->
             </Trigger>
             <!--<Trigger Property="IsPressed" Value="True">
-				<Setter Property="Background" Value="{StaticResource BackgroundBrush}" />
-				<Setter Property="BorderBrush" Value="{StaticResource BackgroundBrush}" />
-				<Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
-				<Setter Property="Effect">
-					<Setter.Value>
-						<DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="1" BlurRadius="1" Opacity="0.5" />
-					</Setter.Value>
-				</Setter>
-			</Trigger>-->
+                <Setter Property="Background" Value="{StaticResource BackgroundBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BackgroundBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="1" BlurRadius="1" Opacity="0.5" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>-->
         </Style.Triggers>
     </Style>
 
@@ -1580,10 +1580,10 @@
                 <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
                 <Setter Property="BorderThickness" Value="0" />
                 <!--<Setter Property="Effect">
-					<Setter.Value>
-						<DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="1" BlurRadius="3" Opacity="0.5" />
-					</Setter.Value>
-				</Setter>-->
+                    <Setter.Value>
+                        <DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="1" BlurRadius="3" Opacity="0.5" />
+                    </Setter.Value>
+                </Setter>-->
             </Trigger>
         </Style.Triggers>
     </Style>
@@ -1708,9 +1708,9 @@
                                 Height="30"
                                 Source="/RollsMary.Share;Component/Resources/images/icoPrevious_blue.png" />
                             <!--<Path Height="16" Stretch="Uniform" UseLayoutRounding="False"
-										  Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
-										  Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
-										  Data="{StaticResource ArrowUpGeometry}" />-->
+                                          Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                                          Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                                          Data="{StaticResource ArrowUpGeometry}" />-->
                         </DataTemplate>
                     </Setter.Value>
                 </Setter>
@@ -1801,9 +1801,9 @@
                                 Height="30"
                                 Source="/RollsMary.Share;Component/Resources/images/icoPrevious_blue.png" />
                             <!--<Path Height="16" Stretch="Uniform" UseLayoutRounding="False"
-										  Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
-										  Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
-										  Data="{StaticResource ArrowUpGeometry}" />-->
+                                          Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                                          Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                                          Data="{StaticResource ArrowUpGeometry}" />-->
                         </DataTemplate>
                     </Setter.Value>
                 </Setter>
@@ -4106,7 +4106,7 @@
         x:Key="ButtonStyle_ListView_AppointDinner"
         BasedOn="{StaticResource {x:Type Button}}"
         TargetType="Button">
-        <Setter Property="ToolTip" Value="{x:Static lang:Lang.txtAppointDinner}" />
+        <Setter Property="ToolTip" Value="{x:Static lang:Lang.RptMDAGENTINFODTL}" />
         <Setter Property="MinWidth" Value="30" />
         <Setter Property="MinHeight" Value="30" />
         <Setter Property="BorderThickness" Value="0" />

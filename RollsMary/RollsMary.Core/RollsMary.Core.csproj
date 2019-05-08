@@ -366,7 +366,13 @@
     <None Include="Service References\CoreService\CoreService12.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\CoreService\CoreService121.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\CoreService\CoreService122.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CoreService\CoreService123.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\CoreService\CoreService13.xsd">

@@ -589,7 +589,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 case ViewModelCode.MDAGENTINFODTL:
-                    CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bActionType = ActionType.INSERT, bAgentCodeIn = pParam.bAgentCodeIn }, ActionType.INSERT);
+                    CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bAgentCodeIn = pParam.bAgentCodeIn });
                     break;
             }
         }

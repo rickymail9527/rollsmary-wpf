@@ -4141,6 +4141,9 @@ namespace RollsMary.Rolling.RollingService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pBatchGuidField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTranNoField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pBatchGuid {
             get {
@@ -4150,6 +4153,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.pBatchGuidField, value) != true)) {
                     this.pBatchGuidField = value;
                     this.RaisePropertyChanged("pBatchGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTranNo {
+            get {
+                return this.pTranNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTranNoField, value) != true)) {
+                    this.pTranNoField = value;
+                    this.RaisePropertyChanged("pTranNo");
                 }
             }
         }
@@ -17629,13 +17645,16 @@ namespace RollsMary.Rolling.RollingService {
         private decimal wCageMthBalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wCompNoField;
+        private int wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wShowTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTranBalField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -17687,7 +17706,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wCompNo {
+        public int wCompNo {
             get {
                 return this.wCompNoField;
             }
@@ -17721,6 +17740,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.wShowTypeField, value) != true)) {
                     this.wShowTypeField = value;
                     this.RaisePropertyChanged("wShowType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTranBal {
+            get {
+                return this.wTranBalField;
+            }
+            set {
+                if ((this.wTranBalField.Equals(value) != true)) {
+                    this.wTranBalField = value;
+                    this.RaisePropertyChanged("wTranBal");
                 }
             }
         }
@@ -39404,6 +39436,9 @@ namespace RollsMary.Rolling.RollingService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIOURefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -39512,6 +39547,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
                     this.wCurrCodeField = value;
                     this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIOURefNo {
+            get {
+                return this.wIOURefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIOURefNoField, value) != true)) {
+                    this.wIOURefNoField = value;
+                    this.RaisePropertyChanged("wIOURefNo");
                 }
             }
         }

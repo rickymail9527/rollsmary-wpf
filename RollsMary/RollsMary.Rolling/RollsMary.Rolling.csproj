@@ -87,6 +87,7 @@
     <Compile Include="Converters\YesNoToStringConverter.cs" />
     <Compile Include="Design\DesignDataService.cs" />
     <Compile Include="Model\Extend\GetRollingCentreExchangeCurrResult.cs" />
+    <Compile Include="Model\Extend\GetCounterRollingPrincipalDtlForRollingCentreResult.cs" />
     <Compile Include="Model\Extend\GetRollTranDtlByTranNoResult.cs" />
     <Compile Include="Model\Extend\GetRollingCenterSourceHistory_RollingCardResult.cs" />
     <Compile Include="Model\Extend\GetCounterRollingRollTranResult.cs" />

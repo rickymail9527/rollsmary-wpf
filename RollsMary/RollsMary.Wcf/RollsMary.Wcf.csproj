@@ -428,6 +428,8 @@
     <Content Include="ExcelTemplate\RptRETELEBTROLLINGSCMV3RPT.xlsx" />
     <Content Include="ExcelTemplate\RptRETELEBTSCMV3RPT.xlsx" />
     <Content Include="ExcelTemplate\RptTelebetTranTransferFundSCMV3.xlsx" />
+    <Content Include="ExcelTemplate\RptTelebetWalletRemainAmountSCMv3.xlsx" />
+    <Content Include="ExcelTemplate\RptTelebetTipsSCMv3.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -856,6 +858,7 @@
     <Compile Include="ResponseModels\Core\GetSysTableTypeRp.cs" />
     <Compile Include="ResponseModels\Core\GetUserRp.cs" />
     <Compile Include="ResponseModels\Core\GetUsr_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Poker\SetPokerInsuranceTranDtlRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPitRequestDtlRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCentrePreCheckOutRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingSummaryByTranNoRp.cs" />

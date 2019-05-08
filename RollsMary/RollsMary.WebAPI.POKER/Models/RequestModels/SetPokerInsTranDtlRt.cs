@@ -26,10 +26,11 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "is_compensate")]
         public string IsCompensate { get; set; }
 
-        [JsonProperty(PropertyName = "insurance_winloss")]
-        public decimal? InsuranceWinLoss { get; set; }
+        //[JsonProperty(PropertyName = "insurance_winloss")]
+        //public decimal? InsuranceWinLoss { get; set; }
 
         [JsonProperty(PropertyName = "user_action_code")]
         public string ActionCode { get; set; }
+
     }
 }

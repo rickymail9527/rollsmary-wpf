@@ -83,7 +83,7 @@
                         Grid.ColumnSpan="2"
                         Margin="0,5"
                         Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCustCName}" />
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCustCName}" />
                         <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" />
 
                     </StackPanel>

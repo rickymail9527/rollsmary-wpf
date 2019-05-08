@@ -54,11 +54,13 @@ namespace RollsMary.Data.Infos.Report {
                 }
 
                 if (_allLst.Count() > 0) {
+                    string _curCode = "";
                     foreach (GetRptFoodDrinkBFResult _rec in _allLst) {
-                        if (_dict.ContainsKey(_rec.wCurrCode)) {
-                            _dict[_rec.wCurrCode].Add(_rec);
+                        _curCode = string.IsNullOrWhiteSpace(_rec.wCurrCode) ? "" : _rec.wCurrCode;
+                        if (_dict.ContainsKey(_curCode)) {
+                            _dict[_curCode].Add(_rec);
                         } else {
-                            _dict.Add(_rec.wCurrCode, new List<GetRptFoodDrinkBFResult>() { _rec });
+                            _dict.Add(_curCode, new List<GetRptFoodDrinkBFResult>() { _rec });
                         }
                     }
                 }
@@ -89,7 +91,7 @@ namespace RollsMary.Data.Infos.Report {
                 int _tempStartRow = 5;
 
                 foreach (KeyValuePair<string, List<GetRptFoodDrinkBFResult>> _itemLst in _dict) {
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                     List<GetRptFoodDrinkBFResult> _lst = _itemLst.Value;
                     int _startRow = _tempStartRow;
                     _ws.Cells["E2"].Value = Lang.wCurrCode + ":";

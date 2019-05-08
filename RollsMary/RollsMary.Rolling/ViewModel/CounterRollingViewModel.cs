@@ -360,6 +360,7 @@ namespace RollsMary.Rolling.ViewModel {
                 if (value != null && value != _selectedRollTran) {
                     GetRollTranDtlListData(value.wTranNo);
                     if (!string.IsNullOrEmpty(value.wBatchGuid)) {
+                        wSetType = false;
                         VisRollingKey = Visibility.Collapsed;
                         VisAddCapital = Visibility.Collapsed;
                         curBatchGuid = value.wBatchGuid;
@@ -699,7 +700,7 @@ namespace RollsMary.Rolling.ViewModel {
 
         void UcAgentRollingInfoVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "wRollTranRolling" && !__skipCheckAddCapital) {
-                if (UcAgentRollingInfoVM.wRollTranRolling != decimal.Zero) {
+                if (UcAgentRollingInfoVM.wRollTranRolling != decimal.Zero || !string.IsNullOrEmpty(curBatchGuid)) {
                     wSetType = false;
                     IsRollingAmountFocus = false;
                     IsRollingAmountFocus = true;
@@ -1179,12 +1180,15 @@ namespace RollsMary.Rolling.ViewModel {
                         value = "BG";
                     } else if (((Model.RollingModel)ParamIn).bFlowCd == "PropsChip") {
                         //2019-02-23 OP#25666 加上EC， NEB兩個籌碼處理
-                        if (((Model.RollingModel)ParamIn).wChipCode.Contains("EB") || ((Model.RollingModel)ParamIn).wChipCode.Contains("TB") || ((Model.RollingModel)ParamIn).wChipCode.Contains("EC") || ((Model.RollingModel)ParamIn).wChipCode.Contains("NEB")) {
-                            value = "BE";
-                        } else if (LoginInfo.wCompNo == 51 && ((Model.RollingModel)ParamIn).wChipCode.Contains("HKDCNYB")) {
-                            //2019-03-29 OP#26437,越南場館的籌碼需要使用HKDCNYB
-                            value = "BE";
-                        }
+                        //if (((Model.RollingModel)ParamIn).wChipCode.Contains("EB") || ((Model.RollingModel)ParamIn).wChipCode.Contains("TB") || ((Model.RollingModel)ParamIn).wChipCode.Contains("EC") || ((Model.RollingModel)ParamIn).wChipCode.Contains("NEB")) {
+                        //    value = "BE";
+                        //} else if (LoginInfo.wCompNo == 51 && ((Model.RollingModel)ParamIn).wChipCode.Contains("HKDCNYB")) {
+                        //    //2019-03-29 OP#26437,越南場館的籌碼需要使用HKDCNYB
+                        //    value = "BE";
+                        //}
+
+                        //2019-04-10  道具碼flow, showtype都設置為BE
+                        value = "BE";
                     }
                 }
 
@@ -1861,13 +1865,17 @@ namespace RollsMary.Rolling.ViewModel {
                             UcAgentVM.wAgentCodeIn = ((Model.RollingModel)ParamIn).bAgentCodeIn;
                             UcAgentVM.wIsEnabled = false;
                         }
-                        if (((Model.RollingModel)ParamIn).wChipCode.Contains("EB") || ((Model.RollingModel)ParamIn).wChipCode.Contains("TB") || ((Model.RollingModel)ParamIn).wChipCode.Contains("EC") || ((Model.RollingModel)ParamIn).wChipCode.Contains("NEB")) {
-                            _showType = "BE";
-                            wShowType = _showType;
-                        } else if (LoginInfo.wCompNo == 51 && ((Model.RollingModel)ParamIn).wChipCode.Contains("HKDCNYB")) {
-                            _showType = "BE";
-                            wShowType = _showType;
-                        }
+                        //2019-04-10  道具碼flow, showtype都設置為BE
+                        _showType = "BE";
+                        wShowType = _showType;
+                        //if (((Model.RollingModel)ParamIn).wChipCode.Contains("EB") || ((Model.RollingModel)ParamIn).wChipCode.Contains("TB") || ((Model.RollingModel)ParamIn).wChipCode.Contains("EC") || ((Model.RollingModel)ParamIn).wChipCode.Contains("NEB")) {
+                        //    _showType = "BE";
+                        //    wShowType = _showType;
+                        //} else if (LoginInfo.wCompNo == 51 && ((Model.RollingModel)ParamIn).wChipCode.Contains("HKDCNYB")) {
+                        //    _showType = "BE";
+                        //    wShowType = _showType;
+                        //}
+
                         wPassShowTypeCheck = 'Y';
 
                         if (VisPlayType == Visibility.Visible)
@@ -2406,6 +2414,13 @@ namespace RollsMary.Rolling.ViewModel {
                     }
                     wPassShowTypeCheck = 'Y';
                 }
+
+                //2019-04-10  道具碼flow, showtype都設置為BE
+                if (ParamIn.bFlowCd == "PropsChip") {
+                    _saveShowType = "BE";
+                    wPassShowTypeCheck = 'Y';
+                }
+
                 GetRollTranDtlByTranNoResult _RollTranDtl = new GetRollTranDtlByTranNoResult() {
                     wAgentCodeIn = UcAgentVM.wAgentCodeIn,
                     wAgentCode = UcAgentVM.AgentData.wAgentCode,

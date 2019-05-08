@@ -230,9 +230,9 @@ namespace RollsMary.Data.Infos.Report.Store {
                 foreach (var _Curr in _Currlst) {
                     _sheet = __excel.Worksheets[0];
                     if (_CurWorksheets > 0) {
-                        _sheet = __excel.Worksheets.AddCopy(_Curr.Key.wCurrCode, _sheet);
+                        _sheet = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_Curr.Key.wCurrCode) ? "NIL" : _Curr.Key.wCurrCode, _sheet);
                     } else {
-                        _sheet.Name = _Curr.Key.wCurrCode;
+                        _sheet.Name = string.IsNullOrWhiteSpace(_Curr.Key.wCurrCode) ? "NIL" : _Curr.Key.wCurrCode;
                     }
 
                     _sheet.Cells["D2"].Value = _Curr.Key.wCurrCode;// __wcf.GetCurrCode(pLocation);

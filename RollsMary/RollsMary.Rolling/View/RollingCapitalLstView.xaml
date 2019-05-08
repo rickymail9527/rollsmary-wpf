@@ -85,7 +85,9 @@
                         <GridView>
                             <GridViewColumn DisplayMemberBinding="{Binding wAgentCardCodeDisplay}" Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.global_txtName}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollIOUTranTypeLst.Options}}" Header="{x:Static lang:Lang.wTranType}" />
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollIOUTranTypeLst.Options}}" Header="{x:Static lang:Lang.wTranType}" />-->
+
+                            <GridViewColumn DisplayMemberBinding="{Binding wTranType_Display}" Header="{x:Static lang:Lang.wTranType}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wRolling, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtRollTranAmtTenk}" />
                             <GridViewColumn Header="{x:Static lang:Lang.txtATARefNo}">
                                 <GridViewColumn.CellTemplate>
@@ -104,6 +106,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wIOURefNo}" Header="{x:Static lang:Lang.wIOURefNo}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wRollDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_PartYear_DATEMINUTE}}" Header="{x:Static lang:Lang.txtRollTranTime}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrency}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.global_txtRemark}" />

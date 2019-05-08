@@ -55,7 +55,7 @@ namespace RollsMary.Data.Infos.Report {
 
                     foreach (KeyValuePair<string, List<GetRptTelebetAgentWalletTranResult>> _itemLst in _rtnLst) {
                         int _StartRow = 6;
-                        ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                        ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                         List<GetRptTelebetAgentWalletTranResult> _datalst = _itemLst.Value;
                         _ALChars = "HKLMN".ToCharArray();
                         foreach (GetRptTelebetAgentWalletTranResult item in _datalst) {

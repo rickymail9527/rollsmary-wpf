@@ -893,20 +893,6 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spa.ActionHotelChangeCheckIn" Method="ActionHotelChangeCheckIn">
-    <Parameter Name="pXMLBooking" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
-    <Parameter Name="pIsUpdateChangeCheckIn" Type="System.Boolean" DbType="Bit" />
-    <Parameter Name="pBookingRoomRowId" Type="System.Int64" DbType="BigInt" Direction="InOut" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="ActionHotelChangeCheckInResult">
-      <Column Name="RowId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spa.ActionRoomBookingDetails" Method="ActionRoomBookingDetails">
     <Parameter Name="pXMLBooking" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pXMLRoomBookingDetail" Type="System.Xml.Linq.XElement" DbType="Xml" />
@@ -6902,6 +6888,21 @@
       <Column Name="wRepStatusColor" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
       <Column Name="wUpdDt" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
       <Column Name="wUpdBy" Type="System.String" DbType="NVarChar(71) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.ActionHotelChangeCheckIn" Method="ActionHotelChangeCheckIn">
+    <Parameter Name="pXMLBooking" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pIsUpdateChangeCheckIn" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="pBookingRoomRowId" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="pHotelChangeRid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="ActionHotelChangeCheckInResult">
+      <Column Name="RowId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

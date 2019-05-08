@@ -50,9 +50,11 @@ namespace RollsMary.Share.Global.OptionLst {
             //_lst_RollSource_Hold_IOU.Add(new RollSourceModel() { Key = "HOLD_MAXIOU", Title = Lang.typeMarkerActionType_HOLDMAXIOU, wTranType = "CIO" });
 
 
-            _lst_RollSource_All.Add(new RollSourceModel() { Key = "POKER", Title = Lang.RollSourceType_POKER, wTranType = "PO" });
+            
             _lst_RollSource_All.Add(new RollSourceModel() { Key = "", Title = "", wTranType = "" });
             _lst_RollSource_All.AddRange(_lst_RollSource);
+            _lst_RollSource_All.Add(new RollSourceModel() { Key = "POKER", Title = Lang.RollSourceType_POKER, wTranType = "PO" });
+
             //_lst_RollSource_All.AddRange(_lst_RollSource_Hold_Store);
             //_lst_RollSource_All.AddRange(_lst_RollSource_Hold_Comm);
             //_lst_RollSource_All.AddRange(_lst_RollSource_Hold_IOU);

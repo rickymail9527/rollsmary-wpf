@@ -137,6 +137,7 @@ namespace RollsMary.Data.Infos.Report {
 
             Dictionary<string, List<GetRptMarkerReturnTypeLstResult>> _dict = new Dictionary<string, List<GetRptMarkerReturnTypeLstResult>>();
             if (_allLst.Count() > 0) {
+                string _curCode = "";
                 foreach (GetRptMarkerReturnTypeLstResult _rec in _allLst) {
                     if (!__isMacauTime && _rec.wIOUDate != null) {
                         _rec.wIOUDate = ((DateTime)_rec.wIOUDate).AddHours(-8).AddHours(__timeZoneDiff);
@@ -146,11 +147,11 @@ namespace RollsMary.Data.Infos.Report {
                         _rec.wRtnDate = ((DateTime)_rec.wRtnDate).AddHours(-8).AddHours(__timeZoneDiff);
                         ((DateTime)_rec.wRtnDate).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wRtnDate)) ? 1 : 0);
                     }
-
-                    if (_dict.ContainsKey(_rec.wCurrCode)) {
-                        _dict[_rec.wCurrCode].Add(_rec);
+                    _curCode = string.IsNullOrWhiteSpace(_rec.wCurrCode) ? "" : _rec.wCurrCode;
+                    if (_dict.ContainsKey(_curCode)) {
+                        _dict[_curCode].Add(_rec);
                     } else {
-                        _dict.Add(_rec.wCurrCode, new List<GetRptMarkerReturnTypeLstResult>() { _rec });
+                        _dict.Add(_curCode, new List<GetRptMarkerReturnTypeLstResult>() { _rec });
                     }
                 }
             }
@@ -214,7 +215,7 @@ namespace RollsMary.Data.Infos.Report {
                 _tempWS.Cells["Z" + _headerRowStr].Value = langDict["txtIOUNoOfOverDue"];
 
                 foreach (KeyValuePair<string, List<GetRptMarkerReturnTypeLstResult>> _itemLst in _dict) {
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                     _ws.Cells["F3"].Value = _itemLst.Key;
                     List<GetRptMarkerReturnTypeLstResult> _lst = _itemLst.Value;
 

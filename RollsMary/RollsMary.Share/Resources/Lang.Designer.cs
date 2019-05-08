@@ -6010,6 +6010,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 退碼後戶口轉碼為負數\r\n轉碼數:{0}萬 \r\n本場轉碼{1}萬 \r\n本廳本日轉碼{2}萬 \r\n本廳本月轉碼{3}萬.
+        /// </summary>
+        public static string global_msgNegativeAmtAfterRolling_DTL {
+            get {
+                return ResourceManager.GetString("global_msgNegativeAmtAfterRolling_DTL", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 沒有可用跟單員工.
         /// </summary>
         public static string global_msgNoAvaibleFollower {
@@ -14488,6 +14497,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Outs 輸入資料不正確.
+        /// </summary>
+        public static string poker_missingOuts {
+            get {
+                return ResourceManager.GetString("poker_missingOuts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 佣金率不可以超過2%.
         /// </summary>
         public static string poker_msgCommRateCanNotMoreThan2_ {
@@ -16765,6 +16783,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 不包括柴戶口轉碼.
+        /// </summary>
+        public static string txt_ExcludePropsChipAcct {
+            get {
+                return ResourceManager.GetString("txt_ExcludePropsChipAcct", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 凍M資料.
         /// </summary>
         public static string txt_FreezeData {
@@ -17949,6 +17976,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAddNewMarker {
             get {
                 return ResourceManager.GetString("txtAddNewMarker", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 新增客戶背景資料報告.
+        /// </summary>
+        public static string txtAddNewMDAGENTINFODTL {
+            get {
+                return ResourceManager.GetString("txtAddNewMDAGENTINFODTL", resourceCulture);
             }
         }
         
@@ -30780,6 +30816,15 @@ namespace RollsMary.Share.Resources {
         public static string txtExcludePokerComm {
             get {
                 return ResourceManager.GetString("txtExcludePokerComm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不包括柴戶口轉碼.
+        /// </summary>
+        public static string txtExcludePropsChipAcctRolling {
+            get {
+                return ResourceManager.GetString("txtExcludePropsChipAcctRolling", resourceCulture);
             }
         }
         
@@ -50105,6 +50150,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 結餘點報表(E城).
+        /// </summary>
+        public static string txtRemainAmount {
+            get {
+                return ResourceManager.GetString("txtRemainAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 剩餘寬限天數.
         /// </summary>
         public static string txtRemainCreditDay {
@@ -51694,6 +51748,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRollInTimeMustInTripDate {
             get {
                 return ResourceManager.GetString("txtRollInTimeMustInTripDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 泥碼不能與其他來源同時操作.
+        /// </summary>
+        public static string txtRollSourceWithNNChip {
+            get {
+                return ResourceManager.GetString("txtRollSourceWithNNChip", resourceCulture);
             }
         }
         
@@ -57103,6 +57166,15 @@ namespace RollsMary.Share.Resources {
         public static string txtTeamList {
             get {
                 return ResourceManager.GetString("txtTeamList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 組別地區.
+        /// </summary>
+        public static string txtTeamLocation {
+            get {
+                return ResourceManager.GetString("txtTeamLocation", resourceCulture);
             }
         }
         
@@ -73842,11 +73914,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 水錢(E城)報表.
+        /// </summary>
+        public static string typeRTELEBETTIPSSCMV3RPT_REPORT {
+            get {
+                return ResourceManager.GetString("typeRTELEBETTIPSSCMV3RPT_REPORT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 好E投結餘點報表.
         /// </summary>
         public static string typeRTELEBWALLETTRAN_REMAINAMOUNT_RPT_Report {
             get {
                 return ResourceManager.GetString("typeRTELEBWALLETTRAN_REMAINAMOUNT_RPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to E城好E投結餘點報表.
+        /// </summary>
+        public static string typeRTELEBWALLETTRAN_REMAINAMOUNT_SCMV3_RPT_REPORT {
+            get {
+                return ResourceManager.GetString("typeRTELEBWALLETTRAN_REMAINAMOUNT_SCMV3_RPT_REPORT", resourceCulture);
             }
         }
         
@@ -74882,6 +74972,15 @@ namespace RollsMary.Share.Resources {
         public static string typeStatus_EXPIRED {
             get {
                 return ResourceManager.GetString("typeStatus_EXPIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不批准.
+        /// </summary>
+        public static string typeStatus_F {
+            get {
+                return ResourceManager.GetString("typeStatus_F", resourceCulture);
             }
         }
         

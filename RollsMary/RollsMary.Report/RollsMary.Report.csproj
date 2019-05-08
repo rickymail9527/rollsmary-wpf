@@ -122,6 +122,7 @@
     <Compile Include="Helpers\CRMRptOptionLst\VoucherTypeLst.cs" />
     <Compile Include="Helpers\InsertAutoCompleteTextBox.cs" />
     <Compile Include="Helpers\InsertMComboBox.cs" />
+    <Compile Include="Helpers\RptOptionLst\ChipTypeAllLst.cs" />
     <Compile Include="Helpers\RptOptionLst\AgentAccountTypeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ContactTranCategoryLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ContactTranDeptLst.cs" />

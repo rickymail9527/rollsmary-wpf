@@ -3740,7 +3740,7 @@ namespace RollsMary.Store.ViewModel {
                                         UcAmount_DepositTypeVM.wAmount + UcAmount_DepositTypeVM.wAmount_Win + UcAmount_DepositTypeVM.wAmount_CashChip
                                         + UcAmount_DepositTypeVM.wAmount_Cheque + UcAmount_DepositTypeVM.wAmount_Commission + UcAmount_DepositTypeVM.wAmount_RemittanceTran
                                         : UcAmountVM.wAmount + UcAmountVM.wAmount_Win,
-                            wCurrCode = IsShowUCAmtDepositType ?  UcAmount_DepositTypeVM.wCurrCode : UcAmountVM.wCurrCode,
+                            wCurrCode = IsShowUCAmtDepositType ? UcAmount_DepositTypeVM.wCurrCode : UcAmountVM.wCurrCode,
                             wFxRate = IsShowUCAmtDepositType ? UcAmount_DepositTypeVM.wFxRate : UcAmountVM.wFxRate,
                             wFxRateToHKD = IsShowUCAmtDepositType ? UcAmount_DepositTypeVM.wFxRate : UcAmountVM.wFxRate,
                             wRefNo = "",
@@ -5206,7 +5206,14 @@ namespace RollsMary.Store.ViewModel {
                                           );
             }
 
-            wSysRemark_Org = string.Concat(_Remark_Fm, string.IsNullOrEmpty(_Remark_Fm) ? "" : "\r\n", _Remark_To);
+            string _extendSysRemark_Org = string.Empty;
+            //電投加上系統內部備註, 好E投不用
+            if (ParamIn.bFlowCd == "SCMv3_APlay" || ParamIn.bFlowCd == "SCMv3_BPlay") {
+                _extendSysRemark_Org = string.Concat(" [", Lang.txtSession, ":", ((FinancialCentreModel)ParamIn).wAdmissionID, "]");
+            }
+
+
+            wSysRemark_Org = string.Concat(_Remark_Fm, string.IsNullOrEmpty(_Remark_Fm) ? "" : "\r\n", _Remark_To, _extendSysRemark_Org);
         }
 
         private string Get_IOURemark(string pRefNo, string pTranType) {

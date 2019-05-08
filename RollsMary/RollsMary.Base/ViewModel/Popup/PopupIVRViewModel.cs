@@ -2951,29 +2951,25 @@ namespace RollsMary.Base.ViewModel.Popup {
             bool _isCallIOU = false;
 
             if (SysInfo.CiscoOut != null && pMessage.Guid == SysInfo.CiscoOut.Guid) {
-                if (pMessage.Status != "0007") {
-                    CiscoOutStatus = (pMessage.Message ?? "") + (!string.IsNullOrEmpty(pMessage.Status) ? ("(" + pMessage.Status + ")") : "");
-                    CiscoOutStatusCode = pMessage.Status;
-
-                    SysInfo.CiscoOut.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + CiscoOutStatus + "\r\n" + SysInfo.CiscoOut.StatusHistory;
-                    RaisePropertyChanged("IsCiscoStarted");
-
-                    if (IVRAuthPerson != null)
-                        IVRAuthPerson.wCiscoStatus = new CiscoStatus() { wGuid = SysInfo.CiscoOut.Guid, wInOutType = CiscoInOutType.Out, wStatusCode = pMessage.Status, wAgentCodeIn = SysInfo.CiscoOut.AgentCodeIn };
-                }
+                CiscoOutStatus = (pMessage.Message ?? "") + (!string.IsNullOrEmpty(pMessage.Status) ? ("(" + pMessage.Status + ")") : "");
+                CiscoOutStatusCode = pMessage.Status;
 
                 if (pMessage.Status == "2000")
                     MessageBox.Show(CiscoOutStatus);
 
+                SysInfo.CiscoOut.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + CiscoOutStatus + "\r\n" + SysInfo.CiscoOut.StatusHistory;
+                RaisePropertyChanged("IsCiscoStarted");
+
+                if (IVRAuthPerson != null)
+                    IVRAuthPerson.wCiscoStatus = new CiscoStatus() { wGuid = SysInfo.CiscoOut.Guid, wInOutType = CiscoInOutType.Out, wStatusCode = pMessage.Status, wAgentCodeIn = SysInfo.CiscoOut.AgentCodeIn };
+
                 _isCallOut = true;
             } else if (SysInfo.CiscoIn != null && pMessage.Guid == SysInfo.CiscoIn.Guid) {
-                if (pMessage.Status != "0007") {
-                    string _displayStr = (pMessage.Message ?? "") + (!string.IsNullOrEmpty(pMessage.Status) ? ("(" + pMessage.Status + ")") : "");
-                    ShowMessage(DialogType.Information, _displayStr, 15);
+                string _displayStr = (pMessage.Message ?? "") + (!string.IsNullOrEmpty(pMessage.Status) ? ("(" + pMessage.Status + ")") : "");
+                ShowMessage(DialogType.Information, _displayStr, 15);
 
-                    SysInfo.CiscoIn.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + _displayStr + "\r\n" + SysInfo.CiscoIn.StatusHistory;
-                    RaisePropertyChanged("IsCiscoStarted");
-                }
+                SysInfo.CiscoIn.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + _displayStr + "\r\n" + SysInfo.CiscoIn.StatusHistory;
+                RaisePropertyChanged("IsCiscoStarted");
 
                 _isCallIn = true;
             } else if (SysInfo.CiscoIOU != null && pMessage.Guid == SysInfo.CiscoIOU.Guid) {
@@ -3269,8 +3265,9 @@ namespace RollsMary.Base.ViewModel.Popup {
                 }
             }
 
-            if (pMessage.Status == "0007" && (_isCallIn || _isCallOut || _isCallIOU)) { //Check PIN                
+            if (pMessage.Status == "0007" && (_isCallIn || _isCallOut || _isCallIOU)) { //Check PIN
                 pMessage.Status = "1200";
+
                 string _decryptedPIN = "";
                 using (RSACryptoServiceProvider _rsa = new RSACryptoServiceProvider()) {
                     try {
@@ -3292,82 +3289,47 @@ namespace RollsMary.Base.ViewModel.Popup {
                             RaisePropertyChanged("IsCiscoStarted");
                         }
 
+
+
                         return;
                     }
                 }
 
-                string _ciscoGuid = "";
-                if (_isCallIn) {
-                    _ciscoGuid = SysInfo.CiscoIn.Guid;
-                }
-                else if (_isCallOut) {
-                    _ciscoGuid = SysInfo.CiscoOut.Guid;
-                } else if (_isCallIOU) {
-                    _ciscoGuid = SysInfo.CiscoIOU.Guid;
-                }
-
-                GetCheckIVRRp _rp = __repository.GetCheckIVR(new GetCheckIVRRt() {
-                    pIVRPwd = _symCrpt.Encrypt(_decryptedPIN),
-                    pAgentCodeIn = __PageAgentCodeIn,
-                    pCheckAgentCodeIn = IVRAuthPerson.wAgentCodeIn,
-                    pPageAgentCodeIn = __PageAgentCodeIn,
-                    pGuid = _ciscoGuid
-                });
 
                 //    if ((IVRAuthPerson.wIVRPwd ?? "") == _symCrpt.Encrypt(_decryptedPIN)) {
-                if (_rp.wLst.FirstOrDefault().wResult == "Y") {
-                    ((Model.ActionByModel)ParamIn).pToken = __wToken;
-                    ((Model.ActionByModel)ParamIn).pIVRStatus = IVRStatus.PASSED;
-                    ((Model.ActionByModel)ParamIn).pAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
-                    ((Model.ActionByModel)ParamIn).pIVRpw = _symCrpt.Encrypt(_decryptedPIN);
+                ((Model.ActionByModel)ParamIn).pToken = __wToken;
+                ((Model.ActionByModel)ParamIn).pIVRStatus = IVRStatus.PASSED;
+                ((Model.ActionByModel)ParamIn).pAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
+                ((Model.ActionByModel)ParamIn).pIVRpw = _symCrpt.Encrypt(_decryptedPIN);
 
-                    SysInfo.IVR = new IVRModel();
-                    SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
-                    SysInfo.IVR.wAgentCodeIn = __PageAgentCodeIn;
-                    SysInfo.IVR.wCheckAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
-                    SysInfo.IVR.wIVRpw = _symCrpt.Encrypt(_decryptedPIN);
-                    SysInfo.IVR.wAgentCode_Display = IVRAuthPerson.wAgentCode_Display;
+                SysInfo.IVR = new IVRModel();
+                SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
+                SysInfo.IVR.wAgentCodeIn = __PageAgentCodeIn;
+                SysInfo.IVR.wCheckAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
+                SysInfo.IVR.wIVRpw = _symCrpt.Encrypt(_decryptedPIN);
+                SysInfo.IVR.wAgentCode_Display = IVRAuthPerson.wAgentCode_Display;
 
-                    ShowMessage(DialogType.Information, Lang.txtInfoIVRAuthSuccess);
-                    MessageBox.Show(Lang.txtInfoIVRAuthSuccess);
+                ShowMessage(DialogType.Information, Lang.txtInfoIVRAuthSuccess);
+                MessageBox.Show(Lang.txtInfoIVRAuthSuccess);
 
-                    if (SysInfo.CiscoOut != null && pMessage.Guid == SysInfo.CiscoOut.Guid) {
-                        SysInfo.CiscoOut.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + Lang.txtInfoIVRAuthSuccess + "\r\n" + SysInfo.CiscoOut.StatusHistory;
-                        RaisePropertyChanged("IsCiscoStarted");
-                    } else if (SysInfo.CiscoIn != null && pMessage.Guid == SysInfo.CiscoIn.Guid) {
-                        SysInfo.CiscoIn.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + Lang.txtInfoIVRAuthSuccess + "\r\n" + SysInfo.CiscoIn.StatusHistory;
-                        RaisePropertyChanged("IsCiscoStarted");
-                    } else if (SysInfo.CiscoIOU != null && pMessage.Guid == SysInfo.CiscoIOU.Guid) {
-                        SysInfo.CiscoIOU.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + Lang.txtInfoIVRAuthSuccess + "\r\n" + SysInfo.CiscoIOU.StatusHistory;
-                        RaisePropertyChanged("IsCiscoStarted");
+                if (SysInfo.CiscoOut != null && pMessage.Guid == SysInfo.CiscoOut.Guid) {
+                    SysInfo.CiscoOut.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + Lang.txtInfoIVRAuthSuccess + "\r\n" + SysInfo.CiscoOut.StatusHistory;
+                    RaisePropertyChanged("IsCiscoStarted");
+                } else if (SysInfo.CiscoIn != null && pMessage.Guid == SysInfo.CiscoIn.Guid) {
+                    SysInfo.CiscoIn.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + Lang.txtInfoIVRAuthSuccess + "\r\n" + SysInfo.CiscoIn.StatusHistory;
+                    RaisePropertyChanged("IsCiscoStarted");
+                } else if (SysInfo.CiscoIOU != null && pMessage.Guid == SysInfo.CiscoIOU.Guid) {
+                    SysInfo.CiscoIOU.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + Lang.txtInfoIVRAuthSuccess + "\r\n" + SysInfo.CiscoIOU.StatusHistory;
+                    RaisePropertyChanged("IsCiscoStarted");
 
-                        this.ParamOut = new ModelBase() {
-                            bFunctionCd = this.FunctionCd,
-                            bGuid = ParamIn.bGuid,
-                            bMsg = SysInfo.CiscoIOU.Status
-                        };
-                    }
-
-                    string _displayStr = (pMessage.Message ?? "") + (!string.IsNullOrEmpty(pMessage.Status) ? ("(" + pMessage.Status + ")") : "");
-                    ShowMessage(DialogType.Information, _displayStr, 15);
-
-                    PopupClose(true);
-                } else {
-                    if (SysInfo.CiscoOut != null && pMessage.Guid == SysInfo.CiscoOut.Guid) {
-                        SysInfo.CiscoOut.StatusHistory += DateTime.Now.ToString("MM-dd HH:mm:ss") + Lang.msgErrIVRAuthFail + ": Agent mismatch IVR" + "\r\n";
-                        RaisePropertyChanged("IsCiscoStarted");
-                    } else if (SysInfo.CiscoIn != null && pMessage.Guid == SysInfo.CiscoIn.Guid) {
-                        SysInfo.CiscoIn.StatusHistory += DateTime.Now.ToString("MM-dd HH:mm:ss") + Lang.msgErrIVRAuthFail + ": Agent mismatch IVR" + "\r\n";
-                        RaisePropertyChanged("IsCiscoStarted");
-                    } else if (SysInfo.CiscoIOU != null && pMessage.Guid == SysInfo.CiscoIOU.Guid) {
-                        SysInfo.CiscoIOU.StatusHistory += DateTime.Now.ToString("MM-dd HH:mm:ss") + Lang.msgErrIVRAuthFail + ": Agent mismatch IVR" + "\r\n";
-                        RaisePropertyChanged("IsCiscoStarted");
-                    }
-                    
-                    ShowMessage(DialogType.Information, Lang.msgErrIVRAuthFail, 15);
-
-                    return;
+                    this.ParamOut = new ModelBase() {
+                        bFunctionCd = this.FunctionCd,
+                        bGuid = ParamIn.bGuid,
+                        bMsg = SysInfo.CiscoIOU.Status
+                    };
                 }
+
+                PopupClose(true);
             }
             // }
             //else if (pMessage.Status == "0001") { //Reset PIN

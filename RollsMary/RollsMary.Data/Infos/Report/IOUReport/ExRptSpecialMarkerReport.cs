@@ -115,6 +115,7 @@ namespace RollsMary.Data.Infos.Report {
                 List<GetRptSpecialMarkerResult> _lstAll = _info.GetSpecialMarkerReport(pAgentCodeIn, "N", pSearchType, pShowSubLevel, pCompanies, pCages, pRefNo, pSettleDate, pShift, pLineGrp, pShowLevel,
                                                                           pShowOverDueOnly, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, _pType, pFDate, pTDate, pShowNonSettle, pOperateRefNo, pForeignTourNo, pLangCode, pIncludeNonSettle, pIncludeInactiveAccount);
                 Dictionary<string, List<GetRptSpecialMarkerResult>> _dict = new Dictionary<string, List<GetRptSpecialMarkerResult>>();
+                string _curCode = "";
                 if (_lstAll.Count() > 0) {
                     foreach (GetRptSpecialMarkerResult _rec in _lstAll) {
                         if (!__isMacauTime && _rec.wCurDateTime != null) {
@@ -129,11 +130,11 @@ namespace RollsMary.Data.Infos.Report {
                             _rec.wCheckOutDateTime = ((DateTime)_rec.wCheckOutDateTime).AddHours(-8).AddHours(__timeZoneDiff);
                             ((DateTime)_rec.wCheckOutDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wCheckOutDateTime)) ? 1 : 0);
                         }
-
-                        if (_dict.ContainsKey(_rec.wSettleCurrCode)) {
-                            _dict[_rec.wSettleCurrCode].Add(_rec);
+                        _curCode = string.IsNullOrWhiteSpace(_rec.wSettleCurrCode) ? "" : _rec.wSettleCurrCode;
+                        if (_dict.ContainsKey(_curCode)) {
+                            _dict[_curCode].Add(_rec);
                         } else {
-                            _dict.Add(_rec.wSettleCurrCode, new List<GetRptSpecialMarkerResult>() { _rec });
+                            _dict.Add(_curCode, new List<GetRptSpecialMarkerResult>() { _rec });
                         }
                     }
                 }
@@ -174,7 +175,7 @@ namespace RollsMary.Data.Infos.Report {
                 _tempWS.Cells["I5"].Value = Lang.txtLineGrp + "： " + pShowLineGrp;
                 _tempWS.Cells["J5"].Value = (pIncludeOthLineGrp == "Y") ? "(" + Lang.txtIncludePartner + ")" : "";
                 foreach (KeyValuePair<string, List<GetRptSpecialMarkerResult>> _itemLst in _dict) {
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                     int index = 0;
                     int startRows = 8;
                     _ws.Cells["F3"].Value = _itemLst.Key;

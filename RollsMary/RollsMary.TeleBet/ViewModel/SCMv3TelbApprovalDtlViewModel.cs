@@ -179,6 +179,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 Set_CommandEnable(CommandLst.PrintCommand, false);
                 HideColumns = "0,1,2,3";
             }
+            IsShowEasyBet = false;//20190409 fix 從菲律賓中央轉場到晨麗2 晨麗2顯示好E投部分的bug
             if (SysInfo.GetLoginInfoSysParam("SCMV3_SHOW_EASYBET_COMPLST", "").Split(',').Contains(LoginInfo.wCompNo.ToString())) {//R#56462,OP#25694,好E投部分需要處理所有Request 都到菲律賓中央確認,所以暫時E城出碼部分只有菲律賓中央確認可以顯示
                 IsShowEasyBet = true;
             }

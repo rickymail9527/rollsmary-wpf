@@ -86,9 +86,9 @@ namespace RollsMary.Data.Infos.Report {
                 foreach (var _Curr in _CurLocGrplst) {
                     _sheet = __excel.Worksheets[0];
                     if (_CurWorksheets > 0) {
-                        _sheet = __excel.Worksheets.AddCopy(_Curr.wTitle, _sheet);
+                        _sheet = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_Curr.wTitle) ? "NIL" : _Curr.wTitle, _sheet);
                     } else {
-                        _sheet.Name = _Curr.wTitle;
+                        _sheet.Name = string.IsNullOrWhiteSpace(_Curr.wTitle) ? "NIL" : _Curr.wTitle;
                     }
                     _CurWorksheets++;
                 }
@@ -384,9 +384,9 @@ namespace RollsMary.Data.Infos.Report {
                 foreach (var _Curr in _CurLocGrplst) {
                     _sheet = __excel.Worksheets[0];
                     if (_CurWorksheets > 0) {
-                        _sheet = __excel.Worksheets.AddCopy(_Curr.wTitle, _sheet);
+                        _sheet = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_Curr.wTitle) ? "NIL" : _Curr.wTitle, _sheet);
                     } else {
-                        _sheet.Name = _Curr.wTitle;
+                        _sheet.Name = string.IsNullOrWhiteSpace(_Curr.wTitle) ? "NIL" : _Curr.wTitle;
                     }
                     _CurWorksheets++;
                 }

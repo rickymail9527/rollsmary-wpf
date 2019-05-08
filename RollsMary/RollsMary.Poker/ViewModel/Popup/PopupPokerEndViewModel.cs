@@ -186,11 +186,19 @@ namespace RollsMary.Poker.ViewModel.Popup {
         }
 
         public override bool Before_SaveCommand() {
-            if (wPokerPlayerEndGameType == null && ParamIn.bFunctionCd == "POPUPPOKERPLAYEREND") {
+            if (wPokerPlayerEndGameType == null && ParamIn.bFlowCd == "POPUPPOKERPLAYEREND") {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
             }
+
             return base.Before_SaveCommand();
+        }
+
+        public override void PopupClose(bool pResult = false) {
+            if (PokerInsuranceRatioLst != null) {
+                ParamOut = new ModelBase() { bFlowCd = ParamIn.bFlowCd };
+            }
+            base.PopupClose(pResult);
         }
 
         public override void Run_SaveCommand() {
@@ -252,12 +260,12 @@ namespace RollsMary.Poker.ViewModel.Popup {
                             wCapitalChipAmt = PokerInsuranceTranDtlResult.CapitalChipAmt;
                             wWinLossAmt = PokerInsuranceTranDtlResult.WinLossAmt;
                         }
-                        if (ParamIn.bFunctionCd == "POPUPPOKERGAMEEND") {
+                        if (ParamIn.bFlowCd == "POPUPPOKERGAMEEND") {
                             PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>(_rp2.wLst.Where(x => x.RecStage == "ACTIVE").ToList());
                             IsShowPlayerEndGameType = Visibility.Collapsed;
                             ViewModeTitle = Lang.txtPokerGame_Ended;
                             IsShowSettlement = Visibility.Visible;
-                        } else if (ParamIn.bFunctionCd == "POPUPPOKERPLAYEREND") {
+                        } else if (ParamIn.bFlowCd == "POPUPPOKERPLAYEREND") {
                             PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>(_rp2.wLst.Where(w => w.AgentCodeIn == ParamIn.bAgentCodeIn && w.RecStage == "ACTIVE").ToList());
                             ViewModeTitle = Lang.txtPokerPlayer_Departured;
                         }
@@ -281,7 +289,8 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 SetProcessPokerSettlementRt _rt = new SetProcessPokerSettlementRt();
                 List<AgentListItem> _agentList = new List<AgentListItem>();
 
-                if (PokerTranAgentLst.Any() && ParamIn != null) {
+                //   if (PokerTranAgentLst.Any() && ParamIn != null) {
+                if (ParamIn != null) {
                     foreach (GetPokerTranAgentLstResult item in PokerTranAgentLst) {
                         _agentList.Add(new AgentListItem {
                             AgentCodeIn = item.AgentCodeIn,
@@ -297,7 +306,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                     _rt.pMainCompNo = 10;
                     _rt.pUpdBy = base.UpdateUserRid ?? 0;
 
-                    if (ParamIn.bFunctionCd == "POPUPPOKERPLAYEREND") {
+                    if (ParamIn.bFlowCd == "POPUPPOKERPLAYEREND") {
 
                         List<InsRatioItem> _insRatioList = new List<InsRatioItem>();
 
@@ -320,7 +329,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                             ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.ToString());
                         }
 
-                    } else if (ParamIn.bFunctionCd == "POPUPPOKERGAMEEND") {
+                    } else if (ParamIn.bFlowCd == "POPUPPOKERGAMEEND") {
 
 
                         _rt.pPokerInsTranRID = ParamIn.bRowID2;
@@ -346,7 +355,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
             } finally {
                 IsBusy = false;
-                if (_rtn.msg == "OK") {
+                if (_rtn.msg == "OK" && ParamIn.bFlowCd != "POPUPPOKERGAMEEND") {
                     ModelBase _param = new ModelBase() {
                         bActionType = ActionType.EDIT,
                         bFunctionCd = ViewModelCode.POPUPPOKERINSURANCETRAN,

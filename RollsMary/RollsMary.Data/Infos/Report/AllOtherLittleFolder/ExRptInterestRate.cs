@@ -70,7 +70,7 @@ namespace RollsMary.Data.Infos.Report {
                                 orderby e.wRowId
                                 select e).ToList();
                         if (_excelSheet + 1 != _excelSheetCount) {
-                            __excel.Worksheets.AddCopy(_header.wCurrCode, __excel.Worksheets[_excelSheet]);
+                            __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_header.wCurrCode) ? "NIL" : _header.wCurrCode, __excel.Worksheets[_excelSheet]);
                         } else {//總表
                             __excel.Worksheets.AddCopy("ALL", __excel.Worksheets[_excelSheet]);
                         }

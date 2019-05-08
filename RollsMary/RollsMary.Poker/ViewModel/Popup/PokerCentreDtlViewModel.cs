@@ -41,12 +41,14 @@ namespace RollsMary.Poker.ViewModel.Popup {
             //PokerTranCentreRequestResult = ((GetPokerTranCentreRequestResult)ParamIn.bData).CastWithPropertyNames<GetPokerTranCentreRequestResult>();  //2019-04-24 改為縱GetPokerTranCentreRequestByRowID獲取
             ModuleTitle = Lang.typeSCMV3TELBAPPROVALINFO_Core;
             TitleName = Lang.typeSCMV3TELBAPPROVALINFO_Core;
+            HideColumns = "5";
             if (((GetPokerTranCentreRequestResult)ParamIn.bData).RecType == "FUND_OUT" || ((GetPokerTranCentreRequestResult)ParamIn.bData).RecType == "CREDIT") {
                 ModuleTitle = Lang.txtPokerApproveFoundOut;
                 TitleName = Lang.txtPokerApproveFoundOut;
                 AmountTitle = Lang.txtRequestPokerFoundOutAmt;
                 IsFoundIn = false;
                 IsShowReturnBtn = true;
+                HideColumns = "";
             }
             LoadData();
             base.Preload();
@@ -131,6 +133,10 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 }
             }
         }
+
+        private string __HideColumns = "";
+        public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
+
         private ObservableCollection<GetPokerTranCentreResponse_ByRowIDResult> _PokerTranCentreResponseECHIPResult;
         public ObservableCollection<GetPokerTranCentreResponse_ByRowIDResult> PokerTranCentreResponseECHIPResult {
             get { return _PokerTranCentreResponseECHIPResult; }
@@ -266,6 +272,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                         _FactChipAmt = PokerTranCentreRequestResult.ChipAmt.Value;
                         RaisePropertyChanged("FactChipAmt");
                     } else {
+                        PokerTranCentreRequestResult = new GetPokerTranCentreRequestByRowIDResult();
                         ShowMessage(DialogType.Information, Lang.txtNoData);
                     }
                 } else {
@@ -273,7 +280,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rpPoker.msg);
                 }
 
-                GetPokerTranCentreResponse_ByRowIDRt _rt = new GetPokerTranCentreResponse_ByRowIDRt() { pPokerTranCentreRID = PokerTranCentreRequestResult.RowID.Value };
+                GetPokerTranCentreResponse_ByRowIDRt _rt = new GetPokerTranCentreResponse_ByRowIDRt() { pPokerTranCentreRID = PokerTranCentreRequestResult.RowID == null ? 0 : PokerTranCentreRequestResult.RowID.Value };
                 GetPokerTranCentreResponse_ByRowIDRp _rp = await _repository.GetPokerTranCentreResponse_ByRowID(_rt);
                 if (_rp.msg == "OK" || _rp.msg == null) {
                     if (_rp.wRecordCount > 0) {

@@ -771,9 +771,11 @@
     <Compile Include="Extend\Telebet\GetTelebetTranDtlLst_ByRowIDResult.cs" />
     <Compile Include="Extend\Telebet\GetTelebetTranDtlLst_TelebetResult.cs" />
     <Compile Include="Extend\Telebet\GetCustomerTelbV2Result.cs" />
+    <Compile Include="Extend\Telebet\GetTelebetTranDtlTransferAllTranResult.cs" />
     <Compile Include="Extend\Telebet\GetTelebetTranFundInRequestResult.cs" />
     <Compile Include="Extend\Telebet\GetTelebetTranPlayTypeInfoListResult.cs" />
     <Compile Include="Extend\Telebet\GetTelebetWalletTranByRowIDResult.cs" />
+    <Compile Include="Extend\Telebet\SCMv3_ActionExtGrpConfirmResult.cs" />
     <Compile Include="Extend\Telebet\SetTelebetExchangeResult.cs" />
     <Compile Include="Extend\Telebet\GetCustomer_ByRowIDResult.cs" />
     <Compile Include="Extend\Telebet\GetUsrSMSGroupSet_TelbResult.cs" />
@@ -833,8 +835,10 @@
     <Compile Include="Infos\Report\OtherReport\RptMDWinLossV5.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetRollingSumSCMv3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetSCMv3.cs" />
+    <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetTipsSCMv3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebWalletTran_SCMv3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetTranTransferFundSCMV3.cs" />
+    <Compile Include="Infos\Report\SCMV3Report\ExRTelebWalletTranRemainAmountSCMv3.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptCRMContactTran.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptRollTranInTouchManagement.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptTipsTranReport.cs" />
@@ -1999,6 +2003,7 @@
     <Compile Include="RequestModels\Poker\GenPokerCommRateRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerTranLstRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerTran_ByRowIDRt.cs" />
+    <Compile Include="RequestModels\Poker\SetPokerInsuranceTranDtlRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerTranCentreApprovalRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerCommSetRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerAddCapitalRequestRt.cs" />

@@ -128,5 +128,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetPokerCommSet")]
         SetPokerCommSetRp SetPokerCommSet(SetPokerCommSetRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetPokerInsuranceTranDtl")]
+        SetPokerInsuranceTranDtlRp SetPokerInsuranceTranDtl(SetPokerInsuranceTranDtlRt pRt);
+
     }
 }

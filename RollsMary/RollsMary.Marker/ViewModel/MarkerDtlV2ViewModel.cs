@@ -1308,6 +1308,10 @@ namespace RollsMary.Marker.ViewModel {
         public string txtBorrower { get { return IsReturnRecord ? Lang.wSettleMan : Lang.global_txtBorrower; } }
         public string txtAmount { get { return IsReturnRecord ? Lang.txtIOUReturn_10K : Lang.wPendingAmount; } }
 
+
+        private string __wExtendSysRemark = "";
+        //電投, 好E投要加上系統備註 Format: [入場編號:3123456]
+        public string wExtendSysRemark { get { return __wExtendSysRemark; } set { Set(() => wExtendSysRemark, ref __wExtendSysRemark, value); } }
         #endregion Txt
 
         #region public functions
@@ -1425,6 +1429,21 @@ namespace RollsMary.Marker.ViewModel {
 
         #region private functions
 
+        private void Gen_ExtendSysRemark() {
+            //電投要加上系統備註 Format: [入場編號:3123456]
+            string _extendSysRemark = string.Empty;
+
+            if (ParamIn is MarkerModel) {
+                string _flowCd = ((MarkerModel)ParamIn).bFlowCd;
+                if (_flowCd == "SCMv3_APlay" || _flowCd == "SCMv3_BPlay") {
+                    _extendSysRemark = string.Concat(" [", Lang.txtSession, ":", ((MarkerModel)ParamIn).wRollingCentreRefNo, "]");
+                }
+            }
+            wExtendSysRemark = _extendSysRemark;
+
+
+        }
+
         private async void LoadData() {
             try {
                 SourceHideColumns = "5";
@@ -1503,8 +1522,8 @@ namespace RollsMary.Marker.ViewModel {
                     UcAmountVM.IsEnabledwCurrCode = false;
 
                     if (wRateType == 'M') {
-                        
-                        UcAmountVM.wSourceFxRate = ((FinancialCentreModel)ParamIn).RollingDtl.wMthRate;                        
+
+                        UcAmountVM.wSourceFxRate = ((FinancialCentreModel)ParamIn).RollingDtl.wMthRate;
                         RaisePropertyChanged("IsRateTypeEnable");
                     }
 
@@ -1514,7 +1533,8 @@ namespace RollsMary.Marker.ViewModel {
                     if (!IsPageActionNew) {
                         PageActionType = ActionType.INSERT;
                     }
-
+                    //2019-04-09 電投或好E投加入系統備註, Format: [入場編號:3123456]
+                    Gen_ExtendSysRemark();
                     if (ParamIn is MarkerModel) {
                         if (IsFlow) {
                             //Input from Flow, Set default value
@@ -1650,7 +1670,7 @@ namespace RollsMary.Marker.ViewModel {
                     }
                 }//end new record
                 else { // edit
-                    //2016-04-14 帳房要求不能修改金額 OP#1202
+                       //2016-04-14 帳房要求不能修改金額 OP#1202
                     if (PageMarkerType == MarkerType.IOU) {
                         UcAmountVM.IsReadOnlywFxRate = UcAmountVM.IsReadOnlywAmount = true;
                     }
@@ -1922,7 +1942,8 @@ namespace RollsMary.Marker.ViewModel {
                         wFxRateToHKD = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceFxRate * _MthRateToHKD : UcAmountVM.wFxRate,
                         wRefNo = wRefNo,
                         wRemark = wRemark,
-
+                        //2019-04-09 電投或好E投綜合理財或Marker加入系統備註, Format: [入場編號:3123456]
+                        wSysRemark = wExtendSysRemark,
                         IOUDtl = new IOUTranDtl() {
                             DtlID = _tmpDtlCount,
                             wTranType = item.wTranType,
@@ -1977,7 +1998,9 @@ namespace RollsMary.Marker.ViewModel {
                         wCurrCode = UcAmountVM.wCurrCode,
                         wFxRate = UcAmountVM.wFxRate,
                         wRefNo = "",
-                        wRemark = wRemark
+                        wRemark = wRemark,
+                        //2019-04-09 電投或好E投綜合理財或Marker加入系統備註, Format: [入場編號:3123456]
+                        wSysRemark = wExtendSysRemark
                     });
 
                     _tmpDtlCount++;
@@ -2006,7 +2029,8 @@ namespace RollsMary.Marker.ViewModel {
                         wFxRateToHKD = UcAmountVM_Hold.wFxRate,
                         wRefNo = wRefNo,
                         wRemark = wRemark,
-                        wSysRemark = wRemark,
+                        //2019-04-09 電投或好E投綜合理財或Marker加入系統備註, Format: [入場編號:3123456]
+                        wSysRemark = wRemark + wExtendSysRemark,
                         CapitalDtl = new CapitalTranDtl() {
                             DtlID = _tmpDtlCount
                             ,
@@ -2996,7 +3020,7 @@ namespace RollsMary.Marker.ViewModel {
                     bool _Over = false;
 
                     GetAgentSummaryCredit_UpLvl_V3Result _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).FirstOrDefault();
-                    _startAgentLv = _AgentSummaryCredit.wAgentLevel ?? 0;
+                    _startAgentLv = _AgentSummaryCredit?.wAgentLevel ?? 0;
                     wCreditAgentCodeIn = UcAgentVM.wAgentCodeIn;
                     wCreditAgentCode_Display = UcAgentVM.AgentData.wAgentCode_Display;
 
@@ -3533,7 +3557,7 @@ namespace RollsMary.Marker.ViewModel {
                     bool _Over = false;
 
                     GetAgentSummaryCredit_UpLvl_V3Result _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).FirstOrDefault();
-                    _startAgentLv = _AgentSummaryCredit.wAgentLevel ?? 0;
+                    _startAgentLv = _AgentSummaryCredit?.wAgentLevel ?? 0;
                     wCreditAgentCodeIn = UcAgentVM.wAgentCodeIn;
                     wCreditAgentCode_Display = UcAgentVM.AgentData.wAgentCode_Display;
 

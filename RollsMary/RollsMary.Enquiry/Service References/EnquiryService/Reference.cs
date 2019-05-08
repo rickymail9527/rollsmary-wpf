@@ -452,6 +452,9 @@ namespace RollsMary.Enquiry.EnquiryService {
         private string pCustTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pExcludePropsChipAcctField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pFromDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -587,6 +590,19 @@ namespace RollsMary.Enquiry.EnquiryService {
                 if ((object.ReferenceEquals(this.pCustTypeField, value) != true)) {
                     this.pCustTypeField = value;
                     this.RaisePropertyChanged("pCustType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pExcludePropsChipAcct {
+            get {
+                return this.pExcludePropsChipAcctField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pExcludePropsChipAcctField, value) != true)) {
+                    this.pExcludePropsChipAcctField = value;
+                    this.RaisePropertyChanged("pExcludePropsChipAcct");
                 }
             }
         }
