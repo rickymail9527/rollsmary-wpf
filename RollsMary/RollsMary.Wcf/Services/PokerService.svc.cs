@@ -416,6 +416,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public SetPokerInsuranceTranDtlRp SetPokerInsuranceTranDtl(SetPokerInsuranceTranDtlRt pRt) {
+            SetPokerInsuranceTranDtlRp _rp = new SetPokerInsuranceTranDtlRp();
+            int? _errCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                PokerInfo _info = new PokerInfo();
+                _info.SetPokerInsuranceTranDtl(pRt, ref _errCode, ref _msg);
+                _rp.ErrCode = _errCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
 
     }
 }

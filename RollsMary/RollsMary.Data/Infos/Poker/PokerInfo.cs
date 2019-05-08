@@ -31,7 +31,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
+                AcsUtils.WriteEvtLog("GetPokerTran_ByRowID", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -56,7 +56,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
+                AcsUtils.WriteEvtLog("SetProcessPokerAddCapitalRequest", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -81,7 +81,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
+                AcsUtils.WriteEvtLog("SetPokerTran", _ex);
                 throw new Exception(_ex.Message);
             }
 
@@ -114,7 +114,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
+                AcsUtils.WriteEvtLog("SetProcessPokerTran", _ex);
                 throw new Exception(_ex.Message);
             }
 
@@ -138,7 +138,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
+                AcsUtils.WriteEvtLog("GetPokerInsuranceTran", _ex);
                 throw new Exception(_ex.Message);
             }
 
@@ -159,7 +159,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
+                AcsUtils.WriteEvtLog("GetPokerSettlementTran", _ex);
                 throw new Exception(_ex.Message);
             }
 
@@ -181,7 +181,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
+                AcsUtils.WriteEvtLog("GetPokerTranAgentLstbyFilter", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -204,7 +204,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
+                AcsUtils.WriteEvtLog("GetPokerInsuranceRatio", _ex);
                 throw new Exception(_ex.Message);
             }
 
@@ -227,7 +227,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
+                AcsUtils.WriteEvtLog("GetPokerTranLst", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -244,7 +244,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtn;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
+                AcsUtils.WriteEvtLog("GetPokerInsuranceTranDtl", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -261,7 +261,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
+                AcsUtils.WriteEvtLog("GenPokerInsuranceRatioLst", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -277,7 +277,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtn;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
+                AcsUtils.WriteEvtLog("GetPokerInsuranceTran_ByInsTranRID", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -317,7 +317,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return pMsg;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SetFloorPlan", _ex);
+                AcsUtils.WriteEvtLog("SetPokerInsuranceRatio", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -336,7 +336,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
+                AcsUtils.WriteEvtLog("GetPokerTranAgentLst", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -355,7 +355,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
+                AcsUtils.WriteEvtLog("GetPokerTranCentreRequest", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -414,7 +414,7 @@ namespace RollsMary.Data.Infos.Poker {
                 }
                 return _rtnList;
             } catch (Exception _ex) {
-                AcsUtils.WriteEvtLog("", _ex);
+                AcsUtils.WriteEvtLog("GetPokerTranCentreResponse_ByRowID", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -445,7 +445,7 @@ namespace RollsMary.Data.Infos.Poker {
                 }
                 return _rtnList;
             } catch (Exception _ex) {
-                AcsUtils.WriteEvtLog("", _ex);
+                AcsUtils.WriteEvtLog("GenPokerCommRate", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -465,7 +465,27 @@ namespace RollsMary.Data.Infos.Poker {
                 return pMsg;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SetPokerTranCentreApproval", _ex);
+                AcsUtils.WriteEvtLog("SetPokerCommSet", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string SetPokerInsuranceTranDtl(SetPokerInsuranceTranDtlRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<PokerInsuranceTranDtlItem>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetPokerInsuranceTranDtl(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetPokerInsuranceTranDtl", _ex);
                 throw new Exception(_ex.Message);
             }
         }

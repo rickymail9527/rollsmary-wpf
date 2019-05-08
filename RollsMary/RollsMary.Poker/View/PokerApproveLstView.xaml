@@ -42,7 +42,7 @@
                     ScrollViewer.VerticalScrollBarVisibility="Visible" MaxHeight="430">
                     <b:ListViewEx.View>
                         <GridView>
-                            <GridViewColumn Header="">
+                            <GridViewColumn Header="" Width="80">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <Button

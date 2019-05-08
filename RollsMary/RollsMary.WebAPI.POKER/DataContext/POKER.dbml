@@ -314,21 +314,6 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spa.SetProcessPokerSettlement" Method="SetProcessPokerSettlement">
-    <Parameter Name="pPokerTranRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pPokaiAppRID" Type="System.String" DbType="VarChar(36)" />
-    <Parameter Name="pPokerInsTranRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pPokerInsBalChipAmt" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pAgentListXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SetProcessPokerSettlementResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetPokerInsuranceRatio" Method="GetPokerInsuranceRatio">
     <Parameter Name="pPokaiAppRID" Type="System.String" DbType="VarChar(36)" />
     <Parameter Name="pPokerTranRid" Type="System.Int64" DbType="BigInt" />
@@ -421,6 +406,22 @@
       <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="CrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetProcessPokerSettlement" Method="SetProcessPokerSettlement">
+    <Parameter Name="pPokerTranRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pPokaiAppRID" Type="System.String" DbType="VarChar(36)" />
+    <Parameter Name="pPokerInsTranRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pPokerInsBalChipAmt" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pAgentListXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pPokerInsRatioXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetProcessPokerSettlementResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -14497,6 +14497,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Outs 輸入資料不正確.
+        /// </summary>
+        public static string poker_missingOuts {
+            get {
+                return ResourceManager.GetString("poker_missingOuts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 佣金率不可以超過2%.
         /// </summary>
         public static string poker_msgCommRateCanNotMoreThan2_ {

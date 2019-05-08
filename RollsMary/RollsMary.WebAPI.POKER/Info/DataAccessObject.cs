@@ -731,11 +731,13 @@ namespace RollsMary.WebAPI.POKER.Info {
 
                     if (_actionRp.UserRID != 0) {
                         pRt.UpdBy = _actionRp.UserRID;
-                        XElement pXMLPokerInsTranList = null;
-                        //XElement pXMLPokerInsRatioList = null;
-                        //string _pXMLPokerInsRatioListStr = Transform.ToXML<poker_ins_ratio_list>(pRt.PokerInsRatioList).InnerXml;
-                        //pXMLPokerInsRatioList = XElement.Parse(_pXMLPokerInsRatioListStr);
-
+                        //  XElement pXMLPokerInsTranList = null;
+                        XElement pXMLPokerInsRatioList = null;
+                        string _pXMLPokerInsRatioListStr = "";
+                        if( pRt.PokerInsRatioList != null) { 
+                            _pXMLPokerInsRatioListStr = Transform.ToXML<poker_ins_ratio_list>(pRt.PokerInsRatioList).InnerXml;
+                            pXMLPokerInsRatioList = XElement.Parse(_pXMLPokerInsRatioListStr);
+                        }
                         XElement pXMLPokerAgentList = null;
                         string _pXMLPokerAgentListStr = "";
                         if (pRt.AgentList != null) {
@@ -749,7 +751,7 @@ namespace RollsMary.WebAPI.POKER.Info {
 
 
                         List<SetProcessPokerSettlementResult> _lst = new List<SetProcessPokerSettlementResult>();
-                        _lst = _dc.SetProcessPokerSettlement(0, pRt.PokaiAppRID, pRt.PokerInsTranRID, pRt.BalChipAmt, pXMLPokerAgentList, pRt.ActionType, 10, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
+                        _lst = _dc.SetProcessPokerSettlement(0, pRt.PokaiAppRID, pRt.PokerInsTranRID, pRt.BalChipAmt, pXMLPokerAgentList, pXMLPokerInsRatioList, pRt.ActionType, 10, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
                         _rp.code = _errCode.ToString();
                         _rp.msg = _errMsg;
                     }
@@ -807,9 +809,14 @@ namespace RollsMary.WebAPI.POKER.Info {
                     pXMLPokerAgentList = XElement.Parse(_pXMLPokerAgentListStr);
 
 
+                    XElement pXMLPokerInsRatioList = null;
+                    //List<SetPokerAgentLeaveResult> _lst = new List<SetPokerAgentLeaveResult>();
+                    //_lst = _dc.SetPokerAgentLeave(0, pRt.PokaiAppRID, pXMLPokerAgentList, 10, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
 
-                    List<SetPokerAgentLeaveResult> _lst = new List<SetPokerAgentLeaveResult>();
-                    _lst = _dc.SetPokerAgentLeave(0, pRt.PokaiAppRID, pXMLPokerAgentList, 10, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
+
+                    List<SetProcessPokerSettlementResult> _lst = new List<SetProcessPokerSettlementResult>();
+                    _lst = _dc.SetProcessPokerSettlement(0, pRt.PokaiAppRID, pRt.PokerInsTranRID, pRt.BalChipAmt, pXMLPokerAgentList, pXMLPokerInsRatioList, pRt.ActionType, 10, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
+
                     _rp.code = _errCode.ToString();
                     _rp.msg = _errMsg;
                 }
@@ -1133,19 +1140,21 @@ namespace RollsMary.WebAPI.POKER.Info {
                         _rp.code = _errCode.ToString();
                         _rp.msg = _errMsg;
 
+                        /*
                         if (_rp.code == "0" && pRt.RecStage == "ACTIVE") {
-                            XElement pXMLPokerInsTranList = null;
-                            //XElement pXMLPokerInsRatioList = null;
+                            //XElement pXMLPokerInsTranList = null;
+                            XElement pXMLPokerInsRatioList = null;
                             //string _pXMLPokerInsRatioListStr = Transform.ToXML<poker_ins_ratio_list>(pRt.PokerInsRatioList).InnerXml;
                             //pXMLPokerInsRatioList = XElement.Parse(_pXMLPokerInsRatioListStr);
 
                             XElement pXMLPokerAgentList = null;
 
                             List<SetProcessPokerSettlementResult> _lst = new List<SetProcessPokerSettlementResult>();
-                            _lst = _dc.SetProcessPokerSettlement(0, pRt.PokaiAppRID, 0, pRt.InsBalanceChipAmt, pXMLPokerAgentList, 'S', 10, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
+                            _lst = _dc.SetProcessPokerSettlement(0, pRt.PokaiAppRID, 0, pRt.InsBalanceChipAmt, pXMLPokerAgentList, pXMLPokerInsRatioList, 'S', 10, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
                             _rp.code = _errCode.ToString();
                             _rp.msg = _errMsg;
-                        }
+                        }*/
+
                     } else {
                         _rp.code = "200";
                         _rp.msg = "User action code fail";

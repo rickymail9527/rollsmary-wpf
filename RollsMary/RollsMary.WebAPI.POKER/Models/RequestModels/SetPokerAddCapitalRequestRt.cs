@@ -48,7 +48,11 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         public string HasIVR { get; set; }
 
 
-        [JsonProperty(PropertyName = "encryped")]
+        [JsonProperty(PropertyName = "encrypted")]
         public bool Encryped { get; set; }
+
+        [JsonProperty(PropertyName = "ChipAmt")]
+        public decimal chip_amt { get; set; }
+
     }
 }

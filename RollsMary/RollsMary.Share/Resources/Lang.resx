@@ -31361,4 +31361,7 @@
   <data name="txtTeamLocation" xml:space="preserve">
     <value>組別地區</value>
   </data>
+  <data name="poker_missingOuts" xml:space="preserve">
+    <value>Outs 輸入資料不正確</value>
+  </data>
 </root>
