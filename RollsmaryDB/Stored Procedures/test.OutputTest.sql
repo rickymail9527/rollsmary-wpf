@@ -1,0 +1,14 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [test].[OutputTest] (
+    @pIn	INT,
+    @pOut BIGINT OUTPUT
+)
+AS
+BEGIN
+    SELECT @pOut = 1 WHERE @pIn > 0;
+
+END;
+GO
