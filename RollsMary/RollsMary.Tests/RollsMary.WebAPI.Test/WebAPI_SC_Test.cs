@@ -15,11 +15,11 @@ using RollsMary.WebAPI.SC.Models.RequestModel;
 using RollsMary.WebAPI.SC.DataContext.RequestModel;
 using RollsMary.WebAPI.Test.Model;
 
-namespace RollsMary.WebAPI.Test
-{
+namespace RollsMary.WebAPI.Test {
     [TestFixture()]
-    public class WebAPI_SC_Test
-    {
+    public class WebAPI_SC_Test {
+
+        /*
         private List<TestCaseModel> __testCaseList = null;
         private ApiSCController __info = null;
 
@@ -224,10 +224,7 @@ namespace RollsMary.WebAPI.Test
             }
             WebAPI_Helper.TestPass(_tcl.Count.ToString());
         }
-
-     
-
-    
+        */
 
     }
 }
