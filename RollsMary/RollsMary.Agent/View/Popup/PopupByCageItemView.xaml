@@ -281,7 +281,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.Agent_txtCapitalPlayer}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Style="{StaticResource RightAlignStyle}" Text="{Binding wGamblersCapital, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                    <TextBlock Style="{StaticResource RightAlignStyle}" Text="{Binding wGamblersCapital, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -289,7 +289,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.Agent_txtCapitalAgent}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Style="{StaticResource RightAlignStyle}" Text="{Binding wAgentCapital, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                    <TextBlock Style="{StaticResource RightAlignStyle}" Text="{Binding wAgentCapital, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
