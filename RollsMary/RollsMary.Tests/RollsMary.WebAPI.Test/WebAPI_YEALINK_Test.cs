@@ -16,11 +16,10 @@ using RollsMary.WebAPI.UO.Models;
 using System.Net.Http;
 using RollsMary.WebAPI.YEALINK.Models;
 
-namespace RollsMary.WebAPI.Test
-{
+namespace RollsMary.WebAPI.Test {
     [TestFixture()]
-    public class WebAPI_YEALINK_Test
-    {
+    public class WebAPI_YEALINK_Test {
+        /*
         private List<TestCaseModel> __testCaseList = null;
         private MainController __info = null;
 
@@ -76,7 +75,7 @@ namespace RollsMary.WebAPI.Test
             }
             WebAPI_Helper.TestPass(_tcl.Count.ToString());
         }
-
+        */
 
 
 
