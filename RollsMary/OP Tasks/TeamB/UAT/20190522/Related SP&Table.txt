@@ -83,4 +83,7 @@ WHERE wFlowCd = 'EasyBetWallet_V3' AND wSeq = 3 AND wFunctionCd = 'FINANCIAL_CEN
 5.SUNERP.spa.SetTelebetTranDtlExt
 
 
+(5)OP#26233 好E投錢包中加入顯示錢包餘點和未回M大數           注意：界面hidden了column,但sp还是要上的
+﻿1.[SUNERP].[spq].[GetTelebetWalletBalByAgentCodeIn]
+2.[SUNERP].[spq].[GetTelebetWalletTranList]
 
