@@ -87,3 +87,12 @@ WHERE wFlowCd = 'EasyBetWallet_V3' AND wSeq = 3 AND wFunctionCd = 'FINANCIAL_CEN
 ﻿1.[SUNERP].[spq].[GetTelebetWalletBalByAgentCodeIn]
 2.[SUNERP].[spq].[GetTelebetWalletTranList]
 
+(6)轉碼卡離場時間問題
+1.[RollsMary].[telb].[SCMv3_ActionSetTelebetRolling]     補返離場時間，這個要等Mark兄處理
+2.update data
+
+UPDATE ert
+SET ert.wOutDateTime = tt.CheckOutDT
+FROM SUNERP.dbo.TelebetTran tt
+INNER JOIN Rollsmary.dbo.eRollTran ert ON ert.wTelbSessionID = tt.AdmissionID
+WHERE tt.SysStatus = 'C' AND tt.CheckOutDT IS NOT NULL AND ert.wOutDateTime IS NULL
