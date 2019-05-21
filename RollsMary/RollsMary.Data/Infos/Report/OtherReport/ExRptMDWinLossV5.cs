@@ -7733,6 +7733,21 @@ false, "", true, 6, 10);
             CurrRow += 2;
 
 
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wShareJoinDate;
+            string wShareDate = "";
+            if (LstMDInfo[0].wShareDate.HasValue) {
+                wShareDate = LstMDInfo[0].wShareDate?.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+
+
+            }
+            _ws.Cells["J" + (CurrRow + 1)].Value = wShareDate;// (LstMDInfo[0].wCreditDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+            FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+            FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 24);
+
+
+            CurrRow += 2;
+
+
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wCreditDate;
             string wCreditDate = "";
             if (LstMDInfo[0].wCreditDate.HasValue) {
@@ -8068,13 +8083,13 @@ false, "", true, 6, 10);
 
                 for (int i = 0; i < LstUpLvAgentInfo.Count; i++) {
 
-                    if (currentRowHeight + 7245 > pageMaxRowHeight) {
+                    if (currentRowHeight + 7875 > pageMaxRowHeight) {
 
                         _ws.HorizontalPageBreaks.Add(CurrRow);
-                        currentRowHeight = 1575 + 7245;
+                        currentRowHeight = 1575 + 7875;
 
                     } else {
-                        currentRowHeight += 7245;
+                        currentRowHeight += 7875;
                     }
 
 
@@ -8175,11 +8190,30 @@ false, "", true, 6, 10);
                     CurrRow += 2;
 
 
+
+
+
+
                     _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wAgentCreateDate;
                     _ws.Cells["J" + (CurrRow + 1)].Value = (LstUpLvAgentInfo[i].wCreateDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY)
                     + "(" + (DateTime.Now - LstUpLvAgentInfo[i].wCreateDate.Value).TotalDays.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.wDay + ")";
                     FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                     FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 24);
+
+                    CurrRow += 2;
+
+
+
+                    string wShareJoinDate = "";
+                    if (LstUpLvAgentInfo[i].wShareDate.HasValue) {
+                        wShareJoinDate = LstUpLvAgentInfo[i].wShareDate?.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+                    }
+
+                    _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wShareJoinDate;
+                    _ws.Cells["J" + (CurrRow + 1)].Value = wShareJoinDate;//(LstUpLvAgentInfo[i].wShareDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+                    FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 24);
+
 
                     CurrRow += 2;
 
@@ -8630,7 +8664,7 @@ false, "", true, 6, 10);
                     }
 
                     _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtCompName;       //公司名稱
-                    _ws.Cells["J" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wCompName)) ? LstProfleAcctCompInfo[0].wCompName : Lang.txtNone;
+                    _ws.Cells["J" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wCompName)) ? LstProfleAcctCompInfo[i].wCompName : Lang.txtNone;
                     //_ws.Cells["K" + (CurrRow + 1)].Value = Lang.txtCompRegisterNation;
                     //_ws.Cells["O" + (CurrRow + 1)].Value = ""; // !string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wCompNationality) ?  CRMCountryLst.Countries.Where(x => x.wCountryCode == LstProfleAcctCompInfo[0].wCompNationality).FirstOrDefault().wCName : Lang.txtNone;
                     FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
@@ -8657,9 +8691,9 @@ false, "", true, 6, 10);
 
                     CurrRow++;
                     _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtJobStatus;       //就業情況
-                    _ws.Cells["J" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wWorkInfo)) ? EmployStatusOptLst.Options.Where(x => x.Key == LstProfleAcctCompInfo[0].wWorkInfo).FirstOrDefault().Title : Lang.txtNone;
+                    _ws.Cells["J" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wWorkInfo)) ? EmployStatusOptLst.Options.Where(x => x.Key == LstProfleAcctCompInfo[i].wWorkInfo).FirstOrDefault().Title : Lang.txtNone;
                     _ws.Cells["AA" + (CurrRow + 1)].Value = Lang.wPost;
-                    _ws.Cells["AP" + (CurrRow + 1)].Value = (LstProfleAcctCompInfo.Count > 0 && !string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wPosition)) ? LstProfleAcctCompInfo[0].wPosition : Lang.txtNone;
+                    _ws.Cells["AP" + (CurrRow + 1)].Value = (LstProfleAcctCompInfo.Count > 0 && !string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wPosition)) ? LstProfleAcctCompInfo[i].wPosition : Lang.txtNone;
                     FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 8, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                     FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 25);
                     FormatFreeStyle(_ws, "AA", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 26, 40, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
@@ -8683,9 +8717,9 @@ false, "", true, 6, 10);
 
                     CurrRow++;
                     _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtListedCompany;       //上市公司
-                    _ws.Cells["J" + (CurrRow + 1)].Value = (LstProfleAcctCompInfo[0].wIsListed == 'Y') ? Lang.global_txtYes : Lang.global_txtNo;
+                    _ws.Cells["J" + (CurrRow + 1)].Value = (LstProfleAcctCompInfo[i].wIsListed == 'Y') ? Lang.global_txtYes : Lang.global_txtNo;
                     _ws.Cells["AA" + (CurrRow + 1)].Value = Lang.txtEstablishment;
-                    _ws.Cells["AP" + (CurrRow + 1)].Value = LstProfleAcctCompInfo[0].wEstablishment;
+                    _ws.Cells["AP" + (CurrRow + 1)].Value = LstProfleAcctCompInfo[i].wEstablishment;
                     FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                     FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 25);
                     FormatFreeStyle(_ws, "AA", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 26, 40, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
@@ -8709,11 +8743,11 @@ false, "", true, 6, 10);
                     }
                     CurrRow++;
                     _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtStockLicenseNo;       //上市編號
-                    _ws.Cells["J" + (CurrRow + 1)].Value = !string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wListedNo) ? LstProfleAcctCompInfo[0].wListedNo : "-";
+                    _ws.Cells["J" + (CurrRow + 1)].Value = !string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wListedNo) ? LstProfleAcctCompInfo[i].wListedNo : "-";
                     _ws.Cells["AA" + (CurrRow + 1)].Value = Lang.txtEstablishmentYears;   //公司成立年資   
 
                     int _year = 0;
-                    int.TryParse(LstProfleAcctCompInfo[0].wEstablishment, out _year);
+                    int.TryParse(LstProfleAcctCompInfo[i].wEstablishment, out _year);
                     _year = DateTime.Now.Year - (_year <= 0 ? 0 : _year);
                     _ws.Cells["AP" + (CurrRow + 1)].Value = _year;
 
@@ -8747,10 +8781,10 @@ false, "", true, 6, 10);
 
                     CurrRow++;
                     _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtScale;            //規模
-                    _ws.Cells["J" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wCompScale)) ? (ScaleOptLst.Options.Where(x => x.Key == LstProfleAcctCompInfo[0].wCompScale).FirstOrDefault().Title) : "-";
+                    _ws.Cells["J" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wCompScale)) ? (ScaleOptLst.Options.Where(x => x.Key == LstProfleAcctCompInfo[i].wCompScale).FirstOrDefault().Title) : "-";
                     _ws.Cells["AA" + (CurrRow + 1)].Value = Lang.wFinancialStatus;   // 財務狀況
                     _ws.Cells["AG" + (CurrRow + 1)].Value = "(" + Lang.txtFinancialValue + ")";
-                    _ws.Cells["AP" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wCompAsset)) ? (TurnoverOptLst.Options.Where(x => x.Key == LstProfleAcctCompInfo[0].wCompAsset).FirstOrDefault().Title) : "-";
+                    _ws.Cells["AP" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wCompAsset)) ? (TurnoverOptLst.Options.Where(x => x.Key == LstProfleAcctCompInfo[i].wCompAsset).FirstOrDefault().Title) : "-";
                     FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                     FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 25);
                     FormatFreeStyle(_ws, "AA", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 26, 31, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
@@ -8776,10 +8810,10 @@ false, "", true, 6, 10);
                     }
                     CurrRow++;
                     _ws.Cells["B" + (CurrRow + 1)].Value = Lang.global_txtTypeCode;       // 類型
-                    _ws.Cells["J" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wCompType)) ? (EnterpriseTypeOptLst.Options.Where(x => x.Key == LstProfleAcctCompInfo[0].wCompType).FirstOrDefault().Title) : "-";
+                    _ws.Cells["J" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wCompType)) ? (EnterpriseTypeOptLst.Options.Where(x => x.Key == LstProfleAcctCompInfo[i].wCompType).FirstOrDefault().Title) : "-";
                     _ws.Cells["AA" + (CurrRow + 1)].Value = Lang.txtProofAssets;           // 資產證明
 
-                    _ws.Cells["AP" + (CurrRow + 1)].Value = (LstProfleAcctCompInfo[0].wHasAssetCert == 'Y') ? Lang.txtHas : Lang.txtNothing;
+                    _ws.Cells["AP" + (CurrRow + 1)].Value = (LstProfleAcctCompInfo[i].wHasAssetCert == 'Y') ? Lang.txtHas : Lang.txtNothing;
 
                     FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                     FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 25);
@@ -8807,7 +8841,7 @@ false, "", true, 6, 10);
 
                     CurrRow++;
                     _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtBusinessOperations;       //經營業務
-                    _ws.Cells["J" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wBusiness)) ? BusinessOperationsOptLst.Options.Where(x => x.Key == LstProfleAcctCompInfo[0].wBusiness).FirstOrDefault().Title : "-";
+                    _ws.Cells["J" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wBusiness)) ? BusinessOperationsOptLst.Options.Where(x => x.Key == LstProfleAcctCompInfo[i].wBusiness).FirstOrDefault().Title : "-";
                     FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                     FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 51);
                     _ws.Cells["A" + (CurrRow + 1)].Row.Height += RowHeight;
@@ -8853,15 +8887,15 @@ false, "", true, 6, 10);
 
                     CurrRow++;
                     _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wCountry; //國家
-                    _ws.Cells["J" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wNationalityName)) ? LstProfleAcctCompInfo[0].wNationalityName : "-";
+                    _ws.Cells["J" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wNationalityName)) ? LstProfleAcctCompInfo[i].wNationalityName : "-";
                     _ws.Cells["AA" + (CurrRow + 1)].Value = Lang.txtProvince_County_City;           // 省/縣/市
                     string _Province_County_City = "";
 
-                    _Province_County_City = !string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wProvinceCName) ? LstProfleAcctCompInfo[0].wNationalityName : "";
-                    _Province_County_City += ((!string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wProvinceCName) && !string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wCityCName)) ? "/" : "")
-                                            + (!string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wCityCName) ? LstProfleAcctCompInfo[0].wCityCName : "");
-                    _Province_County_City += ((!string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wCityCName) && !string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wCountryCName)) ? "/" : "")
-                                           + (!string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wCountryCName) ? LstProfleAcctCompInfo[0].wCountryCName : "");
+                    _Province_County_City = !string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wProvinceCName) ? LstProfleAcctCompInfo[i].wNationalityName : "";
+                    _Province_County_City += ((!string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wProvinceCName) && !string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wCityCName)) ? "/" : "")
+                                            + (!string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wCityCName) ? LstProfleAcctCompInfo[i].wCityCName : "");
+                    _Province_County_City += ((!string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wCityCName) && !string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wCountryCName)) ? "/" : "")
+                                           + (!string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wCountryCName) ? LstProfleAcctCompInfo[i].wCountryCName : "");
 
                     _ws.Cells["AP" + (CurrRow + 1)].Value = !string.IsNullOrEmpty(_Province_County_City) ? _Province_County_City : "-";
                     FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
@@ -8890,9 +8924,9 @@ false, "", true, 6, 10);
 
                     CurrRow++;
                     _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtStreetName;      // 街道名稱
-                    _ws.Cells["J" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wStreetCode)) ? LstProfleAcctCompInfo[0].wStreetCode : "-";
+                    _ws.Cells["J" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wStreetCode)) ? LstProfleAcctCompInfo[i].wStreetCode : "-";
                     _ws.Cells["AA" + (CurrRow + 1)].Value = Lang.txtZipNo;           // 郵政編碼
-                    _ws.Cells["AP" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wPostCode)) ? LstProfleAcctCompInfo[0].wPostCode : "-";
+                    _ws.Cells["AP" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wPostCode)) ? LstProfleAcctCompInfo[i].wPostCode : "-";
 
                     FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                     FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 25);
@@ -8918,9 +8952,9 @@ false, "", true, 6, 10);
                     }
                     CurrRow++;
                     _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtDoorNum;          // 門牌編號
-                    _ws.Cells["J" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wHouse)) ? LstProfleAcctCompInfo[0].wHouse : "-";
+                    _ws.Cells["J" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wHouse)) ? LstProfleAcctCompInfo[i].wHouse : "-";
                     _ws.Cells["AA" + (CurrRow + 1)].Value = Lang.wBuilding;           // 大廈名稱
-                    _ws.Cells["AP" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wBuilding)) ? LstProfleAcctCompInfo[0].wBuilding : "-";
+                    _ws.Cells["AP" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wBuilding)) ? LstProfleAcctCompInfo[i].wBuilding : "-";
 
                     FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                     FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 25);
@@ -8948,9 +8982,9 @@ false, "", true, 6, 10);
                     }
                     CurrRow++;
                     _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wFloor;               // 樓層
-                    _ws.Cells["J" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wFloor)) ? LstProfleAcctCompInfo[0].wFloor : "-";
+                    _ws.Cells["J" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wFloor)) ? LstProfleAcctCompInfo[i].wFloor : "-";
                     _ws.Cells["AA" + (CurrRow + 1)].Value = Lang.txtBlockNo;           // 樓座
-                    _ws.Cells["AP" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[0].wBlock)) ? LstProfleAcctCompInfo[0].wBlock : "-";
+                    _ws.Cells["AP" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(LstProfleAcctCompInfo[i].wBlock)) ? LstProfleAcctCompInfo[i].wBlock : "-";
                     FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                     FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 25);
                     FormatFreeStyle(_ws, "AA", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 26, 40, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);

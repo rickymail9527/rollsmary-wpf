@@ -11,10 +11,16 @@ namespace RollsMary.UnitTest.Data {
         private static Dictionary<string, string> __connectionStrDict = new Dictionary<string, string>();
         private static string __tableNameStr = "";
         private static string __testEnvironment = "";
+        private static string __testFlowtableNameStr = "";
+        private static string __testFlowtableNameStr_CRM = "";
+        private static string __testDBName = "";
 
         static Repository() {
             __tableNameStr = ConfigurationManager.AppSettings["ROLLSMARY_UNIT_TEST_TABLE_NAME"];
-            __testEnvironment = ConfigurationManager.AppSettings["TEST_ENVIRONMENT"];
+            __testEnvironment = ConfigurationManager.AppSettings["TEST_ENVIRONMENT"];            
+            __testFlowtableNameStr = ConfigurationManager.AppSettings["ROLLSMARY_TEST_FLOW_TABLE_NAME"];
+            __testFlowtableNameStr_CRM = ConfigurationManager.AppSettings["CRM_TEST_FLOW_TABLE_NAME"];
+
             UnitTest.Data.Repository.InitRepository("UNITTEST");
         }
 
@@ -156,6 +162,37 @@ AND wStatus = 'A'";
                     using (SqlDataReader _reader = _sqlCmd.ExecuteReader()) {
                         _tbl.Load(_reader);
                         _rsltList = _tbl.DataTableToList<FlowchartModel>();
+                    }
+                }
+            }
+
+            return _rsltList;
+        }
+
+        public static List<TestFlowCaseModel> GetFlowTestQueryList(string pDBName = "ROLLSMARY", string projectName = "UNITTEST") {
+            List<TestFlowCaseModel> _rsltList = new List<TestFlowCaseModel>();
+            string _tableNameStr = __testFlowtableNameStr;
+            __testDBName = pDBName;
+
+            if (pDBName == "CRM") 
+                _tableNameStr = __testFlowtableNameStr_CRM;
+
+            using (SqlConnection _sqlConn = new SqlConnection(__connectionStrDict[projectName])) {
+                using (SqlCommand _sqlCmd = new SqlCommand()) {
+                    _sqlCmd.Connection = _sqlConn;
+
+                    if (_sqlCmd.Connection.State != ConnectionState.Open)
+                        _sqlCmd.Connection.Open();
+
+                    _sqlCmd.CommandType = CommandType.Text;
+                    _sqlCmd.CommandText = "SELECT * FROM " + _tableNameStr + " WHERE wEnvironment IN ('COMMON','" + __testEnvironment + "')  ORDER BY wProcessGrp, wStep";
+                    _sqlCmd.Notification = null;
+
+                    DataTable _tbl = new DataTable();
+
+                    using (SqlDataReader _reader = _sqlCmd.ExecuteReader()) {
+                        _tbl.Load(_reader);
+                        _rsltList = _tbl.DataTableToList<TestFlowCaseModel>();
                     }
                 }
             }

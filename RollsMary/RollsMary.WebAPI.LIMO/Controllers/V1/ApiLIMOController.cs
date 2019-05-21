@@ -11,7 +11,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
 
-namespace RollsMary.WebAPILIMO.Controllers.V1 {
+namespace RollsMary.WebAPI.LIMO.Controllers.V1 {
 
     public class ApiLIMOController : ApiController {
         LimoWebApiInfo _webApiInfo = new LimoWebApiInfo();

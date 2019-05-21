@@ -23,6 +23,7 @@ namespace RollsMary.Data.Infos.WebApiOperateDb.Tests {
 
         [OneTimeSetUp]
         public void Setup() {
+            /***** RollsMary.WebAPI.OPDB Call this class *****/
 
             try {
                 UnitTest.Data.Repository.InitRepository("ROLLSMARY");

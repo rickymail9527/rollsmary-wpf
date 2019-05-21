@@ -291,6 +291,9 @@
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerInsuranceRatioRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerInsuranceTranDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerInsuranceTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

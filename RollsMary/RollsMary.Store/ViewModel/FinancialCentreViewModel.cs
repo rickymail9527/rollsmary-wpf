@@ -217,9 +217,13 @@ namespace RollsMary.Store.ViewModel {
 
             if (ParamIn.bFunctionCd == "POKERCENTREDTL") {
                 FinancialServiceType = ((FinancialCentreModel)ParamIn).wFinancialServiceType;
-                FinancialTranType = "CHIPB";
-                FinancialActionType = "CASH";
-                AreaType = "L";
+                if (((FinancialCentreModel)ParamIn).pDisplayType == FinancialDisplayType.CHIP_B) {
+                    FinancialActionType = "CASH";
+                    AreaType = "L";
+                    FinancialTranType = "CHIPB";
+                } else {
+                    FinancialTranType = "HOLD";
+                }
                 UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
                 UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                 UcCustomerVM.wCustCName = ((FinancialCentreModel)ParamIn).bMsg;

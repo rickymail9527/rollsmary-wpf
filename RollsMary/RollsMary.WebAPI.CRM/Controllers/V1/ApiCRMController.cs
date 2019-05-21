@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Web.Http;
 
-namespace RollsMary.WebAPICRM.Controllers.V1 {
+namespace RollsMary.WebAPI.CRM.Controllers.V1 {
 
     public class ApiCRMController : ApiController {
         WebApiInfo _webApiInfo = new WebApiInfo();

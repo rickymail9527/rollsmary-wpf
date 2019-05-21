@@ -165,6 +165,7 @@
     <Compile Include="Global\OptionLst\Poker\PokerCompOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCurrCodeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerInsuranceStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerOutsRateOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerPlayerEndGameTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerPrivacyJoinOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerPrivacyViewOptLst.cs" />

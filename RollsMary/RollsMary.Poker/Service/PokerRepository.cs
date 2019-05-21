@@ -284,6 +284,17 @@ namespace RollsMary.Poker.Service {
             return _rtn;
         }
 
+        public async Task<SetPokerInsuranceTranDtlRp> SetPokerInsuranceTranDtl(SetPokerInsuranceTranDtlRt pRt) {
+            SetPokerInsuranceTranDtlRp _rtn = new SetPokerInsuranceTranDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetPokerInsuranceTranDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
 
 
