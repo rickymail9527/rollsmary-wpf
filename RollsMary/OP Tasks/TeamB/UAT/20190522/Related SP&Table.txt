@@ -75,6 +75,12 @@ WHERE wFlowCd = 'EasyBetWallet_V3' AND wSeq = 3 AND wFunctionCd = 'FINANCIAL_CEN
 7.[SUNERP].[spa].[SetProcessTelebetTranPlayTypeInfo]
 
 
+(4)SCM V3 (OP#28265, [SCM] 電投出碼可以1次出碼, 兩種本金類型)
+1.Sync mFlowSet的Data:  SELECT *  FROM RollsMary.dbo.mFlowSet s WHERE s.wFlowCd = 'SCMv3_APlay'
+2.SUNERP.dbo.TelebetTranDtlExt
+3.SUNERP.pq.GetTelebetTranFundInRequestByRowID
+4.SUNERP.spa.SetProcessTelebetCustWinLossTran
+5.SUNERP.spa.SetTelebetTranDtlExt
 
 
 
