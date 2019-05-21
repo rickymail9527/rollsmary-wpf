@@ -1,0 +1,227 @@
+﻿using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using System;
+using System.Collections.Generic;
+
+namespace RollsMary.Share.Models.SMS {
+
+    public class SMSSettleTranModel {
+        public long RowID { get; set; }
+
+        public int wCompNo { get; set; }
+
+        public string wCageCodeIn { get; set; }
+
+        public string wCageCName { get; set; }
+
+        public string wCageEName { get; set; }
+
+        public string wSettleTranNo { get; set; }
+
+        public string wYearMth { get; set; }
+
+        public System.Nullable<System.DateTime> wDate { get; set; }
+
+        public System.DateTime wCurDateTime { get; set; }
+
+        public System.Nullable<char> wShift { get; set; }
+
+        public string wSettleType { get; set; }
+
+        public string wAgentCodeIn { get; set; }
+
+        public string wCurrCode { get; set; }
+
+        public System.Nullable<decimal> wC_Roll { get; set; }
+
+        public System.Nullable<decimal> wC_Comm { get; set; }
+
+        public System.Nullable<decimal> wC_Drink { get; set; }
+
+        public System.Nullable<decimal> wS_Roll { get; set; }
+
+        public System.Nullable<decimal> wS_Comm { get; set; }
+
+        public System.Nullable<decimal> wS_Drink { get; set; }
+
+        public System.Nullable<decimal> wI_Roll { get; set; }
+
+        public System.Nullable<decimal> wI_Comm { get; set; }
+
+        public System.Nullable<decimal> wI_Drink { get; set; }
+
+        public System.Nullable<decimal> wCI_Roll { get; set; }
+
+        public System.Nullable<decimal> wCI_Comm { get; set; }
+
+        public System.Nullable<decimal> wCI_Drink { get; set; }
+
+        public System.Nullable<decimal> wBFDrink { get; set; }
+
+        public System.Nullable<decimal> wBFDrinkDeduct { get; set; }
+
+        public System.Nullable<decimal> wBFExp { get; set; }
+
+        public System.Nullable<decimal> wBFExpDeduct { get; set; }
+
+        public System.Nullable<decimal> wPenalty { get; set; }
+
+        public System.Nullable<decimal> wPenaltyDeduct { get; set; }
+
+        public System.Nullable<decimal> wCurTotComm { get; set; }
+
+        public System.Nullable<decimal> wCurTotDrink { get; set; }
+
+        public System.Nullable<decimal> wCurTotExp { get; set; }
+
+        public System.Nullable<decimal> wCurTotExp_Card { get; set; }
+
+        public System.Nullable<decimal> wDrinkToNextMonth { get; set; }
+
+        public System.Nullable<decimal> wDrinkToCash { get; set; }
+
+        public System.Nullable<decimal> wDrinkRemain { get; set; }
+
+        public System.Nullable<decimal> wExpRemain { get; set; }
+
+        public System.Nullable<decimal> wExpRemainFinal_Normal { get; set; }
+
+        public System.Nullable<decimal> wExpRemainFinal_Card { get; set; }
+
+        public System.Nullable<decimal> wCommission { get; set; }
+
+        public System.Nullable<decimal> wCommissionCutoff { get; set; }
+
+        public char wStatus { get; set; }
+
+        public System.Nullable<int> wPaidCompNo { get; set; }
+
+        public System.Nullable<System.DateTime> wPaidDate { get; set; }
+
+        public string wPaidShift { get; set; }
+
+        public System.Nullable<long> wPaidBy { get; set; }
+
+        public System.Nullable<System.DateTime> wPaidDt { get; set; }
+
+        public System.Nullable<long> wUpdBy { get; set; }
+
+        public DateTime wUpdDt { get; set; }
+
+        public string wSettleLineGrp { get; set; }
+
+        public System.Nullable<decimal> wCurTotDrinkRemain { get; set; }
+
+        public string wPaidByCName { get; set; }
+
+        public string wPaidByEName { get; set; }
+
+        public string wPaidCompCName { get; set; }
+
+        public string wPaidCompEName { get; set; }
+
+        public string wPaidByUsrId { get; set; }
+
+        public string wAgentCode { get; set; }
+
+        public string wAgentCName { get; set; }
+
+        public string wAgentEName { get; set; }
+
+        public string wLineGrp { get; set; }
+
+        public string wViewGrp { get; set; }
+
+        public System.Nullable<decimal> wIOUAmt { get; set; }
+
+        public string wAgentCode_Display { get; set; }
+
+        public string wRecByCName { get; set; }
+
+        public string wRemark { get; set; }
+
+        public string wRemarkCancel { get; set; }
+
+        public System.Nullable<decimal> wDrinkToCashRate { get; set; }
+
+        public System.Nullable<decimal> wCurTotExp_Org { get; set; }
+
+        public System.Nullable<decimal> wCurTotExp_CardOrg { get; set; }
+
+        public System.Nullable<decimal> wCurTotExpFxRate { get; set; }
+
+        public System.Nullable<decimal> wGlobalPoint_InHKD { get; set; }
+
+        public System.Nullable<decimal> wGlobalPointUse_InHKD { get; set; }
+
+        public System.Nullable<decimal> wGlobalPointUse_InForeignCurr { get; set; }
+
+        public System.Nullable<decimal> wGlobalPointFxRateToLocal { get; set; }
+
+        public System.Nullable<decimal> wCommissionCutoffHKD { get; set; }
+
+        public System.Nullable<decimal> wRealCommissionCutoffHKD { get; set; }
+
+        public string wLocationGrp { get; set; }
+
+        public string wLocationName { get; set; }
+
+        public string wLocationEName { get; set; }
+
+        public System.Nullable<long> wCentralUpdBy { get; set; }
+
+        public string wCentralUpdbyCName { get; set; }
+
+        public System.Nullable<long> wAuthBy { get; set; }
+
+        public string wAuthByCName { get; set; }
+
+        public string wIVRAuthBy { get; set; }
+
+        public string wIVRAuthByCName { get; set; }
+
+        public System.Nullable<System.DateTime> wIVRAuthDt { get; set; }
+
+        public System.Nullable<long> wCustomerRid { get; set; }
+
+        public System.Nullable<decimal> wBFExpAmt { get; set; }
+
+        public System.Nullable<bool> wIsTryRun { get; set; }
+
+        public System.Nullable<int> wCnt { get; set; }
+
+        public string wCommStr { get; set; }
+
+        public string wGrpCommTtlDtl {
+            get {
+                string _wGrpCommTtlDtl = "";
+                if (wCommStr != "") {
+                    //Multi Store Ttl
+                    List<MultiCurrAmtModel> _multiStoreAmountLst = new List<MultiCurrAmtModel>();
+
+                    string[] _multiCurrAmt = wCommStr.Split("||".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
+                    for (int i = 0; i < _multiCurrAmt.Length; i++) {
+                        MultiCurrAmtModel _multiStoretotalAmount = new MultiCurrAmtModel();
+                        string[] _multiCurrAmtLst = _multiCurrAmt[i].Split(",".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
+                        _multiStoretotalAmount.wCurrCode = _multiCurrAmtLst[0];
+                        _multiStoretotalAmount.wAmount = Convert.ToDecimal(_multiCurrAmtLst[1]);
+                        if (_multiStoretotalAmount.wAmount != 0) {
+                            _multiStoreAmountLst.Add(_multiStoretotalAmount);
+                        }
+                    }
+                    if (_multiStoreAmountLst.Count > 0) {
+                        //_t.wMessage = _t.wMessage.Replace("<tagGrpCommTtlDtl>",getMessageByItemCode("tagGrpCommTtlDtl", _t.wWrittenLang));
+                        _wGrpCommTtlDtl = "";
+                        foreach (var _multiStoretotalAmt in _multiStoreAmountLst) {
+                            _wGrpCommTtlDtl += Environment.NewLine + "<wtxt" + _multiStoretotalAmt.wCurrCode + ">" + " " + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+                        }
+                    }
+                }
+
+                return _wGrpCommTtlDtl;
+            }
+        }
+
+        public string wWrittenLang { get; set; }
+    }
+}

@@ -1,0 +1,66 @@
+﻿<local:BaseCore x:Class="RollsMary.Settlement.View.AWPointSpecialSetLstView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+      xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+      xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+      xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base" 
+      xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+      xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+      xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+      mc:Ignorable="d">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
+    <DockPanel>
+        <TextBlock Text="{Binding TitleName}" DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        <StackPanel DockPanel.Dock="Top">
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+        </StackPanel>
+        <uc:UcPagerView x:Name="pvAWPointSpecialSet" DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"/>
+        <AdornerDecorator>
+            <b:ListViewEx b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                          b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                          b:GridViewSort.DataSort="True"
+                          b:GridViewSort.DataDetails="AWPOINT_SPESETLIST|GetAgentWynnPointSpecialSetLstResult"
+                          b:GridViewSort.PagerObj="{Binding ElementName=pvAWPointSpecialSet}"
+                          x:Name="lvAWPointSpecialSet"
+                          SelectionMode="Single" 
+                          ItemsSource="{Binding AgentWynnPointSpecialSetLst,Mode=TwoWay}"
+                          VerticalAlignment="Stretch" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource ButtonStyle_ListView_Edit}" Command="{Binding DataContext.EditCommand,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}}}"
+                                            CommandParameter="{Binding}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtCompName}" 
+                                        DisplayMemberBinding="{Binding CompCName}" b:GridViewSort.PropertyName="CompCName"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wCreateDateAt}"
+                                        DisplayMemberBinding="{Binding CrtTimestamp, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" b:GridViewSort.PropertyName="CrtTimestamp"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wCrtBy}"
+                                        DisplayMemberBinding="{Binding CrtByCName}" b:GridViewSort.PropertyName="CrtByCName"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtAgentCode}"
+                        DisplayMemberBinding="{Binding AgentCodeDisplay}" b:GridViewSort.PropertyName="AgentCodeDisplay"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtStatus}"
+                                        DisplayMemberBinding="{Binding RecStatus,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RecStatusOptLst.Options}}" b:GridViewSort.PropertyName="RecStatus"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wYearMthEffective}"
+                                        DisplayMemberBinding="{Binding EffectYearMth}" b:GridViewSort.PropertyName="EffectYearMth"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wYearMthExpire}"
+                                        DisplayMemberBinding="{Binding ExpiredYearMth}" b:GridViewSort.PropertyName="ExpiredYearMth"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryUpdByCName}" b:GridViewSort.PropertyName="UpdByCName"
+                                        DisplayMemberBinding="{Binding UpdByCName}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtGiftRemarks}" b:GridViewSort.PropertyName="Remark"
+                                        DisplayMemberBinding="{Binding Remark}"/>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>
