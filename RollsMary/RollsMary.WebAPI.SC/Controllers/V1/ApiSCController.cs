@@ -10,12 +10,13 @@ using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
 using RollsMary.Share.Models.SMS;
-using RollsMary.WebAPI.SC.DataContext.Rollsmary_SyncDataContext;
 using RollsMary.WebAPI.SC.DataContext.ApiSCDataContext;
 using RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext;
 using RollsMary.WebAPI.SC.DataContext.RequestModel;
+using RollsMary.WebAPI.SC.DataContext.Rollsmary_SyncDataContext;
 using RollsMary.WebAPI.SC.Models;
 using RollsMary.WebAPI.SC.Models.RequestModel;
+using RollsMary.WebAPI.SC.Service;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -28,7 +29,6 @@ using System.Web.Http;
 using System.Web.Http.Cors;
 using System.Web.Http.Results;
 using System.Xml.Linq;
-using RollsMary.WebAPI.SC.Service;
 
 namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
@@ -47,7 +47,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
         #region Key
 
-        
+
         private const string __publickey_SC_XML = "-----BEGIN PUBLIC KEY-----"
                                             + "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCroL6e0rWJdFZua4CfyYlb9fCi"
                                             + "Z1NvUM5GA0VAEps3iCiz0NcKaogwAOdoUjD4QggwMp/iwJ446BQ2vHvPtcnLzvDw"
@@ -1465,7 +1465,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 for (int i = 0; i < _byTel.Length; i++) {
                                                     _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel() {
                                                         RowID = 0,
-                                                        wAgentCodeIn = ".",
+                                                        wAgentCodeIn = "",
                                                         wSMSGrp = "TEL_GRP_TEL",
                                                         wType = "AUTH",
                                                         RecordState = "I",
@@ -1566,7 +1566,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             _pXMLStr_UsrSMSGroupSet = Transform.ToXML<GetUsrSMSGroupSetModel>(UsrSMSGroupSet).InnerXml;
 
                                             _newAgentCodeIn = _webApiInfo.SetAgentInsert(_pXMLString, _pXMLStr_UsrSMSTel, _pXMLStr_UsrSMSGroupSet, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                                                              
+
 
                                             if (!string.IsNullOrWhiteSpace(_newAgentCodeIn)) {
                                                 List<GetAgentAuthAccessLstResult> _tempAgentAuthAccessLstResult = new List<GetAgentAuthAccessLstResult>();
@@ -1643,8 +1643,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 if (_apilogData.Count() > 0) {
                                                     foreach (var item in _apilogData) {
                                                         AcsUtils.ProcessSUNApp(item);
-                                                    }                                                    
-                                                 }
+                                                    }
+                                                }
                                             }
 
                                             if (_apiDone_ErrCode != 0) {
@@ -1914,7 +1914,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 for (int i = 0; i < _byTel.Length; i++) {
                                                     _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel() {
                                                         RowID = 0,
-                                                        wAgentCodeIn = ".",
+                                                        wAgentCodeIn = "",
                                                         wSMSGrp = "TEL_GRP_TEL",
                                                         wType = "AUTH",
                                                         RecordState = "I",
