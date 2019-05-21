@@ -1838,6 +1838,15 @@ namespace RollsMary.Marker.ViewModel {
                     }
                 }
             }
+
+            //OP#28265,2019-05-17,SCMv3出碼兩種來源，check金額相符
+            if (ParamIn.bFlowCd == "SCMv3_APlay" && ParamIn.bType == "CHIPB_MARKER") {
+                if (UcAmountVM.wCurrCode != ((MarkerModel)ParamIn).wCurrCode || UcAmountVM.wAmount != ((MarkerModel)ParamIn).wAmount) {
+                    ShowMessage(DialogType.Warning, Lang.msgInputCurrCodeAmtError);
+                    return false;
+                }
+            }
+
             if (!Validation()) return false;
 
             if (MarkerActionType == "IOU" && IsCallBeforeIOU) {
@@ -2127,9 +2136,14 @@ namespace RollsMary.Marker.ViewModel {
                     pTCM.pTME = new TransferModelExtend();
                 }
                 pTCM.pTME.FlowCd = ((MarkerModel)ParamIn).bFlowCd;
-                if ((((MarkerModel)ParamIn).bFlowCd == "SCMv3_APlay" || ((MarkerModel)ParamIn).bFlowCd == "SCMv3_BPlay") && ParamIn.bActionType == ActionType.INSERT) {
-                    pTCM.pTME.TelebetTranDtlRowID = wTelebetTranDtlRowID;
-                    pTCM.pTME.ActionType = "MARKER";//((MarkerModel)ParamIn).bType;
+                if(ParamIn.bActionType == ActionType.INSERT) {
+                    if (((MarkerModel)ParamIn).bFlowCd == "SCMv3_APlay" || ((MarkerModel)ParamIn).bFlowCd == "SCMv3_BPlay") {
+                        pTCM.pTME.TelebetTranDtlRowID = wTelebetTranDtlRowID;
+                        pTCM.pTME.ActionType = "MARKER";//((MarkerModel)ParamIn).bType;
+                    } else if (((MarkerModel)ParamIn).bFlowCd == "EasyBetWallet_V3" || ((MarkerModel)ParamIn).bFlowCd == "SCMv3_EasyBet") {
+                        pTCM.pTME.wTelebetWalletRowID = wTelebetWalletRowID;
+                        pTCM.pTME.ActionType = "MARKER";//這個是動作，可以知道好E投錢包這次的操作，表示要update 到TelebetWalletTran的UUIDMarker
+                    } 
                 }
             }
 
@@ -2175,13 +2189,15 @@ namespace RollsMary.Marker.ViewModel {
                         string _HoldRefNo = pTCM.TransferCentreResult.Where(x => x.wTransferType == "CAPITAL").Select(p => p.wRefNo).FirstOrDefault() ?? "";
                         if ((((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet") {
                             UpdateTelebetAgentWalletTran(_iouGuid, _HoldRefNo);
-                        } else if ((((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet_V3") {
-                            //2018-11-14 R#52752  SCM V3 
-                            //未完成
-                            UpdateTelebetWalletTran(_iouGuid, _HoldRefNo);
-                        } else if ((((MarkerModel)ParamIn).bFlowCd) == "SCMv3_EasyBet") {
-                            UpdateTelebetWalletTran(_iouGuid, _HoldRefNo);
-                        } else {
+                        }
+                        //else if ((((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet_V3") {//已經改為在wcf call了，另外，這個時候不需要發SMS，因為錢包的狀態還沒完成
+                        //    //2018-11-14 R#52752  SCM V3 
+                        //    //未完成
+                        //    UpdateTelebetWalletTran(_iouGuid, _HoldRefNo);
+                        //} else if ((((MarkerModel)ParamIn).bFlowCd) == "SCMv3_EasyBet") {
+                        //    UpdateTelebetWalletTran(_iouGuid, _HoldRefNo);
+                        //} 
+                        else {
                             UpdateTelebetTranDtl(_iouGuid, _HoldRefNo);
                         }
 
@@ -4424,33 +4440,33 @@ namespace RollsMary.Marker.ViewModel {
         /// </summary>
         /// <param name="pIOUGuid"></param>
         /// <param name="pHoldRefNo"></param>
-        private void UpdateTelebetWalletTran(string pIOUGuid, string pHoldRefNo) {
-            //要更新SUNERP.dbo.TelebetWalletTran
-            GetTelebetWalletTranByRowIDRp _u = __repository.GetTelebetWalletTranByRowID(new GetTelebetWalletTranByRowIDRt() { pRowID = wTelebetWalletRowID });
-            if (_u.wRecordCount > 0) {
-                _u.wLst.ToList().ForEach(r => {
-                    r.UUIDMarker = pIOUGuid;
-                    //  r.SysStatus = "C"; 要加柴戶口才算完成
-                    r.RecordState = "U";
-                });
+        //private void UpdateTelebetWalletTran(string pIOUGuid, string pHoldRefNo) {
+        //    //要更新SUNERP.dbo.TelebetWalletTran
+        //    GetTelebetWalletTranByRowIDRp _u = __repository.GetTelebetWalletTranByRowID(new GetTelebetWalletTranByRowIDRt() { pRowID = wTelebetWalletRowID });
+        //    if (_u.wRecordCount > 0) {
+        //        _u.wLst.ToList().ForEach(r => {
+        //            r.UUIDMarker = pIOUGuid;
+        //            //  r.SysStatus = "C"; 要加柴戶口才算完成
+        //            r.RecordState = "U";
+        //        });
 
-                SetProcessTelebetWalletTranRt _rt = new SetProcessTelebetWalletTranRt() {
-                    pData = _u.wLst,
-                    bActionType = 'U',
-                    bMainCompNo = LoginInfo.wCompMainNo,
-                    bCageCodeIn = LoginInfo.wCageCodeIn
-                };
+        //        SetProcessTelebetWalletTranRt _rt = new SetProcessTelebetWalletTranRt() {
+        //            pData = _u.wLst,
+        //            bActionType = 'U',
+        //            bMainCompNo = LoginInfo.wCompMainNo,
+        //            bCageCodeIn = LoginInfo.wCageCodeIn
+        //        };
 
-                SetProcessTelebetWalletTranRp _setTranDtlRp = __repository.SetProcessTelebetWalletTran(_rt);
-                if (_setTranDtlRp.msg != "OK") {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _setTranDtlRp.msg);
-                } else {
-                    //sms
-                    SendTelbWalletSMS(UcAgentVM.wAgentCodeIn, _u.wLst.Select(s => s.UUID).FirstOrDefault());
-                }
+        //        SetProcessTelebetWalletTranRp _setTranDtlRp = __repository.SetProcessTelebetWalletTran(_rt);
+        //        if (_setTranDtlRp.msg != "OK") {
+        //            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _setTranDtlRp.msg);
+        //        } else {
+        //            //sms
+        //            SendTelbWalletSMS(UcAgentVM.wAgentCodeIn, _u.wLst.Select(s => s.UUID).FirstOrDefault());
+        //        }
 
-            }
-        }
+        //    }
+        //}
 
         //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid) 
         private async void UpdateIVRActionVerifyRequestDtl(string pIOUGuid) {

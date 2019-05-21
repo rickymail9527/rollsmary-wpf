@@ -388,6 +388,8 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
+                            <!--OP#26233 2019-0507 加入未回M大數-->
+                            <GridViewColumn DisplayMemberBinding="{Binding NotReturnMAmt,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wNotReturnMAmt}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding RemainAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRemainAmountPoint}" />
                             <GridViewColumn DisplayMemberBinding="{Binding RemainAmountActual, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRemainAmountActual}" />
                         </GridView>

@@ -13318,6 +13318,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 輸入貨幣或金額與出碼要求不相符.
+        /// </summary>
+        public static string msgInputCurrCodeAmtError {
+            get {
+                return ResourceManager.GetString("msgInputCurrCodeAmtError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 資料未能符合要求.
         /// </summary>
         public static string msgInvalidData {
@@ -19821,6 +19830,24 @@ namespace RollsMary.Share.Resources {
         public static string txtAmountCanFreeze {
             get {
                 return ResourceManager.GetString("txtAmountCanFreeze", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 卡錢(萬).
+        /// </summary>
+        public static string txtAmountChipB {
+            get {
+                return ResourceManager.GetString("txtAmountChipB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 出M(萬).
+        /// </summary>
+        public static string txtAmountMarker {
+            get {
+                return ResourceManager.GetString("txtAmountMarker", resourceCulture);
             }
         }
         
@@ -75381,6 +75408,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 系統支援工具.
+        /// </summary>
+        public static string typeSYSSUPPORTTOOLS_Core {
+            get {
+                return ResourceManager.GetString("typeSYSSUPPORTTOOLS_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 系統管理.
         /// </summary>
         public static string typeSYSTABLELST_Core {
@@ -86512,6 +86548,15 @@ namespace RollsMary.Share.Resources {
         public static string wNotifier {
             get {
                 return ResourceManager.GetString("wNotifier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未回M大數(萬).
+        /// </summary>
+        public static string wNotReturnMAmt {
+            get {
+                return ResourceManager.GetString("wNotReturnMAmt", resourceCulture);
             }
         }
         

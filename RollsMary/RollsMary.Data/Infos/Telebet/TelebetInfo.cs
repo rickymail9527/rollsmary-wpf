@@ -3045,6 +3045,31 @@ namespace RollsMary.Data.Infos.Telebet {
                 throw new Exception(_ex.Message);
             }
         }
+
+        //2019-05-10 添加卡錢、出M
+        public long SetTelebetTranDtlExt(SetTelebetTranDtlExtRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+            long pRtRowId = 0;
+
+            if (pRt == null) {
+                throw new Exception(Share.Resources.Lang.global_msgInvalidInputData);
+            }
+
+            try {
+                using (DataContext.SUNERP.TelebetContext.TelebetDataContext _dc = new DataContext.SUNERP.TelebetContext.TelebetDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.SetTelebetTranDtlExt(pRtRowId, pRt.pTelebetTranDtlRID, pRt.pCapitalType, pRt.pAmountChipB, pRt.pAmountMarker, pRt.pUpdBy, 'I', 0, 0, 'Y', ref pErrCode, ref pMsg, ref _rtnRowId);
+
+                }
+                return _rtnRowId ?? -1;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetTelebetTranDtlExt", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
         #endregion "SUNERP"
 
 
