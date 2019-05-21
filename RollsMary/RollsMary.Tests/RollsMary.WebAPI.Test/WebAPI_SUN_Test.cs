@@ -7,11 +7,10 @@ using RollsMary.WebAPI.SUN.Controllers.V1;
 using RollsMary.WebAPI.SUN.Models;
 using System.Web.Http.Results;
 
-namespace RollsMary.WebAPI.Test
-{
+namespace RollsMary.WebAPI.Test {
     [TestFixture()]
-    public class WebAPI_SUN_Test
-    {
+    public class WebAPI_SUN_Test {
+        /*
         private List<TestCaseModel> __testCaseList = null;
         private ApiSUNController __info = null;
 
@@ -808,7 +807,7 @@ namespace RollsMary.WebAPI.Test
             }
             WebAPI_Helper.TestPass(_tcl.Count.ToString());
         }
-
+*/
 
     }
 }

@@ -32,7 +32,7 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
                 UnitTest.Data.Repository.InitRepository("SUNERP");
 
                 if (__testCaseList == null) {
-                    __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "WebApi_SCM");
+                    __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "WebAPI_SCM_V3");
                 }
 
                 if (__info == null)
@@ -48,6 +48,7 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
                 throw;
             }
         }
+
         [Test()]
         public void GetAgentDetailsTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetAgentDetails")) {

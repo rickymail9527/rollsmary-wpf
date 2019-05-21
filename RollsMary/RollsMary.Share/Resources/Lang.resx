@@ -31355,4 +31355,25 @@
   <data name="msgInputCurrCodeAmtError" xml:space="preserve">
     <value>輸入貨幣或金額與出碼要求不相符</value>
   </data>
+  <data name="poker_missingOuts" xml:space="preserve">
+    <value>Outs 輸入資料不正確</value>
+  </data>
+  <data name="txtReqCashAmt" xml:space="preserve">
+    <value>要求現金(萬)</value>
+  </data>
+  <data name="txtCashAmtFoundIn" xml:space="preserve">
+    <value>現金出碼(萬)</value>
+  </data>
+  <data name="txtFoundOutAmt" xml:space="preserve">
+    <value>退碼（萬）</value>
+  </data>
+  <data name="msgCHIPBDefHOLD" xml:space="preserve">
+    <value>存卡金額與凍結存款單金額不相等</value>
+  </data>
+  <data name="txtWithdrawChipBookCHIPB" xml:space="preserve">
+    <value>綜合理財 存卡</value>
+  </data>
+  <data name="txtWithdrawChipBookHOLD" xml:space="preserve">
+    <value>綜合理財 凍結存款單</value>
+  </data>
 </root>

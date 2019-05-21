@@ -2006,6 +2006,7 @@
     <Compile Include="RequestModels\Poker\GenPokerCommRateRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerTranLstRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerTran_ByRowIDRt.cs" />
+    <Compile Include="RequestModels\Poker\SetPokerInsuranceTranDtlRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerTranCentreApprovalRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerCommSetRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerAddCapitalRequestRt.cs" />

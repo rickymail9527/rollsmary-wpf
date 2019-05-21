@@ -13,14 +13,12 @@ using System.Linq;
 using RollsMary.Share.Models;
 using RollsMary.WebAPI.CISCO.Models;
 
-namespace RollsMary.WebAPI.Test
-{
+namespace RollsMary.WebAPI.Test {
     [TestFixture()]
-    public class WebAPI_CISCO_Test
-    {
+    public class WebAPI_CISCO_Test {
         private List<TestCaseModel> __testCaseList = null;
         private MainController __info = null;
-
+        /*
         [TestFixtureSetUp]
         public void Setup()
         {
@@ -101,6 +99,7 @@ namespace RollsMary.WebAPI.Test
             }
             WebAPI_Helper.TestPass(_tcl.Count.ToString());
         }
+        */
 
     }
 }

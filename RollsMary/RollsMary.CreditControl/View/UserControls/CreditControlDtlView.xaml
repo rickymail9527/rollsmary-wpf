@@ -719,7 +719,7 @@
                                             Style="{StaticResource BorderStyle_LeftTop}">
                                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wShareDate}" />
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wShareDate, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
                                                 </StackPanel>
                                             </Border>
                                         </Border>

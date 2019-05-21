@@ -70,7 +70,13 @@ namespace RollsMary.Poker.ViewModel {
 
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            if (pFunctionCd == ViewModelCode.POPUPPOKERPLAYEREND)
+            if (pRtn == null) {
+                pRtn = new ModelBase();
+            }
+
+
+
+            if (pFunctionCd == ViewModelCode.POPUPPOKERPLAYEREND && pRtn.bFlowCd == ViewModelCode.POPUPPOKERPLAYEREND)
                 LoadData();
 
             if (pFunctionCd == ViewModelCode.POKERDTL)
@@ -382,6 +388,7 @@ namespace RollsMary.Poker.ViewModel {
                 bData = GetPokerTranAgentLstData,
                 bActionType = ActionType.EDIT,
                 bFunctionCd = ViewModelCode.POPUPPOKERPLAYEREND,
+                bFlowCd = ViewModelCode.POPUPPOKERPLAYEREND,
                 bAgentCodeIn = GetPokerTranAgentLstData.AgentCodeIn,
                 bRowID = pPokerTranRid,
                 bRowID2 = pPokerInsTranRid
@@ -431,7 +438,8 @@ namespace RollsMary.Poker.ViewModel {
 
             ModelBase _param = new ModelBase() {
                 bActionType = ActionType.EDIT,
-                bFunctionCd = "POPUPPOKERGAMEEND",
+                bFunctionCd = ViewModelCode.POPUPPOKERPLAYEREND,
+                bFlowCd = "POPUPPOKERGAMEEND",
                 bRowID = pPokerTranRid,
                 bRowID2 = pPokerInsTranRid
             };
@@ -518,8 +526,8 @@ namespace RollsMary.Poker.ViewModel {
 
 
             ModelBase _param = new ModelBase() {
-                bActionType = ActionType.EDIT,
-                bFunctionCd = ViewModelCode.POPUPPOKERINSURANCEBETTING, bRowID = pPokerTranRid
+                bActionType = ActionType.INSERT,
+                bFunctionCd = ViewModelCode.POPUPPOKERINSURANCEBETTING, bRowID = pPokerInsTranRid
             };
 
 
@@ -633,6 +641,10 @@ namespace RollsMary.Poker.ViewModel {
 
 
         public override bool Before_SaveCommand() {
+            if (PokerTranData.RecStage == "FINISHED" && orgPokerTranData.RecStage != "FINISHED") {
+
+                Call_PokerGameEnd();
+            }
 
             /*   if (EReturnAgentFollowSetData.GetChange().Count == 0) {
                    ShowMessage(DialogType.Caution, Lang.global_msgNoChange);
@@ -642,10 +654,7 @@ namespace RollsMary.Poker.ViewModel {
         }
 
         public override void Run_SaveCommand() {
-            if (PokerTranData.RecStage == "FINISHED" && orgPokerTranData.RecStage != "FINISHED") {
 
-                Call_PokerGameEnd();
-            }
             Save_Data();
 
 
@@ -666,7 +675,7 @@ namespace RollsMary.Poker.ViewModel {
                 IsBusy = true;
                 if (PokerTranData.RecStage == "FINISHED" && orgPokerTranData.RecStage != "FINISHED") {
 
-                } else {
+                    //} else {
                     SetPokerTranRt pRt = new SetPokerTranRt();
 
                     List<setPokerTranItem> Item = new List<setPokerTranItem>();
