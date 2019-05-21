@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+	<assembly>
+		<name>System.ServiceModel.DomainServices.Hosting.OData</name>
+	</assembly>
+	<members>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory">
+			<summary>Représente une fabrique de points de terminaison du service de données du domaine pour les instances de <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory.#ctor">
+			<summary>Initialise une nouvelle instance de la classe <see cref="T:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory.CreateEndpoints(System.ServiceModel.DomainServices.Server.DomainServiceDescription,System.ServiceModel.DomainServices.Hosting.DomainServiceHost)">
+			<summary>Crée des points de terminaison selon la description spécifiée.</summary>
+			<returns>Points de terminaison créés.</returns>
+			<param name="description"><see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see> du service de domaine pour lequel créer les points de terminaison.</param>
+			<param name="serviceHost">Hôte de service pour lequel seront créés les points de terminaison.</param>
+		</member>
+		<member name="N:System.ServiceModel.DomainServices.Hosting.OData">
+			<summary>Fournit une classe pour l'utilisation d'un service de données.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.OData.DomainDataService">
+			<summary>Fournit un service de données en plus d'un service de domaine.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.OData.DomainDataService.GetService(System.Type)">
+			<summary>Obtient l'objet de service de données du type spécifié.</summary>
+			<returns>Objet de service de données du type spécifié dans serviceType.</returns>
+			<param name="serviceType">Objet qui spécifie le type d'objet de service de données à obtenir.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.OData.DomainDataService.InitializeService(System.Data.Services.DataServiceConfiguration)">
+			<summary>Initialise la configuration de l'instance du service.</summary>
+			<param name="config">Paramètres de configuration du service.</param>
+		</member>
+	</members>
+</doc>

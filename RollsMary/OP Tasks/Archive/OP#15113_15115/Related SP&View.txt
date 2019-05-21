@@ -1,0 +1,5 @@
+[spq].[GetRptGamblingIOU]
+[spq].[GetIOUTranForRoveRefNo]
+[spa].[SetIOUTranRoveRefNo]
+[spa].[SetIOUTran]
+[arch].[vwIOUTran]

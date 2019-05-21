@@ -1,0 +1,76 @@
+﻿CREATE PROCEDURE [spq].[GetVLineWinlossLst]
+(
+	/*
+	exec [spq].[GetVLineWinlossLst] '', 0, '', '', 1000,1 
+	*/
+	@pAgentCode			AS nvarchar(20) = '',
+	@pCompNo			AS int = 0,
+	@pTranNo			AS nvarchar(10) = '',
+	@pYearMonth			AS nvarchar(10) = '',
+	@pPageSize			AS int = 0,
+	@pPageNo			AS int = 1
+
+)
+AS
+BEGIN
+	SET NOCOUNT ON;
+	DECLARE @dFDate AS Datetime,
+			@dTDate AS Datetime,
+			@dData	AS Datetime;
+
+
+	IF @pPageSize <=0 BEGIN
+		SET @pPageSize = 0;
+	END
+
+	IF @pPageNo <=0 BEGIN
+		SET @pPageNo = 1;
+	END
+
+
+	IF ISNULL(@pYearMonth,'') = '' OR LEN(@pYearMonth) <> 6 BEGIN
+		SET @dFDate = NULL;
+		SET @dTDate = NULL;
+	END ELSE BEGIN
+		SET @dData = CONVERT(DATETIME,@pYearMonth+'01');
+			--FirstDayOfMonth & LastDayOfMonth
+		SET @dFDate =  DATEADD(mm , DATEDIFF (mm, 0, @dData ), 0) ;
+		SET @dTDate =  DATEADD(mm , DATEDIFF (mm, 0, @dData )+1, -1 );
+	END
+
+
+	SET @pCompNo = ISNULL(@pCompNo,0);
+
+	WITH tResult AS(
+		SELECT  ROW_NUMBER() OVER(ORDER BY 
+							--ag.wAgentCode,
+							ag.wAgentCode_Old,
+							a.wDate) AS wRowNum,a.*, 
+			ISNULL(mc.wCustCName,'') wCustCName,
+			--ag.wAgentCode
+			ag.wAgentCode_Old as wAgentCode
+			FROM [dbo].[eCustWinLossTran] AS a
+				INNER JOIN eRollTran r ON a.wRollTranNo = r.wTranNo 
+				INNER JOIN mAgent ag ON r.wAgentCodeIn = ag.wAgentCodeIn   
+				INNER JOIN mCompany c ON a.wCompNo = c.wCompNo 
+				LEFT JOIN mTable t ON a.wTableCodeIn = t.wTableCodeIn
+				LEFT JOIN mCustomer mc on a.wCustomerRid=mc.RowID
+			WHERE ag.wLineGrp = 'V' 
+			--AND (@pAgentCode = ''  OR wAgentCode = @pAgentCode) 
+			AND (@pAgentCode = ''  OR wAgentCode_Old = @pAgentCode) 
+			AND (a.wRollTranNo= @pTranNo OR @pTranNo = '') 
+			AND (a.wCompNo = @pCompNo OR @pCompNo = 0) 
+			AND (@dFDate IS NULL OR a.wDate BETWEEN @dFDate AND @dTDate)
+			AND ISNULL(r.wShowType,'') in ('','BX')
+	),tCount AS(
+		SELECT COUNT(*) AS wRecordCount FROM tResult
+	)
+	SELECT RowID, wCompNo, 
+		wAgentCode,		
+		wCustCName AS wCustName, wWinLoss, wLeaveRemark,wCapitalRemark,wStartTime, wEndTime,wRollTranNo,tCount.wRecordCount
+		FROM tResult, tCount
+		--WHERE wRowNum BETWEEN @dFirstRow AND (CASE WHEN @dLastRow = 0 THEN tCount.wRecordCount ELSE @dLastRow END)
+		ORDER BY wRowNum
+		OFFSET (@pPageNo -1)*@pPageSize ROWS
+		FETCH NEXT @pPageSize ROWS ONLY;
+END

@@ -1,0 +1,362 @@
+{
+	"info": {
+		"_postman_id": "cf958028-cb72-4dac-ae7f-18f09bfbffb6",
+		"name": "RollsMary.WebAPI.SUN/apiSUNv2(UAT)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "getVersion",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": "http://10.201.80.11:8911/apiSUNv2/v2/getVersion"
+			},
+			"response": []
+		},
+		{
+			"name": "1.getAgentProfile",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\n\t\"agentCodeIn\":\"1000010020\"\n}"
+				},
+				"url": "http://10.201.80.11:8911/apiSUNv2/v2/getAgentProfile"
+			},
+			"response": []
+		},
+		{
+			"name": "2.setAgentProfile",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\" : \"1000010020\",\r\n    \"notifyBeforeDueDate\" : 10\r\n}"
+				},
+				"url": "http://10.201.80.11:8911/apiSUNv2/v2/setAgentProfile"
+			},
+			"response": []
+		},
+		{
+			"name": "3.getAgentProfileDefaultSet",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\" : \"1000010020\"\r\n}"
+				},
+				"url": "http://10.201.80.11:8911/apiSUNv2/v2/getAgentProfileDefaultSet"
+			},
+			"response": []
+		},
+		{
+			"name": "4.setAgentProfileDefaultSet",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\" : \"1000010180\",\r\n    \"callBeforeIOU\" : \"Y\",\r\n    \"notifyRollingCash\" : \"Y\",\r\n    \"receivePromoSMS\" : \"Y\",\r\n    \"allowChipInvoice\" : \"N\",\r\n    \"allowWithdrawWin\" : \"Y\",\r\n    \"creditAmt\": 20000,\r\n    \"creditDay\": 35,\r\n    \"mthEndComm\": 210,\r\n    \"mthEndSharePoint\": 60,\r\n    \"mthEndNoSharePoint\": 120\r\n}"
+				},
+				"url": "http://10.201.80.11:8911/apiSUNv2/v2/setAgentProfileDefaultSet"
+			},
+			"response": []
+		},
+		{
+			"name": "5.getAgentProfileSetList",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"lvlAgentCodeIn\" : \"1000010020\"\r\n}"
+				},
+				"url": "http://10.201.80.11:8911/apiSUNv2/v2/getAgentProfileSetList"
+			},
+			"response": []
+		},
+		{
+			"name": "6.getAgentProfile",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\" : \"1000010020\"\r\n}"
+				},
+				"url": "http://10.201.80.11:8911/apiSUNv2/v2/getAgentProfileSet"
+			},
+			"response": []
+		},
+		{
+			"name": "7.setAgentProfileSet",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\" : \"1000010101\",\r\n    \"useDefaultSet\" : \"N\",\r\n    \"callBeforeIOU\" : \"Y\",\r\n    \"creditAmt\" : 30000,\r\n    \"creditDay\" : 20,\r\n    \"notifyRollingCash\" : \"Y\",\r\n    \"receivePromoSMS\" : \"Y\",\r\n    \"allowChipInvoice\" : \"N\",\r\n    \"allowWithdrawWin\" : \"Y\"\r\n}"
+				},
+				"url": "http://10.201.80.11:8911/apiSUNv2/v2/setAgentProfileSet"
+			},
+			"response": []
+		},
+		{
+			"name": "8.getAgentProfile",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\" : \"1000010020\"\r\n}"
+				},
+				"url": "http://10.201.80.11:8911/apiSUNv2/v2/getAgentProfileOverdueApproval"
+			},
+			"response": []
+		},
+		{
+			"name": "9.setAgentProfileOverdueApproval",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\" : \"1000010020\",\r\n    \"enableOverdueApproval\" : \"Y\",\r\n    \"conditionOverdueDay\" : 10,\r\n    \"conditionOverAmout\" : 20000,\r\n    \"approveRolling\" : \"Y\",\r\n    \"approveWithdrawal\" : \"Y\"\r\n}"
+				},
+				"url": "http://10.201.80.11:8911/apiSUNv2/v2/setAgentProfileOverdueApproval"
+			},
+			"response": []
+		},
+		{
+			"name": "10.getAgentProfileCustCreditList",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\" : \"1000010020\"\r\n}"
+				},
+				"url": "http://10.201.80.11:8911/apiSUNv2/v2/getAgentProfileCustCreditList"
+			},
+			"response": []
+		},
+		{
+			"name": "11.getAgentProfileCustCredit",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\" : \"1000010020\",\r\n    \"customerRID\" : 80000000010020\r\n}"
+				},
+				"url": "http://10.201.80.11:8911/apiSUNv2/v2/getAgentProfileCustCredit"
+			},
+			"response": []
+		},
+		{
+			"name": "12.getAgentProfileCustList",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\" : \"1000010020\"\r\n}"
+				},
+				"url": "http://10.201.80.11:8911/apiSUNv2/v2/getAgentProfileCustList"
+			},
+			"response": []
+		},
+		{
+			"name": "13.setAgentProfileCustCredit",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"agentCodeIn\" : \"1000010020\",\r\n    \"locationGrp\" : \"mac01\",\r\n\t\"customerRID\" : 80000000010020,\r\n\t\"custCreditAmount\" : 20000,\r\n\t\"expiryDate\"  :  \"2018-12-20T00:00:00.0000000+08:00\",\r\n\t\"isDelete\" : \"N\"  \r\n}"
+				},
+				"url": "http://10.201.80.11:8911/apiSUNv2/v2/setAgentProfileCustCredit"
+			},
+			"response": []
+		},
+		{
+			"name": "14.getAgentProfileCallPeriod",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\" : \"1000010020\"\r\n}"
+				},
+				"url": "http://10.201.80.11:8911/apiSUNv2/v2/getAgentProfileCallPeriod"
+			},
+			"response": []
+		},
+		{
+			"name": "15.setAgentProfileCallPeriod",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"data\": [{\r\n        \"agentProfileCallPeriodRID\": 99000000010008,\r\n\t\t\"agentCodeIn\" : \"1000010020\",\r\n\t\t\"authAgentCodeIn\" : \"1000050201\",\r\n\t\t\"telStatus\" : \"A\",\r\n\t\t\"recStatus\" : \"A\",\r\n\t\t\"usrSMSTelRID\" : 100020,\r\n\t\t\"weekDayList\" : \"1,2,3,4,5\",\r\n\t\t\"startTime\" : \"09:00\",\r\n\t\t\"endTime\" : \"18:00\"\r\n\t\t},{\r\n        \"agentProfileCallPeriodRID\": 99000000010010,\r\n\t\t\"agentCodeIn\" : \"1000010180\",\r\n\t\t\"authAgentCodeIn\" : \"1000010150\",\r\n\t\t\"telStatus\" : \"T\",\r\n\t\t\"recStatus\" : \"A\",\r\n\t\t\"usrSMSTelRID\" : 100021,\r\n\t\t\"weekDayList\" : \"1,2,3,4,5\",\r\n\t\t\"startTime\" : \"18:00\",\r\n\t\t\"endTime\" : \"22:00\"\r\n\t\t}\r\n\t]\r\n}"
+				},
+				"url": "http://10.201.80.11:8911/apiSUNv2/v2/setAgentProfileCallPeriod"
+			},
+			"response": []
+		},
+		{
+			"name": "16.getAgentProfileTelList",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\n\t\"agentCodeIn\":\"1000010020\"\n}"
+				},
+				"url": "http://10.201.80.11:8911/apiSUNv2/v2/getAgentProfileTelList"
+			},
+			"response": []
+		},
+		{
+			"name": "17.getAgentProfileLocationList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": "http://10.201.80.11:8911/apiSUNv2/v2/getAgentProfileLocationList"
+			},
+			"response": []
+		}
+	]
+}
