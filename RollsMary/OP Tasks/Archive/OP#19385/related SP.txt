@@ -1,0 +1,12 @@
+[apiSet].[SUNVIP_SetVIPRollTranInTouchRecord]
+[spa].[SetVIPRollTranInTouch]
+[spq].[GetVIPRollTranInTouch]
+
+[apiSet].[SUNVIP_SetVIPServiceRecord]
+[spq].[GetVIPService] 
+[spa].[SetVIPService]
+
+[spq].[GetVIPInTouchAgentIdentity]
+[spq].[GetVIPServiceStaff]
+[spa].[SetVIPInTouchAgentIdentity]
+[spa].[SetVIPServiceStaff]
