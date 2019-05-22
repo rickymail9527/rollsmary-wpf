@@ -1,0 +1,13 @@
+﻿1.insert data into RollsMary.dbo.mSysTable
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_SCMV3')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('IS_ENABLE_SCMV3', -- wItemCode - varchar(50)
+	         N'聯盟E城 ON/OFF', -- wDesc - nvarchar(100)
+	         N'N', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
+END

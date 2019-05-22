@@ -1,0 +1,16 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.UserControls.UcNameCardView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    MinWidth="100"
+    MinHeight="23">
+
+    <Button
+        Width="50"
+        Command="{Binding OpenNameCardCommand}"
+        Content="{x:Static lang:Lang.typePopupNameCard_Core}"
+        IsEnabled="{Binding isEnable, Mode=TwoWay}" />
+
+</local:BaseCore>

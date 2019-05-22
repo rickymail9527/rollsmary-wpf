@@ -1,0 +1,295 @@
+﻿<local:BaseCore
+    x:Class="CRM.Master.View.ServiceCounterRelativeToLogDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:editors="http://wpfcontrols.com/"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:inputTookkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:providers="clr-namespace:CRM.Master.Provider"
+    xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:uc1="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
+    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
+    MinHeight="250"
+    mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        <convert:CRMStatusConverter x:Key="StatusConverterKey" />
+    </local:BaseCore.Resources>
+    <DockPanel Height="auto" LastChildFill="True">
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+                </ResourceDictionary.MergedDictionaries>
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <Style
+                    x:Key="TextBoxDerivedStyle"
+                    BasedOn="{StaticResource TextBoxStyle}"
+                    TargetType="TextBox">
+                    <Setter Property="Width" Value="250" />
+                    <Setter Property="Margin" Value="5,0,0,0" />
+                </Style>
+                <DataTemplate x:Key="AutoTemplate">
+                    <Grid>
+                        <TextBlock Text="{Binding Path=Title}" />
+                    </Grid>
+                </DataTemplate>
+                <providers:NationalitySuggestionProvider x:Key="NationalitySuggestionProvider" />
+            </ResourceDictionary>
+        </DockPanel.Resources>
+        <StackPanel DockPanel.Dock="Top">
+
+            <DockPanel>
+                <StackPanel
+                    Margin="10,5,0,0"
+                    HorizontalAlignment="Left"
+                    Orientation="Horizontal">
+                    <TextBlock Height="55" Style="{StaticResource TextStyle_ModuleHeader}">
+                        <Run Text="{Binding ServiceDate}" />
+                        <Run Text=" " />
+                        <Run Text="{Binding ServiceCounter}" />
+                        <Run Text=" " />
+                        <Run Text="{x:Static lang:Lang.typeSERVICE_COUNTER_LOGBOOK_Core}" />
+                        <Run Text="                       " />
+                        <!--<Run Text="{x:Static lang:Lang.wStatus}" />
+                            <Run Text=":" />
+                            <Run Text="{Binding WStatusName, Converter={StaticResource StatusConverterKey}}" />-->
+                    </TextBlock>
+                </StackPanel>
+                <StackPanel
+                    Margin="10,0,5,0"
+                    HorizontalAlignment="Right"
+                    DockPanel.Dock="Right"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource TextStyle_Data}">
+                        <Run Text="{x:Static lang:Lang.wStatus}" />
+                        <Run Text=":" />
+                        <Run Text="{Binding WStatusName, Converter={StaticResource StatusConverterKey}}" />
+                    </TextBlock>
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+        <AdornerDecorator>
+            <DockPanel>
+                <StackPanel Orientation="Vertical">
+                    <!--  Row 3  -->
+                    <StackPanel Margin="0,0,0,0" Orientation="Vertical">
+
+                        <!--  Details  -->
+                        <StackPanel MinWidth="50" Orientation="Vertical">
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Vertical">
+                                <StackPanel
+                                    Margin="0,0,0,5"
+                                    IsEnabled="False"
+                                    Orientation="Horizontal">
+                                    <TextBlock Width="100" Style="{StaticResource LabelStyle}">
+                                        <Run Text="{x:Static lang:Lang.txtStaff}" />
+                                        <Run Foreground="Red" Text="*" />
+                                    </TextBlock>
+                                    <uc:UcUserView DataContext="{Binding UcUserVM}" />
+                                </StackPanel>
+                                <StackPanel
+                                    Margin="0,0,0,5"
+                                    IsEnabled="{Binding IsShow}"
+                                    Orientation="Horizontal">
+                                    <TextBlock
+                                        Width="110"
+                                        Height="31"
+                                        Style="{StaticResource LabelStyle}">
+                                        <Run Text="{x:Static lang:Lang.wRelateToAccounts}" />
+                                    </TextBlock>
+                                    <TextBox
+                                        x:Name="InputText"
+                                        Width="105"
+                                        VerticalAlignment="Top"
+                                        IsEnabled="{Binding wIsEnabled}"
+                                        Style="{StaticResource TextBoxStyle}"
+                                        Text="{Binding AgentCode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                        TextWrapping="NoWrap">
+                                        <i:Interaction.Behaviors>
+                                            <!--<basebehav:ClickSelectAllBehavior />-->
+                                            <b:TextBoxTouchBehavior />
+                                        </i:Interaction.Behaviors>
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="GotFocus">
+                                                <i:InvokeCommandAction Command="{Binding TextFocusCommand}" />
+                                            </i:EventTrigger>
+                                            <i:EventTrigger EventName="LostFocus">
+                                                <i:InvokeCommandAction Command="{Binding TextLostFocusCommand}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                        <TextBox.InputBindings>
+                                            <KeyBinding
+                                                Key="Down"
+                                                Command="{Binding SearchAgentCodeCommand}"
+                                                CommandParameter="Down" />
+                                            <KeyBinding
+                                                Key="Up"
+                                                Command="{Binding SearchAgentCodeCommand}"
+                                                CommandParameter="Up" />
+                                            <KeyBinding
+                                                Key="Enter"
+                                                Command="{Binding SearchAgentCodeCommand}"
+                                                CommandParameter="Enter" />
+                                        </TextBox.InputBindings>
+                                    </TextBox>
+                                    <Button
+                                        x:Name="BtnShowList"
+                                        Margin="0,8,0,0"
+                                        VerticalAlignment="Top"
+                                        Command="{Binding SearchAgentCodeCommand}"
+                                        CommandParameter="ShowList"
+                                        IsEnabled="{Binding wIsEnabled}"
+                                        Style="{StaticResource ButtonStyle_TextBoxSearch_Line}">
+                                        <!--<i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                                <i:InvokeCommandAction Command="{Binding SearchAgentCodeCommand}" CommandParameter="Btn_GotFocus" />
+                                        </i:EventTrigger>
+                                        </i:Interaction.Triggers>-->
+                                    </Button>
+                                    <TextBlock
+                                        Width="135"
+                                        Height="31"
+                                        Style="{StaticResource LabelStyle}">
+                                        <Run Text="{x:Static lang:Lang.wRelateToName}" />
+                                    </TextBlock>
+                                    <!--<ComboBox
+                                            Height="Auto"
+                                            Margin="2,3"
+                                            DisplayMemberPath="Title"
+                                            ItemsSource="{Binding RelatedClientNameList}"
+                                            SelectedValue="{Binding ServiceCounterLogData.wRelatePersonName, Mode=TwoWay}"
+                                            SelectedValuePath="Key" Width="123" />-->
+                                    <ComboBox
+                                        Width="125"
+                                        Margin="5,0,0,0"
+                                        DisplayMemberPath="wCName"
+                                        IsEditable="True"
+                                        IsEnabled="{Binding IsShow}"
+                                        IsTextSearchEnabled="false"
+                                        ItemsSource="{Binding RelatedClientNameList}"
+                                        SelectedItem="{Binding SelectedRelatedClient}"
+                                        SelectedValuePath="SeqNo"
+                                        Text="{Binding cmbRelatedClientNameText, Mode=TwoWay}" />
+                                </StackPanel>
+                                <StackPanel
+                                    Margin="0,0,0,5"
+                                    IsEnabled="{Binding IsShow}"
+                                    Orientation="Horizontal">
+                                    <TextBlock
+                                        Width="110"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.wTitle}">
+                                        <Run Text="{x:Static lang:Lang.wTitle}" />
+                                        <Run Foreground="Red" Text="*" />
+                                    </TextBlock>
+                                    <TextBox
+                                        Width="125"
+                                        Style="{StaticResource TextBoxDerivedStyle}"
+                                        Text="{Binding ServiceCounterLogData.wTitle,StringFormat='#,#'.}" />
+                                    <TextBlock
+                                        Width="135"
+                                        Height="31"
+                                        Style="{StaticResource LabelStyle}">
+                                        <Run Text="{x:Static lang:Lang.wIncidentTime}" />
+                                        <Run Foreground="Red" Text="*" />
+                                    </TextBlock>
+                                    <TextBox
+                                        Width="220"
+                                        Margin="5,0,0,0"
+                                        Style="{StaticResource TextBoxStyle}"
+                                        Text="{Binding ServiceCounterLogData.wEventDateTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                        <i:Interaction.Behaviors>
+                                            <basebehav:ClickSelectAllBehavior />
+                                        </i:Interaction.Behaviors>
+                                    </TextBox>
+                                </StackPanel>
+                                <StackPanel
+                                    Margin="0,0,0,5"
+                                    IsEnabled="{Binding IsShow}"
+                                    Orientation="Horizontal">
+                                    <TextBlock
+                                        Width="110"
+                                        Height="31"
+                                        IsEnabled="True"
+                                        Style="{StaticResource LabelStyle}">
+                                        <Run Text="{x:Static lang:Lang.global_txtType}" />
+                                        <Run Foreground="Red" Text="*" />
+                                    </TextBlock>
+                                    <ComboBox
+                                        Width="123"
+                                        Height="Auto"
+                                        Margin="2,3"
+                                        DisplayMemberPath="Title"
+                                        ItemsSource="{Binding WLookUpTitle}"
+                                        SelectedValue="{Binding ServiceCounterLogData.wLookUpTitle}"
+                                        SelectedValuePath="Key" />
+                                    <TextBlock
+                                        Width="133"
+                                        Height="31"
+                                        Style="{StaticResource LabelStyle}">
+                                        <Run Text="{x:Static lang:Lang.wEventStatus}" />
+                                    </TextBlock>
+                                    <ComboBox
+                                        Width="128"
+                                        Height="Auto"
+                                        Margin="2,3"
+                                        DisplayMemberPath="Title"
+                                        IsEnabled="{Binding IsShow}"
+                                        ItemsSource="{Binding EventStatus}"
+                                        SelectedValue="{Binding ServiceCounterLogData.wEventStatus, Mode=TwoWay}"
+                                        SelectedValuePath="Key" />
+                                </StackPanel>
+                                <StackPanel
+                                    Margin="0,0,0,5"
+                                    IsEnabled="{Binding IsShow}"
+                                    Orientation="Horizontal">
+                                    <TextBlock
+                                        Width="110"
+                                        Height="31"
+                                        Style="{StaticResource LabelStyle}">
+                                        <Run Text="{x:Static lang:Lang.wHighAttentionEvent}" />
+                                    </TextBlock>
+                                    <CheckBox IsChecked="{Binding ServiceCounterLogData.wIsImportantEvent, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}" RenderTransformOrigin="7.125,0.494" />
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="100"
+                                    Height="31"
+                                    Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wContent}" />
+                                </TextBlock>
+                                <TextBox
+                                    Grid.ColumnSpan="3"
+                                    Width="358"
+                                    Height="113"
+                                    Margin="2,1,10,2"
+                                    HorizontalAlignment="Left"
+                                    AcceptsReturn="True"
+                                    IsReadOnly="{Binding IsContentEnable}"
+                                    Style="{StaticResource TextBoxMultiple}"
+                                    Text="{Binding ServiceCounterLogData.wContent, Mode=TwoWay}"
+                                    TextWrapping="Wrap"
+                                    VerticalScrollBarVisibility="Visible" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>
