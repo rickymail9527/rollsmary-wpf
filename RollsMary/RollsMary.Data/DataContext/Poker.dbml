@@ -266,36 +266,6 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetPokerTranCentreRequest" Method="GetPokerTranCentreRequest">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetPokerTranCentreRequestResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="PokerTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="RefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="RecStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="RecType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="ChipAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="CommAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="FundChipBAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="FundIOUAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="FundAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="FundDiff" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="ReqChipBAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="ReqIOUAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="HasIVR" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="CrtBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetPokerInsuranceRatio" Method="GetPokerInsuranceRatio">
     <Parameter Name="pPokaiAppRID" Type="System.String" DbType="VarChar(36)" />
     <Parameter Name="pPokerTranRid" Type="System.Int64" DbType="BigInt" />
@@ -311,19 +281,6 @@
       <Column Name="Ratio" Type="System.Decimal" DbType="Decimal(12,6) NOT NULL" CanBeNull="false" />
       <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="spa.SetPokerTranCentreApproval" Method="SetPokerTranCentreApproval">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pFundAmt" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SetPokerTranCentreApprovalResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spa.SetPokerCommSet" Method="SetPokerCommSet">
@@ -372,6 +329,77 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GenPokerInsuranceRatio" Method="GenPokerInsuranceRatio">
+    <Parameter Name="PokerTranRid" Parameter="pokerTranRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="PokaiAppRID" Parameter="pokaiAppRID" Type="System.String" DbType="VarChar(36)" />
+    <ElementType Name="GenPokerInsuranceRatioResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="AgentPokerNickName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Ratio" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="RecordState" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetPokerTranCentreResponse_ByRowID" Method="GetPokerTranCentreResponse_ByRowID">
+    <Parameter Name="pPokerTranCentreRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetPokerTranCentreResponse_ByRowIDResult">
+      <Column Name="AgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="TranType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="TotSetAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RecType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="IOURefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="TranRefRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UUID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="IsVoid" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetPokerInsuranceTranDtl" Method="SetPokerInsuranceTranDtl">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetPokerInsuranceTranDtlResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetPokerTranCentreRequest" Method="GetPokerTranCentreRequest">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetPokerTranCentreRequestResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="PokerTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="RefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="RecType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="ChipAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="CommAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="FundChipBAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="FundIOUAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="FundAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="FundDiff" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="ReqChipBAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="ReqIOUAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="ReqCashAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="HasIVR" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="CrtBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetPokerTranCentreRequestByRowID" Method="GetPokerTranCentreRequestByRowID">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetPokerTranCentreRequestByRowIDResult">
@@ -395,6 +423,7 @@
       <Column Name="FundDiff" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="ReqChipBAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="ReqIOUAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="ReqCashAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="HasIVR" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="CrtBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
@@ -402,32 +431,19 @@
       <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetPokerTranCentreResponse_ByRowID" Method="GetPokerTranCentreResponse_ByRowID">
-    <Parameter Name="pPokerTranCentreRID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetPokerTranCentreResponse_ByRowIDResult">
-      <Column Name="AgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="TranType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="RecType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="IOURefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="TranRefRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="UUID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="IsVoid" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GenPokerInsuranceRatio" Method="GenPokerInsuranceRatio">
-    <Parameter Name="PokerTranRid" Parameter="pokerTranRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="PokaiAppRID" Parameter="pokaiAppRID" Type="System.String" DbType="VarChar(36)" />
-    <ElementType Name="GenPokerInsuranceRatioResult">
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="AgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="AgentPokerNickName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="Ratio" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
-      <Column Name="RecordState" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+  <Function Name="spa.SetPokerTranCentreApproval" Method="SetPokerTranCentreApproval">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCapitalCashAmt" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pFundAmt" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetPokerTranCentreApprovalResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

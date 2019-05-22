@@ -11,7 +11,7 @@ namespace RollsMary.WebAPI.POKER.Models.ResponseModels {
         }
 
         public virtual void Reset() {
-            this.code = "999";
+            this.code = "0";
             this.msg = "";
         }
 

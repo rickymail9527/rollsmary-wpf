@@ -171,8 +171,6 @@ namespace CRM.Booking.Service {
         GetBookingVisaLstRp GetBookingVisaLst(GetBookingVisaLstRt pRt);
 
         GetVisaCollectionRp GetVisaCollection(GetVisaCollectionRt pRt);
-
-        SetVisaCollectionRp SetVisaCollection(SetVisaCollectionRt pRt, ActionType pType);
         #endregion
 
         #region 旅遊套票

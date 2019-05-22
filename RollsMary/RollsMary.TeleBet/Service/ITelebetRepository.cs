@@ -148,5 +148,8 @@ namespace RollsMary.TeleBet.Service {
         Task<RetryTeleBetApprovalFundInCompleteRp> RetryTeleBetApprovalFundInCompleteAsync(RetryTeleBetApprovalFundInCompleteRt pRt);
 
         Task<SCMv3_ActionExtGrpConfirmRp> SCMv3_ActionExtGrpConfirmAsync(SCMv3_ActionExtGrpConfirmRt pRt);
+
+        Task<SetTelebetTranDtlExtRp> SetTelebetTranDtlExtAsync(SetTelebetTranDtlExtRt pRt);
+
     }
 }

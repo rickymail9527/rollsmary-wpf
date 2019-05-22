@@ -194,9 +194,20 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         private void Check_Exchange() {
             //2019-03-30 一條龍 ,如果 離台泥碼(退碼數) > 轉碼數, 出一個負數提示
+            int _base = 10000;
+
             if (KeyRollingTransferResult != null && _GetRollingSummaryByTranNoResult != null
-                && ((KeyRollingTransferResult.Sum(s => s.wRolling) + _GetRollingSummaryByTranNoResult.wCageDailyBal) < 0 || (KeyRollingTransferResult.Sum(s => s.wRolling) + _GetRollingSummaryByTranNoResult.wCageMthBal) < 0)) {
-                ShowDialogMessage(Lang.global_msgNegativeAmtAfterRolling, DialogType.WarningConfirm);
+                && ((KeyRollingTransferResult.Sum(s => s.wRolling) + _GetRollingSummaryByTranNoResult.wTranBal) < 0
+                || (KeyRollingTransferResult.Sum(s => s.wRolling) + _GetRollingSummaryByTranNoResult.wCageDailyBal) < 0 
+                || (KeyRollingTransferResult.Sum(s => s.wRolling) + _GetRollingSummaryByTranNoResult.wCageMthBal) < 0)) {
+                ShowDialogMessage(String.Format(Lang.global_msgNegativeAmtAfterRolling_DTL.Replace("\\r\\n", Environment.NewLine)
+                    , ((decimal)(KeyRollingTransferResult.Sum(s => s.wRolling) / _base)).ToString(ConstantString.STR_AMT_FORMAT)
+                    , (_GetRollingSummaryByTranNoResult.wTranBal / _base).ToString(ConstantString.STR_AMT_FORMAT)
+                    , (_GetRollingSummaryByTranNoResult.wCageDailyBal / _base).ToString(ConstantString.STR_AMT_FORMAT)
+                    , (_GetRollingSummaryByTranNoResult.wCageMthBal / _base).ToString(ConstantString.STR_AMT_FORMAT)
+                    )
+
+                    , DialogType.WarningConfirm);
                 if (!__continueSave) {
                     __continueSave = true;
                     return;

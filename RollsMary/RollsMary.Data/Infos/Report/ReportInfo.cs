@@ -2412,5 +2412,30 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<DataContext.SUNERP.ReportContext.GetRptTelebetWalletRemainAmountResult> GetRptTelebetWalletRemainAmountSCMv3(string pAgentCodeIn, string pCurrCode, decimal? pRatio, string pLineGrp) {
+            List<DataContext.SUNERP.ReportContext.GetRptTelebetWalletRemainAmountResult> _lst = null;
+            try {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _lst = _dc.GetRptTelebetWalletRemainAmount(pAgentCodeIn, pCurrCode, pRatio, pLineGrp).ToList();
+                }
+                return _lst;
+            } catch (Exception e) {
+                AcsUtils.WriteEvtLog("GetRptTelebetWalletRemainAmount", e);
+                throw new Exception(e.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.ReportContext.GetRptTelebetTipsResult> GetRptTelebetTips(string pAgentCodeIn, string pCurrCode, System.DateTime? pFDate, System.DateTime? pTDate, string pLineGrp) {
+            List<DataContext.SUNERP.ReportContext.GetRptTelebetTipsResult> _lst = null;
+            try {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _lst = _dc.GetRptTelebetTips(pAgentCodeIn, pCurrCode, pFDate, pTDate, pLineGrp).ToList();
+                }
+                return _lst;
+            } catch (Exception e) {
+                AcsUtils.WriteEvtLog("GetRptTelebetTips", e);
+                throw new Exception(e.Message);
+            }
+        }
     }
 }

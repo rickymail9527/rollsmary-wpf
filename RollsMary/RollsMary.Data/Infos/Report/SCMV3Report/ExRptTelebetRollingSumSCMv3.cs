@@ -117,8 +117,9 @@ namespace RollsMary.Data.Infos.Report {
 
                         _StartRow++;
 
-                        if (FormatAmount(item.CapitalRollBE) != 0 || FormatAmount(item.CashRollBE) != 0 || FormatAmount(item.CIOURollBE) != 0 || FormatAmount(item.MCashRollBE) != 0 ||
-                            FormatAmount(item.IOURollBE) != 0 || FormatAmount(item.MIRollBE) != 0) {
+                        //2019-04-19,加上WinLossSumBE判斷，否則  細數 和 總數 可能不同
+                        if (FormatAmount(item.WinLossSumBE) != 0 || FormatAmount(item.CapitalRollBE) != 0 || FormatAmount(item.CashRollBE) != 0 || FormatAmount(item.CIOURollBE) != 0 || FormatAmount(item.MCashRollBE) != 0 ||
+                            FormatAmount(item.IOURollBE) != 0 || FormatAmount(item.MIRollBE) != 0 || FormatAmount(item.RollSumBE) != 0) {
 
                             _ws.Cells["A" + _StartRow].Value = item.CageCName + "BE";
                             _ws.Cells["B" + _StartRow].Value = item.CurrCode;

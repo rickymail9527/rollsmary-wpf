@@ -429,16 +429,10 @@
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.SetPurchaseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.SetStockAdjustmentDtlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.SetStockAdjustmentItemRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.SetStockAdjustmentRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.SetStockMovementDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.SetStockMovementItemRp.datasource">

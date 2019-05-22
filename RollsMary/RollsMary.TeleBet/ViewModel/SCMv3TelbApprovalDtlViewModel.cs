@@ -179,6 +179,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 Set_CommandEnable(CommandLst.PrintCommand, false);
                 HideColumns = "0,1,2,3";
             }
+            IsShowEasyBet = false;//20190409 fix 從菲律賓中央轉場到晨麗2 晨麗2顯示好E投部分的bug
             if (SysInfo.GetLoginInfoSysParam("SCMV3_SHOW_EASYBET_COMPLST", "").Split(',').Contains(LoginInfo.wCompNo.ToString())) {//R#56462,OP#25694,好E投部分需要處理所有Request 都到菲律賓中央確認,所以暫時E城出碼部分只有菲律賓中央確認可以顯示
                 IsShowEasyBet = true;
             }
@@ -385,9 +386,9 @@ namespace RollsMary.TeleBet.ViewModel {
                 }
 
                 if (_fundInRequestResult.TelbTranVer == 1) {
-                    //電投確認，取消的時候要直接call api，因為要快速存入, 確認的時候，ResponseStatus為O或者F才call api
-                    if (__TelbOption == TelbOption.Reject || ((__TelbOption == TelbOption.APlayBuyChip || __TelbOption == TelbOption.BPlayBuyChip) && (_fundInRequestResult.ResponseStatus == 'O' || _fundInRequestResult.ResponseStatus == 'F'))) {
-                        CallFundInComplete(_fundInRequestResult, __TelbOption == TelbOption.Reject, __TelbOption == TelbOption.Reject);
+                    //電投確認，取消的時候要直接call api，確認的時候,放在綜合理財完全做完才call api
+                    if (__TelbOption == TelbOption.Reject) {
+                        CallFundInComplete(_fundInRequestResult, true, true);
                     }
 
                     if (__TelbOption == TelbOption.APlayBuyChip || __TelbOption == TelbOption.BPlayBuyChip) {

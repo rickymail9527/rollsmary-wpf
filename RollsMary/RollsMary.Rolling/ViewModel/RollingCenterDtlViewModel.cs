@@ -5,6 +5,7 @@ using RollsMary.Rolling.Model;
 using RollsMary.Rolling.RollingService;
 using RollsMary.Rolling.Service;
 using RollsMary.Rolling.View.Popup;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
@@ -227,6 +228,14 @@ namespace RollsMary.Rolling.ViewModel {
             set {
                 Set(() => wDrawChipAmount, ref _wDrawChipAmount, value);
                 wDrawAmount = wDrawCashAmount + wDrawChipAmount;
+            }
+        }
+
+        private decimal _wDrawNNChipAmount = 0;
+        public decimal wDrawNNChipAmount {
+            get { return _wDrawNNChipAmount; }
+            set {
+                Set(() => wDrawNNChipAmount, ref _wDrawNNChipAmount, value);     
             }
         }
 
@@ -535,6 +544,16 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private decimal _InputNNChip = 0;
+        public decimal InputNNChip {
+            get { return _InputNNChip; }
+            set {
+                if (value < 0) {
+                    value = 0;
+                }
+                Set(() => InputNNChip, ref _InputNNChip, value);
+            }
+        }
 
         private List<Share.Models.Option> __RateTypeOptions;
         public List<Share.Models.Option> RateTypeOptions {
@@ -1573,6 +1592,17 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private ICommand _QRCodeCommand;
+        public ICommand QRCodeCommand {
+            get {
+                if (_QRCodeCommand == null)
+
+                    _QRCodeCommand = new RelayCommand<Object>((param) => OnQRCodeCommand(param));
+
+                return _QRCodeCommand;
+            }
+        }
+
         private ICommand _ExchangeLogCommand;
         public ICommand ExchangeLogCommand {
             get {
@@ -1974,6 +2004,26 @@ namespace RollsMary.Rolling.ViewModel {
                 }
             }
 
+            //如果有資金來源..轉碼數必須相同...如沒有為普通轉碼而非加彩
+            if (wDrawNNChipAmount > 0) {
+                if (CardListData.Sum(x => x.wRolling) != wDrawNNChipAmount) {
+                    ShowMessage(DialogType.Error, Lang.msgRollingNotEqualSource);
+                    return false;
+                }
+            }
+
+            //資金來源 為空
+            if (wRollSourceAmt == 0 && RollingCentreRatio.Count() == 0) {
+                ShowMessage(DialogType.Error, string.Concat(Lang.txtRollingRatio, Lang.global_txtInvalid));
+                return false;
+            }
+
+            //泥碼不能與其他來源同時操作
+            if (wRollSourceAmt > 0 && wDrawNNChipAmount > 0) {
+                ShowMessage(DialogType.Error, Lang.txtRollSourceWithNNChip);
+                return false;
+            }
+
 
             //省市
             if (IsSysEnableNationVM && IsEnableNationVM) {
@@ -2037,7 +2087,7 @@ namespace RollsMary.Rolling.ViewModel {
                 else if (item.wTranType == "CIO")
                     _iouTypeRemark = Lang.RollTypeCodeCIOU;
 
-                _iouRemark = _iouRemark + (string.IsNullOrEmpty(_iouRemark) ? "" : " ") + _iouTypeRemark + "#" + item.wRefNo;
+                _iouRemark = _iouRemark + (string.IsNullOrEmpty(_iouRemark) ? "" : " ") + _iouTypeRemark + "#" + item.wRefNo + " ";
             }
 
 
@@ -2050,7 +2100,7 @@ namespace RollsMary.Rolling.ViewModel {
                     cardResult.wCName = UcAgentVM.wAgentCName;
                     cardResult.wCardCode = card.wCardCode;
                     cardResult.wRolling = card.wRolling;
-                    cardResult.wRemark = _iouRemark;
+                    cardResult.wRemark = string.Concat((wDrawNNChipAmount > 0 ? (string.Concat(Lang.txtNNChip, (card.wRolling / 10000).ToString(), Lang.tenk) + " ") : ""), _iouRemark , card.wRemark);
                     cardResult.wKey = (wDrawAmount > 0 || ChipTranLst.Count > 0 || IOULst.Count > 0) ? 'Y' : 'N';
                     pTCM.TransferCentreResult.Add(cardResult);
                 }
@@ -2099,6 +2149,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wIsRealCash = wDrawCashAmount != 0 ? "Y" : "N",
                     wRealCashAmt = wDrawCashAmount,
                     wRealChipAmt = wDrawChipAmount,
+                    wNNChipAmt = wDrawNNChipAmount,
                     wCashAmt = wRollCashAmt,
                     wCapitalAmt = wRollCapitalAmt,
                     wIOUAmt = wRollIOUAmt,
@@ -2108,6 +2159,22 @@ namespace RollsMary.Rolling.ViewModel {
 
 
                 });
+
+                string _iouRemark = string.Empty;
+                string _iouTypeRemark = string.Empty;
+
+                foreach (var item in IOULst) {
+                    _iouTypeRemark = "";
+                    if (item.wTranType == "SO")
+                        _iouTypeRemark = "M";
+                    else if (item.wTranType == "IO")
+                        _iouTypeRemark = "U";
+                    else if (item.wTranType == "CIO")
+                        _iouTypeRemark = Lang.RollTypeCodeCIOU;
+
+                    _iouRemark = _iouRemark + (string.IsNullOrEmpty(_iouRemark) ? "" : " ") + _iouTypeRemark + "#" + item.wRefNo + " ";
+                }
+
                 foreach (GetRollTranDtlByTranNoResult rollData in CardListData) {
                     if (rollData.wRolling != 0) {
                         rbm.RollingDtl.Add(new RollingDetailModel() {
@@ -2116,11 +2183,6 @@ namespace RollsMary.Rolling.ViewModel {
                             wTranRowID = rollData.RowID,
                             wTranNo = rollData.wTranNo ?? "",
                             wCardCode = rollData.wCardCode,
-                            //wCashAmt = rollData.wCashAmt ?? 0,
-                            //wCapitalAmt = rollData.wCapitalAmt ?? 0,
-                            //wIOUAmt = rollData.wIOUAmt ?? 0,
-                            //wCIOUAmt = rollData.wCIOUAmt ?? 0,
-                            //wMIOUAmt = rollData.wMIOUAmt,
                             wSettleInstantTranNo = "",
                             wRefNoOperate = rollData.wTranType == "OPERATE" ? rollData.wRefTranNo : "",
                             wRefNoForeign = "",
@@ -2128,7 +2190,11 @@ namespace RollsMary.Rolling.ViewModel {
                             wIOURefNo = "",
                             wShowType = "",
                             wTelbSessionID = rollData.wTelbSessionID ?? 0,
-                            wRemark = rollData.wRemark ?? "",
+                            wRemark = 
+                                string.Concat(
+                                (wDrawNNChipAmount > 0 ? (string.Concat(Lang.txtNNChip, (rollData.wRolling/ 10000).ToString(), Lang.tenk) + " ") : "")
+                                , _iouRemark
+                                , rollData.wRemark ?? "" ) ,
                             wSetType = rollData.wSetType,
                             wGuid = __Guid,
                             wRolling = rollData.wRolling,
@@ -2213,6 +2279,7 @@ namespace RollsMary.Rolling.ViewModel {
 
                     wDrawChipAmount = 0;
                     wDrawCashAmount = 0;
+                    wDrawNNChipAmount = 0;
 
                     LoadInfo(curBatchGuid);
                     LoadData(curBatchGuid);
@@ -2795,6 +2862,7 @@ namespace RollsMary.Rolling.ViewModel {
             //wDrawAmount = 0;
             wDrawCashAmount = 0;
             wDrawChipAmount = 0;
+            wDrawNNChipAmount = 0;
 
             GetRollingCenterLst_CR = new List<GetRollingCenterSourceHistoryModel>();
             SelectedGetRollingCenterLst_CR = new GetRollingCenterSourceHistoryModel();
@@ -3198,6 +3266,22 @@ namespace RollsMary.Rolling.ViewModel {
 
         }
 
+        private void OnQRCodeCommand(object pObject) {
+
+            GetRollingCenterSourceHistoryModel pRecord = (GetRollingCenterSourceHistoryModel)pObject;
+
+            if (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
+                var _str = UcAgentVM.AgentData.wAgentCode + "|" + pRecord.wCardCode + "|" + UcAgentVM.AgentData.wCName;
+                Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+                string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
+                var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
+
+                BasePrintSlipWithQRCode("", _qrCode, UcAgentVM.wAgentCode + " " + pRecord.wCardCode, LoginInfo.wPrinterRolling);
+            }
+
+        }
+
         private void OnExchangeLogCommand(object pObject) {
 
             
@@ -3516,7 +3600,11 @@ namespace RollsMary.Rolling.ViewModel {
                 wDrawChipAmount = InputCashChip;
             }
 
-            InputCashChip = InputCash = InputChip = InputIOU = InputHoldStore = InputHoldComm = InputHoldMAXIOU = 0;
+            if (InputNNChip > 0) {
+                wDrawNNChipAmount = InputNNChip;
+            }
+
+            InputNNChip = InputCashChip = InputCash = InputChip = InputIOU = InputHoldStore = InputHoldComm = InputHoldMAXIOU = 0;
         }
 
         private void OnReturnChipCommand(object pObject) {

@@ -864,6 +864,9 @@
     <None Include="Service References\SettlementService\SettlementService112.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\SettlementService\SettlementService113.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\SettlementService\SettlementService2.xsd">
       <SubType>Designer</SubType>
     </None>

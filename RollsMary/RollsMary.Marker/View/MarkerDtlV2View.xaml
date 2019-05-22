@@ -1637,14 +1637,14 @@
                                             </StackPanel>
                                         </Border>
                                     </Border>
-                                    <Border
+                                    <!--<Border
                                         Grid.Row="6"
                                         Grid.Column="0"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
                                         <Border Style="{StaticResource BorderStyle_Label}">
                                             <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wPokerCredit}" />
                                         </Border>
-                                    </Border>
+                                    </Border>-->
                                     <Border
                                         Grid.Row="7"
                                         Grid.Column="0"
@@ -1752,7 +1752,7 @@
                                             </StackPanel>
                                         </Border>
                                     </Border>
-                                    <Border
+                                    <!--<Border
                                         Grid.Row="6"
                                         Grid.Column="1"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
@@ -1764,7 +1764,7 @@
                                                     Text="{Binding wPokerCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                             </StackPanel>
                                         </Border>
-                                    </Border>
+                                    </Border>-->
                                     <Border
                                         Grid.Row="7"
                                         Grid.Column="1"
@@ -1863,7 +1863,7 @@
                                             </StackPanel>
                                         </Border>
                                     </Border>
-                                    <Border
+                                    <!--<Border
                                         Grid.Row="6"
                                         Grid.Column="2"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
@@ -1875,7 +1875,7 @@
                                                     Text="{Binding wOutstanding_POKER, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                             </StackPanel>
                                         </Border>
-                                    </Border>
+                                    </Border>-->
                                     <Border
                                         Grid.Row="7"
                                         Grid.Column="2"
@@ -1992,7 +1992,7 @@
                                             </StackPanel>
                                         </Border>
                                     </Border>
-                                    <!--  POKER  -->
+                                    <!--  POKER  --><!--
                                     <Border
                                         Grid.Row="6"
                                         Grid.Column="3"
@@ -2005,7 +2005,7 @@
                                                     Text="{Binding wRealOutstanding_POKER_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                             </StackPanel>
                                         </Border>
-                                    </Border>
+                                    </Border>-->
                                     <Border
                                         Grid.Row="7"
                                         Grid.Column="3"

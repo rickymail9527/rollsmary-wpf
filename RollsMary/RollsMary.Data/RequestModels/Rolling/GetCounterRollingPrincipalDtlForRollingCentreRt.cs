@@ -7,5 +7,8 @@ namespace RollsMary.Data.RequestModels.Rolling {
 
         [DataMember]
         public string pBatchGuid { get; set; }
+
+        [DataMember]
+        public string pTranNo { get; set; }
     }
 }

@@ -107,7 +107,7 @@
                                     <ComboBox
                                         DisplayMemberPath="Title"
                                         IsEnabled="{Binding wEnableEdit}"
-                                        ItemsSource="{x:Static opt:MDTeamLst.Options}"
+                                        ItemsSource="{x:Static opt:MDTeamLst.OptionsAll}"
                                         SelectedValue="{Binding wGroupID}"
                                         SelectedValuePath="Key" />
 

@@ -185,6 +185,7 @@ namespace RollsMary.Data.Infos.Report {
                                                                            pShowOverDueOnly, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, pType, pRollSource, pLangCode, pIncludeInactiveAccount);
                 Dictionary<string, List<GetRptMarkerResult>> _dict = new Dictionary<string, List<GetRptMarkerResult>>();
                 string _settleCurrCodeStr = "";
+                string _curCode = "";
                 if (_allLst.Count() > 0) {
                     foreach (GetRptMarkerResult _rec in _allLst.OrderBy(o => o.wCurrCode).ThenBy(o => o.RowID)) {
                         if (!__isMacauTime && _rec.wCurDateTime != null) {
@@ -195,15 +196,15 @@ namespace RollsMary.Data.Infos.Report {
                             _rec.wDueDate = ((DateTime)_rec.wDueDate).AddHours(-8).AddHours(__timeZoneDiff);
                             ((DateTime)_rec.wDueDate).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wDueDate)) ? 1 : 0);
                         }
-
-                        if (_dict.ContainsKey(_rec.wCurrCode)) {
-                            _dict[_rec.wCurrCode].Add(_rec);
+                        _curCode = string.IsNullOrWhiteSpace(_rec.wCurrCode) ? "" : _rec.wCurrCode;
+                        if (_dict.ContainsKey(_curCode)) {
+                            _dict[_curCode].Add(_rec);
                         } else {
-                            _dict.Add(_rec.wCurrCode, new List<GetRptMarkerResult>() { _rec });
+                            _dict.Add(_curCode, new List<GetRptMarkerResult>() { _rec });
                         }
 
                         if (pSheetBySettleCurrency == "Y") {
-                            _settleCurrCodeStr = _rec.wCurrCode + "-" + _rec.wSettleCurrCode;
+                            _settleCurrCodeStr = _curCode + "-" + _rec.wSettleCurrCode;
                             if (_dict.ContainsKey(_settleCurrCodeStr)) {
                                 _dict[_settleCurrCodeStr].Add(_rec);
                             } else {
@@ -270,7 +271,7 @@ namespace RollsMary.Data.Infos.Report {
 
 
                 foreach (KeyValuePair<string, List<GetRptMarkerResult>> _itemLst in _dict) {
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                     _ws.Cells["E3"].Value = _itemLst.Key;
                     string prevAgentCode = "";
                     string prevAgentRoll = "";

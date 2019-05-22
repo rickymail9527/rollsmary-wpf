@@ -2627,7 +2627,7 @@ namespace RollsMary.Data.Infos.Rolling {
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetCounterRollingPrincipalDtlForRollingCentre(pRt.pBatchGuid).ToList();
+                    _rtnList = _dc.GetCounterRollingPrincipalDtlForRollingCentre(pRt.pBatchGuid, pRt.pTranNo).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

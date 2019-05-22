@@ -127,16 +127,16 @@ namespace RollsMary.Rolling.ViewModel {
                     } else {
                         IsShowPrinciple = false;
                         HeaderText = Lang.txtRollingCentreDetail;
-                        Load_CounterRollingPrincipalForRollingCentre(((RollingTranModel)ParamIn).wBatchGuid);
+                        Load_CounterRollingPrincipalForRollingCentre(((RollingTranModel)ParamIn).wBatchGuid, ((RollingTranModel)ParamIn).wTranNo);
                     }
                     break;
             }
         }
 
-        private async void Load_CounterRollingPrincipalForRollingCentre(string pBatchGuid) {
+        private async void Load_CounterRollingPrincipalForRollingCentre(string pBatchGuid, string pTranNo) {
             IsBusy = true;
             try {
-                GetCounterRollingPrincipalDtlForRollingCentreRp _u = await _repository.GetCounterRollingPrincipalDtlForRollingCentre(new GetCounterRollingPrincipalDtlForRollingCentreRt() { pBatchGuid = pBatchGuid });
+                GetCounterRollingPrincipalDtlForRollingCentreRp _u = await _repository.GetCounterRollingPrincipalDtlForRollingCentre(new GetCounterRollingPrincipalDtlForRollingCentreRt() { pBatchGuid = pBatchGuid , pTranNo  = pTranNo });
 
                 if (_u.wRecordCount > 0 && _u.msg == "OK") {
                     RollingCentreCapitalData = new ObservableCollection<GetCounterRollingPrincipalDtlForRollingCentreResult>(_u.wLst);

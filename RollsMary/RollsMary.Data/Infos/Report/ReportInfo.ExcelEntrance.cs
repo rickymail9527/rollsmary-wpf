@@ -866,6 +866,15 @@ namespace RollsMary.Data.Infos {
                 case "RETELEBETROLLINGSUMSCMV3RPT":
                     _rpt = new ExRptTelebetRollingSumSCMv3(__valCollect);
                     break;
+                //E城好E投結餘點報表
+                case "RTELEBWALLETTRAN_REMAINAMOUNT_SCMV3_RPT":
+                    _rpt = new ExRTelebWalletTranRemainAmountSCMv3(__valCollect);
+                    break;
+                //水錢(e城) 報表
+                case "RTELEBETTIPSSCMV3RPT":
+                    _rpt = new ExRptTelebetTipsSCMv3(__valCollect);
+                    break;
+
                 #endregion
                 case "RAGENTPOINTDTL":
                     _rpt = new Report.ExpenseReport.ExRptAgentPointDtl(__valCollect);

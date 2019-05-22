@@ -262,7 +262,6 @@
     <Compile Include="ResponseModels\Booking\SetTravelAgencyInvoiceRp.cs" />
     <Compile Include="ResponseModels\Booking\SetUnitPriceAndCostByRowIdRp.cs" />
     <Compile Include="ResponseModels\Booking\SetUpdateFerryHelicopterTicketsCostRp.cs" />
-    <Compile Include="ResponseModels\Booking\SetVisaCollectionRp.cs" />
     <Compile Include="ResponseModels\Booking\GetCheckInPassengerLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingCheckInServiceByTravelPkgRidRp.cs" />
     <Compile Include="ResponseModels\Global\BaseListRp.cs" />
@@ -724,6 +723,8 @@
     <Content Include="ExcelTemplate\StockAdjustmentRpt.xlsx" />
     <Content Include="ExcelTemplate\StockSalesRpt.xlsx" />
     <Content Include="ExcelTemplate\StockMovementRpt.xlsx" />
+    <Content Include="ExcelTemplate\CorpEventRpt.xlsx" />
+    <Content Include="ExcelTemplate\DeptRequestRoomSummaryRpt.xlsx" />
     <None Include="packages.config" />
     <None Include="Properties\PublishProfiles\CRM WCF.pubxml" />
   </ItemGroup>

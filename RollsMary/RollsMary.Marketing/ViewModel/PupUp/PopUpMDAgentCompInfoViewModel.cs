@@ -323,7 +323,7 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                         GetEAgentMDCompInfoRst = new GetEAgentMDCompInfo_ByRowIDResult() {
                             wListedNo = "",
                             wIsListed = 'N',
-                            RowID = 0,
+                            RowID = DateTime.Now.ToFileTime(),
                             wBlock = "",
                             wBuilding = "",
                             wBusiness = "",
@@ -375,14 +375,15 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                 if (ParamIn != null) {
                     //  List<GetEAgentMDCompInfoResult> _CompLst = new List<GetEAgentMDCompInfoResult>();
                     if (ParamIn.bActionType == ActionType.INSERT) {
-                        GetEAgentMDCompInfoRst.RowID = 0;
                         GetEAgentMDCompInfoRst.wRefRID = ParamIn.bRowID;
                         GetEAgentMDCompInfoRst.RecordState = "I";
                     } else if (ParamIn.bActionType == ActionType.UPDATE) {
                         GetEAgentMDCompInfoResult _model = (GetEAgentMDCompInfoResult)ParamIn.bData;
-                        GetEAgentMDCompInfoRst.RowID = _model.RowID;
-                        GetEAgentMDCompInfoRst.wRefRID = _model.wRefRID; ;
-                        GetEAgentMDCompInfoRst.RecordState = "U";
+                        if (_model.RecordState == "N") {
+                            GetEAgentMDCompInfoRst.RowID = _model.RowID;
+                            GetEAgentMDCompInfoRst.wRefRID = _model.wRefRID; ;
+                            GetEAgentMDCompInfoRst.RecordState = "U";
+                        }
                     }
 
                     if (!string.IsNullOrEmpty(CompDialCode)) {

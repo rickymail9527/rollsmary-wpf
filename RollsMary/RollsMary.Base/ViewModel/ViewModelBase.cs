@@ -176,7 +176,7 @@ namespace RollsMary.Base.ViewModel {
                 ViewInstanceKey = (pViewInstanceKey == "DEFAULT" && string.IsNullOrEmpty(pNewLibraryName) && string.IsNullOrEmpty(pNewNamespace)) ? this.TypeKey : null
             };
 
-            await Task.Delay(1);
+            await Task.Delay(200);
             Variable.SetTaskInProgress(__typeKeyTask);
             if (pIsShowProgressFinishedMessage) {
                 ShowMessage(DialogType.Information, TitleName + (string.IsNullOrEmpty(__typeKeyTask.TaskName) ? "" : ("(" + __typeKeyTask.TaskName + ")")) + "\r\n" + (__typeKeyTask.IsInProgress ? Lang.global_txtInProgress : Lang.global_txtProgressFinished));

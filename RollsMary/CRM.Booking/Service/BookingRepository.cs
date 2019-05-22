@@ -340,10 +340,6 @@ namespace CRM.Booking.Service {
         public GetVisaCollectionRp GetVisaCollection(GetVisaCollectionRt pRt) {
             return this.Invoke(_client => _client.GetVisaCollection(pRt));
         }
-
-        public SetVisaCollectionRp SetVisaCollection(SetVisaCollectionRt pRt, ActionType pType) {
-            return this.Invoke(_client => _client.SetVisaCollection(pRt, pType));
-        }
         #endregion
 
         #region 旅遊套票

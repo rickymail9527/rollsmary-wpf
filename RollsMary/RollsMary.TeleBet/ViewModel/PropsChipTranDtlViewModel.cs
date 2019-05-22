@@ -60,8 +60,8 @@ namespace RollsMary.TeleBet.ViewModel {
             get { return __IsEnableSCMv3; }
             set { Set(() => IsEnableSCMv3, ref __IsEnableSCMv3, value); }
         }
-        //好E投場館 也是只有 卡卡灣, 晨2, OKADA
-        private const string __showEBListCompList = "30,34,43";
+        //好E投場館 也是只有 卡卡灣, 晨2, 柬埔寨西港,OKADA,2019-05-03 好E投加多一個場館:柬埔寨西港(CompNo = 54)
+        private const string __showEBListCompList = "30,34,43,54";
 
         private List<Option> __CompEPlayTypeLst = (__showEBListCompList.Contains(LoginInfo.wCompNo.ToString())) ? EPlayTypeLst.Options : EPlayTypeLst.Options_TB;
         public List<Option> CompEPlayTypeLst {
@@ -198,11 +198,24 @@ namespace RollsMary.TeleBet.ViewModel {
                         _selectChipCode = "TB";
                     }
                 }
-                if (LoginInfo.wCompNo == 33 || LoginInfo.wCompNo == 34) {
+                if (LoginInfo.wCompNo == 33 || LoginInfo.wCompNo == 34 || LoginInfo.wCompNo == 54) {
                     _selectChipCode = "EC";
                 }
 
-                var _select = RollComboLst.Where(s => s.wChipCode == _selectChipCode).FirstOrDefault();
+                //2019-04-24  看LIVE 的DATA... 除了卡卡灣是CNY 其他都是HKD
+                //所以作出修改, 所有場都是HKD, 除了卡卡灣是CNY 
+                string _defaultCurrCode = "HKD";
+                if (LoginInfo.wCompNo == 30) { //"30"爲卡卡灣
+                    _defaultCurrCode = "CNY";
+                }
+                RollComboModel _select = null;
+                if (RollComboLst.Where(s => s.wChipCode == _selectChipCode && s.wCurrCode == _defaultCurrCode).Count() > 0) {
+                    _select = RollComboLst.Where(s => s.wChipCode == _selectChipCode && s.wCurrCode == _defaultCurrCode).FirstOrDefault();
+                } else {
+                    _select = RollComboLst.Where(s => s.wChipCode == _selectChipCode).FirstOrDefault();
+
+                }
+
                 if (_select != null) {
                     wRollCombo = _select.wRollCombo;
                 }

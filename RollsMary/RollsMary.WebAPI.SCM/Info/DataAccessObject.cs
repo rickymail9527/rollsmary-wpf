@@ -22,7 +22,7 @@ namespace RollsMary.WebAPI.SCM.Info {
 
         #region Gunner Apps Call
         /// <summary>
-        /// 對槍手行動碼
+        /// 核對槍手行動碼
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
@@ -1375,7 +1375,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("telebetFundInFromEasyBet", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, pRt.pAdmissionIDFrom.ToString());
+            Logging("telebetFundInFromEasyBet", _now, JsonConvert.SerializeObject(pRt), _errCode == 0 ? JsonConvert.SerializeObject(_rp) : JsonConvert.SerializeObject((new SCMv3Exception(_errCode, _errMsg))), _errCode == 0 ? 200 : 400, 0, pRt.pAdmissionIDFrom.ToString());
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1404,7 +1404,8 @@ namespace RollsMary.WebAPI.SCM.Info {
                     foreach (var _data in pRt.pDataList) {
                         _spXMLParamLst.Add(new SetTelebetGameHistModel() {
                             ZoneCd = _data.ZoneCd,
-                            TranDateTime = _data.TranDateTime,
+                            // 暫時見 UTC format 就當係 +0800, 上左幾日後可以改番完全跟 timezone 做 translate
+                            TranDateTime = (_data.TranDateTime.Kind == DateTimeKind.Utc ? _data.TranDateTime : _data.TranDateTime.ToUniversalTime().AddHours(8)).ToString(Share.WebAPI.Global.Constants.ConstantString.STR_DATETIME_LONG),
                             AdmissionID = _data.AdmissionID,
                             TranTypeCd = _data.TranTypeCd,
                             BetAmt = _data.BetAmt,
@@ -1966,6 +1967,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
         }
+
         #endregion
     }
 }

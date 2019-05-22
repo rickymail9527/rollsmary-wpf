@@ -138,6 +138,9 @@ namespace RollsMary.TeleBet.ViewModel {
         private decimal _wTotWinLoss;
         public decimal wTotWinLoss { get { return _wTotWinLoss; } set { Set(() => wTotWinLoss, ref _wTotWinLoss, value); } }
 
+        public decimal _wTotTips;
+        public decimal wTotTips { get { return _wTotTips; } set { Set(() => wTotTips, ref _wTotTips, value); } }
+
         private int _TelbAcctVer = 2;
 
         private GetTelebetTranListResult SelectedTelbTranResult;
@@ -385,6 +388,7 @@ namespace RollsMary.TeleBet.ViewModel {
                     wTotCapital = pData.TotCapital;
                     wTotRolling = pData.TotRolling ?? 0;
                     wTotWinLoss = pData.TotWinLoss;
+                    wTotTips = pData.wTotTips;
                     wCustCurTableBal = pData.CustCurTableBal ?? 0;
                     wTotFundOut = pData.TotFundOut ?? 0;
 
@@ -396,6 +400,7 @@ namespace RollsMary.TeleBet.ViewModel {
                     wTotCapital = 0;
                     wTotRolling = 0;
                     wTotWinLoss = 0;
+                    wTotTips = 0;
                     wCustCurTableBal = 0;
                     wTotFundOut = 0;
                 }

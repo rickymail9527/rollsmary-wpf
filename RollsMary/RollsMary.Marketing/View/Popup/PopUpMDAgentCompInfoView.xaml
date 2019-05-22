@@ -223,7 +223,7 @@
                     </Border>
 
                     <!--  經營業務  -->
-                    <Border
+                    <!--  <Border
                         Grid.Row="5"
                         Grid.Column="0"
                         Style="{StaticResource BorderStyle_Left}">
@@ -249,7 +249,40 @@
                                 SelectedValuePath="Key" />
 
                         </Border>
+                    </Border>-->
+
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.txtJobCategory}" />
+                            </StackPanel>
+                        </Border>
                     </Border>
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <ComboBox
+                                DisplayMemberPath="Title"
+                                ItemsSource="{x:Static opt:MDAgentJobCategory.OptionAll}"
+                                SelectedValue="{Binding GetEAgentMDCompInfoRst.wBusinessCategory}"
+                                SelectedValuePath="Key" />
+                        </Border>
+                    </Border>
+
+
+
+
+
+
+
                     <!--  主業 / 副業  -->
                     <Border
                         Grid.Row="6"
@@ -604,7 +637,7 @@
                         </Border>
                     </Border>
                     <!--  行業分類  -->
-                    <Border
+                    <!--   <Border
                         Grid.Row="6"
                         Grid.Column="2"
                         Style="{StaticResource BorderStyle_Left}">
@@ -628,7 +661,7 @@
                                 SelectedValue="{Binding GetEAgentMDCompInfoRst.wBusinessCategory}"
                                 SelectedValuePath="Key" />
                         </Border>
-                    </Border>
+                    </Border>-->
                 </Grid>
                 <StackPanel
                     Margin="5,5,5,5"

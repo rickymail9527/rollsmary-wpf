@@ -835,7 +835,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _ActiveLst.Add(new ActiveDataModel() {
                         wHeader = Lang.txtCreditRollingRatioNonStd,
                         wColor = "AFABC7",//rgbStringToHex(_headerData.wCreditRatioTargetRateColor),
-                        wRate = (_headerData.wCreditRatioTargetRate.GetValueOrDefault() / _headerData.wActiveCount.GetValueOrDefault()) * 100,
+                        wRate = (_headerData.wCreditRatioTargetCount.GetValueOrDefault() / _headerData.wActiveCount.GetValueOrDefault()) * 100,
                         wCommAmt = _headerData.wCreditRatioTargetCount.GetValueOrDefault(),
                     });
 

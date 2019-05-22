@@ -180,6 +180,14 @@ namespace RollsMary.Enquiry.ViewModel {
                         pCheckBox_Text = Lang.txtLineGrpType
 
                     });
+                    //2019-04-10 轉碼查詢 加上一個CHECKBOX 叫 "不包括柴戶口轉碼" Y : 不包括柴戶口,  N:包括柴戶口
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.CheckBox11,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pSeq = 11,
+                        pCheckBox_Text = Lang.txt_ExcludePropsChipAcct
+                    });
                     __spvm.UcAgentCodeVM.IsShowAgentRemark = false;
                     __spvm.UcAgentCodeVM.VisCompRelate = Visibility.Visible;
                     SetInitSearchPanel();
@@ -329,7 +337,8 @@ namespace RollsMary.Enquiry.ViewModel {
                 pLineGrp = LoginInfo.wLineGrp,
                 pIncludeRollingInstant = __spvm.wCheckBox2,
                 pSettleCurrCode = __spvm.UcList3VM.SelectedItem.Key,
-                pIncludeLineGrpType = __spvm.wCheckBox6
+                pIncludeLineGrpType = __spvm.wCheckBox6,
+                pExcludePropsChipAcct = __spvm.wCheckBox11
 
             };
             TotRollingTxt = Lang.global_txtTotalAmount + " : " + Lang.wRolling_10K;
@@ -351,31 +360,45 @@ namespace RollsMary.Enquiry.ViewModel {
             IsBusy = true;
             try {
                 GetRollEnqRp _u = await _repository.GetRollEnq(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.wRecordCount > 0) {
+                        RollEnqData = new ObservableCollection<GetRollEnqResult>(_u.wLst.Where(q => q.wRecType == "H"));
+                        DisplayHdrData = new ObservableCollection<object>(RollEnqData);
+                        //_UcPagerVM.RecordCount = RollEnqData.Where(q => q.wRecType == "H").Count();
 
-                if (_u.wRecordCount > 0) {
-                    RollEnqData = new ObservableCollection<GetRollEnqResult>(_u.wLst.Where(q => q.wRecType == "H"));
-                    DisplayHdrData = new ObservableCollection<object>(RollEnqData);
-                    //_UcPagerVM.RecordCount = RollEnqData.Where(q => q.wRecType == "H").Count();
+                        RollEnqDtlData = new ObservableCollection<GetRollEnqResult>(_u.wLst.Where(q => q.wRecType == "D"));
+                        //DisplayDtlData = new List<object>(RollEnqDtlData);
+                        //_UcDtlPagerVM.RecordCount = RollEnqDtlData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                        __isGrpData = false;
+                        //Share.Helper.Converters.Amount10kConvertor _convert = new Amount10kConvertor();
+                        foreach (GetRollEnqResult _curr in _u.wLst.GroupBy(p => new { p.wCurCode }).Select(g => g.First()).ToList()) {
+                            TotRollingTxt += (Func.GetValueByBase(_u.wLst.Where(q => q.wRecType == "H" && q.wCurCode == _curr.wCurCode).Sum(q => q.wTotRollAmt).Value)).ToString(ConstantString.STR_AMT_FORMAT) + " " + _curr.wCurCode + " ";
+                        }
+                        foreach (GetRollEnqResult _curr in _u.wLst.GroupBy(p => new { p.wSettleCurrCode }).Select(g => g.First()).ToList()) {
+                            TotRollingSettleTxt += _curr.wSettleCurrCode + " " + (Func.GetValueByBase(_u.wLst.Where(q => q.wRecType == "H" && q.wSettleCurrCode == _curr.wSettleCurrCode).Sum(q => q.wTotRollAmt).Value)).ToString(ConstantString.STR_AMT_FORMAT) + "    ";
+                        }
+                        TotRollingCount += _u.wLst.Where(q => q.wRecType == "H").Count().ToString();
+                        HideColNum = IsShowSettleCurrCode ? "0,1" : "0,1,4";
+                        HideHdrCols = IsShowSettleCurrCode ? "" : "3";
+                        if (__spvm != null) {
+                            __spvm.ShowShortSearchPanel();
+                        }
+                    } else {
+                        //_UcPagerVM.RecordCount = 0;
+                        if (RollEnqData != null)
+                            RollEnqData.Clear();
+                        if (RollEnqGrpData != null)
+                            RollEnqGrpData.Clear();
+                        if (DisplayHdrData != null)
+                            DisplayHdrData.Clear();
+                        if (DisplayDtlData != null)
+                            DisplayDtlData.Clear();
 
-                    RollEnqDtlData = new ObservableCollection<GetRollEnqResult>(_u.wLst.Where(q => q.wRecType == "D"));
-                    //DisplayDtlData = new List<object>(RollEnqDtlData);
-                    //_UcDtlPagerVM.RecordCount = RollEnqDtlData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                    __isGrpData = false;
-                    //Share.Helper.Converters.Amount10kConvertor _convert = new Amount10kConvertor();
-                    foreach (GetRollEnqResult _curr in _u.wLst.GroupBy(p => new { p.wCurCode }).Select(g => g.First()).ToList()) {
-                        TotRollingTxt += (Func.GetValueByBase(_u.wLst.Where(q => q.wRecType == "H" && q.wCurCode == _curr.wCurCode).Sum(q => q.wTotRollAmt).Value)).ToString(ConstantString.STR_AMT_FORMAT) + " " + _curr.wCurCode + " ";
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
-                    foreach (GetRollEnqResult _curr in _u.wLst.GroupBy(p => new { p.wSettleCurrCode }).Select(g => g.First()).ToList()) {
-                        TotRollingSettleTxt += _curr.wSettleCurrCode + " " + (Func.GetValueByBase(_u.wLst.Where(q => q.wRecType == "H" && q.wSettleCurrCode == _curr.wSettleCurrCode).Sum(q => q.wTotRollAmt).Value)).ToString(ConstantString.STR_AMT_FORMAT) + "    ";
-                    }
-                    TotRollingCount += _u.wLst.Where(q => q.wRecType == "H").Count().ToString();
-                    HideColNum = IsShowSettleCurrCode ? "0,1" : "0,1,4";
-                    HideHdrCols = IsShowSettleCurrCode ? "" : "3";
-                    if (__spvm != null) {
-                        __spvm.ShowShortSearchPanel();
-                    }
+
                 } else {
-                    //_UcPagerVM.RecordCount = 0;
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                     if (RollEnqData != null)
                         RollEnqData.Clear();
                     if (RollEnqGrpData != null)
@@ -384,8 +407,6 @@ namespace RollsMary.Enquiry.ViewModel {
                         DisplayHdrData.Clear();
                     if (DisplayDtlData != null)
                         DisplayDtlData.Clear();
-
-                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
             } finally {
                 IsBusy = false;
@@ -396,30 +417,44 @@ namespace RollsMary.Enquiry.ViewModel {
             IsBusy = true;
             try {
                 GetRollEnq_GrpRp _u = await _repository.GetRollEnq_Grp(_rt);
-                if (_u.wRecordCount > 0) {
-                    RollEnqGrpData = new ObservableCollection<GetRollEnq_GrpResult>(_u.wLst.Where(q => q.wRecType == "H"));
-                    DisplayHdrData = new ObservableCollection<object>(RollEnqGrpData);
-                    //_UcPagerVM.RecordCount = RollEnqData.Where(q => q.wRecType == "H").Count();
+                if (_u.msg == "OK") {
+                    if (_u.wRecordCount > 0) {
+                        RollEnqGrpData = new ObservableCollection<GetRollEnq_GrpResult>(_u.wLst.Where(q => q.wRecType == "H"));
+                        DisplayHdrData = new ObservableCollection<object>(RollEnqGrpData);
+                        //_UcPagerVM.RecordCount = RollEnqData.Where(q => q.wRecType == "H").Count();
 
-                    RollEnqGrpDtlData = new ObservableCollection<GetRollEnq_GrpResult>(_u.wLst.Where(q => q.wRecType == "D"));
-                    __isGrpData = true;
+                        RollEnqGrpDtlData = new ObservableCollection<GetRollEnq_GrpResult>(_u.wLst.Where(q => q.wRecType == "D"));
+                        __isGrpData = true;
 
-                    foreach (GetRollEnq_GrpResult _curr in _u.wLst.GroupBy(p => new { p.wCurCode }).Select(g => g.First()).ToList()) {
-                        TotRollingTxt += (Func.GetValueByBase(_u.wLst.Where(q => q.wRecType == "H" && q.wCurCode == _curr.wCurCode).Sum(q => q.wTotRollAmt).Value)).ToString(ConstantString.STR_AMT_FORMAT_FOURZERO) + " " + _curr.wCurCode + " ";
+                        foreach (GetRollEnq_GrpResult _curr in _u.wLst.GroupBy(p => new { p.wCurCode }).Select(g => g.First()).ToList()) {
+                            TotRollingTxt += (Func.GetValueByBase(_u.wLst.Where(q => q.wRecType == "H" && q.wCurCode == _curr.wCurCode).Sum(q => q.wTotRollAmt).Value)).ToString(ConstantString.STR_AMT_FORMAT_FOURZERO) + " " + _curr.wCurCode + " ";
+                        }
+                        foreach (GetRollEnq_GrpResult _curr in _u.wLst.GroupBy(p => new { p.wSettleCurrCode }).Select(g => g.First()).ToList()) {
+                            TotRollingSettleTxt += _curr.wSettleCurrCode + " " + (Func.GetValueByBase(_u.wLst.Where(q => q.wRecType == "H" && q.wSettleCurrCode == _curr.wSettleCurrCode).Sum(q => q.wTotRollAmt).Value)).ToString(ConstantString.STR_AMT_FORMAT) + "    ";
+                        }
+                        TotRollingCount += _u.wLst.Where(q => q.wRecType == "H").Count().ToString();
+                        HideColNum = IsShowSettleCurrCode ? "2" : "2,4";
+                        HideHdrCols = IsShowSettleCurrCode ? "" : "3";
+                        if (__spvm != null) {
+                            __spvm.ShowShortSearchPanel();
+                        }
+                        //DisplayDtlData = new List<object>(RollEnqGrpDtlData);
+                        //_UcDtlPagerVM.RecordCount = RollEnqGrpDtlData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                    } else {
+                        //_UcPagerVM.RecordCount = 0;
+                        if (RollEnqGrpData != null)
+                            RollEnqGrpData.Clear();
+                        if (RollEnqData != null)
+                            RollEnqData.Clear();
+                        if (DisplayHdrData != null)
+                            DisplayHdrData.Clear();
+                        if (DisplayDtlData != null)
+                            DisplayDtlData.Clear();
+
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
-                    foreach (GetRollEnq_GrpResult _curr in _u.wLst.GroupBy(p => new { p.wSettleCurrCode }).Select(g => g.First()).ToList()) {
-                        TotRollingSettleTxt += _curr.wSettleCurrCode + " " + (Func.GetValueByBase(_u.wLst.Where(q => q.wRecType == "H" && q.wSettleCurrCode == _curr.wSettleCurrCode).Sum(q => q.wTotRollAmt).Value)).ToString(ConstantString.STR_AMT_FORMAT) + "    ";
-                    }
-                    TotRollingCount += _u.wLst.Where(q => q.wRecType == "H").Count().ToString();
-                    HideColNum = IsShowSettleCurrCode ? "2" : "2,4";
-                    HideHdrCols = IsShowSettleCurrCode ? "" : "3";
-                    if (__spvm != null) {
-                        __spvm.ShowShortSearchPanel();
-                    }
-                    //DisplayDtlData = new List<object>(RollEnqGrpDtlData);
-                    //_UcDtlPagerVM.RecordCount = RollEnqGrpDtlData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                 } else {
-                    //_UcPagerVM.RecordCount = 0;
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                     if (RollEnqGrpData != null)
                         RollEnqGrpData.Clear();
                     if (RollEnqData != null)
@@ -428,9 +463,8 @@ namespace RollsMary.Enquiry.ViewModel {
                         DisplayHdrData.Clear();
                     if (DisplayDtlData != null)
                         DisplayDtlData.Clear();
-
-                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
+
             } finally {
                 IsBusy = false;
             }

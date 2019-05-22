@@ -697,11 +697,11 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     SUNCRM_GetAgentActivityDateResult _data = new SUNCRM_GetAgentActivityDateResult();
                     _data = _rtn.wData.ToList().FirstOrDefault();
 
-                    if (_data.wLastBookingStartDate != null)
+                    if (_data.wLastGamingStartDate != null)
                         _lst.Add(new ScheduleActivityLst {
-                            wDate = _data.wLastBookingStartDate.Value,
-                            wActivityStr = Lang.txtLastCheckin + " | " + _data.wLastBookingStartDate.Value.ToString("yyyy-MM-dd"),
-                            wDateDiffStr = GetDateDiffDayStr(_data.wLastBookingStartDate.Value)
+                            wDate = _data.wLastGamingStartDate.Value,
+                            wActivityStr = Lang.txtLastCheckin + " | " + _data.wLastGamingStartDate.Value.ToString("yyyy-MM-dd"),
+                            wDateDiffStr = GetDateDiffDayStr(_data.wLastGamingStartDate.Value)
 
                         });
 

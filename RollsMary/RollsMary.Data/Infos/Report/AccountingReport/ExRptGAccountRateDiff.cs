@@ -21,6 +21,7 @@ namespace RollsMary.Data.Infos.Report {
         }
 
         public byte[] ExportExcelReport() {
+            string pChipType = "";
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());
@@ -28,7 +29,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pCompNo"] is string) if (!Int32.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo)) pCompNo = -1;
             if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
-
+            if (__valCollect["pChipType"] is string) pChipType = __valCollect["pChipType"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptAccountRateDiff.xlsx";
 
@@ -39,7 +40,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 List<GetRptAccountRateDiffResult> Lst = new List<GetRptAccountRateDiffResult>();
 
-                Lst = _infoAccount.GetRptAccountRateDiff(pLocationGrp, pCompNo, pAgentCodeIn, pFDate ?? new DateTime(1900, 1, 1), pTDate ?? new DateTime(1900, 1, 1), pLineGrp);
+                Lst = _infoAccount.GetRptAccountRateDiff(pLocationGrp, pCompNo, pAgentCodeIn, pFDate ?? new DateTime(1900, 1, 1), pTDate ?? new DateTime(1900, 1, 1), pLineGrp, pChipType);
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
@@ -94,6 +95,7 @@ namespace RollsMary.Data.Infos.Report {
                             }
                             _ws.Cells["P" + _currRow].Value = subItem.wRefNoBPlay;
                             _ws.Cells["Q" + _currRow].Value = subItem.wChipCode;
+                            _ws.Cells["R" + _currRow].Value = subItem.wShowType;//2019-04-16 加數類Column 分返E, BE, BEX
 
                             _currRow++;
                         }
@@ -105,21 +107,21 @@ namespace RollsMary.Data.Infos.Report {
                                    select e).ToList();
                         foreach (GetRptAccountRateDiffResult subItem in _ioulst) { //.OrderBy(q => q.wDate)
                             if (!string.IsNullOrEmpty(subItem.wIOURefNo)) {
-                                _ws.Cells["S" + _iouCurrRow].Value = subItem.wIOUDateTime.Value.ToString(ConstantString.STR_DATEMINUTE);
+                                _ws.Cells["T" + _iouCurrRow].Value = subItem.wIOUDateTime.Value.ToString(ConstantString.STR_DATEMINUTE);
                                 if (subItem.wTranType == "IO" || subItem.wTranType == "SO" || subItem.wTranType == "CIO" || subItem.wTranType == "PO") {
-                                    _ws.Cells["R" + _iouCurrRow].Value = subItem.wIOURefNo;
-                                    _ws.Cells["T" + _iouCurrRow].Value = (double)subItem.wAmount / _sBase;
-                                    _ws.Cells["T" + _iouCurrRow].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
-                                    _ws.Cells["U" + _iouCurrRow].Value = (double)subItem.wTotSetAmt / _sBase;
+                                    _ws.Cells["S" + _iouCurrRow].Value = subItem.wIOURefNo;
+                                    _ws.Cells["U" + _iouCurrRow].Value = (double)subItem.wAmount / _sBase;
                                     _ws.Cells["U" + _iouCurrRow].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
-                                    _ws.Cells["V" + _iouCurrRow].Value = subItem.wFxRate;
-                                    _ws.Cells["W" + _iouCurrRow].Value = (double)subItem.wAmountHKD / _sBase;
-                                    _ws.Cells["W" + _iouCurrRow].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
-                                    _ws.Cells["X" + _iouCurrRow].Value = (double)subItem.wTotSetAmtHKD / _sBase;
+                                    _ws.Cells["V" + _iouCurrRow].Value = (double)subItem.wTotSetAmt / _sBase;
+                                    _ws.Cells["V" + _iouCurrRow].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
+                                    _ws.Cells["W" + _iouCurrRow].Value = subItem.wFxRate;
+                                    _ws.Cells["X" + _iouCurrRow].Value = (double)subItem.wAmountHKD / _sBase;
                                     _ws.Cells["X" + _iouCurrRow].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
+                                    _ws.Cells["Y" + _iouCurrRow].Value = (double)subItem.wTotSetAmtHKD / _sBase;
+                                    _ws.Cells["Y" + _iouCurrRow].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
                                 } else {
-                                    _ws.Cells["T" + _iouCurrRow].Value = ((double)subItem.wAmount * -1) / _sBase;
-                                    _ws.Cells["T" + _iouCurrRow].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
+                                    _ws.Cells["U" + _iouCurrRow].Value = ((double)subItem.wAmount * -1) / _sBase;
+                                    _ws.Cells["U" + _iouCurrRow].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
                                 }
 
                                 _iouCurrRow++;

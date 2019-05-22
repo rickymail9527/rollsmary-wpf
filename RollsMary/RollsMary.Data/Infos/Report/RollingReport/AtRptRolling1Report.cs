@@ -52,6 +52,7 @@ namespace RollsMary.Data.Infos.Report {
             int pAgentLevel = 0;
             string pShowLineGrp = "";
             string pIncludeOthLineGrp = "";
+            string pIsExcludePropsChipAcctRolling = "";
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pAgentID"] is string) pAgentCode = __valCollect["pAgentID"].ToString();
@@ -104,6 +105,8 @@ namespace RollsMary.Data.Infos.Report {
 
             string _groupByMType = ConstantString.CHECKBOXVALUE_N;
             if (__valCollect["pGroupByMType"] is string) _groupByMType = __valCollect["pGroupByMType"].ToString();
+
+            if (__valCollect["pIsExcludePropsChipAcctRolling"] is string) pIsExcludePropsChipAcctRolling = __valCollect["pIsExcludePropsChipAcctRolling"].ToString();
 
             //string _template4Path = __currDirectory + "ExcelTemplate\\AtRptRolling1Temp.xlsx";
             ReportInfo _info = new ReportInfo();
@@ -203,7 +206,8 @@ namespace RollsMary.Data.Infos.Report {
             //2018-10-19 補全參數，跟匯出ExRptRolling1
             List<GetRptRollingSumResult> _allLst = _info.GetRollingSum(pAgentLevel, pAgentCodeIn, pShowLineGrp, pShowSubLevel, pCompanies, pCages, pFDate, pTDate, pYearMth,
                                                                        (pAmt * 10000), pIncludeOthLineGrp, pLineGrp, _groupByCardCode, _groupByMType, pShowTour, pRtnCur, pLocationGrp, pChipType,
-                                                                       pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, "", pIsSpecialCashAcc, pIsSpecialMAcc, pIsSpecAppMAcc, pIsEasyBet, pLangCode, pIsIncludeSecLine).ToList();
+                                                                       pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, "", pIsSpecialCashAcc, pIsSpecialMAcc, pIsSpecAppMAcc, 
+                                                                       pIsEasyBet, pLangCode, pIsIncludeSecLine, pIsExcludePropsChipAcctRolling).ToList();
             //List<GetRptRollingSumResult> _allLst = _info.GetRollingSum(pAgentLevel, pAgentCodeIn, pShowLineGrp, pShowSubLevel, pCompanies, pCages, pFDate, pTDate, pYearMth,
             //                                                           (pAmt * 10000), pIncludeOthLineGrp, pLineGrp, _groupByCardCode, _groupByMType, pShowTour, pRtnCur, pLocationGrp, pChipType,
             //                                                           pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, pLangCode).ToList();

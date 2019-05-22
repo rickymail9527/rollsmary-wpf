@@ -856,19 +856,21 @@ namespace RollsMary.BPlay.ViewModel {
                 } else {
                     List<CurrencyModel> _tmpCompCurrCodeSource = this.CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y').ToList();
 
-                    this.CompCurrCodeSource = new List<CurrencyModel>();
-                    this.CompCurrCodeSource.Add(new CurrencyModel() { wCurrCode = "", wCName = "", wEName = "" });
+                    List<CurrencyModel> _tmpResult = new List<CurrencyModel>();
+                                        
+                    _tmpResult.Add(new CurrencyModel() { wCurrCode = "", wCName = "", wEName = "" });
 
                     if (SysInfo.RollCombo != null) {
                         string[] wSettleCurrCode = (SysInfo.RollCombo.Where(q => q.wCurrCode == BPlayTranDtlData.wCurrCode).Select(s => s.wSettleCurrCode).FirstOrDefault() ?? "").Split(',');
 
-                        this.CompCurrCodeSource.AddRange(_tmpCompCurrCodeSource.Where(x => wSettleCurrCode.Contains(x.wCurrCode) && x.wCurrCode != BPlayTranDtlData.wCurrCode).ToList());
+                        _tmpResult.AddRange(_tmpCompCurrCodeSource.Where(x => wSettleCurrCode.Contains(x.wCurrCode) && x.wCurrCode != BPlayTranDtlData.wCurrCode).ToList());
 
                         //BPlayTranDtlData.wSourceCurrCode = wSettleCurrCode[0];
                     } else {
-                        this.CompCurrCodeSource.AddRange(_tmpCompCurrCodeSource);
+                        _tmpResult.AddRange(_tmpCompCurrCodeSource);
                     }
 
+                    this.CompCurrCodeSource = new List<CurrencyModel>(_tmpResult);
                     BPlayTranDtlData.wSourceCurrCode = "";
 
 
@@ -882,6 +884,7 @@ namespace RollsMary.BPlay.ViewModel {
                 RaisePropertyChanged("BPlayTranDtlData");
             }
 
+            RaisePropertyChanged("CompCurrCodeSource");
         }
 
         private void BPlayDtlViewModel_PropertyChanged(object sender, PropertyChangedEventArgs e) {

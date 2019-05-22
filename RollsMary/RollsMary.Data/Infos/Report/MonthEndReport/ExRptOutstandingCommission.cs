@@ -54,9 +54,9 @@ namespace RollsMary.Data.Infos.Report {
                 foreach (var _Curr in _CurLocGrplst) {
                     _ws = __excel.Worksheets[0];
                     if (_CurWorksheets > 0) {
-                        _ws = __excel.Worksheets.AddCopy(_Curr.Title, _ws);
+                        _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_Curr.Title) ? "NIL" : _Curr.Title, _ws);
                     } else {
-                        _ws.Name = _Curr.Title;
+                        _ws.Name = string.IsNullOrWhiteSpace(_Curr.Title) ? "NIL" : _Curr.Title;
                     }
                     _CurWorksheets++;
                 }

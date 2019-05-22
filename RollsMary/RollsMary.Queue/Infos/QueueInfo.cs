@@ -1654,7 +1654,7 @@ namespace RollsMary.Queue.Infos {
                                 pRt.pRowID = _agent.RowID;
 
                                 _AgentLevelLstList = _dc.GetAgentLevelLst_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
-                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", "", "").ToList();
+                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", "", "", "").ToList();
                                 _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP" && q.wAgentCodeIn == _agent.wUpLvlAgentCodeIn)
                                     .OrderByDescending(q => q.wAgentLevel)
                                     .ToList();
@@ -2301,7 +2301,7 @@ namespace RollsMary.Queue.Infos {
 
                                 _SMSIOUResult.wIOULst = _dc.GetSMSCentreIOUAmount(pRt.pGuid, _SMSIOUResult.wAgentCodeIn, "", "HOLD_STORE").Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSCentreIOUAmountModel>()).ToList();
                                 _AgentLevelLstList = _dc.GetAgentLevelLst_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
-                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(pRt.pIOUCompNo, "", "", pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pRefNoBPlay, "").ToList();
+                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(pRt.pIOUCompNo, _SMSIOUResult.wIOUType, _SMSIOUResult.wType, pRt.pAgentCodeIn, pRt.pCurrCode, _SMSIOUResult.wBPlayRefNo, _SMSIOUResult.wRemark, "").ToList();
                                 _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
 
                                 _SMSIOUResult.wIsIOUV2 = "N";
@@ -2386,7 +2386,7 @@ namespace RollsMary.Queue.Infos {
                                 _SMSIOUResult.wIOULst = _dc.GetSMSCentreIOUAmount(pRt.pGuid, _SMSIOUResult.wAgentCodeIn, "", "HOLD_STORE").Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSCentreIOUAmountModel>()).ToList();
 
                                 _AgentLevelLstList = _dc.GetAgentLevelLst_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
-                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(_SMSIOUResult.wCompNo, _SMSIOUResult.wIOUType, _SMSIOUResult.wType, _SMSIOUResult.wAgentCodeIn, _SMSIOUResult.wCurrCode.ToString(), _SMSIOUResult.wBPlayRefNo, _SMSIOUResult.wRemark).ToList();
+                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(_SMSIOUResult.wCompNo, _SMSIOUResult.wIOUType, _SMSIOUResult.wType, _SMSIOUResult.wAgentCodeIn, _SMSIOUResult.wCurrCode.ToString(), _SMSIOUResult.wBPlayRefNo, _SMSIOUResult.wRemark, "").ToList();
                                 _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
 
                                 _agent = _dc.GetAgent_ByKey(_SMSIOUResult.wAgentCodeIn).FirstOrDefault();
@@ -3151,7 +3151,7 @@ namespace RollsMary.Queue.Infos {
                                     _lang = LanguageUtils.CountryCodeToLangCode(_IOU.wWrittenLang);
                                     Share.Models.SMS.SMSLineIOUModel _trm = _IOU.CastWithPropertyNames<Share.Models.SMS.SMSLineIOUModel>();
 
-                                    //_trm.wIsIOUV2 = "N";
+                                    _trm.wIsIOUV2 = "N";
                                     //if (_IS_SMS_IOU_V2 == "Y") {
                                     //    bool isGetAgentSummaryCredit_UpLvl_V2 = true;
                                     //    if (pRt.pSMSType == SMSTemplateType.SMS_TABLEROLL) {
@@ -5118,7 +5118,7 @@ namespace RollsMary.Queue.Infos {
             List<GetSMSBirthdayReminderResult> _rtn = new List<GetSMSBirthdayReminderResult>();
 
             try {
-                using (RollsMaryDataContext _dc = new RollsMaryDataContext(SUNERPConnectionString)) {
+                using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
                     _rtn = _dc.GetSMSBirthdayReminder(pDateTime, pDaysBeforeBD).ToList();
                 }
             } catch (Exception _ex) {
@@ -5169,6 +5169,19 @@ namespace RollsMary.Queue.Infos {
             try {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetTransferAllTran(pGuid).ToList();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<GetLineGrpCompanyNameResult> GetLineGrpCompanyName(int pCompNo, string pLineGrp) {
+            List<GetLineGrpCompanyNameResult> _rtn = new List<GetLineGrpCompanyNameResult>();
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _rtn = _dc.GetLineGrpCompanyName(pCompNo, pLineGrp).ToList();
                 }
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
@@ -6185,6 +6198,19 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
             return pMsg;
+        }
+
+        public GetFundInBPlayInfoResult GetFundInBPlayInfo(long? pReferRID) {
+            GetFundInBPlayInfoResult _rtn = null;
+            try {
+                using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                    _rtn = _dc.GetFundInBPlayInfo(pReferRID).FirstOrDefault();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetFundInBPlayInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
         }
 
     }

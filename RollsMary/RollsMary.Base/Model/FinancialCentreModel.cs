@@ -39,10 +39,11 @@ namespace RollsMary.Base.Model {
         public long wBPlayRowID { get; set; }
 
         public long wTelebetWalletRowID { get; set; }
+        public string wTelebetWalletUUID { get; set; }
         public long wIVRActionVerifyRequestDtlRid { get; set; }
 
         public string wExtendSysRemark { get; set; }
-		
+
 
 
         public string MarkerActionType { get; set; }

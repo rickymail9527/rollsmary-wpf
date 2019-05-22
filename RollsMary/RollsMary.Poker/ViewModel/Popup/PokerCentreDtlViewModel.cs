@@ -41,12 +41,15 @@ namespace RollsMary.Poker.ViewModel.Popup {
             //PokerTranCentreRequestResult = ((GetPokerTranCentreRequestResult)ParamIn.bData).CastWithPropertyNames<GetPokerTranCentreRequestResult>();  //2019-04-24 改為縱GetPokerTranCentreRequestByRowID獲取
             ModuleTitle = Lang.typeSCMV3TELBAPPROVALINFO_Core;
             TitleName = Lang.typeSCMV3TELBAPPROVALINFO_Core;
+            HideColumns = "5";
             if (((GetPokerTranCentreRequestResult)ParamIn.bData).RecType == "FUND_OUT" || ((GetPokerTranCentreRequestResult)ParamIn.bData).RecType == "CREDIT") {
                 ModuleTitle = Lang.txtPokerApproveFoundOut;
                 TitleName = Lang.txtPokerApproveFoundOut;
                 AmountTitle = Lang.txtRequestPokerFoundOutAmt;
+                FactChipAmtTitle = Lang.txtFoundOutAmt;
                 IsFoundIn = false;
                 IsShowReturnBtn = true;
+                HideColumns = "";
             }
             LoadData();
             base.Preload();
@@ -55,16 +58,27 @@ namespace RollsMary.Poker.ViewModel.Popup {
         public override bool Before_SaveCommand() {
             decimal? checkAmt = 0;
             if (IsFoundIn) {
-                checkAmt = PokerTranCentreResponseECHIPResult?.Where(w => w.TranType == "CR" && w.IsVoid != 'Y').Sum(s => s.Amount.Value) - PokerTranCentreResponseECHIPResult?.Where(w => w.TranType == "CS" && w.IsVoid != 'Y').Sum(s => s.Amount.Value) + PokerTranCentreResponseAllResult?.Where(w => w.RecType == "EIOU" && w.TranType.EndsWith("O") && w.IsVoid != 'Y').Sum(s => s.Amount.Value);
-                if ((PokerTranCentreRequestResult.ReqChipBAmt + PokerTranCentreRequestResult.ReqIOUAmt) != (checkAmt ?? 0)) {
+                //2019-05-16 Fix 現金買碼不能SAVE, PokerTranCentreResponseECHIPResult爲Null問題
+                decimal _crAmount = (PokerTranCentreResponseECHIPResult?.Where(w => w.TranType == "CR" && w.IsVoid != 'Y').Sum(s => s.Amount.Value)) ?? 0;
+                decimal _csAmount = (PokerTranCentreResponseECHIPResult?.Where(w => w.TranType == "CS" && w.IsVoid != 'Y').Sum(s => s.Amount.Value)) ?? 0;
+                decimal _EIOUAmount = (PokerTranCentreResponseAllResult?.Where(w => w.RecType == "EIOU" && w.TranType.EndsWith("O") && w.IsVoid != 'Y').Sum(s => s.Amount.Value)) ?? 0;
+                checkAmt = CapitalCashAmt + _crAmount - _csAmount + _EIOUAmount;
+                if (((PokerTranCentreRequestResult.ReqChipBAmt ?? 0) + (PokerTranCentreRequestResult.ReqIOUAmt ?? 0) + (PokerTranCentreRequestResult.ReqCashAmt ?? 0)) != (checkAmt ?? 0)) {
                     ShowMessage(DialogType.Warning, Lang.msgPokerFoundInAmtErr);
                     return false;
                 }
             } else {
                 checkAmt = PokerTranCentreResponseECHIPResult?.Where(w => w.TranType == "CS" && w.IsVoid != 'Y').Sum(s => s.Amount.Value) - PokerTranCentreResponseECHIPResult?.Where(w => w.TranType == "CR" && w.IsVoid != 'Y').Sum(s => s.Amount.Value) + PokerTranCentreResponseAllResult?.Where(w => w.RecType == "EIOU" && w.TranType.EndsWith("R") && w.IsVoid != 'Y').Sum(s => s.Amount.Value);
-                if ((PokerTranCentreRequestResult.Amount) != (checkAmt ?? 0)) {
+                if ((PokerTranCentreRequestResult.Amount ?? 0) != (checkAmt ?? 0)) {
                     ShowMessage(DialogType.Warning, Lang.msgPokerFoundOutAmtErr);
                     return false;
+                }
+                if (((GetPokerTranCentreRequestResult)ParamIn.bData).RecType == "FUND_OUT") {
+                    if ((PokerTranCentreResponseECHIPResult?.Where(w => w.TranType == "CS" && w.IsVoid != 'Y').Sum(s => s.Amount.Value) - PokerTranCentreResponseECHIPResult?.Where(w => w.TranType == "CR" && w.IsVoid != 'Y').Sum(s => s.Amount.Value))
+                        != (PokerTranCentreResponseHOLDResult?.Where(w => w.TranType == "CS" && w.IsVoid != 'Y').Sum(s => s.Amount.Value) - PokerTranCentreResponseHOLDResult?.Where(w => w.TranType == "CR" && w.IsVoid != 'Y').Sum(s => s.Amount.Value))) {
+                        ShowMessage(DialogType.Warning, Lang.msgCHIPBDefHOLD);
+                        return false;
+                    }
                 }
             }
 
@@ -78,13 +92,22 @@ namespace RollsMary.Poker.ViewModel.Popup {
 
         public override async void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pRtnType == PopupResultType.Success && pFunctionCd == ViewModelCode.POKERCENTRCONFIRM) {
-                var rp = await _repository.SetPokerTranCentreApproval(new SetPokerTranCentreApprovalRt { pRowid = ((GetPokerTranCentreRequestResult)ParamIn.bData).RowID.Value, pStatus = "CONFIRM", pFundAmt = FactChipAmt });
+                var rp = await _repository.SetPokerTranCentreApproval(new SetPokerTranCentreApprovalRt {
+                    pRowid = ((GetPokerTranCentreRequestResult)ParamIn.bData).RowID.Value,
+                    pStatus = "CONFIRM",
+                    pFundAmt = FactChipAmt,
+                    pCapitalCashAmt = CapitalCashAmt,
+                    pUpdBy = base.UpdateUserRid ?? 0
+                });
+
                 if (rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                     Run_CloseCommand(PopupResultType.Success);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + rp.msg);
                 }
+            } else if (pFunctionCd == ViewModelCode.TRANSFERALLTRAN && pRtnType == PopupResultType.Success) {
+                LoadData();
             }
 
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
@@ -131,6 +154,26 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 }
             }
         }
+
+        private string _FactChipAmtTitle = Lang.txtPokerAmt;
+        public string FactChipAmtTitle {
+            get { return _FactChipAmtTitle; }
+            set {
+                Set(() => FactChipAmtTitle, ref _FactChipAmtTitle, value);
+            }
+        }
+
+        private decimal _CapitalCashAmt;
+        public decimal CapitalCashAmt {
+            get { return _CapitalCashAmt; }
+            set {
+                Set(() => CapitalCashAmt, ref _CapitalCashAmt, value);
+            }
+        }
+
+        private string __HideColumns = "";
+        public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
+
         private ObservableCollection<GetPokerTranCentreResponse_ByRowIDResult> _PokerTranCentreResponseECHIPResult;
         public ObservableCollection<GetPokerTranCentreResponse_ByRowIDResult> PokerTranCentreResponseECHIPResult {
             get { return _PokerTranCentreResponseECHIPResult; }
@@ -144,6 +187,14 @@ namespace RollsMary.Poker.ViewModel.Popup {
             get { return _PokerTranCentreResponseEIOUResult; }
             set {
                 Set(() => PokerTranCentreResponseEIOUResult, ref _PokerTranCentreResponseEIOUResult, value);
+            }
+        }
+
+        private ObservableCollection<GetPokerTranCentreResponse_ByRowIDResult> _PokerTranCentreResponseHOLDResult;
+        public ObservableCollection<GetPokerTranCentreResponse_ByRowIDResult> PokerTranCentreResponseHOLDResult {
+            get { return _PokerTranCentreResponseHOLDResult; }
+            set {
+                Set(() => PokerTranCentreResponseHOLDResult, ref _PokerTranCentreResponseHOLDResult, value);
             }
         }
 
@@ -230,14 +281,14 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 new FinancialCentreModel() {
                     bFunctionCd = ViewModelCode.POKERCENTREDTL,
                     bActionType = ActionType.INSERT,
-                    pDisplayType = FinancialDisplayType.CHIP_B,
+                    pDisplayType = (string)param == "HOLD" ? FinancialDisplayType.HOLD_DEPOSIT : FinancialDisplayType.CHIP_B,
                     bAgentCodeIn = ((GetPokerTranCentreRequestResult)ParamIn.bData).AgentCodeIn,
                     wCurrCode = ((GetPokerTranCentreRequestResult)ParamIn.bData).CurrCode,
                     wAmount = IsFoundIn ? ((GetPokerTranCentreRequestResult)ParamIn.bData).ReqChipBAmt.Value : 0,
                     wFinancialServiceType = IsFoundIn ? "WITHDRAWAL" : "DEPOSIT",
                     bMsg = ((GetPokerTranCentreRequestResult)ParamIn.bData).AgentCName,
                     bRefNo = ((GetPokerTranCentreRequestResult)ParamIn.bData).RefNo,
-                    bData = new ModelBase { bRowID = ((GetPokerTranCentreRequestResult)ParamIn.bData).RowID.Value, bType = "ECHIP_B" }
+                    bData = new ModelBase { bRowID = ((GetPokerTranCentreRequestResult)ParamIn.bData).RowID.Value, bType = ((string)param == "HOLD" ? "HOLD_STORE" : "ECHIP_B") }
                 }, true, ActionType.INSERT);
             LoadData();
         }
@@ -263,9 +314,18 @@ namespace RollsMary.Poker.ViewModel.Popup {
                     if (_rpPoker.wRecordCount > 0) {
                         PokerTranCentreRequestResult = _rpPoker.wLst.FirstOrDefault();
 
-                        _FactChipAmt = PokerTranCentreRequestResult.ChipAmt.Value;
-                        RaisePropertyChanged("FactChipAmt");
+                        if (CapitalCashAmt == 0) {
+                            CapitalCashAmt = PokerTranCentreRequestResult.ReqCashAmt ?? 0;
+                        }
+
+                        if (FactChipAmt != 0 && FactChipAmt != PokerTranCentreRequestResult.ChipAmt.Value) {
+                            FactChipAmt = _FactChipAmt;  //保留改過的數
+                        } else {
+                            _FactChipAmt = PokerTranCentreRequestResult.ChipAmt.Value;
+                            RaisePropertyChanged("FactChipAmt");
+                        }
                     } else {
+                        PokerTranCentreRequestResult = new GetPokerTranCentreRequestByRowIDResult();
                         ShowMessage(DialogType.Information, Lang.txtNoData);
                     }
                 } else {
@@ -273,22 +333,25 @@ namespace RollsMary.Poker.ViewModel.Popup {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rpPoker.msg);
                 }
 
-                GetPokerTranCentreResponse_ByRowIDRt _rt = new GetPokerTranCentreResponse_ByRowIDRt() { pPokerTranCentreRID = PokerTranCentreRequestResult.RowID.Value };
+                GetPokerTranCentreResponse_ByRowIDRt _rt = new GetPokerTranCentreResponse_ByRowIDRt() { pPokerTranCentreRID = PokerTranCentreRequestResult.RowID == null ? 0 : PokerTranCentreRequestResult.RowID.Value };
                 GetPokerTranCentreResponse_ByRowIDRp _rp = await _repository.GetPokerTranCentreResponse_ByRowID(_rt);
                 if (_rp.msg == "OK" || _rp.msg == null) {
                     if (_rp.wRecordCount > 0) {
                         PokerTranCentreResponseAllResult = new ObservableCollection<GetPokerTranCentreResponse_ByRowIDResult>(_rp.wLst);
                         PokerTranCentreResponseECHIPResult = new ObservableCollection<GetPokerTranCentreResponse_ByRowIDResult>(_rp.wLst.Where(w => w.RecType == "ECHIP_B"));
                         PokerTranCentreResponseEIOUResult = new ObservableCollection<GetPokerTranCentreResponse_ByRowIDResult>(_rp.wLst.Where(w => w.RecType == "EIOU" && w.TranType.EndsWith("O")));
+                        PokerTranCentreResponseHOLDResult = new ObservableCollection<GetPokerTranCentreResponse_ByRowIDResult>(_rp.wLst.Where(w => w.RecType == "HOLD_STORE"));
                     } else {
                         PokerTranCentreResponseAllResult?.Clear();
                         PokerTranCentreResponseECHIPResult?.Clear();
                         PokerTranCentreResponseEIOUResult?.Clear();
+                        PokerTranCentreResponseHOLDResult?.Clear();
                     }
                 } else {
                     PokerTranCentreResponseAllResult?.Clear();
                     PokerTranCentreResponseECHIPResult?.Clear();
                     PokerTranCentreResponseEIOUResult?.Clear();
+                    PokerTranCentreResponseHOLDResult?.Clear();
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
 
