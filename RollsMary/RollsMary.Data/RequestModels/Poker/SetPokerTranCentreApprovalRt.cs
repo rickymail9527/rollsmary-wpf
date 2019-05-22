@@ -13,5 +13,10 @@ namespace RollsMary.Data.RequestModels.Poker {
         [DataMember]
         public decimal pFundAmt { get; set; }
 
+        [DataMember]
+        public decimal pCapitalCashAmt { get; set; }
+
+        [DataMember]
+        public long pUpdBy { get; set; }
     }
 }

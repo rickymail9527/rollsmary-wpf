@@ -386,9 +386,9 @@ namespace RollsMary.TeleBet.ViewModel {
                 }
 
                 if (_fundInRequestResult.TelbTranVer == 1) {
-                    //電投確認，取消的時候要直接call api，因為要快速存入, 確認的時候，ResponseStatus為O或者F才call api
-                    if (__TelbOption == TelbOption.Reject || ((__TelbOption == TelbOption.APlayBuyChip || __TelbOption == TelbOption.BPlayBuyChip) && (_fundInRequestResult.ResponseStatus == 'O' || _fundInRequestResult.ResponseStatus == 'F'))) {
-                        CallFundInComplete(_fundInRequestResult, __TelbOption == TelbOption.Reject, __TelbOption == TelbOption.Reject);
+                    //電投確認，取消的時候要直接call api，確認的時候,放在綜合理財完全做完才call api
+                    if (__TelbOption == TelbOption.Reject) {
+                        CallFundInComplete(_fundInRequestResult, true, true);
                     }
 
                     if (__TelbOption == TelbOption.APlayBuyChip || __TelbOption == TelbOption.BPlayBuyChip) {

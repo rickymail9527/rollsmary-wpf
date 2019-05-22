@@ -141,7 +141,11 @@
                         <GridViewColumn DisplayMemberBinding="{Binding CapitalType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbAgentWalletCapitalTypeLst.Options}}" Header="{x:Static lang:Lang.txtCapitalType}" />
                         <GridViewColumn DisplayMemberBinding="{Binding CurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
                         <GridViewColumn DisplayMemberBinding="{Binding Amount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmountPoint}" />
+
+                        <!--OP#26233 20190507 好E投钱包中加入显示钱包餘點 20190521 隱藏掉-->
+                        
                         <!--  Lst和Dtl的的金額(萬) 隱藏掉. 20180524  -->
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding RemainAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRemainAmountPoint}" />-->
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wRatioAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />-->
                         <GridViewColumn DisplayMemberBinding="{Binding Ratio, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}" Header="{x:Static lang:Lang.txtProportion}" />
                         <GridViewColumn DisplayMemberBinding="{Binding Remark}" Header="{x:Static lang:Lang.global_txtRemark}" />

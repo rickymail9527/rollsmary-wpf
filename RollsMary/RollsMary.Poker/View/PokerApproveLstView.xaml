@@ -74,6 +74,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtRequestPokerAmt}" DisplayMemberBinding="{Binding Amount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtReqChipBAmt}" DisplayMemberBinding="{Binding ReqChipBAmt,Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtReqIOUAmt}" DisplayMemberBinding="{Binding ReqIOUAmt,Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtReqCashAmt}" DisplayMemberBinding="{Binding ReqCashAmt,Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtPokerAmtFact}" DisplayMemberBinding="{Binding ChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtCommissionAmt}" DisplayMemberBinding="{Binding CommAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtHasIVR}" DisplayMemberBinding="{Binding HasIVR}"/>

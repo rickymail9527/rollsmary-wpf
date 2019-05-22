@@ -3,21 +3,20 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using RollsMary.UnitTest.Models;
 using RollsMary.Share.Helper;
-using RollsMary.WebAPICRMDB.Controllers.V1;
+using RollsMary.WebAPI.CRMDB.Controllers.V1;
 using System.Linq;
 using System.Diagnostics;
 using Newtonsoft.Json;
 using System.Reflection;
-using RollsMary.WebAPITG.Controllers.V1;
+using RollsMary.WebAPI.TG.Controllers.V1;
 using System.Web.Http.Results;
 using RollsMary.WebAPI.TG.Models;
 using RollsMary.WebAPI.Test.Model;
 
-namespace RollsMary.WebAPI.Test
-{
+namespace RollsMary.WebAPI.Test {
     [TestFixture()]
-    public class WebAPI_TG_Test
-    {
+    public class WebAPI_TG_Test {
+        /*
         private List<TestCaseModel> __testCaseList = null;
         private ApiTGController __info = null;
 
@@ -72,7 +71,8 @@ namespace RollsMary.WebAPI.Test
             }
             WebAPI_Helper.TestPass(_tcl.Count.ToString());
         }
+        */
 
-      
+
     }
 }

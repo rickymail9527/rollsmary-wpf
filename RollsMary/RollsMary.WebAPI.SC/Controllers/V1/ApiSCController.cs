@@ -13,8 +13,10 @@ using RollsMary.Share.Models.SMS;
 using RollsMary.WebAPI.SC.DataContext.ApiSCDataContext;
 using RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext;
 using RollsMary.WebAPI.SC.DataContext.RequestModel;
+using RollsMary.WebAPI.SC.DataContext.Rollsmary_SyncDataContext;
 using RollsMary.WebAPI.SC.Models;
 using RollsMary.WebAPI.SC.Models.RequestModel;
+using RollsMary.WebAPI.SC.Service;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -42,6 +44,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
         private string __errMsg = string.Empty;
         private int? __errNo = 0;
+
+        #region Key
+
 
         private const string __publickey_SC_XML = "-----BEGIN PUBLIC KEY-----"
                                             + "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCroL6e0rWJdFZua4CfyYlb9fCi"
@@ -127,6 +132,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                    + "kfiILB5Afm/7e90RQeEx4AVwx8A="
                                                    + "-----END RSA PRIVATE KEY-----";
 
+        #endregion
 
         [HttpPost]
         public string GetVersion() {
@@ -1459,7 +1465,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 for (int i = 0; i < _byTel.Length; i++) {
                                                     _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel() {
                                                         RowID = 0,
-                                                        wAgentCodeIn = ".",
+                                                        wAgentCodeIn = "",
                                                         wSMSGrp = "TEL_GRP_TEL",
                                                         wType = "AUTH",
                                                         RecordState = "I",
@@ -1476,7 +1482,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             //Generate AgentDtlResult
                                             GetAgent_ByKeyResult _agentDtlResult = new GetAgent_ByKeyResult();
                                             List<GetAgent_ByKeyResult> _agentDtlResultList = new List<GetAgent_ByKeyResult>();
-                                            GetAgent_ByKeyResult UpLvAgent = _webApiInfo.GetAgent_ByKey(_saad.pAgentCodeIn).FirstOrDefault();
+                                            GetAgent_ByKeyResult UpLvAgent = _webApiInfo.GetAgent_ByKey(_requestData.agentcodein).FirstOrDefault();
                                             if (UpLvAgent.RowID > 0) {
                                                 _thisLv = (Convert.ToInt32(UpLvAgent.wAgentLevel) + 1);
                                                 _Level_wo_ShareGrp = Convert.ToInt16(_thisLv) - (UpLvAgent.wShareLevel ?? 1);
@@ -1492,7 +1498,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wCageCodeIn = "9500000001",
                                                 wGroupNo = UpLvAgent.wGroupNo,
                                                 wAgentNo = "",
-                                                wAgentCodeIn = ".",
+                                                wAgentCodeIn = "",
                                                 wUpLvlAgentCodeIn = UpLvAgent.wAgentCodeIn,
                                                 wAgentLevel = _thisLv,
                                                 wRelateAgentCodeIn = "",
@@ -1560,6 +1566,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             _pXMLStr_UsrSMSGroupSet = Transform.ToXML<GetUsrSMSGroupSetModel>(UsrSMSGroupSet).InnerXml;
 
                                             _newAgentCodeIn = _webApiInfo.SetAgentInsert(_pXMLString, _pXMLStr_UsrSMSTel, _pXMLStr_UsrSMSGroupSet, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
 
                                             if (!string.IsNullOrWhiteSpace(_newAgentCodeIn)) {
                                                 List<GetAgentAuthAccessLstResult> _tempAgentAuthAccessLstResult = new List<GetAgentAuthAccessLstResult>();
@@ -1630,6 +1637,15 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 }
                                             }
 
+                                            //Sync Agent "SUNAppAgent"
+                                            if (!string.IsNullOrWhiteSpace(_newAgentCodeIn)) {
+                                                List<GetApiLogQueue_ReferRIDResult> _apilogData = _webApiInfo.GetApiLogQueue_ReferRID("SUNAppAgent", long.Parse(_newAgentCodeIn));
+                                                if (_apilogData.Count() > 0) {
+                                                    foreach (var item in _apilogData) {
+                                                        AcsUtils.ProcessSUNApp(item);
+                                                    }
+                                                }
+                                            }
 
                                             if (_apiDone_ErrCode != 0) {
                                                 _rtn.wStatus = "SET_AGENT_AUTH Failed";
@@ -1898,7 +1914,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 for (int i = 0; i < _byTel.Length; i++) {
                                                     _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel() {
                                                         RowID = 0,
-                                                        wAgentCodeIn = ".",
+                                                        wAgentCodeIn = "",
                                                         wSMSGrp = "TEL_GRP_TEL",
                                                         wType = "AUTH",
                                                         RecordState = "I",

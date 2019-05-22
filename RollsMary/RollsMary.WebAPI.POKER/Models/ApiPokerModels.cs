@@ -27,6 +27,9 @@ namespace RollsMary.WebAPI.POKER.Models {
     }
 
     public class GetPokerTranAgentLstRt {
+        [JsonProperty(PropertyName = "table_rid")]
+        public long TableCodeIn { get; set; }
+
         [JsonProperty(PropertyName = "event_id")]
         public string PokaiAppRID { get; set; }
     }
@@ -125,10 +128,10 @@ namespace RollsMary.WebAPI.POKER.Models {
         public List<PokerTranItem> wLst { get; set; }
     }
 
-    public class GetPokerTranAgentLstRp : PokerApiResponseBase {
-        [JsonProperty(PropertyName = "poker_tran_agent_list")]
-        public List<PokerTranAgentItem> wLst { get; set; }
-    }
+    //public class GetPokerTranAgentLstRp : PokerApiResponseBase {
+    //    [JsonProperty(PropertyName = "poker_tran_agent_list")]
+    //    public List<PokerTranAgentItem> wLst { get; set; }
+    //}
 
     public class GetPokerTranDtlRp : PokerApiResponseBase {
 
@@ -371,7 +374,7 @@ namespace RollsMary.WebAPI.POKER.Models {
 
     public class PokerTranAgentItem {
         [JsonProperty(PropertyName = "rolls_event_player_rid")]
-        public long PokerTranAgentRID { get; set; }
+        public long? PokerTranAgentRID { get; set; }
 
         [JsonProperty(PropertyName = "player_id")]
         public string PokaiAppPlayerRID { get; set; }
@@ -392,19 +395,19 @@ namespace RollsMary.WebAPI.POKER.Models {
         public string PokerNickName { get; set; }
 
         [JsonProperty(PropertyName = "capital_amt")]
-        public decimal CapitalAmt { get; set; }
+        public decimal? CapitalAmt { get; set; }
 
         [JsonProperty(PropertyName = "pending_amt")]
-        public decimal PendingAmt { get; set; }
+        public decimal? PendingAmt { get; set; }
 
         [JsonProperty(PropertyName = "chip_amt")]
-        public decimal ChipAmt { get; set; }
+        public decimal? ChipAmt { get; set; }
 
         [JsonProperty(PropertyName = "table_chip_amt")]
-        public decimal TableChipAmt { get; set; }
+        public decimal? TableChipAmt { get; set; }
 
         [JsonProperty(PropertyName = "win_loss_amt")]
-        public decimal WinLossAmt { get; set; }
+        public decimal? WinLossAmt { get; set; }
 
         [JsonProperty(PropertyName = "in_time")]
         public DateTime? StartDT { get; set; }
@@ -422,10 +425,10 @@ namespace RollsMary.WebAPI.POKER.Models {
         public DateTime? UpdDT { get; set; }
 
         [JsonProperty(PropertyName = "comp_comm_rate")]
-        public decimal CompCommRate { get; set; }
+        public decimal? CompCommRate { get; set; }
 
         [JsonProperty(PropertyName = "agent_comm_rate")]
-        public decimal AgentCommRate { get; set; }
+        public decimal? AgentCommRate { get; set; }
 
         [JsonProperty(PropertyName = "ishost")]
         public char? IsOwner { get; set; }

@@ -8,10 +8,11 @@
     <OutputType>Exe</OutputType>
     <RootNamespace>MissingUnitTestCases</RootNamespace>
     <AssemblyName>MissingUnitTestCases</AssemblyName>
-    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.7.1</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -78,6 +79,10 @@
       <Project>{a3ad43ae-44fc-4ffd-949c-0dd2b51c7cf5}</Project>
       <Name>RollsMary.Data</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.SCM\RollsMary.WebAPI.SCM.csproj">
+      <Project>{569f9296-a4e6-474b-aa45-523132880f3f}</Project>
+      <Name>RollsMary.WebAPI.SCM</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\CRM.DataTests\CRM.Data.Tests.csproj">
       <Project>{b0459a9b-6568-4fc3-96be-e63fa71e6043}</Project>
       <Name>CRM.Data.Tests</Name>
@@ -85,6 +90,10 @@
     <ProjectReference Include="..\..\RollsMary.DataTests\RollsMary.Data.Tests.csproj">
       <Project>{30e726bc-168b-4bcc-8d7c-daf5adc422a8}</Project>
       <Name>RollsMary.Data.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.SCM.Tests\RollsMary.WebAPI.SCM.Tests.csproj">
+      <Project>{6a59c6e3-b9c5-494a-bbd4-0d75a44a87c4}</Project>
+      <Name>RollsMary.WebAPI.SCM.Tests</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

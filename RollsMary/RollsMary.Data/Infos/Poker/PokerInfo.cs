@@ -423,7 +423,7 @@ namespace RollsMary.Data.Infos.Poker {
             try {
                 using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _dc.SetPokerTranCentreApproval(pRt.pRowid, pRt.pStatus, pRt.pFundAmt, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                    _dc.SetPokerTranCentreApproval(pRt.pRowid, pRt.pStatus, pRt.pCapitalCashAmt, pRt.pFundAmt, pRt.pUpdBy, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";

@@ -121,7 +121,10 @@
     <Compile Include="Models\RequestModels\SetPokerAgentLeaveRt.cs" />
     <Compile Include="Models\RequestModels\SetPokerInsRatioRt.cs" />
     <Compile Include="Models\RequestModels\SetPokerSettlementRt.cs" />
+    <Compile Include="Models\RequestModels\SetProcessPokerTranAgentRt.cs" />
     <Compile Include="Models\RequestModels\SetProcessPokerTranPokerRt.cs" />
+    <Compile Include="Models\ResponseModels\GetPokerTranAgentCapitalLstByTableRidRp.cs" />
+    <Compile Include="Models\ResponseModels\GetPokerTranAgentLstRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerPlayerSummaryRp.cs" />
     <Compile Include="Models\ResponseModels\EncrptyRp.cs" />
     <Compile Include="Models\ResponseModels\GetUserInfoByActionCodeRp.cs" />

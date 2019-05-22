@@ -12,14 +12,14 @@ using Newtonsoft.Json;
 using RollsMary.Data.RequestModels.WebApi;
 using System.Linq;
 
-namespace RollsMary.WebAPI.Test
-{
+namespace RollsMary.WebAPI.Test {
     [TestFixture()]
-    public class WebAPI_CRM_Test
-    {
+    public class WebAPI_CRM_Test {
+        /*
         private List<TestCaseModel> __testCaseList = null;
        private ApiCRMController __info = null;
 
+        
         [TestFixtureSetUp]
         public void Setup()
         {
@@ -112,6 +112,7 @@ namespace RollsMary.WebAPI.Test
             }
             WebAPI_Helper.TestPass(_tcl.Count.ToString());
         }
+        */
 
     }
 }

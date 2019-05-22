@@ -7733,6 +7733,21 @@ false, "", true, 6, 10);
             CurrRow += 2;
 
 
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wShareJoinDate;
+            string wShareDate = "";
+            if (LstMDInfo[0].wShareDate.HasValue) {
+                wShareDate = LstMDInfo[0].wShareDate?.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+
+
+            }
+            _ws.Cells["J" + (CurrRow + 1)].Value = wShareDate;// (LstMDInfo[0].wCreditDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+            FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+            FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 24);
+
+
+            CurrRow += 2;
+
+
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wCreditDate;
             string wCreditDate = "";
             if (LstMDInfo[0].wCreditDate.HasValue) {
@@ -8068,13 +8083,13 @@ false, "", true, 6, 10);
 
                 for (int i = 0; i < LstUpLvAgentInfo.Count; i++) {
 
-                    if (currentRowHeight + 7245 > pageMaxRowHeight) {
+                    if (currentRowHeight + 7875 > pageMaxRowHeight) {
 
                         _ws.HorizontalPageBreaks.Add(CurrRow);
-                        currentRowHeight = 1575 + 7245;
+                        currentRowHeight = 1575 + 7875;
 
                     } else {
-                        currentRowHeight += 7245;
+                        currentRowHeight += 7875;
                     }
 
 
@@ -8175,11 +8190,30 @@ false, "", true, 6, 10);
                     CurrRow += 2;
 
 
+
+
+
+
                     _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wAgentCreateDate;
                     _ws.Cells["J" + (CurrRow + 1)].Value = (LstUpLvAgentInfo[i].wCreateDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY)
                     + "(" + (DateTime.Now - LstUpLvAgentInfo[i].wCreateDate.Value).TotalDays.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.wDay + ")";
                     FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                     FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 24);
+
+                    CurrRow += 2;
+
+
+
+                    string wShareJoinDate = "";
+                    if (LstUpLvAgentInfo[i].wShareDate.HasValue) {
+                        wShareJoinDate = LstUpLvAgentInfo[i].wShareDate?.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+                    }
+
+                    _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wShareJoinDate;
+                    _ws.Cells["J" + (CurrRow + 1)].Value = wShareJoinDate;//(LstUpLvAgentInfo[i].wShareDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+                    FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                    FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 24);
+
 
                     CurrRow += 2;
 

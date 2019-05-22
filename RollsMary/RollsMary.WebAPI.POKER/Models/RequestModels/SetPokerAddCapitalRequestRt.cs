@@ -23,6 +23,9 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "capital_m_amt")]
         public decimal? CapitalMAmt { get; set; }
 
+        [JsonProperty(PropertyName = "capital_cash_amt")]
+        public decimal? CapitalCashAmt { get; set; }
+
         [JsonProperty(PropertyName = "comp_comm_rate")]
         public decimal? CompCommRate { get; set; }
 
@@ -44,15 +47,15 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "player_ivr")]
         public string IVRPWD { get; set; }
 
-        [JsonProperty(PropertyName = "has_ivr")]
+        [JsonProperty(PropertyName = "is_ivr")]
         public string HasIVR { get; set; }
 
 
         [JsonProperty(PropertyName = "encrypted")]
         public bool Encryped { get; set; }
 
-        [JsonProperty(PropertyName = "ChipAmt")]
-        public decimal chip_amt { get; set; }
+        [JsonProperty(PropertyName = "chip_amt")]
+        public decimal ChipAmt { get; set; }
 
     }
 }

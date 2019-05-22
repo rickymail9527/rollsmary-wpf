@@ -9,7 +9,7 @@ using RollsMary.WebAPI.EMI.Models;
 using RollsMary.WebAPI.EMI.Service;
 using RollsMary.WebAPI.EMI.DataContext;
 
-namespace RollsMary.WebAPIEMI.Controllers.V1 {
+namespace RollsMary.WebAPI.EMI.Controllers.V1 {
 
     public class ApiEMIController : ApiController {
         EmiWebApiInfo _webApiInfo = new EmiWebApiInfo();

@@ -117,6 +117,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>CRMApiSC.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\RollsmarySync.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RollsmarySync.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\SUNERPApiSC.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -219,6 +224,14 @@
       <LastGenOutput>SUNERPApiSC.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="DataContext\RollsmarySync.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>RollsmarySync.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="DataContext\RollsmarySync.dbml.layout">
+      <DependentUpon>RollsmarySync.dbml</DependentUpon>
+    </None>
     <None Include="DataContext\SUNERPApiSC.dbml.layout">
       <DependentUpon>SUNERPApiSC.dbml</DependentUpon>
     </None>

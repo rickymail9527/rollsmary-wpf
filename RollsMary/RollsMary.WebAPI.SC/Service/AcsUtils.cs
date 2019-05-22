@@ -3,6 +3,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using RollsMary.WebAPI.SC.DataContext.Rollsmary_SyncDataContext;
 using RollsMary.WebAPI.SC.DataContext.ApiSCDataContext;
 using System;
 using System.Collections.Generic;
@@ -12,6 +13,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Reflection;
+using System.Runtime.Serialization.Json;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
@@ -19,6 +21,8 @@ using System.Web;
 using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Serialization;
+using Newtonsoft.Json;
+using RollsMary.Share;
 
 namespace RollsMary.WebAPI.SC.Service {
     public static class AcsUtils {
@@ -948,6 +952,99 @@ namespace RollsMary.WebAPI.SC.Service {
             }
         }
 
+
+        #endregion
+
+        #region SyncAppAgent
+
+        public static XmlDocument JsonToXML(string json) {
+            XmlDocument doc = new XmlDocument();
+
+            using (var reader = JsonReaderWriterFactory.CreateJsonReader(Encoding.UTF8.GetBytes(json), XmlDictionaryReaderQuotas.Max)) {
+                XElement xml = XElement.Load(reader);
+                doc.LoadXml(xml.ToString());
+            }
+
+            return doc;
+        }
+
+        public static void ProcessSUNApp(object data) {
+            var _apiLog = data as GetApiLogQueue_ReferRIDResult;
+            string __res = string.Empty;
+            string _postData = string.Empty;
+
+            try {
+               
+                // if the data is json format, then DeserializeObject to dictionary and chanage to postformat
+                if ((_apiLog.wPostData.Trim().StartsWith("{") && _apiLog.wPostData.Trim().EndsWith("}")) || (_apiLog.wPostData.Trim().StartsWith("[") && _apiLog.wPostData.Trim().EndsWith("]"))) {
+                    Dictionary<string, string> _tmpDict = JsonConvert.DeserializeObject<Dictionary<string, string>>(_apiLog.wPostData);
+                    _postData = CreateFormattedPostRequest(_tmpDict);
+                    //_apiLog.wPostData = CreateFormattedPostRequest(_tmpDict);
+                } else {
+                    _postData = _apiLog.wPostData;
+                }
+
+                __res = Utils.PostDataToRESTSimple(_apiLog.wQueryStr, _postData + (string.IsNullOrEmpty(_postData) ? "" : "&fromRollexSVC=1&" + "actionDatetime=" + _apiLog.wCurDateTime.Value.ToString("yyyy-MM-dd HH:mm:ss")), "AgentSunAppsAuthAccess");
+                _apiLog.wResponse = __res;
+
+                XmlDocument _xml = new XmlDocument();
+                try {
+                    //_xml.LoadXml(__res);
+                    _xml = JsonToXML(__res);
+
+                } catch {
+                    _apiLog.wFailCnt = _apiLog.wFailCnt + 1;
+                    _apiLog.wUpdDt = DateTime.UtcNow.AddHours(8);
+                }
+
+                if (_xml != new XmlDocument()) {
+                    if (_apiLog.wApiName.StartsWith("v") || _apiLog.wApiName.StartsWith("SUN")) {
+                        //這裡用status_code的原因看文檔： http://apidoc.qiji.tech
+                        if (_xml.GetElementsByTagName("status_code").Count == 1) {
+                            if (_xml.GetElementsByTagName("status_code").Item(0).InnerText.Equals("200")) {
+                                _apiLog.wStatus = "C";
+                            }
+                        }
+
+                        if (_apiLog.wStatus != "C") {
+                            _apiLog.wFailCnt = _apiLog.wFailCnt + 1;
+                            _apiLog.wUpdDt = DateTime.UtcNow.AddHours(8);
+                        }
+                    } else {
+                        if (_xml.GetElementsByTagName("ResponseCode").Count == 1) {
+                            if (_xml.GetElementsByTagName("ResponseCode").Item(0).InnerText.Equals("1")) {
+                                _apiLog.wStatus = "C";
+                            }
+                            // The member already exists.
+                            else if (_xml.GetElementsByTagName("ResponseCode").Item(0).InnerText.Equals("1704")) {
+                                _apiLog.wStatus = "C";
+                            }
+                        }
+
+
+                        if (_apiLog.wStatus != "C") {
+                            _apiLog.wFailCnt = _apiLog.wFailCnt + 1;
+                            _apiLog.wUpdDt = DateTime.UtcNow.AddHours(8);
+                        }
+                    }
+                }
+
+                _apiLog.wResponse = __res;
+                _apiLog.wUpdDt = DateTime.UtcNow.AddHours(8);
+            } catch (Exception ex) {
+                _apiLog.wFailCnt = _apiLog.wFailCnt + 1;
+
+                _apiLog.wResponse = (string.IsNullOrEmpty(__res) ? "" : __res + Environment.NewLine + Environment.NewLine) +
+                    ex.Message + Environment.NewLine + Environment.NewLine +
+                    (ex.InnerException == null ? "" : ex.InnerException.ToString()) + Environment.NewLine + Environment.NewLine +
+                    ex.StackTrace;
+
+                //WriteEventLog("Enhandled Exception: [" + _apiLog.wApiName + "]" + _apiLog.wResponse);
+            }
+
+            new WebApiInfo().UpdateApiLog(_apiLog);
+
+        }
 
         #endregion
 
