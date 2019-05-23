@@ -1,0 +1,261 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Store.View.ChipTranConvertView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d ignore">
+
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <converter:AmountConvertor x:Key="AmountConvertor" />
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        </DockPanel.Resources>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.txtCHIPTRAN_CONVERT}" />
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Top">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150" />
+                        <ColumnDefinition Width="930" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Height="70"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{x:Static lang:Lang.txtAgentCode}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Height="70"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <uc:UcAgentView VerticalAlignment="Center" DataContext="{Binding UcAgentVM}" />
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtCustCName}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" />
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{x:Static lang:Lang.wCurrCode}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <ComboBox
+                                HorizontalAlignment="Left"
+                                DisplayMemberPath="wCName"
+                                ItemsSource="{Binding CurrCodeResult}"
+                                SelectedValue="{Binding wCurrCode}"
+                                SelectedValuePath="wCurrCode" />
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtBChipWithDrawalType}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <b:ListBoxEx
+                                DisplayMemberPath="Title"
+                                DockPanel.Dock="Left"
+                                ItemsSource="{Binding ConvertTypeList}"
+                                SelectedValue="{Binding ConvertTypeFm}"
+                                SelectedValuePath="Key"
+                                SelectionMode="Single" />
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtBChipStoreType}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <b:ListBoxEx
+                                DisplayMemberPath="Title"
+                                DockPanel.Dock="Left"
+                                ItemsSource="{Binding ConvertTypeList}"
+                                SelectedValue="{Binding ConvertTypeTo}"
+                                SelectedValuePath="Key"
+                                SelectionMode="Single" />
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wRemark}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <TextBox
+                                Margin="0,2"
+                                Style="{StaticResource TextBoxStyle}"
+                                Text="{Binding wRemark}" />
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="0"
+                        Height="270"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}" />
+                    </Border>
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="1"
+                        Height="270"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <AdornerDecorator>
+                                <b:ListViewEx
+                                    Height="270"
+                                    VerticalAlignment="Stretch"
+                                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                                    ItemsSource="{Binding AgentChipsByCage_Data}">
+                                    <i:Interaction.Behaviors>
+                                        <base:ScrollIntoViewForListBox />
+                                    </i:Interaction.Behaviors>
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn
+                                                Width="100"
+                                                DisplayMemberBinding="{Binding wCageCName}"
+                                                Header="{x:Static lang:Lang.global_txtCageCName}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wBAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtChipTranTypeB_10K}" />
+                                            <!--<GridViewColumn DisplayMemberBinding="{Binding wBAmount_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtStore_Cash10K}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wBAmount_Win, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtStore_Win10K}" />-->
+
+                                            <GridViewColumn DisplayMemberBinding="{Binding wBAmount_S_Cash, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCash}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wBAmount_S_CashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCashTypeCC}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wBAmount_S_Cheque, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCashierCheck}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wBAmount_W_Remittance, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtRemittanceTran}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wBAmount_W_Comm, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCommission}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wBAmount_W_Win, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.typeChip_Win}" />
+
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtWithDrawAmt_10K}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <b:TextBoxEx
+                                                            Width="150"
+                                                            IsEnabled="{Binding wHasRight, Converter={StaticResource CheckBoxValConverter}}"
+                                                            MinTextValue="0"
+                                                            Text="{Binding wWithdrawAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                            </AdornerDecorator>
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}" />
+                    </Border>
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.wTotalAmount10k}" />
+                                <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding wTotalWithDraw, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+
+                </Grid>
+            </StackPanel>
+
+        </StackPanel>
+
+    </DockPanel>
+</local:BaseCore>

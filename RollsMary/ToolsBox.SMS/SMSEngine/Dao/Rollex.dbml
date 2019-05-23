@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="Rollex" Class="RollexDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=Rollex_Operate;Persist Security Info=True;User ID=sa;MultipleActiveResultSets=True;Application Name=EntityFramework&amp;quot" SettingsObjectName="SMSEngine.Properties.Settings" SettingsPropertyName="RollsMaryMQ_ConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.mSMSLexL1" Member="mSMSLexL1s">
+    <Type Name="mSMSLexL1">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="wTemplateType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wLang" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wRecipientType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTemplateDesc" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wTemplateValue" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.mSMSLexL3" Member="mSMSLexL3s">
+    <Type Name="mSMSLexL3">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="wTemplateType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wLang" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRecipientType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTemplateName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wTemplateDesc" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wValue" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.mSMSLexL2" Member="mSMSLexL2s">
+    <Type Name="mSMSLexL2">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="wTemplateType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wLang" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wRecipientType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTemplateName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wPreCondition" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wIfCondition" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wIfTrueTemplateValue" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wIfFalseTemplateValue" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wL2FunctionCall" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wL3FormatCode" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wPostPrependText" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wPostAppendText" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </Type>
+  </Table>
+</Database>
