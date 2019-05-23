@@ -366,17 +366,19 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 List<AmtItem> _tmpTableChipAmtLst = new List<AmtItem>();
                                 if (_resultChipAmtLst.Where(q => q.AgentCodeIn == item.AgentCodeIn && q.PokerTranAgentRID == item.PokerTranAgentRID).ToList().Count() > 0) {
                                     foreach (GetPokerTranAgentCapitalLstResult _AmtItem in _resultChipAmtLst) {
-                                        if (_AmtItem.RecType == "Capital") {
+                                        if (_AmtItem.RecType == "CAPITAL") {
                                             _tmpChipAmtLst.Add(new AmtItem {
+                                                PokerTranCapitalRID = _AmtItem.PokerTranCapitalRID ?? 0,
                                                 SeqNo = _AmtItem.SeqNo,
-                                                CrtDate = _AmtItem.CrtDate,
+                                                CrtDate = ((DateTime)_AmtItem.CrtDate).ToString("yyyy-MM-dd"),
                                                 Type = _AmtItem.AmtType,
                                                 Amount = _AmtItem.Amt
                                             });
-                                        } else if (_AmtItem.RecType == "Leave") {
+                                        } else if (_AmtItem.RecType == "LEAVE") {
                                             _tmpTableChipAmtLst.Add(new AmtItem {
+                                                PokerTranCapitalRID = _AmtItem.PokerTranCapitalRID ?? 0,
                                                 SeqNo = _AmtItem.SeqNo,
-                                                CrtDate = _AmtItem.CrtDate,
+                                                CrtDate = ((DateTime)_AmtItem.CrtDate).ToString("yyyy-MM-dd"),
                                                 Type = _AmtItem.AmtType,
                                                 Amount = _AmtItem.Amt,
                                                 LeaveAction = _AmtItem.LeaveAction
@@ -386,6 +388,10 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 }
                                 _pokerTranAgentList.Add(new PokerTranAgentByTableRidItem {
                                     PokerTranAgentRID = item.PokerTranAgentRID,
+                                    RoomCName = item.RoomCName,
+                                    RoomEName = item.RoomEName,
+                                    TableCName = item.TableCName,
+                                    TableEName = item.TableEName,
                                     TableRID = item.TableRID,
                                     PokaiAppPlayerRID = item.PokaiAppPlayerRID,
                                     PokerTranRID = item.PokerTranRID,
@@ -446,7 +452,7 @@ namespace RollsMary.WebAPI.POKER.Info {
             List<PokerInsuranceTranItem> _pokerInsuranceTranList = new List<PokerInsuranceTranItem>();
             List<PokerInsuranceRatioItem> _pokerInsuranceRatioList = new List<PokerInsuranceRatioItem>();
             _rtn.wDatetime = DateTime.UtcNow;
-            if (pRt.PokaiAppRID == null) {
+            if (string.IsNullOrEmpty(pRt.PokaiAppRID)) {
                 _rtn.wCode = 1000;
                 _rtn.wSuccess = false;
                 _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
@@ -610,10 +616,11 @@ namespace RollsMary.WebAPI.POKER.Info {
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
-            if (pRt.CageCodeIn == 0 || pRt.TableRID == 0) {
-                _rp.code = "100";
-                _rp.msg = "ERR_REQUIRED_ATTR_MISSING";
-            } else {
+            //if (pRt.CageCodeIn == 0 /*|| pRt.TableRID == 0*/) {
+            //    _rp.code = "100";
+            //    _rp.msg = "ERR_REQUIRED_ATTR_MISSING";
+            //} else 
+            {
                 try {
                     using (POKERDataContext _dc = new POKERDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
@@ -666,57 +673,64 @@ namespace RollsMary.WebAPI.POKER.Info {
             return _rp;
         }
 
+        //1.9 set_poker_tran
         public ResponseBaseModel SetPokerTran(SetProcessPokerTranPokerRt pRt) {
             ResponseBaseModel _rp = new ResponseBaseModel();
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
-            try {
-                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
-                    _dc.CommandTimeout = 45;
-                    XElement pXMLPoker = null;
-                    SetProcessPokerTranPokerItem __pokerTran = new SetProcessPokerTranPokerItem();
-                    List<SetProcessPokerTranPokerItem> __pokerTranList = new List<SetProcessPokerTranPokerItem>();
-                    if (pRt != null) {
-                        __pokerTran.PokaiAppRID = pRt.PokaiAppRID;
-                        __pokerTran.CompetitionRID = pRt.CompetitionRID;
-                        __pokerTran.CageCodeIn = pRt.CageCodeIn;
-                        __pokerTran.TableRID = pRt.TableRID;
-                        __pokerTran.CurrCode = pRt.CurrCode;
-                        __pokerTran.PokerDate = pRt.PokerDate;
-                        __pokerTran.StartDT = pRt.StartDT;
-                        __pokerTran.EndDT = pRt.EndDT;
-                        __pokerTran.MinCapital = pRt.MinCapital;
-                        __pokerTran.EntryFee = pRt.EntryFee;
-                        __pokerTran.SmallBlind = pRt.SmallBlind;
-                        __pokerTran.BigBlind = pRt.BigBlind;
-                        __pokerTran.MinPlayer = pRt.MinPlayer;
-                        __pokerTran.MaxPlayer = pRt.MaxPlayer;
-                        __pokerTran.RecStage = Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", "RecStage2", pRt.RecStage, pRt.RecStage2, "PokerTran"));
-                        __pokerTran.GameType = Convert.ToString(__mapping.ReturnToSunerpOption("GameType", pRt.GameType, "PokerTran"));
-                        __pokerTran.PrivacyJoin = Convert.ToString(__mapping.ReturnToSunerpOption("PrivacyJoin", pRt.PrivacyJoin, "PokerTran"));
-                        __pokerTran.PrivacyView = Convert.ToString(__mapping.ReturnToSunerpOption("PrivacyView", pRt.PrivacyView, "PokerTran"));
-                        __pokerTran.CrtTimestamp = pRt.CrtTimestamp;
-                        __pokerTran.UpdDT = pRt.UpdDT;
+            if (string.IsNullOrEmpty(pRt.PokaiAppRID)) {
+                _rp.code = "100";
+                _rp.msg = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+                        XElement pXMLPoker = null;
+                        SetProcessPokerTranPokerItem __pokerTran = new SetProcessPokerTranPokerItem();
+                        List<SetProcessPokerTranPokerItem> __pokerTranList = new List<SetProcessPokerTranPokerItem>();
+                        if (pRt != null) {
+                            __pokerTran.PokaiAppRID = pRt.PokaiAppRID;
+                            __pokerTran.CompetitionRID = pRt.CompetitionRID;
+                            __pokerTran.CageCodeIn = pRt.CageCodeIn;
+                            __pokerTran.TableRID = pRt.TableRID;
+                            __pokerTran.CurrCode = pRt.CurrCode;
+                            __pokerTran.PokerDate = pRt.PokerDate;
+                            __pokerTran.StartDT = pRt.StartDT;
+                            __pokerTran.EndDT = pRt.EndDT;
+                            __pokerTran.MinCapital = pRt.MinCapital;
+                            __pokerTran.EntryFee = pRt.EntryFee;
+                            __pokerTran.SmallBlind = pRt.SmallBlind;
+                            __pokerTran.BigBlind = pRt.BigBlind;
+                            __pokerTran.MinPlayer = pRt.MinPlayer;
+                            __pokerTran.MaxPlayer = pRt.MaxPlayer;
+                            __pokerTran.RecStage = Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", "RecStage2", pRt.RecStage, pRt.RecStage2, "PokerTran"));
+                            __pokerTran.GameType = Convert.ToString(__mapping.ReturnToSunerpOption("GameType", pRt.GameType, "PokerTran"));
+                            __pokerTran.PrivacyJoin = Convert.ToString(__mapping.ReturnToSunerpOption("PrivacyJoin", pRt.PrivacyJoin, "PokerTran"));
+                            __pokerTran.PrivacyView = Convert.ToString(__mapping.ReturnToSunerpOption("PrivacyView", pRt.PrivacyView, "PokerTran"));
+                            __pokerTran.CrtTimestamp = pRt.CrtTimestamp;
+                            __pokerTran.UpdDT = pRt.UpdDT;
 
-                        __pokerTranList.Add(__pokerTran);
-                        string _pXMLPokerStr = Transform.ToXML<SetProcessPokerTranPokerItem>(__pokerTranList).InnerXml;
-                        pXMLPoker = XElement.Parse(_pXMLPokerStr);
+                            __pokerTranList.Add(__pokerTran);
+                            string _pXMLPokerStr = Transform.ToXML<SetProcessPokerTranPokerItem>(__pokerTranList).InnerXml;
+                            pXMLPoker = XElement.Parse(_pXMLPokerStr);
+                        }
+                        List<SetProcessPokerTranResult> _lst = new List<SetProcessPokerTranResult>();
+                        _lst = _dc.SetProcessPokerTran(pXMLPoker, null, 0, 0, null, ref _errCode, ref _errMsg).ToList();
+                        _rp.code = _errCode.ToString();
+                        _rp.msg = _errMsg;
                     }
-                    List<SetProcessPokerTranResult> _lst = new List<SetProcessPokerTranResult>();
-                    _lst = _dc.SetProcessPokerTran(pXMLPoker, null, 0, 0, null, ref _errCode, ref _errMsg).ToList();
-                    _rp.code = _errCode.ToString();
-                    _rp.msg = _errMsg;
+                } catch (Exception _ex) {
+                    _rp.code = "999";
+                    _rp.msg = _ex.Message;
                 }
-            } catch (Exception _ex) {
-                _rp.code = "999";
-                _rp.msg = _ex.Message;
             }
 
             Logging("set_poker_tran", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
+        //2.0 gen_insurance_ratio
         public GenInsuranceRationRp GenInsuranceRatio(GenInsuranceRationRt pRt) {
             GenInsuranceRationRp _rp = new GenInsuranceRationRp();
             List<InsuranceRatioItem> _insuranceRatioList = new List<InsuranceRatioItem>();
@@ -725,30 +739,35 @@ namespace RollsMary.WebAPI.POKER.Info {
             string _errMsg = string.Empty;
             _rp.code = "0";
             _rp.msg = string.Empty;
-            try {
-                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
-                    _dc.CommandTimeout = 45;
-                    List<GenPokerInsuranceRatioResult> _lst = new List<GenPokerInsuranceRatioResult>();
-                    _lst = _dc.GenPokerInsuranceRatio(0, pRt.PokaiAppRID).ToList();
-                    _rp.code = _errCode.ToString();
-                    _rp.msg = _errMsg;
-                    if (_lst.Any() && _errCode == 0) {
-                        foreach (GenPokerInsuranceRatioResult item in _lst) {
-                            _insuranceRatioList.Add(new InsuranceRatioItem {
-                                AgentCodeIn = item.AgentCodeIn,
-                                AgentCode_Display = item.AgentCode_Display,
-                                Agent_CName = item.AgentCName,
-                                Agent_NickName = item.AgentNickName,
-                                PokerNickName = item.AgentPokerNickName,
-                                Ratio = item.Ratio
-                            });
+            if (string.IsNullOrEmpty(pRt.PokaiAppRID)) {
+                _rp.code = "100";
+                _rp.msg = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+                        List<GenPokerInsuranceRatioResult> _lst = new List<GenPokerInsuranceRatioResult>();
+                        _lst = _dc.GenPokerInsuranceRatio(0, pRt.PokaiAppRID).ToList();
+                        _rp.code = _errCode.ToString();
+                        _rp.msg = _errMsg;
+                        if (_lst.Any() && _errCode == 0) {
+                            foreach (GenPokerInsuranceRatioResult item in _lst) {
+                                _insuranceRatioList.Add(new InsuranceRatioItem {
+                                    AgentCodeIn = item.AgentCodeIn,
+                                    AgentCode_Display = item.AgentCode_Display,
+                                    Agent_CName = item.AgentCName,
+                                    Agent_NickName = item.AgentNickName,
+                                    PokerNickName = item.AgentPokerNickName,
+                                    Ratio = item.Ratio
+                                });
+                            }
+                            _rp.InsuranceRatioList = _insuranceRatioList;
                         }
-                        _rp.InsuranceRatioList = _insuranceRatioList;
                     }
+                } catch (Exception _ex) {
+                    _rp.code = "999";
+                    _rp.msg = _ex.Message;
                 }
-            } catch (Exception _ex) {
-                _rp.code = "999";
-                _rp.msg = _ex.Message;
             }
 
             Logging("gen_insurance_ratio", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
@@ -763,74 +782,84 @@ namespace RollsMary.WebAPI.POKER.Info {
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
-            try {
-                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
-                    _dc.CommandTimeout = 45;
-                    GetUserInfoByActionCodeRt _actionCodeRt = new GetUserInfoByActionCodeRt();
-                    GetUserInfoByActionCodeRp _actionRp = new GetUserInfoByActionCodeRp();
-                    _actionCodeRt.pActionCode = pRt.ActionCode;
-                    _actionRp = GetUserInfoByActionCode(_actionCodeRt);
+            if (pRt.PokaiAppRID == "") {
+                _rp.code = "100";
+                _rp.msg = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+                        GetUserInfoByActionCodeRt _actionCodeRt = new GetUserInfoByActionCodeRt();
+                        GetUserInfoByActionCodeRp _actionRp = new GetUserInfoByActionCodeRp();
+                        _actionCodeRt.pActionCode = pRt.ActionCode;
+                        _actionRp = GetUserInfoByActionCode(_actionCodeRt);
 
-                    if (_actionRp.UserRID != 0) {
-                        pRt.UpdBy = _actionRp.UserRID;
-                        //  XElement pXMLPokerInsTranList = null;
-                        XElement pXMLPokerInsRatioList = null;
-                        string _pXMLPokerInsRatioListStr = "";
-                        if (pRt.PokerInsRatioList != null) {
-                            _pXMLPokerInsRatioListStr = Transform.ToXML<poker_ins_ratio_list>(pRt.PokerInsRatioList).InnerXml;
-                            pXMLPokerInsRatioList = XElement.Parse(_pXMLPokerInsRatioListStr);
-                        }
-                        XElement pXMLPokerAgentList = null;
-                        string _pXMLPokerAgentListStr = "";
-                        if (pRt.AgentList != null) {
-                            foreach (agent_list agentData in pRt.AgentList) {
-                                agentData.RecStage = Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", agentData.RecStage, "PokerTranAgent"));
+                        if (_actionRp.UserRID != 0) {
+                            pRt.UpdBy = _actionRp.UserRID;
+                            //  XElement pXMLPokerInsTranList = null;
+                            XElement pXMLPokerInsRatioList = null;
+                            string _pXMLPokerInsRatioListStr = "";
+                            if (pRt.PokerInsRatioList != null) {
+                                _pXMLPokerInsRatioListStr = Transform.ToXML<poker_ins_ratio_list>(pRt.PokerInsRatioList).InnerXml;
+                                pXMLPokerInsRatioList = XElement.Parse(_pXMLPokerInsRatioListStr);
+                            }
+                            XElement pXMLPokerAgentList = null;
+                            string _pXMLPokerAgentListStr = "";
+                            if (pRt.AgentList != null) {
+                                foreach (agent_list agentData in pRt.AgentList) {
+                                    agentData.RecStage = Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", agentData.RecStage, "PokerTranAgent"));
+                                }
+
+                                _pXMLPokerAgentListStr = Transform.ToXML<agent_list>(pRt.AgentList).InnerXml;
+                                pXMLPokerAgentList = XElement.Parse(_pXMLPokerAgentListStr);
                             }
 
-                            _pXMLPokerAgentListStr = Transform.ToXML<agent_list>(pRt.AgentList).InnerXml;
-                            pXMLPokerAgentList = XElement.Parse(_pXMLPokerAgentListStr);
+
+                            List<SetProcessPokerSettlementResult> _lst = new List<SetProcessPokerSettlementResult>();
+                            _lst = _dc.SetProcessPokerSettlement(0, pRt.PokaiAppRID, pRt.PokerInsTranRID, pRt.BalChipAmt, pXMLPokerAgentList, pXMLPokerInsRatioList, pRt.ActionType, 10, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
+                            _rp.code = _errCode.ToString();
+                            _rp.msg = _errMsg;
                         }
-
-
-                        List<SetProcessPokerSettlementResult> _lst = new List<SetProcessPokerSettlementResult>();
-                        _lst = _dc.SetProcessPokerSettlement(0, pRt.PokaiAppRID, pRt.PokerInsTranRID, pRt.BalChipAmt, pXMLPokerAgentList, pXMLPokerInsRatioList, pRt.ActionType, 10, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
-                        _rp.code = _errCode.ToString();
-                        _rp.msg = _errMsg;
                     }
+                } catch (Exception _ex) {
+                    _rp.code = "999";
+                    _rp.msg = _ex.Message;
                 }
-            } catch (Exception _ex) {
-                _rp.code = "999";
-                _rp.msg = _ex.Message;
             }
 
             Logging("set_poker_tran_settlement", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
+        //2.3 set_poker_ins_ratio
         public ResponseBaseModel SetPokerInsRatio(SetPokerInsRatioRt pRt) {
             ResponseBaseModel _rp = new ResponseBaseModel();
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
-            try {
-                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
-                    _dc.CommandTimeout = 45;
+            if (pRt.PokerInsTranRID == 0) {
+                _rp.code = "100";
+                _rp.msg = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
 
-                    XElement pXMLPokerInsRatioList = null;
-                    string _pXMLPokerInsRatioListStr = Transform.ToXML<poker_ins_ratio_list>(pRt.PokerInsRatioList).InnerXml;
-                    pXMLPokerInsRatioList = XElement.Parse(_pXMLPokerInsRatioListStr);
+                        XElement pXMLPokerInsRatioList = null;
+                        string _pXMLPokerInsRatioListStr = Transform.ToXML<poker_ins_ratio_list>(pRt.PokerInsRatioList).InnerXml;
+                        pXMLPokerInsRatioList = XElement.Parse(_pXMLPokerInsRatioListStr);
 
 
-                    List<SetPokerInsRatioResult> _lst = new List<SetPokerInsRatioResult>();
-                    _lst = _dc.SetPokerInsRatio(pRt.PokerInsTranRID, pXMLPokerInsRatioList, 10, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
-                    _rp.code = _errCode.ToString();
-                    _rp.msg = _errMsg;
+                        List<SetPokerInsRatioResult> _lst = new List<SetPokerInsRatioResult>();
+                        _lst = _dc.SetPokerInsRatio(pRt.PokerInsTranRID, pXMLPokerInsRatioList, 10, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
+                        _rp.code = _errCode.ToString();
+                        _rp.msg = _errMsg;
+                    }
+                } catch (Exception _ex) {
+                    _rp.code = "999";
+                    _rp.msg = _ex.Message;
                 }
-            } catch (Exception _ex) {
-                _rp.code = "999";
-                _rp.msg = _ex.Message;
             }
-
             Logging("set_poker_ins_ratio", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
@@ -879,8 +908,7 @@ namespace RollsMary.WebAPI.POKER.Info {
             string _errMsg = string.Empty;
             _rp.code = "0";
             _rp.msg = string.Empty;
-
-            if (pRt.PokerInsTranRID == null) {
+            if (string.IsNullOrEmpty(pRt.PokaiAppRID)) {
                 _rp.code = "100";
                 _rp.msg = "ERR_REQUIRED_ATTR_MISSING";
             } else {
@@ -888,10 +916,10 @@ namespace RollsMary.WebAPI.POKER.Info {
                     using (POKERDataContext _dc = new POKERDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
                         GetPokerInsuranceTranDtlResult _result = new GetPokerInsuranceTranDtlResult();
-                        _result = _dc.GetPokerInsuranceTranDtl(pRt.PokerInsTranRID, 0, "A").ToList().FirstOrDefault();
+                        _result = _dc.GetPokerInsuranceTranDtl(pRt.PokaiAppRID, 0, pRt.AgentCodeIn, "A").ToList().FirstOrDefault();
                         List<InsuranceRatioItem> _insRatioLst = new List<InsuranceRatioItem>();
                         List<GetPokerInsuranceRatioResult> _lst = new List<GetPokerInsuranceRatioResult>();
-                        _lst = _dc.GetPokerInsuranceRatio("", 0, pRt.PokerInsTranRID, "A").ToList();
+                        _lst = _dc.GetPokerInsuranceRatio(pRt.PokaiAppRID, 0, 0, "A").ToList();
 
                         _rp.code = _errCode.ToString();
                         _rp.msg = _errMsg;
@@ -931,44 +959,52 @@ namespace RollsMary.WebAPI.POKER.Info {
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
-            try {
-                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
-                    _dc.CommandTimeout = 45;
-                    GetPokerInsuranceTran_ByInsTranRIDResult _result = new GetPokerInsuranceTran_ByInsTranRIDResult();
-                    _result = _dc.GetPokerInsuranceTran_ByInsTranRID(pRt.PokaiAppRID, pRt.PokerInsTranRID).ToList().FirstOrDefault();
-                    List<InsuranceRatioItem> _insRatioLst = new List<InsuranceRatioItem>();
-                    //List<GenPokerInsuranceRatioResult> _lst = new List<GenPokerInsuranceRatioResult>();
-                    //_lst = _dc.GenPokerInsuranceRatio(0, pRt.PokaiAppRID).ToList();
-                    List<GetPokerInsuranceRatioResult> _lst = new List<GetPokerInsuranceRatioResult>();
-                    _lst = _dc.GetPokerInsuranceRatio("", 0, pRt.PokerInsTranRID, "A").ToList();
-                    if (_result != null) {
-                        _rp.RowID = _result.RowID;
-                        _rp.SeqNo = _result.SeqNo;
-                        _rp.CapitalChipAmt = _result.CapitalChipAmt;
-                        _rp.SysBalChipAmt = _result.SysBalChipAmt;
-                        _rp.BalChipAmt = _result.BalChipAmt;
-                        _rp.WinLossAmt = _result.WinLossAmt;
-                        _rp.StartDT = _result.StartDT == null ? DateTime.MinValue : _result.StartDT;
-                        _rp.EndDT = _result.EndDT == null ? DateTime.MaxValue : _result.EndDT;
-                        _rp.RecStatus = _result.RecStatus;
-                        _rp.UpdByCName = _result.UpdByCName;
-                        _rp.UpdDT = _result.UpdDT;
-                        foreach (GetPokerInsuranceRatioResult item in _lst) {
-                            _insRatioLst.Add(new InsuranceRatioItem {
-                                AgentCodeIn = item.AgentCodeIn,
-                                AgentCode_Display = item.AgentCode_Display,
-                                Agent_CName = item.Agent_CName,
-                                Agent_NickName = item.Agent_NickName,
-                                PokerNickName = item.PokerNickName,
-                                Ratio = item.Ratio,
-                            });
+            _rp.msg = string.Empty;
+            if (string.IsNullOrEmpty(pRt.PokaiAppRID)) {
+                _rp.code = "100";
+                _rp.msg = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+                        GetPokerInsuranceTran_ByInsTranRIDResult _result = new GetPokerInsuranceTran_ByInsTranRIDResult();
+                        _result = _dc.GetPokerInsuranceTran_ByInsTranRID(pRt.PokaiAppRID, 0).ToList().FirstOrDefault();
+                        List<InsuranceRatioItem> _insRatioLst = new List<InsuranceRatioItem>();
+                        //List<GenPokerInsuranceRatioResult> _lst = new List<GenPokerInsuranceRatioResult>();
+                        //_lst = _dc.GenPokerInsuranceRatio(0, pRt.PokaiAppRID).ToList();
+                        List<GetPokerInsuranceRatioResult> _lst = new List<GetPokerInsuranceRatioResult>();
+                        _lst = _dc.GetPokerInsuranceRatio(pRt.PokaiAppRID, 0, 0, "A").ToList();
+                        _lst = _dc.GetPokerInsuranceRatio(pRt.PokaiAppRID, 0, _result.RowID, "A").ToList();
+
+                        if (_result != null) {
+                            _rp.RowID = _result.RowID;
+                            _rp.SeqNo = _result.SeqNo;
+                            _rp.CapitalChipAmt = _result.CapitalChipAmt;
+                            _rp.SysBalChipAmt = _result.SysBalChipAmt;
+                            _rp.BalChipAmt = _result.BalChipAmt;
+                            _rp.WinLossAmt = _result.WinLossAmt;
+                            _rp.StartDT = _result.StartDT == null ? DateTime.MinValue : _result.StartDT;
+                            _rp.EndDT = _result.EndDT == null ? DateTime.MaxValue : _result.EndDT;
+                            _rp.RecStatus = _result.RecStatus;
+                            _rp.UpdByCName = _result.UpdByCName;
+                            _rp.UpdDT = _result.UpdDT;
+                            foreach (GetPokerInsuranceRatioResult item in _lst) {
+                                _insRatioLst.Add(new InsuranceRatioItem {
+                                    AgentCodeIn = item.AgentCodeIn,
+                                    AgentCode_Display = item.AgentCode_Display,
+                                    Agent_CName = item.Agent_CName,
+                                    Agent_NickName = item.Agent_NickName,
+                                    PokerNickName = item.PokerNickName,
+                                    Ratio = item.Ratio,
+                                });
+                            }
+                            _rp.InsuranceRatioList = _insRatioLst;
                         }
-                        _rp.InsuranceRatioList = _insRatioLst;
                     }
+                } catch (Exception _ex) {
+                    _rp.code = "999";
+                    _rp.msg = _ex.Message;
                 }
-            } catch (Exception _ex) {
-                _rp.code = "999";
-                _rp.msg = _ex.Message;
             }
 
             Logging("get_poker_ins_tran_edit", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
@@ -981,74 +1017,79 @@ namespace RollsMary.WebAPI.POKER.Info {
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
-            try {
-                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
-                    _dc.CommandTimeout = 45;
-                    GetPokerInsuranceTran_ByInsTranRIDResult _result = new GetPokerInsuranceTran_ByInsTranRIDResult();
-                    _result = _dc.GetPokerInsuranceTran_ByInsTranRID(pRt.PokaiAppRID, pRt.PokerInsTranRID).ToList().FirstOrDefault();
-                    List<InsuranceRatioItem> _insRatioLst = new List<InsuranceRatioItem>();
-                    List<GetPokerInsuranceRatioResult> _lst = new List<GetPokerInsuranceRatioResult>();
-                    _lst = _dc.GetPokerInsuranceRatio("", 0, pRt.PokerInsTranRID, "A").ToList();
-                    List<PokerTranAgentItem> _pokerTranAgentList = new List<PokerTranAgentItem>();
-                    List<GetPokerTranAgentLstResult> _resultLst = _dc.GetPokerTranAgentLst(0, pRt.PokaiAppRID, 0).Where(s => s.RecStage == "ACTIVE").ToList();
-                    if (_result != null) {
-                        _rp.RowID = _result.RowID;
-                        _rp.SeqNo = _result.SeqNo;
-                        _rp.CapitalChipAmt = _result.CapitalChipAmt;
-                        _rp.SysBalChipAmt = _result.SysBalChipAmt;
-                        _rp.BalChipAmt = _result.BalChipAmt;
-                        _rp.WinLossAmt = _result.WinLossAmt;
-                        _rp.StartDT = _result.StartDT == null ? DateTime.MinValue : _result.StartDT;
-                        _rp.EndDT = _result.EndDT == null ? DateTime.MaxValue : _result.EndDT;
-                        _rp.RecStatus = _result.RecStatus;
-                        _rp.UpdByCName = _result.UpdByCName;
-                        _rp.UpdDT = _result.UpdDT;
-                        foreach (GetPokerInsuranceRatioResult item in _lst) {
-                            _insRatioLst.Add(new InsuranceRatioItem {
-                                AgentCodeIn = item.AgentCodeIn,
-                                AgentCode_Display = item.AgentCode_Display,
-                                Agent_CName = item.Agent_CName,
-                                Agent_NickName = item.Agent_NickName,
-                                PokerNickName = item.PokerNickName,
-                                Ratio = item.Ratio,
-                            });
-                        }
-                        _rp.InsuranceRatioList = _insRatioLst;
-
-                        if (_resultLst.Count() > 0) {
-                            foreach (GetPokerTranAgentLstResult item in _resultLst) {
-                                _pokerTranAgentList.Add(new PokerTranAgentItem {
-                                    PokerTranAgentRID = item.PokerTranAgentRID,
-                                    PokaiAppPlayerRID = item.PokaiAppPlayerRID,
-                                    PokaiAppRID = item.PokaiAppRID,
+            if (pRt.PokaiAppRID == "" || pRt.PokerInsTranRID == 0) {
+                _rp.code = "100";
+                _rp.msg = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+                        GetPokerInsuranceTran_ByInsTranRIDResult _result = new GetPokerInsuranceTran_ByInsTranRIDResult();
+                        _result = _dc.GetPokerInsuranceTran_ByInsTranRID(pRt.PokaiAppRID, pRt.PokerInsTranRID).ToList().FirstOrDefault();
+                        List<InsuranceRatioItem> _insRatioLst = new List<InsuranceRatioItem>();
+                        List<GetPokerInsuranceRatioResult> _lst = new List<GetPokerInsuranceRatioResult>();
+                        _lst = _dc.GetPokerInsuranceRatio("", 0, pRt.PokerInsTranRID, "A").ToList();
+                        List<PokerTranAgentItem> _pokerTranAgentList = new List<PokerTranAgentItem>();
+                        List<GetPokerTranAgentLstResult> _resultLst = _dc.GetPokerTranAgentLst(0, pRt.PokaiAppRID, 0).Where(s => s.RecStage == "ACTIVE").ToList();
+                        if (_result != null) {
+                            _rp.RowID = _result.RowID;
+                            _rp.SeqNo = _result.SeqNo;
+                            _rp.CapitalChipAmt = _result.CapitalChipAmt;
+                            _rp.SysBalChipAmt = _result.SysBalChipAmt;
+                            _rp.BalChipAmt = _result.BalChipAmt;
+                            _rp.WinLossAmt = _result.WinLossAmt;
+                            _rp.StartDT = _result.StartDT == null ? DateTime.MinValue : _result.StartDT;
+                            _rp.EndDT = _result.EndDT == null ? DateTime.MaxValue : _result.EndDT;
+                            _rp.RecStatus = _result.RecStatus;
+                            _rp.UpdByCName = _result.UpdByCName;
+                            _rp.UpdDT = _result.UpdDT;
+                            foreach (GetPokerInsuranceRatioResult item in _lst) {
+                                _insRatioLst.Add(new InsuranceRatioItem {
                                     AgentCodeIn = item.AgentCodeIn,
-                                    AgentCodeDisplay = item.AgentCode_Display,
-                                    AgentCName = item.Agent_CName,
+                                    AgentCode_Display = item.AgentCode_Display,
+                                    Agent_CName = item.Agent_CName,
+                                    Agent_NickName = item.Agent_NickName,
                                     PokerNickName = item.PokerNickName,
-                                    CapitalAmt = item.CapitalAmt,
-                                    ChipAmt = item.ChipAmt,
-                                    PendingAmt = item.PendingAmount ?? 0,
-                                    TableChipAmt = item.TableChipAmt,
-                                    WinLossAmt = item.WinLossAmt,
-                                    StartDT = item.StartDT ?? DateTime.MinValue,
-                                    EndDT = item.EndDT ?? DateTime.MaxValue,
-                                    RecStage = Convert.ToString(__mapping.ReturnToPokerOption("RecStage", item.RecStage, "PokerTranAgent")),
-                                    UpdByCName = item.UpdByCName,
-                                    UpdDT = item.UpdDT,
-                                    CompCommRate = item.CompCommRate,
-                                    AgentCommRate = item.AgentCommRate,
-                                    IsOwner = Convert.ToChar(__mapping.ReturnToPokerOption("IsOwner", item.IsOwner.ToString(), "PokerTranAgent")),
-                                    CrtTimestamp = item.CrtTimestamp,
-                                    CrtByCName = item.CrtByCName
+                                    Ratio = item.Ratio,
                                 });
                             }
+                            _rp.InsuranceRatioList = _insRatioLst;
+
+                            if (_resultLst.Count() > 0) {
+                                foreach (GetPokerTranAgentLstResult item in _resultLst) {
+                                    _pokerTranAgentList.Add(new PokerTranAgentItem {
+                                        PokerTranAgentRID = item.PokerTranAgentRID,
+                                        PokaiAppPlayerRID = item.PokaiAppPlayerRID,
+                                        PokaiAppRID = item.PokaiAppRID,
+                                        AgentCodeIn = item.AgentCodeIn,
+                                        AgentCodeDisplay = item.AgentCode_Display,
+                                        AgentCName = item.Agent_CName,
+                                        PokerNickName = item.PokerNickName,
+                                        CapitalAmt = item.CapitalAmt,
+                                        ChipAmt = item.ChipAmt,
+                                        PendingAmt = item.PendingAmount ?? 0,
+                                        TableChipAmt = item.TableChipAmt,
+                                        WinLossAmt = item.WinLossAmt,
+                                        StartDT = item.StartDT ?? DateTime.MinValue,
+                                        EndDT = item.EndDT ?? DateTime.MaxValue,
+                                        RecStage = Convert.ToString(__mapping.ReturnToPokerOption("RecStage", item.RecStage, "PokerTranAgent")),
+                                        UpdByCName = item.UpdByCName,
+                                        UpdDT = item.UpdDT,
+                                        CompCommRate = item.CompCommRate,
+                                        AgentCommRate = item.AgentCommRate,
+                                        IsOwner = Convert.ToChar(__mapping.ReturnToPokerOption("IsOwner", item.IsOwner.ToString(), "PokerTranAgent")),
+                                        CrtTimestamp = item.CrtTimestamp,
+                                        CrtByCName = item.CrtByCName
+                                    });
+                                }
+                            }
+                            _rp.PokerTranAgentLst = _pokerTranAgentList;
                         }
-                        _rp.PokerTranAgentLst = _pokerTranAgentList;
                     }
+                } catch (Exception _ex) {
+                    _rp.code = "999";
+                    _rp.msg = _ex.Message;
                 }
-            } catch (Exception _ex) {
-                _rp.code = "999";
-                _rp.msg = _ex.Message;
             }
 
             Logging("get_poker_end", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
@@ -1067,7 +1108,7 @@ namespace RollsMary.WebAPI.POKER.Info {
             try {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
-                    SetPokerInsuranceTranDtlResult _result = new SetPokerInsuranceTranDtlResult();
+                    SetProcessPokerInsuranceTranDtlResult _result = new SetProcessPokerInsuranceTranDtlResult();
                     GetUserInfoByActionCodeRt _actionCodeRt = new GetUserInfoByActionCodeRt();
                     GetUserInfoByActionCodeRp _actionRp = new GetUserInfoByActionCodeRp();
                     _actionCodeRt.pActionCode = pRt.ActionCode;
@@ -1080,19 +1121,19 @@ namespace RollsMary.WebAPI.POKER.Info {
                         _setData.UpdBy = _actionRp.UserRID;
                         _setData.CardDetail = "";
 
-                        _setData.RowID = pRt.PokerInsTranDtlRID ?? 0;
-                        if (pRt.PokerInsTranDtlRID != 0 && pRt.PokerInsTranDtlRID != null) {
+                        _setData.PokaiAppRID = pRt.PokaiAppRID;
+                        if (pRt.RecordState == "U") {
                             _setData.RecordState = "U";
                         } else {
                             _setData.RecordState = "I";
                             _setData.CrtBy = _actionRp.UserRID;
                             _setData.RecStatus = 'A';
-                            _setData.RecStage = "PENDING";
+                            _setData.RecStage = "INSURANCE";
                         }
 
                         if (pRt.IsCompensate == "Y") {
                             _setData.RecStage = "COMPENSATE";
-                            _setData.Amount = _setData.InsuranceAmt * _setData.InsuranceRate * -1;
+                            _setData.Amount = _setData.InsuranceAmt * (_setData.InsuranceRate - 1) * -1;
                             _setData.RecStatus = 'T';
                         } else if (pRt.IsCompensate == "N") {
                             _setData.Amount = _setData.InsuranceAmt;
@@ -1105,7 +1146,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                         string _pXMLPokerInsuranceTranDtlStr = Transform.ToXML<GetPokerInsuranceTranDtlResult>(_setDataLst).InnerXml;
                         pXMLPokerInsuranceTranDtlList = XElement.Parse(_pXMLPokerInsuranceTranDtlStr);
 
-                        _result = _dc.SetPokerInsuranceTranDtl(pXMLPokerInsuranceTranDtlList, 10, 0, "", ref _errCode, ref _errMsg).ToList().FirstOrDefault();
+                        _result = _dc.SetProcessPokerInsuranceTranDtl(0, pRt.PokaiAppRID, pXMLPokerInsuranceTranDtlList, 10, 0, "", ref _errCode, ref _errMsg).ToList().FirstOrDefault();
                         _rp.code = _errCode.ToString();
                         _rp.msg = _errMsg;
                     } else {
@@ -1138,7 +1179,12 @@ namespace RollsMary.WebAPI.POKER.Info {
                     GetUserInfoByActionCodeRt _actionCodeRt = new GetUserInfoByActionCodeRt();
                     GetUserInfoByActionCodeRp _actionRp = new GetUserInfoByActionCodeRp();
                     _actionCodeRt.pActionCode = pRt.ActionCode;
-                    _actionRp = GetUserInfoByActionCode(_actionCodeRt);
+
+                    if (pRt.UpdBy != null && pRt.UpdBy != 0) {
+                        _actionRp.UserRID = pRt.UpdBy.GetValueOrDefault();
+                    } else {
+                        _actionRp = GetUserInfoByActionCode(_actionCodeRt);
+                    }
 
                     List<SetPokerAddCapitalRequestRt> _setDataLst = new List<SetPokerAddCapitalRequestRt>();
                     pRt.AgentCommRate = 0;
@@ -1272,7 +1318,7 @@ namespace RollsMary.WebAPI.POKER.Info {
         }
 
 
-        //2.9  set_poker_tran_agent
+        //3.0  set_process_poker_tran_agent
         public ResponseBaseModel SetProcessPokerTranAgent(SetProcessPokerTranAgentRt pRt) {
             ResponseBaseModel _rp = new ResponseBaseModel();
             DateTime _now = DateTime.UtcNow;
@@ -1281,6 +1327,9 @@ namespace RollsMary.WebAPI.POKER.Info {
             if (pRt.TableRID == 0) {
                 _rp.code = "100";
                 _rp.msg = "ERR_REQUIRED_ATTR_MISSING";
+            } else if (pRt.RecStage == "X" && pRt.EndDT == null) {
+                _rp.code = "100";
+                _rp.msg = "out_time is required.";
             } else {
                 try {
                     using (POKERDataContext _dc = new POKERDataContext(__cs)) {
@@ -1307,12 +1356,9 @@ namespace RollsMary.WebAPI.POKER.Info {
                             __PokerTranAgent.SMSRemark = pRt.SMSRemark;
                             __PokerTranAgent.StartDT = pRt.StartDT;
                             __PokerTranAgent.EndDT = pRt.EndDT;
-                            __PokerTranAgent.RecStage = Convert.ToString(__mapping.ReturnToPokerOption("RecStage", pRt.RecStage, "PokerTranAgent"));
-                            __PokerTranAgent.CapitalAmt = pRt.CapitalAmt;
+                            __PokerTranAgent.RecStage = Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", pRt.RecStage, "PokerTranAgent"));
                             __PokerTranAgent.ChipAmt = pRt.ChipAmt;
                             __PokerTranAgent.TableChipAmt = pRt.TableChipAmt;
-                            __PokerTranAgent.WinLossAmt = pRt.WinLossAmt;
-                            __PokerTranAgent.IsOwner = pRt.IsOwner;
                             __PokerTranAgent.UpdBy = pRt.UpdBy;
                             __PokerTranAgent.UpdDT = pRt.UpdDT;
                             __PokerTranAgentList.Add(__PokerTranAgent);
@@ -1320,12 +1366,12 @@ namespace RollsMary.WebAPI.POKER.Info {
                             __pXMLPokerTranAgent = XElement.Parse(__pXMLPokerTranAgentStr);
                         }
                         if (pRt.ChipAmtLst != null) {
-                            __pXMLChipAmtStr = Transform.ToXML<AmtItem>(pRt.ChipAmtLst).InnerXml;
+                            __pXMLChipAmtStr = Transform.ToXML<AmtItemV2>(pRt.ChipAmtLst).InnerXml;
                             __pXMLChipAmt = XElement.Parse(__pXMLChipAmtStr);
                         }
 
                         if (pRt.TableChipAmtLst != null) {
-                            __pXMLTableChipAmtStr = Transform.ToXML<AmtItem>(pRt.TableChipAmtLst).InnerXml;
+                            __pXMLTableChipAmtStr = Transform.ToXML<AmtItemV2>(pRt.TableChipAmtLst).InnerXml;
                             __pXMLTableChipAmt = XElement.Parse(__pXMLTableChipAmtStr);
                         }
 

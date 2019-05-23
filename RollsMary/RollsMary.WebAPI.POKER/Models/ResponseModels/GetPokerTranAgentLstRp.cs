@@ -13,6 +13,18 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "poker_tran_agent_rid")]
         public long? PokerTranAgentRID { get; set; }
 
+        [JsonProperty(PropertyName = "room_cname")]
+        public string RoomCName { get; set; }
+
+        [JsonProperty(PropertyName = "room_ename")]
+        public string RoomEName { get; set; }
+
+        [JsonProperty(PropertyName = "table_cname")]
+        public string TableCName { get; set; }
+
+        [JsonProperty(PropertyName = "table_ename")]
+        public string TableEName { get; set; }
+
         [JsonProperty(PropertyName = "table_rid")]
         public long? TableRID { get; set; }
 
@@ -112,11 +124,14 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
 
     public class AmtItem {
 
+        [JsonProperty(PropertyName = "poker_tran_capital_rid")]
+        public long PokerTranCapitalRID { get; set; }
+
         [JsonProperty(PropertyName = "seq_no")]
         public int? SeqNo { get; set; }
 
         [JsonProperty(PropertyName = "created_at")]
-        public DateTime? CrtDate { get; set; }
+        public string CrtDate { get; set; }
 
         [JsonProperty(PropertyName = "amount")]
         public Decimal? Amount { get; set; }

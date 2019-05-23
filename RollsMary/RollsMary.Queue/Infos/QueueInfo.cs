@@ -5118,7 +5118,7 @@ namespace RollsMary.Queue.Infos {
             List<GetSMSBirthdayReminderResult> _rtn = new List<GetSMSBirthdayReminderResult>();
 
             try {
-                using (RollsMaryDataContext _dc = new RollsMaryDataContext(SUNERPConnectionString)) {
+                using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
                     _rtn = _dc.GetSMSBirthdayReminder(pDateTime, pDaysBeforeBD).ToList();
                 }
             } catch (Exception _ex) {
@@ -6198,6 +6198,19 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
             return pMsg;
+        }
+
+        public GetFundInBPlayInfoResult GetFundInBPlayInfo(long? pReferRID) {
+            GetFundInBPlayInfoResult _rtn = null;
+            try {
+                using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                    _rtn = _dc.GetFundInBPlayInfo(pReferRID).FirstOrDefault();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetFundInBPlayInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
         }
 
     }

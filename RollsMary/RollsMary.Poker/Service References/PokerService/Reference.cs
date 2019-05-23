@@ -2190,6 +2190,9 @@ namespace RollsMary.Poker.PokerService {
     public partial class SetPokerTranCentreApprovalRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal pCapitalCashAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal pFundAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2197,6 +2200,19 @@ namespace RollsMary.Poker.PokerService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal pCapitalCashAmt {
+            get {
+                return this.pCapitalCashAmtField;
+            }
+            set {
+                this.pCapitalCashAmtField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal pFundAmt {
@@ -2225,6 +2241,16 @@ namespace RollsMary.Poker.PokerService {
             }
             set {
                 this.pStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                this.pUpdByField = value;
             }
         }
     }
@@ -6043,6 +6069,9 @@ namespace RollsMary.Poker.PokerService {
         private string RefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> ReqCashAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> ReqChipBAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6323,6 +6352,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((object.ReferenceEquals(this.RefNoField, value) != true)) {
                     this.RefNoField = value;
                     this.RaisePropertyChanged("RefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> ReqCashAmt {
+            get {
+                return this.ReqCashAmtField;
+            }
+            set {
+                if ((this.ReqCashAmtField.Equals(value) != true)) {
+                    this.ReqCashAmtField = value;
+                    this.RaisePropertyChanged("ReqCashAmt");
                 }
             }
         }
@@ -6492,6 +6534,9 @@ namespace RollsMary.Poker.PokerService {
         private string RefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> ReqCashAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> ReqChipBAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6772,6 +6817,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((object.ReferenceEquals(this.RefNoField, value) != true)) {
                     this.RefNoField = value;
                     this.RaisePropertyChanged("RefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> ReqCashAmt {
+            get {
+                return this.ReqCashAmtField;
+            }
+            set {
+                if ((this.ReqCashAmtField.Equals(value) != true)) {
+                    this.ReqCashAmtField = value;
+                    this.RaisePropertyChanged("ReqCashAmt");
                 }
             }
         }

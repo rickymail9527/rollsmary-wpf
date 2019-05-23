@@ -33,7 +33,9 @@ namespace RollsMary.TeleBet.ViewModel {
         #region getters and setters
         private GetTelebetTranFundInRequestByRowIDResult __TelebetTranFundInRequestByRowID;
         public GetTelebetTranFundInRequestByRowIDResult TelebetTranFundInRequestByRowID {
-            get { return __TelebetTranFundInRequestByRowID; }
+            get {
+                return __TelebetTranFundInRequestByRowID;
+            }
             set {
                 Set(() => TelebetTranFundInRequestByRowID, ref __TelebetTranFundInRequestByRowID, value);
                 if (TelebetTranFundInRequestByRowID != null) {
@@ -54,7 +56,7 @@ namespace RollsMary.TeleBet.ViewModel {
 
         public List<Option> CapitalTypeLst {
             get {
-                return Share.Global.OptionLst.TelbAgentWalletCapitalTypeLst.Options;
+                return Share.Global.OptionLst.TelbAgentWalletCapitalTypeLst.OptionsTelbAPlay;
             }
         }
 
@@ -73,7 +75,12 @@ namespace RollsMary.TeleBet.ViewModel {
             get {
                 return _CapitalType;
             }
-            set { Set(() => CapitalType, ref _CapitalType, value); }
+            set {
+                Set(() => CapitalType, ref _CapitalType, value);
+                //2019-05-10  如果是"CHIPB_MARKER",則顯示卡錢、出M
+                RaisePropertyChanged("IsShowAmountChipB_Marker");
+
+            }
         }
 
         private bool _IsShowCapitalType;
@@ -99,6 +106,27 @@ namespace RollsMary.TeleBet.ViewModel {
             }
             set { Set(() => IsEnabledOperateRefNo, ref _IsEnabledOperateRefNo, value); }
         }
+        //2019-05-13  顯示卡錢和出M
+
+        private decimal? _AmountChipB;
+        public decimal? AmountChipB {
+            get {
+                return _AmountChipB;
+            }
+            set { Set(() => AmountChipB, ref _AmountChipB, value); }
+        }
+        private decimal? _AmountMarker;
+        public decimal? AmountMarker {
+            get {
+                return _AmountMarker;
+            }
+            set { Set(() => AmountMarker, ref _AmountMarker, value); }
+        }
+
+        public bool IsShowAmountChipB_Marker {
+            get { return CapitalType == "CHIPB_MARKER"; }
+        }
+
         #endregion
 
         #region public functions
@@ -122,22 +150,30 @@ namespace RollsMary.TeleBet.ViewModel {
                         UcAgentCdVM.wAgentCodeIn = TelebetTranFundInRequestByRowID.AgentCodeIn;
                         CapitalType = TelebetTranFundInRequestByRowID.ActionType;
                         IsCapitalTypeEnabled = string.IsNullOrWhiteSpace(CapitalType);
+                        AmountChipB = TelebetTranFundInRequestByRowID.AmountChipB;
+                        AmountMarker = TelebetTranFundInRequestByRowID.AmountMarker;
                         __orgOperateRefNo = TelebetTranFundInRequestByRowID.OperateRefNo;
                         if (string.IsNullOrEmpty(__orgOperateRefNo)) {
                             IsEnabledOperateRefNo = true;
                         }
+                        //if (CapitalType == "CHIPB_MARKER") {
+
+                        //} else {
+                        //    AmountChipB = 0;
+                        //    AmountMarker = 0;
+                        //}
                     }
 
                     //不做限制,都可以Save
                     //if (((Model.SCMv3TelbApprovalModel)ParamIn).bFlowCd == "SCMv3_APlay") {
                     //    Set_CommandEnable(CommandLst.SaveCommand, string.IsNullOrWhiteSpace(CapitalType));
                     //} else {
-                        ////2019-03-10 R#56560 修改 ：B數單加彩的話，讓Save Button可以按(按Save的作用是爲了跳過去，這個版面不做任何實質的Save)
-                        //if (((Model.SCMv3TelbApprovalModel)ParamIn).RecType == "ADDCAPITAL") {
-                        //    Set_CommandEnable(CommandLst.SaveCommand, true);
-                        //} else {
-                        //    Set_CommandEnable(CommandLst.SaveCommand, string.IsNullOrWhiteSpace(TelebetTranFundInRequestByRowID.BPlayRefNo));
-                        //}
+                    ////2019-03-10 R#56560 修改 ：B數單加彩的話，讓Save Button可以按(按Save的作用是爲了跳過去，這個版面不做任何實質的Save)
+                    //if (((Model.SCMv3TelbApprovalModel)ParamIn).RecType == "ADDCAPITAL") {
+                    //    Set_CommandEnable(CommandLst.SaveCommand, true);
+                    //} else {
+                    //    Set_CommandEnable(CommandLst.SaveCommand, string.IsNullOrWhiteSpace(TelebetTranFundInRequestByRowID.BPlayRefNo));
+                    //}
                     //}
                     ReBinding_Command(CommandLst.SaveCommand);
                 } else {
@@ -151,8 +187,18 @@ namespace RollsMary.TeleBet.ViewModel {
 
         public override bool Before_SaveCommand() {
             if (ParamIn.bFlowCd == "SCMv3_APlay" && string.IsNullOrEmpty(CapitalType)) {
+
                 ShowMessage(DialogType.Warning, Lang.txtChooseAction);
                 return false;
+            }
+
+            if (ParamIn.bFlowCd == "SCMv3_APlay" && CapitalType == "CHIPB_MARKER") {
+                //Check金額是否一致
+                if (TelebetTranFundInRequestByRowID.Amount != ((AmountChipB ?? 0) + (AmountMarker ?? 0))) {
+                    ShowMessage(DialogType.Warning, "卡錢+出M的金額與出碼金額不一致");
+                    return false;
+                }
+
             }
 
             return base.Before_SaveCommand();
@@ -215,31 +261,73 @@ namespace RollsMary.TeleBet.ViewModel {
         private async void SaveData() {
             try {
                 IsBusy = true;
-                if (string.IsNullOrEmpty(__orgOperateRefNo) && !string.IsNullOrEmpty(TelebetTranFundInRequestByRowID.OperateRefNo)) {
-
-                    List<GetTelebetTranPlayTypeInfoListResult> _setListResult = new List<GetTelebetTranPlayTypeInfoListResult>();
-
-                    _setListResult.Add(new GetTelebetTranPlayTypeInfoListResult() {
-                        RowID = 0,
-                        AdmissionID = TelebetTranFundInRequestByRowID.AdmissionID,
-                        PlayType = "OPERATE",
-                        RefNo = TelebetTranFundInRequestByRowID.OperateRefNo,
-                        RecordState = "I",
-                        SysStatus = 'O'
-                    });
-
-                    SetProcessTelebetTranPlayTypeInfoRt _rt = new SetProcessTelebetTranPlayTypeInfoRt() {
-                        pData = _setListResult.ToArray()
-                    };
-                    SetProcessTelebetTranPlayTypeInfoRp _rtn = await __repository.SetProcessTelebetTranPlayTypeInfoAsync(_rt);
-                    if (_rtn.msg == "OK") {
-                        Run_CloseCommand(PopupResultType.Success);
-                    } else {
-                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+                //目前只有SCMv3_APlay才會Save 出碼類型, 卡錢金額, 出M金額
+                //1.1  
+                bool _isSaveExtOK = true;
+                if (ParamIn.bFlowCd == "SCMv3_APlay") {
+                    _isSaveExtOK = false; //Save成功後, 設置爲true,否則不讓過
+                    //  2019-05-13   保存卡钱、出M数据
+                    if (CapitalType == "CHIPB_MARKER") {
+                        //頁面上填
+                    } else if (CapitalType == "CHIPB") {
+                        AmountChipB = TelebetTranFundInRequestByRowID.Amount;
+                        AmountMarker = 0;
+                    } else if (CapitalType == "MARKER") {
+                        AmountChipB = 0;
+                        AmountMarker = TelebetTranFundInRequestByRowID.Amount;
                     }
-                } else {
-                    Run_CloseCommand(PopupResultType.Success);
+                    SetTelebetTranDtlExtRt _rtExt = new SetTelebetTranDtlExtRt() {
+
+                        pTelebetTranDtlRID = TelebetTranFundInRequestByRowID.RowID,
+                        pCapitalType = CapitalType,
+                        pAmountChipB = AmountChipB ?? 0,
+                        pAmountMarker = AmountMarker ?? 0,
+                        pUpdBy = TelebetTranFundInRequestByRowID.RefRID
+
+                    };
+                    SetTelebetTranDtlExtRp _rtnExt = await __repository.SetTelebetTranDtlExtAsync(_rtExt);
+
+                    if (_rtnExt.msg == "OK") {
+                        //1.2  Save TelebetTranDtlExt
+                        _isSaveExtOK = true;
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtnExt.msg);
+                    }
+
                 }
+
+                if (_isSaveExtOK) { //通過上面的一步, 才會Close, 進入step(Run_CloseCommand)
+                    if (string.IsNullOrEmpty(__orgOperateRefNo) && !string.IsNullOrEmpty(TelebetTranFundInRequestByRowID.OperateRefNo)) {
+
+                        List<GetTelebetTranPlayTypeInfoListResult> _setListResult = new List<GetTelebetTranPlayTypeInfoListResult> {
+                            new GetTelebetTranPlayTypeInfoListResult() {
+                                RowID = 0,
+                                AdmissionID = TelebetTranFundInRequestByRowID.AdmissionID,
+                                PlayType = "OPERATE",
+                                RefNo = TelebetTranFundInRequestByRowID.OperateRefNo,
+                                RecordState = "I",
+                                SysStatus = 'O'
+                            }
+                        };
+
+                        SetProcessTelebetTranPlayTypeInfoRt _rt = new SetProcessTelebetTranPlayTypeInfoRt() {
+                            pData = _setListResult.ToArray()
+                        };
+                        SetProcessTelebetTranPlayTypeInfoRp _rtn = await __repository.SetProcessTelebetTranPlayTypeInfoAsync(_rt);
+
+                        if (_rtn.msg == "OK") {
+                            //2.1 Save  OperateRefNo後, 直接進入下一個Step
+                            Run_CloseCommand(PopupResultType.Success);
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+                        }
+                    } else {
+                        //2.2  OperateRefNo不需要Save時, 直接進入下一個Step
+                        Run_CloseCommand(PopupResultType.Success);
+                    }
+                }
+
+
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _ex.InnerException);
             } finally {
@@ -250,6 +338,18 @@ namespace RollsMary.TeleBet.ViewModel {
 
         private void CallFlow(bool pIsClosed = false) {
             if (IsFlow) {
+                /*
+                2019-05-10  SCM V3 (OP#28265, [SCM] 電投出碼可以1次出碼, 兩種本金類型)
+                FlowSet加了SeqNo 4~6特別處理, 不影響原來的, 所以如果是兩種類型, 直接跳到SeqNo = 4
+                兩種類型的FlowSet
+                Step 1(wSeq=4).. 綜合理財轉賬 wFinancialServiceType = 'TRANSFER', 
+                Step 2(wSeq=5)..出M,   
+                Step 3(wSeq=6). 綜合理財存錢 wFinancialServiceType = 'DEPOSIT'
+                */
+                int? _nextSeqNo = null;
+                if (CapitalType == "CHIPB_MARKER") {
+                    _nextSeqNo = 4;
+                }
                 Set_FlowPage(new FlowModel() {
                     bFunctionCd = FunctionCd,
                     bFlowCd = FlowCd,
@@ -258,7 +358,7 @@ namespace RollsMary.TeleBet.ViewModel {
                     pTelebetTranDtlRowID = RowID,
                     bType = CapitalType,
                     pRecType = (ParamIn is Model.SCMv3TelbApprovalModel) ? ((Model.SCMv3TelbApprovalModel)ParamIn).RecType : ""
-                }, false);
+                }, false, _nextSeqNo);
             }
         }
 

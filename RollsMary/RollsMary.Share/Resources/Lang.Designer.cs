@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -12535,6 +12535,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 存卡金額與凍結存款單金額不相等.
+        /// </summary>
+        public static string msgCHIPBDefHOLD {
+            get {
+                return ResourceManager.GetString("msgCHIPBDefHOLD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 城市輸入不正確，請重新填寫.
         /// </summary>
         public static string msgCityError {
@@ -13305,6 +13314,15 @@ namespace RollsMary.Share.Resources {
         public static string msgInfoSuccess {
             get {
                 return ResourceManager.GetString("msgInfoSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 輸入貨幣或金額與出碼要求不相符.
+        /// </summary>
+        public static string msgInputCurrCodeAmtError {
+            get {
+                return ResourceManager.GetString("msgInputCurrCodeAmtError", resourceCulture);
             }
         }
         
@@ -19816,6 +19834,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 卡錢(萬).
+        /// </summary>
+        public static string txtAmountChipB {
+            get {
+                return ResourceManager.GetString("txtAmountChipB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 出M(萬).
+        /// </summary>
+        public static string txtAmountMarker {
+            get {
+                return ResourceManager.GetString("txtAmountMarker", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 過期數(萬).
         /// </summary>
         public static string txtAmountOverdue10k {
@@ -23613,6 +23649,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCashAccount {
             get {
                 return ResourceManager.GetString("txtCashAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 現金出碼(萬).
+        /// </summary>
+        public static string txtCashAmtFoundIn {
+            get {
+                return ResourceManager.GetString("txtCashAmtFoundIn", resourceCulture);
             }
         }
         
@@ -32509,6 +32554,15 @@ namespace RollsMary.Share.Resources {
         public static string txtForPreview {
             get {
                 return ResourceManager.GetString("txtForPreview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 退碼（萬）.
+        /// </summary>
+        public static string txtFoundOutAmt {
+            get {
+                return ResourceManager.GetString("txtFoundOutAmt", resourceCulture);
             }
         }
         
@@ -50312,6 +50366,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 要求現金(萬).
+        /// </summary>
+        public static string txtReqCashAmt {
+            get {
+                return ResourceManager.GetString("txtReqCashAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 要求卡錢(萬).
         /// </summary>
         public static string txtReqChipBAmt {
@@ -62354,6 +62417,24 @@ namespace RollsMary.Share.Resources {
         public static string txtWithDrawAmt_10K_Win {
             get {
                 return ResourceManager.GetString("txtWithDrawAmt_10K_Win", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 綜合理財 存卡.
+        /// </summary>
+        public static string txtWithdrawChipBookCHIPB {
+            get {
+                return ResourceManager.GetString("txtWithdrawChipBookCHIPB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 綜合理財 凍結存款單.
+        /// </summary>
+        public static string txtWithdrawChipBookHOLD {
+            get {
+                return ResourceManager.GetString("txtWithdrawChipBookHOLD", resourceCulture);
             }
         }
         
@@ -75327,6 +75408,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 系統支援工具.
+        /// </summary>
+        public static string typeSYSSUPPORTTOOLS_Core {
+            get {
+                return ResourceManager.GetString("typeSYSSUPPORTTOOLS_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 系統管理.
         /// </summary>
         public static string typeSYSTABLELST_Core {
@@ -86458,6 +86548,15 @@ namespace RollsMary.Share.Resources {
         public static string wNotifier {
             get {
                 return ResourceManager.GetString("wNotifier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未回M大數(萬).
+        /// </summary>
+        public static string wNotReturnMAmt {
+            get {
+                return ResourceManager.GetString("wNotReturnMAmt", resourceCulture);
             }
         }
         

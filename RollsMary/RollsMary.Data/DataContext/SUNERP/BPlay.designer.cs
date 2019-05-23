@@ -1400,6 +1400,10 @@ namespace RollsMary.Data.DataContext.SUNERP.BPlaytContext
 		
 		private string _RefNo;
 		
+		private System.Nullable<decimal> _BPlayRatio;
+		
+		private decimal _Ratio;
+		
 		public GetTelebetTranPlayTypeInfoByTelebetTranDtlRIDResult()
 		{
 		}
@@ -1464,6 +1468,38 @@ namespace RollsMary.Data.DataContext.SUNERP.BPlaytContext
 				if ((this._RefNo != value))
 				{
 					this._RefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BPlayRatio", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> BPlayRatio
+		{
+			get
+			{
+				return this._BPlayRatio;
+			}
+			set
+			{
+				if ((this._BPlayRatio != value))
+				{
+					this._BPlayRatio = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Ratio", DbType="Decimal(18,4) NOT NULL")]
+		public decimal Ratio
+		{
+			get
+			{
+				return this._Ratio;
+			}
+			set
+			{
+				if ((this._Ratio != value))
+				{
+					this._Ratio = value;
 				}
 			}
 		}

@@ -9,7 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Web.Http;
 
-namespace RollsMary.WebAPITG.Controllers.V1 {
+namespace RollsMary.WebAPI.TG.Controllers.V1 {
 
     public class ApiTGController : ApiController {
         WebApiInfo _webApiInfo = new WebApiInfo();

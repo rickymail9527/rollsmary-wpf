@@ -33,5 +33,15 @@ namespace RollsMary.WebAPI.POKER.Properties {
                 return ((string)(this["SUNERPConnectionString"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=192.168.1.22;Initial Catalog=SUNERP;User ID=RollsmaryUser")]
+        public string SUNERPConnectionString1 {
+            get {
+                return ((string)(this["SUNERPConnectionString1"]));
+            }
+        }
     }
 }

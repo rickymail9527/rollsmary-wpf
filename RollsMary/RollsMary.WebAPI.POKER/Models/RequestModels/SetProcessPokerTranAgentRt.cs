@@ -38,26 +38,17 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "join_state")]
         public string RecStage { get; set; }
 
-        [JsonProperty(PropertyName = "capital_amt")]
-        public decimal? CapitalAmt { get; set; }
-
         [JsonProperty(PropertyName = "chip_amt")]
         public decimal? ChipAmt { get; set; }
 
         [JsonProperty(PropertyName = "chip_amt_list")]
-        public List<AmtItem> ChipAmtLst { get; set; }
+        public List<AmtItemV2> ChipAmtLst { get; set; }
 
         [JsonProperty(PropertyName = "table_chip_amt")]
         public decimal? TableChipAmt { get; set; }
 
         [JsonProperty(PropertyName = "table_chip_amt_list")]
-        public List<AmtItem> TableChipAmtLst { get; set; }
-
-        [JsonProperty(PropertyName = "win_loss_amt")]
-        public decimal? WinLossAmt { get; set; }
-
-        [JsonProperty(PropertyName = "ishost")]
-        public char? IsOwner { get; set; }
+        public List<AmtItemV2> TableChipAmtLst { get; set; }
 
         [JsonProperty(PropertyName = "updated_by")]
         public long? UpdBy { get; set; }
@@ -75,12 +66,41 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         public DateTime? StartDT { get; set; }
         public DateTime? EndDT { get; set; }
         public string RecStage { get; set; }
-        public decimal? CapitalAmt { get; set; }
         public decimal? ChipAmt { get; set; }
         public decimal? TableChipAmt { get; set; }
         public decimal? WinLossAmt { get; set; }
-        public char? IsOwner { get; set; }
         public long? UpdBy { get; set; }
         public DateTime? UpdDT { get; set; }
+    }
+
+    public class AmtItemV2 {
+
+        [JsonProperty(PropertyName = "poker_tran_capital_rid")]
+        public long PokerTranCapitalRID { get; set; }
+
+        [JsonProperty(PropertyName = "seq_no")]
+        public int? SeqNo { get; set; }
+
+        [JsonProperty(PropertyName = "created_at")]
+        public DateTime? CrtDate { get; set; }
+
+        [JsonProperty(PropertyName = "amount")]
+        public Decimal? Amount { get; set; }
+
+        [JsonProperty(PropertyName = "type")]
+        public string Type { get; set; }
+
+        [JsonProperty(PropertyName = "leave_action")]
+        public string LeaveAction { get; set; }
+
+        [JsonProperty(PropertyName = "void_by")]
+        public long? VoidBy { get; set; }
+
+        [JsonProperty(PropertyName = "void_at")]
+        public DateTime? VoidDT { get; set; }
+
+        [JsonProperty(PropertyName = "record_state")]
+        public string RecordState { get; set; }
+
     }
 }

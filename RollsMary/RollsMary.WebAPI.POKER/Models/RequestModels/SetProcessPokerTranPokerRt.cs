@@ -14,7 +14,7 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         public string CompetitionRID { get; set; }
 
         [JsonProperty(PropertyName = "room_id")]
-        public long CageCodeIn { get; set; }
+        public string CageCodeIn { get; set; }
 
         [JsonProperty(PropertyName = "table_id")]
         public long TableRID { get; set; }
@@ -79,7 +79,7 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
 
         public string PokaiAppRID { get; set; }
         public string CompetitionRID { get; set; }
-        public long CageCodeIn { get; set; }
+        public string CageCodeIn { get; set; }
         public long TableRID { get; set; }
         public string CurrCode { get; set; }
         public DateTime? PokerDate { get; set; }
@@ -140,5 +140,15 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
 
         [JsonProperty(PropertyName = "updated_at")]
         public DateTime? UpdDT { get; set; }
+
+
+        public string __sysRemark = "";
+        [JsonProperty(PropertyName = "sys_remark")]
+        public string SysRemark {
+            get { return __sysRemark; }
+            set {
+                __sysRemark = "";
+            }
+        }
     }
 }

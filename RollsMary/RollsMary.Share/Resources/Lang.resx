@@ -30960,7 +30960,7 @@
     <value>枱面數(萬)</value>
   </data>
   <data name="wPokerWinLossAmt" xml:space="preserve">
-    <value>保險池殺數(萬)</value>
+    <value>上下數(萬)</value>
   </data>
   <data name="typePOKERPLAYEREND_Core" xml:space="preserve">
     <value>玩家離場</value>
@@ -31157,9 +31157,6 @@
   <data name="wPokerRatio" xml:space="preserve">
     <value>佔成(%)</value>
   </data>
-  <data name="wPokerWinLossAmt" xml:space="preserve">
-    <value>上下數(萬)</value>
-  </data>
   <data name="typePOPUPPOKERINSURANCEBETTING_Core" xml:space="preserve">
     <value>德州撲克保險投注</value>
   </data>
@@ -31205,7 +31202,7 @@
   <data name="txtExcludePropsChipAcctRolling" xml:space="preserve">
     <value>不包括柴戶口轉碼</value>
   </data>
-  <data name="txtDeptRespRoomActionLog" xml:space="preserve">    
+  <data name="txtDeptRespRoomActionLog" xml:space="preserve">
     <value>修改記錄</value>
   </data>
   <data name="txtUpdDateTimeTitle" xml:space="preserve">
@@ -31265,15 +31262,6 @@
   <data name="txtInternetFraud" xml:space="preserve">
     <value>網絡詐騙(博彩業)</value>
   </data>
-  <data name="txtRetailIndustry" xml:space="preserve">
-    <value>零售業</value>
-  </data>
-  <data name="txtRealEstate" xml:space="preserve">
-    <value>房地產</value>
-  </data>
-  <data name="txtCatering" xml:space="preserve">
-    <value>餐飲業</value>
-  </data>
   <data name="txtFinanceIndustry" xml:space="preserve">
     <value>金融、財務、保險</value>
   </data>
@@ -31282,9 +31270,6 @@
   </data>
   <data name="txtTourism" xml:space="preserve">
     <value>旅遊業</value>
-  </data>
-  <data name="txtHotelIndustry" xml:space="preserve">
-    <value>酒店業</value>
   </data>
   <data name="txtLogisticsIndustry" xml:space="preserve">
     <value>物流運輸、倉庫</value>
@@ -31316,14 +31301,8 @@
   <data name="txtMedicalInsurance" xml:space="preserve">
     <value>醫療保健</value>
   </data>
-  <data name="txtBusinessManagement" xml:space="preserve">
-    <value>企業經營與管理</value>
-  </data>
   <data name="txt_PublicAdministration_GovernmentAffairs" xml:space="preserve">
     <value>公共行政、政務</value>
-  </data>
-  <data name="txt_Arts_Entertainment" xml:space="preserve">
-    <value>藝術、娛樂及康樂活動</value>
   </data>
   <data name="txt_Arts_Entertainment" xml:space="preserve">
     <value>藝術、娛樂及康樂活動</value>
@@ -31361,7 +31340,40 @@
   <data name="txtTeamLocation" xml:space="preserve">
     <value>組別地區</value>
   </data>
+  <data name="typeSYSSUPPORTTOOLS_Core" xml:space="preserve">
+    <value>系統支援工具</value>
+  </data>
+  <data name="wNotReturnMAmt" xml:space="preserve">
+    <value>未回M大數(萬)</value>
+  </data>
+    <data name="txtAmountChipB" xml:space="preserve">
+    <value>卡錢(萬)</value>
+  </data>
+    <data name="txtAmountMarker" xml:space="preserve">
+    <value>出M(萬)</value>
+  </data>
+  <data name="msgInputCurrCodeAmtError" xml:space="preserve">
+    <value>輸入貨幣或金額與出碼要求不相符</value>
+  </data>
   <data name="poker_missingOuts" xml:space="preserve">
     <value>Outs 輸入資料不正確</value>
+  </data>
+  <data name="txtReqCashAmt" xml:space="preserve">
+    <value>要求現金(萬)</value>
+  </data>
+  <data name="txtCashAmtFoundIn" xml:space="preserve">
+    <value>現金出碼(萬)</value>
+  </data>
+  <data name="txtFoundOutAmt" xml:space="preserve">
+    <value>退碼（萬）</value>
+  </data>
+  <data name="msgCHIPBDefHOLD" xml:space="preserve">
+    <value>存卡金額與凍結存款單金額不相等</value>
+  </data>
+  <data name="txtWithdrawChipBookCHIPB" xml:space="preserve">
+    <value>綜合理財 存卡</value>
+  </data>
+  <data name="txtWithdrawChipBookHOLD" xml:space="preserve">
+    <value>綜合理財 凍結存款單</value>
   </data>
 </root>

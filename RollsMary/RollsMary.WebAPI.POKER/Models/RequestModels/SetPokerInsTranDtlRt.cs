@@ -2,11 +2,14 @@
 
 namespace RollsMary.WebAPI.POKER.Models.RequestModels {
     public class SetPokerInsTranDtlRt {
-        [JsonProperty(PropertyName = "poker_ins_tran_dtl_rid")]
-        public long? PokerInsTranDtlRID { get; set; }
+        [JsonProperty(PropertyName = "event_id")]
+        public string PokaiAppRID { get; set; }
 
-        [JsonProperty(PropertyName = "poker_ins_tran_rid")]
-        public long? PokerInsTranRID { get; set; }
+        //[JsonProperty(PropertyName = "poker_ins_tran_dtl_rid")]
+        //public long? PokerInsTranDtlRID { get; set; }
+
+        //[JsonProperty(PropertyName = "poker_ins_tran_rid")]
+        //public long? PokerInsTranRID { get; set; }
 
         [JsonProperty(PropertyName = "agent_code_in")]
         public string AgentCodeIn { get; set; }
@@ -31,6 +34,9 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
 
         [JsonProperty(PropertyName = "user_action_code")]
         public string ActionCode { get; set; }
+
+        [JsonProperty(PropertyName = "record_state")]
+        public string RecordState { get; set; }
 
     }
 }

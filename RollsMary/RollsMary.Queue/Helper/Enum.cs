@@ -57,7 +57,8 @@
         sms_sunsms,
         OpsTotalWinLossRollingToOpsMan,
         AgentStatusChangeSMS,
-        OpTeleBetMonitoringSMSToOpsMan
+        OpTeleBetMonitoringSMSToOpsMan,
+        SUNERP_API_FundInBPlayInfo
     }
 
     public enum LogSourceType {
