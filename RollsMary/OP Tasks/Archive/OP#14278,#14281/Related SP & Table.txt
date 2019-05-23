@@ -1,0 +1,7 @@
+SP
+[spq].[GetEasyBetAgentDailySMSCustLst]
+[spq].[GetEasyBetAgentDailySMSInfo]
+
+Data:
+Select * from mSMSLexL2 where wTemplateType = 'SMS_EASYBET_AGENTDAILY'
+Select * from mSMSLexL1 where wTemplateType ='SMS_EASYBET_AGENTDAILY'
