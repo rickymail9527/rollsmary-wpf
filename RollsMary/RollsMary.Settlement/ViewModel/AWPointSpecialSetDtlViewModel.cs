@@ -194,7 +194,12 @@ namespace RollsMary.Settlement.ViewModel {
                 pAgentCodeIn = UcAgentVM.AgentData.wAgentCodeIn
             };
             _rp = await __repository.GetWynnPointByAgent(_rt);
-            WynnPointByAgentResult = _rp.wLst.ToList();
+            if (_rp.msg == "OK") {
+                WynnPointByAgentResult = new List<GetWynnPointByAgentResult>(_rp.wLst);
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
+
 
         }
 
