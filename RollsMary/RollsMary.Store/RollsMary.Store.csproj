@@ -337,16 +337,7 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetTelebetTranDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetTelebetWalletTranByRowIDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetWinLossDtlForGroupMarkerInfoRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\StoreService\RollsMary.Store.StoreService.SCMv3EasyBetApprovalFundInCompleteRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\StoreService\RollsMary.Store.StoreService.SCMv3TeleBetApprovalFundInCompleteRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SendOpTeleBetMonitoringSMSRp.datasource">
@@ -368,9 +359,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetProcessTelebetAgentWalletTranRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetProcessTelebetWalletTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetPropsChipTranRp.datasource">

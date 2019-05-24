@@ -35,6 +35,7 @@
         public const string AGENTSYSIDENTIFYLST = "AGENTSYSIDENTIFYLST";
         public const string AGENTSYSIDENTIFYDTL = "AGENTSYSIDENTIFYDTL";
         public const string AGENTPROFILE = "AGENTPROFILE";
+        public const string POPUPAGENTACCOUNTTYPEDTL = "POPUPAGENTACCOUNTTYPEDTL";
 
 
         public const string UCMDAGENTLIST = "UCMDAGENTLIST";
@@ -149,6 +150,7 @@
         public const string CUSTBLACKLISTDTL = "CUSTBLACKLISTDTL";
         public const string BOOKINGTRAVELPACKAGELST = "BOOKINGTRAVELPACKAGELST";
         public const string BOOKINGTRAVELPACKAGEDTL = "BOOKINGTRAVELPACKAGEDTL";
+        public const string REQBOOKINGMANAGEMENT = "REQBOOKINGMANAGEMENT";
 
         public const string AGENTJUNKETDTL = "AGENTJUNKETDTL";
         public const string AGENTJUNKETLST = "AGENTJUNKETLST";
@@ -273,6 +275,7 @@
         public const string COMPANY_PUBLIC_IP = "COMPANY_PUBLIC_IP";
         public const string COMPANYGPS = "COMPANYGPS";
         public const string ROLLINGCENTRESPECIALSETLST = "ROLLINGCENTRESPECIALSETLST";
+        public const string SYSSUPPORTTOOLS = "SYSSUPPORTTOOLS";
 
         //User Control
         public const string USRDTL = "USRDTL";

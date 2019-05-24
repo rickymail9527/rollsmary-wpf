@@ -22,5 +22,11 @@ namespace RollsMary.UnitTest.Models {
         public string pLangCd { get; set; }
         public long[] pXMLDeptReqRoom { get; set; }
         public string pType { get; set; }
+        public string pDBName { get; set; }
+        public string pTableName { get; set; }
+        public string pFieldLst { get; set; }
+        public object pDataStr { get; set; } 
+        public string pRefKey { get; set; }
+        public string pApplyKeyName { get; set; }
     }
 }

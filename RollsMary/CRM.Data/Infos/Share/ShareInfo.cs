@@ -1250,5 +1250,27 @@ namespace CRM.Data.Infos.Share {
             }
         }
         #endregion
+
+        #region 戶口跟進人
+        public GetAgentFollowLstResult[] GetAgentFollowLst(GetAgentFollowLstRt pRt, ref string pMsg) {
+            GetAgentFollowLstResult[] list = null;
+
+            try {
+                var _str = string.Join("", pRt?.pAgentCodeLst?.Select(item => $"<Record wAgentCodeIn=\"{item}\" />"));
+                var _xml = XElement.Parse($"<DataSet>{_str}</DataSet>");
+
+                using (var dc = new ShareDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetAgentFollowLst(_xml, pRt.pLangCd).ToArray();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ShareInfo.GetAgentFollowLst", e);
+            }
+
+            return list;
+        }
+        #endregion
     }
 }

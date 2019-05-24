@@ -24,6 +24,7 @@ namespace RollsMary.Settlement.SettlementService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Settlement.SettlementService.GetAgentWynnPointSpecialSetLstRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Settlement.SettlementService.GetAgentWynnPointSpecialSetByRowIDRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Settlement.SettlementService.SetProcessAgentWynnPointSpecialSetRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Settlement.SettlementService.GetWynnPointByAgentRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Settlement.SettlementService.GetChipRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Settlement.SettlementService.GetRollTypeRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Settlement.SettlementService.GetSettleItemSetRt))]
@@ -993,6 +994,45 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((this.pReturnResultSetField.Equals(value) != true)) {
                     this.pReturnResultSetField = value;
                     this.RaisePropertyChanged("pReturnResultSet");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetWynnPointByAgentRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Settlement")]
+    [System.SerializableAttribute()]
+    public partial class GetWynnPointByAgentRt : RollsMary.Settlement.SettlementService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pYearMthField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pYearMth {
+            get {
+                return this.pYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pYearMthField, value) != true)) {
+                    this.pYearMthField = value;
+                    this.RaisePropertyChanged("pYearMth");
                 }
             }
         }
@@ -31293,6 +31333,9 @@ namespace RollsMary.Settlement.SettlementService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AccountTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string AgentCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -31359,6 +31402,19 @@ namespace RollsMary.Settlement.SettlementService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AccountType {
+            get {
+                return this.AccountTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AccountTypeField, value) != true)) {
+                    this.AccountTypeField = value;
+                    this.RaisePropertyChanged("AccountType");
+                }
             }
         }
         
@@ -31648,6 +31704,120 @@ namespace RollsMary.Settlement.SettlementService {
             }
             set {
                 this.wAWPonitSpecialSetByRowIDField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetWynnPointByAgentRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Settlement")]
+    [System.SerializableAttribute()]
+    public partial class GetWynnPointByAgentRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Settlement.SettlementService.GetWynnPointByAgentResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Settlement.SettlementService.GetWynnPointByAgentResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetWynnPointByAgentResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SettlementCont" +
+        "ext")]
+    [System.SerializableAttribute()]
+    public partial class GetWynnPointByAgentResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDrinkGrpStrField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wPointAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPointTypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCurrCode {
+            get {
+                return this.wCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
+                    this.wCurrCodeField = value;
+                    this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDrinkGrpStr {
+            get {
+                return this.wDrinkGrpStrField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDrinkGrpStrField, value) != true)) {
+                    this.wDrinkGrpStrField = value;
+                    this.RaisePropertyChanged("wDrinkGrpStr");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wPointAmt {
+            get {
+                return this.wPointAmtField;
+            }
+            set {
+                if ((this.wPointAmtField.Equals(value) != true)) {
+                    this.wPointAmtField = value;
+                    this.RaisePropertyChanged("wPointAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPointType {
+            get {
+                return this.wPointTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPointTypeField, value) != true)) {
+                    this.wPointTypeField = value;
+                    this.RaisePropertyChanged("wPointType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
     }
@@ -67599,6 +67769,12 @@ namespace RollsMary.Settlement.SettlementService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISettlementService/SetProcessAgentWynnPointSpecialSet", ReplyAction="http://tempuri.org/ISettlementService/SetProcessAgentWynnPointSpecialSetResponse")]
         System.Threading.Tasks.Task<RollsMary.Settlement.SettlementService.SetProcessAgentWynnPointSpecialSetRp> SetProcessAgentWynnPointSpecialSetAsync(RollsMary.Settlement.SettlementService.SetProcessAgentWynnPointSpecialSetRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISettlementService/GetWynnPointByAgent", ReplyAction="http://tempuri.org/ISettlementService/GetWynnPointByAgentResponse")]
+        RollsMary.Settlement.SettlementService.GetWynnPointByAgentRp GetWynnPointByAgent(RollsMary.Settlement.SettlementService.GetWynnPointByAgentRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISettlementService/GetWynnPointByAgent", ReplyAction="http://tempuri.org/ISettlementService/GetWynnPointByAgentResponse")]
+        System.Threading.Tasks.Task<RollsMary.Settlement.SettlementService.GetWynnPointByAgentRp> GetWynnPointByAgentAsync(RollsMary.Settlement.SettlementService.GetWynnPointByAgentRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISettlementService/GetChip", ReplyAction="http://tempuri.org/ISettlementService/GetChipResponse")]
         RollsMary.Settlement.SettlementService.GetChipRp GetChip(RollsMary.Settlement.SettlementService.GetChipRt pRt);
         
@@ -68467,6 +68643,14 @@ namespace RollsMary.Settlement.SettlementService {
         
         public System.Threading.Tasks.Task<RollsMary.Settlement.SettlementService.SetProcessAgentWynnPointSpecialSetRp> SetProcessAgentWynnPointSpecialSetAsync(RollsMary.Settlement.SettlementService.SetProcessAgentWynnPointSpecialSetRt pRt) {
             return base.Channel.SetProcessAgentWynnPointSpecialSetAsync(pRt);
+        }
+        
+        public RollsMary.Settlement.SettlementService.GetWynnPointByAgentRp GetWynnPointByAgent(RollsMary.Settlement.SettlementService.GetWynnPointByAgentRt pRt) {
+            return base.Channel.GetWynnPointByAgent(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Settlement.SettlementService.GetWynnPointByAgentRp> GetWynnPointByAgentAsync(RollsMary.Settlement.SettlementService.GetWynnPointByAgentRt pRt) {
+            return base.Channel.GetWynnPointByAgentAsync(pRt);
         }
         
         public RollsMary.Settlement.SettlementService.GetChipRp GetChip(RollsMary.Settlement.SettlementService.GetChipRt pRt) {

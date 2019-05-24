@@ -129,6 +129,7 @@
     <Compile Include="CRM\Converter\DateTimeFormatExtension.cs" />
     <Compile Include="CRM\Converter\DigitalValidatorExtension.cs" />
     <Compile Include="CRM\Converter\GetTypeExtension.cs" />
+    <Compile Include="CRM\Converter\IsNotNullOrWhiteSpaceExtension.cs" />
     <Compile Include="CRM\Converter\MultiBooleanOperatorExtension.cs" />
     <Compile Include="CRM\Converter\MultiBooleanToVisibilityExtension.cs" />
     <Compile Include="CRM\Converter\NotInListExtension.cs" />
@@ -165,6 +166,7 @@
     <Compile Include="Global\OptionLst\Poker\PokerCompOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCurrCodeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerInsuranceStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerOutsRateOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerPlayerEndGameTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerPrivacyJoinOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerPrivacyViewOptLst.cs" />
@@ -180,6 +182,8 @@
     <Compile Include="Global\Constants\ConstantString.cs" />
     <Compile Include="Global\ErrorCode.cs" />
     <Compile Include="Global\IconFontFamilyExtension.cs" />
+    <Compile Include="Global\OptionLst\AgentLineGrpType.cs" />
+    <Compile Include="Global\OptionLst\AgentTypeLst.cs" />
     <Compile Include="Global\OptionLst\APPSIPStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\DepositSearchTypeLst.cs" />
     <Compile Include="Global\OptionLst\EPlayTypeLst.cs" />

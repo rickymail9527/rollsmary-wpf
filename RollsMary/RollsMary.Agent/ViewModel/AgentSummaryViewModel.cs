@@ -247,6 +247,7 @@ namespace RollsMary.Agent.ViewModel {
         public AgentSummaryViewModel(Service.IAgentRepository pRepository) {
             __repository = pRepository;
 
+            EditAccountTypeCommand = new RelayCommand(OnEditAccountTypeCommand);
             Call_FinancialCentreCommand = new RelayCommand(Call_FinancialCentre);
             ShowAdvButtonCommand = new RelayCommand(() => ShowAgentSummaryAuthButton_ADV = !ShowAgentSummaryAuthButton_ADV);
             ShowDtl_Command = new RelayCommand<object>((param) => Check_Detail(param as string));
@@ -300,6 +301,7 @@ namespace RollsMary.Agent.ViewModel {
 
         #region commands
 
+        public RelayCommand EditAccountTypeCommand { get; private set; }
         public RelayCommand Call_FinancialCentreCommand { get; private set; }
         public RelayCommand ShowAdvButtonCommand { get; private set; }
         public RelayCommand<object> ShowDtl_Command { get; private set; }
@@ -4258,6 +4260,9 @@ namespace RollsMary.Agent.ViewModel {
             Check_ActionCodeProcess("VIEW", null, ViewModelCode.AGENTEXTMEMBERSHIPDTL);
         }
 
+        private void OnEditAccountTypeCommand() {
+            Check_ActionCodeProcess("VIEW", null, ViewModelCode.POPUPAGENTACCOUNTTYPEDTL);
+        }
 
         private void OnEditAgentIDCommand() {
             CreatePopup(typeof(AgentIdentityLstView), "", new ModelBase() {
@@ -4700,6 +4705,15 @@ namespace RollsMary.Agent.ViewModel {
 
                 case ViewModelCode.MDAGENTINFODTL:
                     CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn });
+                    break;
+
+                case ViewModelCode.POPUPAGENTACCOUNTTYPEDTL:
+                    CreatePopup(typeof(View.Popup.PopupAgentAccountTypeDtlView), "", new ModelBase() {
+                        bRowID = AgentSummaryData.RowID,
+                        bData = AgentSummaryData,
+                        bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                        bFunctionCd = ViewModelCode.POPUPAGENTACCOUNTTYPEDTL,
+                    }, true, ActionType.EDIT);
                     break;
             }
         }

@@ -50,19 +50,19 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         // 一個禮拜（8列數據，第一列行頭，7列日期）
-        private ReadOnlyObservableCollection<WeekDay<HotelRoomModel>> __weekDateLst;
-        public ReadOnlyObservableCollection<WeekDay<HotelRoomModel>> WeekDateLst {
+        private ReadOnlyObservableCollection<WeekDay<HotelRoomModel, HotelRoomModel>> __weekDateLst;
+        public ReadOnlyObservableCollection<WeekDay<HotelRoomModel, HotelRoomModel>> WeekDateLst {
             get {
                 if (__weekDateLst == null) {
-                    __weekDateLst = new ReadOnlyObservableCollection<WeekDay<HotelRoomModel>>(new ObservableCollection<WeekDay<HotelRoomModel>> {
-                        new WeekDay<HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }}, // 行頭
-                        new WeekDay<HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-                        new WeekDay<HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-                        new WeekDay<HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-                        new WeekDay<HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-                        new WeekDay<HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-                        new WeekDay<HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-                        new WeekDay<HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                    __weekDateLst = new ReadOnlyObservableCollection<WeekDay<HotelRoomModel, HotelRoomModel>>(new ObservableCollection<WeekDay<HotelRoomModel, HotelRoomModel>> {
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }}, // 行頭
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
                     });
                 }
 
@@ -278,24 +278,39 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     }).ToArray();
 
                     item.ScheduleItems = new ObservableCollection<HotelRoomModel>(_lst);
+                    item.Summary = new HotelRoomModel {
+                        AllotmentQty = _lst.Sum(x => x.AllotmentQty),
+                        BookedQty = _lst.Sum(x => x.BookedQty),
+                        BalanceQty = _lst.Sum(x => x.BalanceQty),
+                        PendingQty = _lst.Sum(x => x.PendingQty)
+                    };
                 });
             } else {
-                this.WeekDateLst.Foreach(item => item.ScheduleItems = null);
+                this.WeekDateLst.Foreach(item => {
+                    item.ScheduleItems = null;
+                    item.Summary = null;
+                });
             }
         }
     }
 
-    public class WeekDay<T> : DependencyObject {
+    public class WeekDay<TItem, TSummary> : DependencyObject {
         public DateTime Date {
             get { return (DateTime)this.GetValue(DateProperty); }
             set { this.SetValue(DateProperty, value); }
         }
-        public static readonly DependencyProperty DateProperty = DependencyProperty.RegisterAttached("Date", typeof(DateTime), typeof(WeekDay<T>));
+        public static readonly DependencyProperty DateProperty = DependencyProperty.Register("Date", typeof(DateTime), typeof(WeekDay<TItem, TSummary>));
 
-        public ObservableCollection<T> ScheduleItems {
-            get { return (ObservableCollection<T>)this.GetValue(ScheduleItemsProperty); }
+        public TSummary Summary {
+            get { return (TSummary)this.GetValue(SummaryProperty); }
+            set { this.SetValue(SummaryProperty, value); }
+        }
+        public static readonly DependencyProperty SummaryProperty = DependencyProperty.Register("Summary", typeof(TSummary), typeof(WeekDay<TItem, TSummary>));
+
+        public ObservableCollection<TItem> ScheduleItems {
+            get { return (ObservableCollection<TItem>)this.GetValue(ScheduleItemsProperty); }
             set { this.SetValue(ScheduleItemsProperty, value); }
         }
-        public static readonly DependencyProperty ScheduleItemsProperty = DependencyProperty.RegisterAttached("ScheduleItems", typeof(ObservableCollection<T>), typeof(WeekDay<T>));
+        public static readonly DependencyProperty ScheduleItemsProperty = DependencyProperty.Register("ScheduleItems", typeof(ObservableCollection<TItem>), typeof(WeekDay<TItem, TSummary>));
     }
 }

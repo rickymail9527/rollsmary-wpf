@@ -373,6 +373,8 @@ namespace RollsMary.Data.DataContext.SUNERP.SettlementDataContext {
 
         private string _CrtByCName;
 
+        private string _AccountType;
+
         private string _AgentCodeIn;
 
         private string _AgentCode;
@@ -482,6 +484,18 @@ namespace RollsMary.Data.DataContext.SUNERP.SettlementDataContext {
             set {
                 if ((this._CrtByCName != value)) {
                     this._CrtByCName = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_AccountType", DbType = "VarChar(5) NOT NULL", CanBeNull = false)]
+        public string AccountType {
+            get {
+                return this._AccountType;
+            }
+            set {
+                if ((this._AccountType != value)) {
+                    this._AccountType = value;
                 }
             }
         }

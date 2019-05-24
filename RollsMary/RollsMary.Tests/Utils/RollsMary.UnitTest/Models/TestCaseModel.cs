@@ -16,5 +16,12 @@
         public string wExpectTestResult { get; set; }
         public int? wRtnErrCode { get; set; }
         public string wRtnMsg { get; set; }
+        public string wActionType { get; set; }
+        public string wKeyName { get; set; }
+        public string wKeyValueType { get; set; }
+        public string wKeyValue { get; set; }
+        public string wDBName { get; set; }
+        public string wTableName { get; set; }
+        public string wSqlBody { get; set; }
     }
 }

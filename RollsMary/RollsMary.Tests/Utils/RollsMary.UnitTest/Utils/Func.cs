@@ -16,6 +16,7 @@ using System.Configuration;
 using System.Xml.Linq;
 using AcsFabric.Data.Helper;
 using System.Runtime.Serialization.Formatters.Binary;
+using RollsMary.Share.Global.Constants;
 //test
 namespace RollsMary.UnitTest {
     public static class Func {
@@ -209,7 +210,7 @@ namespace RollsMary.UnitTest {
 
 
                 SqlConnection _sqlConn = new SqlConnection(sConnectionString);
-                SqlCommand _sqlCmd = new SqlCommand("spa.UnitTest_AddTestResult", _sqlConn);
+                SqlCommand _sqlCmd = new SqlCommand("qaSpa.UnitTest_AddTestResult", _sqlConn);
                 _sqlCmd.CommandType = CommandType.StoredProcedure;
                 _sqlCmd.Parameters.Clear();
                 _sqlCmd.Parameters.Add("@pXML", SqlDbType.Xml).Value = pXML.ToString();
@@ -243,6 +244,363 @@ namespace RollsMary.UnitTest {
             }
             return _rtn;
         }
+
+        public static bool SaveTestFlowResult(DateTime? dtTestStartTime, List<TestFlowResultDtlModel> listTestResult, int iPassCount, int iFailCount, string sConnectionString, string testProcessID = "") {
+            /* no need to skip when count is zero, need to update PassCount at AfterAllTest
+            if (listTestResult.Count == 0) {
+                return;
+            }
+            */
+            bool _rtn = false;
+
+            try {
+                sConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString; // config from xxx.Data.Tests
+
+                StringBuilder _sbOutput = new StringBuilder();
+                string _sUserName = Environment.UserName;
+                string _sMachineName = Environment.MachineName;
+                string _sIPAddress = GetLocalIPAddress();
+                string _dtNow = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+
+                // Insert to DB
+                int _sErrCode;
+                string _sErrMsg;
+                XElement pXML = null;
+                string _pXMLStr = Transform.ToXML<TestFlowResultDtlModel>(listTestResult).InnerXml;
+                pXML = XElement.Parse(_pXMLStr);
+
+                TestInfoDtlModel _testInfoDtlRec;
+                _testInfoDtlRec = RollsMary.UnitTest.Global.TestInfo.Info().TestInfoDtl.Where(q => q.ClassName == TestContext.CurrentContext.Test.ClassName).FirstOrDefault();
+
+
+                SqlConnection _sqlConn = new SqlConnection(sConnectionString);
+                SqlCommand _sqlCmd = new SqlCommand("qaSpa.FlowTest_AddTestResult", _sqlConn);
+                _sqlCmd.CommandType = CommandType.StoredProcedure;
+                _sqlCmd.Parameters.Clear();
+                _sqlCmd.Parameters.Add("@pXML", SqlDbType.Xml).Value = pXML.ToString();
+                _sqlCmd.Parameters.Add("@pTestProcessID", SqlDbType.VarChar).Value = RollsMary.UnitTest.Global.TestInfo.Info().TestProcessID;
+                _sqlCmd.Parameters.Add("@pTestBatchID", SqlDbType.VarChar).Value = _testInfoDtlRec.TestBatchID;
+                _sqlCmd.Parameters.Add("@pTestEnvironment", SqlDbType.VarChar).Value = UnitTest.Data.Repository.GetTestEnvironment;
+                _sqlCmd.Parameters.Add("@pTestStartTime", SqlDbType.DateTime2).Value = _testInfoDtlRec.TestStartTime;
+                _sqlCmd.Parameters.Add("@pPassCount", SqlDbType.Int).Value = iPassCount;
+                _sqlCmd.Parameters.Add("@pFailcount", SqlDbType.Int).Value = iFailCount;
+                _sqlCmd.Parameters.Add("@pUpdDt", SqlDbType.DateTime).Value = _dtNow;
+                _sqlCmd.Parameters.Add("@pUpdBy", SqlDbType.VarChar).Value = _sUserName;
+                _sqlCmd.Parameters.Add("@pMachineName", SqlDbType.VarChar).Value = _sMachineName;
+                _sqlCmd.Parameters.Add("@pIPAddress", SqlDbType.VarChar).Value = _sIPAddress;
+                _sqlCmd.Parameters.Add("@pErrCode", SqlDbType.Int);
+                _sqlCmd.Parameters.Add("@pErrMsg", SqlDbType.NVarChar, 200);
+                _sqlCmd.Parameters["@pErrCode"].Direction = ParameterDirection.Output;
+                _sqlCmd.Parameters["@pErrMsg"].Direction = ParameterDirection.Output;
+
+                _sqlConn.Open();
+                _sqlCmd.ExecuteNonQuery();
+                _sqlConn.Close();
+
+                _sErrCode = (int)_sqlCmd.Parameters["@pErrCode"].Value;
+                _sErrMsg = _sqlCmd.Parameters["@pErrMsg"].Value.ToString();
+
+                _rtn = true;
+
+            } catch (Exception) {
+                _rtn = false;
+                throw;
+            }
+            return _rtn;
+        }
+
+        /*
+        public static bool SaveTestFlowTran(string pBatchID, long pFlowRID, TestFlowTranModel pTestFlowTran, string sConnectionString, ref int pErrCode, ref string pErrMsg) {
+            bool _rtn = false;
+            try {
+                sConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString; // config from xxx.Data.Tests
+                StringBuilder _sbOutput = new StringBuilder();
+
+                // Insert to DB
+                int _sErrCode;
+                string _sErrMsg;
+                XElement pXML = null;
+
+                List<TestFlowTranModel> _tr = new List<TestFlowTranModel>();
+                _tr.Add(pTestFlowTran);
+
+                string _pXMLStr = Transform.ToXML(_tr).InnerXml;
+                pXML = XElement.Parse(_pXMLStr);
+
+
+                SqlConnection _sqlConn = new SqlConnection(sConnectionString);
+                SqlCommand _sqlCmd = new SqlCommand("spa.UnitTest_SetTestFlowTran", _sqlConn);
+                _sqlCmd.CommandType = CommandType.StoredProcedure;
+                _sqlCmd.Parameters.Clear();
+                _sqlCmd.Parameters.Add("@pXML", SqlDbType.Xml).Value = pXML.ToString();
+                _sqlCmd.Parameters.Add("@pBatchID", SqlDbType.VarChar).Value = pBatchID;
+                _sqlCmd.Parameters.Add("@pFlowRID", SqlDbType.BigInt).Value = pFlowRID;
+                _sqlCmd.Parameters.Add("@pErrCode", SqlDbType.Int);
+                _sqlCmd.Parameters.Add("@pErrMsg", SqlDbType.NVarChar, 200);
+                _sqlCmd.Parameters["@pErrCode"].Direction = ParameterDirection.Output;
+                _sqlCmd.Parameters["@pErrMsg"].Direction = ParameterDirection.Output;
+
+                _sqlConn.Open();
+                _sqlCmd.ExecuteNonQuery();
+                _sqlConn.Close();
+
+                _sErrCode = (int)_sqlCmd.Parameters["@pErrCode"].Value;
+                _sErrMsg = _sqlCmd.Parameters["@pErrMsg"].Value.ToString();
+
+                pErrCode = _sErrCode;
+                pErrMsg = _sErrMsg;
+
+                _rtn = true;
+
+            } catch (Exception) {
+                _rtn = false;
+                throw;
+            }
+            return _rtn;
+        }
+        */
+
+        /*
+        public static bool CompareTestTran(string pBatchID, long pFlowRID, string pFieldLst, string pSourceLst, string sConnectionString, ref int pErrCode, ref string pErrMsg) {
+            bool _rtn = false;
+            try {
+                sConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString; // config from xxx.Data.Tests
+                StringBuilder _sbOutput = new StringBuilder();
+
+                // Insert to DB
+                int _sErrCode;
+                string _sErrMsg;
+                XElement pXML = null;
+                List<TestFlowTranModel> _tr = new List<TestFlowTranModel>();
+                _tr.Add(new TestFlowTranModel() { wFieldLst = pFieldLst, wSourceLst = pSourceLst });
+
+
+                string _pXMLStr = Transform.ToXML(_tr).InnerXml;
+                pXML = XElement.Parse(_pXMLStr);
+
+
+                SqlConnection _sqlConn = new SqlConnection(sConnectionString);
+                SqlCommand _sqlCmd = new SqlCommand("spq.UnitTest_CompareTran", _sqlConn);
+                _sqlCmd.CommandType = CommandType.StoredProcedure;
+                _sqlCmd.Parameters.Clear();
+                _sqlCmd.Parameters.Add("@pXML", SqlDbType.Xml).Value = pXML.ToString();
+                _sqlCmd.Parameters.Add("@pBatchID", SqlDbType.VarChar).Value = pBatchID;
+                _sqlCmd.Parameters.Add("@pFlowRID", SqlDbType.BigInt).Value = pFlowRID;
+                _sqlCmd.Parameters.Add("@pErrCode", SqlDbType.Int);
+                _sqlCmd.Parameters.Add("@pErrMsg", SqlDbType.NVarChar, 200);
+                _sqlCmd.Parameters["@pErrCode"].Direction = ParameterDirection.Output;
+                _sqlCmd.Parameters["@pErrMsg"].Direction = ParameterDirection.Output;
+
+                _sqlConn.Open();
+                _sqlCmd.ExecuteNonQuery();
+                _sqlConn.Close();
+
+                _sErrCode = (int)_sqlCmd.Parameters["@pErrCode"].Value;
+                _sErrMsg = _sqlCmd.Parameters["@pErrMsg"].Value.ToString();
+
+                pErrCode = _sErrCode;
+                pErrMsg = _sErrMsg;
+                if (pErrCode == 0)
+                    _rtn = true;
+                else
+                    _rtn = false;
+
+            } catch (Exception) {
+                _rtn = false;
+                throw;
+            }
+            return _rtn;
+        }
+        */
+        public static bool SetKeyAndCompareTran(string pBatchID, TestFlowCaseModel pTestFlowCase, string pRefKey, string sConnectionString, ref string pRtn, ref int pErrCode, ref string pErrMsg) {
+            bool _rtn = false;
+            try {
+                sConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString; // config from xxx.Data.Tests
+                StringBuilder _sbOutput = new StringBuilder();
+
+                // Insert to DB
+                string _sRtn;
+                int _sErrCode;
+                string _sErrMsg;
+
+                SqlConnection _sqlConn = new SqlConnection(sConnectionString);
+                SqlCommand _sqlCmd = new SqlCommand("qaSpa.FlowTest_SetKeyCompare", _sqlConn);
+                _sqlCmd.CommandType = CommandType.StoredProcedure;
+                _sqlCmd.Parameters.Clear();
+                _sqlCmd.Parameters.Add("@pBatchID", SqlDbType.VarChar).Value = pBatchID;
+                _sqlCmd.Parameters.Add("@pFlowRID", SqlDbType.BigInt).Value = pTestFlowCase.RowID;
+                _sqlCmd.Parameters.Add("@pFeature", SqlDbType.VarChar).Value = pTestFlowCase.wFeature;
+                _sqlCmd.Parameters.Add("@pProcessGrp", SqlDbType.VarChar).Value = pTestFlowCase.wProcessGrp;
+                _sqlCmd.Parameters.Add("@pMethod", SqlDbType.VarChar).Value = pTestFlowCase.wMethod;
+                _sqlCmd.Parameters.Add("@pRefKey", SqlDbType.VarChar).Value = pRefKey;      
+                _sqlCmd.Parameters.Add("@pRtn", SqlDbType.NVarChar, 3000);
+                _sqlCmd.Parameters.Add("@pErrCode", SqlDbType.Int);
+                _sqlCmd.Parameters.Add("@pErrMsg", SqlDbType.NVarChar, int.MaxValue);
+                _sqlCmd.Parameters["@pRtn"].Direction = ParameterDirection.Output;
+                _sqlCmd.Parameters["@pErrCode"].Direction = ParameterDirection.Output;
+                _sqlCmd.Parameters["@pErrMsg"].Direction = ParameterDirection.Output;
+
+                _sqlConn.Open();
+                _sqlCmd.ExecuteNonQuery();
+                _sqlConn.Close();
+
+                _sRtn = _sqlCmd.Parameters["@pRtn"].Value.ToString();
+                _sErrCode = (int)_sqlCmd.Parameters["@pErrCode"].Value;
+                _sErrMsg = _sqlCmd.Parameters["@pErrMsg"].Value.ToString();
+
+                pRtn = _sRtn;
+                pErrCode = _sErrCode;
+                pErrMsg = _sErrMsg;
+                if (pErrCode == 0)
+                    _rtn = true;
+                else
+                    _rtn = false;
+
+            } catch (Exception ex) {
+                _rtn = false;
+                throw;
+            }
+            return _rtn;
+        }
+
+        public static bool SetKeyFlowTran(string pBatchID, long pFlowRID, TestFlowCaseModel pTestFlowCase, string pRefKey, string pProjectName, string sConnectionString, ref int pErrCode, ref string pErrMsg) {
+            bool _rtn = false;
+            try {
+                sConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString; // config from xxx.Data.Tests
+                StringBuilder _sbOutput = new StringBuilder();
+
+                int _sErrCode;
+                string _sErrMsg;
+                XElement pXML = null;
+
+                TestCaseModel _rt = JsonConvert.DeserializeObject<TestCaseModel>(pTestFlowCase.wParamExt);
+                List<TestCaseModel> _lst = new List<TestCaseModel>();
+                _lst.Add(_rt);
+
+                string _pXMLStr = Transform.ToXML<TestCaseModel>(_lst).InnerXml;
+                pXML = XElement.Parse(_pXMLStr);
+
+
+                SqlConnection _sqlConn = new SqlConnection(sConnectionString);
+                SqlCommand _sqlCmd = new SqlCommand("qaSpa.FlowTest_SetKeyFlowTran", _sqlConn);
+                _sqlCmd.CommandType = CommandType.StoredProcedure;
+                _sqlCmd.Parameters.Clear();
+                _sqlCmd.Parameters.Add("@pXML", SqlDbType.Xml).Value = pXML.ToString();
+                _sqlCmd.Parameters.Add("@pBatchID", SqlDbType.VarChar).Value = pBatchID;
+                _sqlCmd.Parameters.Add("@pFlowRID", SqlDbType.BigInt).Value = pFlowRID;
+                _sqlCmd.Parameters.Add("@pRefKey", SqlDbType.VarChar).Value = pRefKey;
+                _sqlCmd.Parameters.Add("@pProjectName", SqlDbType.VarChar).Value = pProjectName;                
+                _sqlCmd.Parameters.Add("@pErrCode", SqlDbType.Int);
+                _sqlCmd.Parameters.Add("@pErrMsg", SqlDbType.NVarChar, 3000);
+                _sqlCmd.Parameters["@pErrCode"].Direction = ParameterDirection.Output;
+                _sqlCmd.Parameters["@pErrMsg"].Direction = ParameterDirection.Output;
+
+                _sqlConn.Open();
+                _sqlCmd.ExecuteNonQuery();
+                _sqlConn.Close();
+
+                _sErrCode = (int)_sqlCmd.Parameters["@pErrCode"].Value;
+                _sErrMsg = _sqlCmd.Parameters["@pErrMsg"].Value.ToString();
+
+
+                pErrCode = _sErrCode;
+                pErrMsg = _sErrMsg;
+                if (pErrCode == 0)
+                    _rtn = true;
+                else
+                    _rtn = false;
+
+            } catch (Exception ex) {
+                _rtn = false;
+                throw;
+            }
+            return _rtn;
+        }
+        public static bool SetTestFlowTranDel(string pBatchID, long pFlowRID, TestFlowCaseModel pTestFlowCase, string sConnectionString, ref int pErrCode, ref string pErrMsg) {
+            bool _rtn = false;
+            try {
+                sConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString; // config from xxx.Data.Tests
+                StringBuilder _sbOutput = new StringBuilder();
+
+                int _sErrCode;
+                string _sErrMsg;
+
+                SqlConnection _sqlConn = new SqlConnection(sConnectionString);
+                SqlCommand _sqlCmd = new SqlCommand("qaSpa.FlowTest_SetTestTranDel", _sqlConn);
+                _sqlCmd.CommandType = CommandType.StoredProcedure;
+                _sqlCmd.Parameters.Clear();
+                _sqlCmd.Parameters.Add("@pBatchID", SqlDbType.VarChar).Value = pBatchID;
+                _sqlCmd.Parameters.Add("@pFlowRID", SqlDbType.BigInt).Value = pFlowRID;
+                _sqlCmd.Parameters.Add("@pFeature", SqlDbType.VarChar).Value = pTestFlowCase.wFeature;
+                _sqlCmd.Parameters.Add("@pProcessGrp", SqlDbType.VarChar).Value = pTestFlowCase.wProcessGrp;
+                _sqlCmd.Parameters.Add("@pMethod", SqlDbType.VarChar).Value = pTestFlowCase.wMethod;
+                _sqlCmd.Parameters.Add("@pErrCode", SqlDbType.Int);
+                _sqlCmd.Parameters.Add("@pErrMsg", SqlDbType.NVarChar, 3000);
+                _sqlCmd.Parameters["@pErrCode"].Direction = ParameterDirection.Output;
+                _sqlCmd.Parameters["@pErrMsg"].Direction = ParameterDirection.Output;
+
+                _sqlConn.Open();
+                _sqlCmd.ExecuteNonQuery();
+                _sqlConn.Close();
+
+                _sErrCode = (int)_sqlCmd.Parameters["@pErrCode"].Value;
+                _sErrMsg = _sqlCmd.Parameters["@pErrMsg"].Value.ToString();
+
+
+                pErrCode = _sErrCode;
+                pErrMsg = _sErrMsg;
+                if (pErrCode == 0)
+                    _rtn = true;
+                else
+                    _rtn = false;
+
+            } catch (Exception ex) {
+                _rtn = false;
+                throw;
+            }
+            return _rtn;
+        }
+
+
+        //public static bool SetTestFlowTran_Del(string pBatchID, long pFlowRID, string sConnectionString, ref int pErrCode, ref string pErrMsg) {
+        //    bool _rtn = false;
+        //    try {
+        //        sConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString; // config from xxx.Data.Tests
+        //        StringBuilder _sbOutput = new StringBuilder();
+
+        //        int _sErrCode;
+        //        string _sErrMsg;                
+        //        SqlConnection _sqlConn = new SqlConnection(sConnectionString);
+        //        SqlCommand _sqlCmd = new SqlCommand("spa.SetTestFlowTran_Del", _sqlConn);
+        //        _sqlCmd.CommandType = CommandType.StoredProcedure;
+        //        _sqlCmd.Parameters.Clear();
+        //        _sqlCmd.Parameters.Add("@pBatchID", SqlDbType.VarChar).Value = pBatchID;
+        //        _sqlCmd.Parameters.Add("@pFlowRID", SqlDbType.BigInt).Value = pFlowRID;
+        //        _sqlCmd.Parameters.Add("@pErrCode", SqlDbType.Int);
+        //        _sqlCmd.Parameters.Add("@pErrMsg", SqlDbType.NVarChar, 200);
+        //        _sqlCmd.Parameters["@pErrCode"].Direction = ParameterDirection.Output;
+        //        _sqlCmd.Parameters["@pErrMsg"].Direction = ParameterDirection.Output;
+
+        //        _sqlConn.Open();
+        //        _sqlCmd.ExecuteNonQuery();
+        //        _sqlConn.Close();
+
+        //        _sErrCode = (int)_sqlCmd.Parameters["@pErrCode"].Value;
+        //        _sErrMsg = _sqlCmd.Parameters["@pErrMsg"].Value.ToString();
+
+        //        pErrCode = _sErrCode;
+        //        pErrMsg = _sErrMsg;
+        //        if (pErrCode == 0)
+        //            _rtn = true;
+        //        else
+        //            _rtn = false;
+
+        //    } catch (Exception) {
+        //        _rtn = false;
+        //        throw;
+        //    }
+        //    return _rtn;
+        //}
 
         [OneTimeSetUp]
         public static string GetLocalIPAddress() {
@@ -508,6 +866,73 @@ namespace RollsMary.UnitTest {
             return _testResultDtlModel;
         }
 
+        public static TestFlowResultDtlModel AddToTestFlowResult(object pRtnList, string pGUIDForTestBatchNo, Stopwatch pSw, int pTestCaseSeqNo, TestFlowCaseModel pTestCase, string pRtnMsg, bool pIsError,
+                                                           Type pResultModel = null, List<TestFlowResultDtlModel> pTestResultList = null) {
+
+
+            string _testResult = "";
+            string _returnData = "";
+            string _sMessage = "";
+            string _inputJson = "";
+            long? _testRID = null;
+            long _elapsedMilliseconds = (pSw != null) ? pSw.ElapsedMilliseconds : 0;
+
+            DateTime dtStart = DateTime.Now.AddMilliseconds(_elapsedMilliseconds * -1);
+
+            TestFlowResultDtlModel _testResultDtlModel;
+            TestStoreProcInfo _testSPInfo = new TestStoreProcInfo();
+
+            _inputJson = (pTestCase == null) ? "No test data" : pTestCase.wParams;  // 有Test case record, 但 input json 可能係 empty
+            _testRID = (pTestCase == null) ? 0 : (long?)pTestCase.RowID;
+
+            try {
+                if (pIsError || pRtnMsg != "OK") {
+                    _sMessage = pRtnMsg;
+                    _testResult = "Fail";
+                } else {
+                    _testResult = "Pass";
+                    _sMessage = "Pass:" + pRtnMsg;
+                    _returnData = JsonConvert.SerializeObject(pRtnList);
+                }
+            } catch (Exception _ex) {
+                _testResult = "Fail";
+                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + _ex.Message;
+            }
+
+            DateTime dtEnd = DateTime.Now;
+            _testResultDtlModel = Func.GetTestFlowResultObject(pGUIDForTestBatchNo, dtStart, dtEnd, dtEnd.Subtract(dtStart).Milliseconds, _inputJson, _returnData, _testResult, _sMessage, _testRID);
+            if (pTestResultList != null)
+                pTestResultList.Add(_testResultDtlModel);
+
+            //Save result to DB.
+            if (pTestResultList != null) {
+                if (pTestResultList.Count >= 10) {
+                    if (Func.SaveTestFlowResult(null, pTestResultList, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, "", "") == true) {
+                        pTestResultList.Clear();
+                    }
+                }
+            }
+
+            return _testResultDtlModel;
+        }
+
+        public static TestFlowResultDtlModel GetTestFlowResultObject(string sTestBatchID, DateTime dtStart, DateTime dtEnd, int iDuration,
+                                                             string sInputJson, string sOutputJson, string sTestResult, string sTestResultMessage, long? sTestRID = null) {
+            TestFlowResultDtlModel testresult = new TestFlowResultDtlModel() {
+                wTestBatchID = sTestBatchID,
+                wTestFlowRID = sTestRID,
+                wTestStartDt = dtStart,
+                wTestEndDt = dtEnd,
+                wDuration = iDuration,
+                wProjectName = RollsMary.UnitTest.Global.TestInfo.Info().TestInfoDtl.Select(s => s.ProjectName).FirstOrDefault(),
+                wInputJson = sInputJson,
+                wResultJson = sOutputJson,
+                wTestResult = sTestResult,
+                wTestResultMessage = sTestResultMessage
+            };
+            return testresult;
+
+        }
         private static int GetObjectSize(object TestObject) {
             /*
             Calculates the lenght in bytes of an object and returns the size  
@@ -558,6 +983,18 @@ namespace RollsMary.UnitTest {
             bool _rtn = false;
             if (pType == "RESULT_CHECK") {
                 _rtn = true;
+            }
+            return _rtn;
+        }
+
+        public static ActionType GetActionType(string pType) {
+            ActionType _rtn = ActionType.NONE;
+            if (pType == "I") {
+                _rtn = ActionType.INSERT;
+            } else if (pType == "U") {
+                _rtn = ActionType.UPDATE;
+            } else if (pType == "D") {
+                _rtn = ActionType.DELETE;
             }
             return _rtn;
         }

@@ -15,6 +15,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __sharelst = new List<Option>();
 
         private static List<Option> __Colorlst = new List<Option>();
+        private static List<Option> __CardTypeLst = new List<Option>();
 
         static AgentAccountTypeLst() {
             __lst.Add(new Option() { Key = "1", Title = Lang.global_txtAgentAccountType1, Icon = "/RollsMary.Share;Component/Resources/images/Card_1-gradient_s.png" });
@@ -79,6 +80,17 @@ namespace RollsMary.Share.Global.OptionLst {
             __Colorlst.Add(new Option() { Key = "G02", Title = "#F460B5" });
             __Colorlst.Add(new Option() { Key = "G03", Title = "#55B85D" });
 
+            __CardTypeLst.Add(new Option() { Key = "S01", Title = Lang.global_txtAgentAccountType_S });
+            __CardTypeLst.Add(new Option() { Key = "S02", Title = Lang.global_txtAgentAccountType_S });
+            __CardTypeLst.Add(new Option() { Key = "A01", Title = Lang.global_txtAgentAccountType_A });
+            __CardTypeLst.Add(new Option() { Key = "A02", Title = Lang.global_txtAgentAccountType_A });
+            __CardTypeLst.Add(new Option() { Key = "A03", Title = Lang.global_txtAgentAccountType_A });
+            __CardTypeLst.Add(new Option() { Key = "N01", Title = Lang.global_txtAgentAccountType_N });
+            __CardTypeLst.Add(new Option() { Key = "G01", Title = Lang.global_txtAgentAccountType_G });
+            __CardTypeLst.Add(new Option() { Key = "G02", Title = Lang.global_txtAgentAccountType_G });
+            __CardTypeLst.Add(new Option() { Key = "G03", Title = Lang.global_txtAgentAccountType_G });
+
+
             _lstAll.AddRange(__lst);
             _lstAll.AddRange(__normallst);
             _lstAll.AddRange(__gamblerslst);
@@ -98,6 +110,8 @@ namespace RollsMary.Share.Global.OptionLst {
         public static List<Option> ShareOptions { get { return __sharelst; } }
 
         public static List<Option> Options_Color { get { return __Colorlst; } }
+
+        public static List<Option> Options_CardType { get { return __CardTypeLst; } }
 
         public static List<Option> Options_All {
             get {

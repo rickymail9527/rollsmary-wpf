@@ -194,58 +194,56 @@ namespace RollsMary.Wcf.Services {
                         }
                     }
 
-                    if (pRt.pTransferModelExtend.FlowCd == "SCMv3_APlay") {
-                        var tranDtl = _info.GetTelebetTranDtlByRowID(pRt.pTransferModelExtend.TelebetTranDtlRowID, ref _msg).FirstOrDefault();
-                        if (tranDtl != null) {
-                            SetProcessTelebetTranDtlFundInRefRt rt = new SetProcessTelebetTranDtlFundInRefRt();
-                            rt.pLst = new List<TelebetTranDtlFundInRef>();
-                            rt.pLst.Add(new TelebetTranDtlFundInRef {
-                                TelebetTranDtlRID = pRt.pTransferModelExtend.TelebetTranDtlRowID,
-                                ActionType = pRt.pTransferModelExtend.ActionType,
-                                AdmissionID = tranDtl.AdmissionID,
-                                UUID = pGUID,
-                                RecordState = "I",
-                                UpdBy = pRt.pTransferModel.wUpdBy.Value,
-                                UpdDT = DateTime.Now
-                            });
-                            _info.SetProcessTelebetTranDtlFundInRef(rt, ref _ErrCode, ref _msg);
-                        }
-                    } else if (pRt.pTransferModelExtend.FlowCd == "SCMv3_BPlay") {
-                        if (pRt.pTransferModelExtend.FinancialTranType == "CHIPB" || pRt.pTransferModelExtend.FinancialTranType == "CHIPI") {
-                            List<ChipTranMappingDtl> _tmpBPlayMappingLst = new List<ChipTranMappingDtl>();
+                    if (pRt.pTransferModelExtend.FlowCd == "SCMv3_APlay" || pRt.pTransferModelExtend.FlowCd == "SCMv3_BPlay") {
+                        List<TelebetTranDtlFundInRefModel> _tmpTelebetTranDtlFundInRefLst = new List<TelebetTranDtlFundInRefModel>();
+                        _tmpTelebetTranDtlFundInRefLst.Add(new TelebetTranDtlFundInRefModel {
+                            TelebetTranDtlRID = pRt.pTransferModelExtend.TelebetTranDtlRowID,
+                            ActionType = pRt.pTransferModelExtend.ActionType,
+                            AdmissionID = 0,//在sp處理了
+                            UUID = pGUID,
+                            RecordState = "I",
+                            UpdBy = pRt.pTransferModel.wUpdBy ?? 0,
+                            UpdDT = DateTime.Now
+                        });
+                        List<ChipTranMappingModel> _tmpBPlayMappingLst = new List<ChipTranMappingModel>();
+                        if (pRt.pTransferModelExtend.FlowCd == "SCMv3_BPlay" && pRt.pTransferModelExtend.FinancialTranType == "CHIPB" || pRt.pTransferModelExtend.FinancialTranType == "CHIPI") {
                             foreach (var item in rp.wLst.Where(s => s.wIsInternalTran == 'N' && s.wPrtPage == 1)) {
-                                _tmpBPlayMappingLst.Add(new ChipTranMappingDtl() {
+                                _tmpBPlayMappingLst.Add(new ChipTranMappingModel() {
                                     RowID = 0,
-                                    wChipTranRid = item.RowID ?? 0,
-                                    wType = pRt.pTransferModelExtend.FinancialTranType == "CHIPB" ? "BPLAY" : "BPLAY_B",
-                                    wRefRid = pRt.pTransferModelExtend.BPlayRefRowID,
-                                    wRefNo = pRt.pTransferModelExtend.BPlayRefNo,
+                                    ChipTranRid = item.RowID ?? 0,
+                                    RecType = pRt.pTransferModelExtend.FinancialTranType == "CHIPB" ? "BPLAY" : "BPLAY_B",
+                                    RefRid = pRt.pTransferModelExtend.BPlayRefRowID,
+                                    RefNo = pRt.pTransferModelExtend.BPlayRefNo,
                                     RecordState = "I"
                                 });
                             }
-                            SetChipTranMappingRt _chipMappingRt = new SetChipTranMappingRt();
-                            _chipMappingRt.pData = _tmpBPlayMappingLst;
-                            _chipMappingRt.bMainCompNo = pRt.pTransferModel.wCompNo;
-                            _info.SetChipTranMapping(_chipMappingRt, ref _ErrCode, ref _msg);
                         }
-
-                        if (string.IsNullOrEmpty(_msg) || _msg == "OK") {//B數確認也需要update到TelebetTranDtlFundInRef
-                            var tranDtl = _info.GetTelebetTranDtlByRowID(pRt.pTransferModelExtend.TelebetTranDtlRowID, ref _msg).FirstOrDefault();
-                            if (tranDtl != null) {
-                                SetProcessTelebetTranDtlFundInRefRt rt = new SetProcessTelebetTranDtlFundInRefRt();
-                                rt.pLst = new List<TelebetTranDtlFundInRef>();
-                                rt.pLst.Add(new TelebetTranDtlFundInRef {
-                                    TelebetTranDtlRID = pRt.pTransferModelExtend.TelebetTranDtlRowID,
-                                    ActionType = pRt.pTransferModelExtend.ActionType,
-                                    AdmissionID = tranDtl.AdmissionID,
-                                    UUID = pGUID,
-                                    RecordState = "I",
-                                    UpdBy = pRt.pTransferModel.wUpdBy.Value,
-                                    UpdDT = DateTime.Now
-                                });
-                                _info.SetProcessTelebetTranDtlFundInRef(rt, ref _ErrCode, ref _msg);
-                            }
-                        }
+                        SCMv3TeleBetApprovalFundInCompleteRt _scmv3TeleBetApprovalFundInCompleteRt = new SCMv3TeleBetApprovalFundInCompleteRt();
+                        _scmv3TeleBetApprovalFundInCompleteRt.pTelebetTranDtlRID = pRt.pTransferModelExtend.TelebetTranDtlRowID;
+                        _scmv3TeleBetApprovalFundInCompleteRt.pTelebetTranDtlFundInRefLst = _tmpTelebetTranDtlFundInRefLst;
+                        _scmv3TeleBetApprovalFundInCompleteRt.pChipTranMapping = _tmpBPlayMappingLst;
+                        _scmv3TeleBetApprovalFundInCompleteRt.pIsFundInComplete = pRt.pTransferModelExtend.IsFundInComplete;
+                        _scmv3TeleBetApprovalFundInCompleteRt.bMainCompNo = pRt.pTransferModel.wCompNo;
+                        _scmv3TeleBetApprovalFundInCompleteRt.pUpdBy = pRt.pTransferModel.wUpdBy ?? 0;
+                        _info.SCMv3TeleBetApprovalFundInComplete(_scmv3TeleBetApprovalFundInCompleteRt, ref _ErrCode, ref _msg);
+                    } else if (pRt.pTransferModelExtend.FlowCd == "SCMv3_EasyBet") {
+                        SCMv3EasyBetApprovalFundInCompleteRt _scmv3EasyBetApprovalFundInCompleteRt = new SCMv3EasyBetApprovalFundInCompleteRt();
+                        _scmv3EasyBetApprovalFundInCompleteRt.pTelebetTranDtlRID = pRt.pTransferModelExtend.TelebetTranDtlRowID;
+                        _scmv3EasyBetApprovalFundInCompleteRt.pUUIDChipB = pRt.pTransferModelExtend.ActionType == "CHIPB" ? pGUID : string.Empty;
+                        _scmv3EasyBetApprovalFundInCompleteRt.pUUIDMarker = pRt.pTransferModelExtend.ActionType == "MARKER" ? pGUID : string.Empty;
+                        _scmv3EasyBetApprovalFundInCompleteRt.pTelebetWalletTranRID = pRt.pTransferModelExtend.wTelebetWalletRowID;
+                        _scmv3EasyBetApprovalFundInCompleteRt.pIsFundInComplete = pRt.pTransferModelExtend.IsFundInComplete;
+                        _scmv3EasyBetApprovalFundInCompleteRt.bMainCompNo = pRt.pTransferModel.wCompNo;
+                        _scmv3EasyBetApprovalFundInCompleteRt.pUpdBy = pRt.pTransferModel.wUpdBy ?? 0;
+                        _info.SCMv3EasyBetApprovalFundInComplete(_scmv3EasyBetApprovalFundInCompleteRt, ref _ErrCode, ref _msg);
+                    } else if (pRt.pTransferModelExtend.FlowCd == "EasyBetWallet_V3") {
+                        SetProcessTelebetWalletTranCompleteRt _setProcessTelebetWalletTranCompleteRt = new SetProcessTelebetWalletTranCompleteRt();
+                        _setProcessTelebetWalletTranCompleteRt.pUUIDChipB = pRt.pTransferModelExtend.ActionType == "CHIPB" ? pGUID : string.Empty;
+                        _setProcessTelebetWalletTranCompleteRt.pUUIDMarker = pRt.pTransferModelExtend.ActionType == "MARKER" ? pGUID : string.Empty;
+                        _setProcessTelebetWalletTranCompleteRt.pTelebetWalletTranRID = pRt.pTransferModelExtend.wTelebetWalletRowID;
+                        _setProcessTelebetWalletTranCompleteRt.bMainCompNo = pRt.pTransferModel.wCompNo;
+                        _setProcessTelebetWalletTranCompleteRt.pUpdBy = pRt.pTransferModel.wUpdBy ?? 0;
+                        _info.SetProcessTelebetWalletTranComplete(_setProcessTelebetWalletTranCompleteRt, ref _ErrCode, ref _msg);
                     } else if (pRt.pTransferModelExtend.FlowCd == "POKERCENTREDTL") {
                         SetPokerTranCentreResponseRt rt = new SetPokerTranCentreResponseRt() {
                             pRowID = pRt.pTransferModelExtend.PokerTranCentreRowID,

@@ -13,11 +13,10 @@ using RollsMary.WebAPIEMI.Controllers.V1;
 using RollsMary.WebAPI.LIMO.Models;
 using RollsMary.WebAPILIMO.Controllers.V1;
 
-namespace RollsMary.WebAPI.Test
-{
+namespace RollsMary.WebAPI.Test {
     [TestFixture()]
-    public class WebAPI_LIMO_Test
-    {
+    public class WebAPI_LIMO_Test {
+        /*
         private List<TestCaseModel> __testCaseList = null;
         private ApiLIMOController __info = null;
 
@@ -140,10 +139,7 @@ namespace RollsMary.WebAPI.Test
             }
             WebAPI_Helper.TestPass(_tcl.Count.ToString());
         }
-
-
-
-      
+        */
 
     }
 }

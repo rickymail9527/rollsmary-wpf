@@ -105,6 +105,7 @@
     <Compile Include="ResponseModels\Booking\GetAgentChipsByCage_CRMRp.cs" />
     <Compile Include="ResponseModels\Booking\GetAgentIdentityRp.cs" />
     <Compile Include="ResponseModels\Booking\GetAgentPortraitForDeptRoomRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAllotmentRoomLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetAssignedRoomTaskSheetLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingByCashTransferRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingFerryTicketsAllotmentLstRp.cs" />
@@ -212,7 +213,7 @@
     <Compile Include="ResponseModels\Booking\GetPrivatePlaneRouteDtlLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetRestaurantSettingByNameRp.cs" />
     <Compile Include="ResponseModels\Booking\GetRestaurantSettingsRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetRollingAndWinLossForThreeMonthRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetRollingWinLossForDeptRoomRp.cs" />
     <Compile Include="ResponseModels\Booking\GetRoomAllotmentDailyRecordRp.cs" />
     <Compile Include="ResponseModels\Booking\GetRoomAllotmentNoServiceCounterRp.cs" />
     <Compile Include="ResponseModels\Booking\GetRoomAllotmentRp.cs" />
@@ -257,7 +258,6 @@
     <Compile Include="ResponseModels\Booking\SetPersonTravelDocRp.cs" />
     <Compile Include="ResponseModels\Booking\ActionCheckInServiceRp.cs" />
     <Compile Include="ResponseModels\Booking\SetRoomAllotmentDailyRecordRp.cs" />
-    <Compile Include="ResponseModels\Booking\SetSMSDeptResponseRoomRp.cs" />
     <Compile Include="ResponseModels\Booking\SetTicketPricingRp.cs" />
     <Compile Include="ResponseModels\Booking\SetTravelAgencyInvoiceRp.cs" />
     <Compile Include="ResponseModels\Booking\SetUnitPriceAndCostByRowIdRp.cs" />
@@ -430,6 +430,7 @@
     <Compile Include="ResponseModels\Report\GetServiceCounter_ReportRp.cs" />
     <Compile Include="ResponseModels\Report\GetTravelAgencyList_ReportRp.cs" />
     <Compile Include="ResponseModels\Share\GetAgentAuthTelByCodeInRp.cs" />
+    <Compile Include="ResponseModels\Share\GetAgentFollowLstRp.cs" />
     <Compile Include="ResponseModels\Share\GetPurchaseLotNoForShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetServiceCounterDeptTel_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetSMSAdditionalExpensesBookingRp.cs" />

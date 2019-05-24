@@ -153,7 +153,8 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
                         PlayType = "OPERATE",
                         RefNo = string.IsNullOrEmpty(OperateRefNo) ? "" : OperateRefNo,//如果一開始有記錄，清空的話，update為Empty
                         RecordState = "U",
-                        SysStatus = 'O'
+                        SysStatus = 'O',
+                        IsCallApiFundInBPlayInfo = "Y"
                     });
                 } else if (!string.IsNullOrEmpty(OperateRefNo)) {
                     _setListResult.Add(new GetTelebetTranPlayTypeInfoListResult() {
@@ -162,7 +163,8 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
                         PlayType = "OPERATE",
                         RefNo = OperateRefNo,
                         RecordState = "I",
-                        SysStatus = 'O'
+                        SysStatus = 'O',
+                        IsCallApiFundInBPlayInfo = "Y"
                     });
                     _isCallOperationMonitorTableApi = true;
                 }
@@ -176,7 +178,8 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
                         PlayType = "BPLAY",
                         RefNo = BPlayRefNo,
                         RecordState = "U",
-                        SysStatus = 'O'
+                        SysStatus = 'O',
+                        IsCallApiFundInBPlayInfo = "Y"
                     });
                 } else if (!string.IsNullOrEmpty(BPlayRefNo)) {
                     _setListResult.Add(new GetTelebetTranPlayTypeInfoListResult() {
@@ -185,7 +188,8 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
                         PlayType = "BPLAY",
                         RefNo = BPlayRefNo,//如果一開始有記錄，清空的話，update為Empty
                         RecordState = "I",
-                        SysStatus = 'O'
+                        SysStatus = 'O',
+                        IsCallApiFundInBPlayInfo = "Y"
                     });
                 }
 

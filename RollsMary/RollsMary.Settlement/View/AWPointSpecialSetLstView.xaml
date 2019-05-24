@@ -42,7 +42,10 @@
                         </GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:Lang.txtCompName}" 
                                         DisplayMemberBinding="{Binding CompCName}" b:GridViewSort.PropertyName="CompCName"/>
-                        <GridViewColumn Header="{x:Static lang:Lang.wCreateDateAt}"
+                        <!--OP#27709 2019-05-09 新加一行 批核時卡類為-->
+                        <GridViewColumn Header="批核時卡類為"
+                                        DisplayMemberBinding="{Binding AccountType,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_CardType}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wSettingDate}"
                                         DisplayMemberBinding="{Binding CrtTimestamp, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" b:GridViewSort.PropertyName="CrtTimestamp"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wCrtBy}"
                                         DisplayMemberBinding="{Binding CrtByCName}" b:GridViewSort.PropertyName="CrtByCName"/>

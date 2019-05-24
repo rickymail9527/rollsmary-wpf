@@ -51,6 +51,13 @@ namespace RollsMary.Data.Infos.Report {
                     string _year = pYearMth.Substring(0, 4);
                     string _month = pYearMth.Substring(4, 2);
                     _allLst = _info.GetFoodDrinkBF(pCompNo, pCardCodeIn, pAgentCodeIn, _year, _month, pExpireYearMth, pShowReturn, pShowCurrent, pLineGrp, pLocationGrp, pIncludeInactiveAccount).ToList<GetRptFoodDrinkBFResult>();
+                    //_allLst = _info.GetFoodDrinkBF(10, "", "", "2015", "10", "", "Y", "N", "", "mac01", pIncludeInactiveAccount).ToList<GetRptFoodDrinkBFResult>();
+                    //_allLst = _info.GetFoodDrinkBF(0, "", "1000010180", "2017", "06", "", "Y", "N", "", "mac01", pIncludeInactiveAccount).ToList<GetRptFoodDrinkBFResult>();
+                    //_allLst = _info.GetFoodDrinkBF(61, "", "", "2017", "06", "", "N", "N", "", "mac01", pIncludeInactiveAccount).ToList<GetRptFoodDrinkBFResult>();
+                    //_allLst = _info.GetFoodDrinkBF(61, "", "", "2017", "06", "", "Y", "N", "", "mac01", pIncludeInactiveAccount).ToList<GetRptFoodDrinkBFResult>();
+                    //_allLst = _info.GetFoodDrinkBF(0, "", "", "2017", "06", "", "N", "N", "", "mac01", pIncludeInactiveAccount).ToList<GetRptFoodDrinkBFResult>();
+ 
+
                 }
 
                 if (_allLst.Count() > 0) {
@@ -76,7 +83,7 @@ namespace RollsMary.Data.Infos.Report {
                 //else if (__wcf.GetMCompany().Where(q => q.wCompNo == pCompNo).Any())
                 //    pCompaniesStr = string.Join(",", __wcf.GetMCompany().Where(q => q.wCompNo == pCompNo).Select(q => q.wCName).ToArray<string>());
 
-                char[] _ALChars = "DEFGHI".ToCharArray();
+                char[] _ALChars = "DEFGHIJKL".ToCharArray();
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _tempWS = __excel.Worksheets[0];
@@ -84,9 +91,9 @@ namespace RollsMary.Data.Infos.Report {
                 _tempWS.Cells["A1"].Value = __compGroupName + Lang.typeRFOODDRINKBFRPT_Report;
                 _tempWS.Cells["B2"].Value = pCompaniesStr;
                 _tempWS.Cells["B3"].Value = pYearMth.Substring(0, 4) + "-" + pYearMth.Substring(4, 2);
-                _tempWS.Cells["I2"].Value = __compMainName;
-                _tempWS.Cells["I3"].Value = __localDateTimeNow.ToString("yyyy-MM-dd HH:mm ");
-                _tempWS.Cells["L3"].Value = Lang.txtDisplay + ": " + ((pShowReturn == "N") ? Lang.txtFReRecord +
+                _tempWS.Cells["L2"].Value = __compMainName;
+                _tempWS.Cells["L3"].Value = __localDateTimeNow.ToString("yyyy-MM-dd HH:mm ");
+                _tempWS.Cells["O3"].Value = Lang.txtDisplay + ": " + ((pShowReturn == "N") ? Lang.txtFReRecord +
                                         ((pShowCurrent == "N") ? "" : "(" + Lang.txtTMthRecord + ")") : Lang.txtAccURecord);
                 int _tempStartRow = 5;
 
@@ -94,15 +101,18 @@ namespace RollsMary.Data.Infos.Report {
                     ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                     List<GetRptFoodDrinkBFResult> _lst = _itemLst.Value;
                     int _startRow = _tempStartRow;
-                    _ws.Cells["E2"].Value = Lang.wCurrCode + ":";
-                    _ws.Cells["F2"].Value = _itemLst.Key;
+                    _ws.Cells["H2"].Value = Lang.wCurrCode + ":";
+                    _ws.Cells["I2"].Value = _itemLst.Key;
                     string _rowNumStr = _startRow.ToString();
                     List<string> _agentNameLst = _lst.Where(w => w.wAgentCode_Display != "").OrderBy(o => o.wAgentCode_Display).Select(s => s.wAgentCode_Display).Distinct().ToList();
                     decimal _totalwInAmtShare = 0;
+                    decimal decimal_totalwInAmt_wynn = 0;
                     decimal _totalwInAmtNonShare = 0;
                     decimal _totalwTotSetAmtShare = 0;
+                    decimal decimal_totalwTotSetAmt_wynn = 0;
                     decimal _totalwTotSetAmtNonShare = 0;
                     decimal _totalwBalShare = 0;
+                    decimal decimal_totalwBal_wynn = 0;
                     decimal _totalwBalNonShare = 0;
 
                     foreach (var _ac in _agentNameLst) {
@@ -121,14 +131,17 @@ namespace RollsMary.Data.Infos.Report {
                             //_ws.Cells["C" + _rowNumStr].Value = item.wCompName;
                             _ws.Cells["C" + _rowNumStr].Value = item.wCageCName;
                             _ws.Cells["D" + _rowNumStr].Value = item.wInAmtShare;
-                            _ws.Cells["E" + _rowNumStr].Value = item.wInAmtNonShare;
-                            _ws.Cells["F" + _rowNumStr].Value = item.wTotSetAmtShare;
-                            _ws.Cells["G" + _rowNumStr].Value = item.wTotSetAmtNonShare;
-                            _ws.Cells["H" + _rowNumStr].Value = item.wBalShare;
-                            _ws.Cells["I" + _rowNumStr].Value = item.wBalNonShare;
-                            _ws.Cells["J" + _rowNumStr].Value = item.wYearMth;
-                            _ws.Cells["K" + _rowNumStr].Value = item.wExpirePeriod;
-                            _ws.Cells["L" + _rowNumStr].Value = item.wRemark;
+                            _ws.Cells["E" + _rowNumStr].Value = item.wInAmt_wynn;
+                            _ws.Cells["F" + _rowNumStr].Value = item.wInAmtNonShare;
+                            _ws.Cells["G" + _rowNumStr].Value = item.wTotSetAmtShare;
+                            _ws.Cells["H" + _rowNumStr].Value = item.wTotSetAmt_wynn;
+                            _ws.Cells["I" + _rowNumStr].Value = item.wTotSetAmtNonShare;
+                            _ws.Cells["J" + _rowNumStr].Value = item.wBalShare;
+                            _ws.Cells["K" + _rowNumStr].Value = item.wBal_wynn;
+                            _ws.Cells["L" + _rowNumStr].Value = item.wBalNonShare;
+                            _ws.Cells["M" + _rowNumStr].Value = item.wYearMth;
+                            _ws.Cells["N" + _rowNumStr].Value = item.wExpirePeriod;
+                            _ws.Cells["O" + _rowNumStr].Value = item.wRemark;
 
                             foreach (char _c in _ALChars) {
                                 _ws.Cells[_c + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
@@ -139,10 +152,13 @@ namespace RollsMary.Data.Infos.Report {
                             _rowNumStr = _startRow.ToString();
 
                             _totalwInAmtShare += item.wInAmtShare ?? 0;
+                            decimal_totalwInAmt_wynn += item.wInAmt_wynn ?? 0;
                             _totalwInAmtNonShare += item.wInAmtNonShare ?? 0;
                             _totalwTotSetAmtShare += item.wTotSetAmtShare ?? 0;
+                            decimal_totalwTotSetAmt_wynn += item.wTotSetAmt_wynn ?? 0;
                             _totalwTotSetAmtNonShare += item.wTotSetAmtNonShare ?? 0;
                             _totalwBalShare += item.wBalShare ?? 0;
+                            decimal_totalwBal_wynn += item.wBal_wynn ?? 0;
                             _totalwBalNonShare += item.wBalNonShare ?? 0;
                         }
 
@@ -165,11 +181,14 @@ namespace RollsMary.Data.Infos.Report {
 
                         crr["C"].Value = Lang.txtSum + ":";
                         crr["D"].Value = _totalwInAmtShare;
-                        crr["E"].Value = _totalwInAmtNonShare;
-                        crr["F"].Value = _totalwTotSetAmtShare;
-                        crr["G"].Value = _totalwTotSetAmtNonShare;
-                        crr["H"].Value = _totalwBalShare;
-                        crr["I"].Value = _totalwBalNonShare;
+                        crr["E"].Value = decimal_totalwInAmt_wynn;
+                        crr["F"].Value = _totalwInAmtNonShare;
+                        crr["G"].Value = _totalwTotSetAmtShare;
+                        crr["H"].Value = decimal_totalwTotSetAmt_wynn;
+                        crr["I"].Value = _totalwTotSetAmtNonShare;
+                        crr["J"].Value = _totalwBalShare;
+                        crr["K"].Value = decimal_totalwBal_wynn;
+                        crr["L"].Value = _totalwBalNonShare;
 
                         foreach (char _c in _ALChars) {
                             crr[_c.ToString()].Style.NumberFormat = "#,###;-#,###";

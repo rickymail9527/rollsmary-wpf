@@ -15,7 +15,7 @@
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
         <convert:CRMLookupConverter x:Key="CRMLookupConverter" />
     </local:BaseCore.Resources>
-    
+
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
             <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.txtRoomBookingLst}" />
@@ -170,6 +170,8 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wDebitServiceCounterName}" Header="{x:Static lang:Lang.txtQueryDebitServiceCounterName}" />
                         <!--  活動代碼  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wEventCodeByName}" Header="{x:Static lang:Lang.txtQueryEventCodeByName}" />
+                        <!--  預訂來源  -->
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wSource}" Header="{x:Static lang:Lang.txtBookingSource}" />-->
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

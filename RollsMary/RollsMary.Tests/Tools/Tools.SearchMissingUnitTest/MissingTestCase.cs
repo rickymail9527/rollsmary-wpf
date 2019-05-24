@@ -1,7 +1,12 @@
-﻿using System.Configuration;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Reflection;
+using System.Configuration;
 using System.Data.SqlClient;
 using Microsoft.Office.Interop.Excel;
 using MissingUnitTestCases.Model;
+// Rollsmary
 using RollsMary.Data.Infos.Accounting;
 using RollsMary.Data.Infos.Accounting.Tests;
 using RollsMary.Data.Infos.Base;
@@ -64,11 +69,9 @@ using RollsMary.Data.Infos.Poker;
 using RollsMary.Data.Infos.Poker.Tests;
 using RollsMary.Data.Infos.Report.Tests;
 using RollsMary.Data.Infos;
-
-
-
+using AgentInfo = RollsMary.Data.Infos.Agent.AgentInfo;
+using AgentInfoTests = RollsMary.Data.Infos.Agent.Tests.AgentInfoTests;
 //CRM
-
 using CRM.Data.Infos.Booking;
 using CRM.Data.Infos.Booking.Tests;
 using CRM.Data.Infos.Inventory;
@@ -82,21 +85,15 @@ using CRM.Data.Infos.Other.Tests;
 using CRMReportInfo = CRM.Data.Infos.Report.ReportInfo;
 using CRMExcelReportInfo = CRM.Data.Infos.Report.ExcelReport.ExcelReportInfo;
 using CRMReportInfoTests = CRM.DataTests.Infos.Report.ReportInfoTest;
-
 using CRM.Data.Infos.Share;
 using CRM.Data.Infos.Share.Tests;
 using CRMAgentInfo = CRM.Data.Infos.Agent.AgentInfo;
 using CRMAgentInfoTests = CRM.Data.Infos.Agent.Tests.AgentInfoTests;
-
-
 //using CRM.DataTests.Features;
+// WebApi
+using RollsMarySCMWebApiInfo = RollsMary.WebAPI.SCM.Info.DataAccessObject;
+using RollsMarySCMWebApiInfoTests = RollsMary.WebAPI.SCM.Info.Tests.SCMv3Tests;
 
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Reflection;
-using AgentInfo = RollsMary.Data.Infos.Agent.AgentInfo;
-using AgentInfoTests = RollsMary.Data.Infos.Agent.Tests.AgentInfoTests;
 
 
 namespace MissingUnitTestCases {
@@ -120,6 +117,8 @@ namespace MissingUnitTestCases {
             List<CompareModel> lstClasses = new List<CompareModel>();
             CompareModel cls_Test = new CompareModel();
 
+            // Rollsmary
+            //--------------------------------------------------------------------------------
             CompareModel cls_AccountingInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() };
             cls_AccountingInfo.Project = "RollsMary";
             cls_AccountingInfo.ClassName = "AccountingInfo";
@@ -433,10 +432,17 @@ namespace MissingUnitTestCases {
             cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRMReportInfoTests) });
             lstClasses.Add(cls_Test);
 
+            // WebApi
+            //--------------------------------------------------------------------------------
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_SCMInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(RollsMarySCMWebApiInfo) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(RollsMarySCMWebApiInfoTests) });
+            lstClasses.Add(cls_Test);
+
 
             //--------------------------------------------------------------------------
-
-
             System.Data.DataTable dtMissTest = new System.Data.DataTable();
             List<MethodDtl> sourceMethods = null;
             List<MethodDtl> desMethods;
@@ -473,7 +479,6 @@ namespace MissingUnitTestCases {
 
             }
 
-
             DataSet ds = new DataSet();
             ds.Tables.Add(dtMissTest);
             if (getUnitTestMethodList == "") {
@@ -481,7 +486,6 @@ namespace MissingUnitTestCases {
             } else {
                 ExportToExcel(ds);
             }
-
         }
 
         private List<MethodDtl> GetMethods(List<CompareDtlModel> ClassInfoList) {
@@ -603,7 +607,7 @@ namespace MissingUnitTestCases {
 
             // open DB connection
             SqlConnection _sqlConn = new SqlConnection(__connectionStrDict["UNITTEST"]);
-            SqlCommand _sqlCmd = new SqlCommand("spa.UnitTest_AddSearchMissing", _sqlConn);
+            SqlCommand _sqlCmd = new SqlCommand("qaSpa.UnitTest_AddSearchMissing", _sqlConn);
             _sqlCmd.CommandType = CommandType.StoredProcedure;
             _sqlConn.Open();
 

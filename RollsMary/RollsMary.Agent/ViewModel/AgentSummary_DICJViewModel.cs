@@ -239,6 +239,7 @@ namespace RollsMary.Agent.ViewModel {
         public AgentSummary_DICJViewModel(Service.IAgentRepository pRepository) {
             __repository = pRepository;
 
+            EditAccountTypeCommand = new RelayCommand(OnEditAccountTypeCommand);
             Call_FinancialCentreCommand = new RelayCommand(Call_FinancialCentre);
             ShowAdvButtonCommand = new RelayCommand(() => ShowAgentSummaryAuthButton_ADV = !ShowAgentSummaryAuthButton_ADV);
             ShowDtl_Command = new RelayCommand<object>((param) => Check_Detail(param as string));
@@ -289,6 +290,7 @@ namespace RollsMary.Agent.ViewModel {
 
         #region commands
 
+        public RelayCommand EditAccountTypeCommand { get; private set; }
         public RelayCommand Call_FinancialCentreCommand { get; private set; }
         public RelayCommand ShowAdvButtonCommand { get; private set; }
         public RelayCommand<object> ShowDtl_Command { get; private set; }
@@ -4051,6 +4053,9 @@ namespace RollsMary.Agent.ViewModel {
             }, true, ActionType.EDIT);
         }
 
+        private void OnEditAccountTypeCommand() {
+            Check_ActionCodeProcess("VIEW", null, ViewModelCode.POPUPAGENTACCOUNTTYPEDTL);
+        }
 
         private void OnEditAgentIDCommand() {
             CreatePopup(typeof(AgentIdentityLstView), "", new ModelBase() {
@@ -4466,6 +4471,15 @@ namespace RollsMary.Agent.ViewModel {
                            },
                           true, ActionType.EDIT);
 
+                    break;
+
+                case ViewModelCode.POPUPAGENTACCOUNTTYPEDTL:
+                    CreatePopup(typeof(View.Popup.PopupAgentAccountTypeDtlView), "", new ModelBase() {
+                        bRowID = AgentSummaryData.RowID,
+                        bData = AgentSummaryData,
+                        bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                        bFunctionCd = ViewModelCode.POPUPAGENTACCOUNTTYPEDTL,
+                    }, true, ActionType.EDIT);
                     break;
             }
         }

@@ -2087,7 +2087,7 @@ namespace RollsMary.Rolling.ViewModel {
                 else if (item.wTranType == "CIO")
                     _iouTypeRemark = Lang.RollTypeCodeCIOU;
 
-                _iouRemark = _iouRemark + (string.IsNullOrEmpty(_iouRemark) ? "" : " ") + _iouTypeRemark + "#" + item.wRefNo;
+                _iouRemark = _iouRemark + (string.IsNullOrEmpty(_iouRemark) ? "" : " ") + _iouTypeRemark + "#" + item.wRefNo + " ";
             }
 
 
@@ -2100,7 +2100,7 @@ namespace RollsMary.Rolling.ViewModel {
                     cardResult.wCName = UcAgentVM.wAgentCName;
                     cardResult.wCardCode = card.wCardCode;
                     cardResult.wRolling = card.wRolling;
-                    cardResult.wRemark = _iouRemark;
+                    cardResult.wRemark = string.Concat((wDrawNNChipAmount > 0 ? (string.Concat(Lang.txtNNChip, (card.wRolling / 10000).ToString(), Lang.tenk) + " ") : ""), _iouRemark , card.wRemark);
                     cardResult.wKey = (wDrawAmount > 0 || ChipTranLst.Count > 0 || IOULst.Count > 0) ? 'Y' : 'N';
                     pTCM.TransferCentreResult.Add(cardResult);
                 }
@@ -2159,6 +2159,22 @@ namespace RollsMary.Rolling.ViewModel {
 
 
                 });
+
+                string _iouRemark = string.Empty;
+                string _iouTypeRemark = string.Empty;
+
+                foreach (var item in IOULst) {
+                    _iouTypeRemark = "";
+                    if (item.wTranType == "SO")
+                        _iouTypeRemark = "M";
+                    else if (item.wTranType == "IO")
+                        _iouTypeRemark = "U";
+                    else if (item.wTranType == "CIO")
+                        _iouTypeRemark = Lang.RollTypeCodeCIOU;
+
+                    _iouRemark = _iouRemark + (string.IsNullOrEmpty(_iouRemark) ? "" : " ") + _iouTypeRemark + "#" + item.wRefNo + " ";
+                }
+
                 foreach (GetRollTranDtlByTranNoResult rollData in CardListData) {
                     if (rollData.wRolling != 0) {
                         rbm.RollingDtl.Add(new RollingDetailModel() {
@@ -2174,7 +2190,11 @@ namespace RollsMary.Rolling.ViewModel {
                             wIOURefNo = "",
                             wShowType = "",
                             wTelbSessionID = rollData.wTelbSessionID ?? 0,
-                            wRemark = rollData.wRemark ?? "",
+                            wRemark = 
+                                string.Concat(
+                                (wDrawNNChipAmount > 0 ? (string.Concat(Lang.txtNNChip, (rollData.wRolling/ 10000).ToString(), Lang.tenk) + " ") : "")
+                                , _iouRemark
+                                , rollData.wRemark ?? "" ) ,
                             wSetType = rollData.wSetType,
                             wGuid = __Guid,
                             wRolling = rollData.wRolling,

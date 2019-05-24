@@ -102,6 +102,7 @@
     <Compile Include="Helpers\CRMRptOptionLst\AirTicketSupplierLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\BookingTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\CheckInStatusLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\CompanyLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ExpenseTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\FerryClassLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\DeptRoomEventLst.cs" />
@@ -110,6 +111,7 @@
     <Compile Include="Helpers\CRMRptOptionLst\FerryTicketTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\HeliRouteLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\HeliSupplierLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\HotelLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\PrivatePlaneSupplierLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ServiceCounterLogLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ServiceCounterLogTypeList.cs" />

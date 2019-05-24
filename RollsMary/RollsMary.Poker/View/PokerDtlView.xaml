@@ -855,30 +855,30 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding EndDT, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.global_txtEndTime}" />
 
                                         <GridViewColumn DisplayMemberBinding="{Binding RecStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PokerInsuranceStatusOptLst.Options}}" Header="{x:Static lang:Lang.global_txtStatus}" />
-                                        <!--      <GridViewColumn Header="">
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <Button
-                                                    Width="50"
-                                                    Margin="5,0,0,0"
-                                                    Command="{Binding Path=DataContext.Call_PokerInsuranceBettingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Content="{x:Static lang:Lang.txtBet}">
+                                        <GridViewColumn Header="">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button
+                                                        Width="50"
+                                                        Margin="5,0,0,0"
+                                                        Command="{Binding Path=DataContext.Call_PokerInsuranceBettingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        Content="{x:Static lang:Lang.txtBet}">
 
-                                                    <Button.Style>
-                                                        <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
-                                                            <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding RecStatus}" Value="T">
-                                                                    <Setter Property="IsEnabled" Value="False" />
-                                                                </DataTrigger>
-                                                            </Style.Triggers>
-                                                        </Style>
-                                                    </Button.Style>
-                                                </Button>
+                                                        <Button.Style>
+                                                            <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding RecStatus}" Value="T">
+                                                                        <Setter Property="IsEnabled" Value="False" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Button.Style>
+                                                    </Button>
 
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>-->
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
 
                                     </GridView>
                                 </b:ListViewEx.View>

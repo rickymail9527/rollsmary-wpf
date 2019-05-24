@@ -19,22 +19,24 @@ namespace CRM.Booking.Helper.OptionLst {
                     __statusLst.Where(item => item.Key == key).Foreach(item => item.Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(color)));
                 });
 
-                _action("RA", "#FFF5A623"); // 需求申请 --> CL
-                _action("CB", "#FFF5A623"); // 客人自訂 --> CL3
-                _action("RQ", "#FFF5A623"); // 排隊 --> CB、CL
-                _action("CL", "#FFD74153"); // 客人取消 --> 
+                _action("RA", "#FFF5A623");    // 需求申请 --> CL
+                _action("CB", "#FFF5A623");    // 客人自訂 --> CL3
+                _action("RQ", "#FFF5A623");    // 排隊 --> CB、CL
+                _action("CL", "#FFD74153");    // 取消行程 --> 
                 _action("CS_RQ", "#FFF5A623"); // CS排隊
-                _action("CS_RA", "#FF4B8C00"); // CS直批 --> CL3
-                _action("CS_RJ", "#FFD74153"); // CS拒絕 --> CS_RJ
-                _action("CS_RC", "#FF4B8C00"); // CS確認 --> CL2
                 _action("CS_RU", "#FFF5A623"); // CS更正 --> CL2
+                _action("CS_RA", "#FF4B8C00"); // CS直批 --> CL3
+                _action("CS_RC", "#FF4B8C00"); // CS確認 --> CL2
+                _action("CS_RJ", "#FFD74153"); // CS拒絕 --> CS_RJ
                 _action("CS_ST", "#FF4B8C00"); // CS轉介太旅
-                _action("RC", "#FF4B8C00"); // 需要確認  --> CL3
-                _action("RU", "#FFF5A623"); // 需要更正  --> CL2
-                _action("CL2", "#FFD74153"); // 客人取消(2)
-                _action("CL3", "#FFD74153"); // 客人取消(3)
                 _action("CS_AH", "#FF4B8C00"); // 確認派房
-                _action("TK", "#FF4B8C00"); // 已取匙
+                _action("CS_UQ", "#FFD74153"); // 不達標
+                _action("CS_MM", "#FFD74153"); // 輸入錯誤
+                _action("RC", "#FF4B8C00");    // 需要確認  --> CL3
+                _action("RU", "#FFF5A623");    // 需要更正  --> CL2
+                _action("CL2", "#FFD74153");   // 取消行程(2)
+                _action("CL3", "#FFD74153");   // 取消行程(3)
+                _action("TK", "#FF4B8C00");    // 已取匙
             }
 
             var _statusLst = new ObservableCollection<Option>();
