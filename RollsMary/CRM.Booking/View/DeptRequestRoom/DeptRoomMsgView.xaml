@@ -1,0 +1,347 @@
+﻿<UserControl
+    x:Class="CRM.Booking.View.DeptRequestRoom.DeptRoomMsgView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    Background="sc#0.7,1,1,1"
+    TextBlock.FontSize="14"
+    UseLayoutRounding="True"
+    SnapsToDevicePixels="True">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <ei:CallMethodAction MethodName="OnLoaded" TargetObject="{Binding}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ShareSkin.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+
+            <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
+            <!--  CS更正、需求更正  -->
+            <BindingProxy x:Key="RUProxy" Value="{Binding DeptRespRoomResult.DeptStatus, Converter={InList}, ConverterParameter='CS_RU,RU'}" />
+            <!--  客人取消1、客人取消2  -->
+            <BindingProxy x:Key="CLProxy" Value="{Binding DeptRespRoomResult.DeptStatus, Converter={InList}, ConverterParameter='CL,CL2'}" />
+
+            <Style x:Key="TitleTextBlockStyle" TargetType="{x:Type TextBlock}">
+                <Setter Property="Padding" Value="16,8" />
+                <Setter Property="Height" Value="34" />
+                <Setter Property="Width" Value="100" />
+                <Setter Property="TextAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="Foreground" Value="{StaticResource Faded_Blue_FF347BCC}" />
+            </Style>
+
+            <Style x:Key="ContentTextBlockStyle" TargetType="{x:Type TextBlock}">
+                <Setter Property="Padding" Value="0,8" />
+                <Setter Property="Width" Value="200" />
+                <Setter Property="TextAlignment" Value="Left" />
+                <Setter Property="Foreground" Value="{StaticResource Faded_Black_FF4B515F}" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid Width="932" VerticalAlignment="Center">
+        <i:Interaction.Behaviors>
+            <ei:MouseDragElementBehavior ConstrainToParentBounds="True" />
+        </i:Interaction.Behaviors>
+        <Rectangle RadiusX="8" RadiusY="8" Fill="{StaticResource Faded_FF347BCC_FF2CA4DE}">
+            <Rectangle.Effect>
+                <DropShadowEffect BlurRadius="16" Opacity="0.5" ShadowDepth="0" />
+            </Rectangle.Effect>
+        </Rectangle>
+        <DockPanel BorderProxy.RadiusX="8" BorderProxy.RadiusY="8">
+            <Grid DockPanel.Dock="Top" Height="48">
+                <TextBlock Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Run Text="{Binding DeptReqRoomResult.wRequestNo, Mode=OneWay, StringFormat='{}{0} -'}" />
+                    <Run>
+                        <Run.Style>
+                            <Style TargetType="{x:Type Run}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Source={StaticResource RUProxy}, Path=Value}" Value="True">
+                                        <Setter Property="Text" Value="{x:Static lang:Lang.txtUpdateDeptRespRoomTitle}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Source={StaticResource CLProxy}, Path=Value}" Value="True">
+                                        <Setter Property="Text" Value="{x:Static lang:Lang.txtCancelDeptRespRoomTitle}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Run.Style>
+                    </Run>
+                </TextBlock>
+                <Button Margin="16,0" HorizontalAlignment="Right" Style="{StaticResource CloseButtonStyle}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="Click">
+                            <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:DeptRoomMsgView}}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </Button>
+            </Grid>
+            <Border
+                Padding="16"
+                Background="White"
+                b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy, Mode=OneWay}">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="MouseLeftButtonDown">
+                        <i:EventAction Handle="True" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+                <StackPanel>
+                    <TextBlock
+                        TextAlignment="Left"
+                        FontWeight="Bold"
+                        Padding="16,0,0,0"
+                        Foreground="{StaticResource Faded_Blue_FF347BCC}"
+                        Text="{x:Static lang:Lang.txtDeptRequestRoomTitle}" />
+                    <Rectangle Height="2" Margin="0,8" Fill="{StaticResource Faded_Blue_FF347BCC}" />
+                    <StackPanel DataContext="{Binding DeptReqRoomResult, Mode=OneWay}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtAgentCodeInTitle}, StringFormat={}{0}：}" />
+                            <TextBlock Style="{StaticResource ContentTextBlockStyle}" Text="{Binding wAgentCode_Display}" />
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtAgentNameTitle}, StringFormat={}{0}：}" />
+                            <TextBlock Style="{StaticResource ContentTextBlockStyle}" Text="{Binding wAgentCode_Name}" />
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtAgentIdentityTitle}, StringFormat={}{0}：}" />
+                            <ComboBox
+                                Width="100"
+                                IsEnabled="False"
+                                Foreground="White"
+                                DisplayMemberPath="Title"
+                                HorizontalContentAlignment="Center"
+                                SelectedValuePath="Key"
+                                SelectedValue="{Binding wAgentIdentity, Mode=OneWay}"
+                                Background="{Binding RelativeSource={RelativeSource Self}, Path=SelectedItem.Color}"
+                                ItemsSource="{Binding Value.AgentIdentityLst, Source={StaticResource DataContextProxy}}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtCheckInHotelTitle}, StringFormat={}{0}：}" />
+                            <ComboBox
+                                Height="34"
+                                Width="200"
+                                IsEnabled="False"
+                                VerticalAlignment="Top"
+                                Foreground="{StaticResource Faded_Black_FF4B515F}"
+                                DisplayMemberPath="Title"
+                                SelectedValuePath="KeyID"
+                                SelectedValue="{Binding wHotelRid, Mode=OneWay}"
+                                ItemsSource="{Binding Value.HotelLst, Source={StaticResource DataContextProxy}}" />
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtRoomTypeTitle}, StringFormat={}{0}：}" />
+                            <ComboBox
+                                Height="34"
+                                Width="200"
+                                IsEnabled="False"
+                                VerticalAlignment="Top"
+                                Foreground="{StaticResource Faded_Black_FF4B515F}"
+                                DisplayMemberPath="Title"
+                                SelectedValuePath="KeyID"
+                                SelectedValue="{Binding wRoomRid, Mode=OneWay}"
+                                ItemsSource="{Binding Value.HotelRoomLst, Source={StaticResource DataContextProxy}}" />
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtDeptRoomQtySummaryTitle}, StringFormat={}{0}：}" />
+                            <TextBlock Style="{StaticResource ContentTextBlockStyle}" TextWrapping="Wrap" Text="{Binding Value.ReqRoomQty, Source={StaticResource DataContextProxy}}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtCheckInDateTitle}, StringFormat={}{0}：}" />
+                            <TextBlock Style="{StaticResource ContentTextBlockStyle}" Text="{Binding wStartDate, StringFormat={}{0:yyyy-MM-dd}}" />
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtCheckOutDateTitle}, StringFormat={}{0}：}" />
+                            <TextBlock Style="{StaticResource ContentTextBlockStyle}" Text="{Binding wEndDate, StringFormat={}{0:yyyy-MM-dd}}" />
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtStatusTitle}, StringFormat={}{0}：}" />
+                            <ComboBox
+                                Width="200"
+                                IsEnabled="False"
+                                DisplayMemberPath="Title"
+                                SelectedValuePath="Key"
+                                SelectedValue="{Binding wReqStatus, Mode=TwoWay}"
+                                Foreground="{Binding RelativeSource={RelativeSource Self}, Path=SelectedItem.Color}"
+                                ItemsSource="{Binding Value.RespStatusLst, Source={StaticResource DataContextProxy}}" />
+                        </StackPanel>
+                        <DockPanel>
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtRemarkTitle}, StringFormat={}{0}：}" />
+                            <ScrollViewer
+                                FocusVisualStyle="{x:Null}"
+                                BorderBrush="{x:Null}"
+                                Width="Auto"
+                                MinHeight="32"
+                                MaxHeight="100">
+                                <TextBlock
+                                    TextWrapping="Wrap"
+                                    VerticalAlignment="Center"
+                                    Foreground="{StaticResource Faded_Black_FF4B515F}"
+                                    Text="{Binding wRemark}" />
+                            </ScrollViewer>
+                        </DockPanel>
+                    </StackPanel>
+                    <TextBlock
+                        FontWeight="Bold"
+                        Padding="16,16,0,0"
+                        Foreground="{StaticResource Faded_Blue_FF347BCC}"
+                        Text="{x:Static lang:Lang.txtDeptResponseRoomTitle}" />
+                    <Rectangle Height="2" Margin="0,8" Fill="{StaticResource Faded_Blue_FF347BCC}" />
+                    <StackPanel DataContext="{Binding DeptRespRoomResult}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtCheckInHotelTitle}, StringFormat={}{0}：}" />
+                            <ComboBox
+                                Height="34"
+                                Width="200"
+                                IsEnabled="False"
+                                VerticalAlignment="Top"
+                                Foreground="{StaticResource Faded_Black_FF4B515F}"
+                                DisplayMemberPath="Title"
+                                SelectedValuePath="KeyID"
+                                SelectedValue="{Binding HotelRid, Mode=OneWay}"
+                                ItemsSource="{Binding Value.HotelLst, Source={StaticResource DataContextProxy}}" />
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtRoomTypeTitle}, StringFormat={}{0}：}" />
+                            <ComboBox
+                                Height="34"
+                                Width="200"
+                                IsEnabled="False"
+                                VerticalAlignment="Top"
+                                Foreground="{StaticResource Faded_Black_FF4B515F}"
+                                DisplayMemberPath="Title"
+                                SelectedValuePath="KeyID"
+                                SelectedValue="{Binding RoomTypeRid, Mode=OneWay}"
+                                ItemsSource="{Binding Value.HotelRoomLst, Source={StaticResource DataContextProxy}}" />
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtDeptRoomQtySummaryTitle}, StringFormat={}{0}：}" />
+                            <TextBlock Style="{StaticResource ContentTextBlockStyle}" TextWrapping="Wrap" Text="{Binding Value.RespRoomQty, Source={StaticResource DataContextProxy}}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtHotelRefNo}, StringFormat={}{0}：}" />
+                            <TextBlock Style="{StaticResource ContentTextBlockStyle}" Text="{Binding HotelRefNo}" />
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtCheckInDateTitle}, StringFormat={}{0}：}" />
+                            <TextBlock Style="{StaticResource ContentTextBlockStyle}" Text="{Binding CheckInDate, StringFormat={}{0:yyyy-MM-dd}}" />
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtCheckOutDateTitle}, StringFormat={}{0}：}" />
+                            <TextBlock Style="{StaticResource ContentTextBlockStyle}" Text="{Binding CheckOutDate, StringFormat={}{0:yyyy-MM-dd}}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.Amount}, StringFormat={}{0}：}" />
+                            <TextBlock Style="{StaticResource ContentTextBlockStyle}" Text="{Binding TotalAmount, StringFormat='{}{0:#,##0.##}'}" />
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtDeptRoomDeptStatusTitle}, StringFormat={}{0}：}" />
+                            <DockPanel Width="200">
+                                <TextBlock
+                                    MaxWidth="24"
+                                    FontSize="18"
+                                    Foreground="Green"
+                                    FontFamily="{IconFontFamily}"
+                                    TextAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding IsApproved, Converter={ValueSelector Operator=Equal, TrueValue='&#xF00C;', FalseValue=''}, ConverterParameter='Y'}" />
+                                <ComboBox
+                                    IsEnabled="False"
+                                    DisplayMemberPath="Title"
+                                    SelectedValuePath="Key"
+                                    SelectedValue="{Binding DeptStatus, Mode=TwoWay}"
+                                    Foreground="{Binding RelativeSource={RelativeSource Self}, Path=SelectedItem.Color}"
+                                    ItemsSource="{Binding Value.DeptStatusLst, Source={StaticResource DataContextProxy}}" />
+                            </DockPanel>
+                            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding Source={x:Static lang:Lang.txtDeptRoomReqStatusTitle}, StringFormat={}{0}：}" />
+                            <ComboBox
+                                Width="200"
+                                IsEnabled="False"
+                                DisplayMemberPath="Title"
+                                SelectedValuePath="Key"
+                                SelectedValue="{Binding ResponseStatus, Mode=TwoWay}"
+                                Foreground="{Binding RelativeSource={RelativeSource Self}, Path=SelectedItem.Color}"
+                                ItemsSource="{Binding Value.RespStatusLst, Source={StaticResource DataContextProxy}}" />
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock FontWeight="Bold" Padding="16,16,0,0" Foreground="{StaticResource Faded_Blue_FF347BCC}">
+                        <TextBlock.Style>
+                            <Style TargetType="{x:Type TextBlock}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Source={StaticResource RUProxy}, Path=Value}" Value="True">
+                                        <Setter Property="Text" Value="{x:Static lang:Lang.txtUpdateDeptRespRoomTitle}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Source={StaticResource CLProxy}, Path=Value}" Value="True">
+                                        <Setter Property="Text" Value="{x:Static lang:Lang.txtCancelDeptRespRoomTitle}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <Rectangle Height="2" Margin="0,8" Fill="{StaticResource Faded_Blue_FF347BCC}" />
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <TextBlock HorizontalAlignment="Left">
+                            <TextBlock.Style>
+                                <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TitleTextBlockStyle}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Source={StaticResource RUProxy}, Path=Value}" Value="True">
+                                            <Setter Property="Text" Value="{x:Static lang:Lang.txtUpdateDeptRespRoomContent}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Source={StaticResource CLProxy}, Path=Value}" Value="True">
+                                            <Setter Property="Text" Value="{x:Static lang:Lang.txtCancelDeptRespRoomReason}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBlock
+                            Grid.Row="1"
+                            Padding="20,10"
+                            Foreground="DarkGray"
+                            Visibility="{Binding Content, Converter={ValueSelector TrueValue='Visible', FalseValue='Collapsed'}, ConverterParameter=''}">
+                            <Run Text="{x:Static lang:Lang.msgInfoPlsInput}" /><Run>
+                                <Run.Style>
+                                    <Style TargetType="{x:Type Run}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Source={StaticResource RUProxy}, Path=Value}" Value="True">
+                                                <Setter Property="Text" Value="{x:Static lang:Lang.txtUpdateDeptRespRoomContent}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Source={StaticResource CLProxy}, Path=Value}" Value="True">
+                                                <Setter Property="Text" Value="{x:Static lang:Lang.txtCancelDeptRespRoomReason}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Run.Style>
+                            </Run>
+                        </TextBlock>
+                        <TextBox
+                            Grid.Row="1"
+                            Height="100"
+                            Margin="16,8"
+                            MaxLength="200"
+                            Background="Transparent"
+                            AcceptsReturn="True"
+                            TextWrapping="Wrap"
+                            VerticalContentAlignment="Top"
+                            VerticalScrollBarVisibility="Auto"
+                            Text="{Binding Content, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </Grid>
+                    <Rectangle Height="2" Margin="0,16" Fill="{StaticResource Faded_Blue_FF347BCC}" />
+                    <Button Height="45" Background="{StaticResource Faded_FF2CA4DE_FF347BCC}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Click">
+                                <ei:CallMethodAction MethodName="SaveButton_Click" TargetObject="{Binding}" />
+                            </i:EventTrigger>
+                            <i:EventTrigger EventName="Click">
+                                <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:DeptRoomMsgView}}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <Button.Style>
+                            <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ConfirmButtonStyle}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Source={StaticResource RUProxy}, Path=Value}" Value="True">
+                                        <Setter Property="Content" Value="{x:Static lang:Lang.txtUpdateRequirement}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Source={StaticResource CLProxy}, Path=Value}" Value="True">
+                                        <Setter Property="Content" Value="{x:Static lang:Lang.txtCancelRequirement}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </DockPanel>
+    </Grid>
+</UserControl>
