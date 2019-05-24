@@ -136,7 +136,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
             }
 
             string sNew = AgentDtlResult.wAccountType.Substring(0, 1);
-            string sOld = wAccountType_Org.Substring(0, 1);
+            string sOld = string.IsNullOrWhiteSpace(wAccountType_Org) ? "" : wAccountType_Org.Substring(0, 1);
 
             if (AgentDtlResult.wAgentLevel <= 3) {
                 if (sOld == "A" && sNew == "N") {

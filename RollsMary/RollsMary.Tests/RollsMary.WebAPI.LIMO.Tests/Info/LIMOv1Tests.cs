@@ -92,20 +92,6 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
         //}
 
         /*
-       //[Test()]
-        //public void SyncExpenseTest()
-        //{
-        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SyncExpense").ToList();
-        //    foreach (TestCaseModel _t in _tcl)
-        //    {
-        //        string _rtnMsg = "";
-        //        Stopwatch _sw = Stopwatch.StartNew();
-        //        LIMO_ExpenSync _rtnList = __info.SyncExpense(JsonConvert.DeserializeObject<LIMO_SetExpRt>(_t.wInputJson));
-        //        WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
-        //    }
-        //    WebAPI_Helper.TestPass(_tcl.Count.ToString());
-        //}
-
         [Test()]
         public void AgentSummaryTest()
         {

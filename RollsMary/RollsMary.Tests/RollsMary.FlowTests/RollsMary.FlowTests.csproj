@@ -69,6 +69,10 @@
       <Project>{a3ad43ae-44fc-4ffd-949c-0dd2b51c7cf5}</Project>
       <Name>RollsMary.Data</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.Share.WebAPI\RollsMary.Share.WebAPI.csproj">
+      <Project>{8E18055F-4020-433C-897A-B6CADB8D7702}</Project>
+      <Name>RollsMary.Share.WebAPI</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
       <Name>RollsMary.Share</Name>
