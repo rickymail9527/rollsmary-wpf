@@ -1,0 +1,3 @@
+﻿sp: 
+[telb].[SetTelebetPremiumAccAssignPoint]
+[telb].[SetTelebetAgentAssignPoint]
