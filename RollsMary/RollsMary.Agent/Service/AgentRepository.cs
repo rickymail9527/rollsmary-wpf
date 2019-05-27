@@ -3241,5 +3241,17 @@ namespace RollsMary.Agent.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetAgentUpLvlAccountTypeByAgentCodeInRp> GetAgentUpLvlAccountTypeByAgentCodeIn(GetByAgentCodeIn pRt) {
+            GetAgentUpLvlAccountTypeByAgentCodeInRp _rtn = new GetAgentUpLvlAccountTypeByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentUpLvlAccountTypeByAgentCodeInAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }
