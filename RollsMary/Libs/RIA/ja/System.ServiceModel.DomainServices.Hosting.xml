@@ -1,0 +1,187 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+	<assembly>
+		<name>System.ServiceModel.DomainServices.Hosting</name>
+	</assembly>
+	<members>
+		<member name="N:System.ServiceModel.DomainServices.Hosting">
+			<summary>クライアント アプリケーションとサーバー アプリケーションの間の対話を簡単にするクラスを提供します。</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.DomainServiceEndpointFactory">
+			<summary>ドメイン サービスのエンドポイント ファクトリの基本クラスとして機能します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceEndpointFactory.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServiceEndpointFactory"></see> クラスの新しいインスタンスを初期化します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceEndpointFactory.CreateEndpoints(System.ServiceModel.DomainServices.Server.DomainServiceDescription,System.ServiceModel.DomainServices.Hosting.DomainServiceHost)">
+			<summary>指定された説明に基づいて、エンドポイントを作成します。</summary>
+			<returns>作成したエンドポイント。</returns>
+			<param name="description">エンドポイントの作成対象となる <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> の <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>。</param>
+			<param name="serviceHost">エンドポイントの作成対象となるサービス ホスト。</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceEndpointFactory.Name">
+			<summary>エンドポイントの名前を取得または設定します。</summary>
+			<returns>エンドポイントの名前。既定値は空の文字列です。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceEndpointFactory.Parameters">
+			<summary>キーと値のパラメーターのペアのコレクションを取得または設定します。</summary>
+			<returns>キーと値のパラメーターのペアのコレクション。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.DomainServiceFault">
+			<summary>サーバーとクライアントの間で例外の結果を伝達するための型を提供します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServiceFault"></see> クラスの新しいインスタンスを初期化します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.GetValidationErrors">
+			<summary>検証エラーを取得します。</summary>
+			<returns>検証エラーのコレクション。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.ErrorCode">
+			<summary>エラーのカスタム コードを取得または設定します。</summary>
+			<returns>カスタム エラー コード。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.ErrorMessage">
+			<summary>エラーの詳細情報を提供するメッセージを取得または設定します。</summary>
+			<returns>エラー メッセージ。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.IsDomainException">
+			<summary>エラーが <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> かどうかを示す値を取得または設定します。</summary>
+			<returns>エラーが <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> の場合は true、それ以外の場合は false。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.OperationErrors">
+			<summary>この要求中に発生した操作エラーを取得または設定します。</summary>
+			<returns>操作エラーのコレクション。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.StackTrace">
+			<summary>エラーのスタック トレースを取得または設定します。</summary>
+			<returns>エラーのスタック トレース。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHost">
+			<summary>ドメイン サービスのホストを提供します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHost.#ctor(System.Type,System.Uri[])">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHost"></see> クラスの新しいインスタンスを初期化します。</summary>
+			<param name="baseAddresses">ホストされるサービスのベース アドレスを格納する URI 型の配列。</param>
+			<param name="domainServiceType">ホストする <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> の型。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHost.AddDefaultBehaviors">
+			<summary>既定のサービス、およびドメイン サービスのコントラクト動作を追加します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHost.ApplyConfiguration">
+			<summary>サービス記述情報を構成ファイルから読み込み、構築中のランタイムにその情報を適用します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHost.CreateDescription(System.Collections.Generic.IDictionary{System.String,System.ServiceModel.Description.ContractDescription}@)">
+			<summary>ホストされるサービスの説明を作成します。</summary>
+			<returns>サービスの説明。</returns>
+			<param name="implementedContracts">文字列値と ContractDescription 値から成るキーと値のペアを持つディクショナリ。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHost.GetService(System.Type)">
+			<summary>サービスを取得します。</summary>
+			<returns>サービス。</returns>
+			<param name="serviceType">取得するサービスの型。</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHostFactory">
+			<summary>受信メッセージに応答してホスト インスタンスが動的に作成される管理対象ホスト環境で、<see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHost"></see> のインスタンスのファクトリ クラスを提供します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHostFactory.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHostFactory"></see> クラスの新しいインスタンスを初期化します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHostFactory.CreateServiceHost(System.Type,System.Uri[])">
+			<summary>指定したベース アドレスを持つ指定した種類のサービスのための <see cref="T:System.ServiceModel.ServiceHost"></see> を作成します。</summary>
+			<returns>ベース アドレスで指定されるサービス型に対するサービス ホスト。</returns>
+			<param name="baseAddresses">ホストされるサービスのベース アドレスを格納する URI 型の配列。</param>
+			<param name="serviceType">ホストするサービスの種類を指定します。</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHttpModule">
+			<summary>仮想パス プロバイダーの登録を行うモジュールを表します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHttpModule.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHttpModule"></see> クラスの新しいインスタンスを初期化します。</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.DomainServicesSection">
+			<summary>このアプリケーションに <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> インスタンスを構成します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServicesSection.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServicesSection"></see> クラスの新しいインスタンスを初期化します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServicesSection.InitializeDefault">
+			<summary>ConfigurationElement オブジェクトの既定の値セットを初期化するために使用します。</summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServicesSection.Endpoints">
+			<summary>このアプリケーション内のすべてのドメイン サービスによって使用されるエンドポイントのコレクションを取得します。</summary>
+			<returns>このアプリケーション内のすべてのドメイン サービスによって使用されるエンドポイントのコレクション。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.EnableClientAccessAttribute">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> をクライアントにアクセス可能としてマークします。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.EnableClientAccessAttribute.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Hosting.EnableClientAccessAttribute"></see> クラスの新しいインスタンスを初期化します。</summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.EnableClientAccessAttribute.RequiresSecureEndpoint">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> にセキュリティで保護されたエンドポイントのみを使用してアクセスできるかどうかを示す値を取得または設定します。</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> にセキュリティで保護されたエンドポイントのみを使用してアクセスできることを示す場合は true、それ以外の場合は false。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.PoxBinaryEndpointFactory">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> インスタンスのバイナリ エンコーディング エンドポイント ファクトリを含む REST を表します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.PoxBinaryEndpointFactory.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Hosting.PoxBinaryEndpointFactory"></see> クラスの新しいインスタンスを初期化します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.PoxBinaryEndpointFactory.CreateEndpoints(System.ServiceModel.DomainServices.Server.DomainServiceDescription,System.ServiceModel.DomainServices.Hosting.DomainServiceHost)">
+			<summary>指定された説明に基づいて、エンドポイントを作成します。</summary>
+			<returns>作成したエンドポイント。</returns>
+			<param name="description">エンドポイントの作成対象となるドメイン サービスの <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>。</param>
+			<param name="serviceHost">エンドポイントの作成対象となるサービス ホスト。</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.QueryResult">
+			<summary>サーバーとクライアントの間でクエリの結果を伝達するためのメッセージ型を提供します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Hosting.QueryResult"></see> クラスの新しいインスタンスを初期化します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult.GetIncludedResults">
+			<summary>付加済み結果を取得します。</summary>
+			<returns>付加済み結果。</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult.GetRootResults">
+			<summary>ルート結果を取得します。</summary>
+			<returns>ルート結果。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.QueryResult.TotalCount">
+			<summary>ページングが適用されない、元のクエリの合計行数を取得または設定します。</summary>
+			<returns>ページングが適用されない、元のクエリの合計行数。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.QueryResult`1">
+			<summary>サーバーとクライアントの間でクエリの結果を伝達するためのメッセージ型を提供します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult`1.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Hosting.QueryResult`1"></see> クラスの新しいインスタンスを既定値で初期化します。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult`1.#ctor(System.Collections.Generic.IEnumerable{`0})">
+			<summary>結果項目の指定したコレクションを使用して、<see cref="T:System.ServiceModel.DomainServices.Hosting.QueryResult`1"></see> クラスの新しいインスタンスを初期化します。</summary>
+			<param name="results">クエリ結果。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult`1.#ctor(System.Collections.Generic.IEnumerable{`0},System.Int32)">
+			<summary>クエリ結果項目の指定したコレクションを使用して、<see cref="T:System.ServiceModel.DomainServices.Hosting.QueryResult`1"></see> クラスの新しいインスタンスを初期化します。</summary>
+			<param name="results">クエリ結果。</param>
+			<param name="totalCount">ページングが適用されない入力クエリに基づいた合計行数。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult`1.GetIncludedResults">
+			<summary>付加済み結果を取得します。</summary>
+			<returns>付加済み結果。</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult`1.GetRootResults">
+			<summary>ルート結果を取得します。</summary>
+			<returns>ルート結果。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.QueryResult`1.IncludedResults">
+			<summary>付加済みクエリ結果を取得または設定します。</summary>
+			<returns>付加済みクエリ結果。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.QueryResult`1.RootResults">
+			<summary>トップレベルのクエリ結果を取得または設定します。</summary>
+			<returns>トップレベルのクエリ結果。</returns>
+		</member>
+	</members>
+</doc>
