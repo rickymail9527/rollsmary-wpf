@@ -20,6 +20,7 @@ namespace RollsMary.Master.ViewModel {
 
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.SYSSUPPORTTOOLS;
+            TitleName = Lang.typeSYSSUPPORTTOOLS_Core;
             base.Set_ViewModel();
         }
 
@@ -62,7 +63,7 @@ namespace RollsMary.Master.ViewModel {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             // Core View
-            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('{pActionType}','{pFunctionCd}')");
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('{pActionType}','{pFunctionCd}','{base.UpdateUserRid}')");
 
         }
 

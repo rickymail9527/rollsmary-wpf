@@ -317,6 +317,11 @@ namespace RollsMary.Store.ViewModel {
                             UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
                             UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
 
+                            //2019-05-22 fix bug 道具碼管理 發現回柴時... 如果點了本地後... 金額貨幣全不同了
+                            if (FinancialServiceType == "DEPOSIT") {
+                                UcAmount_DepositTypeVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                                UcAmount_DepositTypeVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+                            }
                             break;
                         case "Telebet_V2":
                         case "TelebetB_V2":

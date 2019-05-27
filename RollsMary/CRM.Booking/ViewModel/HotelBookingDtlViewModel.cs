@@ -421,7 +421,6 @@ namespace CRM.Booking.ViewModel {
 
             KeepOldBookingResult();
 
-
             base.Preload();
 
             UcStrCounterAndAccountVM.IsInitState = false;

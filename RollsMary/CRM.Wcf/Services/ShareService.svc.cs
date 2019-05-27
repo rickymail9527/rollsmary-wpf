@@ -1267,6 +1267,23 @@ namespace CRM.Wcf.Services {
         }
         #endregion
 
+        #region 戶口跟進人
+        public GetAgentFollowLstRp GetAgentFollowLst(GetAgentFollowLstRt pRt) {
+            var _rp = new GetAgentFollowLstRp();
+            var _msg = String.Empty;
+
+            try {
+                var _info = new ShareInfo();
+                _rp.wLst = _info.GetAgentFollowLst(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        #endregion
     }
 }
 

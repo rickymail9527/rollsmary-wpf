@@ -1220,5 +1220,9 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SendTelbAgentWebPasswordSMS")]
         SendTelbAgentWebPasswordSMSRp SendTelbAgentWebPasswordSMS(SendTelbAgentWebPasswordSMSRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessAgentAccountType")]
+        ResponseModels.SetBaseRp SetProcessAgentAccountType(SetProcessAgentAccountTypeRt pRt);
     }
 }

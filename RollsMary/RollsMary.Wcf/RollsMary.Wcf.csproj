@@ -1613,6 +1613,7 @@
     <Compile Include="ResponseModels\Settlement\GetEasyBetMthEndInfoRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleTranMthForOpenTranRequestRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleTranComplex_HKDRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetWynnPointByAgentRp.cs" />
     <Compile Include="ResponseModels\Settlement\SetProcessAgentWynnPointSpecialSetRp.cs" />
     <Compile Include="ResponseModels\Settlement\SetSettleInstantV3Rp.cs" />
     <Compile Include="ResponseModels\Settlement\SetSettleItemSetRp.cs" />

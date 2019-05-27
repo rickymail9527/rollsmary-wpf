@@ -8404,6 +8404,9 @@ namespace RollsMary.Agent.AgentService {
         private int wBatchNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCategoryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -8413,10 +8416,19 @@ namespace RollsMary.Agent.AgentService {
         private int wKingCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wLevelDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wMemberDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wNormalCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wRecordCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wRollingAmtField;
@@ -8429,6 +8441,9 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUpdBy_nameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wUpdDtField;
@@ -8512,6 +8527,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCategory {
+            get {
+                return this.wCategoryField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCategoryField, value) != true)) {
+                    this.wCategoryField = value;
+                    this.RaisePropertyChanged("wCategory");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime wDate {
             get {
                 return this.wDateField;
@@ -8551,6 +8579,32 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wLevelDate {
+            get {
+                return this.wLevelDateField;
+            }
+            set {
+                if ((this.wLevelDateField.Equals(value) != true)) {
+                    this.wLevelDateField = value;
+                    this.RaisePropertyChanged("wLevelDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wMemberDate {
+            get {
+                return this.wMemberDateField;
+            }
+            set {
+                if ((this.wMemberDateField.Equals(value) != true)) {
+                    this.wMemberDateField = value;
+                    this.RaisePropertyChanged("wMemberDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int wNormalCount {
             get {
                 return this.wNormalCountField;
@@ -8572,6 +8626,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wRecordCountField.Equals(value) != true)) {
                     this.wRecordCountField = value;
                     this.RaisePropertyChanged("wRecordCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
+                    this.wRemarkField = value;
+                    this.RaisePropertyChanged("wRemark");
                 }
             }
         }
@@ -8624,6 +8691,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wUpdByField.Equals(value) != true)) {
                     this.wUpdByField = value;
                     this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUpdBy_name {
+            get {
+                return this.wUpdBy_nameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUpdBy_nameField, value) != true)) {
+                    this.wUpdBy_nameField = value;
+                    this.RaisePropertyChanged("wUpdBy_name");
                 }
             }
         }
@@ -21194,6 +21274,65 @@ namespace RollsMary.Agent.AgentService {
             }
             set {
                 this.pTranTypeField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessAgentAccountTypeRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessAgentAccountTypeRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAccountTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAccountType {
+            get {
+                return this.pAccountTypeField;
+            }
+            set {
+                this.pAccountTypeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRemark {
+            get {
+                return this.pRemarkField;
+            }
+            set {
+                this.pRemarkField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                this.pUpdByField = value;
             }
         }
     }
@@ -100384,6 +100523,12 @@ namespace RollsMary.Agent.AgentService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SendTelbAgentWebPasswordSMS", ReplyAction="http://tempuri.org/IAgentService/SendTelbAgentWebPasswordSMSResponse")]
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SendTelbAgentWebPasswordSMSRp> SendTelbAgentWebPasswordSMSAsync(RollsMary.Agent.AgentService.SendTelbAgentWebPasswordSMSRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SetProcessAgentAccountType", ReplyAction="http://tempuri.org/IAgentService/SetProcessAgentAccountTypeResponse")]
+        RollsMary.Agent.AgentService.SetBaseRp SetProcessAgentAccountType(RollsMary.Agent.AgentService.SetProcessAgentAccountTypeRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SetProcessAgentAccountType", ReplyAction="http://tempuri.org/IAgentService/SetProcessAgentAccountTypeResponse")]
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetBaseRp> SetProcessAgentAccountTypeAsync(RollsMary.Agent.AgentService.SetProcessAgentAccountTypeRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentSummary_Permit", ReplyAction="http://tempuri.org/IAgentService/GetAgentSummary_PermitResponse")]
         RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt);
         
@@ -101960,6 +102105,14 @@ namespace RollsMary.Agent.AgentService {
         
         public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SendTelbAgentWebPasswordSMSRp> SendTelbAgentWebPasswordSMSAsync(RollsMary.Agent.AgentService.SendTelbAgentWebPasswordSMSRt pRt) {
             return base.Channel.SendTelbAgentWebPasswordSMSAsync(pRt);
+        }
+        
+        public RollsMary.Agent.AgentService.SetBaseRp SetProcessAgentAccountType(RollsMary.Agent.AgentService.SetProcessAgentAccountTypeRt pRt) {
+            return base.Channel.SetProcessAgentAccountType(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetBaseRp> SetProcessAgentAccountTypeAsync(RollsMary.Agent.AgentService.SetProcessAgentAccountTypeRt pRt) {
+            return base.Channel.SetProcessAgentAccountTypeAsync(pRt);
         }
         
         public RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt) {

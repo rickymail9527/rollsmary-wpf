@@ -31,7 +31,6 @@
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
                 </ResourceDictionary.MergedDictionaries>
                 <providers:RegionMasterSuggestionProvider x:Key="RegionSuggestionProvider" />
-                <providers:HotelSuggestionProvider x:Key="HotelSuggestionProvider" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -629,7 +628,7 @@
                             DisplayMember="Title"
                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                             MaxLength="50"
-                            Provider="{StaticResource ResourceKey=HotelSuggestionProvider}"
+                            Provider="{Binding HotelList, Mode=OneWay, Converter={OptionSuggestionProvider OptionType=KeyOrTitle}}"
                             Text="{Binding HotelText, Mode=TwoWay}"
                             Watermark="">
                             <editors:AutoCompleteTextBox.SelectedItem>

@@ -442,7 +442,7 @@
     <value>取消預約</value>
   </data>
   <data name="btnCancelLivePassword" xml:space="preserve">
-    <value>轉用電話系統認証</value>
+    <value>轉用電話認証(連Apps認證)</value>
   </data>
   <data name="btnCancelTelPassword" xml:space="preserve">
     <value>轉用現場認証</value>
@@ -5497,7 +5497,7 @@
     <value>可修改</value>
   </data>
   <data name="txtCannot" xml:space="preserve">
-    <value>不能</value>
+    <value>不可以</value>
   </data>
   <data name="txtCannotContact" xml:space="preserve">
     <value>聯絡不上</value>
@@ -16564,6 +16564,9 @@
   <data name="wBreakfastPrice" xml:space="preserve">
     <value>早餐價格</value>
   </data>
+  <data name="wBreakfastAmt" xml:space="preserve">
+    <value>早餐費用</value>
+  </data>
   <data name="wBtnTicketCollection" xml:space="preserve">
     <value>取票</value>
   </data>
@@ -24183,7 +24186,10 @@
     <value>目標已回M轉碼</value>
   </data>
   <data name="btnAPPIPAD3BOAuth" xml:space="preserve">
-    <value>APP連三寶認証</value>
+    <value>IPAD三寶認證(連Apps認證)</value>
+  </data>
+  <data name="btnAPPVIP3BOAuth" xml:space="preserve">
+    <value>VIP三寶認證(連Apps認證)</value>
   </data>
   <data name="txtEditLog" xml:space="preserve">
     <value>修改明細</value>
@@ -25757,7 +25763,7 @@
     <value>尊華-尊華會</value>
   </data>
   <data name="global_txtAgentAccountType_G01" xml:space="preserve">
-    <value>尊悅-基本</value>
+    <value>尊悅-標準</value>
   </data>
   <data name="global_txtAgentAccountType_G02" xml:space="preserve">
     <value>尊悅-星級</value>
@@ -30365,11 +30371,17 @@
   <data name="msgNotSetClientURL" xml:space="preserve">
     <value>未設置客戶端URL</value>
   </data>
-  <data name="wNeedDocumentPhoto" xml:space="preserve">
-    <value>需出示證件</value>
+  <data name="wNeedDocument" xml:space="preserve">
+    <value>需提供証件照片</value>
   </data>
-  <data name="txtQueryNeedDocumentPhoto" xml:space="preserve">
-    <value>需出示證件</value>
+  <data name="txtQueryNeedDocument" xml:space="preserve">
+    <value>需提供証件照片</value>
+  </data>
+  <data name="wIsSunTrip" xml:space="preserve">
+    <value>SunTrip使用</value>
+  </data>
+  <data name="txtQueryIsSunTrip" xml:space="preserve">
+    <value>SunTrip使用</value>
   </data>
   <data name="global_btnCreateLiveGameAdmission" xml:space="preserve">
     <value>穫取入場編號</value>
@@ -30509,6 +30521,9 @@
   <data name="txtExtraBedPrice" xml:space="preserve">
     <value>加床價格</value>
   </data>
+  <data name="wExtraBedAmt" xml:space="preserve">
+    <value>加床費用</value>
+  </data>
   <data name="txtExtraBed" xml:space="preserve">
     <value>加床</value>
   </data>
@@ -30522,13 +30537,13 @@
     <value>遊戲類</value>
   </data>
   <data name="typeAGENTWYNNPOINTSPECIALSETLST_Core" xml:space="preserve">
-    <value>永利積分特批</value>
+    <value>特批永利積分通用設定管理</value>
   </data>
   <data name="txtExpiredYearMth" xml:space="preserve">
     <value>過期年月</value>
   </data>
   <data name="typeAGENTWYNNPOINTSPECIALSETDTL_Core" xml:space="preserve">
-    <value>永利積分特批</value>
+    <value>特批永利積分通用設定</value>
   </data>
   <data name="typeStatus_ACTIVE" xml:space="preserve">
     <value>有效</value>
@@ -30628,6 +30643,48 @@
   </data>
   <data name="txtPart4_LoyaltyRatingDef" xml:space="preserve">
     <value>定義/條件</value>
+  </data>
+  <data name="txtMinPeopleAmt" xml:space="preserve">
+    <value>入住人數</value>
+  </data>
+  <data name="txtMaxPeopleAmt" xml:space="preserve">
+    <value>入住人數上限</value>
+  </data>
+  <data name="txtCanRefund" xml:space="preserve">
+    <value>可否退款</value>
+  </data>
+  <data name="txtCanExtBedType" xml:space="preserve">
+    <value>可否加床</value>
+  </data>
+  <data name="txtBedType" xml:space="preserve">
+    <value>床類</value>
+  </data>
+  <data name="txtBreakfastType" xml:space="preserve">
+    <value>早餐</value>
+  </data>
+  <data name="txtCRoomIntroduction" xml:space="preserve">
+    <value>房間簡述(中)</value>
+  </data>
+  <data name="txtERoomIntroduction" xml:space="preserve">
+    <value>房間簡述(英)</value>
+  </data>
+  <data name="txtCRoomDescription" xml:space="preserve">
+    <value>房間描述(中)</value>
+  </data>
+  <data name="txtERoomDescription" xml:space="preserve">
+    <value>房間描述(英)</value>
+  </data>
+  <data name="txtCRoomCondition" xml:space="preserve">
+    <value>房間使用條款(中)</value>
+  </data>
+  <data name="txtERoomCondition" xml:space="preserve">
+    <value>房間使用條款(英)</value>
+  </data>
+  <data name="txtCan" xml:space="preserve">
+    <value>可以</value>
+  </data>
+  <data name="txtBookingSource" xml:space="preserve">
+    <value>預訂來源</value>
   </data>
   <data name="typeROLLINGCENTRESPECIALSETLST_Core" xml:space="preserve">
     <value>一條龍特別轉碼設定</value>
@@ -31154,6 +31211,9 @@
   <data name="txtExcludePokerComm" xml:space="preserve">
     <value>德州撲克免佣金</value>
   </data>
+  <data name="wOnHoldQty" xml:space="preserve">
+    <value>停用數量</value>
+  </data>
   <data name="wPokerRatio" xml:space="preserve">
     <value>佔成(%)</value>
   </data>
@@ -31346,10 +31406,10 @@
   <data name="wNotReturnMAmt" xml:space="preserve">
     <value>未回M大數(萬)</value>
   </data>
-    <data name="txtAmountChipB" xml:space="preserve">
+  <data name="txtAmountChipB" xml:space="preserve">
     <value>卡錢(萬)</value>
   </data>
-    <data name="txtAmountMarker" xml:space="preserve">
+  <data name="txtAmountMarker" xml:space="preserve">
     <value>出M(萬)</value>
   </data>
   <data name="msgInputCurrCodeAmtError" xml:space="preserve">
@@ -31357,6 +31417,66 @@
   </data>
   <data name="poker_missingOuts" xml:space="preserve">
     <value>Outs 輸入資料不正確</value>
+  </data>
+  <data name="txtAgentWynnPointSpecialSet" xml:space="preserve">
+    <value>特批永利積分通用</value>
+  </data>
+  <data name="txtWynnCommonPoint" xml:space="preserve">
+    <value>永利通用積分</value>
+  </data>
+  <data name="txtWynnNoCommonPoint" xml:space="preserve">
+    <value>永利不通用積分</value>
+  </data>
+  <data name="ww" xml:space="preserve">
+    <value />
+  </data>
+  <data name="global_txtAgentAccountType_A" xml:space="preserve">
+    <value>尊盈卡</value>
+  </data>
+  <data name="global_txtAgentAccountType_G" xml:space="preserve">
+    <value>尊悅卡</value>
+  </data>
+  <data name="global_txtAgentAccountType_N" xml:space="preserve">
+    <value>尊華會卡</value>
+  </data>
+  <data name="global_txtAgentAccountType_S" xml:space="preserve">
+    <value>尊皇卡</value>
+  </data>
+  <data name="wSettingDate" xml:space="preserve">
+    <value>設定日期</value>
+  </data>
+  <data name="txtUpdateAgentAccountType" xml:space="preserve">
+    <value>手動編輯會籍功能</value>
+  </data>
+  <data name="typePOPUPAGENTACCOUNTTYPEDTL_Core" xml:space="preserve">
+    <value>手動編輯會籍</value>
+  </data>
+  <data name="msgEditAgentTypeLevel3Err" xml:space="preserve">
+    <value>上線會籍由身份來判斷，禁止更改</value>
+  </data>
+  <data name="msgEditAgentTypeErr" xml:space="preserve">
+    <value>上線身份限制，只能更改會籍級別</value>
+  </data>
+  <data name="msgEditAgentTypeLevel3ErrA" xml:space="preserve">
+    <value>LEVEL3尊盈不可以改變會籍</value>
+  </data>
+  <data name="msgEditAgentTypeNoChange" xml:space="preserve">
+    <value>會員級別沒有變化</value>
+  </data>
+  <data name="txtUpgradeRemark" xml:space="preserve">
+    <value>升級註釋</value>
+  </data>
+  <data name="txtCategoryZHH" xml:space="preserve">
+    <value>類別（尊華會）</value>
+  </data>
+  <data name="txtMemberDate" xml:space="preserve">
+    <value>會籍日期</value>
+  </data>
+  <data name="txtLevelDate" xml:space="preserve">
+    <value>級別日期</value>
+  </data>
+  <data name="DatePermanent" xml:space="preserve">
+    <value>永久</value>
   </data>
   <data name="txtReqCashAmt" xml:space="preserve">
     <value>要求現金(萬)</value>
@@ -31376,4 +31496,41 @@
   <data name="txtWithdrawChipBookHOLD" xml:space="preserve">
     <value>綜合理財 凍結存款單</value>
   </data>
+  <data name="msgErrorChipB_MarkerAmtNotMatch" xml:space="preserve">
+    <value>卡錢+出M的金額與出碼金額不一致</value>
+  </data>
+  <data name="typeREQBOOKING_Core" xml:space="preserve">
+    <value>订务需求管理</value>
+  </data>
+  <data name="typeREQBOOKINGMANAGEMENT_Core" xml:space="preserve">
+    <value>订务需求管理</value>
+  </data>
+  <data name="typeDEPTREQUESTROOMROLLINGRPT_Core" xml:space="preserve">
+    <value>部門酒店訂房轉碼報表</value>
+  </data>
+  <data name="typeDEPTREQUESTROOMROLLINGRPT_CRMReport" xml:space="preserve">
+    <value>部門酒店訂房轉碼報表</value>
+  </data>
+  <data name="txtGroupRolling" xml:space="preserve">
+    <value>集團轉碼</value>
+  </data>
+  <data name="txtCompanyRolling" xml:space="preserve">
+    <value>當館</value>
+  </data>
+  <data name="txtExpPoint_DrinkShare" xml:space="preserve">
+    <value>共通積分</value>
+  </data>
+  <data name="txtExpPoint_DrinkNoShare" xml:space="preserve">
+    <value>永利積分</value>
+  </data>
+  <data name="txtExpPoint_Commission_10K" xml:space="preserve">
+    <value>佣金(萬)</value>
+  </data>
+  <data name="txtTotalBookedRoomQty" xml:space="preserve">
+    <value>已訂房數</value>
+  </data>
+  <data name="txtChangeDeptStatus" xml:space="preserve">
+    <value>確定將部門狀態修改為：{0}?/r/n(注意：請確保要求人填寫正確并保存!)</value>
+  </data>
+  
 </root>

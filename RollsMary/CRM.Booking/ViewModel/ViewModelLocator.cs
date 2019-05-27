@@ -79,6 +79,7 @@ namespace CRM.Booking.ViewModel {
                 SimpleIoc.Default.Register<CashTransferDtlViewModel>();
                 SimpleIoc.Default.Register<UcCashTransferViewModel>();
                 SimpleIoc.Default.Register<UcRelatedCashTransferViewModel>();
+                SimpleIoc.Default.Register<ReqBookingManagementViewModel>();
             } else {
                 SimpleIoc.Default.Register<IBookingRepository, BookingRepository>();
                 SimpleIoc.Default.Register<FerryTicketsAllotmentViewModel>();
@@ -141,6 +142,7 @@ namespace CRM.Booking.ViewModel {
                 SimpleIoc.Default.Register<CashTransferDtlViewModel>();
                 SimpleIoc.Default.Register<UcCashTransferViewModel>();
                 SimpleIoc.Default.Register<UcRelatedCashTransferViewModel>();
+                SimpleIoc.Default.Register<ReqBookingManagementViewModel>();
             }
 
         }
@@ -657,6 +659,13 @@ namespace CRM.Booking.ViewModel {
         }
         #endregion
 
+        internal static ReqBookingManagementViewModel ReqBookingManagement(string pKey) {
+            string _key = Func.Get_RealKey<ReqBookingManagementViewModel>(pKey);
+            ReqBookingManagementViewModel _vm = ServiceLocator.Current.GetInstance<ReqBookingManagementViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
 
         /// <summary>
         /// Cleans up all the resources.
@@ -720,6 +729,7 @@ namespace CRM.Booking.ViewModel {
             SimpleIoc.Default.Unregister<CashTransferDtlViewModel>();
             SimpleIoc.Default.Unregister<UcCashTransferViewModel>();
             SimpleIoc.Default.Unregister<UcRelatedCashTransferViewModel>();
+            SimpleIoc.Default.Unregister<ReqBookingManagementViewModel>();
         }
     }
 }

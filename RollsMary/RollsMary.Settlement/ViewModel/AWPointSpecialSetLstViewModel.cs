@@ -120,11 +120,24 @@ namespace RollsMary.Settlement.ViewModel {
                         //搜索框 
                         SearchPanelModel = new List<SearchPanelModel>()
                     };
+                    //種類
+                    List<Option> options0 = new List<Option> {
+                        new Option(){Key="",Title = Lang.txtAgentWynnPointSpecialSet}
+                    };
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                        pControl = SearchControl.UcList2,
+                        pVisibility = true,
+                        pSeq = 1,
+                        pUcList_ItemListName = Lang.wType,
+                        pUcList_ItemList = options0,
+                        pParentPanel = ParentPanel.NormalPanel
+
+                    });
                     //戶口
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.AgentCode,
                         pVisibility = true,
-                        pSeq = 1,
+                        pSeq = 2,
                         pAgentCode_Text = Lang.global_txtAgent,
                         pParentPanel = ParentPanel.NormalPanel
                     });
@@ -138,7 +151,7 @@ namespace RollsMary.Settlement.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList1,
                         pVisibility = true,
-                        pSeq = 2,
+                        pSeq = 3,
                         pUcList_ItemListName = Lang.wStatus,
                         pUcList_ItemList = options1,
                         pParentPanel = ParentPanel.NormalPanel
@@ -147,7 +160,7 @@ namespace RollsMary.Settlement.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.DateTimePeriod,
                         pVisibility = true,
-                        pSeq = 3,
+                        pSeq = 4,
                         pDatePeriod_txtDatePeriod = Lang.wDate,
                         pParentPanel = ParentPanel.NormalPanel
                     });
@@ -173,7 +186,9 @@ namespace RollsMary.Settlement.ViewModel {
 
         private ObservableCollection<GetAgentWynnPointSpecialSetLstResult> _AgentWynnPointSpecialSetLst;
         public ObservableCollection<GetAgentWynnPointSpecialSetLstResult> AgentWynnPointSpecialSetLst {
-            get { return _AgentWynnPointSpecialSetLst; }
+            get {
+                return _AgentWynnPointSpecialSetLst;
+            }
             set {
                 Set(() => AgentWynnPointSpecialSetLst, ref _AgentWynnPointSpecialSetLst, value);
             }

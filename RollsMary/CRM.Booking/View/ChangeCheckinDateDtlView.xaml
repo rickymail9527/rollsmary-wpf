@@ -401,7 +401,7 @@
                                                 <TextBox.IsEnabled>
                                                     <MultiBinding Converter="{StaticResource MultiBooleanConverter}" ConverterParameter="AND">
                                                         <Binding Path="DataContext.UseAgencyAllotment" RelativeSource="{RelativeSource AncestorType=ListView}" />
-                                                        <Binding Converter="{convert:BoolYNConverter IsInverse=True}" Path="wOldRecord" />
+                                                        <Binding Path="wOldRecord" Converter="{Comparison Operator=NotEqual}" ConverterParameter="True" />
                                                     </MultiBinding>
                                                 </TextBox.IsEnabled>
                                                 <i:Interaction.Behaviors>
@@ -423,7 +423,53 @@
                                                 <TextBox.IsEnabled>
                                                     <MultiBinding Converter="{StaticResource MultiBooleanConverter}" ConverterParameter="AND">
                                                         <Binding Path="DataContext.UseAgencyAllotment" RelativeSource="{RelativeSource AncestorType=ListView}" />
-                                                        <Binding Converter="{convert:BoolYNConverter IsInverse=True}" Path="wOldRecord" />
+                                                        <Binding Path="wOldRecord" Converter="{Comparison Operator=NotEqual}" ConverterParameter="True" />
+                                                    </MultiBinding>
+                                                </TextBox.IsEnabled>
+                                                <i:Interaction.Behaviors>
+                                                    <behavior:ClickSelectAllBehavior />
+                                                </i:Interaction.Behaviors>
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding Path=DataContext.ChangeAmountCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding}" />
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.wBreakfastAmt}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wBreakfastPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                <TextBox.IsEnabled>
+                                                    <MultiBinding Converter="{StaticResource MultiBooleanConverter}" ConverterParameter="AND">
+                                                        <Binding Path="DataContext.UseAgencyAllotment" RelativeSource="{RelativeSource AncestorType=ListView}" />
+                                                        <Binding Path="wOldRecord" Converter="{Comparison Operator=NotEqual}" ConverterParameter="True" />
+                                                        <Binding Path="wIncludeBreakfast" Converter="{Comparison}" ConverterParameter="Y" />
+                                                    </MultiBinding>
+                                                </TextBox.IsEnabled>
+                                                <i:Interaction.Behaviors>
+                                                    <behavior:ClickSelectAllBehavior />
+                                                </i:Interaction.Behaviors>
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding Path=DataContext.ChangeAmountCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding}" />
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.wExtraBedAmt}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wExtraBedPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                <TextBox.IsEnabled>
+                                                    <MultiBinding Converter="{StaticResource MultiBooleanConverter}" ConverterParameter="AND">
+                                                        <Binding Path="DataContext.UseAgencyAllotment" RelativeSource="{RelativeSource AncestorType=ListView}" />
+                                                        <Binding Path="wOldRecord" Converter="{Comparison Operator=NotEqual}" ConverterParameter="True" />
+                                                        <Binding Path="wExtraBed" Converter="{Comparison}" ConverterParameter="Y" />
                                                     </MultiBinding>
                                                 </TextBox.IsEnabled>
                                                 <i:Interaction.Behaviors>
