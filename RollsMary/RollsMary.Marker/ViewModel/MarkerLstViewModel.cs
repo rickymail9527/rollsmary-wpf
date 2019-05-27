@@ -313,15 +313,18 @@ namespace RollsMary.Marker.ViewModel {
 
         private void OnEditRollingCentre(Object pRecord) {
             //Call Edit Rolling Centre Model 
-            if (pRecord == null || !(pRecord is GetIOUTran_ByCageResult))
+            if (pRecord == null || !(pRecord is GetIOUTran_ByCageResult)) {
                 return;
+            }
 
-            if (string.IsNullOrEmpty(pRecord.GetType().GetProperty("wBatchGuid").GetValue(pRecord, null).ToString()))
-                return;
-
-            if (String.IsNullOrEmpty((pRecord as GetIOUTran_ByCageResult).wRelatedRefNo.ToString())) {
+            if (String.IsNullOrEmpty((pRecord as GetIOUTran_ByCageResult).wRelatedRefNo)) {
                 return;
             } else if ((pRecord as GetIOUTran_ByCageResult).wPlayType.ToUpper() == "A") {
+
+                if (string.IsNullOrEmpty(pRecord.GetType().GetProperty("wBatchGuid").GetValue(pRecord, null).ToString())) {
+                    return;
+                }
+
                 //-------------For edit unit "A' Record---
                 CreatePage(typeof(RollingCenterDtlView).Module.Name
                     , typeof(RollingCenterDtlView).FullName
@@ -337,7 +340,7 @@ namespace RollsMary.Marker.ViewModel {
                 //---------------For edit unit "B" Record---
                 call_B_unit_popup(pRecord);
             }
-    }
+        }
 
         private async void call_B_unit_popup(Object pRecord) {
             try {

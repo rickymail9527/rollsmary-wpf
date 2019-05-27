@@ -359,15 +359,18 @@ namespace RollsMary.Store.ViewModel {
 
         private void OnEditRollingCentre(Object pRecord) {
             //Call Edit Rolling Centre Model 
-            if (pRecord == null || !(pRecord is GetChipTranResult))
+            if (pRecord == null || !(pRecord is GetChipTranResult)) {
                 return;
-
-            if (string.IsNullOrEmpty(pRecord.GetType().GetProperty("wBatchGuid").GetValue(pRecord, null).ToString()))
-                return;
-
-            if (String.IsNullOrEmpty((pRecord as GetChipTranResult).wRelatedRefNo.ToString())) {
+            }
+            
+            if (String.IsNullOrEmpty((pRecord as GetChipTranResult).wRelatedRefNo)) {
                 return;
             } else if ((pRecord as GetChipTranResult).wPlayType.ToUpper() == "A") {
+
+                if (string.IsNullOrEmpty(pRecord.GetType().GetProperty("wBatchGuid").GetValue(pRecord, null).ToString())) {
+                    return;
+                }
+
                 //-------------For edit unit "A' Record---
                 CreatePage(typeof(RollingCenterDtlView).Module.Name
                     , typeof(RollingCenterDtlView).FullName

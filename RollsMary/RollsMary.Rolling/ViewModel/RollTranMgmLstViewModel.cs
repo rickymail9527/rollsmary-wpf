@@ -622,15 +622,18 @@ namespace RollsMary.Rolling.ViewModel {
 
         private void OnEditRollingCentre(Object pRecord) {
             //Call Edit Rolling Centre Model 
-            if (pRecord == null || !(pRecord is GetRollTranForUpdateByCageResult))
+            if (pRecord == null || !(pRecord is GetRollTranForUpdateByCageResult)) {
                 return;
+            }
+            
+            if (String.IsNullOrEmpty((pRecord as GetRollTranForUpdateByCageResult).wRelatedRefNo)) {
+                return;
+            } else if ((pRecord as GetRollTranForUpdateByCageResult).wPlayType.ToUpper() == "A") {
 
-            if (string.IsNullOrEmpty(pRecord.GetType().GetProperty("wBatchGuid").GetValue(pRecord, null).ToString()))
-                return;
+                if (string.IsNullOrEmpty(pRecord.GetType().GetProperty("wBatchGuid").GetValue(pRecord, null).ToString())) {
+                    return;
+                }
 
-            if (String.IsNullOrEmpty((pRecord as GetRollTranForUpdateByCageResult).wRelatedRefNo.ToString())) {
-                return;
-            } else if ((pRecord as GetRollTranForUpdateByCageResult).wPlayType.ToUpper()=="A") {
                 //-------------For edit unit "A' Record---
                 CreatePage(typeof(RollingCenterDtlView).Module.Name
                     , typeof(RollingCenterDtlView).FullName
