@@ -6,8 +6,8 @@ namespace CRM.Booking.View.DeptRequestRoom {
     /// Interaction logic for DeptRoomMsgView.xaml
     /// </summary>
     public partial class DeptRoomMsgView : UserControl {
-        public DeptRoomMsgView(long pDeptReqRoomRid, long pDeptRespRoomRid) {
-            this.DataContext = new DeptRoomMsgViewModel(pDeptReqRoomRid, pDeptRespRoomRid);
+        public DeptRoomMsgView(object pSaveDeptRespRoom, object pDeptRespRoom) {
+            this.DataContext = new DeptRoomMsgViewModel(pSaveDeptRespRoom, pDeptRespRoom);
 
             InitializeComponent();
         }

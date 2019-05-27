@@ -511,93 +511,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             WebAPI_Helper.TestPass(_tcl.Count.ToString());
         }
 
-
-        [Test()]
-        public void GetReportMarkerTest()
-        {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetReportMarker").ToList();
-            foreach (TestCaseModel _t in _tcl)
-            {
-                string _rtnMsg = "";
-                Stopwatch _sw = Stopwatch.StartNew();
-                byte[] _rtnList = __info.GetReportMarker(_t.wInputJson);
-                WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
-            }
-            WebAPI_Helper.TestPass(_tcl.Count.ToString());
-        }
-
-        [Test()]
-        public void GetReportMarkerTranTest()
-        {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetReportMarkerTran").ToList();
-            foreach (TestCaseModel _t in _tcl)
-            {
-                string _rtnMsg = "";
-                Stopwatch _sw = Stopwatch.StartNew();
-                byte[] _rtnList = __info.GetReportMarkerTran(_t.wInputJson);
-                WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
-            }
-            WebAPI_Helper.TestPass(_tcl.Count.ToString());
-        }
-
-
-        [Test()]
-        public void GetReportStoreTest()
-        {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetReportStore").ToList();
-            foreach (TestCaseModel _t in _tcl)
-            {
-                string _rtnMsg = "";
-                Stopwatch _sw = Stopwatch.StartNew();
-                byte[] _rtnList = __info.GetReportStore(_t.wInputJson);
-                WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
-            }
-            WebAPI_Helper.TestPass(_tcl.Count.ToString());
-        }
-
-        [Test()]
-        public void GetReportRollingSummaryTest()
-        {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetReportRollingSummary").ToList();
-            foreach (TestCaseModel _t in _tcl)
-            {
-                string _rtnMsg = "";
-                Stopwatch _sw = Stopwatch.StartNew();
-                byte[] _rtnList = __info.GetReportRollingSummary(_t.wInputJson);
-                WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
-            }
-            WebAPI_Helper.TestPass(_tcl.Count.ToString());
-        }
-
-        [Test()]
-        public void GetReportRollingDetailTest()
-        {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetReportRollingDetail").ToList();
-            foreach (TestCaseModel _t in _tcl)
-            {
-                string _rtnMsg = "";
-                Stopwatch _sw = Stopwatch.StartNew();
-                byte[] _rtnList = __info.GetReportRollingDetail(_t.wInputJson);
-                WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
-            }
-            WebAPI_Helper.TestPass(_tcl.Count.ToString());
-        }
-
-
-        [Test()]
-        public void GetReportExpenseTest()
-        {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetReportExpense").ToList();
-            foreach (TestCaseModel _t in _tcl)
-            {
-                string _rtnMsg = "";
-                Stopwatch _sw = Stopwatch.StartNew();
-                byte[] _rtnList = __info.GetReportExpense(_t.wInputJson);
-                WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
-            }
-            WebAPI_Helper.TestPass(_tcl.Count.ToString());
-        }
-
+ 
         [Test()]
         public void GetReportCommissionTest()
         {
@@ -610,38 +524,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
             }
             WebAPI_Helper.TestPass(_tcl.Count.ToString());
-        }
-
-        [Test()]
-        public void GetReportMarkerForeignTest()
-        {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetReportMarkerForeign").ToList();
-            foreach (TestCaseModel _t in _tcl)
-            {
-                string _rtnMsg = "";
-                Stopwatch _sw = Stopwatch.StartNew();
-                byte[] _rtnList = __info.GetReportMarkerForeign(_t.wInputJson);
-                WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
-            }
-            WebAPI_Helper.TestPass(_tcl.Count.ToString());
-        }
-
-
-        [Test()]
-        public void GetReportMarkerOperateTest()
-        {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetReportMarkerOperate").ToList();
-            foreach (TestCaseModel _t in _tcl)
-            {
-                string _rtnMsg = "";
-                Stopwatch _sw = Stopwatch.StartNew();
-                byte[] _rtnList = __info.GetReportMarkerOperate(_t.wInputJson);
-                WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
-            }
-            WebAPI_Helper.TestPass(_tcl.Count.ToString());
-        }
-
-      
+        }            
 
         [Test()]
         public void GetAgentSMSByPhoneNoBySequenceTest()

@@ -1548,6 +1548,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.AgentIdentity = result.wAgentIdentity;
                 roomReq.AgentLevel = result.wAgentLevel;
                 roomReq.AgentPortrait = this.ConverteToBitmapImage(result.wAgentPortrait?.ToArray());
+                roomReq.ImportantLevel = result.wImportantLevel;
+                roomReq.TotalRollingAmt = result.wTotalRollingAmt / 10000; // 單位【萬】
+                roomReq.IsExtRoom = result.wIsExtRoom == 'Y';
                 roomReq.RequestNo = result.wRequestNo;
                 roomReq.HotelRid = result.wHotelRid;
                 roomReq.BigBedRoomQty = result.wBigBedQty;
@@ -1568,9 +1571,14 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.Remark = result.wRemark;
                 roomReq.RequestStatus = result.wReqStatus;
                 roomReq.Status = result.wStatus;
-                roomReq.RequestRoomQty = result.wRequestRoomQty;
+                //roomReq.RequestRoomQty = result.wRequestRoomQty;
+                //roomReq.CompletedRoomQty = result.wCompletedRoomQty;
+                //roomReq.ApprovedRoomQty = result.wApprovedRoomQty;
+                roomReq.UnCompletedRoomQty = result.wUnCompletedRoomQty;
+                roomReq.CancelledRoomQty = result.wCancelledRoomQty;
+                roomReq.CompletedNotReqRoomQty = result.wCompletedNotReqRoomQty;
+                roomReq.CompletedReqRoomQty = result.wCompletedReqRoomQty;
                 roomReq.CompletedRoomQty = result.wCompletedRoomQty;
-                roomReq.ApprovedRoomQty = result.wApprovedRoomQty;
                 roomReq.IsNewRequest = result.wIsNewReqRoom == 'Y';
                 roomReq.IsCancel = result.wIsCancel == 'Y';
                 roomReq.IsEditabled = result.wIsBookingExpired != 'Y';
@@ -1600,6 +1608,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.AgentIdentity = result.wAgentIdentity;
                 roomReq.AgentLevel = result.wAgentLevel;
                 roomReq.AgentPortrait = this.ConverteToBitmapImage(result.wAgentPortrait?.ToArray());
+                roomReq.ImportantLevel = result.wImportantLevel;
+                roomReq.TotalRollingAmt = result.wTotalRollingAmt / 10000; // 單位【萬】
+                roomReq.IsExtRoom = result.wIsExtRoom == 'Y';
                 roomReq.RequestNo = result.wRequestNo;
                 roomReq.HotelRid = result.wHotelRid;
                 roomReq.BigBedRoomQty = result.wBigBedQty;
@@ -1620,9 +1631,14 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.Remark = result.wRemark;
                 roomReq.RequestStatus = result.wReqStatus;
                 roomReq.Status = result.wStatus;
-                roomReq.RequestRoomQty = result.wRequestRoomQty;
+                //roomReq.RequestRoomQty = result.wRequestRoomQty;
+                //roomReq.CompletedRoomQty = result.wCompletedRoomQty;
+                //roomReq.ApprovedRoomQty = result.wApprovedRoomQty;
+                roomReq.UnCompletedRoomQty = result.wUnCompletedRoomQty;
+                roomReq.CancelledRoomQty = result.wCancelledRoomQty;
+                roomReq.CompletedNotReqRoomQty = result.wCompletedNotReqRoomQty;
+                roomReq.CompletedReqRoomQty = result.wCompletedReqRoomQty;
                 roomReq.CompletedRoomQty = result.wCompletedRoomQty;
-                roomReq.ApprovedRoomQty = result.wApprovedRoomQty;
                 roomReq.IsNewRequest = result.wIsNewReqRoom == 'Y';
                 roomReq.IsCancel = result.wIsCancel == 'Y';
                 roomReq.IsEdit = false;
@@ -1636,6 +1652,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.UpdByCName = result.wUpdByCName;
                 roomReq.UpdByEName = result.wUpdByEName;
                 roomReq.GUID = result.wGUID;
+                roomReq.ApplyDeptCd = result.wApplyDepartment;
             }
         }
 

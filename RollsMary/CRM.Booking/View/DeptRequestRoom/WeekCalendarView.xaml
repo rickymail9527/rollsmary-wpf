@@ -34,6 +34,80 @@
             <SolidColorBrush x:Key="SelectedBackground" Color="#FFBEE2F8" />
             <SolidColorBrush x:Key="SelectedBorderBrush" Color="#FF347BCC" />
 
+            <!--  Qty template  -->
+            <ControlTemplate x:Key="HotelRoomQtyTemplate" TargetType="{x:Type Control}">
+                <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                    <UniformGrid Columns="4" Rows="1" Background="{TemplateBinding Background}">
+                        <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding AllotmentQty, Mode=OneWay}" />
+                        <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding BookedQty, Mode=OneWay}" />
+                        <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding BalanceQty, Mode=OneWay}">
+                            <TextBlock.Style>
+                                <Style TargetType="{x:Type TextBlock}">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding AllotmentQty, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}" Value="True" />
+                                                <Condition Binding="{Binding BalanceQty, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}" Value="True" />
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Foreground" Value="#FF5BAA00" />
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding AllotmentQty, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}" Value="True" />
+                                                <Condition Binding="{Binding BalanceQty, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}" Value="False" />
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Foreground" Value="#FFCE1D36" />
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding BalanceQty, Converter={Comparison Operator=LessThan}, ConverterParameter='0'}" Value="True" />
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Foreground" Value="#FFCE1D36" />
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding PendingQty, Mode=OneWay}" />
+                    </UniformGrid>
+                </Border>
+            </ControlTemplate>
+
+            <!--    -->
+            <Style x:Key="HotelRoomItemStyle" TargetType="{x:Type ListBoxItem}">
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Style.Triggers>
+                    <Trigger Property="ListBox.AlternationIndex" Value="0">
+                        <Setter Property="Background" Value="{StaticResource HeaderAlternationBg1}" />
+                    </Trigger>
+                    <Trigger Property="ListBox.AlternationIndex" Value="1">
+                        <Setter Property="Background" Value="{StaticResource ItemAlternationBg1}" />
+                    </Trigger>
+                    <Trigger Property="ListBox.AlternationIndex" Value="2">
+                        <Setter Property="Background" Value="{StaticResource ItemAlternationBg2}" />
+                    </Trigger>
+                    <Trigger Property="ListBox.AlternationIndex" Value="3">
+                        <Setter Property="Background" Value="{StaticResource ItemAlternationBg1}" />
+                    </Trigger>
+                    <Trigger Property="ListBox.AlternationIndex" Value="4">
+                        <Setter Property="Background" Value="{StaticResource ItemAlternationBg2}" />
+                    </Trigger>
+                    <Trigger Property="ListBox.AlternationIndex" Value="5">
+                        <Setter Property="Background" Value="{StaticResource ItemAlternationBg1}" />
+                    </Trigger>
+                    <Trigger Property="ListBox.AlternationIndex" Value="6">
+                        <Setter Property="Background" Value="{StaticResource ItemAlternationBg2}" />
+                    </Trigger>
+                    <Trigger Property="ListBox.AlternationIndex" Value="7">
+                        <Setter Property="Background" Value="{StaticResource ItemAlternationBg1}" />
+                    </Trigger>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Background" Value="{StaticResource SelectedBackground}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
             <!--  表頭樣式  -->
             <Style x:Key="HeaderStyle" TargetType="{x:Type ListBox}">
                 <Setter Property="AlternationCount" Value="8" />
@@ -214,41 +288,11 @@
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                                        <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
-                                            <UniformGrid Columns="4" Rows="1" Background="{TemplateBinding Background}">
-                                                <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding AllotmentQty, Mode=OneWay}" />
-                                                <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding BookedQty, Mode=OneWay}" />
-                                                <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding BalanceQty, Mode=OneWay}">
-                                                    <TextBlock.Style>
-                                                        <Style TargetType="{x:Type TextBlock}">
-                                                            <Style.Triggers>
-                                                                <MultiDataTrigger>
-                                                                    <MultiDataTrigger.Conditions>
-                                                                        <Condition Binding="{Binding AllotmentQty, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}" Value="True" />
-                                                                        <Condition Binding="{Binding BalanceQty, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}" Value="True" />
-                                                                    </MultiDataTrigger.Conditions>
-                                                                    <Setter Property="Foreground" Value="#FF5BAA00" />
-                                                                </MultiDataTrigger>
-                                                                <MultiDataTrigger>
-                                                                    <MultiDataTrigger.Conditions>
-                                                                        <Condition Binding="{Binding AllotmentQty, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}" Value="True" />
-                                                                        <Condition Binding="{Binding BalanceQty, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}" Value="False" />
-                                                                    </MultiDataTrigger.Conditions>
-                                                                    <Setter Property="Foreground" Value="#FFCE1D36" />
-                                                                </MultiDataTrigger>
-                                                                <MultiDataTrigger>
-                                                                    <MultiDataTrigger.Conditions>
-                                                                        <Condition Binding="{Binding BalanceQty, Converter={Comparison Operator=LessThan}, ConverterParameter='0'}" Value="True" />
-                                                                    </MultiDataTrigger.Conditions>
-                                                                    <Setter Property="Foreground" Value="#FFCE1D36" />
-                                                                </MultiDataTrigger>
-                                                            </Style.Triggers>
-                                                        </Style>
-                                                    </TextBlock.Style>
-                                                </TextBlock>
-                                                <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding PendingQty, Mode=OneWay}" />
-                                            </UniformGrid>
-                                        </Border>
+                                        <Control
+                                            Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            Template="{StaticResource HotelRoomQtyTemplate}" />
                                     </ControlTemplate>
                                 </Setter.Value>
                             </Setter>
@@ -288,7 +332,11 @@
                                 <Setter.Value>
                                     <ControlTemplate TargetType="{x:Type ListBoxItem}">
                                         <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
-                                            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Name}"/>
+                                            <TextBlock
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                TextWrapping="Wrap"
+                                                Text="{Binding Name}" />
                                             <!--<TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
                                                 <Run Text="{Binding Code}" />
                                                 <Run>
@@ -371,9 +419,7 @@
                 </Setter>
                 <Setter Property="ItemContainerStyle">
                     <Setter.Value>
-                        <Style TargetType="{x:Type ListBoxItem}">
-                            <Setter Property="IsTabStop" Value="False" />
-                            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                        <Style TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource HotelRoomItemStyle}">
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="{x:Type ListBoxItem}">
@@ -392,32 +438,68 @@
                                         </Setter.Value>
                                     </Setter>
                                 </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!--  匯總  -->
+            <Style x:Key="SummaryStyle" TargetType="{x:Type ListBox}">
+                <Setter Property="AlternationCount" Value="8" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="BorderThickness" Value="0,1" />
+                <Setter Property="BorderBrush" Value="{StaticResource ItemBorderBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource Faded_Black_FF3A3F4B}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ListBox}">
+                            <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                <ItemsPresenter />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="ItemsPanel">
+                    <Setter.Value>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="8" Rows="1" />
+                        </ItemsPanelTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="ItemContainerStyle">
+                    <Setter.Value>
+                        <Style TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource HotelRoomItemStyle}">
+                            <Setter Property="Height" Value="40" />
+                            <Setter Property="BorderThickness" Value="0" />
+                            <Setter Property="DataContext" Value="{Binding Summary}" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                        <Control
+                                            DataContext="{Binding Summary}"
+                                            Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            Template="{StaticResource HotelRoomQtyTemplate}" />
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
                                 <Trigger Property="ListBox.AlternationIndex" Value="0">
-                                    <Setter Property="Background" Value="{StaticResource HeaderAlternationBg1}" />
-                                </Trigger>
-                                <Trigger Property="ListBox.AlternationIndex" Value="1">
-                                    <Setter Property="Background" Value="{StaticResource ItemAlternationBg1}" />
-                                </Trigger>
-                                <Trigger Property="ListBox.AlternationIndex" Value="2">
-                                    <Setter Property="Background" Value="{StaticResource ItemAlternationBg2}" />
-                                </Trigger>
-                                <Trigger Property="ListBox.AlternationIndex" Value="3">
-                                    <Setter Property="Background" Value="{StaticResource ItemAlternationBg1}" />
-                                </Trigger>
-                                <Trigger Property="ListBox.AlternationIndex" Value="4">
-                                    <Setter Property="Background" Value="{StaticResource ItemAlternationBg2}" />
-                                </Trigger>
-                                <Trigger Property="ListBox.AlternationIndex" Value="5">
-                                    <Setter Property="Background" Value="{StaticResource ItemAlternationBg1}" />
-                                </Trigger>
-                                <Trigger Property="ListBox.AlternationIndex" Value="6">
-                                    <Setter Property="Background" Value="{StaticResource ItemAlternationBg2}" />
-                                </Trigger>
-                                <Trigger Property="ListBox.AlternationIndex" Value="7">
-                                    <Setter Property="Background" Value="{StaticResource ItemAlternationBg1}" />
-                                </Trigger>
-                                <Trigger Property="IsSelected" Value="True">
-                                    <Setter Property="Background" Value="{StaticResource SelectedBackground}" />
+                                    <Setter Property="IsEnabled" Value="False" />
+                                    <Setter Property="FontSize" Value="16" />
+                                    <Setter Property="FontWeight" Value="Bold" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                <Border Background="{TemplateBinding Background}">
+                                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="{x:Static lang:Lang.txtTotalQuantity}" />
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
                                 </Trigger>
                             </Style.Triggers>
                         </Style>
@@ -536,6 +618,7 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="56" />
                         <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     <!--  表頭  -->
                     <ListBox
@@ -551,9 +634,17 @@
                         ItemsSource="{Binding ElementName=Header, Path=ItemsSource, Mode=OneWay}"
                         SelectedIndex="{Binding ElementName=Header, Path=SelectedIndex}"
                         skin:ListViewSkin.RaiseMouseWheelEvent="True" />
+                    <!--  匯總  -->
+                    <ListBox
+                        Grid.Row="2"
+                        Style="{StaticResource SummaryStyle}"
+                        AlternationCount="{Binding ElementName=Header, Path=AlternationCount, Mode=OneWay}"
+                        ItemsSource="{Binding ElementName=Header, Path=ItemsSource, Mode=OneWay}"
+                        SelectedIndex="{Binding ElementName=Header, Path=SelectedIndex}"
+                        skin:ListViewSkin.RaiseMouseWheelEvent="True" />
                     <!--  選中列樣式  -->
                     <ListBox
-                        Grid.RowSpan="2"
+                        Grid.RowSpan="3"
                         Style="{StaticResource SelectedDayStyle}"
                         ItemsSource="{Binding ElementName=Header, Path=ItemsSource, Mode=OneWay}"
                         SelectedIndex="{Binding ElementName=Header, Path=SelectedIndex, Mode=OneWay}" />

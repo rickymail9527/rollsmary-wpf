@@ -130,10 +130,7 @@ namespace CRM.Inventory.ViewModel {
             try {
                 GetPurchaseDtlLstRt _rt = new GetPurchaseDtlLstRt() {
                     pPurchaseRid = pRowID,
-                    pStatus = 'A',
-                    pPageNum = 1,
-                    pPageSize = 9999,
-                    pLang = LoginInfo.wUsrSysLang,
+                    pLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };
                 GetPurchaseDtlLstRp _u = _repository.GetPurchaseDtlLst(_rt);

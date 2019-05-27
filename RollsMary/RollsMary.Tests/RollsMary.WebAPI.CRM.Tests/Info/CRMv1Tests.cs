@@ -91,21 +91,12 @@ namespace RollsMary.WebAPI.CRM.Info.Tests {
         //    }
         //}
 
-        /*
-         [Test()]
-        public void AccountContact2015()
-        {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "AccountOverview2015").ToList();
-            foreach (TestCaseModel _t in _tcl)
-            {
-                string _rtnMsg = "";
-                Stopwatch _sw = Stopwatch.StartNew();
-                CRM_AgentSummaryLst _rtnList = __info.AccountOverview2015(JsonConvert.DeserializeObject<CRM_AgentRt>(_t.wInputJson));
-                WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
-            }
-            WebAPI_Helper.TestPass(_tcl.Count.ToString());
+        [Test()]
+        public void AccountContact2015() {
+            // no need to test test
         }
 
+        /*
         [Test()]
         public void AccountOverview2015Test()
         {
@@ -133,20 +124,6 @@ namespace RollsMary.WebAPI.CRM.Info.Tests {
             }
             WebAPI_Helper.TestPass(_tcl.Count.ToString());
         }
-
-        //[Test()]
-        //public void SyncExpense2015Test()
-        //{
-        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SyncExpense2015").ToList();
-        //    foreach (TestCaseModel _t in _tcl)
-        //    {
-        //        string _rtnMsg = "";
-        //        Stopwatch _sw = Stopwatch.StartNew();
-        //        CRM_ExpenSync _rtnList = __info.SyncExpense2015(JsonConvert.DeserializeObject<CRM_SetExpRt>(_t.wInputJson));
-        //        WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
-        //    }
-        //    WebAPI_Helper.TestPass(_tcl.Count.ToString());
-        //}
 
         [Test()]
         public void AgentBalRollingMthTest()
