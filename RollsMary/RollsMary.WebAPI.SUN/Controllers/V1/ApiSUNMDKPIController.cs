@@ -682,7 +682,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         HistoricalMarkerSumbyYearModel Data = new HistoricalMarkerSumbyYearModel() {
                             wHeader = _year.wDetailTitle,
                             wCommAmt = _year.wOutStandingComm.GetValueOrDefault(),
-                            wOutMarkerAmt = _year.wOutStandingAmtHKD.GetValueOrDefault()
+                            wOutMarkerAmt = _year.wOutStandingAmtHKD.GetValueOrDefault(),
+                            wMarkerSum = _year.wMarkerAmtHKD.GetValueOrDefault(),
+                            wRate = _year.wMarkerAmtHKD.GetValueOrDefault() == 0 ? 0 : Math.Round(_year.wOutStandingAmtHKD.GetValueOrDefault() / _year.wMarkerAmtHKD.GetValueOrDefault() * 100, 2)
                         };
                         _HistoricalMarkerSumbyYearList.Add(Data);
                     }
