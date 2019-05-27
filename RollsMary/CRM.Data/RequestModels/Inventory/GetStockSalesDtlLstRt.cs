@@ -1,16 +1,13 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
+
 namespace CRM.Data.RequestModels.Inventory {
     [DataContract]
-    public class GetStockSalesDtlLstRt : BaseListRt {
+    public class GetStockSalesDtlLstRt : BaseRt {
         [DataMember]
         public long pStockSalesRid { get; set; }
+
         [DataMember]
-        public string pLang { get; set; }
-        [DataMember]
-        public char? pStatus { get; set; }
-        [DataMember]
-        public int? pPageNum { get; set; }
-        [DataMember]
-        public int? pPageSize { get; set; }
+        public string pLangCd { get; set; }
     }
 }

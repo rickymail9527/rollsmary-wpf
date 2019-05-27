@@ -92,43 +92,6 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
         //}
 
         /*
-        //[Test()]
-        //public void Test()
-        //{
-        //    GetAgentInfoTest<CRMDB_GetAgentInfoRt>("GetAgentInfo");
-
-        //}
-
-        //[Test()]
-        //public void GetAgentInfoTest<T_InputRT>(string pFunctionName)
-        //{
-        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == pFunctionName).ToList();
-
-        //    foreach (TestCaseModel _t in _tcl)
-        //    {
-        //        string _rtnMsg = "";
-        //        //WebAPI_CRMDB_TestModel rt = JsonConvert.DeserializeObject<WebAPI_CRMDB_TestModel>(_t.wInputJson);
-        //        Stopwatch _sw = Stopwatch.StartNew();
-
-
-        //        T_InputRT result = JsonConvert.DeserializeObject<T_InputRT>(_t.wInputJson);
-
-        //        Type thisType = typeof(ApiCRMDBController);
-        //        MethodInfo GetMethod = thisType.GetMethod(pFunctionName);
-        //        object[] inputParam = new object[] { result };
-        //        GetMethod.Invoke(thisType, inputParam);
-
-        //        //T_Output _rtnList = __info.GetAgentInfo(Rt);
-
-        //        //if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-        //        //    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
-
-        //        WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
-        //    }
-
-        //    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-        //}
-
 
         [Test()]
         public void GetAgentInfoTest()

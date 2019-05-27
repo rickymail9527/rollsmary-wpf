@@ -520,7 +520,7 @@ namespace CRM.Booking.ViewModel {
         private void SendSMS(GetBookingLeadingLstResult result) {
             try {
                 CreatePopup(typeof(PopupCRMSMSPreviewView), string.Empty, new ModelBase() {
-                    bPageActionType = SMSTemplateType.SMS_CRM_LEADINGBOOKING,
+                    bPageActionType = result.wBookingStatus == "RF" ? SMSTemplateType.SMS_CRM_LEADINGBOOKING_REFUND : SMSTemplateType.SMS_CRM_LEADINGBOOKING,
                     bRowID = result.wBookingRid,
                     bRefNo = "SMS_CRM_LEADINGBOOKING"
                 }, true);

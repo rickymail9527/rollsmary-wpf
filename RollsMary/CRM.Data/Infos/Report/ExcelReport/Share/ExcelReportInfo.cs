@@ -316,6 +316,32 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             return _lst;
         }
 
+        /// <summary>
+        /// 部門酒店訂房入住期間轉碼報表
+        /// </summary>
+        /// <param name="pFilterXML"></param>
+        /// <param name="pLangCd"></param>
+        /// <param name="pErrMsg"></param>
+        /// <returns></returns>
+        public GetRptDeptRequestRoomRollingResult[] GetRptDeptRequestRoomRolling(string pFilterXML, string pLangCd, ref string pErrMsg) {
+            GetRptDeptRequestRoomRollingResult[] list = null;
+            try {
+                var _errCode = default(int?);
+                var _errMsg = string.Empty;
+
+                using (var dc = this.ReportDataContext) {
+                    list = dc.GetRptDeptRequestRoomRolling(XElement.Parse(pFilterXML), pLangCd, ref _errCode, ref _errMsg).ToArray();
+                }
+
+                pErrMsg = string.IsNullOrWhiteSpace(_errMsg) ? "OK" : _errMsg;
+            } catch (Exception e) {
+                pErrMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptDeptRequestRoomRolling", e);
+            }
+
+            return list;
+        }
+
         public GetRptPurchaseResult[] GetRptPurchase(string pXMLFilter, string pLangCd, ref string pMsg) {
             GetRptPurchaseResult[] list = null;
             try {

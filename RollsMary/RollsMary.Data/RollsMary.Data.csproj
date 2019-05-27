@@ -1857,6 +1857,7 @@
     <Compile Include="RequestModels\Agent\SendTelbAgentWebPasswordSMSRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentAppsAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\SetApiGoogleTranslateRt.cs" />
+    <Compile Include="RequestModels\Agent\SetProcessAgentAccountTypeRt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessAgentStatusChangeSMSRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentProfileOthers_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentByCategoryDocTypeRt.cs" />
@@ -2036,6 +2037,7 @@
     <Compile Include="RequestModels\Settlement\GetAgentWynnPointSpecialSetLstRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstant_ChipTranGuidRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleTranMthForOpenTranRequestRt.cs" />
+    <Compile Include="RequestModels\Settlement\GetWynnPointByAgentRt.cs" />
     <Compile Include="RequestModels\Settlement\SetProcessAgentWynnPointSpecialSetRt.cs" />
     <Compile Include="RequestModels\SMS\GetSMSPurchase_ReminderRt.cs" />
     <Compile Include="RequestModels\SMS\SetSMSRecoveryRt.cs" />

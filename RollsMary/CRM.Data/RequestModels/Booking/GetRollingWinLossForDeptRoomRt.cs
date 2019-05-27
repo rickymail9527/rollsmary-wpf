@@ -3,11 +3,11 @@ using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
     [DataContract]
-    public class SetSMSDeptResponseRoomRt : BaseRt {
+    public class GetRollingWinLossForDeptRoomRt : BaseRt {
         [DataMember]
-        public long pDeptRespRoomRid { get; set; }
+        public string pAgentCodeIn { get; set; }
 
         [DataMember]
-        public string pMessage { get; set; }
+        public long pDeptReqRoomRid { get; set; }
     }
 }

@@ -276,6 +276,8 @@ namespace CRM.Booking.Service {
         GetHotelDailyCheckInRecordRp GetHotelDailyCheckInRecordList(GetHotelDailyCheckInRecordListRt pRt);
 
         SetHotelDailyCheckInRecordRp SetHotelDailyCheckInRecord(SetHotelDailyCheckInRecordRt pRt, ActionType pType);
+
+        GetAllotmentRoomLstRp GetAllotmentRoomLst(GetAllotmentRoomLstRt pRt);
         #endregion
 
         #region 更改入住日期
@@ -341,7 +343,7 @@ namespace CRM.Booking.Service {
 
         GetDeptRoomWeekCalendarSummaryRp GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt);
 
-        GetRollingAndWinLossForThreeMonthRp GetRollingAndWinLossForThreeMonth(GetRollingAndWinLossForThreeMonthRt pRt);
+        GetRollingWinLossForDeptRoomRp GetRollingWinLossForDeptRoom(GetRollingWinLossForDeptRoomRt pRt);
 
         GetAgentIdentityRp GetAgentIdentity(GetAgentIdentityRt pRt);
 
@@ -358,8 +360,6 @@ namespace CRM.Booking.Service {
         GetDeptRequestRoomLstByAgentCodeRp GetDeptRequestRoomLstByAgentCode(GetDeptRequestRoomLstByAgentCodeRt pRt);
 
         GetAgentPortraitForDeptRoomRp GetAgentPortraitForDeptRoom(GetAgentPortraitForDeptRoomRt pRt);
-
-        SetSMSDeptResponseRoomRp SetSMSDeptResponseRoom(SetSMSDeptResponseRoomRt pRt);
 
         GetDeptRoomActionLogByDeptRespRoomRidRp GetDeptRoomActionLogByDeptRespRoomRid(GetDeptRoomActionLogByDeptRespRoomRidRt pRt);
         #endregion

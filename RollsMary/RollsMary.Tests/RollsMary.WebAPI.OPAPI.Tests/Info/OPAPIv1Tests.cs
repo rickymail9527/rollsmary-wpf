@@ -119,20 +119,6 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
             WebAPI_Helper.TestPass(_tcl.Count.ToString());
         }
 
-        [Test()]
-        public void GetListTest()
-        {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetList").ToList();
-            foreach (TestCaseModel _t in _tcl)
-            {
-                string _rtnMsg = "";
-                Stopwatch _sw = Stopwatch.StartNew();
-                string _rtnList = __info.GetList(JsonConvert.DeserializeObject<ListRt>(_t.wInputJson));
-                WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
-            }
-            WebAPI_Helper.TestPass(_tcl.Count.ToString());
-        }
-
       
           
          */

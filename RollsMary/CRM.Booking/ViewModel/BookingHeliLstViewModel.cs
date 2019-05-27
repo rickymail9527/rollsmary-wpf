@@ -539,7 +539,7 @@ namespace CRM.Booking.ViewModel {
         private void SendSMS(GetBookingHeliLstResult result) {
             try {
                 CreatePopup(typeof(PopupCRMSMSPreviewView), string.Empty, new ModelBase() {
-                    bPageActionType = SMSTemplateType.SMS_CRM_HELIBOOKING_UPDATE,
+                    bPageActionType = result.wBookingStatus == "RF" ? SMSTemplateType.SMS_CRM_HELIBOOKING_REFUND : SMSTemplateType.SMS_CRM_HELIBOOKING_UPDATE,
                     bRowID = result.wBookingRid,
                     bRefNo = "SMS_CRM_HELIBOOKING"
                 }, true);

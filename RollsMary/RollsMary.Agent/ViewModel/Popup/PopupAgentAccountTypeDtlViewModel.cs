@@ -1,0 +1,178 @@
+﻿using RollsMary.Agent.AgentService;
+using RollsMary.Agent.Service;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace RollsMary.Agent.ViewModel.Popup {
+    public class PopupAgentAccountTypeDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
+        public override void Cleanup() {
+            base.Cleanup();
+
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopupAgentAccountTypeDtlViewModel>(TypeKey);
+        }
+
+        private IAgentRepository __repository;
+
+        public PopupAgentAccountTypeDtlViewModel(IAgentRepository pRepository) {
+            __repository = pRepository;
+        }
+
+        private RollsMary.Base.ViewModel.UserControls.UcAgentViewModel _UcAgentCodeVM;
+        public RollsMary.Base.ViewModel.UserControls.UcAgentViewModel UcAgentCodeVM {
+            get {
+                //Load when using control
+                if (_UcAgentCodeVM == null) {
+                    _UcAgentCodeVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                }
+                return _UcAgentCodeVM;
+            }
+        }
+
+        private GetAgent_ByKeyResult _agentDtlResult;
+        public GetAgent_ByKeyResult AgentDtlResult {
+            get {
+                return _agentDtlResult;
+            }
+            set {
+                Set(() => AgentDtlResult, ref _agentDtlResult, value);
+            }
+        }
+
+        private string __wAccountType_Org;
+        public string wAccountType_Org {
+            get { return __wAccountType_Org; }
+            set {
+                Set(() => wAccountType_Org, ref __wAccountType_Org, value);
+            }
+        }
+
+        private string __EditRemark;
+        public string EditRemark {
+            get { return __EditRemark; }
+            set {
+                Set(() => EditRemark, ref __EditRemark, value);
+            }
+        }
+        public List<Option> AgentAccountTypeLst {
+            get {
+                return Share.Global.OptionLst.AgentAccountTypeLst.Options_All.ToList();
+            }
+        }
+
+        public override void Set_ViewModel() {
+            FunctionCd = ViewModelCode.POPUPAGENTACCOUNTTYPEDTL;
+            //SetDtlTitleName(Lang.txtAgentExtMembership);
+            TitleName = Lang.txtUpdateAgentAccountType;
+            ModuleTitle = Lang.txtUpdateAgentAccountType;
+
+            base.Set_ViewModel();
+        }
+
+        public override void Preload() {
+            if (!string.IsNullOrWhiteSpace(ParamIn.bAgentCodeIn)) {
+                LoadAgent();
+            }
+
+            base.Preload();
+        }
+
+        public override void Run_SaveCommand() {
+            SaveData();
+            base.Run_SaveCommand();
+        }
+
+        private async void LoadAgent() {
+            try {
+                IsBusy = true;
+                GetAgent_ByKeyRp _rp = await __repository.GetAgent_ByKey(null, ParamIn.bAgentCodeIn);
+
+                if (_rp != null) {
+                    if (_rp.msg == "OK" && _rp.wResult != null) {
+                        AgentDtlResult = _rp.wResult;
+                        UcAgentCodeVM.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+                        __wAccountType_Org = _rp.wResult.wAccountType;
+
+                        if (AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'T') {
+                            ShowMessage(DialogType.Error, Lang.msgCannotSaveInactiveAndTerminate);
+                        }
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\r\n" + _rp.msg);
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\r\n" + _ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        public override bool Before_SaveCommand() {
+            if (AgentDtlResult == null) {
+                return false;
+            }
+
+            if (AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'T') {
+                ShowMessage(DialogType.Error, Lang.msgCannotSaveInactiveAndTerminate);
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(EditRemark)) {
+                ShowMessage(DialogType.Error, Lang.msgInfoPlsInput + Lang.global_txtRemark);
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(AgentDtlResult.wAccountType)) {
+                ShowMessage(DialogType.Error, Lang.statusPlsSelect + Lang.wAccountType);
+                return false;
+            }
+
+            if (AgentDtlResult.wAccountType == wAccountType_Org) {
+                ShowMessage(DialogType.Error, Lang.msgEditAgentTypeNoChange);
+                return false;
+            }
+
+            string sNew = AgentDtlResult.wAccountType.Substring(0, 1);
+            string sOld = string.IsNullOrWhiteSpace(wAccountType_Org) ? "" : wAccountType_Org.Substring(0, 1);
+
+            if (AgentDtlResult.wAgentLevel <= 3) {
+                if (sOld == "A" && sNew == "N") {
+                    ShowMessage(DialogType.Error, Lang.msgEditAgentTypeLevel3ErrA);
+                    return false;
+                } else if (!(sOld == "G" && sNew == "N")) {
+                    ShowMessage(DialogType.Error, Lang.msgEditAgentTypeLevel3Err);
+                    return false;
+                }
+            } else {
+                if ((sNew != sOld && sNew != "N") || (sOld == "S" && sNew == "S")) {
+                    ShowMessage(DialogType.Error, Lang.msgEditAgentTypeErr);
+                    return false;
+                }
+            }
+
+            return base.Before_SaveCommand();
+        }
+
+        private async void SaveData() {
+
+            var _rtn = await __repository.SetProcessAgentAccountType(new SetProcessAgentAccountTypeRt {
+                pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                pAccountType = AgentDtlResult.wAccountType,
+                pRemark = EditRemark,
+                pUpdBy = (base.UpdateUserRid ?? 0),
+                bMainCompNo = RollsMary.Share.Global.LoginInfo.wCompMainNo
+            });
+
+            if (_rtn.msg == "OK") {
+                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                Run_CloseCommand(true);
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+            }
+        }
+
+    }
+}

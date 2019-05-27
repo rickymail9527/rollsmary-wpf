@@ -1048,6 +1048,14 @@ namespace CRM.Share.Service {
             return _rtn;
         }
         #endregion
+
+        #region 戶口跟進人
+        public GetAgentFollowLstRp GetAgentFollowLst(GetAgentFollowLstRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetAgentFollowLst(pRt);
+            }
+        }
+        #endregion
     }
 }
 

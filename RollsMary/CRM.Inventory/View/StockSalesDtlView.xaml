@@ -273,12 +273,13 @@
                             Style="{StaticResource TextStyle_Data}" />
                         <Rectangle Height="2" Fill="Black" />
                         <StackPanel Margin="40,0,0,5" Orientation="Horizontal">
-                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPickupItem}" />
-                            <RadioButton IsChecked="{Binding IsPickupItem, Mode=TwoWay}" />
+                            <!-- OP#25483： 銷售-如揀擇了提貨, 不可以by單一貨品去提貨, 只可以by整個批次去提貨 -->
+                            <!--<TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPickupItem}"/>
+                            <RadioButton IsChecked="{Binding IsPickupItem, Mode=TwoWay}"/>-->
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPickupLotNo}" />
                             <RadioButton IsChecked="{Binding IsPickupLotNo, Mode=TwoWay}" />
                         </StackPanel>
-                        <StackPanel Margin="40,0,0,5" Orientation="Horizontal" Visibility="{Binding IsPickupItem, Converter={StaticResource VisiblityConverter}}">
+                        <!--<StackPanel Margin="40,0,0,5" Orientation="Horizontal" Visibility="{Binding IsPickupItem, Converter={StaticResource VisiblityConverter}}">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtItemCategory}" />
                             <editors:AutoCompleteTextBox
                                 MinWidth="380"
@@ -304,7 +305,7 @@
                                 Provider="{Binding PickupItemLst, Mode=OneWay, Converter={OptionSuggestionProvider OptionType=KeyOrTitle}}"
                                 SelectedItem="{Binding SelectedPickupItem, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
                             <Button Margin="20,0,0,0" Command="{Binding PickupSelectedCommand}" Content="{x:Static lang:Lang.btnPickupSelected}" />
-                        </StackPanel>
+                        </StackPanel>-->
                         <StackPanel Margin="40,0,0,5" Orientation="Horizontal" Visibility="{Binding IsPickupLotNo, Converter={StaticResource VisiblityConverter}}">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wLotNo}" />
                             <editors:AutoCompleteTextBox
@@ -427,7 +428,7 @@
                         Text="{x:Static lang:Lang.txtStockSalesItem}" />
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-                    <b:ListViewEx x:Name="lvRecord" Visibility="{Binding IsVisibleCnt}" ItemsSource="{Binding LotNoItemLst}">
+                    <!--<b:ListViewEx x:Name="lvRecord" Visibility="{Binding IsVisibleCnt}" ItemsSource="{Binding LotNoItemLst}">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="SelectionChanged">
                                 <i:InvokeCommandAction Command="{Binding Path=DataContext.SelectionChangedCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding SelectedItem, ElementName=lvRecord}" />
@@ -473,7 +474,7 @@
                         VerticalAlignment="Center"
                         Visibility="{Binding IsVisibleCnt}"
                         Command="{Binding Path=AddSalesItemCommand}"
-                        Content="{x:Static lang:Lang.txtAddStockAdjustItem}" />
+                        Content="{x:Static lang:Lang.txtAddStockAdjustItem}" />-->
                     <b:ListViewEx
                         HorizontalAlignment="Left"
                         VerticalAlignment="Stretch"
@@ -497,11 +498,19 @@
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn DisplayMemberBinding="{Binding wLotNoDisplay}" Header="{x:Static lang:Lang.wLotNo}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wItemName}" Header="{x:Static lang:Lang.wItemName}" />
+                                <GridViewColumn Width="200" Header="{x:Static lang:Lang.wItemName}" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding wItemName}" TextWrapping="Wrap" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
                                 <GridViewColumn Width="80" DisplayMemberBinding="{Binding wUnitPriceHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wUnitPrice}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wTotalCostHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCost}" />
                                 <GridViewColumn Width="80" DisplayMemberBinding="{Binding wUnSettledQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wUnSettledQty}" />
-                                <GridViewColumn Width="80" Header="{x:Static lang:Lang.wItemQuantity}">
+                                <!-- OP#25483： 銷售-如揀擇了提貨, 不可以by單一貨品去提貨, 只可以by整個批次去提貨 -->
+                                <GridViewColumn Width="80" DisplayMemberBinding="{Binding wConfirmQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wItemQuantity}"/>
+                                <!--<GridViewColumn Width="80" Header="{x:Static lang:Lang.wItemQuantity}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
@@ -513,7 +522,7 @@
                                             </StackPanel>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
-                                </GridViewColumn>
+                                </GridViewColumn>-->
                                 <GridViewColumn Width="80" DisplayMemberBinding="{Binding wQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wItemQuantity}" />
                                 <GridViewColumn Width="100" DisplayMemberBinding="{Binding wTotalPriceHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wTotal}" />
                             </GridView>

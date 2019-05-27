@@ -5132,4 +5132,14 @@
       <Column Name="wPt_IsWynnShare" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetWynnPointByAgent" Method="GetWynnPointByAgent">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetWynnPointByAgentResult">
+      <Column Name="wPointType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wDrinkGrpStr" Type="System.String" DbType="NVarChar(7) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wPointAmt" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

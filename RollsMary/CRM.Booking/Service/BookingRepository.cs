@@ -538,6 +538,10 @@ namespace CRM.Booking.Service {
         public SetHotelDailyCheckInRecordRp SetHotelDailyCheckInRecord(SetHotelDailyCheckInRecordRt pRt, ActionType pType) {
             return this.Invoke(_client => _client.SetHotelDailyCheckIn(pRt, pType));
         }
+
+        public GetAllotmentRoomLstRp GetAllotmentRoomLst(GetAllotmentRoomLstRt pRt) {
+            return this.Invoke(_client => _client.GetAllotmentRoomLst(pRt));
+        }
         #endregion
 
         #region 更改入住日期
@@ -662,8 +666,8 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetDeptRoomWeekCalendarSummary(pRt));
         }
 
-        public GetRollingAndWinLossForThreeMonthRp GetRollingAndWinLossForThreeMonth(GetRollingAndWinLossForThreeMonthRt pRt) {
-            return this.Invoke(_client => _client.GetRollingAndWinLossForThreeMonth(pRt));
+        public GetRollingWinLossForDeptRoomRp GetRollingWinLossForDeptRoom(GetRollingWinLossForDeptRoomRt pRt) {
+            return this.Invoke(_client => _client.GetRollingWinLossForDeptRoom(pRt));
         }
 
         public GetAgentIdentityRp GetAgentIdentity(GetAgentIdentityRt pRt) {
@@ -696,10 +700,6 @@ namespace CRM.Booking.Service {
 
         public GetAgentPortraitForDeptRoomRp GetAgentPortraitForDeptRoom(GetAgentPortraitForDeptRoomRt pRt) {
             return this.Invoke(_client => _client.GetAgentPortraitForDeptRoom(pRt));
-        }
-
-        public SetSMSDeptResponseRoomRp SetSMSDeptResponseRoom(SetSMSDeptResponseRoomRt pRt) {
-            return this.Invoke(_client => _client.SetSMSDeptResponseRoom(pRt));
         }
 
         public GetDeptRoomActionLogByDeptRespRoomRidRp GetDeptRoomActionLogByDeptRespRoomRid(GetDeptRoomActionLogByDeptRespRoomRidRt pRt) {

@@ -5007,6 +5007,22 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+        public void SetProcessAgentAccountType(SetProcessAgentAccountTypeRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.SetProcessAgentAccountType(pRt.pAgentCodeIn, pRt.pAccountType, pRt.pRemark, pRt.pUpdBy, pRt.bMainCompNo, 0, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         #region "SUNERP"
         public void SendTelbAgentWebPasswordSMS(SendTelbAgentWebPasswordSMSRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
