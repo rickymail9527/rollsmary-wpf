@@ -59,7 +59,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
         public List<Option> AgentAccountTypeLst {
             get {
-                return Share.Global.OptionLst.AgentAccountTypeLst.Options_All.ToList();
+                return Share.Global.OptionLst.AgentAccountTypeLst.Options_AccountTypeAll.ToList();
             }
         }
 

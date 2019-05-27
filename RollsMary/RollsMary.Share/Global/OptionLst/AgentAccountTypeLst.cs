@@ -16,6 +16,8 @@ namespace RollsMary.Share.Global.OptionLst {
 
         private static List<Option> __Colorlst = new List<Option>();
         private static List<Option> __CardTypeLst = new List<Option>();
+        //2019-05-27 update 會員級別
+        private static List<Option> __AccountTypeAll = new List<Option>();
 
         static AgentAccountTypeLst() {
             __lst.Add(new Option() { Key = "1", Title = Lang.global_txtAgentAccountType1, Icon = "/RollsMary.Share;Component/Resources/images/Card_1-gradient_s.png" });
@@ -96,6 +98,10 @@ namespace RollsMary.Share.Global.OptionLst {
             _lstAll.AddRange(__gamblerslst);
             _lstAll.AddRange(__agentlst);
             _lstAll.AddRange(__sharelst);
+            //2019-05-27 update 會員級別
+            __AccountTypeAll.AddRange(__normallst);
+            __AccountTypeAll.AddRange(__gamblerslst);
+            __AccountTypeAll.AddRange(__agentlst);
         }
 
         public static List<Option> Options { get { return __lst; } }
@@ -118,6 +124,8 @@ namespace RollsMary.Share.Global.OptionLst {
                 return _lstAll;
             }
         }
+        //2019-05-27 update 會員級別
+        public static List<Option> Options_AccountTypeAll { get { return __AccountTypeAll; } }
 
         /*
 
