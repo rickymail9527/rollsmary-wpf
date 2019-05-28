@@ -12,5 +12,8 @@ namespace RollsMary.Data.RequestModels.Place {
 
         [DataMember]
         public List<GetMDContactNotesDtlLstResult> pDltLst { get; set; }
+
+        [DataMember]
+        public char? pIsEditbyMDFollow { get; set; }
     }
 }
