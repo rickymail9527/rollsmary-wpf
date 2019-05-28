@@ -354,7 +354,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 StaffReqID = value?.Key != null ? value.wDescr : string.Empty;
 
                 // OP#25327 Booking SMS 抬頭優化
-                if (!this.__isMDAgent && this.__isMDFollow && (wDepartmentRequested == "DEVELOP" || wDepartmentRequested == "HOUSEKEEPER" || wDepartmentRequested == "FRONT"))
+                if (!this.IsInitState && !this.__isMDAgent && this.__isMDFollow && (wDepartmentRequested == "DEVELOP" || wDepartmentRequested == "HOUSEKEEPER" || wDepartmentRequested == "FRONT"))
                     this.wCoordinator = (value?.Title).IsNull(wCoordinator);
             }
         }
@@ -374,7 +374,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 StaffFollwedText = value != null ? value.Key : string.Empty;
 
                 // OP#25327 Booking SMS 抬頭優化
-                if (this.__isMDAgent)
+                if (!this.IsInitState && this.__isMDAgent)
                     wCoordinator = (value?.Title).IsNull(wCoordinator);
             }
         }
@@ -1796,7 +1796,7 @@ namespace CRM.Share.ViewModel.UserControls {
 
         #endregion Event
 
-        private async void LoadAgentFollow(string pAgentCodeIn) {
+        private void LoadAgentFollow(string pAgentCodeIn) {
             this.__isMDAgent = false;
             this.__isMDFollow = false;
 
@@ -1807,7 +1807,7 @@ namespace CRM.Share.ViewModel.UserControls {
                     bIp = LoginInfo.wCurrentIp
                 };
 
-                var _rp = await Task.Run(() => __repository.GetAgentFollowLst(_rt));
+                var _rp = __repository.GetAgentFollowLst(_rt);
 
                 if (_rp?.wLst?.Length > 0) {
                     // MD轉介玩家

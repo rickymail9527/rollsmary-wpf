@@ -1844,11 +1844,12 @@
                                                                                         <MultiDataTrigger>
                                                                                             <MultiDataTrigger.Conditions>
                                                                                                 <Condition Binding="{Binding RowId, Converter={StaticResource NotEqual}, ConverterParameter='0'}" Value="True" />
-                                                                                                <Condition Binding="{Binding Source={StaticResource RespDataContextProxy}, Path=Value.RoomResponseLst.Count, Converter={StaticResource Equal}, ConverterParameter=1}" Value="True" />
+                                                                                                <!--<Condition Binding="{Binding Source={StaticResource RespDataContextProxy}, Path=Value.RoomResponseLst.Count, Converter={StaticResource Equal}, ConverterParameter=1}" Value="True" />-->
                                                                                                 <Condition Binding="{Binding Source={StaticResource ReqDataContextProxy}, Path=Value.RequestStatus, Converter={StaticResource Equal}, ConverterParameter='NEW'}" Value="True" />
                                                                                                 <Condition Binding="{Binding Source={StaticResource ReqDataContextProxy}, Path=Value.RequestDeptCd, Converter={StaticResource Equal}, ConverterParameter='ROOM'}" Value="True" />
                                                                                                 <Condition Binding="{Binding Source={StaticResource LoginDeptProxy}, Path=Value, Converter={StaticResource Equal}, ConverterParameter='CS_ROOM'}" Value="True" />
                                                                                                 <Condition Binding="{Binding Source={StaticResource DeptAuthProxy}, Path=Value}" Value="True" />
+                                                                                                <Condition Binding="{Binding OldResponseStatus, Converter={StaticResource Equal}, ConverterParameter='NEW'}" Value="True" />
                                                                                                 <Condition Binding="{Binding OldDeptStatus, Converter={StaticResource InList}, ConverterParameter='CB,RA'}" Value="True" />
                                                                                             </MultiDataTrigger.Conditions>
                                                                                             <Setter Property="IsReadOnly" Value="False" />
@@ -3074,7 +3075,6 @@
                                             <ComboBox
                                                 DockPanel.Dock="Left"
                                                 Height="20"
-                                                Margin="0,0,-15,0"
                                                 Padding="0"
                                                 IsEditable="False"
                                                 IsEnabled="False"
@@ -3134,7 +3134,6 @@
                                                     </Style>
                                                 </TextBlock.Style>
                                             </TextBlock>
-
                                         </DockPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>

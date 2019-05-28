@@ -341,6 +341,23 @@
                                 <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.global_txtRefNo}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wShowType}"  Header="{x:Static lang:Lang.wRollShowType}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding TelbTranVer, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTranVerOptLst.OptionsAll}}" Header="{x:Static lang:Lang.txtTelbTranVer}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.txtRelatedRefNo}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock
+                                                        MinWidth="150"
+                                                        Style="{StaticResource TextStyle_Path}"
+                                                        Text="{Binding wRelatedRefNo}">
+                                                <TextBlock.InputBindings>
+                                                    <MouseBinding
+                                                                Command="{Binding DataContext.EditRollingCentreCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                                                CommandParameter="{Binding}"
+                                                                MouseAction="LeftClick" />
+                                                </TextBlock.InputBindings>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>                               
                             </GridView>
                         </b:ListViewEx.View>
                     </b:ListViewEx>
