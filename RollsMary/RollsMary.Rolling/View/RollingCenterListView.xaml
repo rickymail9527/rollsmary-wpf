@@ -288,7 +288,7 @@
                         <DataGridTextColumn
                             Width="Auto"
                             MinWidth="130"
-                            Binding="{Binding wUpdDt, StringFormat=\{0:yyyy-MM-dd HH:mm:ss\}}"
+                            Binding="{Binding wUpdDt}"
                             Header="{x:Static lang:Lang.txtLastModifiedDateTime}" />
 
 

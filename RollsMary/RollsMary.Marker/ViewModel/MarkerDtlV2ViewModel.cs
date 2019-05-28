@@ -1368,16 +1368,6 @@ namespace RollsMary.Marker.ViewModel {
             //    UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
             //}
 
-            if (ParamIn.bFunctionCd == "MARKERDTLV2") {
-                this.TitleName = Lang.typeMarkerDtlV2_Core;
-            } else if (ParamIn.bFunctionCd == "MARKERDTLV2_Y") {
-                this.TitleName = Lang.typeMarkerDtlV2_Y_Core;
-            } else if (ParamIn.bFunctionCd == "MARKERDTLV2_F") {
-                this.TitleName = Lang.typeMarkerDtlV2_F_Core;
-            } else if (ParamIn.bFunctionCd == "MARKERDTLV2_CH") {
-                this.TitleName = Lang.typeMarkerDtlV2_CH_Core;
-            }
-
             InitYearMth();
 
             LoadData();
