@@ -10,7 +10,7 @@ namespace RollsMary.WebAPI.LIMO.Models {
         public string agent_name { get; set; }
         public string agent_tel { get; set; }
         public string agent_type { get; set; }
-        public string agent_tiers { get; set; }
+        //public string agent_tiers { get; set; }
         public LIMO_AgentInfo() {
             this.Reset();
         }
