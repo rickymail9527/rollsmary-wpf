@@ -942,7 +942,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         public ICommand AppIpad3BOAuthCommand {
             get {
                 if (__appIpad3BOAuthCommand == null) {
-                    __appIpad3BOAuthCommand = new RelayCommand<string>((param) => OnAppIpad3BOAuthCommand());
+                    __appIpad3BOAuthCommand = new RelayCommand<string>((param) => OnAppIpad3BOAuthCommand(""));
                 }
                 return __appIpad3BOAuthCommand;
             }
@@ -956,6 +956,16 @@ namespace RollsMary.Base.ViewModel.Popup {
                     __vip3BOAuthCommand = new RelayCommand(OnVIP3BOAuthCommand);
                 }
                 return __vip3BOAuthCommand;
+            }
+        }
+
+        private ICommand __appVIP3BOAuthCommand;
+        public ICommand AppVIP3BOAuthCommand {
+            get {
+                if (__appVIP3BOAuthCommand == null) {
+                    __appVIP3BOAuthCommand = new RelayCommand<string>((param) => OnAppVIP3BOAuthCommand());
+                }
+                return __appVIP3BOAuthCommand;
             }
         }
 
@@ -1932,12 +1942,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         }
 
-
-
-
-
-
-
+        
 
         private void OnAppAuthCommand() {
             if (IVRAuthPerson == null) {
@@ -2149,7 +2154,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
-        private void OnAppIpad3BOAuthCommand() {
+        private void OnAppIpad3BOAuthCommand(string pDevice = "") {
 
             if (IVRAuthPerson == null) {
                 MessageBox.Show(Lang.txtNo + Lang.txtSelect + Lang.global_txtAgent);
@@ -2304,7 +2309,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                 _rt.pAccountType = _wAccountType;
                 _rt.pLanguage = _wLang;
                 _rt.pVerifyDigits = "";//Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
-                _rt.pDevice = LoginInfo.wDevice;
+                _rt.pDevice = string.IsNullOrEmpty(pDevice) ? LoginInfo.wDevice : pDevice;
+                _rt.pUpdBy = UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0);
 
                 PostAgentPasswordActionRp _rp = new PostAgentPasswordActionRp();
                 SC_SetRequestIDResult _requestLst = new SC_SetRequestIDResult();
@@ -2520,6 +2526,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                     StartedPINVerify = false;
                 }
             }
+
+            OnAppAuthCommand();
         }
 
 
@@ -3398,7 +3406,12 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private void OnVIP3BOAuthCommand() {
-            ModelBase _param = new ModelBase() { bActionType = ActionType.CONTINUE, bFunctionCd = ViewModelCode.DEVICESELECTOR };
+            ModelBase _param = new ModelBase() { bActionType = ActionType.CONTINUE, bFunctionCd = ViewModelCode.DEVICESELECTOR, bType = "" };
+            CreatePopup(typeof(PopupDeviceSelectorView), "", _param, true, ActionType.CONTINUE);
+        }
+
+        private void OnAppVIP3BOAuthCommand() {
+            ModelBase _param = new ModelBase() { bActionType = ActionType.CONTINUE, bFunctionCd = ViewModelCode.DEVICESELECTOR, bType = "APPS" };
             CreatePopup(typeof(PopupDeviceSelectorView), "", _param, true, ActionType.CONTINUE);
         }
 
@@ -3407,7 +3420,12 @@ namespace RollsMary.Base.ViewModel.Popup {
             if (pRtnType == PopupResultType.Success) {
                 if (pFunctionCd == "DEVICESELECTOR") {
                     DeviceModel _data = (DeviceModel)pRtn.bData;
-                    OnIpad3BOAuthCommand(_data.wDeviceID);
+                    
+                    if (pRtn.bType == "APPS") {
+                        OnAppIpad3BOAuthCommand(_data.wDeviceID);
+                    } else {
+                        OnIpad3BOAuthCommand(_data.wDeviceID);
+                    }
                 }
 
             }

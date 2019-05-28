@@ -129,6 +129,7 @@
     <Compile Include="CRM\Converter\DateTimeFormatExtension.cs" />
     <Compile Include="CRM\Converter\DigitalValidatorExtension.cs" />
     <Compile Include="CRM\Converter\GetTypeExtension.cs" />
+    <Compile Include="CRM\Converter\IsNotNullOrWhiteSpaceExtension.cs" />
     <Compile Include="CRM\Converter\MultiBooleanOperatorExtension.cs" />
     <Compile Include="CRM\Converter\MultiBooleanToVisibilityExtension.cs" />
     <Compile Include="CRM\Converter\NotInListExtension.cs" />

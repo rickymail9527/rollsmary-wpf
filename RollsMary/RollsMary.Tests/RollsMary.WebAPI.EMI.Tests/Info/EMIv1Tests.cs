@@ -106,33 +106,33 @@ namespace RollsMary.WebAPI.EMI.Info.Tests {
             WebAPI_Helper.TestPass(_tcl.Count.ToString());
         }
 
-        [Test()]
-        public void PerformExpenseTest()
-        {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "PerformExpense").ToList();
-            foreach (TestCaseModel _t in _tcl)
-            {
-                string _rtnMsg = "";
-                Stopwatch _sw = Stopwatch.StartNew();
-                EMI_SetUsrChipTranWithdraw _rtnList = __info.PerformExpense(JsonConvert.DeserializeObject<EMI.Models.EMI_SetUsrChipTranWithdrawRt>(_t.wInputJson));
-                WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
-            }
-            WebAPI_Helper.TestPass(_tcl.Count.ToString());
-        }
+        //[Test()]
+        //public void PerformExpenseTest()
+        //{
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "PerformExpense").ToList();
+        //    foreach (TestCaseModel _t in _tcl)
+        //    {
+        //        string _rtnMsg = "";
+        //        Stopwatch _sw = Stopwatch.StartNew();
+        //        EMI_SetUsrChipTranWithdraw _rtnList = __info.PerformExpense(JsonConvert.DeserializeObject<EMI.Models.EMI_SetUsrChipTranWithdrawRt>(_t.wInputJson));
+        //        WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
+        //    }
+        //    WebAPI_Helper.TestPass(_tcl.Count.ToString());
+        //}
 
-        [Test()]
-        public void ReverseExpenseTest()
-        {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "ReverseExpense").ToList();
-            foreach (TestCaseModel _t in _tcl)
-            {
-                string _rtnMsg = "";
-                Stopwatch _sw = Stopwatch.StartNew();
-                EMI_SetUsrChipRollBack _rtnList = __info.ReverseExpense(JsonConvert.DeserializeObject<EMI.Models.EMI_SetUsrChipRollBackRt>(_t.wInputJson));
-                WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
-            }
-            WebAPI_Helper.TestPass(_tcl.Count.ToString());
-        }          
+        //[Test()]
+        //public void ReverseExpenseTest()
+        //{
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "ReverseExpense").ToList();
+        //    foreach (TestCaseModel _t in _tcl)
+        //    {
+        //        string _rtnMsg = "";
+        //        Stopwatch _sw = Stopwatch.StartNew();
+        //        EMI_SetUsrChipRollBack _rtnList = __info.ReverseExpense(JsonConvert.DeserializeObject<EMI.Models.EMI_SetUsrChipRollBackRt>(_t.wInputJson));
+        //        WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
+        //    }
+        //    WebAPI_Helper.TestPass(_tcl.Count.ToString());
+        //}          
          */
 
         [OneTimeTearDown]

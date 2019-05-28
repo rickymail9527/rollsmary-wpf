@@ -607,7 +607,7 @@ namespace MissingUnitTestCases {
 
             // open DB connection
             SqlConnection _sqlConn = new SqlConnection(__connectionStrDict["UNITTEST"]);
-            SqlCommand _sqlCmd = new SqlCommand("spa.UnitTest_AddSearchMissing", _sqlConn);
+            SqlCommand _sqlCmd = new SqlCommand("qaSpa.UnitTest_AddSearchMissing", _sqlConn);
             _sqlCmd.CommandType = CommandType.StoredProcedure;
             _sqlConn.Open();
 

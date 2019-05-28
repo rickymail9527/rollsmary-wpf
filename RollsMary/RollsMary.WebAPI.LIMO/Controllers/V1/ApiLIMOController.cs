@@ -107,7 +107,8 @@ namespace RollsMary.WebAPI.LIMO.Controllers.V1 {
                     _rtn.agent_name = _info.wAgentCName;
                     _rtn.agent_tel = _info.wTel;
                     _rtn.agent_type = _info.wAccountType;
-                    _rtn.agent_tiers = _info.wAgentTiers;
+                    /*_rtn.agent_tiers = _info.wAgentTiers*/
+                    ;
                     _rtn.wSuccess = true;
                     _rtn.wMsg = "";
                 }
@@ -299,7 +300,7 @@ namespace RollsMary.WebAPI.LIMO.Controllers.V1 {
                                 //2019-01-31 因有OP#24942, OP#25336  bug， 爲避免出錯，時間加上毫秒 __dtFormat --> __dtFormat_detail
                                 UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat_detail),
                                 AccountType = _item.wAccountType,
-                                AgentTeirs = _item.wAgentTiers,
+                                //AgentTeirs = _item.wAgentTiers,
                                 IsNewAccount = (System.DateTime.UtcNow.AddHours(8).Subtract((DateTime)_item.wCreateDate).Days < 15) ? "Y" : "N",
                                 AuthType = _item.wType,
                                 UpLvlAgentId = _item.wUpLvlAgentCodeIn,

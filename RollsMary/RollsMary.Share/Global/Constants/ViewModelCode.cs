@@ -150,6 +150,7 @@
         public const string CUSTBLACKLISTDTL = "CUSTBLACKLISTDTL";
         public const string BOOKINGTRAVELPACKAGELST = "BOOKINGTRAVELPACKAGELST";
         public const string BOOKINGTRAVELPACKAGEDTL = "BOOKINGTRAVELPACKAGEDTL";
+        public const string REQBOOKINGMANAGEMENT = "REQBOOKINGMANAGEMENT";
 
         public const string AGENTJUNKETDTL = "AGENTJUNKETDTL";
         public const string AGENTJUNKETLST = "AGENTJUNKETLST";

@@ -123,18 +123,18 @@
                             CommandParameter="TEL"
                             Content="{x:Static lang:Lang.btnCancelLivePassword}"
                             Visibility="{Binding AllowCiscoIVR, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />
-                        <Button
+                        <!--<Button
                             Margin="5,0,0,0"
                             Command="{Binding AppAuthCommand}"
                             Content="{Binding AppAuthBtnStr}"
                             IsEnabled="{Binding AllowAppIVRAction}"
-                            Visibility="{Binding IsAppAuthEnable}" />
-                        <Button
+                            Visibility="{Binding IsAppAuthEnable}" />-->
+                        <!--<Button
                             Margin="5,0,0,0"
                             Command="{Binding Ipad3BOAuthCommand}"
                             Content="{Binding Ipad3BOAuthBtnStr}"
                             IsEnabled="{Binding AllowAppIVRAction}"
-                            Visibility="{Binding IsIpad3BOAuthEnable}" />
+                            Visibility="{Binding IsIpad3BOAuthEnable}" />-->
                         <Button
                             Margin="5,0,0,0"
                             Command="{Binding AppIpad3BOAuthCommand}"
@@ -143,10 +143,16 @@
                             Visibility="{Binding IsAppiPadAuthEnable}" />
                         <Button
                             Margin="5,0,0,0"
+                            Command="{Binding AppVIP3BOAuthCommand}"
+                            Content="{x:Static lang:Lang.btnAPPVIP3BOAuth}"
+                            IsEnabled="{Binding AllowAppIVRAction}"
+                            Visibility="{Binding IsAppiPadAuthEnable}" />
+                        <!--<Button
+                            Margin="5,0,0,0"
                             Command="{Binding VIP3BOAuthCommand}"
                             Content="{x:Static lang:Lang.btnVIP3BOAuth}"
                             IsEnabled="{Binding AllowAppIVRAction}"
-                            Visibility="{Binding IsVIP3BOAuthEnable}" />
+                            Visibility="{Binding IsVIP3BOAuthEnable}" />-->
                         <Button
                             Margin="5,0,0,0"
                             Command="{Binding ShowAppIVRProcessHistoryCommand}"
@@ -282,22 +288,28 @@
                             Command="{Binding ChangeMethodCommand}"
                             CommandParameter="LIVE"
                             Content="{x:Static lang:Lang.btnCancelTelPassword}" />
-                        <Button
+                        <!--<Button
                             Margin="5,0,0,0"
                             Command="{Binding AppAuthCommand}"
                             Content="{Binding AppAuthBtnStr}"
                             IsEnabled="{Binding AllowAppIVRAction}"
-                            Visibility="{Binding IsAppAuthEnable}" />
-                        <Button
+                            Visibility="{Binding IsAppAuthEnable}" />-->
+                        <!--<Button
                             Margin="5,0,0,0"
                             Command="{Binding Ipad3BOAuthCommand}"
                             Content="{Binding Ipad3BOAuthBtnStr}"
                             IsEnabled="{Binding AllowAppIVRAction}"
-                            Visibility="{Binding IsIpad3BOAuthEnable}" />
+                            Visibility="{Binding IsIpad3BOAuthEnable}" />-->
                         <Button
                             Margin="5,0,0,0"
                             Command="{Binding AppIpad3BOAuthCommand}"
                             Content="{x:Static lang:Lang.btnAPPIPAD3BOAuth}"
+                            IsEnabled="{Binding AllowAppIVRAction}"
+                            Visibility="{Binding IsAppiPadAuthEnable}" />
+                        <Button
+                            Margin="5,0,0,0"
+                            Command="{Binding AppVIP3BOAuthCommand}"
+                            Content="{x:Static lang:Lang.btnAPPVIP3BOAuth}"
                             IsEnabled="{Binding AllowAppIVRAction}"
                             Visibility="{Binding IsAppiPadAuthEnable}" />
 

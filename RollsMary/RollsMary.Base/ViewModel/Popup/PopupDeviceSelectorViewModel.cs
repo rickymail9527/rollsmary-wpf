@@ -35,7 +35,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         private void OnSelectDeviceCommand(object pRecord) {
             if (pRecord is DeviceModel) {
-                ParamOut = new ModelBase() { bData = pRecord };
+                ParamOut = new ModelBase() { bData = pRecord, bType = ParamIn.bType };
                 Run_CloseCommand(PopupResultType.Success);
             }
         }

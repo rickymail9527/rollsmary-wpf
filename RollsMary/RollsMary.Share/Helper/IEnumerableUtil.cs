@@ -8,8 +8,12 @@ namespace RollsMary.Share.Helper {
     public static class IEnumerableUtil {
         public static IEnumerable<TSource> Foreach<TSource>(this IEnumerable<TSource> source, Action<TSource> action) {
             if (source != null && action != null) {
-                foreach (var item in source)
+                IEnumerable<TSource> _lst = source.ToList();
+                foreach (var item in _lst) {
                     action.Invoke(item);
+                }
+
+                return _lst;
             }
 
             return source;

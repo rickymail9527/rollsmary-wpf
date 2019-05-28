@@ -49,29 +49,14 @@
             <i:Interaction.Behaviors>
                 <ei:ConditionBehavior>
                     <ei:ConditionalExpression ForwardChaining="And">
-                        <ei:ComparisonCondition
-                            LeftOperand="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}}"
-                            Operator="NotEqual"
-                            RightOperand="{x:Null}" />
-                        <ei:ComparisonCondition
-                            LeftOperand="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Control}}"
-                            Operator="NotEqual"
-                            RightOperand="{x:Null}" />
+                        <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}}" Operator="NotEqual" RightOperand="{x:Null}" />
+                        <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Control}}" Operator="NotEqual" RightOperand="{x:Null}" />
                     </ei:ConditionalExpression>
                 </ei:ConditionBehavior>
             </i:Interaction.Behaviors>
-            <ei:ChangePropertyAction
-                PropertyName="VerticalScrollBarVisibility"
-                TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}}"
-                Value="Disabled" />
-            <ei:ChangePropertyAction
-                PropertyName="HorizontalScrollBarVisibility"
-                TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}}"
-                Value="Disabled" />
-            <ei:ChangePropertyAction
-                PropertyName="Height"
-                TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Control}}"
-                Value="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}, Path=ActualHeight}" />
+            <ei:ChangePropertyAction PropertyName="VerticalScrollBarVisibility" TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}}" Value="Disabled" />
+            <ei:ChangePropertyAction PropertyName="HorizontalScrollBarVisibility" TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}}" Value="Disabled" />
+            <ei:ChangePropertyAction PropertyName="Height" TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Control}}" Value="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}, Path=ActualHeight}" />
         </i:EventTrigger>
     </i:Interaction.Triggers>
 
@@ -82,10 +67,7 @@
             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
             b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
             <DockPanel>
-                <TextBlock
-                    DockPanel.Dock="Top"
-                    Style="{StaticResource TextStyle_ModuleHeader}"
-                    Text="{x:Static lang:Lang.typeROOMBOOKINGDETAILS_Core}" />
+                <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeROOMBOOKINGDETAILS_Core}" />
                 <DockPanel DockPanel.Dock="Top" Margin="0,10,10,10">
                     <TextBlock DockPanel.Dock="Right" Style="{StaticResource TextStyle_Data}">
                         <Run Text="{x:Static lang:Lang.wStatus}" />
@@ -105,10 +87,7 @@
                             <Run Text="{x:Static lang:Lang.global_txtCopy}" />
                         </TextBlock>
                     </Button>
-                    <TextBlock
-                        Foreground="Red"
-                        Style="{StaticResource TextStyle_Data}"
-                        Text="{Binding AddionalExpInProgressMsg}" />
+                    <TextBlock Foreground="Red" Style="{StaticResource TextStyle_Data}" Text="{Binding AddionalExpInProgressMsg}" />
                 </DockPanel>
                 <StackPanel DockPanel.Dock="Top" IsEnabled="{Binding IsCounterViewEnable}">
                     <ucShare:UcDebitDateView DataContext="{Binding UcDebitDateVM}" />
@@ -118,14 +97,8 @@
 
                 <!--  Booking Detail  -->
                 <StackPanel DockPanel.Dock="Top" Margin="0,10,0,0">
-                    <TextBlock
-                        FontWeight="Bold"
-                        Style="{StaticResource TextStyle_Data}"
-                        Text="{x:Static lang:Lang.wBookingDetails}" />
-                    <Rectangle
-                        Height="2"
-                        Margin="0,5"
-                        Fill="Black" />
+                    <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wBookingDetails}" />
+                    <Rectangle Height="2" Margin="0,5" Fill="Black" />
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">
                             <Run Text="{x:Static lang:Lang.wPaymentMethod}" />
@@ -139,8 +112,14 @@
                             IsTextSearchEnabled="True"
                             SelectedValuePath="Key"
                             SelectedValue="{Binding PaymentMethod, Mode=TwoWay}"
-                            IsEnabled="{Binding IsPaymentMethod_DC}"
-                            ItemsSource="{Binding PaymentMethodLst, Mode=OneWay}" />
+                            ItemsSource="{Binding PaymentMethodLst, Mode=OneWay}">
+                            <ComboBox.IsEnabled>
+                                <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
+                                    <Binding Path="IsPaymentMethod_DC" />
+                                    <!-- <Binding Path="BookingRoomResult.wSource" Converter="{Comparison Operator=NotEqual}" ConverterParameter="SunTrip" /> -->
+                                </MultiBinding>
+                            </ComboBox.IsEnabled>
+                        </ComboBox>
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wReceiptNo}" />
                         <TextBox
                             Width="220"
@@ -208,17 +187,11 @@
                                     <i:Interaction.Behaviors>
                                         <ei:ConditionBehavior>
                                             <ei:ConditionalExpression>
-                                                <ei:ComparisonCondition
-                                                    LeftOperand="{Binding SelectedHotel}"
-                                                    Operator="Equal"
-                                                    RightOperand="{x:Null}" />
+                                                <ei:ComparisonCondition LeftOperand="{Binding SelectedHotel}" Operator="Equal" RightOperand="{x:Null}" />
                                             </ei:ConditionalExpression>
                                         </ei:ConditionBehavior>
                                     </i:Interaction.Behaviors>
-                                    <ei:ChangePropertyAction
-                                        PropertyName="SelectedAllotmentRoom"
-                                        TargetObject="{Binding}"
-                                        Value="{x:Null}" />
+                                    <ei:ChangePropertyAction PropertyName="SelectedAllotmentRoom" TargetObject="{Binding}" Value="{x:Null}" />
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
                         </editors:AutoCompleteTextBox>
@@ -262,10 +235,7 @@
                             Provider="{Binding AllotmentRoomLst, Mode=OneWay, Converter={StaticResource OptionSuggestionProvider}}"
                             Visibility="{Binding DisplayRoomAllotment, Converter={StaticResource BoolToVisibilityConverter}}"
                             SelectedItem="{Binding SelectedAllotmentRoom, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
-                        <TextBlock
-                            Style="{StaticResource LabelStyle}"
-                            Text="{x:Static lang:Lang.wUseExtraAllotment}"
-                            Visibility="{Binding DisplayRoomAllotment, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUseExtraAllotment}" Visibility="{Binding DisplayRoomAllotment, Converter={StaticResource BoolToVisibilityConverter}}" />
                         <CheckBox
                             Margin="5,0,0,0"
                             Width="220"
@@ -290,10 +260,7 @@
                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                             Visibility="{Binding DisplayRoomAllotment, Converter={StaticResource BoolToVisibilityConverter}}"
                             SelectedItem="{Binding SelectedRoom, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
-                        <TextBlock
-                            Style="{StaticResource LabelStyle}"
-                            Text="{x:Static lang:Lang.wUseUpAllotment}"
-                            Visibility="{Binding UseExtraAllotment, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUseUpAllotment}" Visibility="{Binding UseExtraAllotment, Converter={StaticResource BoolToVisibilityConverter}}" />
                         <CheckBox
                             Width="220"
                             Margin="5,0,0,0"
@@ -400,10 +367,7 @@
                             Text="{Binding TotalCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock
-                            VerticalAlignment="Top"
-                            Style="{StaticResource LabelStyle}"
-                            Text="{x:Static lang:Lang.wRemarks}" />
+                        <TextBlock VerticalAlignment="Top" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemarks}" />
                         <TextBox
                             Width="220"
                             Margin="5,0,0,0"
@@ -446,14 +410,8 @@
                 </StackPanel>
 
                 <StackPanel DockPanel.Dock="Top" Margin="0,10,0,0">
-                    <TextBlock
-                        FontWeight="Bold"
-                        Style="{StaticResource TextStyle_Data}"
-                        Text="{x:Static lang:Lang.wOtherInfo}" />
-                    <Rectangle
-                        Height="2"
-                        Margin="0,5"
-                        Fill="Black" />
+                    <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wOtherInfo}" />
+                    <Rectangle Height="2" Margin="0,5" Fill="Black" />
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRoomNo}" />
                         <TextBox
@@ -604,7 +562,14 @@
                             Width="220"
                             Margin="5,0,0,0"
                             VerticalAlignment="Center"
-                            IsChecked="{Binding BookingRoomResult.wIsExtraBed, Converter={StaticResource CheckBoxValConverter}}" />
+                            IsEnabled="{Binding IsBookingInProcess, Mode=OneWay}"
+                            IsChecked="{Binding BookingRoomResult.wIsExtraBed, Converter={StaticResource CheckBoxValConverter}}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <i:CallMethodAction MethodName="ExtraBed" TargetObject="{Binding}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </CheckBox>
                     </StackPanel>
                 </StackPanel>
 
@@ -626,28 +591,16 @@
                             Margin="15,0"
                             Command="{Binding AddPassengerCommand}"
                             Style="{StaticResource GridAddButton}" />
-                        <TextBlock
-                            FontWeight="Bold"
-                            Style="{StaticResource TextStyle_Data}"
-                            Text="{x:Static lang:Lang.wClientInfo}" />
+                        <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wClientInfo}" />
                     </DockPanel>
-                    <Rectangle
-                        Height="2"
-                        Margin="0,5"
-                        Fill="Black" />
-                    <b:ListViewEx
-                        ItemsSource="{Binding PassengerLst, Mode=OneWay}"
-                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                        ScrollViewer.VerticalScrollBarVisibility="Visible">
+                    <Rectangle Height="2" Margin="0,5" Fill="Black" />
+                    <b:ListViewEx ItemsSource="{Binding PassengerLst, Mode=OneWay}" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Visible">
                         <b:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn Header="">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Button
-                                                Command="{Binding Path=DataContext.EditPassengerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                            <Button Command="{Binding Path=DataContext.EditPassengerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -680,18 +633,9 @@
 
                 <!--  Hotel Check In  -->
                 <StackPanel DockPanel.Dock="Top" Margin="0,20,0,0">
-                    <TextBlock
-                        FontWeight="Bold"
-                        Style="{StaticResource TextStyle_Data}"
-                        Text="{x:Static lang:Lang.wCheckInRecord}" />
-                    <Rectangle
-                        Height="2"
-                        Margin="0,5"
-                        Fill="Black" />
-                    <b:ListViewEx
-                        ItemsSource="{Binding HotelCheckInLst, Mode=OneWay}"
-                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                        ScrollViewer.VerticalScrollBarVisibility="Visible">
+                    <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wCheckInRecord}" />
+                    <Rectangle Height="2" Margin="0,5" Fill="Black" />
+                    <b:ListViewEx ItemsSource="{Binding HotelCheckInLst, Mode=OneWay}" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Visible">
                         <b:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn DisplayMemberBinding="{Binding wBookingDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}" />
@@ -709,10 +653,7 @@
                                 <GridViewColumn Width="100" Header="{x:Static lang:Lang.wAmount}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBox
-                                                MinWidth="100"
-                                                Style="{StaticResource TextBoxStyle}"
-                                                Text="{Binding wPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                            <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                                 <TextBox.IsEnabled>
                                                     <MultiBinding Converter="{StaticResource MultiBooleanConverter}" ConverterParameter="AND">
                                                         <Binding Path="Value.UseAgencyAllotment" Source="{StaticResource DataContextProxy}" />
@@ -751,6 +692,52 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
+                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.wBreakfastAmt}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wBreakfastPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                <TextBox.IsEnabled>
+                                                    <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
+                                                        <Binding Path="Value.UseAgencyAllotment" Source="{StaticResource DataContextProxy}" />
+                                                        <Binding Path="Value.IsIncludeBreakfast" Source="{StaticResource DataContextProxy}" Converter="{Comparison}" ConverterParameter="Y" />
+                                                        <Binding Path="Value.IsBookingInProcess" Source="{StaticResource DataContextProxy}" />
+                                                    </MultiBinding>
+                                                </TextBox.IsEnabled>
+                                                <i:Interaction.Behaviors>
+                                                    <behavior:ClickSelectAllBehavior />
+                                                </i:Interaction.Behaviors>
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <ei:CallMethodAction MethodName="CalculateAmountAndCost" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.wExtraBedAmt}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wExtraBedPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                <TextBox.IsEnabled>
+                                                    <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
+                                                        <Binding Path="wExtraBed" Converter="{Comparison}" ConverterParameter="Y" />
+                                                        <Binding Path="Value.UseAgencyAllotment" Source="{StaticResource DataContextProxy}" />
+                                                        <Binding Path="Value.IsBookingInProcess" Source="{StaticResource DataContextProxy}" />
+                                                    </MultiBinding>
+                                                </TextBox.IsEnabled>
+                                                <i:Interaction.Behaviors>
+                                                    <behavior:ClickSelectAllBehavior />
+                                                </i:Interaction.Behaviors>
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <ei:CallMethodAction MethodName="CalculateAmountAndCost" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
                                 <GridViewColumn Header="{x:Static lang:Lang.wExtension}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
@@ -768,32 +755,17 @@
 
                 <!--  Change Check In  -->
                 <StackPanel DockPanel.Dock="Top" Margin="0,10,0,0">
-                    <TextBlock
-                        FontWeight="Bold"
-                        Style="{StaticResource TextStyle_Data}"
-                        Text="{x:Static lang:Lang.wDateChangeRecord}" />
-                    <Rectangle
-                        Height="2"
-                        Margin="0,4"
-                        Fill="Black" />
-                    <b:ListViewEx
-                        ItemsSource="{Binding HotelChangeLst, Mode=OneWay}"
-                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                        ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wDateChangeRecord}" />
+                    <Rectangle Height="2" Margin="0,4" Fill="Black" />
+                    <b:ListViewEx ItemsSource="{Binding HotelChangeLst, Mode=OneWay}" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto">
                         <b:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn Header="{x:Static lang:Lang.wAction}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
-                                                <Button
-                                                    Command="{Binding Path=DataContext.EditChangeCheckInCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                                <Button
-                                                    Command="{Binding Path=DataContext.SendSMSCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Style="{StaticResource ButtonStyle_ListView_SMS}" />
+                                                <Button Command="{Binding Path=DataContext.EditChangeCheckInCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                <Button Command="{Binding Path=DataContext.SendSMSCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_SMS}" />
                                             </StackPanel>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>

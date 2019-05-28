@@ -262,6 +262,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                 try {
                     int? _tmpErrCode = 0;
                     string _tmpErrMsg = "";
+
+
                     List<SetApiAuthLogResult> _log = _webApiInfo.SetApiAuthLog(_rtn.RequestID, "SETREQUESTIDV2", JsonConvert.SerializeObject(_rtn), ref _tmpErrCode, ref _tmpErrMsg);
                 } catch (Exception) {
                 }
@@ -337,6 +339,25 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Missing parameter: guid ";
                         _isValid = false;
+                    } else if (_rp.sys_function == "SET_AGENT_AUTH") {
+                        SetAgentAuth_Data _saad = new SetAgentAuth_Data();
+                        _saad = _rp.SetAgentAuth_Data.FirstOrDefault();
+                        if (string.IsNullOrEmpty(_saad.pAuthIdentity)) {
+                            _rtn.wMsgNo = 999;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "AuthIdentity cannot be null.";
+                            _isValid = false;
+                        } else if (_saad.Lst == null) {
+                            _rtn.wMsgNo = 999;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "AgentAuthAceessRight List cannot be null.";
+                            _isValid = false;
+                        } else if (_saad.pSex == '\0') {
+                            _rtn.wMsgNo = 999;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Sex cannot be null.";
+                            _isValid = false;
+                        }
                     }
                 }
 
@@ -1430,7 +1451,6 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         if (_requestData.SetAgentAuth_Data.Any()) {
                                             SetAgentAuth_Data _saad = new SetAgentAuth_Data();
                                             _saad = _requestData.SetAgentAuth_Data.FirstOrDefault();
-
                                             int _thisLv = 0;
                                             int _Level_wo_ShareGrp = 0;
                                             string[] _byTel = _saad.pTel.Split(',');

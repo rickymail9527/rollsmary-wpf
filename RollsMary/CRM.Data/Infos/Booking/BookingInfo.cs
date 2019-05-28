@@ -2359,7 +2359,7 @@ namespace CRM.Data.Infos.Booking {
         #endregion
 
         #region 房間
-        public List<ActionRoomBookingDetailsResult> ActionRoomBookingDetails(ActionRoomBookingDetailsRt pRt, long pBookingRoomRid, ActionType pType, ref int? pErrCode, ref string pMsg, ref long? wBookingRoomRid, ref long? wBookingRid, ref int? wSeqNo) {
+        public List<ActionRoomBookingDetailsResult> ActionRoomBookingDetails(ActionRoomBookingDetailsRt pRt, long pBookingRoomRid, ActionType pType, ref int? pErrCode, ref string pMsg, ref long? wBookingRid, ref long? wBookingRoomRid, ref int? wSeqNo) {
             #region 時間轉換
             this.CastBookingResultDateTime(pRt.pBookingResult);
             this.CastPassengerResultDateTime(pRt.pPassengerLst);
@@ -2386,7 +2386,6 @@ namespace CRM.Data.Infos.Booking {
             var _lst = this.CRM_Set(_dc => _dc.ActionRoomBookingDetails(
                 pXMLBooking,
                 pXMLBookingRoom,
-                null,
                 pXMLPassenger,
                 pXMLPassengerTravelDoc,
                 pXMLHotelCheckIn,
@@ -2394,8 +2393,8 @@ namespace CRM.Data.Infos.Booking {
                 pRt.bMainCompNo,
                 pRt.bNonceToken,
                 pBookingRoomRid,
-                ref _bookingRoomRid,
                 ref _bookingRid,
+                ref _bookingRoomRid,
                 ref _seqNo,
                 ref _errCode,
                 ref _msg
@@ -2710,6 +2709,16 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
+
+        public List<GetAllotmentRoomLstForBookingResult> GetAllotmentRoomLst(GetAllotmentRoomLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetAllotmentRoomLstForBooking(
+                pRt.pHotelRid,
+                pRt.pAllotmentGroupRid,
+                pRt.pServiceCounterRid
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
         #endregion
 
         #region 更改入住日期
@@ -2729,7 +2738,6 @@ namespace CRM.Data.Infos.Booking {
             XElement pXMLBooking = this.CastToXML(pRt.pBookingResult, "DataSet", "SetBookingResult");
 
             long? _bookingRoomRid = pBookingRoomRid;
-            long? _hotelChangeRid = default(long?);
             int? _errCode = 0;
             var _msg = string.Empty;
 
@@ -2741,7 +2749,6 @@ namespace CRM.Data.Infos.Booking {
                 pRt.bNonceToken,
                 pRt.pIsUpdateChangeCheckIn,
                 ref _bookingRoomRid,
-                ref _hotelChangeRid,
                 ref _errCode,
                 ref _msg
             ), pRt, ref _msg);
@@ -3057,6 +3064,8 @@ namespace CRM.Data.Infos.Booking {
                 _xml,
                 pRt.bActionType,
                 pRt.bMainCompNo,
+                'Y',
+                0,
                 ref _errCode,
                 ref _msg
             ), pRt, ref _msg);
@@ -3080,6 +3089,8 @@ namespace CRM.Data.Infos.Booking {
                 _xml,
                 pRt.bActionType,
                 pRt.bMainCompNo,
+                'Y',
+                0,
                 ref _errCode,
                 ref _msg
             ), pRt, ref _msg);
@@ -3148,9 +3159,10 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetRollingAndWinLossForThreeMonthResult> GetRollingAndWinLossForThreeMonth(GetRollingAndWinLossForThreeMonthRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetRollingAndWinLossForThreeMonth(
-                pRt.pAgentCodeIn
+        public List<GetRollingWinLossForDeptRoomResult> GetRollingWinLossForDeptRoom(GetRollingWinLossForDeptRoomRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetRollingWinLossForDeptRoom(
+                pRt.pAgentCodeIn,
+                pRt.pDeptReqRoomRid
             ), pRt, ref pMsg);
 
             return _lst;
@@ -3179,7 +3191,6 @@ namespace CRM.Data.Infos.Booking {
         public List<SetDeptReqRoomLogResult> SetDeptReqRoomLog(SetDeptReqRoomLogRt pRt, ref long? pDeptReqRoomLogRid, ref int? pErrCode, ref string pMsg) {
             int? _errCode = 0;
             var _msg = string.Empty;
-            long? _deptReqRoomLogRid = 0;
 
             XElement _xml = null;
             if (pRt.pDeptReqRoomLogLst?.Count > 0)
@@ -3189,15 +3200,15 @@ namespace CRM.Data.Infos.Booking {
                 _xml,
                 pRt.bActionType,
                 pRt.bMainCompNo,
-                pRt.bToken,
-                ref _deptReqRoomLogRid,
+                'Y',
+                0,
                 ref _errCode,
                 ref _msg
             ), pRt, ref _msg);
 
             pErrCode = _errCode;
             pMsg = _msg;
-            pDeptReqRoomLogRid = _deptReqRoomLogRid;
+            pDeptReqRoomLogRid = _lst?.FirstOrDefault()?.RowID ?? 0;
 
             return _lst;
         }
@@ -3235,18 +3246,6 @@ namespace CRM.Data.Infos.Booking {
 
         public List<GetAgentPortraitForDeptRoomResult> GetAgentPortraitForDeptRoom(GetAgentPortraitForDeptRoomRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetAgentPortraitForDeptRoom(pRt.pAgentCodeIn, pRt.pSizeType), pRt, ref pMsg);
-
-            return _lst;
-        }
-
-        public List<SetSMSDeptResponseRoomResult> SetSMSDeptResponseRoom(SetSMSDeptResponseRoomRt pRt, ref int? pErrCode, ref string pMsg) {
-            int? _errCode = 0;
-            var _msg = string.Empty;
-
-            var _lst = this.CRM_Set(_dc => _dc.SetSMSDeptResponseRoom(pRt.pDeptRespRoomRid, pRt.pMessage, pRt.bMainCompNo, ref _errCode, ref _msg), pRt, ref _msg);
-
-            pErrCode = _errCode;
-            pMsg = _msg;
 
             return _lst;
         }

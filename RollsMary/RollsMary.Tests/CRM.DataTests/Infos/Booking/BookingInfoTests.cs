@@ -5318,12 +5318,13 @@ namespace CRM.Data.Infos.Booking.Tests {
                 var _rt = new ActionRoomBookingDetailsRt();
                 _rt = JsonConvert.DeserializeObject<ActionRoomBookingDetailsRt>(_t.wInputJson);
 
-                long? pBookingRoomID = 0;
                 long? pBookingRID = 0;
+                long? pBookingRoomID = 0;
+                long? pHotelChangeRID = 0;
                 int? seqNo = 0;
                 int? iErrorCode = 0;
 
-                List<ActionRoomBookingDetailsResult> _rtnList = __info.ActionRoomBookingDetails(_rt, 0, ActionType.INSERT, ref iErrorCode, ref _rtnMsg, ref pBookingRoomID, ref pBookingRID, ref seqNo);
+                List<ActionRoomBookingDetailsResult> _rtnList = __info.ActionRoomBookingDetails(_rt, 0, ActionType.INSERT, ref iErrorCode, ref _rtnMsg, ref pBookingRID, ref pBookingRoomID, ref pHotelChangeRID, ref seqNo);
                 if (iErrorCode != 0) {
                     sMessage = "Insert Failed. Message = " + _rtnMsg;
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -5358,7 +5359,7 @@ namespace CRM.Data.Infos.Booking.Tests {
 
 
                 _rt.pRoomBookingResult.wRemark = "After Unit test update";
-                _rtnList = __info.ActionRoomBookingDetails(_rt, pBookingRoomID ?? 0, ActionType.UPDATE, ref iErrorCode, ref _rtnMsg, ref pBookingRoomID, ref pBookingRID, ref seqNo);
+                _rtnList = __info.ActionRoomBookingDetails(_rt, pBookingRoomID ?? 0, ActionType.UPDATE, ref iErrorCode, ref _rtnMsg, ref pBookingRID, ref pBookingRoomID, ref pHotelChangeRID, ref seqNo);
 
                 if (iErrorCode != 0) {
                     sMessage = "Update Failed. Message " + _rtnMsg;
@@ -7453,12 +7454,12 @@ namespace CRM.Data.Infos.Booking.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    List<GetRollingAndWinLossForThreeMonthResult> _rtnList = null;
+                    List<GetRollingWinLossForDeptRoomResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetRollingAndWinLossForThreeMonth(JsonConvert.DeserializeObject<GetRollingAndWinLossForThreeMonthRt>(_t.wInputJson), ref _rtnMsg);
+                            _rtnList = __info.GetRollingWinLossForDeptRoom(JsonConvert.DeserializeObject<GetRollingWinLossForDeptRoomRt>(_t.wInputJson), ref _rtnMsg);
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRollingAndWinLossForThreeMonthResult), __testresultlist);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRollingWinLossForDeptRoomResult), __testresultlist);
 
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";

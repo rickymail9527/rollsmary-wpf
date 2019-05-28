@@ -435,7 +435,7 @@ namespace RollsMary.UnitTest {
                 _sqlCmd.Parameters.Add("@pRefKey", SqlDbType.VarChar).Value = pRefKey;      
                 _sqlCmd.Parameters.Add("@pRtn", SqlDbType.NVarChar, 3000);
                 _sqlCmd.Parameters.Add("@pErrCode", SqlDbType.Int);
-                _sqlCmd.Parameters.Add("@pErrMsg", SqlDbType.NVarChar, 3000);
+                _sqlCmd.Parameters.Add("@pErrMsg", SqlDbType.NVarChar, int.MaxValue);
                 _sqlCmd.Parameters["@pRtn"].Direction = ParameterDirection.Output;
                 _sqlCmd.Parameters["@pErrCode"].Direction = ParameterDirection.Output;
                 _sqlCmd.Parameters["@pErrMsg"].Direction = ParameterDirection.Output;
@@ -473,7 +473,7 @@ namespace RollsMary.UnitTest {
                 string _sErrMsg;
                 XElement pXML = null;
 
-                TestCaseModel _rt = JsonConvert.DeserializeObject<TestCaseModel>(pTestFlowCase.wParams);
+                TestCaseModel _rt = JsonConvert.DeserializeObject<TestCaseModel>(pTestFlowCase.wParamExt);
                 List<TestCaseModel> _lst = new List<TestCaseModel>();
                 _lst.Add(_rt);
 
@@ -892,6 +892,7 @@ namespace RollsMary.UnitTest {
                 } else {
                     _testResult = "Pass";
                     _sMessage = "Pass:" + pRtnMsg;
+                    _returnData = JsonConvert.SerializeObject(pRtnList);
                 }
             } catch (Exception _ex) {
                 _testResult = "Fail";
