@@ -1655,6 +1655,9 @@
       <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
       <Column Name="wBindingType" Type="System.String" DbType="VarChar(7) NOT NULL" CanBeNull="false" />
       <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRelatedRefNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wBatchGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wPlayType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>

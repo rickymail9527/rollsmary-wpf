@@ -383,15 +383,6 @@
     <None Include="Service References\StoreService\StoreService12.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\StoreService\StoreService121.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\StoreService\StoreService122.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\StoreService\StoreService123.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\StoreService\StoreService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -429,6 +420,10 @@
     <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
       <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
       <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Rolling\RollsMary.Rolling.csproj">
+      <Project>{6196BBFA-7D37-419D-851D-55949368A613}</Project>
+      <Name>RollsMary.Rolling</Name>
     </ProjectReference>
     <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>

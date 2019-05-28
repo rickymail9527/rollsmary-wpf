@@ -22529,6 +22529,12 @@ namespace RollsMary.Data.DataContext.MarkerContext
 		
 		private string _wCageCName;
 		
+		private string _wRelatedRefNo;
+		
+		private string _wBatchGuid;
+		
+		private string _wPlayType;
+		
 		private System.Nullable<int> _wCnt;
 		
 		public GetIOUTran_ByCageResult()
@@ -24067,6 +24073,54 @@ namespace RollsMary.Data.DataContext.MarkerContext
 				if ((this._wCageCName != value))
 				{
 					this._wCageCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelatedRefNo", DbType="VarChar(50)")]
+		public string wRelatedRefNo
+		{
+			get
+			{
+				return this._wRelatedRefNo;
+			}
+			set
+			{
+				if ((this._wRelatedRefNo != value))
+				{
+					this._wRelatedRefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBatchGuid", DbType="VarChar(30)")]
+		public string wBatchGuid
+		{
+			get
+			{
+				return this._wBatchGuid;
+			}
+			set
+			{
+				if ((this._wBatchGuid != value))
+				{
+					this._wBatchGuid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPlayType", DbType="VarChar(15)")]
+		public string wPlayType
+		{
+			get
+			{
+				return this._wPlayType;
+			}
+			set
+			{
+				if ((this._wPlayType != value))
+				{
+					this._wPlayType = value;
 				}
 			}
 		}

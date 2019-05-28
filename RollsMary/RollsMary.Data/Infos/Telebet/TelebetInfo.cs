@@ -2667,7 +2667,7 @@ namespace RollsMary.Data.Infos.Telebet {
                                         OperationMonitorTableRt _rt = new OperationMonitorTableRt();
                                         _rt.admissionId = _admissionID;
                                         try {
-                                            OperationMonitorTableRp _rtn = Utils.CallApi<OperationMonitorTableRp>(_SCMEndPoint, "/api/v3/common/operationMonitorTable", _rt);
+                                            OperationMonitorTableRp _rtn = Utils.CallApi<OperationMonitorTableRp>(_SCMEndPoint, "/api/v3/common/operationMonitorTable", _rt, 5000, Utils.CallApiMethod.GET);
                                             if (_rtn != null && !string.IsNullOrEmpty(_rtn.tableName)) {
                                                 _dc.SCM_OpTeleBetMonitoringSMS("BUYCHIP", _admissionID, _rtn.tableName, 0, 0);
                                             }
