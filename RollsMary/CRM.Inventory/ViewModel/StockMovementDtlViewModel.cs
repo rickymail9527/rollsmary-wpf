@@ -2612,6 +2612,9 @@ namespace CRM.Inventory.ViewModel {
 
                 ActionInventoryStockMovementData.pDtlLst = _pDtlList.ToArray();
                 ActionInventoryStockMovementData.pItemLst = _pItemList.ToArray();
+
+                // OP#25483：銷售，轉倉 要跟制只可以整個批次去處理, 不能單獨只做銷售或轉倉其中一件貨品
+                StockMovementDtlLstData.Foreach(x => x.wItemQty = x.wUnSettledQty);
             }
         }
         #endregion
