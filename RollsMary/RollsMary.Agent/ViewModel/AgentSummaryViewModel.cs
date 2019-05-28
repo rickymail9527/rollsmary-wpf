@@ -110,6 +110,7 @@ namespace RollsMary.Agent.ViewModel {
             }
 
 
+            Messenger.Default.Unregister<MessengerAction>(this, OnReladData);
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<AgentSummaryViewModel>(TypeKey);
