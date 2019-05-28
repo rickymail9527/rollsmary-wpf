@@ -676,6 +676,12 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
         [JsonProperty(PropertyName = "wOutMarkerAmt")]
         public decimal wOutMarkerAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wMarkerSum")]
+        public decimal wMarkerSum { get; set; }
+
+        [JsonProperty(PropertyName = "wRate")]
+        public decimal wRate { get; set; }
     }
 
     public class HistoricalMarkerSumbyAgentnYearModel {
