@@ -1260,7 +1260,7 @@ namespace RollsMary.Data.Infos.Store {
                         _rt.admissionId = pRt.pAdmissionID;
                         OperationMonitorTableRp _rtn = null;
                         try {
-                            _rtn = Utils.CallApi<OperationMonitorTableRp>(_SCMEndPoint, "/api/v3/common/operationMonitorTable", _rt);
+                            _rtn = Utils.CallApi<OperationMonitorTableRp>(_SCMEndPoint, "/api/v3/common/operationMonitorTable", _rt, 5000, Utils.CallApiMethod.GET);
                             if (_rtn != null && !AcsUtils.IsOutputMessageOK(_rtn.message, _rtn.code)) {
                                 pErrCode = _rtn.code;
                                 pMsg = "Call Api operationMonitorTable Failed:" + "code:" + _rtn.code.ToString() + ((_rtn != null && !string.IsNullOrEmpty(_rtn.message)) ? ("Message:" + _rtn.message) : string.Empty);
