@@ -1297,9 +1297,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                         for (int i = 0; i < ManagerUsrRIDList.Count; i++) {
                             GetMDTeamManagerListDataModel ManagerItem = new GetMDTeamManagerListDataModel();
-                            if (UsrRole == "MANAGEMENT" || UsrRole == "MANAGER") {
-                                ManagerItem.wADAccount = _TeamMemberList.Where(w => w.wUsrRID == ManagerUsrRIDList[i]).Select(w => w.wADAccount).FirstOrDefault();
-                            }
+                            //  if (UsrRole == "MANAGEMENT" || UsrRole == "MANAGER") {
+                            ManagerItem.wADAccount = _TeamMemberList.Where(w => w.wUsrRID == ManagerUsrRIDList[i]).Select(w => w.wADAccount).FirstOrDefault();
+                            //     }
                             ManagerItem.wCName_Manager = _TeamMemberList.Where(w => w.wUsrRID == ManagerUsrRIDList[i]).Select(w => w.wCName).FirstOrDefault();
                             ManagerItem.wUsrRId = ManagerUsrRIDList[i].ToString();
 
