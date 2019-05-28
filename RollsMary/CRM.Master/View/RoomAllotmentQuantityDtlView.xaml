@@ -81,7 +81,7 @@
                                 DisplayMember="Title"
                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                 MaxLength="50"
-                                Provider="{Binding HotelSuggestionProvider, Mode=OneWay}"
+                                Provider="{Binding HotelLst, Mode=OneWay, Converter={OptionSuggestionProvider OptionType=KeyOrTitle}}"
                                 Text="{Binding HotelName, Mode=TwoWay}"
                                 Watermark="">
                                 <editors:AutoCompleteTextBox.SelectedItem>

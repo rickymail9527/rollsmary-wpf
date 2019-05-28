@@ -105,7 +105,7 @@ namespace RollsMary.Data.FlowTests {
                             _rtnErrCode = 0;
                             _rtnErrMsg = "";
                             if (_refRtnKey != "" &&  _refTestRID > 0) {
-                                _status = Func.SetKeyFlowTran(__sGUIDForTestBatchNo, _refTestRID, _t, _refRtnKey, __projectName, __testLogConnection, ref _rtnErrorCode, ref _rtnErrMsg);
+                             //   _status = Func.SetKeyFlowTran(__sGUIDForTestBatchNo, _refTestRID, _t, _refRtnKey, __projectName, __testLogConnection, ref _rtnErrorCode, ref _rtnErrMsg);
 
                                 if (_status) {
                                     _rtnList = new List<SetCorpEventResult>();

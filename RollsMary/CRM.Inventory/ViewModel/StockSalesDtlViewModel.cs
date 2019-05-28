@@ -375,6 +375,9 @@ namespace CRM.Inventory.ViewModel {
                 SelectedOutWarehouse = (value?.Key).IsNull(string.Empty);
                 if (__isLoaded && (SelectedSalesStatus.IsNull("OPEN") == "OPEN")) {
                     CleanInputData();
+
+                    if (value != null)
+                        this.IsPickupLotNo = this.IsPickupLotNo; // reset一次原來的值
                 }
             }
         }
@@ -408,7 +411,9 @@ namespace CRM.Inventory.ViewModel {
                     IsPickupVisible = Visibility.Visible;
                     IsRecipientAgentVisible = Visibility.Visible;
                     IsRecipientAgentEnable = true;
-                    HideColumns = "0,1,7";
+                    //HideColumns = "0,1,7";
+
+                    HideColumns = SelectedSalesStatus == "OPEN" ? "7" : "0,6";
 
                     UcAgentVM_Recipient.wIsEnabled = true;
 
@@ -825,6 +830,8 @@ namespace CRM.Inventory.ViewModel {
                     } else {
                         LoadLotNo();
                     }
+                } else {
+                    PickupLotNoLst = null;
                 }
 
                 if (value && StockSalesDtlLst?.Count(item => string.IsNullOrEmpty(item.wLotNo)) > 0) {
@@ -993,7 +1000,19 @@ namespace CRM.Inventory.ViewModel {
 
         private ICommand __delStockSalesDtlCommand;
         public ICommand DelStockSalesDtlCommand {
-            get { return __delStockSalesDtlCommand ?? (__delStockSalesDtlCommand = new RelayCommand<GetStockSalesDtlLstResult>(DelStockSalesDtl)); }
+            get {
+                return __delStockSalesDtlCommand ?? (__delStockSalesDtlCommand = new RelayCommand<GetStockSalesDtlLstResult>(result => {
+                    if (result != null) {
+                        if (SelectedSalesType != "PICKUP") { // 一般銷售
+                            this.DelStockSalesDtl(result);
+                        } else { // 提貨，// 刪除同一批次的所有貨品
+                            var _lst = StockSalesDtlLst.Where(item => item.wLotNo == result.wLotNo).ToArray();
+
+                            _lst.Foreach(item => this.DelStockSalesDtl(item));
+                        }
+                    }
+                }));
+            }
         }
         #endregion
 
@@ -1646,10 +1665,7 @@ namespace CRM.Inventory.ViewModel {
         private GetStockSalesDtlLstRp LoadDtlLstData(long pRowID) {
             var _rt = new GetStockSalesDtlLstRt() {
                 pStockSalesRid = pRowID,
-                pStatus = 'A',
-                pPageNum = 1,
-                pPageSize = int.MaxValue,
-                pLang = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -1720,7 +1736,9 @@ namespace CRM.Inventory.ViewModel {
                         IsDebitDateEnable = true;
                         IsRecipientAgentVisible = SelectedSalesType == "PICKUP" ? Visibility.Visible : Visibility.Collapsed;
 
-                        HideColumns = SelectedSalesType == "PICKUP" ? "0,1,7" : "1,5,6";
+                        // HideColumns = SelectedSalesType == "PICKUP" ? "0,1,7" : "1,5,6";
+
+                        HideColumns = SelectedSalesType == "PICKUP" ? "7" : "1,5,6";
 
                     } else if (SelectedSalesStatus == "COMPLETE") {
                         var uriSourceRF = new Uri(@"/RollsMary.Share;Component/Resources/images/refund.png", UriKind.Relative);
@@ -1811,7 +1829,6 @@ namespace CRM.Inventory.ViewModel {
                             wUpdDt = item.wUpdDt,
                             wUpdBy = item.wUpdBy,
                             wIsEnableDel = true,
-                            wRecordCount = item.wRecordCount,
                             wLotNo = item.wLotNo,
                             wLotNoDisplay = item.wLotNoDisplay
                         };
@@ -1997,135 +2014,136 @@ namespace CRM.Inventory.ViewModel {
                     // 如果沒有經手人，拋出異常
                     if (pUpdBy <= 0)
                         throw new ArgumentException(Lang.global_msgMissActionCode);
+                    if (!this.IsBusy) {
+                        this.IsBusy = true;
 
-                    this.IsBusy = true;
+                        StockSalesResult.wDebitCounterRid = SelectedServiceCounterRid.TryParse<long>();
+                        StockSalesResult.wDebitCompNo = SysInfo.mServiceCounter.FirstOrDefault(item => item.RowID == StockSalesResult.wDebitCounterRid).wRollexCompNo;
+                        StockSalesResult.wOutWarehouseRid = SelectedOutWarehouse.TryParse<long>();
+                        StockSalesResult.wPaymentMethod = SelectedPaymentMethod;
+                        StockSalesResult.wGiftReasonCd = SelectedGiftReasonCd;
+                        StockSalesResult.wDebitAgentCodeIn = UcAgentVM.wAgentCodeIn;
+                        StockSalesResult.wRecipientAgentCodeIn = SelectedSalesType == "PICKUP" ? UcAgentVM_Recipient.wAgentCodeIn : string.Empty;
+                        StockSalesResult.wSalesStatus = SelectedSalesStatus;
+                        StockSalesResult.wSalesDeptCd = SelectedDepartment.Key;
+                        StockSalesResult.wSalesmanRid = SelectedStaff.RowID;
+                        StockSalesResult.wSalesType = SelectedSalesType;
+                        StockSalesResult.wCancelReasonCd = SelectedCancelReasonCd;
+                        StockSalesResult.wCrtBy = ParamIn.bActionType == ActionType.INSERT ? pUpdBy : StockSalesResult.wCrtBy;
+                        StockSalesResult.wUpdBy = pUpdBy;
+                        StockSalesResult.wUpdDt = DateTime.Now;
+                        StockSalesResult.RecordState = Utils.ParseActionType(ParamIn.bActionType).ToString();
 
-                    StockSalesResult.wDebitCounterRid = SelectedServiceCounterRid.TryParse<long>();
-                    StockSalesResult.wDebitCompNo = SysInfo.mServiceCounter.FirstOrDefault(item => item.RowID == StockSalesResult.wDebitCounterRid).wRollexCompNo;
-                    StockSalesResult.wOutWarehouseRid = SelectedOutWarehouse.TryParse<long>();
-                    StockSalesResult.wPaymentMethod = SelectedPaymentMethod;
-                    StockSalesResult.wGiftReasonCd = SelectedGiftReasonCd;
-                    StockSalesResult.wDebitAgentCodeIn = UcAgentVM.wAgentCodeIn;
-                    StockSalesResult.wRecipientAgentCodeIn = SelectedSalesType == "PICKUP" ? UcAgentVM_Recipient.wAgentCodeIn : string.Empty;
-                    StockSalesResult.wSalesStatus = SelectedSalesStatus;
-                    StockSalesResult.wSalesDeptCd = SelectedDepartment.Key;
-                    StockSalesResult.wSalesmanRid = SelectedStaff.RowID;
-                    StockSalesResult.wSalesType = SelectedSalesType;
-                    StockSalesResult.wCancelReasonCd = SelectedCancelReasonCd;
-                    StockSalesResult.wCrtBy = ParamIn.bActionType == ActionType.INSERT ? pUpdBy : StockSalesResult.wCrtBy;
-                    StockSalesResult.wUpdBy = pUpdBy;
-                    StockSalesResult.wUpdDt = DateTime.Now;
-                    StockSalesResult.RecordState = Utils.ParseActionType(ParamIn.bActionType).ToString();
+                        var _rt = new ActionInventoryStockSalesRt {
+                            pLst = new[] { StockSalesResult },
+                            bMainCompNo = LoginInfo.wCompMainNo,
+                            pCompNo = LoginInfo.wCompNo,
+                            bIp = LoginInfo.wCurrentIp
+                        };
 
-                    var _rt = new ActionInventoryStockSalesRt {
-                        pLst = new[] { StockSalesResult },
-                        bMainCompNo = LoginInfo.wCompMainNo,
-                        pCompNo = LoginInfo.wCompNo,
-                        bIp = LoginInfo.wCurrentIp
-                    };
+                        // Sales Details List
+                        var _lst = new ObservableCollection<GetStockSalesDtlLstResult>();
+                        _lst.AddRange(StockSalesDtlLst.Foreach(item => {
+                            item.wCrtBy = pUpdBy;
+                            item.wUpdBy = pUpdBy;
 
-                    // Sales Details List
-                    var _lst = new ObservableCollection<GetStockSalesDtlLstResult>();
-                    _lst.AddRange(StockSalesDtlLst.Foreach(item => {
-                        item.wCrtBy = pUpdBy;
-                        item.wUpdBy = pUpdBy;
+                            if (item.wQty == 0 && item.TempRowID == 0)
+                                item.RecordState = "D";
+                        }));
+                        _lst.AddRange(StockSalesDtlDelLst.Foreach(item => {
+                            item.wCrtBy = pUpdBy;
+                            item.wUpdBy = pUpdBy;
+                        }));
+                        _rt.pDtlLst = _lst.ToArray();
 
-                        if (item.wQty == 0 && item.TempRowID == 0)
-                            item.RecordState = "D";
-                    }));
-                    _lst.AddRange(StockSalesDtlDelLst.Foreach(item => {
-                        item.wCrtBy = pUpdBy;
-                        item.wUpdBy = pUpdBy;
-                    }));
-                    _rt.pDtlLst = _lst.ToArray();
-
-                    // Item List
-                    var _itemLst = new ObservableCollection<GetStockSalesItemLstResult>();
-                    _itemLst.AddRange(StockSalesItemLstTmp.Foreach(item => {
-                        item.RecordState = item.RecordState == "N" ? "U" : item.RecordState;
-                        item.wCrtBy = pUpdBy;
-                        item.wUpdBy = pUpdBy;
-                    }));
-                    //添加 不是新增 ,但被删除的item
-                    foreach (var itemTmp in __oldStockSalesItemLst) {
-                        if (itemTmp.RowID > 9999 && _rt.pDtlLst.Any(result => result.RowID == itemTmp.wStockSalesDtlRid && (result.RecordState == "D" || result.RecordState == "U"))) {
-                            itemTmp.RecordState = "D";
-                            itemTmp.wCrtBy = pUpdBy;
-                            itemTmp.wUpdBy = pUpdBy;
-                            _itemLst.Add(itemTmp);
-                        }
-                    }
-                    _rt.pItemLst = _itemLst.ToArray();
-
-                    //判斷如果是特殊操作：客户新增dtl数据后，没有按save 直接按完成，这样的操作要先存儲 dtl數據，否則付款方式为 公司送客 就会没有在送礼/特批那里产生一条数据 
-                    if (__isClickComplete && SelectedPaymentMethod == "GC" && _rt.pDtlLst.Count() > 0) {
-                        if (_rt.pDtlLst.Count() > 0 && (_rt.pDtlLst.Any(result => result.wStockSalesRid == 0) || (StockSalesResult.wTotalCost != __oldStockSalesResult.wTotalCost))) {
-                            try {
-                                var _dtlLst = _rt.pDtlLst.Select(item => {
-                                    var _result = new GetStockSalesDtlResult();
-                                    RollsMary.Share.Utils.CopyClassProperties(item, ref _result);
-                                    return _result;
-                                }).ToArray();
-                                // 關聯到訂單
-                                _dtlLst.Foreach(item => item.wStockSalesRid = StockSalesResult.RowID);
-
-                                var _setRt = new SetStockSalesDtlRt {
-                                    pLst = _dtlLst,
-                                    bMainCompNo = LoginInfo.wCompMainNo,
-                                    pCompNo = LoginInfo.wCompNo,
-                                    bIp = LoginInfo.wCurrentIp
-                                };
-
-                                var _setRp = await Task.Run(() => __repository.SetStockSalesDtl(_setRt));
-
-                                if (!_setRp.msg.Equals("OK")) {
-                                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Sales Details - Save", ParamIn.bActionType.ToString(), _setRp.msg));
-                                } else {
-                                    if (_rt.pDtlLst.Any(result => result.wStockSalesRid == 0)) {
-
-                                        //var _dtlrp = this.LoadDtlLstData(StockSalesResult.RowID);
-
-                                        foreach (var item in _rt.pDtlLst.Where(item => item.wStockSalesRid == 0 && item.RecordState == "I")) {
-                                            item.RecordState = "U";
-                                            item.RowID = _setRp.wLst.FirstOrDefault(x => x.TempRowID == item.TempRowID).RowID; //_dtlrp.wLst.FirstOrDefault(x => x.wItemRid == item.wItemRid).RowID; // 此句有bug
-                                            item.wStockSalesRid = StockSalesResult.RowID;
-                                        }
-                                    }
-                                }
-                            } catch (Exception e) {
-                                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Stock Sales Details - Save", e.Message));
+                        // Item List
+                        var _itemLst = new ObservableCollection<GetStockSalesItemLstResult>();
+                        _itemLst.AddRange(StockSalesItemLstTmp.Foreach(item => {
+                            item.RecordState = item.RecordState == "N" ? "U" : item.RecordState;
+                            item.wCrtBy = pUpdBy;
+                            item.wUpdBy = pUpdBy;
+                        }));
+                        //添加 不是新增 ,但被删除的item
+                        foreach (var itemTmp in __oldStockSalesItemLst) {
+                            if (itemTmp.RowID > 9999 && _rt.pDtlLst.Any(result => result.RowID == itemTmp.wStockSalesDtlRid && (result.RecordState == "D" || result.RecordState == "U"))) {
+                                itemTmp.RecordState = "D";
+                                itemTmp.wCrtBy = pUpdBy;
+                                itemTmp.wUpdBy = pUpdBy;
+                                _itemLst.Add(itemTmp);
                             }
                         }
-                    }
+                        _rt.pItemLst = _itemLst.ToArray();
 
-                    var _rp = await Task.Run(() => __repository.ActionInventoryStockSales(_rt));
-                    if (_rp.msg != "OK") {
-                        if (_rp.ErrCode == 50001) {
-                            ShowMessage(DialogType.Error, Lang.msgDuplicatedRefNo);
+                        //判斷如果是特殊操作：客户新增dtl数据后，没有按save 直接按完成，这样的操作要先存儲 dtl數據，否則付款方式为 公司送客 就会没有在送礼/特批那里产生一条数据 
+                        if (__isClickComplete && SelectedPaymentMethod == "GC" && _rt.pDtlLst.Count() > 0) {
+                            if (_rt.pDtlLst.Count() > 0 && (_rt.pDtlLst.Any(result => result.wStockSalesRid == 0) || (StockSalesResult.wTotalCost != __oldStockSalesResult.wTotalCost))) {
+                                try {
+                                    var _dtlLst = _rt.pDtlLst.Select(item => {
+                                        var _result = new GetStockSalesDtlResult();
+                                        RollsMary.Share.Utils.CopyClassProperties(item, ref _result);
+                                        return _result;
+                                    }).ToArray();
+                                    // 關聯到訂單
+                                    _dtlLst.Foreach(item => item.wStockSalesRid = StockSalesResult.RowID);
+
+                                    var _setRt = new SetStockSalesDtlRt {
+                                        pLst = _dtlLst,
+                                        bMainCompNo = LoginInfo.wCompMainNo,
+                                        pCompNo = LoginInfo.wCompNo,
+                                        bIp = LoginInfo.wCurrentIp
+                                    };
+
+                                    var _setRp = await Task.Run(() => __repository.SetStockSalesDtl(_setRt));
+
+                                    if (!_setRp.msg.Equals("OK")) {
+                                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Sales Details - Save", ParamIn.bActionType.ToString(), _setRp.msg));
+                                    } else {
+                                        if (_rt.pDtlLst.Any(result => result.wStockSalesRid == 0)) {
+
+                                            //var _dtlrp = this.LoadDtlLstData(StockSalesResult.RowID);
+
+                                            foreach (var item in _rt.pDtlLst.Where(item => item.wStockSalesRid == 0 && item.RecordState == "I")) {
+                                                item.RecordState = "U";
+                                                item.RowID = _setRp.wLst.FirstOrDefault(x => x.TempRowID == item.TempRowID).RowID; //_dtlrp.wLst.FirstOrDefault(x => x.wItemRid == item.wItemRid).RowID; // 此句有bug
+                                                item.wStockSalesRid = StockSalesResult.RowID;
+                                            }
+                                        }
+                                    }
+                                } catch (Exception e) {
+                                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Stock Sales Details - Save", e.Message));
+                                }
+                            }
+                        }
+
+                        var _rp = await Task.Run(() => __repository.ActionInventoryStockSales(_rt));
+                        if (_rp.msg != "OK") {
+                            if (_rp.ErrCode == 50001) {
+                                ShowMessage(DialogType.Error, Lang.msgDuplicatedRefNo);
+                            } else {
+                                if (_rp != null)
+                                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Sales Details", ParamIn.bActionType.ToString(), _rp.msg));
+                            }
                         } else {
-                            if (_rp != null)
-                                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Sales Details", ParamIn.bActionType.ToString(), _rp.msg));
-                        }
-                    } else {
-                        hasError = false;
+                            hasError = false;
 
-                        if (_rp.wLst?.Length > 0) {
-                            StockSalesResult.RowID = _rp.wLst[0].RowID;
-                        }
+                            if (_rp.wLst?.Length > 0) {
+                                StockSalesResult.RowID = _rp.wLst[0].RowID;
+                            }
 
-                        ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+                            ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
 
-                        // 工作日誌
-                        if (__oldStockSalesResult?.wSalesStatus == "OPEN" && StockSalesResult.wSalesStatus == "COMPLETE") {
-                            var _param = new TaskSheetModel() {
-                                bRowID = StockSalesResult.RowID,
-                                bActionType = ActionType.INSERT,
-                                bPageActionType = "eStockSales",
-                                bAgentCodeIn = StockSalesResult.wDebitAgentCodeIn.IsNull("0"),
-                                pRelatedType = "eStockSales",
-                                pRelateAgentCodeIn = StockSalesResult.wDebitAgentCodeIn.IsNull("0")
-                            };
-                            CreatePopup(typeof(TaskSheetDtlView), string.Empty, _param, true, ActionType.INSERT);
+                            // 工作日誌
+                            if (__oldStockSalesResult?.wSalesStatus == "OPEN" && StockSalesResult.wSalesStatus == "COMPLETE") {
+                                var _param = new TaskSheetModel() {
+                                    bRowID = StockSalesResult.RowID,
+                                    bActionType = ActionType.INSERT,
+                                    bPageActionType = "eStockSales",
+                                    bAgentCodeIn = StockSalesResult.wDebitAgentCodeIn.IsNull("0"),
+                                    pRelatedType = "eStockSales",
+                                    pRelateAgentCodeIn = StockSalesResult.wDebitAgentCodeIn.IsNull("0")
+                                };
+                                CreatePopup(typeof(TaskSheetDtlView), string.Empty, _param, true, ActionType.INSERT);
+                            }
                         }
                     }
                 } catch (Exception e) {
@@ -2219,6 +2237,9 @@ namespace CRM.Inventory.ViewModel {
                         this.IsSelectedAllItem = false;
                         this.LotNoItemLst.Clear();
                         this.LotNoItemLst.AddRange(_lvData?.Foreach(item => item.wIsSelected = false));
+
+                        // 提取整個批次的貨品
+                        this.AddSalesItem();
                     } else {
                         this.LotNoItemLst.Clear();
                     }
@@ -2455,6 +2476,8 @@ namespace CRM.Inventory.ViewModel {
         }
 
         private void AddSalesItem() {
+            // OP#25483：銷售，轉倉 要跟制只可以整個批次去處理, 不能單獨只做銷售或轉倉其中一件貨品
+            this.LotNoItemLst.Foreach(item => item.wIsSelected = true);
             // 選中的產品（同一批次採購的產品，只能添加一條記錄）
             var _lst = this.LotNoItemLst.Where(item => item.wIsSelected && StockSalesDtlLst.Count(x => x.wLotNo == item.wLotNo && x.wItemRid == item.wItemRid) == 0).ToArray();
             StockSalesDtlLst.AddRange(_lst.Select(item => (GetStockSalesDtlLstResult)RollsMary.Share.Utils.CloneObject(item)));

@@ -333,6 +333,12 @@ namespace RollsMary.Share.CRM.Controls {
             set { this.SetValue(IsChineseFormatProperty, value); }
         }
 
+        public static readonly DependencyProperty IsStartDateReadOnlyProperty = DependencyProperty.Register(nameof(IsStartDateReadOnly), typeof(bool), typeof(DateRangeFilterItem), new FrameworkPropertyMetadata(false));
+        public bool IsStartDateReadOnly {
+            get { return (bool)this.GetValue(IsStartDateReadOnlyProperty); }
+            set { this.SetValue(IsStartDateReadOnlyProperty, value); }
+        }
+
         // 開始日期
         public static readonly DependencyProperty StartDateProperty = DependencyProperty.Register(nameof(StartDate), typeof(DateTime?), typeof(DateRangeFilterItem), new FrameworkPropertyMetadata((sender, e) => {
             var _item = sender as DateRangeFilterItem;
@@ -347,6 +353,12 @@ namespace RollsMary.Share.CRM.Controls {
         public DateTime? StartDate {
             get { return (DateTime?)this.GetValue(StartDateProperty); }
             set { this.SetValue(StartDateProperty, value); }
+        }
+
+        public static readonly DependencyProperty IsEndDateReadOnlyProperty = DependencyProperty.Register(nameof(IsEndDateReadOnly), typeof(bool), typeof(DateRangeFilterItem), new FrameworkPropertyMetadata(false));
+        public bool IsEndDateReadOnly {
+            get { return (bool)this.GetValue(IsEndDateReadOnlyProperty); }
+            set { this.SetValue(IsEndDateReadOnlyProperty, value); }
         }
 
         // 結束日期

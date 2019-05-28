@@ -27,5 +27,6 @@ namespace RollsMary.UnitTest.Models {
         public string pFieldLst { get; set; }
         public object pDataStr { get; set; } 
         public string pRefKey { get; set; }
+        public string pApplyKeyName { get; set; }
     }
 }

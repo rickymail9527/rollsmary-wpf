@@ -266,7 +266,7 @@ namespace CRM.Data.Infos.Share {
             try {
                 using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetHotel_Share(pRt.pStatus, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetHotel_Share(pRt.pStatus, pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1248,6 +1248,28 @@ namespace CRM.Data.Infos.Share {
                 AcsUtils.WriteEvtLog("GetServiceCounterDeptTel", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+        #endregion
+
+        #region 戶口跟進人
+        public GetAgentFollowLstResult[] GetAgentFollowLst(GetAgentFollowLstRt pRt, ref string pMsg) {
+            GetAgentFollowLstResult[] list = null;
+
+            try {
+                var _str = string.Join("", pRt?.pAgentCodeLst?.Select(item => $"<Record wAgentCodeIn=\"{item}\" />"));
+                var _xml = XElement.Parse($"<DataSet>{_str}</DataSet>");
+
+                using (var dc = new ShareDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetAgentFollowLst(_xml, pRt.pLangCd).ToArray();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ShareInfo.GetAgentFollowLst", e);
+            }
+
+            return list;
         }
         #endregion
     }

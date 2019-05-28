@@ -43,6 +43,9 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         #region PRIVATE FIELD
+        private bool __isMDAgent; // MD轉介玩家戶口
+        private bool __isMDFollow; // MD跟進戶口
+
         private Task __loadTask;
         private IShareRepository __repository;
         private List<GetAgentAuthListsResult> __tmpassistantBookerLst;
@@ -349,6 +352,10 @@ namespace CRM.Share.ViewModel.UserControls {
                 wStaffRequested = value?.KeyID.ToString() ?? "0";
 
                 StaffReqID = value?.Key != null ? value.wDescr : string.Empty;
+
+                // OP#25327 Booking SMS 抬頭優化
+                if (!this.IsInitState && !this.__isMDAgent && this.__isMDFollow && (wDepartmentRequested == "DEVELOP" || wDepartmentRequested == "HOUSEKEEPER" || wDepartmentRequested == "FRONT"))
+                    this.wCoordinator = (value?.Title).IsNull(wCoordinator);
             }
         }
 
@@ -365,6 +372,10 @@ namespace CRM.Share.ViewModel.UserControls {
                 Set(() => SelectStaffFoll, ref __selectStaffFoll, value);
                 wStaffFollwedRid = value != null ? Convert.ToInt64(value.KeyID) : 0;
                 StaffFollwedText = value != null ? value.Key : string.Empty;
+
+                // OP#25327 Booking SMS 抬頭優化
+                if (!this.IsInitState && this.__isMDAgent)
+                    wCoordinator = (value?.Title).IsNull(wCoordinator);
             }
         }
 
@@ -872,7 +883,7 @@ namespace CRM.Share.ViewModel.UserControls {
             get { return __staffFollLst; }
             set {
                 Set(() => StaffFollLst, ref __staffFollLst, value);
-                this.StaffFollProvide = new StaffSuggestionProvider(value?.Select(item => new Option { Key = item.wCName, Title = item.wCName + item.Ename, KeyID = item.RowID }));
+                this.StaffFollProvide = new StaffSuggestionProvider(value?.Select(item => new Option { Key = item.wCName, Title = item.wCName + (item.wCName != item.Ename ? item.Ename : string.Empty), KeyID = item.RowID }));
             }
         }
 
@@ -1278,7 +1289,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 FollowUpDeptCd = DepartmentLst.FirstOrDefault(item => item.Key == _result.wDeptCode);
                 wStaffFollwedRid = _result.wUsrRid;
                 if (__AllstaffFollLst?.Count > 0 && wStaffFollwedRid > 0)
-                    SelectStaffFoll = __AllstaffFollLst.Select(item => new Option { Key = item.wCName, Title = item.wCName + item.Ename, KeyID = item.RowID }).FirstOrDefault(item => item.KeyID == wStaffFollwedRid);
+                    SelectStaffFoll = __AllstaffFollLst.Select(item => new Option { Key = item.wCName, Title = item.wCName + (item.wCName != item.Ename ? item.Ename : string.Empty), KeyID = item.RowID }).FirstOrDefault(item => item.KeyID == wStaffFollwedRid);
 
             } else {
                 FollowUpDeptCd = null;
@@ -1305,6 +1316,9 @@ namespace CRM.Share.ViewModel.UserControls {
             if (e.PropertyName == "AgentData") {
                 if (sender != null) {
                     this.IsBusy2 = true;
+
+                    // 異步加載戶口代理跟進人RollsMary.dbo.mAgentFollow
+                    this.LoadAgentFollow(UcAgentVM.AgentData?.wAgentCodeIn);
 
                     if (UcAgentVM.AgentData?.wAgentCodeIn != null) {
                         wAccountRequested = UcAgentVM.AgentData.wAgentCodeIn;
@@ -1637,7 +1651,7 @@ namespace CRM.Share.ViewModel.UserControls {
             //if (StaffFollLst != null && StaffFollLst.Count > 0 && wStaffFollwedRid > 0)
             //    SelectStaffFoll = StaffFollLst.Select(lst => new Option { Key = lst.wCName, Title = lst.wCName + lst.Ename, KeyID = lst.RowID }).ToList().Where(obj => obj.KeyID == wStaffFollwedRid).FirstOrDefault();
             if (__AllstaffFollLst?.Count > 0 && wStaffFollwedRid > 0)
-                SelectStaffFoll = __AllstaffFollLst.Select(item => new Option { Key = item.wCName, Title = item.wCName + item.Ename, KeyID = item.RowID }).FirstOrDefault(item => item.KeyID == wStaffFollwedRid);
+                SelectStaffFoll = __AllstaffFollLst.Select(item => new Option { Key = item.wCName, Title = item.wCName + (item.wCName != item.Ename ? item.Ename : string.Empty), KeyID = item.RowID }).FirstOrDefault(item => item.KeyID == wStaffFollwedRid);
             wStaffTelephone = pStaffTelephone;
             wOwnerAuthTelephone = pOwnerAuthTelephone;
             wAssistantBookerPhn = pAssBookerTel;
@@ -1781,5 +1795,27 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         #endregion Event
+
+        private void LoadAgentFollow(string pAgentCodeIn) {
+            this.__isMDAgent = false;
+            this.__isMDFollow = false;
+
+            if (!string.IsNullOrWhiteSpace(pAgentCodeIn)) {
+                var _rt = new GetAgentFollowLstRt {
+                    pAgentCodeLst = new[] { pAgentCodeIn },
+                    pLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
+
+                var _rp = __repository.GetAgentFollowLst(_rt);
+
+                if (_rp?.wLst?.Length > 0) {
+                    // MD轉介玩家
+                    this.__isMDAgent = _rp.wLst.Any(item => item.wAgentType == "GAMBLERS" && item.wDeptCd == "DEVELOP");
+                    // MD跟進戶口
+                    this.__isMDFollow = _rp.wLst.Any(item => item.wDeptCd == "DEVELOP");
+                }
+            }
+        }
     }
 }

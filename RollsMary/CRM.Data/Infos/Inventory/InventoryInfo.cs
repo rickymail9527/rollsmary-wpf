@@ -376,7 +376,7 @@ namespace CRM.Data.Infos.Inventory {
             try {
                 using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetPurchaseDtlLst(pRt.pPurchaseRid, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                    _rtnList = _dc.GetPurchaseDtlLst(pRt.pPurchaseRid, pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -478,7 +478,7 @@ namespace CRM.Data.Infos.Inventory {
                                     List<GetItemSerialLstByItemResult> _itemSerialDtl = new List<GetItemSerialLstByItemResult>();
                                     List<GetItemSerialResult> _itemSerialChg = new List<GetItemSerialResult>();
                                     foreach (GetPurchaseResult _hdr in pRt.pLst.Where(q => q.RecordState == "D").ToList()) {
-                                        List<GetPurchaseDtlLstResult> _rtnDtlLst = _dc.GetPurchaseDtlLst(_hdr.RowID, "zh-TW", 'A', 1, 9999).ToList();
+                                        List<GetPurchaseDtlLstResult> _rtnDtlLst = _dc.GetPurchaseDtlLst(_hdr.RowID, "zh-TW").ToList();
                                         foreach (GetPurchaseDtlLstResult _dtlLst in _rtnDtlLst) {
                                             _itemSerialDtl = _dc.GetItemSerialLstByItem(_dtlLst.wItemRid, _dtlLst.wPurchaseRid, "zh-TW", 'A', 1, 9999).ToList();
                                             foreach (GetItemSerialLstByItemResult _itemSerial in _itemSerialDtl) {
@@ -591,7 +591,7 @@ namespace CRM.Data.Infos.Inventory {
 
                                 if (_refRid > 0) {
                                     // Get Details List
-                                    List<GetPurchaseDtlLstResult> _dtlList = _dc.GetPurchaseDtlLst(_refRid, "zh-TW", 'A', 1, 999999).ToList();
+                                    List<GetPurchaseDtlLstResult> _dtlList = _dc.GetPurchaseDtlLst(_refRid, "zh-TW").ToList();
                                     if (_dtlList != null && _dtlList.Count() > 0) {
                                         _totalCost = _dtlList.Sum(x => x.wUnitCost * x.wQty * x.wCurrRate);
                                     }
@@ -932,7 +932,7 @@ namespace CRM.Data.Infos.Inventory {
             try {
                 using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetStockSalesDtlLst(pRt.pStockSalesRid, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                    _rtnList = _dc.GetStockSalesDtlLst(pRt.pStockSalesRid, pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1078,7 +1078,7 @@ namespace CRM.Data.Infos.Inventory {
                                 }
 
                                 if (_refRid > 0) {
-                                    List<GetStockSalesDtlLstResult> _recList = _dc.GetStockSalesDtlLst(_refRid, "zh-TW", 'A', 1, 999999).ToList();
+                                    List<GetStockSalesDtlLstResult> _recList = _dc.GetStockSalesDtlLst(_refRid, "zh-TW").ToList();
                                     _refTargetRid = _recList.Select(s => s.wStockSalesRid).FirstOrDefault();
                                     _totalPrice = _recList.Sum(x => x.wTotalPriceHKD);
 

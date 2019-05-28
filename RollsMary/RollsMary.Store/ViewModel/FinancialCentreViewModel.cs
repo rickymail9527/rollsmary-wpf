@@ -1890,7 +1890,7 @@ namespace RollsMary.Store.ViewModel {
                     return 0;
                 } else {
                     if (!IsAutoAdjust && (!IsWithStore && Vis_WithStore) && AreaType == "O") {
-                        return AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt_Win > 0).Sum(q => q.wWithdrawAmt_Win) ?? 0;
+                        return AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt_Win > 0 || q.wWithdrawAmt_Win_C > 0).Sum(q => q.wWithdrawAmt_Win + q.wWithdrawAmt_Win_C) ?? 0;
                     } else {
                         return AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt > 0).Sum(q => q.wWithdrawAmt) ?? 0;
                     }

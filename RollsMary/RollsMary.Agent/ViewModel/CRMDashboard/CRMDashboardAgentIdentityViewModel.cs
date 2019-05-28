@@ -1242,7 +1242,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 Set(() => ToShowLevelDate, ref __ToShowLevelDate, value);
             }
         }
-        //2019-05-17 是否顯示級別日期
+        //2019-05-23 是否顯示會籍日期 級別日期
+        public Visibility VisMemberDate { get { return ToShowMemberDate == "" ? Visibility.Collapsed : Visibility.Visible; } }
         public Visibility VisLevelDate { get { return ToShowLevelDate == "" ? Visibility.Collapsed : Visibility.Visible; } }
 
         private string __wUpgradePercentTxt;
@@ -1896,20 +1897,31 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                 if (_UcPagerVM.PageNum == 1) {
                     //wKeepExpireTxt = Lang.txtExpireTo + _v2rp.wLst.OrderByDescending(l => l.wUpdDt).First().wValidDate.ToString(ConstantString.STR_DATE);
-                    string _wMemberDate = string.Empty;
-                    string _wLevelDate = string.Empty;
-                    _wMemberDate = ((DateTime)_v2rp.wLst.OrderByDescending(l => l.wUpdDt).First().wMemberDate).ToString(ConstantString.STR_DATE);
-                    _wLevelDate = ((DateTime)_v2rp.wLst.OrderByDescending(l => l.wUpdDt).First().wLevelDate).ToString(ConstantString.STR_DATE);
-                    //2019-05-17 判斷日期是否為2099-12-31,若是 顯示永久
-                    if (_wMemberDate == ConstantString.STR_VALID_DATE_PERMANENT) {
-                        ToShowMemberDate = Lang.txtMemberDate + ":" + Lang.DatePermanent;
-                    } else
-                        ToShowMemberDate = Lang.txtMemberDate + ":" + _wMemberDate;
-                    if (AgentSummaryData.wAccountType == "A02" || AgentSummaryData.wAccountType == "A03" || AgentSummaryData.wAccountType == "S01" || AgentSummaryData.wAccountType == "S02" || AgentSummaryData.wAccountType == "G02") {
-                        if (_wLevelDate == ConstantString.STR_VALID_DATE_PERMANENT) {
-                            ToShowLevelDate = Lang.txtLevelDate + ":" + Lang.DatePermanent;
-                        } else {
-                            ToShowLevelDate = Lang.txtLevelDate + ":" + _wLevelDate;
+                    //2019-05-17 尊華會 OP#28415, (新會籍) 新查數易介面)  判斷會籍日期 級別日期是否為2099-12-31,若是 顯示永久
+                    string _wMemberDateStr = string.Empty;
+                    string _wLevelDateStr = string.Empty;
+                    DateTime? _wMemberDate = _v2rp.wLst.OrderByDescending(l => l.wUpdDt).Select(s => s.wMemberDate).FirstOrDefault();
+                    if (_wMemberDate != null) {
+                        _wMemberDateStr = ((DateTime)_wMemberDate).ToString(ConstantString.STR_DATE);
+                        if (_wMemberDateStr == ConstantString.STR_VALID_DATE_PERMANENT) {
+                            ToShowMemberDate = Lang.txtMemberDate + ":" + Lang.DatePermanent;
+                        } else
+                            ToShowMemberDate = Lang.txtMemberDate + ":" + _wMemberDateStr;
+                    } else {
+                        ToShowMemberDate = "";
+                        RaisePropertyChanged("VisMemberDate");
+                    }
+                    DateTime? _wLevelDate = _v2rp.wLst.OrderByDescending(l => l.wUpdDt).Select(s => s.wLevelDate).FirstOrDefault();
+                    if (_wLevelDate != null) {
+                        _wLevelDateStr = ((DateTime)_wLevelDate).ToString(ConstantString.STR_DATE);
+                        //2019-05-17 需要顯示級別日期的是 : A02, A03, S01, S02, G02
+                        string[] showLevelDatewAccountType = { "A02", "A03", "S01", "S02", "G02" };
+                        if (showLevelDatewAccountType.Contains(AgentSummaryData.wAccountType)) {
+                            if (_wLevelDateStr == ConstantString.STR_VALID_DATE_PERMANENT) {
+                                ToShowLevelDate = Lang.txtLevelDate + ":" + Lang.DatePermanent;
+                            } else {
+                                ToShowLevelDate = Lang.txtLevelDate + ":" + _wLevelDateStr;
+                            }
                         }
                     } else {
                         ToShowLevelDate = "";
