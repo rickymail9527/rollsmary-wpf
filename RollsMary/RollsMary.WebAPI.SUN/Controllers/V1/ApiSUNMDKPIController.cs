@@ -1285,7 +1285,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _dc.CommandTimeout = 300;
                     //string pYearMth = DateTime.Now.Year.ToString() + DateTime.Now.Month.ToString("00");
 
-                    List<GetTeamMemberList_byUsrIdResult> _TeamMemberList = _dc.GetTeamMemberList_byUsrId(_token_data.pUsrID, _token_data.pYearMth).ToList();
+                    List<SUNKPI_GetTeamMemberList_byUsrIdResult> _TeamMemberList = _dc.SUNKPI_GetTeamMemberList_byUsrId(_token_data.pUsrID, _token_data.pYearMth).ToList();
                     string UsrRole = _TeamMemberList.Where(w => w.wUsrRID == _token_data.pUsrID).Select(w => w.wRole).FirstOrDefault();
                     _rp.wType = UsrRole;
                     List<long> ManagerUsrRIDList = _TeamMemberList.Where(w => w.wRole == "MANAGER").Select(w => w.wUsrRID).Distinct().ToList();
