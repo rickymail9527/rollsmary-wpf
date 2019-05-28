@@ -1,4 +1,5 @@
-﻿using RollsMary.Agent.AgentService;
+﻿using GalaSoft.MvvmLight.Messaging;
+using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Service;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -10,6 +11,10 @@ using System.Linq;
 namespace RollsMary.Agent.ViewModel.Popup {
     public class PopupAgentAccountTypeDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
         public override void Cleanup() {
+            if (_UcAgentCodeVM != null) {
+                _UcAgentCodeVM.Cleanup();
+            }
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopupAgentAccountTypeDtlViewModel>(TypeKey);
@@ -88,8 +93,15 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
         public override void Run_SaveCommand() {
-            SaveData();
+            Check_ActionCodeProcess(ActionType.UPDATE.ToString(), null, FunctionCd, null, false);
+            //SaveData();
             base.Run_SaveCommand();
+        }
+        //2019-05-28 加上經手人check
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == ActionType.UPDATE.ToString()) {
+                SaveData();
+            }
         }
 
         private async void LoadAgent() {
@@ -188,6 +200,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
             if (_rtn.msg == "OK") {
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                //refresh查數易AccountType
+                Messenger.Default.Send<MessengerAction>(MessengerAction.RETURN_REFRESH);
                 Run_CloseCommand(true);
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
