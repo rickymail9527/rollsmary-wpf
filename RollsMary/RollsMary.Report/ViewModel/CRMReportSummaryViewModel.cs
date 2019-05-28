@@ -519,15 +519,9 @@ namespace RollsMary.Report.ViewModel {
                                     UcDateTimePeriodVM.ShowToDate = param.wParamName.Contains("TDate");
 
                                 if (!isShowDateShift && param.wIsNull != 'Y') {
-                                    if (pFunctionCd == "DEPTREQUESTROOMROLLINGRPT") {
-                                        UcDateTimePeriodVM.wFmDate = DateTime.Today.AddDays(-7);
-                                        UcDateTimePeriodVM.wToDate = DateTime.Today.AddDays(-1);
-                                        UcDateTimePeriodVM.txtDate = Utils.GetLangByKey(param.wLabelName);
-                                    } else {
-                                        UcDateTimePeriodVM.wFmDate = DateTime.Today.Subtract(TimeSpan.FromDays(1));
-                                        UcDateTimePeriodVM.wToDate = DateTime.Today.Subtract(TimeSpan.FromDays(1));
-                                        UcDateTimePeriodVM.txtDate = Utils.GetLangByKey(param.wLabelName);
-                                    }
+                                    UcDateTimePeriodVM.wFmDate = DateTime.Today.Subtract(TimeSpan.FromDays(1));
+                                    UcDateTimePeriodVM.wToDate = DateTime.Today.Subtract(TimeSpan.FromDays(1));
+                                    UcDateTimePeriodVM.txtDate = Utils.GetLangByKey(param.wLabelName);
                                 }
                                 if (paramType.Equals(ParamType.UC_DATE_PD)) {
                                     //IsShowTime= false會去掉日期時間，加上這一句，再初始化日期

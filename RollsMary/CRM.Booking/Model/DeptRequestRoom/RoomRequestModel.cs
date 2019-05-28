@@ -159,7 +159,11 @@ namespace CRM.Booking.Model {
         private string __requestDeptCd;
         public string RequestDeptCd {
             get { return __requestDeptCd.IsNull("DEVELOP"); }
-            private set { this.SetValue(ref __requestDeptCd, value); }
+            private set {
+                this.SetValue(ref __requestDeptCd, value);
+                // 反射方式給Room RequestDeptCd
+                this.SetRoomResponse(nameof(RequestDeptCd), value);
+            }
         }
 
         // 戶口編號

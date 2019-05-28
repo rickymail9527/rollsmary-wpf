@@ -50,9 +50,7 @@ namespace CRM.Share.Global.OptionLst {
                 try {
                     var _rt = new GetHotel_ShareRt() {
                         pStatus = pStatus,
-                        bPageNum = 1,
-                        bPageSize = int.MaxValue,
-                        bLangCd = LoginInfo.wUsrSysLang,
+                        pLangCd = LoginInfo.wUsrSysLang,
                         bIp = LoginInfo.wCurrentIp
                     };
 
