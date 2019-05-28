@@ -22816,7 +22816,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 帳房備注.
+        ///   Looks up a localized string similar to 帳房備註.
         /// </summary>
         public static string txtCageRemark {
             get {
@@ -44413,7 +44413,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 操作備注.
+        ///   Looks up a localized string similar to 操作備註.
         /// </summary>
         public static string txtOperatRemark {
             get {
@@ -70260,7 +70260,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 綜合借貸-個人.
+        ///   Looks up a localized string similar to 綜合借貸-個人借貸.
         /// </summary>
         public static string typeMarkerDtlV2_CH_Core {
             get {
@@ -70287,7 +70287,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 綜合借貸-海外.
+        ///   Looks up a localized string similar to 綜合借貸-海外借貸.
         /// </summary>
         public static string typeMarkerDtlV2_F_Core {
             get {
@@ -70296,7 +70296,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 綜合借貸-營運.
+        ///   Looks up a localized string similar to 綜合借貸-營運借貸.
         /// </summary>
         public static string typeMarkerDtlV2_Y_Core {
             get {

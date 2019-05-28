@@ -668,7 +668,7 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wSettleCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.txtSettleCurrCode}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wUsrId}" Header="{x:Static lang:Lang.global_txtUpdBy}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}}" Header="{x:Static lang:Lang.txtLastModifiedDateTime}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat=\{0:yyyy-MM-dd HH:mm:ss\}, Converter={converter:DateTimeConverter ToLocal=True}}" Header="{x:Static lang:Lang.txtLastModifiedDateTime}" />
                                     </GridView>
                                 </sc:ListViewEx.View>
                             </sc:ListViewEx>

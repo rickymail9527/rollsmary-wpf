@@ -14222,16 +14222,16 @@
     <value>借貸</value>
   </data>
   <data name="typeMarkerDtlV2_CH_Core" xml:space="preserve">
-    <value>綜合借貸-個人</value>
+    <value>綜合借貸-個人借貸</value>
   </data>
   <data name="typeMarkerDtlV2_Core" xml:space="preserve">
     <value>綜合借貸</value>
   </data>
   <data name="typeMarkerDtlV2_F_Core" xml:space="preserve">
-    <value>綜合借貸-海外</value>
+    <value>綜合借貸-海外借貸</value>
   </data>
   <data name="typeMarkerDtlV2_Y_Core" xml:space="preserve">
-    <value>綜合借貸-營運</value>
+    <value>綜合借貸-營運借貸</value>
   </data>
   <data name="typeMARKERDTL_Core" xml:space="preserve">
     <value>貸款記錄</value>
@@ -30165,10 +30165,10 @@
     <value>全單狀態</value>
   </data>
   <data name="txtOperatRemark" xml:space="preserve">
-    <value>操作備注</value>
+    <value>操作備註</value>
   </data>
   <data name="txtCageRemark" xml:space="preserve">
-    <value>帳房備注</value>
+    <value>帳房備註</value>
   </data>
   <data name="txtTransferAgentCodeIn" xml:space="preserve">
     <value>轉帳戶口號碼</value>
