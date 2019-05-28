@@ -114,9 +114,20 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         public List<HistoricalMarkerSumbyAgentnYearModel> wLst { get; set; } //全部
     }
 
+    public class GetMDTeamListRp : SUNKPIApiResponseBase {
+        [JsonProperty(PropertyName = "wType")]
+        public string wType { get; set; }
+
+        [JsonProperty(PropertyName = "wManager")]
+        public List<GetMDTeamManagerListDataModel> wManager { get; set; }
+
+    }
     #endregion
 
     #region Data Models
+
+
+
 
     public class SUNKPIApiResponseBase {
         [JsonProperty(PropertyName = "wMsgNo")]
@@ -688,6 +699,53 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
         [JsonProperty(PropertyName = "wOutStandingComm")]
         public decimal wOutStandingComm { get; set; }
+    }
+
+
+    public class GetMDTeamManagerListDataModel {
+
+        [JsonProperty(PropertyName = "wCName_Manager")]
+        public string wCName_Manager { get; set; }
+
+        [JsonProperty(PropertyName = "wADAccount")]
+        public string wADAccount { get; set; }
+
+        [JsonProperty(PropertyName = "wUsrRId")]
+        public string wUsrRId { get; set; }
+
+        [JsonProperty(PropertyName = "wTeamList")]
+
+        public List<GetMDTeamListDataModel> wTeamList { get; set; }
+    }
+
+
+
+    public class GetMDTeamListDataModel {
+
+        [JsonProperty(PropertyName = "wTeam")]
+        public string wTeam { get; set; }
+
+        [JsonProperty(PropertyName = "Leader")]
+        public List<GetMDTeamMemberListDataModel> wTeamLeaderList { get; set; }
+
+        [JsonProperty(PropertyName = "wTeamMemberList")]
+        public List<GetMDTeamMemberListDataModel> wTeamMemberList { get; set; }
+
+    }
+
+
+
+    public class GetMDTeamMemberListDataModel {
+
+        [JsonProperty(PropertyName = "wCName")]
+        public string wCName { get; set; }
+
+        [JsonProperty(PropertyName = "wADAccount")]
+        public string wADAccount { get; set; }
+
+        [JsonProperty(PropertyName = "wUsrRId")]
+        public string wUsrRId { get; set; }
+
     }
     #endregion
 

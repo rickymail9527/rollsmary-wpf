@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
     #endregion
 		
 		public SUN_SUNERPDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["SUNERPConnectionString"].ConnectionString, mappingSource)
+				base(global::RollsMary.WebAPI.SUN.Properties.Settings.Default.SUNERPConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
