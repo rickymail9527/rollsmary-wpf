@@ -1,0 +1,141 @@
+﻿<local:BaseCore x:Class="RollsMary.Operate.View.OperateTranSMSLstView"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+                xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
+                xmlns:helper="clr-namespace:RollsMary.Share.Helper;assembly=RollsMary.Share"  
+                xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+                xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base" 
+                xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+                xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+                xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+                mc:Ignorable="d" 
+             >
+    <DockPanel x:Name="spRoot" Margin="0,0,0,10">
+        <DockPanel.Resources>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+        <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeOPERATETRANSMSLST_Core}" Style="{StaticResource TextStyle_ModuleHeader}" />
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Stretch" >
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}"/>
+            <Border BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="5,6,0,0" HorizontalAlignment="Stretch">
+                <StackPanel Margin="10">
+                    <TextBlock Text="{x:Static lang:Lang.txtAction}" FontSize="16" Margin="0,0,0,5" />
+                    <Line HorizontalAlignment="Stretch" StrokeThickness="1" Margin="0,5,0,5" />
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                        <TextBox x:Name="tbCondition" Text="{Binding wCondition}" HorizontalAlignment="Left" TextWrapping="Wrap" VerticalAlignment="Top" IsReadOnly="True" Margin="20,0,0,10" Height="140" Width="160"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                            <Button x:Name="btnGenSMS" Content="{x:Static lang:Lang.txtBtnGenIOUWarnSMS}" Command="{Binding GenSMSCommand}" Padding="5" MinWidth="100" IsTabStop="False" Margin="0,0,0,0" />
+                            <Button x:Name="btnSendSms" Content="{x:Static lang:Lang.txtBtnSendSms}" Command="{Binding SendSMSCommand}" MinWidth="80" Margin="30,0,0,0" />
+                            <StackPanel Orientation="Horizontal" Visibility="Visible">
+                                <TextBlock Text="{x:Static lang:Lang.txtTestNumber}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                                <TextBox x:Name="tbTestTel" Width="120" Text="{Binding wTestTel}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+        <Grid Margin="0,5,0,5" DockPanel.Dock="Top">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel x:Name="spAction2" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left">
+                <TextBlock x:Name="tbPeriodSelect" Text="{Binding wPeriodSelect}" VerticalAlignment="Center" Margin="20,0,0,0" Foreground="Red" FontSize="18"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" >
+                <TextBlock Text="{x:Static lang:Lang.global_txtNumberOfRecord}"/>
+                <TextBlock x:Name="tbNoOfRecord" Text="{Binding UcPagerVM.RecordCount}" VerticalAlignment="Center" Margin="15,0,30,0" />
+            </StackPanel>
+        </Grid>
+        <uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right" />
+        <AdornerDecorator>
+            <b:ListViewEx x:Name="lvOperateSMSLst" ItemsSource="{Binding OperateSMSLst,Mode=TwoWay}"
+                               SelectionMode="Single"
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto" 
+                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                              VerticalAlignment="Stretch">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn>
+                            <GridViewColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <CheckBox x:Name="cbCheckAll" Content="" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="Click">
+                                                <i:InvokeCommandAction Command="{Binding DataContext.ChkAllCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding ElementName=cbCheckAll}"/>
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                    </CheckBox>
+                                </DataTemplate>
+                            </GridViewColumn.HeaderTemplate>
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox x:Name="cbCheck" VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding wIsSelect, Mode=TwoWay}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="Click">
+                                                <i:InvokeCommandAction Command="{Binding DataContext.ChkCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding ElementName=cbCheck}"/>
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                    </CheckBox>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.mAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wAgentCName}"
+                                                DisplayMemberBinding="{Binding wAgentCName,Mode=TwoWay}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtExtraNumber}"
+                                                DisplayMemberBinding="{Binding wTelSMS,Mode=TwoWay}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtSMSContent}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="3">
+                                        <TextBox Text="{Binding wMessage, Mode=TwoWay}" MinWidth="600" IsReadOnly="False" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtNeedNotSend}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <CheckBox x:Name="chkNeedNotSend" VerticalAlignment="Center" HorizontalAlignment="Center" >
+                                            <CheckBox.IsChecked>
+                                                <Binding Mode="TwoWay" Path="wNeedNotSend" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource CheckBoxValConverter}" />
+                                            </CheckBox.IsChecked>
+                                        </CheckBox>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtAlreadySend}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <CheckBox x:Name="chkAlreadySend" IsEnabled="False">
+                                            <CheckBox.IsChecked>
+                                                <Binding Mode="TwoWay" Path="wSend" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource CheckBoxValConverter}" />
+                                            </CheckBox.IsChecked>
+                                        </CheckBox>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.wSMSDateTime}"
+                                                DisplayMemberBinding="{Binding wSendDateTime,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}"
+                                                DisplayMemberBinding="{Binding wUserName}"/>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

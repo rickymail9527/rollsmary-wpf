@@ -1,0 +1,102 @@
+﻿(1)R#57724,OP#26235,E城出碼確認Client call 改為 wcf call
+1.[SUNERP].[spa].[SetProcessTeleBetApprovalFundInComplete_Begin]
+2.[SUNERP].[spa].[SetProcessTeleBetApprovalFundInComplete_End]
+3.[SUNERP].[spq].[GetTelebetApprovalFundInCompleteByRowID]
+4.[SUNERP].[spa].[SetProcessEasyBetApprovalFundInComplete_Begin]
+5.[SUNERP].[spa].[SetProcessEasyBetApprovalFundInComplete_End]
+6.[SUNERP].[spa].[SetProcessTelebetWalletTranComplete] 
+7.update mFlowSet
+
+UPDATE RollsMary.dbo.mFlowSet
+SET wParamInField = 'wTelebetWalletRowID=wTelebetWalletRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,bAgentCodeIn=bAgentCodeIn,wSessionID=wSessionID,wSessionIDStr=wSessionIDStr,wFinancialServiceType=wFinancialServiceType,wPropsChipAgentCodeIn=wPropsChipAgentCodeIn,wRemark=wRemark,wExtendSysRemark=wExtendSysRemark,wTelebetTranDtlRowID=wTelebetTranDtlRowID,wAdmissionID=wAdmissionID,wTelebetWalletUUID=wTelebetWalletUUID',
+	wQueryForNew = 'DECLARE @sAgentCodeIn VARCHAR(14)
+DECLARE @sAdmissionID bigint
+DECLARE @sAgentCodeIn_B VARCHAR(14)
+SELECT @sAdmissionID = ttd.AdmissionID FROM SUNERP.dbo.TelebetTranDtl ttd where ttd.RowID = @pTelebetTranDtlRowID 
+SELECT @sAgentCodeIn = mst.wValue FROM dbo.mSysTable mst
+WHERE mst.wItemCode = ''EASYBET_STORE_CARD''
+SELECT @sAgentCodeIn_B = mst.wValue FROM dbo.mSysTable mst
+WHERE mst.wItemCode = ''EASYBET_B_STORE_CARD''
+SELECT TOP 1 wFunctionCd = ''FINANCIAL_CENTRE'',
+       bAgentCodeIn = (CASE WHEN (taw.UUIDMarker = '''') THEN taw.AgentCodeIn ELSE (CASE WHEN taw.Ratio > 0 THEN @sAgentCodeIn_B ELSE @sAgentCodeIn END) END),
+        (CASE WHEN taw.Ratio > 0 THEN @sAgentCodeIn_B ELSE @sAgentCodeIn END)  AS wPropsChipAgentCodeIn,
+       (taw.Amount * (1-taw.Ratio/100)) AS wAmount,
+       taw.CurrCode AS wCurrCode,
+       taw.CompNo AS wCompNo,
+       taw.RowID AS wTelebetWalletRowID,
+       (CASE WHEN (taw.UUIDMarker = '''') THEN ''TRANSFER'' ELSE ''DEPOSIT'' END) AS wFinancialServiceType,
+       m.wAgentCode_Display + N'' 聯盟E城好易投存入'' AS wRemark,
+       CONCAT(N''[錢包:'',m.wAgentCode_Old,''-'',FORMAT(taw.Ratio,''#,##0.##''),''%]'') AS wExtendSysRemark,
+	   wTelebetTranDtlRowID = @pTelebetTranDtlRowID,
+	   wAdmissionID = @sAdmissionID,
+	   taw.UUID AS wTelebetWalletUUID 
+FROM SUNERP.dbo.TelebetWalletTran taw
+LEFT JOIN dbo.mAgent m ON m.wAgentCodeIn = taw.AgentCodeIn
+WHERE taw.RowID = @pTelebetWalletRowID'
+WHERE wFlowCd = 'SCMv3_EasyBet' AND wSeq = 3 AND wFunctionCd = 'FINANCIAL_CENTRE'
+
+UPDATE RollsMary.dbo.mFlowSet
+SET wParamInField = 'wTelebetWalletRowID=wTelebetWalletRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,bAgentCodeIn=bAgentCodeIn,wSessionID=wSessionID,wSessionIDStr=wSessionIDStr,wFinancialServiceType=wFinancialServiceType,wPropsChipAgentCodeIn=wPropsChipAgentCodeIn,wRemark=wRemark,wExtendSysRemark=wExtendSysRemark,bType=bType,wTelebetTranDtlRowID=wTelebetTranDtlRowID,wTelebetWalletUUID=wTelebetWalletUUID',
+	wQueryForNew = N'DECLARE @sAgentCodeIn VARCHAR(14)
+DECLARE @sAgentCodeIn_B VARCHAR(14)
+SELECT @sAgentCodeIn = mst.wValue FROM dbo.mSysTable mst
+WHERE mst.wItemCode = ''EASYBET_STORE_CARD''
+SELECT @sAgentCodeIn_B = mst.wValue FROM dbo.mSysTable mst
+WHERE mst.wItemCode = ''EASYBET_B_STORE_CARD''
+SELECT TOP 1 wFunctionCd = ''FINANCIAL_CENTRE'',
+       bAgentCodeIn = (CASE WHEN (taw.UUIDMarker = '''') THEN taw.AgentCodeIn ELSE (CASE WHEN taw.Ratio > 0 THEN @sAgentCodeIn_B ELSE @sAgentCodeIn END) END),
+        (CASE WHEN taw.Ratio > 0 THEN @sAgentCodeIn_B ELSE @sAgentCodeIn END)  AS wPropsChipAgentCodeIn,
+       (taw.Amount * (1-taw.Ratio/100)) AS wAmount,
+       taw.CurrCode AS wCurrCode,
+       taw.CompNo AS wCompNo,
+       taw.RowID AS wTelebetWalletRowID,
+       (CASE WHEN (taw.UUIDMarker = '''') THEN ''TRANSFER'' ELSE ''DEPOSIT'' END) AS wFinancialServiceType,
+       m.wAgentCode_Display + N'' 聯盟E城好易投存入'' AS wRemark,
+       CONCAT(N''[錢包:'',m.wAgentCode_Old,''-'',FORMAT(taw.Ratio,''#,##0.##''),''%]'') AS wExtendSysRemark,
+	   bType = @pType,
+	   wTelebetTranDtlRowID = @pTelebetTranDtlRowID,
+	   taw.UUID AS wTelebetWalletUUID
+FROM SUNERP.dbo.TelebetWalletTran taw
+LEFT JOIN dbo.mAgent m ON m.wAgentCodeIn = taw.AgentCodeIn
+WHERE taw.RowID = @pTelebetWalletRowID'
+WHERE wFlowCd = 'EasyBetWallet_V3' AND wSeq = 3 AND wFunctionCd = 'FINANCIAL_CENTRE'
+
+
+(2)R#58191,OP#26235,E城出碼確認開完B數單之後又回去改佔成需要再Update TelebetTran的Ratio
+1.[SUNERP].[spq].[GetTelebetTranPlayTypeInfoByTelebetTranDtlRID]
+
+(3)OP#28922,[SCM] MARY入左營運單，gunner IPAD上要見到       注意：需要deploy Queue
+1.[RollsMary].[spa].[WriteApiLog]
+2.[SUNERP].[spq].[GetFundInBPlayInfo]
+3.[SUNERP].[spa].[SetApi_FundInBPlayInfo]
+4.[SUNERP].[spa].[SetProcessTeleBetApprovalFundInComplete_End]
+5.[SUNERP].[spa].[SetProcessEasyBetApprovalFundInComplete_End]
+6.[SUNERP].[spa].[RetryTeleBetApprovalFundInComplete]
+7.[SUNERP].[spa].[SetProcessTelebetTranPlayTypeInfo]
+
+
+(4)SCM V3 (OP#28265, [SCM] 電投出碼可以1次出碼, 兩種本金類型)
+1.Sync mFlowSet的Data:  SELECT *  FROM RollsMary.dbo.mFlowSet s WHERE s.wFlowCd = 'SCMv3_APlay'
+2.SUNERP.dbo.TelebetTranDtlExt
+3.SUNERP.pq.GetTelebetTranFundInRequestByRowID
+4.SUNERP.spa.SetProcessTelebetCustWinLossTran
+5.SUNERP.spa.SetTelebetTranDtlExt
+
+
+(5)OP#26233 好E投錢包中加入顯示錢包餘點和未回M大數           注意：界面hidden了column,但sp还是要上的
+﻿1.[SUNERP].[spq].[GetTelebetWalletBalByAgentCodeIn]
+2.[SUNERP].[spq].[GetTelebetWalletTranList]
+
+(6)轉碼卡離場時間問題
+1.[RollsMary].[telb].[SCMv3_ActionSetTelebetRolling]     補返離場時間，這個要等Mark兄處理
+2.update data
+
+UPDATE ert
+SET ert.wOutDateTime = tt.CheckOutDT
+FROM SUNERP.dbo.TelebetTran tt
+INNER JOIN Rollsmary.dbo.eRollTran ert ON ert.wTelbSessionID = tt.AdmissionID
+WHERE tt.SysStatus = 'C' AND tt.CheckOutDT IS NOT NULL AND ert.wOutDateTime IS NULL
+
+
+(7)用於E城截更流程按CompNo分mQueProcsGroup, 一個公司一個ProcsType,因爲現時運行速度慢
+1.[RollsMary][spa].[SetQueProcs]

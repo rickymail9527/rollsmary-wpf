@@ -1,0 +1,772 @@
+﻿<UserControl
+    x:Class="CRM.Booking.View.DeptRequestRoom.WeekCalendarView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    x:Name="WeekCalendar"
+    PopupProxy.IsOpened="False">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/RollsMary.Share;component/CRM/Controls/Filter.xaml" />
+                <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ShareSkin.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+
+            <BindingProxy x:Key="CalendarTypeProxy" Value="{Binding RelativeSource={RelativeSource AncestorType=local:WeekCalendarView}, Path=WeekCalendarType, Mode=OneWay}" />
+            <BindingProxy x:Key="ExpandProxy" Value="{Binding RelativeSource={RelativeSource AncestorType=local:WeekCalendarView}, Path=IsWeekCalendarVisible, Mode=TwoWay}" />
+            <BindingProxy x:Key="PopupProxy" Value="{Binding ElementName=WeekCalendar, Path=(PopupProxy.IsOpened), Mode=OneWayToSource}" />
+
+            <!--  表頭間隔顏色  -->
+            <Color x:Key="HeaderAlternationBg1" A="0xFF" R="0xEF" G="0xF9" B="0xFF" />
+            <Color x:Key="HeaderAlternationBg2" A="0xFF" R="0xD5" G="0xEF" B="0xFF" />
+            <!--  列表間隔顏色  -->
+            <Color x:Key="ItemAlternationBg1" A="0xFF" R="0xF3" G="0xF3" B="0xF3" />
+            <Color x:Key="ItemAlternationBg2" A="0xFF" R="0xFF" G="0xFF" B="0xFF" />
+
+            <LinearGradientBrush x:Key="HeaderBackground" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="{StaticResource HeaderAlternationBg1}" Offset="0" />
+                <GradientStop Color="{StaticResource HeaderAlternationBg1}" Offset="0.125" />
+                <GradientStop Color="{StaticResource HeaderAlternationBg2}" Offset="0.125" />
+                <GradientStop Color="{StaticResource HeaderAlternationBg2}" Offset="0.250" />
+                <GradientStop Color="{StaticResource HeaderAlternationBg1}" Offset="0.250" />
+                <GradientStop Color="{StaticResource HeaderAlternationBg1}" Offset="0.375" />
+                <GradientStop Color="{StaticResource HeaderAlternationBg2}" Offset="0.375" />
+                <GradientStop Color="{StaticResource HeaderAlternationBg2}" Offset="0.500" />
+                <GradientStop Color="{StaticResource HeaderAlternationBg1}" Offset="0.500" />
+                <GradientStop Color="{StaticResource HeaderAlternationBg1}" Offset="0.625" />
+                <GradientStop Color="{StaticResource HeaderAlternationBg2}" Offset="0.625" />
+                <GradientStop Color="{StaticResource HeaderAlternationBg2}" Offset="0.750" />
+                <GradientStop Color="{StaticResource HeaderAlternationBg1}" Offset="0.750" />
+                <GradientStop Color="{StaticResource HeaderAlternationBg1}" Offset="0.875" />
+                <GradientStop Color="{StaticResource HeaderAlternationBg2}" Offset="0.875" />
+                <GradientStop Color="{StaticResource HeaderAlternationBg2}" Offset="1.000" />
+            </LinearGradientBrush>
+
+            <LinearGradientBrush x:Key="BodyBackground" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="{StaticResource HeaderAlternationBg1}" Offset="0" />
+                <GradientStop Color="{StaticResource HeaderAlternationBg1}" Offset="0.125" />
+                <GradientStop Color="{StaticResource ItemAlternationBg1}" Offset="0.125" />
+                <GradientStop Color="{StaticResource ItemAlternationBg1}" Offset="0.250" />
+                <GradientStop Color="{StaticResource ItemAlternationBg2}" Offset="0.250" />
+                <GradientStop Color="{StaticResource ItemAlternationBg2}" Offset="0.375" />
+                <GradientStop Color="{StaticResource ItemAlternationBg1}" Offset="0.375" />
+                <GradientStop Color="{StaticResource ItemAlternationBg1}" Offset="0.500" />
+                <GradientStop Color="{StaticResource ItemAlternationBg2}" Offset="0.500" />
+                <GradientStop Color="{StaticResource ItemAlternationBg2}" Offset="0.625" />
+                <GradientStop Color="{StaticResource ItemAlternationBg1}" Offset="0.625" />
+                <GradientStop Color="{StaticResource ItemAlternationBg1}" Offset="0.750" />
+                <GradientStop Color="{StaticResource ItemAlternationBg2}" Offset="0.750" />
+                <GradientStop Color="{StaticResource ItemAlternationBg2}" Offset="0.875" />
+                <GradientStop Color="{StaticResource ItemAlternationBg1}" Offset="0.875" />
+                <GradientStop Color="{StaticResource ItemAlternationBg1}" Offset="1.000" />
+            </LinearGradientBrush>
+
+            <SolidColorBrush x:Key="ItemBorderBrush" Color="#FFD5D5D6" />
+            <!--  選中列背景、邊框顏色  -->
+            <SolidColorBrush x:Key="SelectedBackground" Color="#FFBEE2F8" />
+            <SolidColorBrush x:Key="SelectedBorderBrush" Color="#FF347BCC" />
+
+            <!--  表頭、腳樣式  -->
+            <Style x:Key="HeaderFooterListBoxStyle" TargetType="{x:Type ListBox}">
+                <Setter Property="AlternationCount" Value="8" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0,0,0,1" />
+                <Setter Property="BorderBrush" Value="{StaticResource ItemBorderBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource Faded_Black_FF3A3F4B}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ListBox}">
+                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                <ItemsPresenter />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="ItemsPanel">
+                    <Setter.Value>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="8" Rows="1" VirtualizingPanel.IsVirtualizing="True" />
+                        </ItemsPanelTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!--  房數列表表頭  -->
+            <Style x:Key="RoomHeaderStyle" TargetType="{x:Type ListBoxItem}">
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                            <Grid Background="{TemplateBinding Background}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.ColumnSpan="5" VerticalAlignment="Bottom" TextAlignment="Center">
+                                    <Run Text="{Binding Date, Mode=OneWay, StringFormat={}{0:yyyy-MM-dd}}" />
+                                    <Run>
+                                        <Run.Style>
+                                            <Style TargetType="{x:Type Run}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Date.DayOfWeek}" Value="0">
+                                                        <Setter Property="Text" Value="{x:Static lang:Lang.wSunday}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Date.DayOfWeek}" Value="1">
+                                                        <Setter Property="Text" Value="{x:Static lang:Lang.wMonday}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Date.DayOfWeek}" Value="2">
+                                                        <Setter Property="Text" Value="{x:Static lang:Lang.wTuesday}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Date.DayOfWeek}" Value="3">
+                                                        <Setter Property="Text" Value="{x:Static lang:Lang.wWednesday}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Date.DayOfWeek}" Value="4">
+                                                        <Setter Property="Text" Value="{x:Static lang:Lang.wThursday}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Date.DayOfWeek}" Value="5">
+                                                        <Setter Property="Text" Value="{x:Static lang:Lang.wFriday}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Date.DayOfWeek}" Value="6">
+                                                        <Setter Property="Text" Value="{x:Static lang:Lang.wSaturday}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Run.Style>
+                                    </Run>
+                                </TextBlock>
+                                <TextBlock Grid.Row="1" Grid.Column="0" TextAlignment="Center" Text="{x:Static lang:Lang.wTotalAllotmentQty}" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" TextAlignment="Center" Text="{x:Static lang:Lang.wBookedQty}" />
+                                <TextBlock Grid.Row="1" Grid.Column="2" TextAlignment="Center" Text="{x:Static lang:Lang.wBalanceQty}" />
+                                <TextBlock Grid.Row="1" Grid.Column="3" TextAlignment="Center" Text="{x:Static lang:Lang.wPendingQty}" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Background" Value="{StaticResource SelectedBackground}" />
+                    </Trigger>
+                    <Trigger Property="ListBox.AlternationIndex" Value="0">
+                        <Setter Property="IsEnabled" Value="False" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                    <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{x:Static lang:Lang.txtRoomTypeTitle}" />
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!--  總額列表表頭  -->
+            <Style x:Key="HotelHeaderStyle" TargetType="{x:Type ListBoxItem}">
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                            <Grid Background="{TemplateBinding Background}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.ColumnSpan="5" VerticalAlignment="Bottom" TextAlignment="Center">
+                                    <Run Text="{Binding Date, Mode=OneWay, StringFormat={}{0:yyyy-MM-dd}}" />
+                                    <Run>
+                                        <Run.Style>
+                                            <Style TargetType="{x:Type Run}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Date.DayOfWeek}" Value="0">
+                                                        <Setter Property="Text" Value="{x:Static lang:Lang.wSunday}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Date.DayOfWeek}" Value="1">
+                                                        <Setter Property="Text" Value="{x:Static lang:Lang.wMonday}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Date.DayOfWeek}" Value="2">
+                                                        <Setter Property="Text" Value="{x:Static lang:Lang.wTuesday}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Date.DayOfWeek}" Value="3">
+                                                        <Setter Property="Text" Value="{x:Static lang:Lang.wWednesday}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Date.DayOfWeek}" Value="4">
+                                                        <Setter Property="Text" Value="{x:Static lang:Lang.wThursday}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Date.DayOfWeek}" Value="5">
+                                                        <Setter Property="Text" Value="{x:Static lang:Lang.wFriday}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Date.DayOfWeek}" Value="6">
+                                                        <Setter Property="Text" Value="{x:Static lang:Lang.wSaturday}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Run.Style>
+                                    </Run>
+                                </TextBlock>
+                                <TextBlock Grid.Row="1" Grid.Column="0" TextAlignment="Center" Text="{x:Static lang:Lang.wTotalAllotmentQty}" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" TextAlignment="Center" Text="{x:Static lang:Lang.wBookedQty}" />
+                                <TextBlock Grid.Row="1" Grid.Column="2" TextAlignment="Center" Text="{x:Static lang:Lang.wBalanceQty}" />
+                                <TextBlock Grid.Row="1" Grid.Column="3" TextAlignment="Center" Text="{x:Static lang:Lang.wPendingQty}" />
+                                <TextBlock Grid.Row="1" Grid.Column="4" TextAlignment="Center" Text="{x:Static lang:Lang.txtUnCompletedRequestQty}" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Background" Value="{StaticResource SelectedBackground}" />
+                    </Trigger>
+                    <Trigger Property="ListBox.AlternationIndex" Value="0">
+                        <Setter Property="IsEnabled" Value="False" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                    <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{x:Static lang:Lang.txtHotelNameTitle}" />
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!--  星期列表樣式  -->
+            <Style x:Key="WeekDayListBoxStyle" TargetType="{x:Type ListBox}" BasedOn="{StaticResource HeaderFooterListBoxStyle}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ListBox}">
+                            <ScrollViewer x:Name="PART_ItemHost" CanContentScroll="{TemplateBinding ScrollViewer.CanContentScroll}" HorizontalScrollBarVisibility="Disabled">
+                                <ScrollViewer.Style>
+                                    <Style TargetType="{x:Type ScrollViewer}">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type ScrollViewer}">
+                                                    <Grid Background="{TemplateBinding Background}">
+                                                        <ScrollContentPresenter
+                                                            x:Name="PART_ScrollContentPresenter"
+                                                            CanHorizontallyScroll="False"
+                                                            CanVerticallyScroll="False"
+                                                            CanContentScroll="{TemplateBinding CanContentScroll}"
+                                                            Content="{TemplateBinding Content}"
+                                                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                            KeyboardNavigation.DirectionalNavigation="Local"
+                                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                                        <ScrollBar
+                                                            x:Name="PART_VerticalScrollBar"
+                                                            HorizontalAlignment="Right"
+                                                            Cursor="Arrow"
+                                                            Orientation="Vertical"
+                                                            Minimum="0"
+                                                            Maximum="{TemplateBinding ScrollableHeight}"
+                                                            ViewportSize="{TemplateBinding ViewportHeight}"
+                                                            Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"
+                                                            Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                    </Grid>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </ScrollViewer.Style>
+                                <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </ScrollViewer>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!--  房額列表樣式  -->
+            <Style x:Key="BodyItemListBoxStyle" TargetType="{x:Type ListBox}">
+                <Setter Property="Foreground" Value="{StaticResource Faded_Black_FF3A3F4B}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ListBox}">
+                            <DockPanel Background="{TemplateBinding Background}">
+                                <ItemsPresenter />
+                            </DockPanel>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!--  房數數據模板  -->
+            <ControlTemplate x:Key="RoomTemplate" TargetType="{x:Type ContentControl}">
+                <Grid Background="{TemplateBinding Background}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="1" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Column="0" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding AllotmentQty, Mode=OneWay}" />
+                    <TextBlock Grid.Column="1" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding BookedQty, Mode=OneWay}" />
+                    <TextBlock Grid.Column="2" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding BalanceQty, Mode=OneWay}">
+                        <TextBlock.Style>
+                            <Style TargetType="{x:Type TextBlock}">
+                                <Style.Triggers>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding AllotmentQty, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}" Value="True" />
+                                            <Condition Binding="{Binding BalanceQty, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Foreground" Value="#FF5BAA00" />
+                                    </MultiDataTrigger>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding AllotmentQty, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}" Value="True" />
+                                            <Condition Binding="{Binding BalanceQty, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}" Value="False" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Foreground" Value="#FFCE1D36" />
+                                    </MultiDataTrigger>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding BalanceQty, Converter={Comparison Operator=LessThan}, ConverterParameter='0'}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Foreground" Value="#FFCE1D36" />
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Grid.Column="3" VerticalAlignment="Center" Text="{Binding PendingQty, Mode=OneWay}" />
+                    <Rectangle Grid.Row="1" Grid.ColumnSpan="5" Fill="{TemplateBinding BorderBrush}" />
+                </Grid>
+            </ControlTemplate>
+
+            <!--  總額數據模板  -->
+            <ControlTemplate x:Key="HotelTemplate" TargetType="{x:Type ContentControl}">
+                <Grid Background="{TemplateBinding Background}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="1" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Column="0" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding AllotmentQty, Mode=OneWay}" />
+                    <TextBlock Grid.Column="1" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding BookedQty, Mode=OneWay}" />
+                    <TextBlock Grid.Column="2" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding BalanceQty, Mode=OneWay}">
+                        <TextBlock.Style>
+                            <Style TargetType="{x:Type TextBlock}">
+                                <Style.Triggers>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding AllotmentQty, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}" Value="True" />
+                                            <Condition Binding="{Binding BalanceQty, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Foreground" Value="#FF5BAA00" />
+                                    </MultiDataTrigger>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding AllotmentQty, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}" Value="True" />
+                                            <Condition Binding="{Binding BalanceQty, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}" Value="False" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Foreground" Value="#FFCE1D36" />
+                                    </MultiDataTrigger>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding BalanceQty, Converter={Comparison Operator=LessThan}, ConverterParameter='0'}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Foreground" Value="#FFCE1D36" />
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Grid.Column="3" VerticalAlignment="Center" Text="{Binding PendingQty, Mode=OneWay}" />
+                    <TextBlock Grid.Column="4" VerticalAlignment="Center" Text="{Binding UnCompletedQty, Mode=OneWay}" />
+                    <Rectangle Grid.Row="1" Grid.ColumnSpan="5" Fill="{TemplateBinding BorderBrush}" />
+                </Grid>
+            </ControlTemplate>
+
+            <!--  房數樣式  -->
+            <Style x:Key="RoomItemStyle" TargetType="{x:Type ListBoxItem}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                            <ListBox x:Name="ScheduleItems" Background="{TemplateBinding Background}" Style="{StaticResource BodyItemListBoxStyle}" ItemsSource="{Binding ScheduleItems, Mode=OneWay}">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="{x:Type ListBoxItem}">
+                                        <Setter Property="IsHitTestVisible" Value="False" />
+                                        <Setter Property="Height" Value="40" />
+                                        <Setter Property="BorderThickness" Value="0,0,0,1" />
+                                        <Setter Property="BorderBrush" Value="{StaticResource ItemBorderBrush}" />
+                                        <Setter Property="Template" Value="{StaticResource RoomTemplate}" />
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                            </ListBox>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="ListBox.AlternationIndex" Value="0">
+                                    <Setter Property="IsEnabled" Value="False" />
+                                    <Setter Property="ItemContainerStyle" TargetName="ScheduleItems">
+                                        <Setter.Value>
+                                            <Style TargetType="{x:Type ListBoxItem}">
+                                                <Setter Property="IsHitTestVisible" Value="False" />
+                                                <Setter Property="Height" Value="40" />
+                                                <Setter Property="BorderThickness" Value="0,0,0,1" />
+                                                <Setter Property="BorderBrush" Value="{StaticResource ItemBorderBrush}" />
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                            <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                                                <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Name}" />
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Background" Value="{StaticResource SelectedBackground}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!--  總額樣式  -->
+            <Style x:Key="HotelItemStyle" TargetType="{x:Type ListBoxItem}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                            <ListBox x:Name="ScheduleItems" Background="{TemplateBinding Background}" Style="{StaticResource BodyItemListBoxStyle}" ItemsSource="{Binding ScheduleItems, Mode=OneWay}">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="{x:Type ListBoxItem}">
+                                        <Setter Property="IsHitTestVisible" Value="False" />
+                                        <Setter Property="Height" Value="40" />
+                                        <Setter Property="BorderThickness" Value="0,0,0,1" />
+                                        <Setter Property="BorderBrush" Value="{StaticResource ItemBorderBrush}" />
+                                        <Setter Property="Template" Value="{StaticResource HotelTemplate}" />
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                            </ListBox>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="ListBox.AlternationIndex" Value="0">
+                                    <Setter Property="IsEnabled" Value="False" />
+                                    <Setter Property="ItemContainerStyle" TargetName="ScheduleItems">
+                                        <Setter.Value>
+                                            <Style TargetType="{x:Type ListBoxItem}">
+                                                <Setter Property="IsHitTestVisible" Value="False" />
+                                                <Setter Property="Height" Value="40" />
+                                                <Setter Property="BorderThickness" Value="0,0,0,1" />
+                                                <Setter Property="BorderBrush" Value="{StaticResource ItemBorderBrush}" />
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                            <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                                                <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Name}" />
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Background" Value="{StaticResource SelectedBackground}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!--  房數列表匯總  -->
+            <Style x:Key="RoomSummaryStyle" TargetType="{x:Type ListBoxItem}">
+                <Setter Property="Height" Value="40" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                            <ContentControl DataContext="{Binding Summary}" Background="{TemplateBinding Background}" Template="{StaticResource RoomTemplate}" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Background" Value="{StaticResource SelectedBackground}" />
+                    </Trigger>
+                    <Trigger Property="ListBox.AlternationIndex" Value="0">
+                        <Setter Property="IsEnabled" Value="False" />
+                        <Setter Property="FontSize" Value="16" />
+                        <Setter Property="FontWeight" Value="Bold" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="{x:Static lang:Lang.txtTotalQuantity}" />
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!--  房額列表匯總  -->
+            <Style x:Key="HotelSummaryStyle" TargetType="{x:Type ListBoxItem}">
+                <Setter Property="Height" Value="40" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                            <ContentControl DataContext="{Binding Summary}" Background="{TemplateBinding Background}" Template="{StaticResource HotelTemplate}" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Background" Value="{StaticResource SelectedBackground}" />
+                    </Trigger>
+                    <Trigger Property="ListBox.AlternationIndex" Value="0">
+                        <Setter Property="IsEnabled" Value="False" />
+                        <Setter Property="FontSize" Value="16" />
+                        <Setter Property="FontWeight" Value="Bold" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="{x:Static lang:Lang.txtTotalQuantity}" />
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!--  選中列邊框  -->
+            <Style x:Key="SelectedItemBorderStyle" TargetType="{x:Type ListBox}">
+                <Setter Property="AlternationCount" Value="8" />
+                <Setter Property="IsHitTestVisible" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ListBox}">
+                            <ItemsPresenter />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="ItemsPanel">
+                    <Setter.Value>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="8" Rows="1" />
+                        </ItemsPanelTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="ItemContainerStyle">
+                    <Setter.Value>
+                        <Style TargetType="{x:Type ListBoxItem}">
+                            <Setter Property="BorderBrush" Value="{StaticResource SelectedBorderBrush}" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                        <Rectangle Stroke="{TemplateBinding BorderBrush}" StrokeThickness="1" StrokeDashArray="4,4" />
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="False">
+                                    <Setter Property="Visibility" Value="Hidden" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top" LastChildFill="False" Background="{StaticResource Faded_LightBlue_FFB6C7DA}">
+            <ToggleButton Width="50" Height="50" IsChecked="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=TwoWay}" Style="{StaticResource DropDownToggleButtonStyle}">
+                <Path Style="{StaticResource DropdownPathStyle}" />
+            </ToggleButton>
+            <Button
+                DockPanel.Dock="Right"
+                Cursor="Hand"
+                Width="90"
+                Height="26"
+                Margin="0,0,20,0"
+                Style="{StaticResource StandardButtonStyle}"
+                Background="{StaticResource Faded_Green_FF17B498}">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="Click">
+                        <i:CallMethodAction MethodName="FilterButton_Click" TargetObject="{Binding}" Parameter="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+                <TextBlock>
+                    <Run Text="&#xF70A;" FontSize="16" FontFamily="{IconFontFamily}" />
+                    <Run Text="" />
+                    <Run Text="{x:Static lang:Lang.txtFilterTitle}" />
+                </TextBlock>
+            </Button>
+            <TextBlock VerticalAlignment="Center" FontSize="16" FontWeight="Bold" Foreground="{StaticResource Faded_Black_FF3A3F4B}" Text="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value, Converter={ValueSelector TrueValue={x:Static lang:Lang.txtHotelTotalAllotmentQtyTitle}, FalseValue={x:Static lang:Lang.txtHotelRoomQtyTitle}}, ConverterParameter='Hotel'}" />
+        </DockPanel>
+        <AdornerDecorator>
+            <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+                <b:AdornerBehaviour.ShowAdorner>
+                    <MultiBinding Converter="{MultiBooleanOperator}">
+                        <Binding Path="IsBusy" />
+                        <Binding Path="ShowBusyCtrl" />
+                    </MultiBinding>
+                </b:AdornerBehaviour.ShowAdorner>
+                <!--  Room Filter  -->
+                <ListBox
+                    DockPanel.Dock="Top"
+                    MinHeight="48"
+                    Padding="0"
+                    BorderThickness="0,0,0,1"
+                    Style="{StaticResource FilterListStyle}"
+                    DataContext="{Binding RoomFilterVM, Mode=OneWay}">
+                    <ListBox.Visibility>
+                        <MultiBinding Converter="{MultiBooleanToVisibility Operation=And, VisibleMode=VisibleOrCollapsed}">
+                            <Binding Source="{StaticResource ExpandProxy}" Path="Value" />
+                            <Binding Source="{StaticResource CalendarTypeProxy}" Path="Value" Converter="{Comparison Operator=NotEqual}" ConverterParameter="Hotel" />
+                        </MultiBinding>
+                    </ListBox.Visibility>
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="3" Rows="1" Width="900" />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <i:Interaction.Behaviors>
+                        <SortBehavior Direction="Ascending" PropertyName="Sort" />
+                    </i:Interaction.Behaviors>
+                    <i:Interaction.Triggers>
+                        <ei:PropertyChangedTrigger Binding="{Binding IsDropDownOpen}">
+                            <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource PopupProxy}}" PropertyName="Value" Value="{Binding IsDropDownOpen}" />
+                        </ei:PropertyChangedTrigger>
+                    </i:Interaction.Triggers>
+                </ListBox>
+                <!--  Hotel Filter  -->
+                <ListBox
+                    DockPanel.Dock="Top"
+                    MinHeight="48"
+                    Padding="0"
+                    BorderThickness="0,0,0,1"
+                    Style="{StaticResource FilterListStyle}"
+                    DataContext="{Binding HotelFilterVM, Mode=OneWay}">
+                    <ListBox.Visibility>
+                        <MultiBinding Converter="{MultiBooleanToVisibility Operation=And, VisibleMode=VisibleOrCollapsed}">
+                            <Binding Source="{StaticResource ExpandProxy}" Path="Value" />
+                            <Binding Source="{StaticResource CalendarTypeProxy}" Path="Value" Converter="{Comparison Operator=Equal}" ConverterParameter="Hotel" />
+                        </MultiBinding>
+                    </ListBox.Visibility>
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="3" Rows="1" Width="900" />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <i:Interaction.Behaviors>
+                        <SortBehavior Direction="Ascending" PropertyName="Sort" />
+                    </i:Interaction.Behaviors>
+                    <i:Interaction.Triggers>
+                        <ei:PropertyChangedTrigger Binding="{Binding IsDropDownOpen}">
+                            <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource PopupProxy}}" PropertyName="Value" Value="{Binding IsDropDownOpen}" />
+                        </ei:PropertyChangedTrigger>
+                    </i:Interaction.Triggers>
+                </ListBox>
+                <Grid Visibility="{Binding Source={StaticResource ExpandProxy}, Path=Value, Converter={ValueToVisibility}, ConverterParameter='True', Mode=OneWay}" Background="{StaticResource BodyBackground}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="56" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <!--  表頭  -->
+                    <ListBox
+                        Name="RoomHeader"
+                        Background="{StaticResource HeaderBackground}"
+                        Style="{StaticResource HeaderFooterListBoxStyle}"
+                        ItemContainerStyle="{StaticResource RoomHeaderStyle}"
+                        ItemsSource="{Binding RoomWeekDateLst, Mode=OneWay}"
+                        Visibility="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value, Converter={ValueToVisibility VisibleMode=VisibleOrCollapsed, Operator=NotEqual}, ConverterParameter='Hotel'}" />
+                    <ListBox
+                        Name="HotelHeader"
+                        Background="{StaticResource HeaderBackground}"
+                        Style="{StaticResource HeaderFooterListBoxStyle}"
+                        ItemContainerStyle="{StaticResource HotelHeaderStyle}"
+                        ItemsSource="{Binding HotelWeekDateLst, Mode=OneWay}"
+                        Visibility="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value, Converter={ValueToVisibility VisibleMode=VisibleOrCollapsed, Operator=Equal}, ConverterParameter='Hotel'}" />
+                    <!--  星期  -->
+                    <ListBox
+                        Grid.Row="1"
+                        Style="{StaticResource WeekDayListBoxStyle}"
+                        ItemContainerStyle="{StaticResource RoomItemStyle}"
+                        ItemsSource="{Binding ElementName=RoomHeader, Path=ItemsSource, Mode=OneWay}"
+                        SelectedIndex="{Binding ElementName=RoomHeader, Path=SelectedIndex}"
+                        Visibility="{Binding ElementName=RoomHeader, Path=Visibility}" />
+                    <ListBox
+                        Grid.Row="1"
+                        Style="{StaticResource WeekDayListBoxStyle}"
+                        ItemContainerStyle="{StaticResource HotelItemStyle}"
+                        ItemsSource="{Binding ElementName=HotelHeader, Path=ItemsSource, Mode=OneWay}"
+                        SelectedIndex="{Binding ElementName=HotelHeader, Path=SelectedIndex}"
+                        Visibility="{Binding ElementName=HotelHeader, Path=Visibility}" />
+                    <!--  匯總  -->
+                    <ListBox
+                        Grid.Row="2"
+                        BorderThickness="0,1"
+                        Style="{StaticResource HeaderFooterListBoxStyle}"
+                        ItemContainerStyle="{StaticResource RoomSummaryStyle}"
+                        ItemsSource="{Binding ElementName=RoomHeader, Path=ItemsSource, Mode=OneWay}"
+                        SelectedIndex="{Binding ElementName=RoomHeader, Path=SelectedIndex}"
+                        Visibility="{Binding ElementName=RoomHeader, Path=Visibility}" />
+                    <ListBox
+                        Grid.Row="2"
+                        BorderThickness="0,1"
+                        Style="{StaticResource HeaderFooterListBoxStyle}"
+                        ItemContainerStyle="{StaticResource HotelSummaryStyle}"
+                        ItemsSource="{Binding ElementName=HotelHeader, Path=ItemsSource, Mode=OneWay}"
+                        SelectedIndex="{Binding ElementName=HotelHeader, Path=SelectedIndex}"
+                        Visibility="{Binding ElementName=HotelHeader, Path=Visibility}" />
+                    <!--  選中列樣式  -->
+                    <ListBox
+                        Grid.Row="0"
+                        Grid.RowSpan="3"
+                        Style="{StaticResource SelectedItemBorderStyle}"
+                        ItemsSource="{Binding ElementName=RoomHeader, Path=ItemsSource, Mode=OneWay}"
+                        SelectedIndex="{Binding ElementName=RoomHeader, Path=SelectedIndex}"
+                        Visibility="{Binding ElementName=RoomHeader, Path=Visibility}" />
+                    <ListBox
+                        Grid.Row="0"
+                        Grid.RowSpan="3"
+                        Style="{StaticResource SelectedItemBorderStyle}"
+                        ItemsSource="{Binding ElementName=HotelHeader, Path=ItemsSource, Mode=OneWay}"
+                        SelectedIndex="{Binding ElementName=HotelHeader, Path=SelectedIndex}"
+                        Visibility="{Binding ElementName=HotelHeader, Path=Visibility}" />
+                </Grid>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</UserControl>
