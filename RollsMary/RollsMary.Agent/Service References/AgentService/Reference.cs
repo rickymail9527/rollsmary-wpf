@@ -55424,6 +55424,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<System.DateTime> wCreditExpiryDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCreditFollowField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wENameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -55541,6 +55544,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<System.DateTime> wPassptExpiryField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPokerAgentCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wProvinceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -55644,6 +55650,9 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wUpdDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUplvPokerAgentCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wWebPasswordField;
@@ -56005,6 +56014,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wCreditExpiryDateField.Equals(value) != true)) {
                     this.wCreditExpiryDateField = value;
                     this.RaisePropertyChanged("wCreditExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCreditFollow {
+            get {
+                return this.wCreditFollowField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCreditFollowField, value) != true)) {
+                    this.wCreditFollowField = value;
+                    this.RaisePropertyChanged("wCreditFollow");
                 }
             }
         }
@@ -56517,6 +56539,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPokerAgentCode {
+            get {
+                return this.wPokerAgentCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPokerAgentCodeField, value) != true)) {
+                    this.wPokerAgentCodeField = value;
+                    this.RaisePropertyChanged("wPokerAgentCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wProvince {
             get {
                 return this.wProvinceField;
@@ -56967,6 +57002,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wUpdDtField.Equals(value) != true)) {
                     this.wUpdDtField = value;
                     this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUplvPokerAgentCode {
+            get {
+                return this.wUplvPokerAgentCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUplvPokerAgentCodeField, value) != true)) {
+                    this.wUplvPokerAgentCodeField = value;
+                    this.RaisePropertyChanged("wUplvPokerAgentCode");
                 }
             }
         }

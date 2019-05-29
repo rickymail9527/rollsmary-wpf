@@ -1260,12 +1260,18 @@
                                 Grid.Column="4"
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_Label}">
-                                    <!--<TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtAddress}" />-->
-                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.typeAGENT_FOLLOWHISTORY_Core}">
-                                        <TextBlock.InputBindings>
-                                            <MouseBinding Command="{Binding ShowAgentFollowHistoryCommand}" MouseAction="LeftClick" />
-                                        </TextBlock.InputBindings>
-                                    </TextBlock>
+                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.txtCreditFollow}" />
+                                </Border>
+                            </Border>
+
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="5"
+                                Style="{StaticResource BorderStyle_LeftTop}">
+                                <Border Style="{StaticResource BorderStyle_OddRow}">
+                                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCreditFollow}" />
+                                    </StackPanel>
                                 </Border>
                             </Border>
 
@@ -1579,7 +1585,7 @@
                                 Grid.Column="3"
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_OddRow}">
-                                    <StackPanel Orientation="Horizontal">
+                                    <DockPanel>
                                         <ItemsControl Grid.IsSharedSizeScope="False" ItemsSource="{Binding AgentFollowVMList}">
                                             <ItemsControl.ItemsPanel>
                                                 <ItemsPanelTemplate>
@@ -1588,7 +1594,7 @@
                                             </ItemsControl.ItemsPanel>
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
-                                                    <StackPanel HorizontalAlignment="Left">
+                                                    <StackPanel VerticalAlignment="Center"  HorizontalAlignment="Left">
 
 
                                                         <auc:UcAgentFollowView DataContext="{Binding UcAgentFollowVM}" />
@@ -1596,149 +1602,13 @@
                                                     </StackPanel>
                                                 </DataTemplate>
                                             </ItemsControl.ItemTemplate>
-
                                         </ItemsControl>
-                                        <!--<Button x:Name="btnPopupFollowGroup1" Content="{Binding AgentSummaryData.wMainResponseStaff}" Style="{StaticResource FlatButtonStyle}"
-                                                HorizontalAlignment="Left" MinWidth="50" HorizontalContentAlignment="Left"
-                                                Visibility="{Binding AgentSummaryData.wMainResponseStaff,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
-                                            <Button.Triggers>
-                                                <EventTrigger RoutedEvent="Button.Click">
-                                                    <BeginStoryboard>
-                                                        <Storyboard Storyboard.TargetName="popFollowGroup1" Storyboard.TargetProperty="IsOpen">
-                                                            <BooleanAnimationUsingKeyFrames  FillBehavior="HoldEnd">
-                                                                <DiscreteBooleanKeyFrame KeyTime="00:00:00" Value="True" />
-                                                            </BooleanAnimationUsingKeyFrames>
-                                                        </Storyboard>
-                                                    </BeginStoryboard>
-                                                </EventTrigger>
-                                            </Button.Triggers>
-                                        </Button>
-                                        <Popup x:Name="popFollowGroup1" PlacementTarget="{Binding ElementName=btnPopupFollowGroup1}" Placement="Bottom" StaysOpen="False">
-                                            <Border Padding="5" Background="LightYellow" Width="400">
-                                                <StackPanel>
-                                                    <TextBlock Text="{x:Static lang:Lang.txtMainStaff}" />
-                                                    <Border BorderThickness="0,1,0,0" BorderBrush="Black" />
-                                                    <b:ListViewEx ItemsSource="{Binding MainResponseStaffLst}"
-                                                                  b:GridViewSort.DataSort="True">
-                                                        <b:ListViewEx.ItemTemplate>
-                                                            <DataTemplate>
-                                                                <StackPanel Orientation="Horizontal" Background="LightYellow">
-                                                                    <TextBlock Text="{Binding wStaffName}" Margin="0,0,20,0" />
-                                                                    <TextBlock Text="{Binding wStaffTel}" />
-                                                                </StackPanel>
-                                                            </DataTemplate>
-                                                        </b:ListViewEx.ItemTemplate>
-                                                    </b:ListViewEx>
-                                                </StackPanel>
-                                            </Border>
-                                        </Popup>
-                                        <TextBlock Text=" | " VerticalAlignment="Center" Visibility="{Binding AgentSummaryData.wBdGroup,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
-                                        <Button x:Name="btnPopupFollowGroup2" Content="{Binding AgentSummaryData.wBdGroup}" Style="{StaticResource FlatButtonStyle}"
-                                                HorizontalAlignment="Left" MinWidth="50" HorizontalContentAlignment="Left"
-                                                Visibility="{Binding AgentSummaryData.wBdGroup,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
-                                            <Button.Triggers>
-                                                <EventTrigger RoutedEvent="Button.Click">
-                                                    <BeginStoryboard>
-                                                        <Storyboard Storyboard.TargetName="popFollowGroup2" Storyboard.TargetProperty="IsOpen">
-                                                            <BooleanAnimationUsingKeyFrames  FillBehavior="HoldEnd">
-                                                                <DiscreteBooleanKeyFrame KeyTime="00:00:00" Value="True" />
-                                                            </BooleanAnimationUsingKeyFrames>
-                                                        </Storyboard>
-                                                    </BeginStoryboard>
-                                                </EventTrigger>
-                                            </Button.Triggers>
-                                        </Button>
-                                        <Popup x:Name="popFollowGroup2" PlacementTarget="{Binding ElementName=btnPopupFollowGroup2}" Placement="Bottom" StaysOpen="False">
-                                            <Border Padding="5" Background="LightYellow" Width="400">
-                                                <StackPanel>
-                                                    <TextBlock Text="{x:Static lang:Lang.txtBdgroupStaff}" />
-                                                    <Border BorderThickness="0,1,0,0" BorderBrush="Black" />
-                                                    <b:ListViewEx ItemsSource="{Binding BdGroupLst}" ItemContainerStyle="{StaticResource BorderlessListViewItemStyle}"
-                                                                  b:GridViewSort.DataSort="True">
-                                                        <b:ListViewEx.ItemTemplate>
-                                                            <DataTemplate>
-                                                                <StackPanel Orientation="Horizontal" Background="LightYellow">
-                                                                    <TextBlock Text="{Binding wStaffName}" Margin="0,0,20,0" />
-                                                                    <TextBlock Text="{Binding wStaffTel}" />
-                                                                </StackPanel>
-                                                            </DataTemplate>
-                                                        </b:ListViewEx.ItemTemplate>
-                                                    </b:ListViewEx>
-                                                </StackPanel>
-                                            </Border>
-                                        </Popup>
-                                        <TextBlock Text=" | " VerticalAlignment="Center" Visibility="{Binding AgentSummaryData.wMarketResponseStaff,Converter={StaticResource BoolToVisibilityConverter}}" />
-                                        <Button x:Name="btnPopupFollowGroup3" Content="{Binding AgentSummaryData.wMarketResponseStaff}" Style="{StaticResource FlatButtonStyle}"
-                                                HorizontalAlignment="Left" MinWidth="50" HorizontalContentAlignment="Left"
-                                                Visibility="{Binding AgentSummaryData.wMarketResponseStaff,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
-                                            <Button.Triggers>
-                                                <EventTrigger RoutedEvent="Button.Click">
-                                                    <BeginStoryboard>
-                                                        <Storyboard Storyboard.TargetName="popFollowGroup3" Storyboard.TargetProperty="IsOpen">
-                                                            <BooleanAnimationUsingKeyFrames  FillBehavior="HoldEnd">
-                                                                <DiscreteBooleanKeyFrame KeyTime="00:00:00" Value="True" />
-                                                            </BooleanAnimationUsingKeyFrames>
-                                                        </Storyboard>
-                                                    </BeginStoryboard>
-                                                </EventTrigger>
-                                            </Button.Triggers>
-                                        </Button>
-                                        <Popup x:Name="popFollowGroup3" PlacementTarget="{Binding ElementName=btnPopupFollowGroup3}" Placement="Bottom" StaysOpen="False">
-                                            <Border Padding="5" Background="LightYellow" Width="400">
-                                                <StackPanel>
-                                                    <TextBlock Text="{x:Static lang:Lang.txtMarketStaff}" />
-                                                    <Border BorderThickness="0,1,0,0" BorderBrush="Black" />
-                                                    <b:ListViewEx ItemsSource="{Binding MarketResponseStaffLst}"
-                                                                  b:GridViewSort.DataSort="True">
-                                                        <b:ListViewEx.ItemTemplate>
-                                                            <DataTemplate>
-                                                                <StackPanel Orientation="Horizontal" Background="LightYellow">
-                                                                    <TextBlock Text="{Binding wStaffName}" Margin="0,0,20,0" />
-                                                                    <TextBlock Text="{Binding wStaffTel}" />
-                                                                </StackPanel>
-                                                            </DataTemplate>
-                                                        </b:ListViewEx.ItemTemplate>
-                                                    </b:ListViewEx>
-                                                </StackPanel>
-                                            </Border>
-                                        </Popup>
-                                        <TextBlock Text=" | " VerticalAlignment="Center" Visibility="{Binding AgentSummaryData.wOverseaResponseStaff,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
-                                        <Button x:Name="btnPopupFollowGroup4" Content="{Binding AgentSummaryData.wOverseaResponseStaff}" Style="{StaticResource FlatButtonStyle}"
-                                                HorizontalAlignment="Left" MinWidth="50" HorizontalContentAlignment="Left"
-                                                Visibility="{Binding AgentSummaryData.wOverseaResponseStaff,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
-                                            <Button.Triggers>
-                                                <EventTrigger RoutedEvent="Button.Click">
-                                                    <BeginStoryboard>
-                                                        <Storyboard Storyboard.TargetName="popFollowGroup4" Storyboard.TargetProperty="IsOpen">
-                                                            <BooleanAnimationUsingKeyFrames  FillBehavior="HoldEnd">
-                                                                <DiscreteBooleanKeyFrame KeyTime="00:00:00" Value="True" />
-                                                            </BooleanAnimationUsingKeyFrames>
-                                                        </Storyboard>
-                                                    </BeginStoryboard>
-                                                </EventTrigger>
-                                            </Button.Triggers>
-                                        </Button>
-                                        <Popup x:Name="popFollowGroup4" PlacementTarget="{Binding ElementName=btnPopupFollowGroup4}" Placement="Bottom" StaysOpen="False">
-                                            <Border Padding="5" Background="LightYellow" Width="400">
-                                                <StackPanel>
-                                                    <TextBlock Text="{x:Static lang:Lang.txtOverseaStaff}" />
-                                                    <Border BorderThickness="0,1,0,0" BorderBrush="Black" />
-                                                    <b:ListViewEx ItemsSource="{Binding OverseaResponseStaffLst}" Background="LightYellow"
-                                                                  b:GridViewSort.DataSort="True">
-                                                        <b:ListViewEx.ItemTemplate>
-                                                            <DataTemplate>
-                                                                <StackPanel Orientation="Horizontal" Background="LightYellow">
-                                                                    <TextBlock Text="{Binding wStaffName}" Margin="0,0,20,0" />
-                                                                    <TextBlock Text="{Binding wStaffTel}" />
-                                                                </StackPanel>
-                                                            </DataTemplate>
-                                                        </b:ListViewEx.ItemTemplate>
-                                                    </b:ListViewEx>
-                                                </StackPanel>
-                                            </Border>
-                                        </Popup>-->
-                                        <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wFollowGroup}" TextWrapping="Wrap" />-->
-                                    </StackPanel>
+                                        <TextBlock Style="{StaticResource TextStyle_Path}" HorizontalAlignment="Right" Text="{x:Static lang:Lang.typeAGENT_FOLLOWHISTORY_Core}">
+                                            <TextBlock.InputBindings>
+                                                <MouseBinding Command="{Binding ShowAgentFollowHistoryCommand}" MouseAction="LeftClick" />
+                                            </TextBlock.InputBindings>
+                                        </TextBlock>
+                                    </DockPanel>
                                 </Border>
                             </Border>
 
