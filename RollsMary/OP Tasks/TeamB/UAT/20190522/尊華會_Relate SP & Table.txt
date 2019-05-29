@@ -6,7 +6,10 @@ RollsMary.[spa].[SetProcessAgentAccountType]
 RollsMary.[spa].[SetAgentAccountTypeTranV2]
 RollsMary.[spq].[GetAgentAccountTypeTranV2Lst]
 RollsMary.[spq].[spq].[GetWynnPointByAgent]
+RollsMary.[spq].[GetAgentUpLvlAccountTypeByAgentCodeIn]
 [SUNERP].[spq].[GetAgentWynnPointSpecialSetLst]
+
+
 
 Insert data to table:
 
