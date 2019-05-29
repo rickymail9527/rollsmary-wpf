@@ -26283,6 +26283,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 信貸跟進人.
+        /// </summary>
+        public static string txtCreditFollow {
+            get {
+                return ResourceManager.GetString("txtCreditFollow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 額度屆滿.
         /// </summary>
         public static string txtCreditFull {
@@ -64023,7 +64032,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 歷史跟進人.
+        ///   Looks up a localized string similar to (歷史跟進人).
         /// </summary>
         public static string typeAGENT_FOLLOWHISTORY_Core {
             get {
