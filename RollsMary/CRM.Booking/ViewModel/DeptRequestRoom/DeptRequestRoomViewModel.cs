@@ -5,7 +5,9 @@ using GalaSoft.MvvmLight.Messaging;
 using Newtonsoft.Json;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -162,6 +164,12 @@ namespace CRM.Booking.ViewModels {
                     // 是否顯房額/日曆
                     this.IsCalendarVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == this.FunctionCd && item.wActionType == "SHOWCALENDAR");
                     this.IsWeekCalendarVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == this.FunctionCd && item.wActionType == "SHOWEEKCALENDAR");
+                    // 日曆圖表下拉列表是否可見
+                    this.CalendarViewLst.Where(item => item.Key == "Calendar").Foreach(item => item.IsEnabled = this.IsCalendarVisible);
+                    // 房數列表、總額列表下拉列表是否可見
+                    this.CalendarViewLst.Where(item => item.Key == "Hotel" || item.Key == "HotelRoom").Foreach(item => item.IsEnabled = this.IsWeekCalendarVisible);
+                    // 如果房數列表可見默認顯示，否則顯示日曆圖表
+                    this.SelectedCalendarView = this.IsWeekCalendarVisible ? "HotelRoom" : "Calendar";
                     //是否顯示Action Log
                     this.IsActionLogVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == this.FunctionCd && item.wActionType == "SHOWACTIONLOG");
                     // 刷新匯出報表權限
@@ -178,6 +186,25 @@ namespace CRM.Booking.ViewModels {
         private ReadOnlyCollection<Option> __deptLst;
         public ReadOnlyCollection<Option> DeptLst {
             get { return __deptLst ?? (__deptLst = new ReadOnlyCollection<Option>(RequestRoomDeptLst.Get())); }
+        }
+
+        private string __selectedCalendarView;
+        public string SelectedCalendarView {
+            get { return __selectedCalendarView; }
+            set { this.SetValue(ref __selectedCalendarView, value); }
+        }
+
+        private ReadOnlyCollection<Option> __calendarViewLst;
+        public ReadOnlyCollection<Option> CalendarViewLst {
+            get {
+                return __calendarViewLst ?? (__calendarViewLst = new ReadOnlyCollection<Option>(
+                    new[] {
+                        new Option { Key = "Calendar", Title = Lang.txtDeptReqRoomCalandarView },
+                        new Option { Key = "HotelRoom", Title = Lang.txtDeptReqRoomHotelRoomView },
+                        new Option { Key = "Hotel", Title = Lang.txtDeptReqRoomHotelView}
+                    }
+                ));
+            }
         }
 
         #region CONSTRUCTOR

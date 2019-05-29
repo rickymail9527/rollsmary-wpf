@@ -377,6 +377,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         public void CreateBookingHotel(RoomResponseModel roomResponse) {
             var result = new GetHotelBookingRequestResult {
+                wHotelRid = roomResponse.HotelRid?.ToString(),
                 wNumberOfRoom = roomResponse.TotalRoomQty,
                 wStartDate = roomResponse.CheckInDate.Value,
                 wEndDate = roomResponse.CheckOutDate.Value,

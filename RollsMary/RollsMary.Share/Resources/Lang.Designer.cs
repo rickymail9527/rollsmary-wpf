@@ -29362,6 +29362,42 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口重視程度.
+        /// </summary>
+        public static string txtDeptReqRoomAgentImportantLevel {
+            get {
+                return ResourceManager.GetString("txtDeptReqRoomAgentImportantLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 日曆圖表.
+        /// </summary>
+        public static string txtDeptReqRoomCalandarView {
+            get {
+                return ResourceManager.GetString("txtDeptReqRoomCalandarView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 房數列表.
+        /// </summary>
+        public static string txtDeptReqRoomHotelRoomView {
+            get {
+                return ResourceManager.GetString("txtDeptReqRoomHotelRoomView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 房額總表.
+        /// </summary>
+        public static string txtDeptReqRoomHotelView {
+            get {
+                return ResourceManager.GetString("txtDeptReqRoomHotelView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 訂房管理記錄.
         /// </summary>
         public static string txtDeptReqRoomLogLstTitle {
@@ -34436,6 +34472,15 @@ namespace RollsMary.Share.Resources {
         public static string txtHotelTitle {
             get {
                 return ResourceManager.GetString("txtHotelTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 酒店房額總表.
+        /// </summary>
+        public static string txtHotelTotalAllotmentQtyTitle {
+            get {
+                return ResourceManager.GetString("txtHotelTotalAllotmentQtyTitle", resourceCulture);
             }
         }
         
@@ -57098,15 +57143,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 切換.
-        /// </summary>
-        public static string txtSwitchCalendarTitle {
-            get {
-                return ResourceManager.GetString("txtSwitchCalendarTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 已交換通訊.
         /// </summary>
         public static string txtSwitchedComm {
@@ -61038,6 +61074,15 @@ namespace RollsMary.Share.Resources {
         public static string txtUnCommon {
             get {
                 return ResourceManager.GetString("txtUnCommon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 需求數.
+        /// </summary>
+        public static string txtUnCompletedRequestQty {
+            get {
+                return ResourceManager.GetString("txtUnCompletedRequestQty", resourceCulture);
             }
         }
         

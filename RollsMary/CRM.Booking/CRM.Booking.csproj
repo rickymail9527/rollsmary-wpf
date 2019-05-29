@@ -121,6 +121,7 @@
     <Compile Include="BookingReceipt\BookingReceipt.cs" />
     <Compile Include="Helper\MaryToReactFunction.cs" />
     <Compile Include="Helper\MenuHandler.cs" />
+    <Compile Include="Helper\OptionLst\AgentImportantLevelLst.cs" />
     <Compile Include="Helper\OptionLst\AllotmentRoomLst.cs" />
     <Compile Include="Helper\OptionLst\DeptStatusLst.cs" />
     <Compile Include="Helper\OptionLst\HotelLst.cs" />

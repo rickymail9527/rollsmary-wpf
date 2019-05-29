@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingReceipt;
 using CRM.Booking.BookingService;
 using CRM.Booking.Helper;
+using CRM.Booking.Helper.OptionLst;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.ShareService;
@@ -367,10 +368,16 @@ namespace CRM.Booking.ViewModel {
                             result.wOwnerAuthTelephone
                         );
 
-                    if (ParamIn.bPageActionType?.ToString() == "DeptRequestRoom") // 部門酒店訂房
+                    if (ParamIn.bPageActionType?.ToString() == "DeptRequestRoom") { // 部門酒店訂房
                         this.__wDeptResponseRoomRid = ParamIn.bRowID;
-                    else // 酒店查詢派房
+                        // Mapping Hotel's Default Debit Service Counter
+                        var _debitCounterRid = HotelLst.GetDebitServiceCounter(result.wHotelRid.TryParse(0L));
+                        if (_debitCounterRid > 0) {
+                            UcStrCounterAndAccountVM.wDebitStrCounter = _debitCounterRid.ToString();
+                        }
+                    } else { // 酒店查詢派房
                         BookingHotelResult.wRequestRid = ParamIn.bRowID;
+                    }
 
                     IsUseTravelAgency = result.wIsAgentHotel == 'Y';
                     IsUseAgentHotel = result.wIsAgentHotel == 'Y';

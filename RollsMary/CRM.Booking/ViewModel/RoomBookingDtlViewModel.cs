@@ -3193,6 +3193,8 @@ namespace CRM.Booking.ViewModel {
             if (_hotelCheckIn != null) {
                 _result.wPrice = _hotelCheckIn.wPrice;
                 _result.wCost = _hotelCheckIn.wCost;
+                _result.wBreakfastPrice = IsIncludeBreakfast == 'Y' ? _hotelCheckIn.wBreakfastPrice : 0;
+                _result.wExtraBedPrice = BookingRoomResult.wIsExtraBed == 'Y' ? _hotelCheckIn.wExtraBedPrice : 0;
             }
 
             return _result;
