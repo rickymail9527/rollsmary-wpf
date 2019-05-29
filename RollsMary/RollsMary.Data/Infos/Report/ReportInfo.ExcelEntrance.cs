@@ -461,6 +461,10 @@ namespace RollsMary.Data.Infos {
                 case "CALAGENTTYPERPT":
                     _rpt = new ExRptCalAgentType(__valCollect);
                     break;
+                // 客戶備註報表
+                case "AGENTREMARKHIS":
+                    _rpt = new ExRptAgentRemarkHis(__valCollect);
+                    break;
 
                 #endregion 
 

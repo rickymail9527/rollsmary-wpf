@@ -2437,5 +2437,20 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(e.Message);
             }
         }
+
+        public List<GetAgentRemarkHisResult> GetAgentRemarkHis(string pLineGrp, string pAgentCodeIn, string pLocation, int pForCompNo, string pCrtDept, int pCompNo, int pImportance, DateTime? pExpireDatetime, DateTime? pFUpdDt, DateTime? pTUpdDt,
+                                                               string pCrtByCName, string pUpdByCName, string pForFunc, string pStatus, string pAgentStatus, string pKeyWords, string pSort, int pPageNum, int pPageSize) {
+            List<GetAgentRemarkHisResult> _lst = null;
+            try {
+                using (var _dc = new ReportDataContext(connectionString_rpt)) {
+                    _lst = _dc.GetAgentRemarkHis(pLineGrp, pAgentCodeIn, pLocation, pForCompNo, pCrtDept, pCompNo, pImportance, pExpireDatetime, pFUpdDt, pTUpdDt, pCrtByCName, pUpdByCName, pForFunc, pStatus, pAgentStatus, pKeyWords, pSort, pPageNum, pPageSize).ToList();
+                }
+                return _lst;
+            } catch (Exception e) {
+                AcsUtils.WriteEvtLog("GetAgentRemarkHis", e);
+                throw new Exception(e.Message);
+            }
+        }
+
     }
 }

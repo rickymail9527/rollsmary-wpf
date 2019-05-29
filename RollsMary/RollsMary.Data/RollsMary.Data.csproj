@@ -820,6 +820,7 @@
     <Compile Include="Infos\Report\AccountingReport\ExRptRemittanceTranListReport.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentSpecialCreate.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentStatus.cs" />
+    <Compile Include="Infos\Report\AgentReport\ExRptAgentRemarkHis.cs" />
     <Compile Include="Infos\Report\FollowerReport\ExRptPitFollower.cs" />
     <Compile Include="Infos\Report\KPIReport\ExRptKPIMDAgentYearMthReturnLostRpt.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentInfoAccessHistory.cs" />

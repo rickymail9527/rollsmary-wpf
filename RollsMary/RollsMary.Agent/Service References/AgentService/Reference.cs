@@ -70044,6 +70044,9 @@ namespace RollsMary.Agent.AgentService {
         private string wForFunctionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wFunctionStrField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private short wImportanceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -70054,6 +70057,9 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLocationStrField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
@@ -70308,6 +70314,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wFunctionStr {
+            get {
+                return this.wFunctionStrField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wFunctionStrField, value) != true)) {
+                    this.wFunctionStrField = value;
+                    this.RaisePropertyChanged("wFunctionStr");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public short wImportance {
             get {
                 return this.wImportanceField;
@@ -70355,6 +70374,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wLocationField, value) != true)) {
                     this.wLocationField = value;
                     this.RaisePropertyChanged("wLocation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLocationStr {
+            get {
+                return this.wLocationStrField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLocationStrField, value) != true)) {
+                    this.wLocationStrField = value;
+                    this.RaisePropertyChanged("wLocationStr");
                 }
             }
         }
