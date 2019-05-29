@@ -610,29 +610,13 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __requestStatus, value); }
         }
 
-        //// 由Room Response計算得到
-        //private int __requestRoomQty;
-        //[JsonIgnore]
-        //public int RequestRoomQty {
-        //    get { return __requestRoomQty; }
-        //    set { this.SetValue(ref __requestRoomQty, value); }
-        //}
-
-        //// 由Room Response計算得到
-        //private int __completedRoomQty;
-        //[JsonIgnore]
-        //public int CompletedRoomQty {
-        //    get { return __completedRoomQty; }
-        //    set { this.SetValue(ref __completedRoomQty, value); }
-        //}
-
-        //// 由Room Response計算得到
-        //private int __approvedRoomQty;
-        //[JsonIgnore]
-        //public int ApprovedRoomQty {
-        //    get { return __approvedRoomQty; }
-        //    set { this.SetValue(ref __approvedRoomQty, value); }
-        //}
+        // 由Room Response計算得到
+        private int __requestRoomQty;
+        [JsonIgnore]
+        public int RequestRoomQty {
+            get { return __requestRoomQty; }
+            set { this.SetValue(ref __requestRoomQty, value); }
+        }
 
         // 由Room Response計算得到
         private int __unCompletedRoomQty;

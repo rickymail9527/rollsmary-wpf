@@ -96,3 +96,7 @@ SET ert.wOutDateTime = tt.CheckOutDT
 FROM SUNERP.dbo.TelebetTran tt
 INNER JOIN Rollsmary.dbo.eRollTran ert ON ert.wTelbSessionID = tt.AdmissionID
 WHERE tt.SysStatus = 'C' AND tt.CheckOutDT IS NOT NULL AND ert.wOutDateTime IS NULL
+
+
+(7)用於E城截更流程按CompNo分mQueProcsGroup, 一個公司一個ProcsType,因爲現時運行速度慢
+1.[RollsMary][spa].[SetQueProcs]

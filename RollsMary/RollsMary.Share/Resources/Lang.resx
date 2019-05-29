@@ -30572,8 +30572,8 @@
   <data name="txtHotelRoomQtyTitle" xml:space="preserve">
     <value>酒店房數列表</value>
   </data>
-  <data name="txtSwitchCalendarTitle" xml:space="preserve">
-    <value>切換</value>
+  <data name="txtHotelTotalAllotmentQtyTitle" xml:space="preserve">
+    <value>酒店房額總表</value>
   </data>
   <data name="txtDeptRoomUnFollowed" xml:space="preserve">
     <value>未跟進</value>
@@ -31543,5 +31543,20 @@
   </data>
   <data name="txtAgentAccTypeS" xml:space="preserve">
     <value>月結按尊皇卡</value>
+ </data>
+ <data name="txtDeptReqRoomCalandarView" xml:space="preserve">
+    <value>日曆圖表</value>
+  </data>
+  <data name="txtDeptReqRoomHotelView" xml:space="preserve">
+    <value>房額總表</value>
+  </data>
+  <data name="txtDeptReqRoomHotelRoomView" xml:space="preserve">
+    <value>房數列表</value>
+  </data>
+  <data name="txtUnCompletedRequestQty" xml:space="preserve">
+    <value>需求數</value>
+  </data>
+  <data name="txtDeptReqRoomAgentImportantLevel"  xml:space="preserve">
+    <value>戶口重視程度</value>
   </data>
 </root>

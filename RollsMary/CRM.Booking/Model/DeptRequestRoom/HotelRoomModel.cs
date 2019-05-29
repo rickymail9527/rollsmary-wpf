@@ -47,5 +47,12 @@ namespace CRM.Booking.Model.DeptRequestRoom {
             get { return __pendingQty; }
             set { this.SetValue(ref __pendingQty, value); }
         }
+
+        // 未完成數量
+        private int __unCompletedQty;
+        public int UnCompletedQty {
+            get { return __unCompletedQty; }
+            set { this.SetValue(ref __unCompletedQty, value); }
+        }
     }
 }

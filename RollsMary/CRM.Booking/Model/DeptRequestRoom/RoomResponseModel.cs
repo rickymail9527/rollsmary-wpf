@@ -300,8 +300,8 @@ namespace CRM.Booking.Model {
                         case "CS_RJ": // 部門狀態 --> “CS拒絕”，需求狀態 --> “已拒絕”
                             this.ResponseStatus = "RJ";
                             break;
-                        case "CS_UQ": // 部門狀態 --> “不達標”，需求狀態 --> “不達標”
-                            this.ResponseStatus = "UQ";
+                        case "CS_UQ": // 部門狀態 --> “不達標”，需求狀態 --> “取消”
+                            this.ResponseStatus = "CL";
                             break;
                     }
 

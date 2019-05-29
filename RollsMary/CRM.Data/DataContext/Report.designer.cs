@@ -16663,6 +16663,8 @@ namespace CRM.Data.DataContext.ReportDataContext
 		
 		private string _wReqStatus;
 		
+		private System.Nullable<int> _wRequestRoomQty;
+		
 		private System.Nullable<int> _wUnCompletedRoomQty;
 		
 		private System.Nullable<int> _wCancelledRoomQty;
@@ -17205,6 +17207,22 @@ namespace CRM.Data.DataContext.ReportDataContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRequestRoomQty", DbType="Int")]
+		public System.Nullable<int> wRequestRoomQty
+		{
+			get
+			{
+				return this._wRequestRoomQty;
+			}
+			set
+			{
+				if ((this._wRequestRoomQty != value))
+				{
+					this._wRequestRoomQty = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUnCompletedRoomQty", DbType="Int")]
 		public System.Nullable<int> wUnCompletedRoomQty
 		{
@@ -17301,9 +17319,9 @@ namespace CRM.Data.DataContext.ReportDataContext
 		
 		private string _wCurrCode;
 		
-		private decimal _wRollingAmt;
+		private System.Nullable<decimal> _wRollingAmt;
 		
-		private decimal _wWinLossAmt;
+		private System.Nullable<decimal> _wWinLossAmt;
 		
 		private System.DateTime _wDate;
 		
@@ -17393,7 +17411,7 @@ namespace CRM.Data.DataContext.ReportDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(30)")]
 		public string wCurrCode
 		{
 			get
@@ -17409,8 +17427,8 @@ namespace CRM.Data.DataContext.ReportDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wRollingAmt
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRollingAmt
 		{
 			get
 			{
@@ -17425,8 +17443,8 @@ namespace CRM.Data.DataContext.ReportDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLossAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wWinLossAmt
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLossAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wWinLossAmt
 		{
 			get
 			{
