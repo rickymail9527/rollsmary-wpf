@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="EMIDBDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=V2-DB01;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="apiGet.EMI_GetAvailableBalByCardNo" Method="EMI_GetAvailableBalByCardNo">
+    <Parameter Name="pCardNo" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="EMI_GetAvailableBalByCardNoResult">
+      <Column Name="wCardNo" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wCapitalBal" Type="System.Decimal" DbType="Decimal(38,6) NOT NULL" CanBeNull="false" />
+      <Column Name="wChipBal" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.WriteApiLog" Method="WriteApiLog" IsComposable="true">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pApiName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pQueryStr" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pPostData" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pTranType" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pSrc" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pResponse" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pFailCnt" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pReferRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pActionDt" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <Return Type="object" />
+  </Function>
+  <Function Name="apiSet.EMI_SetUsrChipTranWithdraw" Method="EMI_SetUsrChipTranWithdraw">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pTxToken" Type="System.String" DbType="VarChar(200)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="EMI_SetUsrChipTranWithdrawResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wShift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wOrgDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCounter" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wDepositor" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCashChip" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wTotalAmount" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTotSetAmt_Cash" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wPeriodCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wGrpTotAmt_Cash" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wAuthBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wFxRate" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wLocGrpTotAmt_Cash" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wActualAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.EMI_SetUsrChipRollBack" Method="EMI_SetUsrChipRollBack">
+    <Parameter Name="pTxToken" Type="System.String" DbType="VarChar(200)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="EMI_SetUsrChipRollBackResult">
+      <Column Name="TranID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DtlID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTranSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTranSubSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTransferTranType" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wTransferType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wStoreType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTranAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTranAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wTranAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRelateAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wRelateAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCounter" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wIsInternalTran" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wFxRateToHKD" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wPenaltyHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAction" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wCustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCustomer" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wPrtPage" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.WriteErrorLog" Method="WriteErrorLog">
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pLogCode" Type="System.String" DbType="NVarChar(120)" />
+    <Parameter Name="pLogInfo" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+</Database>

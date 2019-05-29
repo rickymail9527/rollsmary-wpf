@@ -1,0 +1,8 @@
+INSERT INTO [dbo].[mSMSLexL2]
+           ([wTemplateType], [wLang],[wRecipientType],[wTemplateName] ,[wL2FunctionCall],[wL3FormatCode] ,
+			[wSMSLex2Id],[wPreCondition],[wIfCondition],[wIfTrueTemplateValue],[wIfFalseTemplateValue],[wPostPrependText] ,[wPostAppendText] ,
+			[wRemarks],[wIfTrueTemplateFunctionCall],[wIfFalseTemplateFunctionCall],[wFinalTemplateFunctionCall])
+     VALUES
+           ('SMS_OPERATE_DAILY','zh-TW', 6,'wCurRolling','AsDecimal(operateTran.wCurRolling).ToString("#,##0.##;(#,##0.##);0")',null,
+		   NULL,NULL,NULL,NULL,NULL,NULL,NULL,
+		   NULL,NULL,NULL,NULL)
