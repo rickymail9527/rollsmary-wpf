@@ -11061,38 +11061,6 @@
       <Column Name="wFollowedUsr" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptMDContactNotes" Method="GetRptMDContactNotes">
-    <Parameter Name="pCompNoXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pCageXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <ElementType Name="GetRptMDContactNotesResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wAgentTypeTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wMarkerLevelTypeTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wDuration" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCapitalAmount" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wLocationGrpName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wHasOnSiteContactBy" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wHasFollowBy" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wOnSiteContactByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wContactNoteCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wMDTranFollowTitle" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wFollowByTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wFollowByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wOnSiteContactDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wFollowDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetMDAgentList_MDD_V2" Method="GetMDAgentList_MDD_V2">
     <Parameter Name="pUsrID" Type="System.String" DbType="VarChar(20)" />
     <Parameter Name="pConditionXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
@@ -13142,33 +13110,6 @@
       <Column Name="wAgentType" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptCalAgentType" Method="GetRptCalAgentType">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pEndYear" Type="System.String" DbType="VarChar(4)" />
-    <Parameter Name="pEndMonth" Type="System.String" DbType="VarChar(2)" />
-    <Parameter Name="pNumOfMonth" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pIncludeInactiveAccount" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="GetRptCalAgentTypeResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wAgentType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wOrg_AgentType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wPlace_AgentCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wPlace_GamblersCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wPlace_AgentCapital" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wPlace_GamblersCapital" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wMarketLevelType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wIsManualAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wPlace_DownAgentCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wPlace_DownGamblersCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wPlace_DownAgentCapital" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wPlace_DownGamblersCapital" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAgentCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wIsShareAgent" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptAgentType" Method="GetRptAgentType">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pEndYear" Type="System.String" DbType="VarChar(4)" />
@@ -14590,6 +14531,76 @@
       <Column Name="wIOUPenality" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
       <Column Name="wDefCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
       <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDContactNotes" Method="GetRptMDContactNotes">
+    <Parameter Name="pCompNoXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pCageXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <ElementType Name="GetRptMDContactNotesResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentTypeTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wMarkerLevelTypeTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wDuration" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCapitalAmount" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wLocationGrpName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wHasOnSiteContactBy" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wHasFollowBy" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wOnSiteContactByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wContactNoteCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMDTranFollowTitle" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wFollowByTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wFollowByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wOnSiteContactDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wFollowDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wOnSiteContactInputType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wFollowInputType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptCalAgentType" Method="GetRptCalAgentType">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pEndYear" Type="System.String" DbType="VarChar(4)" />
+    <Parameter Name="pEndMonth" Type="System.String" DbType="VarChar(2)" />
+    <Parameter Name="pNumOfMonth" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pIncludeInactiveAccount" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetRptCalAgentTypeResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wOrg_AgentType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wPlace_AgentCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPlace_GamblersCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPlace_AgentCapital" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wPlace_GamblersCapital" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wMarketLevelType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wIsManualAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wPlace_DownAgentCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPlace_DownGamblersCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPlace_DownAgentCapital" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wPlace_DownGamblersCapital" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAgentCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wIsShareAgent" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wMDBossCName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCreditAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCapitalAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wStopM" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wRolling_A" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRolling_B" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wTeleBet" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wAccountTypeName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
