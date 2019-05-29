@@ -5041,5 +5041,21 @@ namespace RollsMary.Data.Infos.Agent {
 
         }
         #endregion
+
+        public List<GetAgentUpLvlAccountTypeByAgentCodeInResult> GetAgentUpLvlAccountTypeByAgentCodeIn(RequestModels.GetByAgentCodeIn pRt, ref string pMsg) {
+            List<GetAgentUpLvlAccountTypeByAgentCodeInResult> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentUpLvlAccountTypeByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentUpLvlAccountTypeByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

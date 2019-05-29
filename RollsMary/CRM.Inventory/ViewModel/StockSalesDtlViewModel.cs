@@ -1736,7 +1736,9 @@ namespace CRM.Inventory.ViewModel {
                         IsDebitDateEnable = true;
                         IsRecipientAgentVisible = SelectedSalesType == "PICKUP" ? Visibility.Visible : Visibility.Collapsed;
 
-                        HideColumns = SelectedSalesType == "PICKUP" ? "0,1,7" : "1,5,6";
+                        // HideColumns = SelectedSalesType == "PICKUP" ? "0,1,7" : "1,5,6";
+
+                        HideColumns = SelectedSalesType == "PICKUP" ? "7" : "1,5,6";
 
                     } else if (SelectedSalesStatus == "COMPLETE") {
                         var uriSourceRF = new Uri(@"/RollsMary.Share;Component/Resources/images/refund.png", UriKind.Relative);

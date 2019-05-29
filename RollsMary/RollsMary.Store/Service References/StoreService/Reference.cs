@@ -5757,6 +5757,9 @@ namespace RollsMary.Store.StoreService {
         private string wAuthCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBatchGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5874,6 +5877,9 @@ namespace RollsMary.Store.StoreService {
         private string wPeriodCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPlayTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wPrtPageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5884,6 +5890,9 @@ namespace RollsMary.Store.StoreService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRelatedRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
@@ -6100,6 +6109,19 @@ namespace RollsMary.Store.StoreService {
                 if ((object.ReferenceEquals(this.wAuthCNameField, value) != true)) {
                     this.wAuthCNameField = value;
                     this.RaisePropertyChanged("wAuthCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBatchGuid {
+            get {
+                return this.wBatchGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBatchGuidField, value) != true)) {
+                    this.wBatchGuidField = value;
+                    this.RaisePropertyChanged("wBatchGuid");
                 }
             }
         }
@@ -6612,6 +6634,19 @@ namespace RollsMary.Store.StoreService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPlayType {
+            get {
+                return this.wPlayTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPlayTypeField, value) != true)) {
+                    this.wPlayTypeField = value;
+                    this.RaisePropertyChanged("wPlayType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<int> wPrtPage {
             get {
                 return this.wPrtPageField;
@@ -6659,6 +6694,19 @@ namespace RollsMary.Store.StoreService {
                 if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
                     this.wRefNoField = value;
                     this.RaisePropertyChanged("wRefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRelatedRefNo {
+            get {
+                return this.wRelatedRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRelatedRefNoField, value) != true)) {
+                    this.wRelatedRefNoField = value;
+                    this.RaisePropertyChanged("wRelatedRefNo");
                 }
             }
         }

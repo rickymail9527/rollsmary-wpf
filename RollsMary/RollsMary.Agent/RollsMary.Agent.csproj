@@ -1139,6 +1139,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentTypeRatioV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentUpLvlAccountTypeByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentWinLossByYearsRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

@@ -46,8 +46,20 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public DateTime? CheckOutDate { get; set; } = DateTime.Now.Date.AddDays(1);
         // 特別事件
         public long EventRid { get; set; }
+        // 要求部門
+        public string RequestDeptCd { get; set; }
         // 申請部門
-        public string ApplyDeptCd { get; set; }
+        private string __applyDeptCd;
+        public string ApplyDeptCd {
+            get { return __applyDeptCd; }
+            set {
+                if (this.SetValue(ref __applyDeptCd, value)) {
+                    // 如果申請部門發生變化，如果有新增的Sub Record，Click佐Create Button，尚未保存，要自動轉一下部門狀態
+                    this.RoomResponseLst.Where(item => item.RowId == 0).Foreach(item => item.DeptStatus = (__applyDeptCd == "CS_ROOM" && this.RequestDeptCd == "ROOM") || __applyDeptCd == this.RequestDeptCd ? "CB" : "RA");
+                }
+            }
+        }
+
         // 要求人
         public long? ApplyStaffRid { get; set; }
         // 跟進人
@@ -169,11 +181,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, propertyValue == null ? _message : propertyValue));
                 return false;
-            } else if (LoginDept == "CS_ROOM" && _roomResponse.RowId > 0 && _roomResponse.OldResponseStatus != "NEW" && this.FollowedStaffRid.GetValueOrDefault(0) <= 0) {
+            } else if (LoginDept == "CS_ROOM" && _roomResponse.RowId > 0 && new[] { "P", "C" }.Contains(_roomResponse.OldResponseStatus) && this.FollowedStaffRid.GetValueOrDefault(0) <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtFollowStaffTitle));
                 return false;
             } else {
-                if ((_roomResponse.OldDeptStatus == "CB" && _roomResponse.DeptStatus == "RA") || (_roomResponse.OldDeptStatus == "RA" && _roomResponse.DeptStatus == "CB")) {
+                if (_roomResponse.RowId > 0 && (_roomResponse.OldDeptStatus == "CB" && _roomResponse.DeptStatus == "RA") || (_roomResponse.OldDeptStatus == "RA" && _roomResponse.DeptStatus == "CB")) {
                     if (MessageBox.Show(string.Format(Lang.txtChangeDeptStatus.Replace("/r/n", "\r\n"), _roomResponse.DeptStatusLst.First(x => x.Key == _roomResponse.DeptStatus).Title)) == MessageBoxResult.No) {
                         return false;
                     }
@@ -489,7 +501,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                             case "CB":  // 客人自訂
                                 if (LoginDept == "CS_ROOM") { // 中央服務部
                                     if (item.OldResponseStatus == "NEW") { // '中央訂房部'介面內新增的訂單的需求狀態為"新增中"時可以自選"部門狀態"(客人自訂/需求申請)
-                                        item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CB" || x.Key == "RA" || x.Key == "CS_MM")); // 客人自訂、需求申請、輸入錯誤
+                                        if (this.RoomResponseLst.Count(x => x.RowId > 0 && x.OldResponseStatus != "CL") == 1) {
+                                            item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CB" || x.Key == "RA" || x.Key == "CS_MM")); // 客人自訂、需求申請、輸入錯誤
+                                        } else { // 如果有多條記錄, 只可以做“輸入錯誤”，否則多條的情況可以修改，會出現既有“需求申請”，又有“客人自訂”，整個flow就會出現混亂
+                                            item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CS_MM"));
+                                        }
                                     } else {
                                         item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CL3" || x.Key == "CS_AH" || x.Key == "CS_MM")); // 客人取消3、確認派房、輸入錯誤
 

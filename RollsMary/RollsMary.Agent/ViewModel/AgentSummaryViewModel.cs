@@ -110,6 +110,7 @@ namespace RollsMary.Agent.ViewModel {
             }
 
 
+            Messenger.Default.Unregister<MessengerAction>(this, OnReladData);
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<AgentSummaryViewModel>(TypeKey);
@@ -297,6 +298,7 @@ namespace RollsMary.Agent.ViewModel {
             ShowIOURejectLogCommand = new RelayCommand(OnShowIOURejectLogCommand);
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
+            Messenger.Default.Register<MessengerAction>(this, OnReladData);
         }
 
         #region commands
@@ -4792,6 +4794,22 @@ namespace RollsMary.Agent.ViewModel {
             Check_ActionCodeProcess("INSERT", new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0 }, "MDAGENTINFODTL");
 
         }
+        private async void OnReladData(MessengerAction pMessage) {
+
+            if (pMessage == MessengerAction.RETURN_REFRESH) {
+                //Load_AgentSummary(base.UpdateUserRid);
+                GetAgentSummaryRt.bUsrId = base.UpdateUserRid.ToString();
+                var _Task_agentSummaryRp = __repository.GetAgentSummary(GetAgentSummaryRt);
+                GetAgentSummaryRp _agentSummaryRp = await _Task_agentSummaryRp;
+                if (_agentSummaryRp.msg == "OK") {
+                    GetAgentSummaryResult _rtn = _agentSummaryRp.wData;
+                    if (_rtn != null) {
+                        AgentSummaryData = _rtn;
+                    }
+                }
+            }
+        }
+
         #endregion private functions
 
 

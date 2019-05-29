@@ -266,7 +266,7 @@ namespace CRM.Data.Infos.Share {
             try {
                 using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetHotel_Share(pRt.pStatus, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetHotel_Share(pRt.pStatus, pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

@@ -282,7 +282,7 @@ namespace RollsMary.TeleBet.ViewModel {
                         pCapitalType = CapitalType,
                         pAmountChipB = AmountChipB ?? 0,
                         pAmountMarker = AmountMarker ?? 0,
-                        pUpdBy = TelebetTranFundInRequestByRowID.RefRID
+                        pUpdBy = base.UpdateUserRid ?? 0
 
                     };
                     SetTelebetTranDtlExtRp _rtnExt = await __repository.SetTelebetTranDtlExtAsync(_rtExt);
