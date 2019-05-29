@@ -2399,7 +2399,7 @@ namespace RollsMary.Data.Infos.Place {
                     string _pDtlXMLStr = Transform.ToXML<GetMDContactNotesDtlLstResult>(pRt.pDltLst).InnerXml;
                     pDtlXML = XElement.Parse(_pDtlXMLStr);
 
-                    _rtnRowID = _dc.SetProcessMDContactNotes(pXML, pDtlXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).Select(s => s.RowID).FirstOrDefault();
+                    _rtnRowID = _dc.SetProcessMDContactNotes(pXML, pDtlXML, pRt.pIsEditbyMDFollow, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).Select(s => s.RowID).FirstOrDefault();
 
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {

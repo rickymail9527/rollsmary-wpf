@@ -1933,7 +1933,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     pDtlXML = XElement.Parse(_pDtlXMLStr);
 
                     using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
-                        _rtn = _dc.SUNMD_SetProcessMDContactNotesV2(pXML, pDtlXML, ref _errCode, ref _msg).FirstOrDefault();
+                        _rtn = _dc.SUNMD_SetProcessMDContactNotesV2(pXML, pDtlXML, pRt.IsEditByMDFollow, ref _errCode, ref _msg).FirstOrDefault();
                     }
 
                     _rp.result.RowID = _rtn != null ? _rtn.RowID ?? 0 : 0;
