@@ -308,6 +308,7 @@ namespace RollsMary.Marketing.ViewModel {
                                         x.wStatus = 'A';
                                         x.wYearMth = UcDateVM.wYear + UcDateVM.wMonth;
                                         x.wUpdBy = 0;
+                                        x.wAmount = 0;
                                         x.wUpdByName = string.Empty;
                                         x.wUpdDt = DateTime.MinValue;
                                         x.RecordState = "I";
@@ -397,6 +398,7 @@ namespace RollsMary.Marketing.ViewModel {
                     wPoint = item.wPoint,
                     wTarget = item.wTarget,
                     wTeamRid = item.wTeamRid,
+                    wAmount = item.wAmount,
                     wType = item.wType,
                     wStatus = item.wStatus,
                     wUpdBy = 0,
@@ -417,6 +419,7 @@ namespace RollsMary.Marketing.ViewModel {
                     wPoint = item.wPoint,
                     wTarget = item.wTarget,
                     wTeamRid = item.wTeamRid,
+                    wAmount = item.wAmount,
                     wType = item.wType,
                     wStatus = item.wStatus,
                     wUpdBy = 0,
@@ -437,6 +440,7 @@ namespace RollsMary.Marketing.ViewModel {
                     wPoint = item.wPoint,
                     wTarget = item.wTarget,
                     wTeamRid = item.wTeamRid,
+                    wAmount = item.wAmount,
                     wType = item.wType,
                     wStatus = item.wStatus,
                     wUpdBy = 0,
@@ -458,6 +462,7 @@ namespace RollsMary.Marketing.ViewModel {
                     wPoint = item.wPoint,
                     wTarget = item.wTarget,
                     wTeamRid = item.wTeamRid,
+                    wAmount = item.wAmount,
                     wType = item.wType,
                     wStatus = item.wStatus,
                     wUpdBy = 0,
@@ -610,6 +615,7 @@ namespace RollsMary.Marketing.ViewModel {
                     wStatus = 'A',
                     wPoint = 0,
                     wTarget = 0,
+                    wAmount = 0,
                     wTeamRid = 0,
                     wType = item.Key,
                     wYearMth = _paramIn.pYearMth,
@@ -631,6 +637,7 @@ namespace RollsMary.Marketing.ViewModel {
                     wStatus = 'A',
                     wPoint = 0,
                     wTarget = 0,
+                    wAmount = 0,
                     wTeamRid = 0,
                     wType = item.Key,
                     wYearMth = _paramIn.pYearMth,
@@ -657,6 +664,7 @@ namespace RollsMary.Marketing.ViewModel {
                 wStatus = 'A',
                 wPoint = 0,
                 wTarget = 0,
+                wAmount = 0,
                 wTeamRid = 0,
                 wType = "KPI_DEVELOP",
                 wYearMth = UcDateVM.wYearMth,
@@ -676,6 +684,7 @@ namespace RollsMary.Marketing.ViewModel {
                 wStatus = 'A',
                 wPoint = 0,
                 wTarget = 0,
+                wAmount = 0,
                 wTeamRid = 0,
                 wType = "KPI_RETURNM",
                 wYearMth = UcDateVM.wYearMth,
@@ -695,6 +704,7 @@ namespace RollsMary.Marketing.ViewModel {
                 wStatus = 'A',
                 wPoint = 0,
                 wTarget = 0,
+                wAmount = 0,
                 wTeamRid = 0,
                 wType = "KPI_DEVELOP",
                 wYearMth = UcDateVM.wYearMth,
@@ -714,6 +724,7 @@ namespace RollsMary.Marketing.ViewModel {
                 wStatus = 'A',
                 wPoint = 0,
                 wTarget = 0,
+                wAmount = 0,
                 wTeamRid = 0,
                 wType = "KPI_RETURNM",
                 wYearMth = UcDateVM.wYearMth,
