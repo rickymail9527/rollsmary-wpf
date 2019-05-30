@@ -1,0 +1,15 @@
+﻿
+[spq].[GetAgentLabel] 
+
+
+BEGIN tran
+
+
+INSERT INTO [dbo].[mAgentLabel] ([wLang], [wDepartmentCD], [wLineGrp], [wLabelCode], [wSeqNo], [wLabelTitle], [wBackGroundColorA], [wBackGroundColorB], [wForeGroundColor]) VALUES ('zh-TW', 'ROOM', N'', 'EXP_BOSS_SPECIAL', 310, N'消費特批', '#241535', '#241535', '#FFFFFF')
+
+
+
+INSERT INTO [dbo].[mLookUp] ([wType], [wCode], [wActive], [wUserLineGrp],  [wSeqNo], [wTitle], [wDescr], [wUpdBy], [wUpdDt], [wParentCode], [wCanEdit], [wCanSelect]) VALUES ('AG_ID_ROOM', 'EXP_BOSS_SPECIAL', 'Y', N'',  2, N'消費特批', N'客戶服務部', 0, '2018-01-03 16:27:27.8871250', '', 'Y', 'Y')
+
+
+rollback

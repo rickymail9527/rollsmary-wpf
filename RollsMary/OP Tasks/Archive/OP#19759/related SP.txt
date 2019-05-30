@@ -1,0 +1,2 @@
+1.[apiGet].[OPAPI_GetOperateTableHisList]
+2.[apiSet].[OPAPI_SetOperateTableHis]
