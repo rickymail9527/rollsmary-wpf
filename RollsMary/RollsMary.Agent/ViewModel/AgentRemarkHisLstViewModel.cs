@@ -173,7 +173,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
-            IsBusy = true;
+            //IsBusy = true;
             try {
                 GenAccessTokenRp _rp = await _repository.GenAccessToken(pParam);
                 if (_rp == null) return;
@@ -194,7 +194,7 @@ namespace RollsMary.Agent.ViewModel {
             } catch (Exception ex) {
                 throw ex;
             } finally {
-                IsBusy = false;
+                //  IsBusy = false;
             }
         }
         private async void OnExportExcel() {
@@ -238,25 +238,15 @@ namespace RollsMary.Agent.ViewModel {
                 AgentRemarkHisLstRt.pStatus = "T";
 
             AgentRemarkHisLstRt.pAgentStatus = _spvm.UcList7VM.SelectedItem.Key;
-            GetAgentRemarkHisLstRp _rp = await _repository.GetAgentRemarkHisLst(AgentRemarkHisLstRt);
-            if (_rp.msg == "OK") {
-                if (_rp.mLst.Any()) {
-                    AgentRemarkHisLstRt.bPageNum = 1;
-                    AgentRemarkHisLstRt.bPageSize = _rp.mLst.Select(s => s.wCnt).FirstOrDefault() ?? 0;
-                }
-            } else {
-                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-            }
-
             String strExtend = string.Format("pReport={0}&pLineGrp={1}&pAgentCodeIn={2}&pLocation={3}&pForCompNo={4}&pCrtDept={5}&pCompNo={6}&pImportance={7}&pExpireDatetime={8}&pFUpdDt={9}" +
-                                             "&pTUpdDt={10}&pCrtByCName={11}&pUpdByCName={12}&pForFunc={13}&pStatus={14}&pAgentStatus={15}&pKeyWords={16}&pSort={17}&pPageNum={18}&pPageSize={19}"
+                                             "&pTUpdDt={10}&pCrtByCName={11}&pUpdByCName={12}&pForFunc={13}&pStatus={14}&pAgentStatus={15}&pKeyWords={16}&pSort={17}"
                                               , "AGENTREMARKHIS", AgentRemarkHisLstRt.pLineGrp, AgentRemarkHisLstRt.pAgentCodeIn, AgentRemarkHisLstRt.pLocation, AgentRemarkHisLstRt.pForCompNo,
                                                AgentRemarkHisLstRt.pCrtDept, AgentRemarkHisLstRt.pCompNo, AgentRemarkHisLstRt.pImportance,
                                                Utils.DateTimeToString(AgentRemarkHisLstRt.pExpireDatetime, ConstantString.STR_DATETIME),
                                                Utils.DateTimeToString(AgentRemarkHisLstRt.pFUpdDt, ConstantString.STR_DATETIME),
                                                Utils.DateTimeToString(AgentRemarkHisLstRt.pTUpdDt, ConstantString.STR_DATETIME),
                                                AgentRemarkHisLstRt.pCrtByCName, AgentRemarkHisLstRt.pUpdByCName, AgentRemarkHisLstRt.pForFunc, AgentRemarkHisLstRt.pStatus,
-                                               AgentRemarkHisLstRt.pAgentStatus, AgentRemarkHisLstRt.pKeyWords, AgentRemarkHisLstRt.bSort, AgentRemarkHisLstRt.bPageNum, AgentRemarkHisLstRt.bPageSize);
+                                               AgentRemarkHisLstRt.pAgentStatus, AgentRemarkHisLstRt.pKeyWords, AgentRemarkHisLstRt.bSort);
             Call_ExcelExport(strExtend, base.FunctionCd);
         }
 

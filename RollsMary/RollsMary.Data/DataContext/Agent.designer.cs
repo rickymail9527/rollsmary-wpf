@@ -94694,10 +94694,6 @@ namespace RollsMary.Data.DataContext.AgentContext
 		
 		private string _wForCompCNameForDG;
 		
-		private string _wLocationStr;
-		
-		private string _wFunctionStr;
-		
 		public GetAgentRemarkHisResult()
 		{
 		}
@@ -95146,38 +95142,6 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wForCompCNameForDG != value))
 				{
 					this._wForCompCNameForDG = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationStr", DbType="NVarChar(200)")]
-		public string wLocationStr
-		{
-			get
-			{
-				return this._wLocationStr;
-			}
-			set
-			{
-				if ((this._wLocationStr != value))
-				{
-					this._wLocationStr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFunctionStr", DbType="NVarChar(200)")]
-		public string wFunctionStr
-		{
-			get
-			{
-				return this._wFunctionStr;
-			}
-			set
-			{
-				if ((this._wFunctionStr != value))
-				{
-					this._wFunctionStr = value;
 				}
 			}
 		}

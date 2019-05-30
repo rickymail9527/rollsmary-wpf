@@ -48,8 +48,6 @@ namespace RollsMary.Data.Infos.Report {
             pAgentStatus = __valCollect["pAgentStatus"].ToString();
             pKeyWords = __valCollect["pKeyWords"].ToString();
             pSort = __valCollect["pSort"].ToString();
-            pPageNum = Convert.ToInt32(__valCollect["pPageNum"].ToString());
-            pPageSize = Convert.ToInt32(__valCollect["pPageSize"].ToString());
 
             __reportName = Lang.typeAGENTREMARKHISLST_Core;
             string _templatePath = __currDirectory + "ExcelTemplate\\RptAgentRemarkHisLst.xlsx"; //  Server.MapPath("~/ExcelTemplate/RptWinLossReward.xlsx");
@@ -57,7 +55,7 @@ namespace RollsMary.Data.Infos.Report {
 
             try {
                 ReportInfo _info = new ReportInfo();
-                List<GetAgentRemarkHisResult> AgentRemarkHisLstData = _info.GetAgentRemarkHis(pLineGrp, pAgentCodeIn, pLocation, pForCompNo, pCrtDept, pCompNo, pImportance, pExpireDatetime, pFUpdDt, pTUpdDt, pCrtByCName, pUpdByCName, pForFunc, pStatus, pAgentStatus, pKeyWords, pSort, pPageNum, pPageSize);
+                List<GetRptAgentRemarkHisResult> AgentRemarkHisLstData = _info.GetRptAgentRemarkHis(pLineGrp, pAgentCodeIn, pLocation, pForCompNo, pCrtDept, pCompNo, pImportance, pExpireDatetime, pFUpdDt, pTUpdDt, pCrtByCName, pUpdByCName, pForFunc, pStatus, pAgentStatus, pKeyWords, pSort);
 
                 __excel = ExcelFile.Load(_templatePath);
 
