@@ -5324,7 +5324,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 int? seqNo = 0;
                 int? iErrorCode = 0;
 
-                List<ActionRoomBookingDetailsResult> _rtnList = __info.ActionRoomBookingDetails(_rt, 0, ActionType.INSERT, ref iErrorCode, ref _rtnMsg, ref pBookingRID, ref pBookingRoomID, ref pHotelChangeRID, ref seqNo);
+                List<ActionRoomBookingDetailsResult> _rtnList = __info.ActionRoomBookingDetails(_rt, 0, ActionType.INSERT, ref iErrorCode, ref _rtnMsg, ref pBookingRID, ref pBookingRoomID, ref seqNo);
                 if (iErrorCode != 0) {
                     sMessage = "Insert Failed. Message = " + _rtnMsg;
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -5359,7 +5359,7 @@ namespace CRM.Data.Infos.Booking.Tests {
 
 
                 _rt.pRoomBookingResult.wRemark = "After Unit test update";
-                _rtnList = __info.ActionRoomBookingDetails(_rt, pBookingRoomID ?? 0, ActionType.UPDATE, ref iErrorCode, ref _rtnMsg, ref pBookingRID, ref pBookingRoomID, ref pHotelChangeRID, ref seqNo);
+                _rtnList = __info.ActionRoomBookingDetails(_rt, pBookingRoomID ?? 0, ActionType.UPDATE, ref iErrorCode, ref _rtnMsg, ref pBookingRID, ref pBookingRoomID, ref seqNo);
 
                 if (iErrorCode != 0) {
                     sMessage = "Update Failed. Message " + _rtnMsg;

@@ -292,6 +292,7 @@ namespace CRM.Booking.Model {
                             this.ResponseStatus = this.OldResponseStatus;
                             break;
                         case "CS_MM": // 部門狀態 --> “輸入錯誤”，需要狀態 --> “取消”
+                        case "CS_UQ": // 部門狀態 --> “不達標”，需求狀態 --> “取消”
                         case "CL":    // 部門狀態 --> “行程取消”，需求狀態 --> “取消”
                         case "CL2":   // 部門狀態 --> “行程取消(2)”，需求狀態 --> “取消”(OP#28681，Old: 留待房務部取消確認, New: 自動轉為取消)
                         case "CL3":   // 部門狀態 --> “行程取消(3)”，需求狀態 --> “取消”
@@ -299,9 +300,6 @@ namespace CRM.Booking.Model {
                             break;
                         case "CS_RJ": // 部門狀態 --> “CS拒絕”，需求狀態 --> “已拒絕”
                             this.ResponseStatus = "RJ";
-                            break;
-                        case "CS_UQ": // 部門狀態 --> “不達標”，需求狀態 --> “取消”
-                            this.ResponseStatus = "CL";
                             break;
                     }
 
