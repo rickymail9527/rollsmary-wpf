@@ -1,0 +1,1116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+	<assembly>
+		<name>System.ServiceModel.DomainServices.Server</name>
+	</assembly>
+	<members>
+		<member name="N:System.ComponentModel.DataAnnotations">
+			<summary>Предоставляет классы атрибутов, используемых для определения метаданных для классов сущностей.</summary>
+		</member>
+		<member name="T:System.ComponentModel.DataAnnotations.AuthorizationAttribute">
+			<summary>Служит базовым классом для классов, которые используются для управления авторизацией с использованием пользовательских метаданных.</summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationAttribute.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationAttribute"></see>. </summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationAttribute.Authorize(System.Security.Principal.IPrincipal,System.ComponentModel.DataAnnotations.AuthorizationContext)">
+			<summary>Определяет, авторизован ли основной объект участника для выполнения определенной операции, описанной заданным контекстом <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see>.</summary>
+			<returns>Объект <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see>, указывающий, разрешена или запрещена операция. Возвращает значение <see cref="F:System.ComponentModel.DataAnnotations.AuthorizationResult.Allowed"></see>, если операция разрешена. Возвращает значение <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see>, отличное от NULL, если запрос был отклонен. Свойство <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage"></see> содержит сообщение об ошибке данной операции, отображаемое для пользователей. </returns>
+			<param name="authorizationContext">Контекст <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see>, в котором была запрошена авторизация.</param>
+			<param name="principal">Объект IPrincipal, который должен пройти авторизацию.</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationAttribute.FormatErrorMessage(System.String)">
+			<summary>Возвращает отформатированное сообщение об ошибке для данного атрибута <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationAttribute"></see>, чтобы представить его пользователю.</summary>
+			<returns>Сообщение об ошибке, предоставляемое пользователю.</returns>
+			<param name="operation">Имя отклоненной операции.</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationAttribute.IsAuthorized(System.Security.Principal.IPrincipal,System.ComponentModel.DataAnnotations.AuthorizationContext)">
+			<summary>Зависящий от реализации метод, определяющий, авторизован ли заданный объект IPrincipal для определенной операции, заданной объектом <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see>.</summary>
+			<returns>Объект <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see>, указывающий, разрешена или запрещена операция. Возвращает значение <see cref="F:System.ComponentModel.DataAnnotations.AuthorizationResult.Allowed"></see>, если операция разрешена. Возвращает значение <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see>, отличное от NULL, если запрос был отклонен. Свойство <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage"></see> содержит сообщение об ошибке данной операции, отображаемое для пользователей.</returns>
+			<param name="authorizationContext">Контекст <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see>, в котором была запрошена авторизация.</param>
+			<param name="principal">Объект IPrincipal, который должен пройти авторизацию.</param>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage">
+			<summary>Возвращает или задает литеральное сообщение об ошибке или ключ ресурса, которые должны быть возвращены в <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationResult.ErrorMessage"></see>.</summary>
+			<returns>Литеральная строка или ключ ресурса.</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ResourceType">
+			<summary>Возвращает или задает тип Type, который используется в качестве диспетчера ресурсов для <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage"></see>.</summary>
+			<returns>Тип Type, который используется в качестве диспетчера ресурсов, или null, если <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage"></see> содержит литеральное значение.</returns>
+		</member>
+		<member name="T:System.ComponentModel.DataAnnotations.AuthorizationContext">
+			<summary>Описывает контекст, в котором производится авторизация.</summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.#ctor(System.IServiceProvider)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> в качестве шаблона. </summary>
+			<param name="serviceProvider">Родительский интерфейс IServiceProvider, вызываемый методом <see cref="M:System.ComponentModel.DataAnnotations.AuthorizationContext.GetService(System.Type)"></see>, может быть делегирован.</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.#ctor(System.Object,System.String,System.String,System.ComponentModel.DataAnnotations.AuthorizationContext)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> с заданными экземпляром, операцией, типом операции и контекстом авторизации. </summary>
+			<param name="authorizationContext">Существующий объект <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see>, используемый в качестве шаблона.</param>
+			<param name="operationType">Описание типа операции, требующей авторизации, такое как «Запрос».</param>
+			<param name="operation">Имя операции, требующей авторизации.</param>
+			<param name="instance">Необязательный экземпляр объекта.</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.#ctor(System.Object,System.String,System.String,System.IServiceProvider,System.Collections.Generic.IDictionary{System.Object,System.Object})">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> с заданными экземпляром, операцией, типом операции, поставщиком службы и элементами. </summary>
+			<param name="items">Необязательный набор пар ключей и значений, который будет доступен потребителям через свойство <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationContext.Items"></see>. Если это значение равно null, будет создан пустой словарь.  Если значение не равно null, пары ключей и значений будут скопированы в новый словарь, чтобы потребители не смогли изменить исходный.</param>
+			<param name="operationType">Описание типа операции, требующей авторизации, такое как «Запрос».</param>
+			<param name="operation">Имя операции, требующей авторизации.</param>
+			<param name="serviceProvider">Необязательный параметр, задающий интерфейс IServiceProvider, который будет использован при вызове метода <see cref="M:System.ComponentModel.DataAnnotations.AuthorizationContext.GetService(System.Type)"></see>.</param>
+			<param name="instance">Необязательный экземпляр объекта.</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.Dispose">
+			<summary>Освобождает все ресурсы, используемые текущим экземпляром класса <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see>.</summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.GetService(System.Type)">
+			<summary>Возвращает службу заданного типа.</summary>
+			<returns>Экземпляр службы или значение null, если служба недоступна.</returns>
+			<param name="serviceType">Тип необходимой службы.</param>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.Instance">
+			<summary>Возвращает экземпляр объекта, проходящего авторизацию.</summary>
+			<returns>Экземпляр объекта, проходящего авторизацию.</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.Items">
+			<summary>Возвращает словарь пар ключей и значений, связанный с данным контекстом.</summary>
+			<returns>Словарь пар ключей и значений, связанный с данным контекстом.</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.Operation">
+			<summary>Возвращает имя операции, проходящей авторизацию.</summary>
+			<returns>Имя операции, проходящей авторизацию.</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.OperationType">
+			<summary>Возвращает строковое значение, описывающее тип операции, проходящей авторизацию.</summary>
+			<returns>Тип операции, проходящей авторизацию.</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.ServiceContainer">
+			<summary>Возвращает интерфейс IServiceContainer, который используется для добавления, удаления или получения служб, используемых при авторизации. </summary>
+			<returns>Интерфейс IServiceContainer, который используется при добавлении, удалении и получении служб при авторизации.</returns>
+		</member>
+		<member name="T:System.ComponentModel.DataAnnotations.AuthorizationResult">
+			<summary>Содержит результаты запроса на авторизацию.</summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationResult.#ctor(System.String)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see>. </summary>
+			<param name="errorMessage">Сообщение об ошибке, видимое пользователю.</param>
+		</member>
+		<member name="F:System.ComponentModel.DataAnnotations.AuthorizationResult.Allowed">
+			<summary>Показывает, что затребованная операция разрешена.</summary>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationResult.ErrorMessage">
+			<summary>Возвращает сообщение об ошибке, описывающее причину отклонения запроса на авторизацию.</summary>
+			<returns>Сообщение об ошибке, описывающее причину отклонения запроса на авторизацию.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ChangeOperation">
+			<summary>Указывает операции изменения, которые можно выполнять с объектом.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Delete">
+			<summary>Операция удаления.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Insert">
+			<summary>Операция вставки.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.ChangeOperation.None">
+			<summary>Операции изменения не выполняются.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Update">
+			<summary>Операция обновления.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ChangeSet">
+			<summary>Представляет набор изменений для обработки службой <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.#ctor(System.Collections.Generic.IEnumerable{System.ServiceModel.DomainServices.Server.ChangeSetEntry})">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>. </summary>
+			<param name="changeSetEntries">Коллекция объектов <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see>, представляемых этим объектом <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.Associate``2(``0,``1,System.Action{``0,``1})">
+			<summary>Связывает указанную сущность с сущностью хранения.</summary>
+			<param name="clientEntity">Клиентская сущность.</param>
+			<param name="storeToClientTransform">Преобразование сущности. Этот делегат будет вызываться после успешной отправки <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> и предназначен для передачи значений storeEntity обратно в entity.</param>
+			<param name="storeEntity">Сущность хранилища данных.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetAssociatedChanges``2(``0,System.Linq.Expressions.Expression{System.Func{``0,``1}})">
+			<summary>Возвращает коллекцию потомков для ассоциации, определяемой по указанной сущности и выражению.</summary>
+			<returns>Коллекция потомков для указанной ассоциации.</returns>
+			<param name="entity">Родительский экземпляр.</param>
+			<param name="expression">Выражение, ссылающееся на элемент композиционной ассоциации. Элемент должен быть помечен атрибутом <see cref="T:System.ComponentModel.DataAnnotations.CompositionAttribute"></see>.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetAssociatedChanges``2(``0,System.Linq.Expressions.Expression{System.Func{``0,``1}},System.ServiceModel.DomainServices.Server.ChangeOperation)">
+			<summary>Возвращает коллекцию потомков для ассоциации, определяемой по указанной сущности, выражению и типу операции.</summary>
+			<returns>Коллекция потомков для указанной ассоциации.</returns>
+			<param name="operationType">Тип операции, для которого возвращаются изменения.</param>
+			<param name="entity">Родительский экземпляр.</param>
+			<param name="expression">Выражение, ссылающееся на элемент композиционной ассоциации. Элемент должен быть помечен атрибутом <see cref="T:System.ComponentModel.DataAnnotations.CompositionAttribute"></see>.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetAssociatedEntities``2(``1)">
+			<summary>Возвращает коллекцию сущностей модели представления, сопоставленных с указанной клиентской сущностью хранилища данных.</summary>
+			<returns>Коллекция сущностей модели представления.</returns>
+			<param name="storeEntity">Сущность хранилища данных.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetChangeOperation(System.Object)">
+			<summary>Возвращает объект <see cref="T:System.ServiceModel.DomainServices.Server.ChangeOperation"></see> для указанного элемента этого <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>. </summary>
+			<returns>Операция <see cref="T:System.ServiceModel.DomainServices.Server.ChangeOperation"></see> для заданного объекта. Если набор <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> не содержит операцию для указанного объекта, то возвращается значение <see cref="F:System.ServiceModel.DomainServices.Server.ChangeOperation.None"></see>.</returns>
+			<param name="entity">Сущность, для которой возвращается состояние.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetOriginal``1(``0)">
+			<summary>Возвращает исходную неизменную сущность для указанной сущности.</summary>
+			<returns>Исходная неизмененная сущность для указанной clientEntity.</returns>
+			<param name="clientEntity">Сущность, измененная клиентом.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.Replace``1(``0,``0)">
+			<summary>Заменяет указанную клиентскую сущность указанной серверной сущностью во всех объектах <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see>, содержащихся в <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>.</summary>
+			<param name="clientEntity">Сущность, измененная клиентом.</param>
+			<param name="returnedEntity">Сущность, измененная сервером, которая заменяет clientEntity.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSet.ChangeSetEntries">
+			<summary>Возвращает коллекцию объектов <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see>, представляемых этим объектом <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>.</summary>
+			<returns>Коллекция объектов <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see>, представляемых этим объектом <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSet.HasError">
+			<summary>Возвращает значение, указывающее, содержатся ли ошибки в объектах <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see>.</summary>
+			<returns>Значение true, если какой-либо из объектов <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> содержит ошибку. В противном случае — значение false.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry">
+			<summary>Представляет операцию домена для выполнения по отношению к сущности.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSetEntry.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSetEntry.#ctor(System.Int32,System.Object,System.Object,System.ServiceModel.DomainServices.Server.DomainOperation)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> с заданными параметрами. </summary>
+			<param name="operation">Выполняемая операция.</param>
+			<param name="originalEntity">Исходная сущность. Может принимать значение null.</param>
+			<param name="entity">Сущность.</param>
+			<param name="id">Идентификатор клиента для сущности.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.Associations">
+			<summary>Возвращает или задает коллекцию идентификаторов сопоставленных сущностей для каждой ассоциации сущности.</summary>
+			<returns>Коллекция идентификаторов сопоставленных сущностей для каждой ассоциации сущности.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.ConflictMembers">
+			<summary>Возвращает или задает коллекцию членов, участвующих в конфликте.</summary>
+			<returns>Коллекция членов, участвующих в конфликте.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.Entity">
+			<summary>Возвращает или задает сущность, с которой выполняется операция.</summary>
+			<returns>Сущность, с которой выполняется операция.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.EntityActions">
+			<summary>Возвращает или задает пользовательские методы, вызываемые для сущности, в виде набора пар «имя метода-набор параметров».</summary>
+			<returns>Коллекция пользовательских методов, вызываемых для сущности.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.HasConflict">
+			<summary>Возвращает значение, которое указывает, содержит ли <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> конфликты.</summary>
+			<returns>Значение true, если <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> содержит конфликты. В противном случае — значение false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.HasError">
+			<summary>Возвращает значение, показывающее, обнаружены ли ошибки при обработке операции.</summary>
+			<returns>Значение true, если при обработке свойства обнаружены ошибки. В противном случае — значение false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.HasMemberChanges">
+			<summary>Возвращает или задает значение, показывающее, содержит ли сущность для этой операции измененные свойства.</summary>
+			<returns>Значение true, если сущность для этой операции содержит измененные свойства. В противном случае — значение false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.Id">
+			<summary>Возвращает или задает идентификатор клиента для сущности.</summary>
+			<returns>Идентификатор клиента для сущности.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.IsDeleteConflict">
+			<summary>Возвращает или задает значение, показывающее, связан ли конфликт с операцией удаления, что означает, что сущность больше не существует в хранилище.</summary>
+			<returns>Значение true, если конфликт связан с операцией удаления. В противном случае — значение false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.Operation">
+			<summary>Возвращает или задает операцию <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see> для выполнения с сущностью.</summary>
+			<returns>Операция <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see> для выполнения с сущностью.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.OriginalAssociations">
+			<summary>Возвращает или задает коллекцию идентификаторов для каждой ассоциации <see cref="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.OriginalEntity"></see>.</summary>
+			<returns>Коллекция идентификаторов для каждой ассоциации <see cref="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.OriginalEntity"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.OriginalEntity">
+			<summary>Возвращает или задает исходное состояние сущности, с которой выполняется операция.</summary>
+			<returns>Исходное состояние сущности, с которой выполняется операция.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.StoreEntity">
+			<summary>Возвращает или задает состояние сущности в хранилище данных.</summary>
+			<returns>Состояние сущности в хранилище данных.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.ValidationErrors">
+			<summary>Возвращает или задает ошибки проверки, обнаруженные при обработке операции.</summary>
+			<returns>Ошибки проверки, обнаруженные при обработке операции.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.CodeProcessor">
+			<summary>Предоставляет базовый класс для всех реализаций <see cref="T:System.ServiceModel.DomainServices.Server.CodeProcessor"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.CodeProcessor.#ctor(System.CodeDom.Compiler.CodeDomProvider)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.CodeProcessor"></see>. </summary>
+			<param name="codeDomProvider">Поставщик <see cref="P:System.ServiceModel.DomainServices.Server.CodeProcessor.CodeDomProvider"></see>, используемый при создании кода <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.CodeProcessor.ProcessGeneratedCode(System.ServiceModel.DomainServices.Server.DomainServiceDescription,System.CodeDom.CodeCompileUnit,System.Collections.Generic.IDictionary{System.Type,System.CodeDom.CodeTypeDeclaration})">
+			<summary>Предоставляет реализацию для завершающей обработки <see cref="T:System.CodeDom.CodeCompileUnit"></see>.</summary>
+			<param name="domainServiceDescription">Объект <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>, описывающий исследуемую службу <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</param>
+			<param name="typeMapping">Словарь, сопоставляющий службу <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> и ее связанные типы сущностей с соответствующим <see cref="T:System.CodeDom.CodeTypeDeclaration"></see>.</param>
+			<param name="codeCompileUnit">Объект <see cref="T:System.CodeDom.CodeCompileUnit"></see>, в котором создается клиентский код <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.CodeProcessor.CodeDomProvider">
+			<summary>Возвращает поставщик <see cref="P:System.ServiceModel.DomainServices.Server.CodeProcessor.CodeDomProvider"></see>, используемый при создании кода <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Поставщик <see cref="P:System.ServiceModel.DomainServices.Server.CodeProcessor.CodeDomProvider"></see>, используемый при создании кода <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DeleteAttribute">
+			<summary>Указывает, что метод <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> является методом удаления.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DeleteAttribute.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.DeleteAttribute"></see>. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainException">
+			<summary>Показывает, что во время выполнения операции домена произошла неустранимая ошибка.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> с системным сообщением, содержащим описание ошибки.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor(System.String)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> с заданным сообщением, содержащим описание ошибки.</summary>
+			<param name="message">Локализованное сообщение об ошибке.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor(System.String,System.Exception)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> с указанным сообщением об ошибке и ссылкой на внутреннее исключение, вызвавшее это исключение.</summary>
+			<param name="message">Локализованное сообщение об ошибке.</param>
+			<param name="innerException">Внутреннее исключение, являющееся причиной этого исключения.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor(System.String,System.Int32)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> с указанным сообщением об ошибке и пользовательским кодом ошибки. </summary>
+			<param name="errorCode">Пользовательский код ошибки для исключения.</param>
+			<param name="message">Локализованное сообщение об ошибке.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor(System.String,System.Int32,System.Exception)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> с указанным сообщением об ошибке, пользовательским кодом ошибки и внутренним исключением, вызвавшим данное исключение. </summary>
+			<param name="errorCode">Пользовательский код ошибки для исключения.</param>
+			<param name="message">Локализованное сообщение об ошибке.</param>
+			<param name="innerException">Внутреннее исключение, являющееся причиной этого исключения.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainException.ErrorCode">
+			<summary>Возвращает или задает пользовательский код ошибки для этого исключения.</summary>
+			<returns>Пользовательский код ошибки для этого исключения.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainOperation">
+			<summary>Указывает операции, которые могут выполняться службой <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Custom">
+			<summary>Указывает пользовательскую операцию домена, которая выполняется отложенным образом.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Delete">
+			<summary>Указывает операцию, удаляющую существующие данные.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Insert">
+			<summary>Указывает операцию, вставляющую новые данные.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Invoke">
+			<summary>Указывает пользовательскую операцию домена, которая выполняется немедленно после вызова.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.None">
+			<summary>Указывает, что не должна выполняться никакая операция.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Query">
+			<summary>Указывает операцию запроса.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Update">
+			<summary>Указывает операцию, обновляющую существующие данные.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry">
+			<summary>Представляет метод операции домена в <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationEntry.#ctor(System.Type,System.String,System.ServiceModel.DomainServices.Server.DomainOperation,System.Type,System.Collections.Generic.IEnumerable{System.ServiceModel.DomainServices.Server.DomainOperationParameter},System.ComponentModel.AttributeCollection)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>. </summary>
+			<param name="attributes">Атрибуты уровня метода для этой операции.</param>
+			<param name="domainServiceType">Тип <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>, в который входит эта операция.</param>
+			<param name="operation">Тип этой операции.</param>
+			<param name="name">Имя этой операции.</param>
+			<param name="returnType">Возвращаемый тип этой операции.</param>
+			<param name="parameters">Определения параметров для этой операции.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Invoke(System.ServiceModel.DomainServices.Server.DomainService,System.Object[])">
+			<summary>Вызывает этот объект <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>.</summary>
+			<returns>Возвращаемое значение вызванного метода.</returns>
+			<param name="domainService">Экземпляр <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>, в котором вызывается операция.</param>
+			<param name="parameters">Параметры для передачи методу.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationEntry.ToString">
+			<summary>Возвращает строковое представление операции.</summary>
+			<returns>Строковое представление объекта <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.AssociatedType">
+			<summary>Возвращает связанный тип, с которым работает эта операция <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see>.</summary>
+			<returns>Для методов запроса — тип элемента для возвращаемого типа или одноэлементный возвращаемый тип. Для всех остальных методов — тип первого параметра метода.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Attributes">
+			<summary>Возвращает атрибуты для операции.</summary>
+			<returns>Коллекция атрибутов для операции.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.DomainServiceType">
+			<summary>Возвращает тип <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>, в который входит эта операция.</summary>
+			<returns>Тип <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>, в который входит эта операция.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Name">
+			<summary>Возвращает имя операции.</summary>
+			<returns>Имя операции.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Operation">
+			<summary>Возвращает тип операции домена, реализованной в методе.</summary>
+			<returns>Тип операции домена, реализованной в методе.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.OperationAttribute">
+			<summary>Возвращает атрибут, содержащий метаданные об операции.</summary>
+			<returns>Атрибут, содержащий метаданные об операции.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Parameters">
+			<summary>Возвращает параметры операции.</summary>
+			<returns>Параметры операции.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.ReturnType">
+			<summary>Возвращает возвращаемый тип операции.</summary>
+			<returns>Возвращаемый тип операции.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainOperationParameter">
+			<summary>Представляет параметр операции <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationParameter.#ctor(System.String,System.Type,System.ComponentModel.AttributeCollection)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationParameter"></see> с указанным именем, типом параметра и коллекцией атрибутов. </summary>
+			<param name="parameterType">Тип параметра.</param>
+			<param name="name">Имя параметра.</param>
+			<param name="attributes">Набор атрибутов для параметра.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationParameter.#ctor(System.String,System.Type,System.ComponentModel.AttributeCollection,System.Boolean)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationParameter"></see> с указанным именем, типом параметра, коллекцией атрибутов и показывает, что параметр является выходным. </summary>
+			<param name="parameterType">Тип параметра.</param>
+			<param name="name">Имя параметра.</param>
+			<param name="attributes">Коллекция атрибутов для параметра.</param>
+			<param name="isOut">Значение true, если параметр является выходным. В противном случае — значение false.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationParameter.ToString">
+			<summary>Возвращает строковое представление параметра.</summary>
+			<returns>Строковое представление <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationParameter"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationParameter.Attributes">
+			<summary>Возвращает коллекцию атрибутов для параметра.</summary>
+			<returns>Коллекция атрибутов для параметра.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationParameter.IsOut">
+			<summary>Возвращает значение, которое показывает, является ли параметр выходным.</summary>
+			<returns>Значение true, если параметр является выходным. В противном случае — значение false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationParameter.Name">
+			<summary>Возвращает имя параметра.</summary>
+			<returns>Имя параметра.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationParameter.ParameterType">
+			<summary>Возвращает тип параметра.</summary>
+			<returns>Тип параметра.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainOperationType">
+			<summary>Указывает тип выполняемой операции домена.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperationType.Invoke">
+			<summary>Указывает, что выполняется операция вызова.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperationType.Metadata">
+			<summary>Указывает, что выполняется операция анализа метаданных.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperationType.Query">
+			<summary>Указывает, что выполняется операция запроса.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperationType.Submit">
+			<summary>Указывает, что выполняется операция отправки.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainService">
+			<summary>Предоставляет базовый класс для всех реализаций <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.AuthorizeChangeSet">
+			<summary>Возвращает значение, которое показывает, разрешается ли пользователю отправлять указанный набор <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>.</summary>
+			<returns>Значение true, если пользователю разрешается отправлять набор <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>. В противном случае — значение false.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Count``1(System.Linq.IQueryable{``0})">
+			<summary>Возвращает количество строк в IQueryable.</summary>
+			<returns>Общее количество строк, если общие значения поддерживаются. В противном случае — значение -1.</returns>
+			<param name="query">Запрос, для которого возвращается количество.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Dispose">
+			<summary>Освобождает все ресурсы, используемые текущим экземпляром класса <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Dispose(System.Boolean)">
+			<summary>Освобождает все ресурсы, используемые текущим экземпляром класса <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<param name="disposing">Значение true, если в данный момент выполняется освобождение ресурсов экземпляра <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.ExecuteChangeSet">
+			<summary>Вызывает <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> для каждой операции из набора <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>.</summary>
+			<returns>Значение true, если набор <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> обработан успешно. В противном случае — значение false.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Initialize(System.ServiceModel.DomainServices.Server.DomainServiceContext)">
+			<summary>Инициализирует этот экземпляр <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<param name="context"><see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see> для этого экземпляра <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>. </param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Invoke(System.ServiceModel.DomainServices.Server.InvokeDescription,System.Collections.Generic.IEnumerable{System.ComponentModel.DataAnnotations.ValidationResult}@)">
+			<summary>Вызывает указанную операцию.</summary>
+			<returns>Возвращаемое значение вызванной операции.</returns>
+			<param name="validationErrors">Коллекция выходных параметров, к которой будут добавляться ошибки проверки. Если ошибки проверки не обнаружены, задается значение null.</param>
+			<param name="invokeDescription">Описание выполняемой операции вызова.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.IsAuthorized(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object)">
+			<summary>Запрашивает авторизацию для указанной <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>.</summary>
+			<returns>Результаты авторизации. Значение <see cref="F:System.ComponentModel.DataAnnotations.AuthorizationResult.Allowed"></see> показывает, что запрос на авторизацию выполнен.  Любое другое значение означает отказ в авторизации.</returns>
+			<param name="domainOperationEntry"><see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> для авторизации.</param>
+			<param name="entity">Необязательный экземпляр сущности для авторизации. Значение null допускается для запросов, а также когда определяется возможность выполнения операции вне контекста отправки.  Во время отправки или вызова, если доступен экземпляр сущности, то это значение будет отлично от null.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.OnError(System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo)">
+			<summary>Вызывается, если при обработке операции <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> происходит неустранимая ошибка.</summary>
+			<param name="errorInfo">Сведения о произошедшей ошибке.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.PersistChangeSet">
+			<summary>Завершает изменения после вызова всех операций из набора <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>.</summary>
+			<returns>Значение true, если <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> сохранен успешно. В противном случае — значение false.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Query(System.ServiceModel.DomainServices.Server.QueryDescription,System.Collections.Generic.IEnumerable{System.ComponentModel.DataAnnotations.ValidationResult}@,System.Int32@)">
+			<summary>Выполняет операцию запроса, определяемую указанным <see cref="T:System.ServiceModel.DomainServices.Server.QueryDescription"></see>.</summary>
+			<returns>Результаты запроса или значение null, если результаты отсутствуют.</returns>
+			<param name="validationErrors">После завершения этого метода содержит коллекцию ошибок проверки. Если ошибки проверки не обнаружены, этот параметр принимает значение null.</param>
+			<param name="totalCount">После завершения этого метода содержит общее число строк на основе указанного запроса без разбиения на страницы.</param>
+			<param name="queryDescription">Описание выполняемого запроса.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Submit(System.ServiceModel.DomainServices.Server.ChangeSet)">
+			<summary>Выполняет операции, определяемые указанным набором <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>, вызывая все соответствующие операции домена.</summary>
+			<returns>Значение true, если отправка выполнена успешно. В противном случае — значение false.</returns>
+			<param name="changeSet">Набор <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> для отправки.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.ValidateChangeSet">
+			<summary>Проверяет весь набор <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> перед вызовом <see cref="M:System.ServiceModel.DomainServices.Server.DomainService.ExecuteChangeSet"></see>.</summary>
+			<returns>Значение true, если все операции из набора <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> прошли проверку. В противном случае — значение false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.AuthorizationContext">
+			<summary>Возвращает или задает необязательный шаблон <see cref="P:System.ServiceModel.DomainServices.Server.DomainService.AuthorizationContext"></see>, используемый для <see cref="M:System.ServiceModel.DomainServices.Server.DomainService.IsAuthorized(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object)"></see>.</summary>
+			<returns>Шаблон, используемый для <see cref="M:System.ServiceModel.DomainServices.Server.DomainService.IsAuthorized(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object)"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.ChangeSet">
+			<summary>Возвращает текущий <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>.</summary>
+			<returns>Текущий набор <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> или значение null, если не выполняются операции изменения.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.Factory">
+			<summary>Возвращает или задает фабрику <see cref="T:System.ServiceModel.DomainServices.Server.IDomainServiceFactory"></see>, используемую для создания новых экземпляров <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Фабрика <see cref="T:System.ServiceModel.DomainServices.Server.IDomainServiceFactory"></see>, используемая для создания новых экземпляров <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.ServiceContext">
+			<summary>Возвращает активный контекст <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see> для этой службы <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Активный контекст <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see> для этой службы <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.ServiceDescription">
+			<summary>Возвращает <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see> для этой службы <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see> для этой службы <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.ValidationContext">
+			<summary>Возвращает или задает необязательный контекст <see cref="T:System.ComponentModel.DataAnnotations.ValidationContext"></see>, используемый для всех операций проверки, вызываемых службой <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Контекст <see cref="T:System.ComponentModel.DataAnnotations.ValidationContext"></see>, используемый для всех операций проверки, вызываемых службой <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceContext">
+			<summary>Представляет среду выполнения для операций, выполняемых службой <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceContext.#ctor(System.IServiceProvider,System.ServiceModel.DomainServices.Server.DomainOperationType)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see>. </summary>
+			<param name="operationType">Тип выполняемой операции.</param>
+			<param name="serviceProvider">Поставщик службы.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceContext.GetService(System.Type)">
+			<summary>Возвращает объект службы указанного типа.</summary>
+			<returns>Объект службы типа serviceType или значение null, если отсутствует объект службы типа serviceType.</returns>
+			<param name="serviceType">Тип нужной службы.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceContext.Operation">
+			<summary>Возвращает выполняемую операцию.</summary>
+			<returns>Выполняемая операция.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceContext.OperationType">
+			<summary>Возвращает тип выполняемой операции.</summary>
+			<returns>Тип выполняемой операции.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceContext.User">
+			<summary>Возвращает пользователя для этого экземпляра контекста.</summary>
+			<returns>Пользователь для этого экземпляра контекста.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription">
+			<summary>Представляет сведения о службе <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.AddOperation(System.ServiceModel.DomainServices.Server.DomainOperationEntry)">
+			<summary>Добавляет указанную операцию в это описание.</summary>
+			<param name="operation">Добавляемая операция.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetCustomMethod(System.Type,System.String)">
+			<summary>Возвращает пользовательский метод <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> с указанным именем, связанный с указанным типом сущности.</summary>
+			<returns>Операция <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> для пользовательского метода, или значение null, если операция не найдена.</returns>
+			<param name="entityType">Тип сущности, с которым связан пользовательский метод.</param>
+			<param name="methodName">Имя пользовательского метода.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetCustomMethods(System.Type)">
+			<summary>Возвращает коллекцию пользовательских методов, определенных для указанного типа сущности в соответствующей службе <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Коллекция пользовательских методов, определенных для указанного типа сущности.</returns>
+			<param name="entityType">Тип сущности, связанный с получаемыми пользовательскими методами.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetDescription(System.Type)">
+			<summary>Возвращает объект <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see> для указанного типа <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Описание для указанного типа службы домена.</returns>
+			<param name="domainServiceType">Тип службы домена, для которого возвращается описание.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetEntityBaseType(System.Type)">
+			<summary>Возвращает базовый тип для указанного типа сущности.</summary>
+			<returns>Базовый тип или значение null, если для указанного типа entityType нет видимых базовых типов.</returns>
+			<param name="entityType">Тип сущности, для которого требуется базовый тип.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetInvokeOperation(System.String)">
+			<summary>Возвращает операцию вызова <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> с указанным именем.</summary>
+			<returns>Объект <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> для указанного имени операции.</returns>
+			<param name="operationName">Имя операции.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetParentAssociations(System.Type)">
+			<summary>Возвращает все композиционные ассоциации, составляющие указанный тип.</summary>
+			<returns>Коллекция экземпляров <see cref="T:System.ComponentModel.PropertyDescriptor"></see> для каждой родительской ассоциации. Коллекция может быть пустой.</returns>
+			<param name="entityType">Проверяемый тип.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetQueryMethod(System.String)">
+			<summary>Возвращает метод запроса <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> с указанным именем.</summary>
+			<returns>Объект <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> для указанного имени запроса.</returns>
+			<param name="queryName">Имя запроса.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetRootEntityType(System.Type)">
+			<summary>Возвращает корневой тип для указанного типа сущности.</summary>
+			<returns>Тип корня или значение null, если для заданного типа entityType нет базовых типов.</returns>
+			<param name="entityType">Тип сущности, для которого требуется корневой тип.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetSerializationType(System.Type)">
+			<summary>Возвращает соответствующий тип, предоставляемый службой домена, с учетом наследования.</summary>
+			<returns>Соответствующий тип, предоставляемый службой домена, или значение null, если указанный тип не является типом сущности.</returns>
+			<param name="type">Тип объекта.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetSubmitMethod(System.Type,System.ServiceModel.DomainServices.Server.DomainOperation)">
+			<summary>Возвращает метод отправки для указанного типа сущности и <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see>.</summary>
+			<returns>Метод отправки для указанного типа сущности и <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see>, либо значение null, если метод не найден.</returns>
+			<param name="entityType">Тип сущности.</param>
+			<param name="operation">Тип <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see>, для которого возвращается метод. Должно быть <see cref="F:System.ServiceModel.DomainServices.Server.DomainOperation.Insert"></see>, <see cref="F:System.ServiceModel.DomainServices.Server.DomainOperation.Update"></see> или <see cref="F:System.ServiceModel.DomainServices.Server.DomainOperation.Delete"></see>.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.IsOperationSupported(System.Type,System.ServiceModel.DomainServices.Server.DomainOperation)">
+			<summary>Возвращает значение, которое показывает, поддерживается ли указанная операция изменения для указанного типа.</summary>
+			<returns>Значение true, если операция поддерживается. В противном случае — значение false.</returns>
+			<param name="entityType">Проверяемый тип сущности.</param>
+			<param name="operationType">Проверяемый тип операции. Должно быть <see cref="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Insert"></see>, <see cref="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Update"></see> или <see cref="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Delete"></see>.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.Attributes">
+			<summary>Возвращает или задает коллекцию атрибутов для типа <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Коллекция атрибутов для типа <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.ComplexTypes">
+			<summary>Возвращает сложные типы, предоставляемые <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Сложные типы, предоставляемые <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.DomainOperationEntries">
+			<summary>Возвращает коллекцию экземпляров <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> для <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Коллекция экземпляров <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> для <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.DomainServiceType">
+			<summary>Возвращает тип службы <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Тип <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.EntityTypes">
+			<summary>Возвращает типы сущностей, доступные в службе <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Коллекция типов сущностей, доступных в службе <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.RootEntityTypes">
+			<summary>Возвращает все корневые типы сущности, доступные в службе домена.</summary>
+			<returns>Коллекция корневых типов сущности, доступных в службе домена.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider">
+			<summary>Создает объект <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see> для службы <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.#ctor(System.Type,System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see>. </summary>
+			<param name="domainServiceType">Тип <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>, для которого этот поставщик будет создавать описание.</param>
+			<param name="parent">Существующий родительский поставщик описания. Это значение может быть равно null.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.CreateDescription">
+			<summary>Создает объект <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>.</summary>
+			<returns>Новое пустое описание.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.CreateDescription(System.ServiceModel.DomainServices.Server.DomainServiceDescription)">
+			<summary>Создает объект <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see> на основе указанного описания.</summary>
+			<returns>Новое описание, основанное на указанном описании.</returns>
+			<param name="baseDescription">Базовое описание.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.GetDescription">
+			<summary>Возвращает описание для типа <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Описание для типа <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.GetOperationAttributes(System.ServiceModel.DomainServices.Server.DomainOperationEntry)">
+			<summary>Возвращает коллекцию атрибутов для указанной операции.</summary>
+			<returns>Коллекция атрибутов для указанной операции.</returns>
+			<param name="operation">Операция, для которой возвращаются атрибуты.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.GetTypeDescriptor(System.Type,System.ComponentModel.ICustomTypeDescriptor)">
+			<summary>Возвращает TypeDescriptor для указанного типа с использованием указанного родительского дескриптора в качестве базы.</summary>
+			<returns>Объект TypeDescriptor для указанного типа.</returns>
+			<param name="type">Тип, для которого возвращается дескриптор.</param>
+			<param name="parent">Родительский дескриптор.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.IsEntityType(System.Type)">
+			<summary>Определяет, является ли указанный тип типом сущности, вызывая метод <see cref="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.LookupIsEntityType(System.Type)"></see> всех объектов <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see> в цепочке поставщиков для службы домена.</summary>
+			<returns>Значение true, если тип является сущностью. В противном случае — значение false.</returns>
+			<param name="type">Проверяемый тип.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.LookupIsEntityType(System.Type)">
+			<summary>Определяет, является ли указанный тип типом сущности.</summary>
+			<returns>Значение true, если тип считается сущностью. В противном случае — значение false. Базовая реализация возвращает значение false.</returns>
+			<param name="type">Проверяемый тип.</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute">
+			<summary>Указывает поставщик <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see> для типа <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute.#ctor(System.Type)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute"></see>. </summary>
+			<param name="domainServiceDescriptionProviderType">Тип <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see>.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute.CreateProvider(System.Type,System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider)">
+			<summary>Создает экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see>.</summary>
+			<returns>Поставщик описания.</returns>
+			<param name="domainServiceType">Тип <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>, для которого создается поставщик описания.</param>
+			<param name="parent">Родительский поставщик. Может принимать значение null.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute.DomainServiceDescriptionProviderType">
+			<summary>Возвращает тип <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see>.</summary>
+			<returns>Тип <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute.TypeId">
+			<summary>Возвращает уникальный идентификатор для этого атрибута.</summary>
+			<returns>Уникальный идентификатор для этого атрибута.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo">
+			<summary>Содержит сведения о неустранимой ошибке, которая произошла во время обработки операции <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo.#ctor(System.Exception)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo"></see>. </summary>
+			<param name="exception">Произошедшее исключение.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo.Error">
+			<summary>Возвращает или задает произошедшее исключение.</summary>
+			<returns>Произошедшее исключение.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ExcludeAttribute">
+			<summary>Указывает, что элемент сущности не будет существовать в клиентском представлении сущности, созданном в коде, и значение не должно отправляться клиенту.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ExcludeAttribute.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.ExcludeAttribute"></see>. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.IDomainServiceFactory">
+			<summary>Предоставляет интерфейс для реализации фабрики <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IDomainServiceFactory.CreateDomainService(System.Type,System.ServiceModel.DomainServices.Server.DomainServiceContext)">
+			<summary>Создает новый экземпляр <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Экземпляр <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+			<param name="domainServiceType">Тип создаваемой службы <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</param>
+			<param name="context">Текущий контекст <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see>.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IDomainServiceFactory.ReleaseDomainService(System.ServiceModel.DomainServices.Server.DomainService)">
+			<summary>Освобождает существующий экземпляр <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<param name="domainService">Освобождаемый экземпляр <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.IgnoreAttribute">
+			<summary>Указывает. что метод в службе <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> не является операцией домена.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IgnoreAttribute.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.IgnoreAttribute"></see>. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.IncludeAttribute">
+			<summary>Указывает, что ассоциация должна входить во все клиентские сущности, создаваемые в коде.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IncludeAttribute.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.IncludeAttribute"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IncludeAttribute.#ctor(System.String,System.String)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.IncludeAttribute"></see> с указанной проекцией элемента. </summary>
+			<param name="memberName">Имя элемента, которое будет создаваться в коде для проецируемого элемента.</param>
+			<param name="path">Пунктиром показан путь перехода от элемента, к которому применяется этот атрибут, к элементу для проецирования. Проецируемый элемент должен быть скаляром.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.IncludeAttribute.IsProjection">
+			<summary>Возвращает значение, показывающее, задает ли этот атрибут проекцию элемента.</summary>
+			<returns>Значение true, если атрибут задает проекцию элемента. В противном случае — значение false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.IncludeAttribute.MemberName">
+			<summary>Возвращает имя элемента назначения для проекции.</summary>
+			<returns>Имя элемента назначения для проекции.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.IncludeAttribute.Path">
+			<summary>Возвращает путь проекции элемента.</summary>
+			<returns>Путь проекции элемента.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.IncludeAttribute.TypeId">
+			<summary>Возвращает уникальный идентификатор для этого атрибута.</summary>
+			<returns>Уникальный идентификатор для этого атрибута.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.InsertAttribute">
+			<summary>Указывает, что метод <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> является методом вставки.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.InsertAttribute.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.InsertAttribute"></see>. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.InvokeAttribute">
+			<summary>Указывает, что метод <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> является операцией вызова.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.InvokeAttribute.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.InvokeAttribute"></see>. </summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.InvokeAttribute.HasSideEffects">
+			<summary>Возвращает или задает значение, показывающее, имеет ли операция вызова побочные эффекты.</summary>
+			<returns>Значение true, если операция имеет побочные эффекты. В противном случае — значение false. Значение по умолчанию — true.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.InvokeDescription">
+			<summary>Представляет операцию вызова, обрабатываемую службой домена.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.InvokeDescription.#ctor(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object[])">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.InvokeDescription"></see>. </summary>
+			<param name="domainOperationEntry">Операция вызова для обработки.</param>
+			<param name="parameterValues">Значения параметров для метода, если они необходимы.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.InvokeDescription.Method">
+			<summary>Возвращает операцию запроса для обработки.</summary>
+			<returns>Операция запроса для обработки.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.InvokeDescription.ParameterValues">
+			<summary>Возвращает значения параметров для метода, если они необходимы.</summary>
+			<returns>Значения параметров для метода.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.OutputCacheAttribute">
+			<summary>Предоставляет декларативный способ включить кэширование вывода.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.#ctor(System.ServiceModel.DomainServices.Server.OutputCacheLocation)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheAttribute"></see>, используя заданное значение <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheLocation"></see>. </summary>
+			<param name="location">Расположение для применения кэширования.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.#ctor(System.String)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheAttribute"></see> с указанным профилем кэша. </summary>
+			<param name="cacheProfile">Имя параметров кэша.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.#ctor(System.ServiceModel.DomainServices.Server.OutputCacheLocation,System.Int32)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheAttribute"></see> с указанным <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheLocation"></see> и продолжительностью. </summary>
+			<param name="location">Расположение для применения кэширования.</param>
+			<param name="duration">Продолжительность кэширования ответа, в секундах.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.CacheProfile">
+			<summary>Возвращает имя параметров кэша.</summary>
+			<returns>Имя параметров кэша.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.Duration">
+			<summary>Возвращает продолжительность кэширования ответа в секундах.</summary>
+			<returns>Продолжительность кэширования ответа, в секундах.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.Location">
+			<summary>Возвращает расположения для применения кэширования.</summary>
+			<returns>Расположения, в которых содержимое кэшируется.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.SqlCacheDependencies">
+			<summary>Возвращает или задает зависимости кэша SQL.</summary>
+			<returns>Зависимости кэша SQL.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.UseSlidingExpiration">
+			<summary>Возвращает или задает значение, указывающее, используется ли в продолжительности скользящий срок или абсолютный срок.</summary>
+			<returns>Значение true, если в продолжительности используется скользящий срок. Значение false, если в продолжительности используется абсолютный срок.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.VaryByHeaders">
+			<summary>Возвращает или задает заголовки, на которых основан кэшируемый ответ.</summary>
+			<returns>Заголовки, на которых основан кэшируемый ответ.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.OutputCacheLocation">
+			<summary>Указывает значения для управления расположением HTTP-ответа с кэшируемым выводом для ресурса.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.Any">
+			<summary>Кэш вывода может располагаться на клиенте обозревателя (где был сформирован запрос), на прокси-сервере (или любом другом сервере), участвующем в запросе, или на сервере, где обрабатывался запрос.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.Client">
+			<summary>Кэш вывода расположен на клиенте обозревателя, где сформирован запрос.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.Downstream">
+			<summary>Кэш вывода может храниться на любом устройстве с поддержкой кэширования HTTP 1.1, кроме исходного сервера. Сюда входят прокси-серверы и клиент, сформировавший запрос.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.None">
+			<summary>Кэш вывода отключен для запрашиваемой страницы.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.Server">
+			<summary>Кэш вывода расположен на веб-сервере, обрабатывающем запрос.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.ServerAndClient">
+			<summary>Кэш вывода может храниться только на исходном сервере или на запрашивающем клиенте. Кэширование ответов на прокси-серверах запрещено.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.QueryAttribute">
+			<summary>Указывает, что метод <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> является методом запроса.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.QueryAttribute.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.QueryAttribute"></see>. </summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryAttribute.HasSideEffects">
+			<summary>Возвращает или задает значение, показывающее, имеет ли метод запроса побочные эффекты.</summary>
+			<returns>Значение true, если метод запроса имеет побочные эффекты. В противном случае — значение false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryAttribute.IsComposable">
+			<summary>Возвращает или задает значение, показывающее, допускает ли метод запроса составление запроса.</summary>
+			<returns>Значение true, если метод запроса допускает составление запроса. В противном случае — значение false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryAttribute.IsDefault">
+			<summary>Возвращает или задает значение, показывающее, должен ли метод запроса обрабатываться как запрос по умолчанию, если доступно несколько методов запроса.</summary>
+			<returns>Значение true, если метод запроса является запросом по умолчанию. В противном случае — значение false. Значение по умолчанию — false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryAttribute.ResultLimit">
+			<summary>Возвращает или задает максимальное число результатов, возвращаемое операцией запроса.</summary>
+			<returns>Максимальное число результатов, возвращаемое операцией запроса. Значение по умолчанию — 0, что означает неограниченное количество.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.QueryDescription">
+			<summary>Представляет операцию запроса для обработки службой <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.QueryDescription.#ctor(System.ServiceModel.DomainServices.Server.DomainOperationEntry)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.QueryDescription"></see>, используя указанное значение <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>. </summary>
+			<param name="domainOperationEntry">Операция запроса для обработки.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.QueryDescription.#ctor(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object[])">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.QueryDescription"></see> с указанной <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> и значениями параметров.</summary>
+			<param name="domainOperationEntry">Операция запроса для обработки.</param>
+			<param name="parameterValues">Значения параметров для метода, если они необходимы.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.QueryDescription.#ctor(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object[],System.Boolean,System.Linq.IQueryable)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.QueryDescription"></see> с указанной <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>, значениями параметров, флагом, показывающим, нужно ли вычислять общее количество сущностей и включать его в результат, и дополнительным запросом.</summary>
+			<param name="includeTotalCount">Значение true, если необходимо общее количество сущностей. В противном случае — значение false.</param>
+			<param name="domainOperationEntry">Операция запроса для обработки.</param>
+			<param name="query">Дополнительный запрос, составляемый по результатам.</param>
+			<param name="parameterValues">Значения параметров для метода, если они необходимы.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryDescription.IncludeTotalCount">
+			<summary>Возвращает значение, показывающее, нужно ли автоматически вычислять общее количество сущностей и включать его в результат.</summary>
+			<returns>Значение true, если необходимо автоматически вычислять общее количество сущностей и включать его в результат. В противном случае — значение false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryDescription.Method">
+			<summary>Возвращает операцию запроса для обработки.</summary>
+			<returns>Операция запроса для обработки.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryDescription.ParameterValues">
+			<summary>Возвращает значения параметров для метода.</summary>
+			<returns>Значения параметров для метода или пустая коллекция, если параметры не требуются.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryDescription.Query">
+			<summary>Возвращает запрос, составляемый по результатам.</summary>
+			<returns>Запрос, составляемый по результатам.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.RequiresAuthenticationAttribute">
+			<summary>Указывает, что операцию домена может вызывать только пользователь, прошедший проверку подлинности.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.RequiresAuthenticationAttribute.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.RequiresAuthenticationAttribute"></see>. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute">
+			<summary>Указывает набор ролей, которым разрешается вызывать <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute.#ctor(System.String)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute"></see> с указанной ролью. </summary>
+			<param name="role">Роль, в которую должен входить текущий пользователь перед вызовом операции домена.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute.#ctor(System.String[])">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute"></see> с заданным набором ролей. </summary>
+			<param name="roles">Набор ролей, которым разрешается вызывать операцию домена.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute.Roles">
+			<summary>Возвращает роли, которым разрешается вызывать операцию.</summary>
+			<returns>Роли, которым разрешается вызывать операцию.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute.TypeId">
+			<summary>Возвращает уникальный идентификатор для этого атрибута.</summary>
+			<returns>Уникальный идентификатор для этого атрибута.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.UpdateAttribute">
+			<summary>Указывает, что метод <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> является методом обновления.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.UpdateAttribute.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.UpdateAttribute"></see>. </summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.UpdateAttribute.UsingCustomMethod">
+			<summary>Возвращает или задает значение, показывающее, является ли метод пользовательской операцией обновления.</summary>
+			<returns>Значение true, если метод является пользовательской операцией обновления. В противном случае — значение false.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ValidationResultInfo">
+			<summary>Содержит сведения об ошибке, произошедшей при выполнении операции на сервере.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ValidationResultInfo.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.ValidationResultInfo"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ValidationResultInfo.#ctor(System.String,System.Collections.Generic.IEnumerable{System.String})">
+			<summary>Инициализация нового экземпляра класса <see cref="T:System.ServiceModel.DomainServices.Server.ValidationResultInfo"></see> с локализованным сообщением об ошибке и коллекцией имен элементов, которые стали источником ошибки.</summary>
+			<param name="message">Локализованное сообщение об ошибке.</param>
+			<param name="sourceMemberNames">Имена членов, которые стали источником ошибки.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ValidationResultInfo.#ctor(System.String,System.Int32,System.String,System.Collections.Generic.IEnumerable{System.String})">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.ValidationResultInfo"></see> с локализованной ошибкой, кодом ошибки, трассировкой стека и коллекцией имен элементов, которые стали источником ошибки.</summary>
+			<param name="errorCode">Пользовательский код ошибки.</param>
+			<param name="stackTrace">Трассировка стека для ошибки.</param>
+			<param name="message">Локализованное сообщение об ошибке.</param>
+			<param name="sourceMemberNames">Коллекция имен членов, которые стали источником ошибки.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ValidationResultInfo.GetHashCode">
+			<summary>Возвращает хэш-код для этого объекта.</summary>
+			<returns>Хэш-код для этого объекта.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ValidationResultInfo.ErrorCode">
+			<summary>Возвращает или задает пользовательский код ошибки.</summary>
+			<returns>Пользовательский код ошибки.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ValidationResultInfo.Message">
+			<summary>Возвращает или задает сообщение об ошибке.</summary>
+			<returns>Сообщение об ошибке.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ValidationResultInfo.SourceMemberNames">
+			<summary>Возвращает или задает имена членов, которые стали источником ошибки.</summary>
+			<returns>Имена членов, которые стали источником ошибки.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ValidationResultInfo.StackTrace">
+			<summary>Возвращает или задает трассировку стека для ошибки.</summary>
+			<returns>Трассировка стека для ошибки.</returns>
+		</member>
+		<member name="N:System.ServiceModel.DomainServices.Server.ApplicationServices">
+			<summary>Предоставляет классы для реализации проверки подлинности, ролей и профилей в виде службы домена.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1">
+			<summary>Предоставляет базовую службу домена, в которой инкапсулируется домен проверки подлинности.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.ClearAuthenticationToken">
+			<summary>Очищает выпущенный маркер проверки подлинности.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.CreateUser">
+			<summary>Создает новый экземпляр класса T и инициализирует его значениями по умолчанию.</summary>
+			<returns>Новый экземпляр класса T.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.GetAnonymousUser">
+			<summary>Возвращает анонимного пользователя.</summary>
+			<returns>Анонимный пользователь. Это значение никогда не равно null.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.GetAuthenticatedUser(System.Security.Principal.IPrincipal)">
+			<summary>Возвращает пользователя для участника, прошедшего проверку подлинности.</summary>
+			<returns>Пользователь для участника, прошедшего проверку подлинности. Это значение никогда не равно null.</returns>
+			<param name="principal">Участник, для которого возвращается пользователь.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.GetUser">
+			<summary>Возвращает участника и профиль для текущего пользователя.</summary>
+			<returns>Перечисление с единственным пользователем.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.IssueAuthenticationToken(System.Security.Principal.IPrincipal,System.Boolean)">
+			<summary>Выпускает маркер для участника, прошедшего проверку подлинности.</summary>
+			<param name="principal">Участник, прошедший проверку подлинности.</param>
+			<param name="isPersistent">Значение, показывающее, должен ли маркер сохраняться между сеансами.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.Login(System.String,System.String,System.Boolean,System.String)">
+			<summary>Проводит проверку подлинности пользователя с указанным именем и паролем, а затем возвращает пользователя.</summary>
+			<returns>Отдельный пользователь или значение null, если проверка подлинности не пройдена.</returns>
+			<param name="customData">Необязательные данные, зависящие от реализации. В этом базовом классе они не используются.</param>
+			<param name="userName">Имя пользователя, подлинность которого проверяется.</param>
+			<param name="isPersistent">Значение, показывающее, должна ли проверка подлинности сохраняться между сеансами.</param>
+			<param name="password">Пароль пользователя, подлинность которого проверяется.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.Logout">
+			<summary>Выполняет выход пользователя, прошедшего проверку подлинности.</summary>
+			<returns>Одиночный пользователь по умолчанию.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.UpdateUser(`0)">
+			<summary>Обновляет профиль для пользователя, прошедшего проверку подлинности.</summary>
+			<param name="user">Обновленный пользователь.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.UpdateUserCore(`0)">
+			<summary>Обновляет данные пользователя для удостоверения, прошедшего проверку подлинности.</summary>
+			<param name="user">Обновленный пользователь.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.ValidateUser(System.String,System.String)">
+			<summary>Проверяет допустимость предоставленного имени пользователя и пароля.</summary>
+			<returns>Значение true, если пользователь допустим. В противном случае — значение false.</returns>
+			<param name="userName">Возвращает имя пользователя для проверки.</param>
+			<param name="password">Пароль заданного пользователя.</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationServiceAttribute">
+			<summary>Назначает службу домена в качестве службы проверки подлинности.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationServiceAttribute.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationServiceAttribute"></see>. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1">
+			<summary>Определяет методы для экземпляров службы домена, в которых инкапсулируется домен проверки подлинности.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1.GetUser">
+			<summary>Возвращает участника и профиль для текущего пользователя.</summary>
+			<returns>Перечисление с единственным пользователем. Если пользователь не прошел проверку подлинности, возвращается анонимный пользователь.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1.Login(System.String,System.String,System.Boolean,System.String)">
+			<summary>Проводит проверку подлинности пользователя с указанным именем и паролем, а затем возвращает пользователя.</summary>
+			<returns>Отдельный пользователь или значение null, если проверка подлинности не пройдена.</returns>
+			<param name="customData">Необязательные данные, зависящие от реализации.</param>
+			<param name="userName">Имя пользователя, подлинность которого проверяется.</param>
+			<param name="isPersistent">Значение true, если проверка подлинности должна сохраняться между сеансами. В противном случае — значение false.</param>
+			<param name="password">Пароль пользователя, подлинность которого проверяется.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1.Logout">
+			<summary>Выполняет выход пользователя, прошедшего проверку подлинности.</summary>
+			<returns>Одиночный пользователь по умолчанию.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1.UpdateUser(`0)">
+			<summary>Обновляет профиль для пользователя, прошедшего проверку подлинности.</summary>
+			<param name="user">Обновленный пользователь.</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.IUser">
+			<summary>Определяет методы для пользовательских сущностей, передающих клиенту значения участников.</summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.IUser.Name">
+			<summary>Возвращает или задает имя.</summary>
+			<returns>Имя пользователя.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.IUser.Roles">
+			<summary>Возвращает или задает роли пользователя.</summary>
+			<returns>Роли пользователя.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute">
+			<summary>Описывает порядок поддержки свойства в профиле ASP.NET.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute"></see>. </summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute.Alias">
+			<summary>Возвращает или задает имя элемента, обеспечивающего поддержку свойства в профиле ASP.NET.</summary>
+			<returns>Имя элемента, обеспечивающего поддержку свойства в профиле ASP.NET.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute.IsExcluded">
+			<summary>Возвращает или задает значение, показывающее, обеспечивает ли элемент профиля поддержку свойства.</summary>
+			<returns>Значение true, если элемент профиля не поддерживает свойство. В противном случае — значение false.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase">
+			<summary>Служит базовым классом для пользовательских сущностей, передающих клиенту значения участников.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.IsInRole(System.String)">
+			<summary>Определяет, принадлежит ли текущий пользователь указанной роли.</summary>
+			<returns>Значение true, если текущий пользователь принадлежит указанной роли. В противном случае — значение false.</returns>
+			<param name="role">Имя роли, членство в которой проверяется.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.IsAuthenticated">
+			<summary>Возвращает значение, показывающее, прошел ли пользователь проверку подлинности.</summary>
+			<returns>Значение true, если свойство <see cref="P:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.Name"></see> не пусто и не имеет значение null. В противном случае — значение false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.Name">
+			<summary>Возвращает или задает имя пользователя.</summary>
+			<returns>Имя пользователя. Значением по умолчанию является null.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.Roles">
+			<summary>Возвращает или задает роли, в которые входит пользователь.</summary>
+			<returns>Роли, в которые входит пользователь. Значением по умолчанию является null.</returns>
+		</member>
+	</members>
+</doc>

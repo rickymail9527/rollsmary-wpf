@@ -1,0 +1,61 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+
+ CREATE PROCEDURE [dbo].[spqGetHaveStoreChipNotRollingByHour]
+ /*
+	EXEC [dbo].[spqGetHaveStoreChipNotRollingByHour] 10, '1000000001', '', '', 0, ''
+ */
+
+ (
+ 	@pCompNo	INT,
+	@pCageCodeIn varchar(14),
+ 	@pFAgentCode	NVARCHAR(20),
+	@pTAgentCode	NVARCHAR(20),
+	@pHour			INT,
+	@pLineGrp		NVARCHAR(10)
+ )
+ AS
+ BEGIN
+		DECLARE @sDateTime DATETIME
+		
+		IF @pFAgentCode = ''
+		BEGIN
+			SET @pFAgentCode = (SELECT MIN(wAgentCode) FROM mAgent)
+		END
+		IF @pTAgentCode = ''
+		BEGIN
+			SET @pTAgentCode = (SELECT MAX(wAgentCode) FROM mAgent)
+		END
+		
+		SET @sDateTime = DATEADD(HOUR,@pHour * -1 ,GETDATE())
+ 
+		SELECT 
+		a.RowID,(c.wCName + c.wEName) AS rCompName,
+		(d.wCName + d.wEName) AS rCageName,
+		(b.wCName + b.wEName) AS rName, 
+		b.wAgentCode AS rAgentCode,a.wTranType AS rTranType,
+		wDate AS rDate,wCurDateTime AS rCurDateTime,isnull(mc.wCustCName,'') AS rDepositor,wRefNo AS rRefNo,wChipCode AS rChipCode,
+		wCashChip AS rCashChip,wNNChip AS rNNChip,wCashChip_ToNew AS rCashChip_ToNew,wNNChip_ToNew AS rNNChip_ToNew,wStoreType AS StoreType
+		,a.wType AS rType ,a.wRemark AS rRemark, a.wStatus As rStatus,wLastSettleDate AS rLastSettleDate ,wTotSetAmt_Cash AS rTotSetAmt_Cash,
+		wTotSetAmt_NN AS rTotSetAmt_NN, b.wAgentCode_Display AS rAgentCode_Display
+		FROM eChipTran a 
+		LEFT JOIN mAgent b ON a.wAgentCodeIn = b.wAgentCodeIn
+		LEFT JOIN mCompany c ON a.wCompNo = c.wCompNo
+		LEFT JOIN mCage	d ON a.wCageCodeIn = d.wCageCodeIn 
+		LEFT JOIN mCustomer mc on a.wCustomerRid=mc.RowID
+		WHERE wCurDateTime > @sDateTime
+		AND b.wAgentCodeIn NOT IN 
+		(SELECT e.wAgentCodeIn FROM eRollTran e WHERE e.wCompNo=@pCompNo AND e.wTranNo IN 
+			(SELECT f.wTranNo FROM eRollTranDtl f WHERE f.wCompNo=@pCompNo AND f.wRollDateTime  > @sDateTime))
+		AND a.wCompNo =@pCompNo AND a.wCageCodeIn = @pCageCodeIn 
+		AND b.wAgentCode BETWEEN @pFAgentCode AND @pTAgentCode
+		AND (((@pLineGrp = '' OR @pLineGrp IS NULL) AND a.wAgentCodeIn NOT IN (SELECT rAgentCodeIn FROM dbo.fnCounterExcludeLineGrp(@pCompNo, @pCageCodeIn))) 
+		OR (b.wLineGrp = @pLineGrp OR b.wViewGrp = @pLineGrp)) 
+ END
+
+
+
+
+GO

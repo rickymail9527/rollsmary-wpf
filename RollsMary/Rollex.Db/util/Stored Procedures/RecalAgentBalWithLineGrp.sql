@@ -1,0 +1,369 @@
+﻿CREATE PROCEDURE [util].[RecalAgentBalWithLineGrp]
+(
+	/*
+		exec [util].[RecalAgentBalWithLineGrp] 'N'
+	*/
+	@pUpdate		VARCHAR = 'N'
+)
+AS
+BEGIN
+	SET NOCOUNT ON;
+    SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+	----------------------------------------------------------------------------------------
+	-- Skip all trigger
+	declare @sContext_info varbinary(128), @sNow datetime2
+	set @sContext_info = cast('skipTableLog' as varbinary(128))
+	set Context_info @sContext_info
+	SET @sNow=getdate()
+
+	--DECLARE @sRtn TABLE
+	-- (
+	--	wAgentCodeIn		VARCHAR(14),
+	--	wCompNo				INT,
+	--	wCageCodeIn			VARCHAR(14),
+	--	wCounter			VARCHAR(2),
+	--	wStoreCashChip		NUMERIC(18,6),
+	--	wMthInterestAmt		NUMERIC(18,6), 
+	--	wCapitalAmt			NUMERIC(18,6),
+	--	wFreezeAmt			NUMERIC(18,6),
+	--	wYellowAmt			NUMERIC(18,6),	
+	--	wOperateAmt			NUMERIC(18,4),
+	--	wHoldChipAmt		NUMERIC(18,4),
+	--	wGroupMarkerAmt		NUMERIC(18,4)
+	--	wCurrCode			VARCHAR(3),
+	--	wSep				NVARCHAR(5),	
+	--	wAgentCodeIn_Cal	nvarchar(18),
+	--	wCompNo_Cal			INT,
+	--	wCurrCode_Cal		NVARCHAR(5),
+	--	wBal_Cal			NUMERIC(18,6),
+	--	wMthInterestAmt_Cal	NUMERIC(18,6), 
+	--	wFreezeAmt_Cal		NUMERIC(18,6),
+	--	wYellowAmt_Cal		NUMERIC(18,6),
+	--	wCapitalAmt_Cal		NUMERIC(18,6),
+	--	wHoldChipAmt_Cal	NUMERIC(18,4)
+	--	wGroupMarkerAmt_Cal	NUMERIC(18,4)
+	--);
+
+	--SELECT * FROM @sRtn
+	----------------------------------------------------------------------------------------
+    CREATE TABLE #sCalAgentBal (
+		wAgentCodeIn varchar(14) DEFAULT '' NOT NULL,
+		wCompNo int NOT NULL,
+		wCageCodeIn VARCHAR(14) NOT NULL,
+		wCounter VARCHAR(2) NOT NULL,
+		wCurrCode varchar(3) DEFAULT N'HKD' NOT NULL,
+		wStoreCashChip numeric(18, 6) DEFAULT 0 NOT NULL,
+		wMthInterestAmt numeric(18, 6) DEFAULT 0 NULL,
+		wCapitalAmt numeric(18, 6) DEFAULT 0 NULL,
+		wForeignCapitalAmt numeric(18, 4) DEFAULT 0 NOT NULL,
+		wFreezeAmt numeric(18, 6) DEFAULT 0 NULL,
+		wYellowAmt numeric(18, 6) DEFAULT 0 NULL,
+		wOperateAmt numeric(18, 4) DEFAULT 0 NULL,
+		wHoldChipAmt numeric(18, 4) DEFAULT 0 NULL,
+		wGroupMarkerAmt numeric(18, 4) DEFAULT 0 NULL,
+		wStoreChip numeric(18, 4) DEFAULT 0 NOT NULL,
+		wChip_Store numeric(18, 4) DEFAULT 0 NOT NULL,
+		wChip_Win numeric(18, 4) DEFAULT 0 NOT NULL,
+		wLineGrp nvarchar(10) DEFAULT '' NOT NULL
+    )
+	ALTER TABLE #sCalAgentBal ADD PRIMARY KEY NONCLUSTERED (wAgentCodeIn, wCompNo, wCageCodeIn, wCounter, wCurrCode, wLineGrp)
+    
+	PRINT CONCAT('Start Time : ',FORMAT(GETDATE(),'yyyy-MM-dd HH:mm:ss:ffffff'))
+
+	;WITH cteChipB AS (
+		SELECT
+			ct.wAgentCodeIn
+			,ct.wCompNo
+			,ct.wCageCodeIn
+			,ct.wCounter
+			,ct.wCurrCode
+			,SUM(CASE WHEN ct.wTranType = 'CS' THEN 1 ELSE - 1 END * ct.wCashChip) AS wBal
+			,SUM(CASE WHEN ct.wTranType = 'CS' THEN 1 ELSE - 1 END * ct.wCashChip * CASE WHEN ISNULL(wStoreType,'STORE_C') = 'STORE_C' THEN 1 ELSE 0 END) AS wChip_Store
+			,SUM(CASE WHEN ct.wTranType = 'CS' THEN 1 ELSE - 1 END * ct.wCashChip * CASE WHEN ISNULL(wStoreType,'STORE_C') = 'WIN' THEN 1 ELSE 0 END) AS wChip_Win
+			,ISNULL(mclg.wLineGrp,'') AS wLineGrp
+		FROM
+			eChipTran ct WITH (INDEX(PI_eChipTran08), NOLOCK)
+		LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = ct.wAgentCodeIn
+		LEFT JOIN dbo.mCompanyLineGrp mclg ON ma.wLineGrp = mclg.wLineGrp AND ct.wCompNo = mclg.wCompNo AND ct.wCageCodeIn = mclg.wCageCodeIn AND mclg.wExpireYearMth = '' AND mclg.wHaveCounter = 1
+		WHERE 
+			ct.wType = 'B'
+		GROUP BY
+			ct.wAgentCodeIn, ct.wCompNo, ct.wCageCodeIn, ct.wCounter, ct.wCurrCode, isnull(mclg.wLineGrp,'') 
+	), cteChipI AS (
+		SELECT
+			ct.wAgentCodeIn,
+			ct.wCompNo,
+			ct.wCageCodeIn,
+			ct.wCounter,
+			ct.wCurrCode,
+			SUM(wCashChip) AS wBal,
+			ISNULL(mclg.wLineGrp, '') AS wLineGrp
+		FROM
+			eChipTran ct WITH (INDEX(PI_eChipTran08), NOLOCK)
+		LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = ct.wAgentCodeIn
+		LEFT JOIN dbo.mCompanyLineGrp mclg ON ma.wLineGrp = mclg.wLineGrp AND ct.wCompNo = mclg.wCompNo AND ct.wCageCodeIn = mclg.wCageCodeIn AND mclg.wExpireYearMth = '' AND mclg.wHaveCounter = 1
+		WHERE
+			ct.wType = 'I' AND ct.wStatus = 'O' AND ct.wTranType = 'CS'
+		GROUP BY
+			ct.wAgentCodeIn, ct.wCompNo, ct.wCageCodeIn, ct.wCounter, ct.wCurrCode, isnull(mclg.wLineGrp,'') 
+    ), cteCapital AS (
+		SELECT
+			cap.wAgentCodeIn, cap.wCompNo, cap.wCageCodeIn, cap.wCounter, cap.wCurrCode,
+            wMthInterestAmt = SUM(CASE WHEN cap.wType = 'M' THEN CASE WHEN cap.wTranType='CS' THEN 1 ELSE -1 END * cap.wAmount ELSE 0 END),
+            wFreezeAmt = SUM(CASE WHEN cap.wType = 'F' THEN CASE WHEN cap.wTranType='CS' THEN 1 ELSE -1 END * cap.wAmount ELSE 0 END),
+            wYellowAmt = SUM(CASE WHEN cap.wType = 'Y' THEN CASE WHEN cap.wTranType='CS' THEN 1 ELSE -1 END * cap.wAmount ELSE 0 END),
+            wCapitalAmt = SUM(CASE WHEN (cap.wType = 'S') THEN CASE WHEN cap.wTranType='CS' THEN 1 ELSE -1 END * cap.wAmount ELSE 0 END),
+			wForeignCapitalAmt = SUM(CASE WHEN (cap.wType = 'C') THEN CASE WHEN cap.wTranType='CS' THEN 1 ELSE -1 END * cap.wAmount ELSE 0 END),
+            wHoldChipAmt = SUM(CASE WHEN cap.wType = 'H' THEN CASE WHEN cap.wTranType='CS' THEN 1 ELSE -1 END * cap.wAmount ELSE 0 END),
+			wGroupMarkerAmt = SUM(CASE WHEN cap.wType = 'G' THEN CASE WHEN cap.wTranType='CS' THEN 1 ELSE -1 END * cap.wAmount ELSE 0 END),
+			ISNULL(mclg.wLineGrp,'') AS wLineGrp
+		FROM
+			eCapitalTran cap WITH (INDEX(PI_eCapitalTran04), NOLOCK)		
+		LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = cap.wAgentCodeIn
+		LEFT JOIN dbo.mCompanyLineGrp mclg ON ma.wLineGrp = mclg.wLineGrp AND cap.wCompNo = mclg.wCompNo AND cap.wCageCodeIn = mclg.wCageCodeIn
+		AND mclg.wExpireYearMth = '' AND mclg.wHaveCounter = 1
+		GROUP BY
+			cap.wAgentCodeIn, cap.wCompNo, cap.wCageCodeIn, cap.wCounter, cap.wCurrCode, isnull(mclg.wLineGrp,'') 
+	), cteFullAgent AS (
+		SELECT wAgentCodeIn, wCompNo, wCageCodeIn, wCounter, wCurrCode, wLineGrp 
+		FROM(
+			SELECT wAgentCodeIn, wCompNo, wCageCodeIn, wCounter, wCurrCode, wLineGrp FROM cteChipB
+			UNION
+			SELECT wAgentCodeIn, wCompNo, wCageCodeIn, wCounter, wCurrCode, wLineGrp FROM cteChipI      
+			UNION
+			SELECT wAgentCodeIn, wCompNo, wCageCodeIn, wCounter, wCurrCode, wLineGrp FROM cteCapital      
+		) AS FullLst
+		GROUP BY wAgentCodeIn, wCompNo, wCageCodeIn, wCounter, wCurrCode, wLineGrp
+	)
+
+	INSERT 
+    	#sCalAgentBal (wAgentCodeIn, wCompNo, wCageCodeIn, wCounter, wCurrCode, wStoreCashChip, wMthInterestAmt, wCapitalAmt, wForeignCapitalAmt, wFreezeAmt, wYellowAmt, wHoldChipAmt, wGroupMarkerAmt, wStoreChip, wChip_Store, wChip_Win, wLineGrp)
+    SELECT
+    	wAgentCodeIn = fa.wAgentCodeIn,
+        wCompNo = fa.wCompNo,
+		wCageCodeIn = fa.wCageCodeIn,
+		wCounter = fa.wCounter,
+		wCurrCode= fa.wCurrCode,
+        wBal = ROUND(ISNULL(ct.wBal, 0), 4),
+        wMthInterestAmt = ISNULL(cap.wMthInterestAmt,0),
+        wCapitalAmt = ISNULL(cap.wCapitalAmt, 0),
+		wForeignCapitalAmt = ISNULL(cap.wForeignCapitalAmt, 0),
+        wFreezeAmt = ISNULL(cap.wFreezeAmt, 0),
+        wYellowAmt = ISNULL(cap.wYellowAmt, 0),
+        wHoldChipAmt = ISNULL(cap.wHoldChipAmt, 0),
+		wGroupMarkerAmt = ISNULL(cap.wGroupMarkerAmt, 0),
+        wStoreChip = ISNULL(cti.wBal, 0),
+		wChip_Store = ISNULL(ct.wChip_Store,0),
+		wChip_Win = ISNULL(ct.wChip_Win,0),
+		wLineGrp = (fa.wLineGrp)
+    FROM
+		cteFullAgent fa
+	FULL  OUTER JOIN 
+    	cteChipB ct ON fa.wAgentCodeIn = ct.wAgentCodeIn AND fa.wCompNo = ct.wCompNo AND fa.wCageCodeIn = ct.wCageCodeIn AND fa.wCounter = ct.wCounter AND fa.wCurrCode = ct.wCurrCode AND ISNULL(fa.wLineGrp,'') = ISNULL(ct.wLineGrp,'')
+    FULL OUTER JOIN
+    	cteChipI cti ON fa.wAgentCodeIn = cti.wAgentCodeIn AND fa.wCompNo = cti.wCompNo AND fa.wCageCodeIn = cti.wCageCodeIn AND fa.wCounter = cti.wCounter AND fa.wCurrCode = cti.wCurrCode AND ISNULL(fa.wLineGrp,'') = ISNULL(cti.wLineGrp,'')
+    FULL OUTER JOIN
+    	cteCapital cap ON fa.wAgentCodeIn = cap.wAgentCodeIn AND fa.wCompNo = cap.wCompNo AND fa.wCageCodeIn = cap.wCageCodeIn AND fa.wCounter = cap.wCounter AND fa.wCurrCode = cap.wCurrCode AND ISNULL(fa.wLineGrp,'') = ISNULL(cap.wLineGrp,'')
+			
+	--SELECT * FROM #sCalAgentBal scab
+	--/*
+	SELECT 
+    	ab.*, wSep = '||', 
+		cab.wAgentCodeIn as wAgentCodeIn_Cal, 
+		cab.wCompNo as wCompNo_Cal, 
+		cab.wCageCodeIn AS wCageCodeIn_Cal,
+		cab.wCounter AS wCounter_Cal,
+		cab.wCurrCode as wCurrCode_Cal, 
+		cab.wStoreCashChip as wStoreCashChip_Cal, 
+		cab.wMthInterestAmt as wMthInterestAmt_Cal, 
+		cab.wFreezeAmt as wFreezeAmt_Cal, 
+		cab.wYellowAmt as wYellowAmt_Cal, 
+		cab.wCapitalAmt as wCapitalAmt_Cal,
+		cab.wForeignCapitalAmt as wForeignCapitalAmt_Cal, 
+		cab.wHoldChipAmt as wHoldChipAmt_Cal,
+		cab.wGroupMarkerAmt as wGroupMarkerAmt_Cal,
+        cab.wStoreChip AS wStoreChip_Cal,
+		cab.wChip_Store AS wChip_Store_Cal,
+		cab.wChip_Win AS wChip_Win_Cal,
+		cab.wLineGrp
+    FROM
+    	mAgentBal ab WITH (NOLOCK)
+    FULL OUTER JOIN 
+    	#sCalAgentBal cab ON ab.wAgentCodeIn = cab.wAgentCodeIn AND ab.wCompNo = cab.wCompNo AND ab.wCageCodeIn = cab.wCageCodeIn AND ab.wCounter = cab.wCounter AND ab.wCurrCode = cab.wCurrCode AND ab.wLineGrp = cab.wLineGrp
+    WHERE
+    	ISNULL(ab.wStoreCashChip, 0) != cab.wStoreCashChip
+    OR
+    	ISNULL(ab.wMthInterestAmt, 0) != cab.wMthInterestAmt
+    OR
+    	ISNULL(ab.wYellowAmt, 0) != cab.wYellowAmt
+    OR
+    	ISNULL(ab.wCapitalAmt, 0) != cab.wCapitalAmt
+	OR
+    	ISNULL(ab.wForeignCapitalAmt, 0) != cab.wForeignCapitalAmt
+    OR
+    	ISNULL(ab.wFreezeAmt, 0) != cab.wFreezeAmt
+    OR
+    	ISNULL(ab.wHoldChipAmt, 0) != cab.wHoldChipAmt
+	OR
+    	ISNULL(ab.wGroupMarkerAmt, 0) != cab.wGroupMarkerAmt
+    OR
+    	ISNULL(ab.wStoreChip, 0) != cab.wStoreChip
+	OR
+    	ISNULL(ab.wChip_Store, 0) != cab.wChip_Store
+	OR
+    	ISNULL(ab.wChip_Win, 0) != cab.wChip_Win
+    OR
+    	ab.wAgentCodeIn IS NULL
+	ORDER BY 
+    	ab.wAgentCodeIn, ab.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCurrCode, ab.wLineGrp
+    --*/
+	--- Keep Log
+	IF (@pUpdate = 'N')BEGIN
+	BEGIN TRY
+		Insert into zRecalAgentBalLog
+			(wCurDateTime, wIsUpdate, wAgentCodeIn, wCompNo, wCageCodeIn, wCounter, wCurrCode, wStoreCashChip, wMthInterestAmt, wCapitalAmt, wForeignCapitalAmt, wFreezeAmt, 
+			 wYellowAmt, wOperateAmt, wHoldChipAmt, wGroupMarkerAmt, wStoreChip, wChip_Store, wChip_Win, wLineGrp)
+		Select 
+			@sNow, @pUpdate, cab.wAgentCodeIn, cab.wCompNo, cab.wCageCodeIn, cab.wCounter, cab.wCurrCode, cab.wStoreCashChip, cab.wMthInterestAmt, cab.wCapitalAmt, cab.wForeignCapitalAmt, cab.wFreezeAmt, 
+			 cab.wYellowAmt, cab.wOperateAmt, cab.wHoldChipAmt, cab.wGroupMarkerAmt, cab.wStoreChip, cab.wChip_Store, cab.wChip_Win, cab.wLineGrp
+    	FROM mAgentBal ab WITH (NOLOCK)
+		FULL OUTER JOIN 
+    		#sCalAgentBal cab ON ab.wAgentCodeIn = cab.wAgentCodeIn AND ab.wCompNo = cab.wCompNo AND ab.wCageCodeIn = cab.wCageCodeIn AND ab.wCounter = cab.wCounter AND ab.wCurrCode = cab.wCurrCode AND ab.wLineGrp = cab.wLineGrp
+		WHERE
+    		ISNULL(ab.wStoreCashChip, 0) != cab.wStoreCashChip
+		OR
+    		ISNULL(ab.wMthInterestAmt, 0) != cab.wMthInterestAmt
+		OR
+    		ISNULL(ab.wYellowAmt, 0) != cab.wYellowAmt
+		OR
+    		ISNULL(ab.wCapitalAmt, 0) != cab.wCapitalAmt
+		OR
+    		ISNULL(ab.wForeignCapitalAmt, 0) != cab.wForeignCapitalAmt
+		OR
+    		ISNULL(ab.wFreezeAmt, 0) != cab.wFreezeAmt
+		OR
+    		ISNULL(ab.wHoldChipAmt, 0) != cab.wHoldChipAmt
+		OR 
+			ISNULL(ab.wGroupMarkerAmt, 0) != cab.wGroupMarkerAmt
+		OR
+    		ISNULL(ab.wStoreChip, 0) != cab.wStoreChip
+		OR
+    		ISNULL(ab.wChip_Store, 0) != cab.wChip_Store
+		OR
+    		ISNULL(ab.wChip_Win, 0) != cab.wChip_Win
+		OR
+    		ab.wAgentCodeIn IS NULL
+		ORDER BY 
+    		ab.wAgentCodeIn, ab.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCurrCode, ab.wLineGrp
+	END TRY
+	BEGIN CATCH	
+	END CATCH
+	END  
+		
+	PRINT CONCAT('End Time : ',FORMAT(GETDATE(),'yyyy-MM-dd HH:mm:ss:ffffff'))
+
+	--- Start Update
+	IF (@pUpdate = 'Y') BEGIN
+  
+  		---------------------------------------------------------------------------------------------------------------------------
+		--Keep Agent and Get data again
+		SELECT 
+    		ROW_NUMBER() OVER (order by ISNULL(ab.wAgentCodeIn,cab.wAgentCodeIn)) AS TmpID, ISNULL(ab.wAgentCodeIn,cab.wAgentCodeIn) AS wAgentCodeIn
+		INTO
+			#sCalAgent
+		FROM
+    		mAgentBal ab WITH (NOLOCK)
+		FULL OUTER JOIN 
+    		#sCalAgentBal cab ON ab.wAgentCodeIn = cab.wAgentCodeIn AND ab.wCompNo = cab.wCompNo AND ab.wCageCodeIn = cab.wCageCodeIn AND ab.wCounter = cab.wCounter AND ab.wCurrCode = cab.wCurrCode AND ab.wLineGrp = ISNULL(cab.wLineGrp,'')
+		WHERE
+    		ISNULL(ab.wStoreCashChip, 0) != cab.wStoreCashChip
+		OR
+    		ISNULL(ab.wMthInterestAmt, 0) != cab.wMthInterestAmt
+		OR
+    		ISNULL(ab.wYellowAmt, 0) != cab.wYellowAmt
+		OR
+    		ISNULL(ab.wCapitalAmt, 0) != cab.wCapitalAmt
+		OR
+    		ISNULL(ab.wForeignCapitalAmt, 0) != cab.wForeignCapitalAmt
+		OR
+    		ISNULL(ab.wFreezeAmt, 0) != cab.wFreezeAmt
+		OR
+    		ISNULL(ab.wHoldChipAmt, 0) != cab.wHoldChipAmt
+		OR 
+			ISNULL(ab.wGroupMarkerAmt, 0) != cab.wGroupMarkerAmt
+		OR
+    		ISNULL(ab.wStoreChip, 0) != cab.wStoreChip
+		OR
+    		ISNULL(ab.wChip_Store, 0) != cab.wChip_Store
+		OR
+    		ISNULL(ab.wChip_Win, 0) != cab.wChip_Win
+		OR
+    		ab.wAgentCodeIn IS NULL
+		GROUP BY ISNULL(ab.wAgentCodeIn,cab.wAgentCodeIn)
+	
+		-------------------------------------------------------------------------------------------------------------------------------------  
+		DECLARE @sLoopStart INT = 1, @sAgentCodeIn VARCHAR(14)
+
+		WHILE (@sLoopStart <= (SELECT COUNT(*) FROM #sCalAgent))        
+		BEGIN
+
+			SELECT @sAgentCodeIn = wAgentCodeIn FROM #sCalAgent WHERE TmpID = @sLoopStart
+			PRINT CONCAT('Start Time (Update Agent): ',FORMAT(GETDATE(),'yyyy-MM-dd HH:mm:ss:ffffff'), '  ', @sAgentCodeIn)
+
+			EXEC [util].[RecalAgentBalWithLineGrp_Agent] @pUpdate,@sAgentCodeIn
+
+			SET @sLoopStart = @sLoopStart + 1;
+		END
+  
+        
+		/*
+		BEGIN TRY
+			BEGIN TRAN
+        		SET NOCOUNT OFF;
+				PRINT CONCAT('Start Update Time : ',FORMAT(GETDATE(),'yyyy-MM-dd HH:mm:ss:ffffff'))
+				
+                DELETE 
+                	ab 
+                FROM 
+                	mAgentBal ab 
+                LEFT JOIN 
+                	#sCalAgentBal cal ON ab.wAgentCodeIn = cal.wAgentCodeIn AND ab.wCompNo = cal.wCompNo AND ab.wCurrCode = cal.wCurrCode AND ISNULL(ab.wLineGrp,'') = ISNULL(cal.wLineGrp,'')
+                WHERE
+                	cal.wAgentCodeIn IS NULL
+                    
+                INSERT 
+                	mAgentBal (wAgentCodeIn, wCompNo, wCurrCode, wStoreCashChip, wMthInterestAmt, wCapitalAmt, wForeignCapitalAmt, wFreezeAmt, wYellowAmt, wOperateAmt, wHoldChipAmt, wStoreChip, wChip_Store, wChip_Win, wLineGrp)
+				SELECT
+                	cal.wAgentCodeIn, cal.wCompNo, cal.wCurrCode, cal.wStoreCashChip, cal.wMthInterestAmt, cal.wCapitalAmt, cal.wForeignCapitalAmt, cal.wFreezeAmt, cal.wYellowAmt, cal.wOperateAmt, cal.wHoldChipAmt, cal.wStoreChip, cal.wChip_Store, cal.wChip_Win, cal.wLineGrp
+                FROM
+                	#sCalAgentBal cal
+                LEFT JOIN
+                	mAgentBal ab ON ab.wAgentCodeIn = cal.wAgentCodeIn AND ab.wCompNo = cal.wCompNo AND ab.wCurrCode = cal.wCurrCode AND ab.wLineGrp = cal.wLineGrp
+                WHERE
+                	ab.wAgentCodeIn IS NULL
+                    
+                UPDATE
+                	ab
+                SET
+                	wStoreCashChip = cal.wStoreCashChip, wMthInterestAmt = cal.wMthInterestAmt, wCapitalAmt = cal.wCapitalAmt, wForeignCapitalAmt = cal.wForeignCapitalAmt, wFreezeAmt = cal.wFreezeAmt, wYellowAmt = cal.wYellowAmt, wOperateAmt = cal.wOperateAmt, wHoldChipAmt = cal.wHoldChipAmt, wStoreChip = cal.wStoreChip, wChip_Store = cal.wChip_Store, wChip_Win = cal.wChip_Win
+                FROM 
+                	mAgentBal ab 
+                INNER JOIN 
+                	#sCalAgentBal cal ON ab.wAgentCodeIn = cal.wAgentCodeIn AND ab.wCompNo = cal.wCompNo AND ab.wCurrCode = cal.wCurrCode AND ab.wLineGrp = cal.wLineGrp
+                WHERE
+					ab.wStoreCashChip != cal.wStoreCashChip OR ab.wMthInterestAmt != cal.wMthInterestAmt OR ab.wCapitalAmt != cal.wCapitalAmt OR ab.wForeignCapitalAmt != cal.wForeignCapitalAmt OR ab.wFreezeAmt != cal.wFreezeAmt OR ab.wYellowAmt != cal.wYellowAmt OR ab.wOperateAmt != cal.wOperateAmt OR ab.wHoldChipAmt != cal.wHoldChipAmt OR ab.wStoreChip != cal.wStoreChip OR ab.wChip_Store != cal.wChip_Store OR ab.wChip_Win != cal.wChip_Win
+				PRINT CONCAT('End Update Time : ',FORMAT(GETDATE(),'yyyy-MM-dd HH:mm:ss:ffffff'))
+			COMMIT
+		END TRY
+		BEGIN CATCH			
+			ROLLBACK
+		END CATCH						
+		*/  				
+	END
+    
+	IF OBJECT_ID('tempdb..#sCalAgent') IS NOT NULL
+	DROP TABLE #sCalAgent
+
+	IF OBJECT_ID('tempdb..#sCalAgentBal') IS NOT NULL
+    DROP TABLE #sCalAgentBal
+END
