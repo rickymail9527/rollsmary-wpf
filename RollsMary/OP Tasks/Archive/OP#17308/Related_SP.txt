@@ -1,0 +1,4 @@
+﻿[spq].[GetMD_AgentDataAnalysis_V2_Manage_Meeting]
+[spq].[GetMD_AgentDataAnalysis_V2_Manage_Dinner]
+dbo.fnSearchStrIsExit
+[spq].[GetCRMContactTranLst]
