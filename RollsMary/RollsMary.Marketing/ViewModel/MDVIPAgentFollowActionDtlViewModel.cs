@@ -538,6 +538,8 @@ namespace RollsMary.Marketing.ViewModel {
         private void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "PageNum":
+                    LoadPagerFilter();
+                    break;
                 case "PageSize":
                 case "SortParam":
                     if (SearchStr_Org != _spvm.GetSearchStr()) {
@@ -1413,4 +1415,3 @@ namespace RollsMary.Marketing.ViewModel {
 
 
 }
-
