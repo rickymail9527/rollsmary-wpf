@@ -443,8 +443,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         && !(_rp.sys_source == "SUNTRIP" && new string[] { "SYNC_EXPENSE_V2", "QR_EXPENSE" }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "PITPAD" && _rp.sys_function == "IVR_PARTIAL")
                         ) {
-                            //_smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
-                            _smsInfo.SetOneTimePassword("853", "63356338",/*_rp.dial_code, _rp.tel,*/ _rp.agentcodein, _resultLst.FirstOrDefault().wOneTimePassword, _resultLst.FirstOrDefault().wRequestID);
+                            _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
+                            //if (_rp.dial_code == "86")
+                            //    _smsInfo.SetOneTimePassword("86", "13926992852",/*_rp.dial_code, _rp.tel,*/ _rp.agentcodein, _resultLst.FirstOrDefault().wOneTimePassword, _resultLst.FirstOrDefault().wRequestID);
                         } else {
                             _smsResultMsg = "OK";
                         }

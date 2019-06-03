@@ -17,7 +17,7 @@ namespace RollsMary.Share.Models.SMS {
         public string wOneTimePassword { get; set; }
 
         [JsonProperty(PropertyName = "check_digit")]
-        public long wRequestID2 { get; set; }
+        public string wRequestID2 { get; set; }
 
         [JsonProperty(PropertyName = "send_datetime")]
         public DateTime wSendDT { get; set; }
