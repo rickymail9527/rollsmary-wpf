@@ -110,7 +110,8 @@
                                         Command="{Binding Path=DataContext.EditGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                         CommandParameter="{Binding}"
                                         Style="{StaticResource ButtonStyle_ListView_Edit}"
-                                        ToolTip="{x:Static lang:Lang.global_btnEdit}" />
+                                        ToolTip="{x:Static lang:Lang.global_btnEdit}"
+                                        Visibility="{Binding IsShowEdit, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
