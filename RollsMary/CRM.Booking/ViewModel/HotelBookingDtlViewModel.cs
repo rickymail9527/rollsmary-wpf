@@ -346,8 +346,19 @@ namespace CRM.Booking.ViewModel {
                 } else { // 派房
                     var result = ParamIn.bData as GetHotelBookingRequestResult;
 
+                    var __serviceCounterRid = LoginInfo.wServiceCounterRid;
+
+                    if (ParamIn.bPageActionType?.ToString() == "DeptRequestRoom") { // 部門酒店訂房
+                        this.__wDeptResponseRoomRid = ParamIn.bRowID;
+                        // Mapping Hotel's Default Debit Service Counter
+                        var _debitCounterRid = HotelLst.GetDebitServiceCounter(result.wHotelRid.TryParse(0L));
+                        if (_debitCounterRid > 0) {
+                            __serviceCounterRid = _debitCounterRid;
+                        }
+                    }
+
                     await UcStrCounterAndAccountVM.SetServiceCounterAndAccount(
-                            LoginInfo.wServiceCounterRid,
+                            __serviceCounterRid,
                             result.wReqCounterRid,
                             result.wAgentCodeIn,
                             result.wDebitAgentCodeIn,
@@ -368,14 +379,7 @@ namespace CRM.Booking.ViewModel {
                             result.wOwnerAuthTelephone
                         );
 
-                    if (ParamIn.bPageActionType?.ToString() == "DeptRequestRoom") { // 部門酒店訂房
-                        this.__wDeptResponseRoomRid = ParamIn.bRowID;
-                        // Mapping Hotel's Default Debit Service Counter
-                        var _debitCounterRid = HotelLst.GetDebitServiceCounter(result.wHotelRid.TryParse(0L));
-                        if (_debitCounterRid > 0) {
-                            UcStrCounterAndAccountVM.wDebitStrCounter = _debitCounterRid.ToString();
-                        }
-                    } else { // 酒店查詢派房
+                    if (ParamIn.bPageActionType?.ToString() != "DeptRequestRoom") { // 酒店查詢派房
                         BookingHotelResult.wRequestRid = ParamIn.bRowID;
                     }
 
