@@ -148,6 +148,7 @@
                         <!--<GridViewColumn DisplayMemberBinding="{Binding RemainAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRemainAmountPoint}" />-->
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wRatioAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />-->
                         <GridViewColumn DisplayMemberBinding="{Binding Ratio, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}" Header="{x:Static lang:Lang.txtProportion}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding GrpTotAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRemainAmountPoint}" />
                         <GridViewColumn DisplayMemberBinding="{Binding Remark}" Header="{x:Static lang:Lang.global_txtRemark}" />
                         <GridViewColumn DisplayMemberBinding="{Binding UpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
                         <GridViewColumn

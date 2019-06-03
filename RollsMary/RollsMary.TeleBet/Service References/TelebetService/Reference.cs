@@ -28014,6 +28014,9 @@ namespace RollsMary.TeleBet.TelebetService {
         private string CurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal GrpTotAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string IOURefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -28343,6 +28346,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((object.ReferenceEquals(this.CurrCodeField, value) != true)) {
                     this.CurrCodeField = value;
                     this.RaisePropertyChanged("CurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal GrpTotAmount {
+            get {
+                return this.GrpTotAmountField;
+            }
+            set {
+                if ((this.GrpTotAmountField.Equals(value) != true)) {
+                    this.GrpTotAmountField = value;
+                    this.RaisePropertyChanged("GrpTotAmount");
                 }
             }
         }
