@@ -48,7 +48,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void _winFormBrowser_FrameLoadEnd(object e, FrameLoadEndEventArgs eventArgs) {
-            ExecuteReactFunction($"app2maryBridge.getFunctionList('{JsonConvert.SerializeObject(LoginInfo.RoleFunctionList)}')");
+            var REQBOOKING = LoginInfo.RoleFunctionList.Where(x=>x.wFunctionCd == "REQBOOKING").ToList();
+            ExecuteReactFunction($"app2maryBridge.getFunctionList('{JsonConvert.SerializeObject(REQBOOKING)}')");
             ExecuteReactFunction($"setLoginInfo('{SerializeLoginInfo.ToJson()}')");
         }
 
@@ -68,9 +69,16 @@ namespace CRM.Booking.ViewModel {
             base.Run_SaveCommand();
         }
 
+        public override void Run_SearchCommand() {
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('SEARCH','{this.FunctionCd}','{base.UpdateUserRid}')");
+            base.Run_SearchCommand();
+        }
+
+
+
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             // Core View
-            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('{pActionType}','{pFunctionCd}')");
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('{pActionType}','{pFunctionCd}','{base.UpdateUserRid}')");
         }
 
     }
