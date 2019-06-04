@@ -231,7 +231,7 @@
                             Background="{StaticResource Faded_Purple_FF6B62B3}"
                             Style="{StaticResource CalendarCombBoxStyle}"
                             ItemsSource="{Binding CalendarViewLst, Mode=OneWay}" 
-                            Visibility="{Binding IsWeekCalendarVisible, Converter={ValueToVisibility}, ConverterParameter='True'}"/>
+                            Visibility="{Binding IsWeekCalendarVisible, Converter={ValueToVisibility VisibleMode=VisibleOrHidden}, ConverterParameter='True'}"/>
                         <!--  預留一個Button寬度的間隔  -->
                         <Rectangle DockPanel.Dock="Right" Width="90" />
                         <ListBox DockPanel.Dock="Right" Style="{StaticResource DeptListBoxStyle}" SelectedItem="{Binding SelectedDept}" ItemsSource="{Binding DeptLst, Mode=OneWay, IsAsync=True}" />

@@ -276,7 +276,7 @@ namespace RollsMary.Data.Infos.SMS {
                 _APIOneTimePWModel.wTel = pTel;
                 _APIOneTimePWModel.wRequestID = pRequestID;
                 _APIOneTimePWModel.wOneTimePassword = pOneTimePassword;
-                _APIOneTimePWModel.wRequestID2 = pRequestID;
+                _APIOneTimePWModel.wRequestID2 = pRequestID.ToString();
                 _APIOneTimePWModel.wSendDT = DateTime.UtcNow.AddHours(8);
                 if (_agent.wWrittenLang == "CNY")
                     _APIOneTimePWModel.wLang = "SC";

@@ -3382,18 +3382,20 @@ namespace RollsMary.Base.ViewModel.Popup {
             var _data = IVRAuthPerson;
             List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
-            //Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-            //_smsModel.wAgentCodeIn = __PageAgentCodeIn;
-            //_smsModel.SMSType = SMSTemplateType.SMS_ONETIME_PW;
-            //_smsModel.pTelNo = IVRAuthPerson.wTel;
-            //_smsModel.pResult = pOneTimePassword;
-            //_smsModel.RowID = pRequestID;
-            //_smsModel.MainCompNo = LoginInfo.wCompNo;
-            //_smsModel.ActionType = 'I';
-            //_smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-            //smsModelList.Add(_smsModel);
+            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+            _smsModel.wAgentCodeIn = __PageAgentCodeIn;
+            _smsModel.SMSType = SMSTemplateType.SMS_ONETIME_PW;
+            _smsModel.pTelNo = IVRAuthPerson.wTel;
+            _smsModel.pResult = pOneTimePassword;
+            _smsModel.RowID = pRequestID;
+            _smsModel.MainCompNo = LoginInfo.wCompNo;
+            _smsModel.ActionType = 'I';
+            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+            smsModelList.Add(_smsModel);
 
-            SetOneTimePassword(IVRAuthPerson.wDialCode, IVRAuthPerson.wTel, __PageAgentCodeIn, pOneTimePassword, pRequestID);
+            BaseSetSMS(smsModelList);
+            //if (IVRAuthPerson.wTel.Contains("+86-"))
+            //    SetOneTimePassword("86", "13533700318",/*"86", IVRAuthPerson.wTel.Replace("+86-",""),*/ __PageAgentCodeIn, pOneTimePassword, pRequestID);
         }
 
         private async void SetApiAuthDone(SetApiAuthDoneRt pRt) {

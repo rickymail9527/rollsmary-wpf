@@ -169,7 +169,7 @@ namespace CRM.Booking.ViewModels {
                     // 房數列表、總額列表下拉列表是否可見
                     this.CalendarViewLst.Where(item => item.Key == "Hotel" || item.Key == "HotelRoom").Foreach(item => item.IsEnabled = this.IsWeekCalendarVisible);
                     // 如果房數列表可見默認顯示，否則顯示日曆圖表
-                    this.SelectedCalendarView = this.IsWeekCalendarVisible ? "HotelRoom" : "Calendar";
+                    this.SelectedCalendarView = this.IsWeekCalendarVisible ? this.SelectedCalendarView.IsNull("HotelRoom") : "Calendar";
                     //是否顯示Action Log
                     this.IsActionLogVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == this.FunctionCd && item.wActionType == "SHOWACTIONLOG");
                     // 刷新匯出報表權限
