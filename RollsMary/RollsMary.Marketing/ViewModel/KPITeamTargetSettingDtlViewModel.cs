@@ -308,7 +308,6 @@ namespace RollsMary.Marketing.ViewModel {
                                         x.wStatus = 'A';
                                         x.wYearMth = UcDateVM.wYear + UcDateVM.wMonth;
                                         x.wUpdBy = 0;
-                                        x.wAmount = 0;
                                         x.wUpdByName = string.Empty;
                                         x.wUpdDt = DateTime.MinValue;
                                         x.RecordState = "I";

@@ -318,6 +318,7 @@ namespace RollsMary.Marketing.ViewModel {
                             wYearMth = item.wYearMth,
                             wDeptRid = item.wDeptRid,
                             wPoint = item.wPoint,
+                            wAmount = item.wAmount,
                             wTarget = item.wTarget,
                             wTeamRid = _spvm.UcDepartmentVM.AllTeamResult.Where(m => m.wName == item.wTeamName).Select(s => s.RowID).FirstOrDefault(),
                             wType = item.wType,
