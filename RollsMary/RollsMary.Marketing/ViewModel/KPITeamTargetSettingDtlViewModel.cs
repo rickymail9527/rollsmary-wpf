@@ -477,14 +477,14 @@ namespace RollsMary.Marketing.ViewModel {
 
         private bool Validation(GetKPITeamTargetDtlResult _obj) {
             Dictionary<string, bool> _toChk = new Dictionary<string, bool>();
-            _toChk.Add(string.Format("{0} {1}", Lang.global_txtTeam, Lang.global_txtIsRequired), _obj.wTeamRid == 0);
+            //_toChk.Add(string.Format("{0} {1}", Lang.global_txtTeam, Lang.global_txtIsRequired), _obj.wTeamRid == 0);
 
             return DoValidation(_toChk);
         }
 
         private bool Validation(List<GetKPITeamTargetDtlResult> _lst) {
             Dictionary<string, bool> _toChk = new Dictionary<string, bool>();
-            _toChk.Add(string.Format("{0} {1}", Lang.global_txtTeam, Lang.global_txtIsRequired), _lst.Any(o => o.wTeamRid == 0));
+            //_toChk.Add(string.Format("{0} {1}", Lang.global_txtTeam, Lang.global_txtIsRequired), _lst.Any(o => o.wTeamRid == 0));
 
             return DoValidation(_toChk);
         }
