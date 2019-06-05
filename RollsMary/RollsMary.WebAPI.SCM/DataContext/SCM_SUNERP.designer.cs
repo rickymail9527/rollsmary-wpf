@@ -439,6 +439,15 @@ namespace RollsMary.WebAPI.SCM.DataContext
 			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<SCM_ActionUpLvlCustLoginResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_CheckAgentSiteLogin")]
+		public ISingleResult<SCM_CheckAgentSiteLoginResult> SCM_CheckAgentSiteLogin([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] string pLoginID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLoginID, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
+			pErrMsg = ((string)(result.GetParameterValue(2)));
+			return ((ISingleResult<SCM_CheckAgentSiteLoginResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetTelebetGameHistResult
@@ -4642,6 +4651,32 @@ namespace RollsMary.WebAPI.SCM.DataContext
 				if ((this._AgentName != value))
 				{
 					this._AgentName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SCM_CheckAgentSiteLoginResult
+	{
+		
+		private string _outUserTypeCd;
+		
+		public SCM_CheckAgentSiteLoginResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_outUserTypeCd", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string outUserTypeCd
+		{
+			get
+			{
+				return this._outUserTypeCd;
+			}
+			set
+			{
+				if ((this._outUserTypeCd != value))
+				{
+					this._outUserTypeCd = value;
 				}
 			}
 		}

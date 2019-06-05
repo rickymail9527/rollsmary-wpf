@@ -169,6 +169,7 @@
     <Compile Include="Models\RequestModels\SetTelebetRollingRequestRt.cs" />
     <Compile Include="Models\RequestModels\CustPlayExitRt.cs" />
     <Compile Include="Models\RequestModels\V3\ChangeZoneRt.cs" />
+    <Compile Include="Models\RequestModels\V3\CheckAgentSiteLoginRt.cs" />
     <Compile Include="Models\RequestModels\V3\GameOperatorFundInOutRt.cs" />
     <Compile Include="Models\RequestModels\V3\GameOperatorLoginRt.cs" />
     <Compile Include="Models\RequestModels\V3\GetCageDetailsRt.cs" />
@@ -225,6 +226,7 @@
     <Compile Include="Models\ResponseModels\GetTelebetTranInfoRp.cs" />
     <Compile Include="Models\ResponseModels\GetTelebet_Agent_WalletBalRp.cs" />
     <Compile Include="Models\ResponseModels\NewTelebetRollingRequestRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\CheckAgentSiteLoginRp.cs" />
     <Compile Include="Models\ResponseModels\V3\GetCageDetailsRp.cs" />
     <Compile Include="Models\ResponseModels\V3\GetAgentDetailsRp.cs" />
     <Compile Include="Models\ResponseModels\V3\GameOperatorFundInOutRp.cs" />

@@ -190,6 +190,60 @@ namespace RollsMary.WebAPI.SCM.Info {
 
         #region Agent Site Call
         /// <summary>
+        /// CheckAgentSiteLogin
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public CheckAgentSiteLoginRp CheckAgentSiteLogin(CheckAgentSiteLoginRt pRt) {
+
+            DateTime _now = DateTime.UtcNow;
+
+            CheckAgentSiteLoginRp _rp = new CheckAgentSiteLoginRp();
+
+            int? _errCode = 0;
+
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.LoginID)) {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
+
+                        _dc.CommandTimeout = 45;
+
+                        List<SCM_CheckAgentSiteLoginResult> _lst = new List<SCM_CheckAgentSiteLoginResult>();
+
+                        SCM_CheckAgentSiteLoginResult _agentLoginData = new SCM_CheckAgentSiteLoginResult();
+
+                        SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+
+                        _symCrpt.Salt = Lang.wSaltAgentWebPassword;
+
+                        _lst = _dc.SCM_CheckAgentSiteLogin(pRt.LoginID
+                                                            , ref _errCode
+                                                            , ref _errMsg)
+                                                          .ToList();
+
+                        if (_lst.Any() && _errCode == (int)SCMv3ErrorCode.NoError) {
+                            _agentLoginData = _lst.FirstOrDefault();
+
+                            _rp.OutputUserTypeCd = _agentLoginData.outUserTypeCd;
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = 999;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("checkAgentSiteLogin", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        /// <summary>
         /// 代理登入
         /// </summary>
         /// <param name="pRt"></param>

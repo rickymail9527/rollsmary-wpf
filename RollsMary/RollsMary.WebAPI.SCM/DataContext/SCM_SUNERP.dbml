@@ -630,4 +630,12 @@
       <Column Name="AgentName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SCM_CheckAgentSiteLogin" Method="SCM_CheckAgentSiteLogin">
+    <Parameter Name="pLoginID" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SCM_CheckAgentSiteLoginResult">
+      <Column Name="outUserTypeCd" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

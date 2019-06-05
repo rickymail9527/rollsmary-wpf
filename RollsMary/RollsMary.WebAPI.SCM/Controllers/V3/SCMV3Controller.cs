@@ -81,6 +81,14 @@ namespace RollsMary.WebAPI.SCM.Controllers.V3 {
             return Ok(_rp);
         }
 
+        [ActionName("checkAgentSiteLogin")]
+        [HttpPost]
+        public IHttpActionResult CheckAgentSiteLogin([FromBody] CheckAgentSiteLoginRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.CheckAgentSiteLogin(pRt);
+            return Ok(_rp);
+        }
+
         [ActionName("setAgentLoginPw")]
         [HttpPost]
         public IHttpActionResult SetAgentLoginPw([FromBody] SetAgentLoginPwRt pRt) {
