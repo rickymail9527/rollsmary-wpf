@@ -3395,7 +3395,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             BaseSetSMS(smsModelList);
             //if (IVRAuthPerson.wTel.Contains("+86-"))
-            //    SetOneTimePassword("86", "13533700318",/*"86", IVRAuthPerson.wTel.Replace("+86-",""),*/ __PageAgentCodeIn, pOneTimePassword, pRequestID);
+            //SetOneTimePassword("853", "62352001",/*"86", IVRAuthPerson.wTel.Replace("+86-",""),*/ __PageAgentCodeIn, pOneTimePassword, pRequestID);
         }
 
         private async void SetApiAuthDone(SetApiAuthDoneRt pRt) {

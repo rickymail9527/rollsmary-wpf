@@ -271,23 +271,32 @@ namespace RollsMary.Data.Infos.SMS {
                     _agent = _dc.GetAgent_ByKey(pAgentCodeIn).FirstOrDefault();
                 }
 
-                APIOneTimePWModel _APIOneTimePWModel = new APIOneTimePWModel();
-                _APIOneTimePWModel.wDialCode = pDialCode;
-                _APIOneTimePWModel.wTel = pTel;
-                _APIOneTimePWModel.wRequestID = pRequestID;
-                _APIOneTimePWModel.wOneTimePassword = pOneTimePassword;
-                _APIOneTimePWModel.wRequestID2 = pRequestID.ToString();
-                _APIOneTimePWModel.wSendDT = DateTime.UtcNow.AddHours(8);
-                if (_agent.wWrittenLang == "CNY")
-                    _APIOneTimePWModel.wLang = "SC";
-                else
-                    _APIOneTimePWModel.wLang = "TC";
+                APISMSModel _APISMS = new APISMSModel();
+                _APISMS.wDialCode = pDialCode;
+                _APISMS.wTel = pTel;
+                _APISMS.wRequestID = pRequestID;
+                _APISMS.wSystem = "rollsmary";
+                _APISMS.wGroup = "";
+                _APISMS.wService = "sunfinance";
 
-                pPostData = Newtonsoft.Json.JsonConvert.SerializeObject(_APIOneTimePWModel);
+
+                APISMSContentModel _APISMSContent = new APISMSContentModel();
+                _APISMSContent.wOneTimePassword = pOneTimePassword;
+                _APISMSContent.wRequestID2 = pRequestID.ToString();
+                _APISMSContent.wSendDT = DateTime.UtcNow.AddHours(8);
+                _APISMSContent.wSMSType = "OTP";
+                if (_agent.wWrittenLang == "CNY")
+                    _APISMSContent.wLang = "SC";
+                else
+                    _APISMSContent.wLang = "TC";
+                _APISMS.wContent = new APISMSContentModel();
+                _APISMS.wContent = _APISMSContent;
+
+                pPostData = Newtonsoft.Json.JsonConvert.SerializeObject(_APISMS);
 
                 WriteApiLog(pCompNo, "ONETIME_PW", "", pPostData, "O", "SC", "", pRequestID, "O", null, "SYNC");
             } catch (Exception _ex) {
-                AcsUtils.WriteEvtLog("SC_SetOneTimePassword", _ex);
+                AcsUtils.WriteEvtLog("SMS_SetOneTimePassword", _ex);
                 throw new Exception(_ex.Message);
             }
         }

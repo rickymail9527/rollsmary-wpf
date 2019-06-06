@@ -2350,6 +2350,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 };
                                 string _smsResultMsg = "";
                                 _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
+                                //if (_rp.dial_code == "86")
+                                //    _smsInfo.SetOneTimePassword("86", "13926992852",/*_rp.dial_code, _rp.tel,*/ _rp.agentcodein, _resultLst.FirstOrDefault().wOneTimePassword, _resultLst.FirstOrDefault().wRequestID);
 
                                 _rtn.wMsgNo = _smsResultMsg == "OK" ? 0 : 999;
                                 _rtn.wSuccess = _smsResultMsg == "OK" ? true : false;
