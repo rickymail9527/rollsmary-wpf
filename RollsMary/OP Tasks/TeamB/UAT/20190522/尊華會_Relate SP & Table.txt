@@ -11,6 +11,7 @@ RollsMary.[spq].[spq].[GetWynnPointByAgent]
 RollsMary.[spq].[GetAgentUpLvlAccountTypeByAgentCodeIn]
 RollsMary.[spq].[GetAgentLabel] 
 RollsMary.[spq].[GetAgentAccountTypeLabel]
+RollsMary.[spq].[GetWynnPointByAgent]
 
 SUNERP.[spa].[SetProcessAgentWynnPointSpecialSet]
 [SUNERP].[spq].[GetAgentWynnPointSpecialSetLst]
