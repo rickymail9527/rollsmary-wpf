@@ -2527,7 +2527,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 }
             }
 
-            OnAppAuthCommand();
+            //OnAppAuthCommand();
         }
 
 
