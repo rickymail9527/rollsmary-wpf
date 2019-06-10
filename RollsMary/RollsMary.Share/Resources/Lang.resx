@@ -442,7 +442,7 @@
     <value>取消預約</value>
   </data>
   <data name="btnCancelLivePassword" xml:space="preserve">
-    <value>轉用電話認証(連Apps認證)</value>
+    <value>轉用電話系統認証</value>
   </data>
   <data name="btnCancelTelPassword" xml:space="preserve">
     <value>轉用現場認証</value>
@@ -24186,7 +24186,7 @@
     <value>目標已回M轉碼</value>
   </data>
   <data name="btnAPPIPAD3BOAuth" xml:space="preserve">
-    <value>IPAD三寶認證(連Apps認證)</value>
+    <value>APP連三寶認証</value>
   </data>
   <data name="btnAPPVIP3BOAuth" xml:space="preserve">
     <value>VIP三寶認證(連Apps認證)</value>

@@ -1555,7 +1555,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to IPAD三寶認證(連Apps認證).
+        ///   Looks up a localized string similar to APP連三寶認証.
         /// </summary>
         public static string btnAPPIPAD3BOAuth {
             get {
@@ -1627,7 +1627,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 轉用電話認証(連Apps認證).
+        ///   Looks up a localized string similar to 轉用電話系統認証.
         /// </summary>
         public static string btnCancelLivePassword {
             get {
