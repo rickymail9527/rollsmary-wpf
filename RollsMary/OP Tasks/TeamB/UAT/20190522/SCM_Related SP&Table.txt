@@ -111,3 +111,8 @@ SET wTemplateValue = N'客上大於800萬日結
 
 <wDetailStr>'
 WHERE wTemplateType = 'SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY'
+
+(9)E城電投生成轉碼卡的時候，如果有B數單，需要insert data到eRollTranDtlBPlay
+1.[SUNERP].[spa].[SetProcessTelebetCustWinLossTran]
+2.[SUNERP].[spa].[SetTelebetChangeZone]
+3.[SUNERP].[util].[RecalSCMv3TelebetPitTran]
