@@ -1,5 +1,7 @@
 ﻿--OP#28928,(新會籍) 手動編輯會籍 
 --OP#28415, (新會籍) 新查數易介面) 添加經手人、升級註釋、類別（尊華會）、會級日期、級別日期顯示
+--OP#28413 月結按XXX 修改
+-- OP#28416 處理Lable ,Fix Save時Remark NUL會報Error  
 
 RollsMary.[dbo].[eAgentAccountTypeTranV2]
 RollsMary.[spa].[SetProcessAgentAccountType]
@@ -7,9 +9,11 @@ RollsMary.[spa].[SetAgentAccountTypeTranV2]
 RollsMary.[spq].[GetAgentAccountTypeTranV2Lst]
 RollsMary.[spq].[spq].[GetWynnPointByAgent]
 RollsMary.[spq].[GetAgentUpLvlAccountTypeByAgentCodeIn]
+RollsMary.[spq].[GetAgentLabel] 
+RollsMary.[spq].[GetAgentAccountTypeLabel]
+
+SUNERP.[spa].[SetProcessAgentWynnPointSpecialSet]
 [SUNERP].[spq].[GetAgentWynnPointSpecialSetLst]
-
-
 
 Insert data to table:
 
