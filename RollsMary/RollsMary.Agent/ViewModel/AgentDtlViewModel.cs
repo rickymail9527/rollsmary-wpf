@@ -3312,7 +3312,7 @@ namespace RollsMary.Agent.ViewModel {
 
                 if (UsrSMSGroupSet.Where(s => s.wOutputType == "SMS_SC").Count() == 0) {
                     foreach (var item in Share.Global.OptionLst.SMSGroupTypeLst.Options_Agent) {
-                        UsrSMSGroupSet.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = item.Key, wOutputType = "SMS_SC", wStatus = 'T' });
+                        UsrSMSGroupSet.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = item.Key, wOutputType = "SMS_SC", wStatus = 'T', wAgentCodeIn = pAgentCodeIn });
                     }
                 }
 

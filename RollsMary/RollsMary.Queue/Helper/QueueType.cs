@@ -154,6 +154,6 @@
 
         public static string SUNERP_API = "SUNERP_API";
 
-        public static string ONETIME_PW = "ONETIME_PW";
+        public static string SMS_SC = "SMS_SC";
     }
 }

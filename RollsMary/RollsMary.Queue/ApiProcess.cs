@@ -89,8 +89,8 @@ namespace RollsMary.Queue {
                 CallApi_SUN_POKER(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.SUNERP_API) {
                 CallApi_SUNERP_API(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.ONETIME_PW) {
-                CallApi_ONETIME_PW(pData, ref _isFind);
+            } else if (pData.wQueueType == QueueType.SMS_SC) {
+                CallApi_SMS_SC(pData, ref _isFind);
             }
 
             //如果沒找到，再從所有的function 找.
@@ -1763,10 +1763,10 @@ namespace RollsMary.Queue {
             }
         }
 
-        private void CallApi_ONETIME_PW(GetApiLogQueueResult pData, ref bool pIsFind) {
-            if (pData.wApiName.StartsWith("ONETIME_PW")) {
+        private void CallApi_SMS_SC(GetApiLogQueueResult pData, ref bool pIsFind) {
+            if (pData.wApiName.StartsWith("SMS_SC")) {
                 pIsFind = true;
-                ProcessONETIMEPW(pData);
+                ProcessSMS_SC(pData);
             }
         }
 

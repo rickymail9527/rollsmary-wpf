@@ -294,7 +294,7 @@ namespace RollsMary.Data.Infos.SMS {
 
                 pPostData = Newtonsoft.Json.JsonConvert.SerializeObject(_APISMS);
 
-                WriteApiLog(pCompNo, "ONETIME_PW", "", pPostData, "O", "SC", "", pRequestID, "O", null, "SYNC");
+                WriteApiLog(pCompNo, "SMS_SC", "", pPostData, "O", "SC", "", pRequestID, "O", null, "SYNC");
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("SMS_SetOneTimePassword", _ex);
                 throw new Exception(_ex.Message);

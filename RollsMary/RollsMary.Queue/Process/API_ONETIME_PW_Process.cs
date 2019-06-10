@@ -1,17 +1,18 @@
 ﻿using RollsMary.Queue.DataContext;
 using RollsMary.Queue.Helper;
 using System;
+using System.Linq;
 using System.Xml;
 
 namespace RollsMary.Queue {
     public partial class ApiProcess {
-        public void ProcessONETIMEPW(object data) {
+        public void ProcessSMS_SC(object data) {
             var _apiLog = data as GetApiLogQueueResult;
             string __res = string.Empty;
             //foreach (var _apiLog in list) {
             try {
                 //__res = PostDataToRESTSimpleRAW(_apiLog.wQueryStr, _apiLog.wPostData);
-                __res = PostDataToRESTSimple(_apiLog.wQueryStr, _apiLog.wPostData, false, "", null, QueueType.ONETIME_PW);
+                __res = PostDataToRESTSimple(_apiLog.wQueryStr, _apiLog.wPostData, false, "", null, QueueType.SMS_SC);
 
 
                 _apiLog.wResponse = __res;
@@ -24,12 +25,19 @@ namespace RollsMary.Queue {
                     _apiLog.wFailCnt = _apiLog.wFailCnt + 1;
                     _apiLog.wUpdDt = DateTime.UtcNow.AddHours(8);
                 }
-
+                var _smsDtl = __info.GetSMSDtl(_apiLog.wReferRID).FirstOrDefault();
                 if (_xml != new XmlDocument()) {
                     //這裡用status_code的原因看文檔： http://apidoc.qiji.tech
                     if (_xml.GetElementsByTagName("message").Count == 1) {
                         if (_xml.GetElementsByTagName("message").Item(0).InnerText.Equals("success")) {
                             _apiLog.wStatus = "C";
+
+                            if (_smsDtl != null) {
+                                _smsDtl.wStatus = "C1";
+                                _smsDtl.wTranID = _xml.GetElementsByTagName("sms_id").Item(0).InnerText;
+                                __info.SetSMSDtl(_smsDtl.RowID, _smsDtl.wTranID, _smsDtl.wStatus);
+                                //pDb.SaveChanges();
+                            }
                         }
                     }
 
