@@ -1190,11 +1190,12 @@ namespace RollsMary.WebAPI.SC.Service {
             return _rtnList;
         }
 
-        public void SetNotifyUrlLog(string pQueryStr, string pPostData, string pResponse, long pReferRID) {
+
+        public void SetPostrUrlLog(string pApiName, string pQueryStr, string pPostData, string pResponse, long pReferRID) {
             try {
-                WriteApiLog(99, "NotifyUrl", pQueryStr, pPostData, "I", "SC", pResponse, pReferRID, "C");
+                WriteApiLog(99, pApiName, pQueryStr, pPostData, "I", "SC", pResponse, pReferRID, "C");
             } catch (Exception _ex) {
-                AcsUtils.WriteEvtLog("SetNotifyUrlLog", _ex);
+                AcsUtils.WriteEvtLog("SC Write ApiLog Error " + pApiName, _ex);
                 throw new Exception(_ex.Message);
             }
         }

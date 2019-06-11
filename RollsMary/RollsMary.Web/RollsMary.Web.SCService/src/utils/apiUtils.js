@@ -89,6 +89,11 @@ export function rtnFail(errorCode){
     case 9999:
     case 10016004:
     case 10016005:
+    case 10016006:
+    case 10019001:
+    case 10019002:
+    case 10019003:
+    case 10019004:
       return true;
     default:
       return false

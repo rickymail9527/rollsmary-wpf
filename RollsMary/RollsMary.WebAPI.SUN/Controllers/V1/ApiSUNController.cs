@@ -3989,7 +3989,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _resultLst.wMemberCardNo + "|" + string.Empty + "|" +
                         createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" +
                         _rp.agent_codein + "|" + string.Empty + "|" +
-                        _rp.device_id;
+                        _rp.device_id + "|" + string.Empty + "|" +
+                        _rp.sys_source;
+
                     Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
                     _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
                     string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
@@ -4044,7 +4046,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _resultLst.wMemberCardNo + "|" + string.Empty + "|" +
                         createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" +
                         _rp.agent_codein + "|" + string.Empty + "|" +
-                        _rp.device_id;
+                        _rp.device_id + "|" + string.Empty + "|" +
+                        _rp.sys_source;
                     Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
                     _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
                     string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
