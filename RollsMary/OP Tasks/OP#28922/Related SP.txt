@@ -1,0 +1,7 @@
+﻿1.[RollsMary].[spa].[WriteApiLog]
+2.[SUNERP].[spq].[GetFundInBPlayInfo]
+3.[SUNERP].[spa].[SetApi_FundInBPlayInfo]
+4.[SUNERP].[spa].[SetProcessTeleBetApprovalFundInComplete_End]
+5.[SUNERP].[spa].[SetProcessEasyBetApprovalFundInComplete_End]
+6.[SUNERP].[spa].[RetryTeleBetApprovalFundInComplete]
+7.[SUNERP].[spa].[SetProcessTelebetTranPlayTypeInfo]

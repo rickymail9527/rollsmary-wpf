@@ -1,0 +1,1097 @@
+﻿using NUnit.Framework;
+using Newtonsoft.Json;
+using WebAPITestModel = RollsMary.Data.RequestModels.WebApi.WebAPITestModel;
+using RollsMary.WebAPI.SC.Controllers.V1;
+using RollsMary.WebAPI.SC.DataContext.RequestModel;
+using RollsMary.WebAPI.SC.DataContext;
+using RollsMary.WebAPI.SC.Models;
+using RollsMary.UnitTest;
+using RollsMary.UnitTest.Models;
+using RollsMary.WebAPI.SC.Models.RequestModel;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Diagnostics;
+using System.Transactions;
+using System.Web.Http.Results;
+using System.Reflection;
+
+namespace RollsMary.WebAPI.SC.Info.Tests {
+    [TestFixture()]
+    public class SCv1Tests {
+        private List<TestCaseModel> __testCaseList = null;
+        private ApiSCController __info = null;
+        private List<TestResultDtlModel> __testresultlist = null;
+        DateTime __dtTestStartTime;
+        string __sGUIDForTestBatchNo = null;
+        string __testProcessID = null;
+
+        [OneTimeSetUp]
+        public void Setup() {
+            try {
+                UnitTest.Data.Repository.InitRepository("ROLLSMARY");
+
+                if (__testCaseList == null) {
+                    __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "WebAPI_SC");
+                }
+
+                if (__info == null)
+                    __info = new ApiSCController();
+
+                if (__testresultlist == null)
+                    __testresultlist = new List<TestResultDtlModel>();
+
+                RollsMary.UnitTest.Global.TestInfo.Init(ref __testProcessID, ref __sGUIDForTestBatchNo, ref __dtTestStartTime, "Rollsmary");
+
+            } catch (System.Exception) {
+
+                throw;
+            }
+        }
+
+        [Test()]
+        public void GetAdviceTypeTest()
+        {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetAdviceType"))
+            {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAdviceType").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl)
+                {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    SC_GetAdviceTypeRtn _result = null;
+                    List<SC_GetAdviceTypeRtn> _rtnList = null;
+                    try
+                    {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetAdviceType(JsonConvert.DeserializeObject<SC_GetAdviceTypeRt>(_t.wInputJson));
+                        _rtnList = new List<SC_GetAdviceTypeRtn>();
+                        if (_result == null)
+                        {
+                            _result = new SC_GetAdviceTypeRtn();
+                        }
+                        _rtnList.Add(_result);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetAdviceTypeRtn), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail")
+                        {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    catch (Exception _ex)
+                    {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail")
+                {
+                    Assert.Fail(errMsg);
+                }
+                else
+                {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            }
+            else
+            {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetAgentInfoTest()
+        {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentInfo"))
+            {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentInfo").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl)
+                {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    SC_GetAgentInfo _result = null;
+                    List<SC_GetAgentInfo> _rtnList = null;
+                    try
+                    {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetAgentInfo(JsonConvert.DeserializeObject<SC_GetAgentInfoRt>(_t.wInputJson));
+                        _rtnList = new List<SC_GetAgentInfo>();
+                        if (_result == null)
+                        {
+                            _result = new SC_GetAgentInfo();
+                        }
+                        _rtnList.Add(_result);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetAgentInfo), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail")
+                        {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    catch (Exception _ex)
+                    {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail")
+                {
+                    Assert.Fail(errMsg);
+                }
+                else
+                {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            }
+            else
+            {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetAgentTelLstTest()
+        {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentTelLst"))
+            {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentTelLst").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl)
+                {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    SC_GetAgentTelLstRp _result = null;
+                    List<SC_GetAgentTelLstRp> _rtnList = null;
+                    try
+                    {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetAgentTelLst(JsonConvert.DeserializeObject<SC_GetAgentTelLstRt>(_t.wInputJson));
+                        _rtnList = new List<SC_GetAgentTelLstRp>();
+                        if (_result == null)
+                        {
+                            _result = new SC_GetAgentTelLstRp();
+                        }
+                        _rtnList.Add(_result);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetAgentTelLstRp), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail")
+                        {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    catch (Exception _ex)
+                    {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail")
+                {
+                    Assert.Fail(errMsg);
+                }
+                else
+                {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            }
+            else
+            {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetBTMRequestTest()
+        {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetBTMRequest"))
+            {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBTMRequest").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl)
+                {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    JsonResult<GetBTMRequestData> _rtnList = null;
+                    try
+                    {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetBTMRequest(JsonConvert.DeserializeObject<SC_GetBTMRequestRt>(_t.wInputJson));
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBTMRequestData), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail")
+                        {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    catch (Exception _ex)
+                    {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail")
+                {
+                    Assert.Fail(errMsg);
+                }
+                else
+                {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            }
+            else
+            {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetCompanyListTest()
+        {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetCompanyList"))
+            {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCompanyList").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl)
+                {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    SC_GetCompanyListRtn _result = null;
+                    List<SC_GetCompanyListRtn> _rtnList = null;
+                    try
+                    {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetCompanyList(JsonConvert.DeserializeObject<SC_GetCompanyListRt>(_t.wInputJson));
+                        _rtnList = new List<SC_GetCompanyListRtn>();
+                        if (_result == null)
+                        {
+                            _result = new SC_GetCompanyListRtn();
+                        }
+                        _rtnList.Add(_result);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetCompanyListRtn), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail")
+                        {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    catch (Exception _ex)
+                    {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail")
+                {
+                    Assert.Fail(errMsg);
+                }
+                else
+                {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            }
+            else
+            {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetCompanyListV2Test()
+        {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetCompanyListV2"))
+            {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCompanyListV2").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl)
+                {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    JsonResult<SC_GetCompanyLstV2Rp> _rtnList = null;
+                    try
+                    {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCompanyListV2(JsonConvert.DeserializeObject<SC_GetCompanyLstV2Rt>(_t.wInputJson));
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetCompanyLstV2Rp), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail")
+                        {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    catch (Exception _ex)
+                    {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail")
+                {
+                    Assert.Fail(errMsg);
+                }
+                else
+                {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            }
+            else
+            {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetComplaintAndFollowTest()
+        {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetComplaintAndFollow"))
+            {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetComplaintAndFollow").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl)
+                {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    GetComplaintAndFollowRtn _result = null;
+                    List<GetComplaintAndFollowRtn> _rtnList = null;
+                    try
+                    {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetComplaintAndFollow(JsonConvert.DeserializeObject<SC_GetComplaintRt>(_t.wInputJson));
+                        _rtnList = new List<GetComplaintAndFollowRtn>();
+                        if (_result == null)
+                        {
+                            _result = new GetComplaintAndFollowRtn();
+                        }
+                        _rtnList.Add(_result);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetComplaintAndFollowRtn), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail")
+                        {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    catch (Exception _ex)
+                    {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail")
+                {
+                    Assert.Fail(errMsg);
+                }
+                else
+                {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            }
+            else
+            {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetComplaintTypeAndChannelTest()
+        {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetComplaintTypeAndChannel"))
+            {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetComplaintTypeAndChannel").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl)
+                {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    SC_GetComplaintTypeAndChannelRtn _result = null;
+                    List<SC_GetComplaintTypeAndChannelRtn> _rtnList = null;
+                    try
+                    {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetComplaintTypeAndChannel(JsonConvert.DeserializeObject<SC_GetComplaintTypeAndChannelRt>(_t.wInputJson));
+                        _rtnList = new List<SC_GetComplaintTypeAndChannelRtn>();
+                        if (_result == null)
+                        {
+                            _result = new SC_GetComplaintTypeAndChannelRtn();
+                        }
+                        _rtnList.Add(_result);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetComplaintTypeAndChannelRtn), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail")
+                        {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    catch (Exception _ex)
+                    {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail")
+                {
+                    Assert.Fail(errMsg);
+                }
+                else
+                {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            }
+            else
+            {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetCompPerformanceInfoTest()
+        {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetCompPerformanceInfo"))
+            {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCompPerformanceInfo").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl)
+                {
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    SC_GetCompPerformanceInfoRtn _result = null;
+                    List<SC_GetCompPerformanceInfoRtn> _rtnList = null;
+                    try
+                    {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetCompPerformanceInfo(rt.pYearMth);
+                        _rtnList = new List<SC_GetCompPerformanceInfoRtn>();
+                        if (_result == null)
+                        {
+                            _result = new SC_GetCompPerformanceInfoRtn();
+                        }
+                        _rtnList.Add(_result);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetCompPerformanceInfoRtn), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail")
+                        {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    catch (Exception _ex)
+                    {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail")
+                {
+                    Assert.Fail(errMsg);
+                }
+                else
+                {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            }
+            else
+            {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetCompPerformanceInfoOverviewTest()
+        {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetCompPerformanceInfoOverview"))
+            {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCompPerformanceInfoOverview").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl)
+                {
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                                        string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    SC_GetCompPerformanceInfoOverviewRtn _result = null;
+                    List<SC_GetCompPerformanceInfoOverviewRtn> _rtnList = null;
+                    try
+                    {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetCompPerformanceInfoOverview(rt.pYearMth);
+                        _rtnList = new List<SC_GetCompPerformanceInfoOverviewRtn>();
+                        if (_result == null)
+                        {
+                            _result = new SC_GetCompPerformanceInfoOverviewRtn();
+                        }
+                        _rtnList.Add(_result);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetCompPerformanceInfoOverviewRtn), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail")
+                        {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    catch (Exception _ex)
+                    {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail")
+                {
+                    Assert.Fail(errMsg);
+                }
+                else
+                {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            }
+            else
+            {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetCustomerListTest()
+        {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetCustomerList"))
+            {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustomerList").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl)
+                {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    JsonResult<SC_GetCustomerLstRp> _rtnList = null;
+                    try
+                    {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCustomerList(JsonConvert.DeserializeObject<SC_GetCustomerLstRt>(_t.wInputJson));
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetCustomerLstRp), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail")
+                        {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    catch (Exception _ex)
+                    {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail")
+                {
+                    Assert.Fail(errMsg);
+                }
+                else
+                {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            }
+            else
+            {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetDepartmentTest()
+        {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetDepartment"))
+            {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetDepartment").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl)
+                {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    SC_GetDepartmentRtn _result = null;
+                    List<SC_GetDepartmentRtn> _rtnList = null;
+                    try
+                    {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetDepartment(JsonConvert.DeserializeObject<SC_GetDepartmentRt>(_t.wInputJson));
+                        _rtnList = new List<SC_GetDepartmentRtn>();
+                        if (_result == null)
+                        {
+                            _result = new SC_GetDepartmentRtn();
+                        }
+                        _rtnList.Add(_result);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetDepartmentRtn), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail")
+                        {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    catch (Exception _ex)
+                    {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail")
+                {
+                    Assert.Fail(errMsg);
+                }
+                else
+                {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            }
+            else
+            {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetGrpAdviceAndReqTest()
+        {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetGrpAdviceAndReq"))
+            {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetGrpAdviceAndReq").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl)
+                {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    GetGrpAdviceAndReqRtn _result = null;
+                    List<GetGrpAdviceAndReqRtn> _rtnList = null;
+                    try
+                    {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetGrpAdviceAndReq(JsonConvert.DeserializeObject<SC_GetAdviceAndReqRt>(_t.wInputJson));
+                        _rtnList = new List<GetGrpAdviceAndReqRtn>();
+                        if (_result == null)
+                        {
+                            _result = new GetGrpAdviceAndReqRtn();
+                        }
+                        _rtnList.Add(_result);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetGrpAdviceAndReqRtn), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail")
+                        {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    catch (Exception _ex)
+                    {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail")
+                {
+                    Assert.Fail(errMsg);
+                }
+                else
+                {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            }
+            else
+            {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetRequestIDRemainTimeTest()
+        {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetRequestIDRemainTime"))
+            {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRequestIDRemainTime").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl)
+                {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    SC_GetRequestIDRemainTime _result = null;
+                    List<SC_GetRequestIDRemainTime> _rtnList = null;
+                    try
+                    {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetRequestIDRemainTime(JsonConvert.DeserializeObject<SC_GetRequestIDRemainTimeRt>(_t.wInputJson));
+                        _rtnList = new List<SC_GetRequestIDRemainTime>();
+                        if (_result == null)
+                        {
+                            _result = new SC_GetRequestIDRemainTime();
+                        }
+                        _rtnList.Add(_result);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetRequestIDRemainTime), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail")
+                        {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    catch (Exception _ex)
+                    {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail")
+                {
+                    Assert.Fail(errMsg);
+                }
+                else
+                {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            }
+            else
+            {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetServiceCounterTest()
+        {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetServiceCounter"))
+            {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetServiceCounter").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl)
+                {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    SC_GetServiceCounterRtn _result = null;
+                    List<SC_GetServiceCounterRtn> _rtnList = null;
+                    try
+                    {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetServiceCounter(JsonConvert.DeserializeObject<SC_GetServiceCounterRt>(_t.wInputJson));
+                        _rtnList = new List<SC_GetServiceCounterRtn>();
+                        if (_result == null)
+                        {
+                            _result = new SC_GetServiceCounterRtn();
+                        }
+                        _rtnList.Add(_result);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetServiceCounterRtn), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail")
+                        {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    catch (Exception _ex)
+                    {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail")
+                {
+                    Assert.Fail(errMsg);
+                }
+                else
+                {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            }
+            else
+            {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetTaskSheetTypeTest()
+        {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetTaskSheetType"))
+            {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTaskSheetType").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl)
+                {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    SC_GetTaskSheetTypeRtn _result = null;
+                    List<SC_GetTaskSheetTypeRtn> _rtnList = null;
+                    try
+                    {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetTaskSheetType(JsonConvert.DeserializeObject<SC_GetTaskSheetTypeRt>(_t.wInputJson));
+                        _rtnList = new List<SC_GetTaskSheetTypeRtn>();
+                        if (_result == null)
+                        {
+                            _result = new SC_GetTaskSheetTypeRtn();
+                        }
+                        _rtnList.Add(_result);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetTaskSheetTypeRtn), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail")
+                        {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    catch (Exception _ex)
+                    {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail")
+                {
+                    Assert.Fail(errMsg);
+                }
+                else
+                {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            }
+            else
+            {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetUserListTest()
+        {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetUserList"))
+            {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetUserList").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl)
+                {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    SC_GetUserListRtn _result = null;
+                    List<SC_GetUserListRtn> _rtnList = null;
+                    try
+                    {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetUserList(JsonConvert.DeserializeObject<SC_GetUserListRt>(_t.wInputJson));
+                        _rtnList = new List<SC_GetUserListRtn>();
+                        if (_result == null)
+                        {
+                            _result = new SC_GetUserListRtn();
+                        }
+                        _rtnList.Add(_result);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetUserListRtn), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail")
+                        {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    catch (Exception _ex)
+                    {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail")
+                {
+                    Assert.Fail(errMsg);
+                }
+                else
+                {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            }
+            else
+            {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [OneTimeTearDown]
+        public void AfterAllTest() {
+            //Save result to DB.
+            Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount,
+                System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString, __testProcessID);
+
+        }
+    }
+}

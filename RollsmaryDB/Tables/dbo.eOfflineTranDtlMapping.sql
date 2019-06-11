@@ -1,0 +1,19 @@
+CREATE TABLE [dbo].[eOfflineTranDtlMapping]
+(
+[RowID] [bigint] NOT NULL,
+[wTranDtlRID] [bigint] NOT NULL,
+[wTableName] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wOfflineRID] [bigint] NOT NULL,
+[wMappingStr] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wOnlineRID] [bigint] NOT NULL,
+[wIsDeleted] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eOfflineTranDtlMapping_wIsDeleted] DEFAULT ('')
+) ON [OLTP_DFG]
+GO
+ALTER TABLE [dbo].[eOfflineTranDtlMapping] ADD CONSTRAINT [PK_eOfflineTranDtlMapping] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+GO
+CREATE NONCLUSTERED INDEX [IX_eOfflineTranDtlMapping01] ON [dbo].[eOfflineTranDtlMapping] ([wOfflineRID]) ON [OLTP_DFG]
+GO
+CREATE NONCLUSTERED INDEX [IX_eOfflineTranDtlMapping03] ON [dbo].[eOfflineTranDtlMapping] ([wOnlineRID]) ON [OLTP_DFG]
+GO
+CREATE NONCLUSTERED INDEX [IX_eOfflineTranDtlMapping02] ON [dbo].[eOfflineTranDtlMapping] ([wTableName], [wMappingStr], [wOfflineRID]) ON [OLTP_DFG]
+GO

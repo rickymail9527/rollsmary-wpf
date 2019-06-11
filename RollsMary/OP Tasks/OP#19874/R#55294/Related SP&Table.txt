@@ -1,0 +1,3 @@
+﻿1.[SUNERP].[spa].[SetProcessTeleBetApprovalFundInComplete]
+2.[SUNERP].[spq].[GetTelbCageBuyChipInfo]
+3.[SUNERP].[spq].[GetTelebetTranFundInRequest]

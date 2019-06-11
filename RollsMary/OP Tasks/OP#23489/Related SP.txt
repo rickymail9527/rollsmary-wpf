@@ -1,0 +1,37 @@
+--OP#23489
+--sunerp
+[dbo].[TelebetWalletTran]
+[spq].[GetRtpTelebetTranTransferFund]
+[spa].[SetProcessTelebetWalletTran]
+[spa].[SetTelebetWalletTran]
+[spq].[GetTelebetWalletTranByRowID]
+[spa].[SetTelebetWalletCashout]
+[spq].[GetTelebetWalletTranList]
+[spq].[GetRptTelebeWalletTran]
+
+[RollsMary].[spq].[GetRptEasyBetDailyInfoSCMv3]
+
+
+Insert data to table:
+
+IF NOT EXISTS(SELECT * FROM dbo.mfunction WHERE wFunctionCd = 'SCMV3RPT')
+BEGIN
+	INSERT dbo.mfunction (wFunctionCd,wParentCd,wNamespace,wActionType,wStatus,wDllName,wSort,wChkStaffCard,wChkActionCode,wChkAuthStaffCard,wChkAuthActionCode,wChkIVR,wIsKeepLog,wReqAgentLock,wDesc)  
+	SELECT 'SCMV3RPT','ROLLING_SYSRPT','RollsMary.Report.View.ReportSummaryView','REPORTGRP','A','RollsMary.Report.dll',41,'N','N','N','N','N','N','N','' UNION ALL
+	SELECT 'RETELEBTDAILYRPTSCMV3','SCMV3RPT','RollsMary.Report.View.ReportSummaryView','EXPORT','A','RollsMary.Report.dll',1,'Y','N','N','N','N','Y','N','' UNION ALL
+	SELECT 'RETELEBTDAILYRPTSCMV3','SCMV3RPT','RollsMary.Report.View.ReportSummaryView','REPORT','A','RollsMary.Report.dll',1,'N','N','N','N','N','Y','N','' UNION ALL
+	SELECT 'TELEBWALLETTRAN_SCMV3_RPT','SCMV3RPT','RollsMary.Report.View.ReportSummaryView','EXPORT','A','RollsMary.Report.dll',2,'Y','N','N','N','N','Y','N',''  UNION ALL
+	SELECT 'TELEBWALLETTRAN_SCMV3_RPT','SCMV3RPT','RollsMary.Report.View.ReportSummaryView','REPORT','A','RollsMary.Report.dll',2,'N','N','N','N','N','Y','N',''  UNION ALL
+	SELECT 'TELEBWALLETTRAN_REMAINAMOUNT_SCMV3_RPT','SCMV3RPT','RollsMary.Report.View.ReportSummaryView','EXPORT','A','RollsMary.Report.dll',3,'Y','N','N','N','N','Y','N',''  UNION ALL
+	SELECT 'TELEBWALLETTRAN_REMAINAMOUNT_SCMV3_RPT','SCMV3RPT','RollsMary.Report.View.ReportSummaryView','REPORT','A','RollsMary.Report.dll',3,'N','N','N','N','N','Y','N',''
+END
+
+IF NOT EXISTS(SELECT * FROM dbo.mParam WHERE wFunctionCd = 'RETELEBTDAILYRPTSCMV3')
+BEGIN
+	INSERT dbo.mParam (wFunctionCd,wParamName,wLabelName,wParamType,wDesc,wSourceType,wSource,wInputValidation,wIsNull,wInternalRemark,wHasAllOption,wSort)  
+	SELECT 'RETELEBTDAILYRPTSCMV3','pDate={0}','wDate','DATEPICKER','',NULL,NULL,NULL,'N',N'日期','N',1 UNION ALL
+	SELECT 'RETELEBTDAILYRPTSCMV3','pTelbTranVer={0}','global_txtTypeCode','COMBOBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.TelbTranVerOptLst',NULL,'N',N'類型','N',2 UNION ALL
+	SELECT 'TELEBWALLETTRAN_SCMV3_RPT','pAgentCodeIn={0}&pAgentCode={1}','txtAgentCode','UC_AGENT','','NULL','NULL','NULL','Y','','N',1 UNION ALL
+	SELECT 'TELEBWALLETTRAN_SCMV3_RPT','pCurrCode={0}','wCurrCode','COMBOBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.CurrCodeLst','NULL','Y',N'貨幣','N',2 UNION ALL
+	SELECT 'TELEBWALLETTRAN_SCMV3_RPT','pFDate={0}&pTDate={1}','global_txtInputDate','UC_DATE_PT','','NULL','NULL','NULL','Y',N'開始日期/至','N',3 
+END

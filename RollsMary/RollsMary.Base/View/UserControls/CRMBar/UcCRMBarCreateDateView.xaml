@@ -1,0 +1,65 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.CRMBar.UcCRMBarCreateDateView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:RollsMary.Base.View"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share">
+
+    <StackPanel Orientation="Vertical">
+        <StackPanel.Resources>
+            <Style TargetType="Border" BasedOn="{StaticResource BorderStyle_Tag}">
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="3" />
+                <Setter Property="Padding" Value="2" />
+                <Setter Property="Margin" Value="2,0" />
+            </Style>
+        </StackPanel.Resources>
+        
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="25" />
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Column="0" Grid.Row="0" Text="{x:Static lang:Lang.wAgentCreateDate}" Style="{StaticResource TextStyle_CRMBarNormalLabel}"/>
+            <!--<TextBlock Text="" HorizontalAlignment="Left" Margin="50,0,0,0"/>-->
+            <!--<TextBlock Grid.Column="1" Grid.Row="0" Width="40" TextAlignment="Center" Text="{Binding AgentTypeStr}" HorizontalAlignment="Right" Margin="5,0,0,0" Foreground="White" Background="{Binding AgentTypeBackColor}" 
+                       Visibility="{Binding AgentTypeVis}"
+                       />-->
+            <StackPanel HorizontalAlignment="Right" Grid.Column="1" Grid.Row="0" Grid.ColumnSpan="2">
+                <Border Visibility="{Binding AgentTypeVis}">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="{Binding AgentTypeBackColor}" Offset="0" />
+                            <!--<GradientStop Color="#848484" Offset="0.5" />-->
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <TextBlock Text="{Binding AgentTypeStr}" FontSize="12"/>
+                </Border>
+            </StackPanel>
+
+            <TextBlock Text="{Binding wCreateDateStr, StringFormat={x:Static const:ConstantString.STR_DATE}}" Style="{StaticResource TextStyle_CRMBarDataSize3}" Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="2"/>
+            <!--<TextBlock Width="20" TextAlignment="Center" Text="{x:Static lang:Lang.global_New}" HorizontalAlignment="Right" Margin="10,0,0,0" Foreground="White" Background="#b7373d" 
+                       Visibility="{Binding wIsNewRegistered}"
+                       />-->
+            <StackPanel HorizontalAlignment="Right" Grid.Column="2" Grid.Row="1">
+                <Border Visibility="{Binding wIsNewRegistered}">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#b7373d" Offset="0" />
+                            <!--<GradientStop Color="#848484" Offset="0.5" />-->
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <TextBlock Text="{x:Static lang:Lang.global_New}" FontSize="12"/>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+
+</local:BaseCore>

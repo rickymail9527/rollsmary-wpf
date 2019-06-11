@@ -1,0 +1,10 @@
+$theme-colors: (
+  "primary": #86754d
+);
+
+$input-placeholder-color: (
+    #c1b8a4
+);
+
+// Include all of Bootstrap
+@import "../../node_modules/bootstrap/scss/bootstrap";

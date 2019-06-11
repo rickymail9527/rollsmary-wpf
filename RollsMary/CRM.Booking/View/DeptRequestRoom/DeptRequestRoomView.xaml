@@ -1,0 +1,317 @@
+﻿<base:BaseCore
+    x:Class="CRM.Booking.View.DeptRequestRoomView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins;assembly=RollsMary.Share"
+    xmlns:crm_util="clr-namespace:RollsMary.Share.CRM.Helper;assembly=RollsMary.Share"
+    FontSize="14"
+    Background="White"
+    SnapsToDevicePixels="True"
+    TextOptions.TextRenderingMode="ClearType">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <ei:CallMethodAction MethodName="OnLoaded" TargetObject="{Binding}" />
+        </i:EventTrigger>
+        <i:EventTrigger EventName="Unloaded">
+            <ei:CallMethodAction MethodName="OnUnloaded" TargetObject="{Binding}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ShareSkin.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <converter:InverseBoolConverter x:Key="InverseBooleanConverter" />
+            <converter:CalculationConverter x:Key="MinusCalculationConverter" OperatorType="Minus" />
+
+            <Style x:Key="DeptListBoxStyle" TargetType="{x:Type ListBox}">
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ListBox}">
+                            <ItemsPresenter />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="ItemsPanel">
+                    <Setter.Value>
+                        <ItemsPanelTemplate>
+                            <VirtualizingStackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="ItemContainerStyle">
+                    <Setter.Value>
+                        <Style TargetType="{x:Type ListBoxItem}">
+                            <Setter Property="IsTabStop" Value="False" />
+                            <Setter Property="MinWidth" Value="90" />
+                            <Setter Property="Height" Value="26" />
+                            <Setter Property="Foreground" Value="White" />
+                            <Setter Property="Margin" Value="2,0" />
+                            <Setter Property="Background" Value="{StaticResource Faded_Gray_FF848484}" />
+                            <Setter Property="BorderProxy.CornerRadius" Value="3" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="{TemplateBinding BorderProxy.CornerRadius}">
+                                            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Title, Mode=OneWay}" />
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource Faded_Blue_FF347BCC}" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="CalendarCombBoxStyle" BasedOn="{StaticResource {x:Type ComboBox}}" TargetType="{x:Type ComboBox}">
+                <Style.Resources>
+                    <Style TargetType="{x:Type ToggleButton}">
+                        <Setter Property="OverridesDefaultStyle" Value="True" />
+                        <Setter Property="Focusable" Value="False" />
+                        <Setter Property="ClickMode" Value="Press" />
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="RenderTransformOrigin" Value=".5,.5" />
+                        <Setter Property="HorizontalContentAlignment" Value="Center" />
+                        <Setter Property="VerticalContentAlignment" Value="Center" />
+                        <Setter Property="SnapsToDevicePixels" Value="True" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                                        <TextBlock Text="&#xF713;" FontSize="16" FontFamily="{IconFontFamily}" />
+                                        <ContentPresenter />
+                                    </StackPanel>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Style.Resources>
+                <Setter Property="BorderProxy.CornerRadius" Value="3" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ComboBox}">
+                            <Grid x:Name="PART_Root" Background="{TemplateBinding Background}">
+                                <ToggleButton
+                                    Margin="{TemplateBinding Padding}"
+                                    Foreground="{TemplateBinding Foreground}"
+                                    Content="{TemplateBinding SelectionBoxItem}"
+                                    ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                    ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                    ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" />
+                                <Popup
+                                    x:Name="PART_Popup"
+                                    AllowsTransparency="True"
+                                    Placement="Bottom"
+                                    PopupAnimation="Slide"
+                                    PlacementTarget="{Binding ElementName=PART_Root}"
+                                    IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <Border Width="{Binding ActualWidth, ElementName=PART_Root}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}">
+                                        <ItemsPresenter x:Name="ItemsPresenter" />
+                                    </Border>
+                                </Popup>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="ItemContainerStyle">
+                    <Setter.Value>
+                        <Style TargetType="{x:Type ComboBoxItem}">
+                            <Setter Property="Padding" Value="8,2" />
+                            <Setter Property="Foreground" Value="White" />
+                            <Setter Property="HorizontalContentAlignment" Value="Center" />
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Setter Property="IsEnabled" Value="{Binding IsEnabled}" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+                                        <TextBlock HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                                            <Run Text="   " FontSize="16" FontFamily="{IconFontFamily}"/>
+                                            <Run Text="{Binding Title}" />
+                                        </TextBlock>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Opacity" Value="0.8" />
+                                </Trigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding RelativeSource={RelativeSource Mode=Self}, Path=IsSelected}" Value="False" />
+                                        <Condition Binding="{Binding IsEnabled}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <AdornerDecorator>
+        <Grid Name="RootGrid" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy, Mode=OneWay, IsAsync=True}">
+            <Grid Margin="10,10,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel Height="64" VerticalAlignment="Top" Panel.ZIndex="5">
+                    <DockPanel LastChildFill="False" Height="32" Margin="6,0,26,0">
+                        <Button
+                            DockPanel.Dock="Right"
+                            Width="90"
+                            Height="26"
+                            Style="{StaticResource StandardButtonStyle}"
+                            Background="{StaticResource Faded_Blue_FF00448B}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <ei:CallMethodAction MethodName="RefreshDataButton_Click" TargetObject="{Binding}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                            <TextBlock Padding="0,0,0,2">
+                                <Run Text="&#xF005;" FontSize="16" FontFamily="{IconFontFamily}" />
+                                <Run Text="{x:Static lang:Lang.txtUpdateTitle}" />
+                            </TextBlock>
+                        </Button>
+                        <Button
+                            DockPanel.Dock="Right"
+                            Width="90"
+                            Height="26"
+                            Style="{StaticResource StandardButtonStyle}"
+                            Background="{StaticResource Faded_Blue_FF2CA2DD}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <crm_util:CallMethodAction MethodName="AddChildren" TargetObject="{Binding Source={x:Static crm_util:Visual.Panel}}">
+                                        <crm_util:CallMethodAction.Parameter>
+                                            <i:ParameterCollection>
+                                                <i:Parameter Key="parent" Value="{Binding ElementName=RootGrid}" />
+                                                <i:Parameter Key="childrenType" Value="{x:Type local:DeptRequestRoomHelpView}" />
+                                            </i:ParameterCollection>
+                                        </crm_util:CallMethodAction.Parameter>
+                                    </crm_util:CallMethodAction>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                            <TextBlock>
+                                <Run Text="&#xF00D;" FontSize="16" FontFamily="{IconFontFamily}" />
+                                <TextBlock Padding="10,0,0,0" Text="{x:Static lang:Lang.txtHelpTitle}" />
+                            </TextBlock>
+                        </Button>
+                        <ComboBox
+                            x:Name="CalendarSwitchButton"
+                            DockPanel.Dock="Right"
+                            Foreground="White"
+                            Height="26"
+                            Width="90"
+                            Cursor="Hand"
+                            HorizontalContentAlignment="Center"
+                            SelectedValue="{Binding SelectedCalendarView}"
+                            SelectedValuePath="Key"
+                            DisplayMemberPath="Title"
+                            Background="{StaticResource Faded_Purple_FF6B62B3}"
+                            Style="{StaticResource CalendarCombBoxStyle}"
+                            ItemsSource="{Binding CalendarViewLst, Mode=OneWay}" 
+                            Visibility="{Binding IsWeekCalendarVisible, Converter={ValueToVisibility VisibleMode=VisibleOrHidden}, ConverterParameter='True'}"/>
+                        <!--  預留一個Button寬度的間隔  -->
+                        <Rectangle DockPanel.Dock="Right" Width="90" />
+                        <ListBox DockPanel.Dock="Right" Style="{StaticResource DeptListBoxStyle}" SelectedItem="{Binding SelectedDept}" ItemsSource="{Binding DeptLst, Mode=OneWay, IsAsync=True}" />
+                        <TextBlock
+                            FontSize="16"
+                            FontWeight="Bold"
+                            VerticalAlignment="Center"
+                            Foreground="{StaticResource Faded_Blue_FF347BCC}"
+                            Text="{x:Static lang:Lang.txtDeptRoomRequestTitle}" />
+                    </DockPanel>
+                    <Rectangle Height="2" Margin="0,15,27,15" Fill="{StaticResource Faded_Blue_FF347BCC}" />
+                </StackPanel>
+                <ScrollViewer Name="BodyViewer" Padding="0,64,10,16" ScrollViewerProxy.CanScroll="True" HorizontalScrollBarVisibility="Disabled">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="6*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="10*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <!--  日歷、酒店房數列表任意一個可見，行高 = 16， 否則，行高 = 0  -->
+                            <RowDefinition Height="{Binding RelativeSource={RelativeSource Self}, Path=(ComparisonExtension.Result), Converter={ValueSelector TrueValue='16', FalseValue='0'}, ConverterParameter='True'}">
+                                <ComparisonExtension.Result>
+                                    <MultiBinding Converter="{MultiBooleanOperator Operation=Or}">
+                                        <Binding Path="IsCalendarVisible" />
+                                        <Binding Path="IsWeekCalendarVisible" />
+                                    </MultiBinding>
+                                </ComparisonExtension.Result>
+                            </RowDefinition>
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <!--  Calendar  -->
+                        <!--  可見性：日曆可見 && CalendarSwitchButton.SelectedValue="Calendar"  -->
+                        <StackPanel Name="CalendarPanel" Grid.Row="0" Grid.Column="2">
+                            <StackPanel.Visibility>
+                                <MultiBinding Converter="{MultiBooleanToVisibility Operation=And, VisibleMode=VisibleOrCollapsed}">
+                                    <Binding Path="IsCalendarVisible" />
+                                    <Binding ElementName="CalendarSwitchButton" Path="SelectedValue" Converter="{Comparison}" ConverterParameter="Calendar" />
+                                </MultiBinding>
+                            </StackPanel.Visibility>
+                            <local:CalendarView x:Name="Calendar" DataContext="{Binding CalendarVM, Mode=OneWay}" PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}" />
+                        </StackPanel>
+                        <!--  RoomRequestSummary  -->
+                        <!--  DataContext Binding不能设置IsAsync=True，否则触发不到VM的Loaded事件  -->
+                        <StackPanel Grid.Row="0" Grid.Column="0" Visibility="{Binding ElementName=CalendarPanel, Path=Visibility}">
+                            <local:RoomRequestSummaryView DataContext="{Binding RoomRequestSummaryVM, Mode=OneWay}" Height="{Binding ElementName=Calendar, Path=ActualHeight}" IsSummaryListVisible="{Binding ElementName=Calendar, Path=IsCalendarVisible, Mode=TwoWay}" PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}" />
+                        </StackPanel>
+                        <!--  WeekCalendar（酒店房數列表）  -->
+                        <!--  可見性：酒店房數列表可見 && (CalendarSwitchButton.SelectedValue="Hotel" || CalendarSwitchButton.SelectedValue="HotelRoom")  -->
+                        <StackPanel Grid.Row="1" Grid.ColumnSpan="3">
+                            <StackPanel.Visibility>
+                                <MultiBinding Converter="{MultiBooleanToVisibility Operation=And, VisibleMode=VisibleOrCollapsed}">
+                                    <Binding Path="IsWeekCalendarVisible" />
+                                    <Binding ElementName="CalendarSwitchButton" Path="SelectedValue" Converter="{InList}" ConverterParameter="Hotel,HotelRoom" />
+                                </MultiBinding>
+                            </StackPanel.Visibility>
+                            <local:WeekCalendarView
+                                DataContext="{Binding WeekCalendarVM, Mode=OneWay}"
+                                MaxHeight="515"
+                                MinHeight="{Binding RelativeSource={RelativeSource Self}, Path=IsWeekCalendarVisible, Converter={ValueSelector TrueValue='400', FalseValue='Auto'}, ConverterParameter='True'}"
+                                PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}"
+                                WeekCalendarType="{Binding ElementName=CalendarSwitchButton, Path=SelectedValue}" />
+                        </StackPanel>
+
+                        <!--  RoomRequest  -->
+                        <DockPanel Grid.Row="3" Grid.ColumnSpan="3" Height="{Binding ElementName=BodyViewer, Path=ActualHeight, Converter={StaticResource MinusCalculationConverter}, ConverterParameter=64}">
+                            <local:RoomRequestView x:Name="RoomRequest" DataContext="{Binding RoomRequestVM, Mode=OneWay}" PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}" />
+                        </DockPanel>
+                    </Grid>
+                </ScrollViewer>
+                <ScrollBar
+                    Grid.Row="1"
+                    Orientation="Horizontal"
+                    Minimum="0"
+                    Maximum="{Binding ElementName=RoomRequest, Path=(skin:ListViewSkin.ScrollableWidth), Mode=OneWay}"
+                    Value="{Binding ElementName=RoomRequest, Path=(skin:ListViewSkin.HorizontalOffset), Mode=TwoWay}"
+                    ViewportSize="{Binding ElementName=RoomRequest, Path=(skin:ListViewSkin.ViewportWidth), Mode=OneWay}" />
+            </Grid>
+        </Grid>
+    </AdornerDecorator>
+</base:BaseCore>
