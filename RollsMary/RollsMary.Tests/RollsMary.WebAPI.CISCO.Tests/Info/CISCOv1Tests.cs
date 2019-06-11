@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Transactions;
 using System.Web.Http.Results;
 
 namespace RollsMary.WebAPI.CISCO.Info.Tests {
@@ -232,7 +233,9 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
                     JsonResult<PushDataResultModel> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.ActionPushDeviceNotice(JsonConvert.DeserializeObject<PushDataModel>(_t.wInputJson));
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _rtnList = __info.ActionPushDeviceNotice(JsonConvert.DeserializeObject<PushDataModel>(_t.wInputJson));
+                            }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(PushDataResultModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -275,7 +278,9 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
                     JsonResult<UpdateStatusResultModel> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.ActionUpdateStatus(JsonConvert.DeserializeObject<UpdateStatusModel>(_t.wInputJson));
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _rtnList = __info.ActionUpdateStatus(JsonConvert.DeserializeObject<UpdateStatusModel>(_t.wInputJson));
+                            }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(UpdateStatusResultModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
