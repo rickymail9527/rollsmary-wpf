@@ -1,19 +1,14 @@
-﻿using NUnit.Framework;
-using Newtonsoft.Json;
-using RollsMary.WebAPI.SUNKitchen.Controllers.V1;
-using RollsMary.WebAPI.SUNKitchen.DataContext;
-using RollsMary.WebAPI.SUNKitchen.Models;
+﻿using Newtonsoft.Json;
+using NUnit.Framework;
 using RollsMary.UnitTest;
 using RollsMary.UnitTest.Models;
+using RollsMary.WebAPI.SUNKitchen.Controllers.V1;
+using RollsMary.WebAPI.SUNKitchen.Models;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Diagnostics;
-using System.Transactions;
+using System.Linq;
 using System.Web.Http.Results;
-using System.Reflection;
 
 namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
     [TestFixture()]
@@ -49,35 +44,34 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
         }
 
         [Test()]
-        public void GetAgentPreferenceTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentPreference"))
-            {
+        public void GetVersionTest() {
+            //Get version
+        }
+
+
+        [Test()]
+        public void GetAgentPreferenceTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentPreference")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentPreference").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     JsonResult<GetAgentPreferenceRp> _rtnList = null;
-                    try
-                    {
+                    try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentPreference(JsonConvert.DeserializeObject<GetAgentPreferenceRt>(_t.wInputJson));
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentPreferenceRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -85,17 +79,12 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -104,35 +93,28 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
         }
 
         [Test()]
-        public void GetAuthByAgentTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAuthByAgent"))
-            {
+        public void GetAuthByAgentTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetAuthByAgent")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAuthByAgent").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     JsonResult<GetAuthByAgentRp> _rtnList = null;
-                    try
-                    {
+                    try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAuthByAgent(JsonConvert.DeserializeObject<GetAuthByAgentRt>(_t.wInputJson));
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAuthByAgentRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -140,17 +122,12 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -159,35 +136,28 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
         }
 
         [Test()]
-        public void GetAuthImageTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAuthImage"))
-            {
+        public void GetAuthImageTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetAuthImage")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAuthImage").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     JsonResult<GetAuthImageRp> _rtnList = null;
-                    try
-                    {
+                    try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAuthImage(JsonConvert.DeserializeObject<GetAuthImageRt>(_t.wInputJson));
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAuthImageRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -195,17 +165,12 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -214,35 +179,28 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
         }
 
         [Test()]
-        public void GetPreferenceOptionListTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetPreferenceOptionList"))
-            {
+        public void GetPreferenceOptionListTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetPreferenceOptionList")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPreferenceOptionList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     JsonResult<GetPreferenceOptionListRp> _rtnList = null;
-                    try
-                    {
+                    try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetPreferenceOptionList();
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPreferenceOptionListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -250,17 +208,12 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));

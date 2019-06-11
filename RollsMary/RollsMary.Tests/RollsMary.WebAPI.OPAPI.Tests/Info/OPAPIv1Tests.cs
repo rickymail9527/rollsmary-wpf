@@ -1,19 +1,15 @@
-﻿using NUnit.Framework;
-using Newtonsoft.Json;
-using RollsMary.WebAPI.OpAPI.Controllers.V1;
-using RollsMary.WebAPI.OpAPI.Models;
+﻿using Newtonsoft.Json;
+using NUnit.Framework;
 using RollsMary.Data.RequestModels.WebApi;
 using RollsMary.UnitTest;
 using RollsMary.UnitTest.Models;
+using RollsMary.WebAPI.OpAPI.Controllers.V1;
+using RollsMary.WebAPI.OpAPI.Models;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Diagnostics;
+using System.Linq;
 using System.Transactions;
-using System.Web.Http.Results;
-using System.Reflection;
 
 namespace RollsMary.WebAPI.OPAPI.Info.Tests {
     [TestFixture()]
@@ -49,42 +45,34 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
         }
 
         [Test()]
-        public void GetInvoiceInfoTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetInvoiceInfo"))
-            {
+        public void GetInvoiceInfoTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetInvoiceInfo")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetInvoiceInfo").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     OPAPI_GetInvoiceInfo _result = null;
                     List<OPAPI_GetInvoiceInfo> _rtnList = null;
-                    try
-                    {
+                    try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetInvoiceInfo(JsonConvert.DeserializeObject<OPAPI_GetInvoiceInfoRt> (_t.wInputJson));
+                            _result = __info.GetInvoiceInfo(JsonConvert.DeserializeObject<OPAPI_GetInvoiceInfoRt>(_t.wInputJson));
                         _rtnList = new List<OPAPI_GetInvoiceInfo>();
-                        if (_result == null)
-                        {
+                        if (_result == null) {
                             _result = new OPAPI_GetInvoiceInfo();
                         }
                         _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(OPAPI_GetInvoiceInfo), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -92,17 +80,12 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -111,42 +94,34 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
         }
 
         [Test()]
-        public void GetOpsCustBlackListInfoTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetOpsCustBlackListInfo"))
-            {
+        public void GetOpsCustBlackListInfoTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetOpsCustBlackListInfo")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOpsCustBlackListInfo").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     OPAPI_GetOpsCustBlackListInfo _result = null;
                     List<OPAPI_GetOpsCustBlackListInfo> _rtnList = null;
-                    try
-                    {
+                    try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetOpsCustBlackListInfo(JsonConvert.DeserializeObject<OPAPI_GetOpsCustBlackListInfoRt>(_t.wInputJson));
                         _rtnList = new List<OPAPI_GetOpsCustBlackListInfo>();
-                        if (_result == null)
-                        {
+                        if (_result == null) {
                             _result = new OPAPI_GetOpsCustBlackListInfo();
                         }
                         _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(OPAPI_GetOpsCustBlackListInfo), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -154,17 +129,12 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -173,42 +143,34 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
         }
 
         [Test()]
-        public void OPAPI_GetOperateTableHisListTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "OPAPI_GetOperateTableHisList"))
-            {
+        public void OPAPI_GetOperateTableHisListTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "OPAPI_GetOperateTableHisList")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "OPAPI_GetOperateTableHisList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     OperateTableHisList _result = null;
                     List<OperateTableHisList> _rtnList = null;
-                    try
-                    {
+                    try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.OPAPI_GetOperateTableHisList(JsonConvert.DeserializeObject<OPAPI_GetOperateTableHisListRt>(_t.wInputJson));
                         _rtnList = new List<OperateTableHisList>();
-                        if (_result == null)
-                        {
+                        if (_result == null) {
                             _result = new OperateTableHisList();
                         }
                         _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(OperateTableHisList), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -216,17 +178,12 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -235,33 +192,32 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
         }
 
         [Test()]
-        public void OPAPI_SetOperateTableHisTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "OPAPI_SetOperateTableHis"))
-            {
+        public void GetVersionTest() {
+            //Get version
+        }
+
+
+        [Test()]
+        public void OPAPI_SetOperateTableHisTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "OPAPI_SetOperateTableHis")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "OPAPI_SetOperateTableHis").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string rtnMsg = "";
 
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     //int? _rtnErrCode = null;
                     //string _sGUID = null;
                     Stopwatch _sw = Stopwatch.StartNew();
                     Share.Helper.WsMsg _rtnList = null;
-                    try
-                    {
-                        if (Func.IsSetUnitTestCase(_t.wType))
-                        {
-                            using (TransactionScope scope = new TransactionScope())
-                            {
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.OPAPI_SetOperateTableHis(JsonConvert.DeserializeObject<OPAPI_SetOperateTableHisRt>(_t.wInputJson));
 
-                                if (_rtnList != null)
-                                {
+                                if (_rtnList != null) {
                                     _t.wRtnErrCode = 0;
                                     _t.wRtnMsg = "OK";
                                     _rtnMsg = "OK";
@@ -269,31 +225,23 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(rtnMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -302,33 +250,26 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
         }
 
         [Test()]
-        public void SetCustImageTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetCustImage"))
-            {
+        public void SetCustImageTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "SetCustImage")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetCustImage").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string rtnMsg = "";
 
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     //int? _rtnErrCode = null;
                     //string _sGUID = null;
                     Stopwatch _sw = Stopwatch.StartNew();
                     Share.Helper.WsMsg _rtnList = null;
-                    try
-                    {
-                        if (Func.IsSetUnitTestCase(_t.wType))
-                        {
-                            using (TransactionScope scope = new TransactionScope())
-                            {
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetCustImage(JsonConvert.DeserializeObject<OPAPI_SetCustImageRt>(_t.wInputJson));
 
-                                if (_rtnList != null)
-                                {
+                                if (_rtnList != null) {
                                     _t.wRtnErrCode = 0;
                                     _t.wRtnMsg = "OK";
                                     _rtnMsg = "OK";
@@ -336,36 +277,81 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         TestResult = "Fail";
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(rtnMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+        }
+
+        [Test()]
+        public void GetListTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetList").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    string _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetList(JsonConvert.DeserializeObject<ListRt>(_t.wInputJson));
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(errMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetOpsDemoImageTest() {
+            //Return byte
+        }
+
+        [Test()]
+        public void GetOpsCustPhotoDemoTest() {
+            //Return byte
         }
 
         [OneTimeTearDown]
