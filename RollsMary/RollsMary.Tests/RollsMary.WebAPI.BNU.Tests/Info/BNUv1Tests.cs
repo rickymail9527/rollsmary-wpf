@@ -158,7 +158,9 @@ namespace RollsMary.WebAPI.BNU.Info.Tests {
                     List<PushDataResultModel> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.UpdateCardProfile(JsonConvert.DeserializeObject<CardProfileRt>(_t.wInputJson));
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _result = __info.UpdateCardProfile(JsonConvert.DeserializeObject<CardProfileRt>(_t.wInputJson));
+                            }
                         _rtnList = new List<PushDataResultModel>();
                         if (_result == null) {
                             _result = new PushDataResultModel();

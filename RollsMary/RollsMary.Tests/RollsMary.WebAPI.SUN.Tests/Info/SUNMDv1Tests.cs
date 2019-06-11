@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Transactions;
 using System.Web.Http.Results;
 using WebAPITestModel = RollsMary.Data.RequestModels.WebApi.WebAPITestModel;
 
@@ -102,7 +103,9 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     JsonResult<EditActivityRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.EditActivity(JsonConvert.DeserializeObject<EditActivityRt>(_t.wInputJson));
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _rtnList = __info.EditActivity(JsonConvert.DeserializeObject<EditActivityRt>(_t.wInputJson));
+                            }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(EditActivityRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
