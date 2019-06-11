@@ -32,10 +32,9 @@ namespace RollsMary.Data.Infos.WebApi {
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private string connectionString_api = RollsMary.Data.Properties.Settings.Default.RollsMaryApiConnectionString;
         private string CRMConnectionString = RollsMary.Data.Properties.Settings.Default.CRMConnectionString;
-        private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
-
         private string connectionString_sunerp_api = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private string connectionString_sunerpRpt_api = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
+        private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
 
         private string UOApiAddress() {
 
@@ -4749,8 +4748,7 @@ namespace RollsMary.Data.Infos.WebApi {
                         //_yearMth = _compShift.wYear + _compShift.wMonth;
                         pRt.yearmth = _compShift.wYear + _compShift.wMonth;
                     }
-                    if (pIsUnitTestMode == false)
-                    {
+                    if (pIsUnitTestMode == false) {
                         MthEndInfoGenerate(pRt.yearmth, pRt.agent_codein, 1000001713, ref ErrCode, ref pMsg);
                     }
                     if (pMsg == "OK") {
@@ -4846,8 +4844,7 @@ namespace RollsMary.Data.Infos.WebApi {
                         //_yearMth = _compShift.wYear + _compShift.wMonth;
                         pRt.yearmth = _compShift.wYear + _compShift.wMonth;
                     }
-                    if (pIsUnitTestMode == false)
-                    {
+                    if (pIsUnitTestMode == false) {
                         MthEndInfoGenerate(pRt.yearmth, pRt.agent_codein, 1000001713, ref ErrCode, ref pMsg);
                     }
                     if (pMsg == "OK") {
@@ -4897,8 +4894,7 @@ namespace RollsMary.Data.Infos.WebApi {
                         //_yearMth = _compShift.wYear + _compShift.wMonth;
                         pRt.yearmth = _compShift.wYear + _compShift.wMonth;
                     }
-                    if (pIsUnitTestMode == false)
-                    {
+                    if (pIsUnitTestMode == false) {
                         MthEndInfoGenerate(pRt.yearmth, pRt.agent_codein, 1000001713, ref ErrCode, ref pMsg);
                     }
                     if (pMsg == "OK") {
@@ -6815,8 +6811,7 @@ namespace RollsMary.Data.Infos.WebApi {
                         //_yearMth = _compShift.wYear + _compShift.wMonth;
                         pRt.yearmth = _compShift.wYear + _compShift.wMonth;
                     }
-                    if (pIsUnitTestMode == false)
-                    {
+                    if (pIsUnitTestMode == false) {
                         MthEndInfoGenerate(pRt.yearmth, pRt.agent_codein, 1000000000, ref ErrCode, ref pMsg);
                     }
                     if (pMsg == "OK") {
@@ -6904,8 +6899,7 @@ namespace RollsMary.Data.Infos.WebApi {
                         GetCompShiftResult _compShift = _dc.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.wYear).ThenByDescending(q => q.wMonth).FirstOrDefault();
                         pRt.yearmth = _compShift.wYear + _compShift.wMonth;
                     }
-                    if (pIsUnitTestMode == false)
-                    {
+                    if (pIsUnitTestMode == false) {
                         MthEndInfoGenerate(pRt.yearmth, pRt.agent_codein, 1000000000, ref ErrCode, ref pMsg);
                     }
                     if (pMsg == "OK") {

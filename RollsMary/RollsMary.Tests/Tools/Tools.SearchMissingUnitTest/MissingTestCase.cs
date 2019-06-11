@@ -780,7 +780,7 @@ namespace MissingUnitTestCases {
 
             foreach (MethodDtl methoditem in sourceMethods) {
                 string srcMethodsName = methoditem.MethodName;
-                itemfind = desMethods.Find(q => q.MethodName.Replace("Test", "") == srcMethodsName);
+                itemfind = desMethods.Find(q => q.MethodName.Substring(0, (q.MethodName.LastIndexOf("Test")) >= 0 ? (q.MethodName.LastIndexOf("Test")) : q.MethodName.Length) == srcMethodsName);
                 if (itemfind == null) {
                     if (srcMethodsName.Contains("Get")) {
                         tag = "Get";

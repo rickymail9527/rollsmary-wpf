@@ -25,7 +25,6 @@ namespace RollsMary.WebAPI.CRM.Info.Tests {
         public void Setup() {
             try {
                 UnitTest.Data.Repository.InitRepository("ROLLSMARY");
-                UnitTest.Data.Repository.InitRepository("CRM");
 
                 if (__testCaseList == null) {
                     __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "WebAPI_CRM");
