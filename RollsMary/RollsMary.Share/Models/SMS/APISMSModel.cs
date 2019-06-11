@@ -1,5 +1,4 @@
 ﻿using Newtonsoft.Json;
-using System;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -38,7 +37,7 @@ namespace RollsMary.Share.Models.SMS {
         public string wRequestID2 { get; set; }
 
         [JsonProperty(PropertyName = "send_datetime")]
-        public DateTime wSendDT { get; set; }
+        public string wSendDT { get; set; }
 
         [JsonProperty(PropertyName = "lang")]
         public string wLang { get; set; }

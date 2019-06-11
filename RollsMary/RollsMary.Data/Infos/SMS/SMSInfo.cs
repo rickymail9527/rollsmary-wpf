@@ -7,6 +7,7 @@ using RollsMary.Data.DataContext.SMSContext;
 using RollsMary.Data.Extend.SMS;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Share;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
@@ -283,7 +284,7 @@ namespace RollsMary.Data.Infos.SMS {
                 APISMSContentModel _APISMSContent = new APISMSContentModel();
                 _APISMSContent.wOneTimePassword = pOneTimePassword;
                 _APISMSContent.wRequestID2 = pRequestID.ToString();
-                _APISMSContent.wSendDT = DateTime.UtcNow.AddHours(8);
+                _APISMSContent.wSendDT = Func.ConvertDateFormat(DateTime.UtcNow.AddHours(8), ConstantString.STR_DATEMINUTE, "Y");
                 _APISMSContent.wSMSType = "OTP";
                 if (_agent.wWrittenLang == "CNY")
                     _APISMSContent.wLang = "SC";
