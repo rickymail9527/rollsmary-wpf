@@ -3393,9 +3393,12 @@ namespace RollsMary.Base.ViewModel.Popup {
             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
             smsModelList.Add(_smsModel);
 
-            BaseSetSMS(smsModelList);
-            if (IVRAuthPerson.wTel.Contains("+86-"))
-                SetOneTimePassword("86", IVRAuthPerson.wTel.Replace("+86-", ""), __PageAgentCodeIn, pOneTimePassword, pRequestID);
+            string _disableOTP = SysInfo.mSysTable.Where(x => x.wItemCode == "IS_DISABLE_RM_OTP" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "N";
+            //if (_disableOTP != "Y") {
+                BaseSetSMS(smsModelList);
+                if (IVRAuthPerson.wTel.Contains("+86-"))
+                    SetOneTimePassword("86", IVRAuthPerson.wTel.Replace("+86-", ""), __PageAgentCodeIn, pOneTimePassword, pRequestID);
+            //}
         }
 
         private async void SetApiAuthDone(SetApiAuthDoneRt pRt) {
