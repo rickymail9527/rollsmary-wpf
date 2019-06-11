@@ -101,6 +101,8 @@
     <Compile Include="Infos\Report\ExcelReport\BookingShowTicketReportTests.cs" />
     <Compile Include="Infos\Report\ReportInfoTest.cs" />
     <Compile Include="Infos\Share\ShareInfoTests.cs" />
+    <Compile Include="Model\Booking\UcAirTicketRouteModel.cs" />
+    <Compile Include="Model\Booking\UcPassengerInfoModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -146,10 +148,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\CRM.Booking\CRM.Booking.csproj">
-      <Project>{5B606C75-A432-4A54-A734-EADDB8C609D3}</Project>
-      <Name>CRM.Booking</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\CRM.Data\CRM.Data.csproj">
       <Project>{3556EFA7-8CF2-47CF-A5C1-4A62E91B1F90}</Project>
       <Name>CRM.Data</Name>
