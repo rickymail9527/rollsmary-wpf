@@ -17672,9 +17672,6 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
 
         [Test()]
         public void WriteApiLogTest() {
-            /*  No Need to Check */
-
-            /*
             if (__testCaseList.Any(x => x.wFunctionName == "WriteApiLog")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "WriteApiLog").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -17688,7 +17685,9 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     int? pErrCode = 0;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.WriteApiLog(JsonConvert.DeserializeObject<WriteApiLogRt>(_t.wInputJson), ref pErrCode, ref _rtnMsg);
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _rtnList = __info.WriteApiLog(JsonConvert.DeserializeObject<WriteApiLogRt>(_t.wInputJson), ref pErrCode, ref _rtnMsg);
+                            }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -17715,7 +17714,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
-            */
+
         }
 
         [Test()]
