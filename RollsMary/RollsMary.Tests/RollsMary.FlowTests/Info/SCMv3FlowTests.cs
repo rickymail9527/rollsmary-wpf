@@ -1033,7 +1033,7 @@ namespace RollsMary.Data.FlowTests {
                 long? _rtnRollTranDtlRID = 0;
                 long? _rtnRollTranRID = 0;
                 string _applyKey = "";
-                string _admissionIDTo = "";
+                string _admissionIDTo = "-1";
                 string _scm_AssignRID = "";
                 string _rollGuid = "";
 
@@ -1181,7 +1181,7 @@ namespace RollsMary.Data.FlowTests {
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentre" && refKey != "" && _propsChipTranRID > 0) {
 
                             // Replace Params
-                            _t.wParams = _t.wParams.Replace("<<CustRID>>", refKey);
+                            //_t.wParams = _t.wParams.Replace("<<CustRID>>", refKey);
 
                             _transferCentreRt = JsonConvert.DeserializeObject<SetTransferCentreRt>(_t.wParams);
                             _guid = _transferCentreRt.pGUID;
@@ -1495,6 +1495,7 @@ namespace RollsMary.Data.FlowTests {
                                   "\"wAdmissionID\":" + _admissionID_Member.ToString() + "," +
                                   "\"wAdmissionIDAssign\":\"" + _admissionIDTo.ToString() + "\"," +
                                   "\"wRollGuid\":\"" + _rollGuid + "\"," +
+                                  "\"wPropsChipTranRID\":\"" + _propsChipTranRID.ToString() + "\"," +
                                   "\"wSCM_AssignRID\":\"" + _scm_AssignRID.ToString() + "\"}";
 
                             _status = Func.SetKeyFlowTran(__sGUIDForTestBatchNo, _t.RowID, _t, _applyKey, __projectName, __testLogConnection, ref _rtnErrorCode, ref _rtnErrMsg);
