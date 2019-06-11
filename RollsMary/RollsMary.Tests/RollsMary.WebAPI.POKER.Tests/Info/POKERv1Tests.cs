@@ -1,21 +1,15 @@
-﻿using NUnit.Framework;
-using Newtonsoft.Json;
-using RollsMary.WebAPI.POKER.Info;
-using RollsMary.WebAPI.POKER.DataContext;
+﻿using Newtonsoft.Json;
+using NUnit.Framework;
+using RollsMary.UnitTest;
+using RollsMary.UnitTest.Models;
 using RollsMary.WebAPI.POKER.Models;
 using RollsMary.WebAPI.POKER.Models.RequestModels;
 using RollsMary.WebAPI.POKER.Models.ResponseModels;
-using RollsMary.UnitTest;
-using RollsMary.UnitTest.Models;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Diagnostics;
+using System.Linq;
 using System.Transactions;
-using System.Web.Http.Results;
-using System.Reflection;
 
 namespace RollsMary.WebAPI.POKER.Info.Tests {
     [TestFixture()]
@@ -101,40 +95,32 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void GetCompTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetComp"))
-            {
+        public void GetCompTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetComp")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetComp").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetCompRp _result = null;
                     List<GetCompRp> _rtnList = null;
-                    try
-                    {
+                    try {
                         _rtnList = new List<GetCompRp>();
-                        if (_result == null)
-                        {
+                        if (_result == null) {
                             _result = new GetCompRp();
                         }
                         _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCompRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -142,17 +128,12 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -161,42 +142,34 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void GetPokerEndTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetPokerEnd"))
-            {
+        public void GetPokerEndTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetPokerEnd")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPokerEnd").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetPokerEndRp _result = null;
                     List<GetPokerEndRp> _rtnList = null;
-                    try
-                    {
+                    try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetPokerEnd(JsonConvert.DeserializeObject<GetPokerEndRt>(_t.wInputJson));
                         _rtnList = new List<GetPokerEndRp>();
-                        if (_result == null)
-                        {
+                        if (_result == null) {
                             _result = new GetPokerEndRp();
                         }
                         _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerEndRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -204,17 +177,12 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -223,42 +191,34 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void GetPokerInsTranDtlTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetPokerInsTranDtl"))
-            {
+        public void GetPokerInsTranDtlTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetPokerInsTranDtl")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPokerInsTranDtl").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetPokerInsTranDtlRp _result = null;
                     List<GetPokerInsTranDtlRp> _rtnList = null;
-                    try
-                    {
+                    try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetPokerInsTranDtl(JsonConvert.DeserializeObject<GetPokerInsTranDtlRt>(_t.wInputJson));
                         _rtnList = new List<GetPokerInsTranDtlRp>();
-                        if (_result == null)
-                        {
+                        if (_result == null) {
                             _result = new GetPokerInsTranDtlRp();
                         }
                         _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerInsTranDtlRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -266,17 +226,12 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -285,42 +240,34 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void GetTeamAgentListTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetTeamAgentList"))
-            {
+        public void GetTeamAgentListTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetTeamAgentList")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTeamAgentList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetTeamAgentListRp _result = null;
                     List<GetTeamAgentListRp> _rtnList = null;
-                    try
-                    {
+                    try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetTeamAgentList(JsonConvert.DeserializeObject<GetTeamAgentListRt>(_t.wInputJson));
                         _rtnList = new List<GetTeamAgentListRp>();
-                        if (_result == null)
-                        {
+                        if (_result == null) {
                             _result = new GetTeamAgentListRp();
                         }
                         _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTeamAgentListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -328,17 +275,12 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -347,42 +289,34 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void GetPokerInsTranEditTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetPokerInsTranEdit"))
-            {
+        public void GetPokerInsTranEditTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetPokerInsTranEdit")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPokerInsTranEdit").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetPokerInsTranEditRp _result = null;
                     List<GetPokerInsTranEditRp> _rtnList = null;
-                    try
-                    {
+                    try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetPokerInsTranEdit(JsonConvert.DeserializeObject<GetPokerInsTranEditRt>(_t.wInputJson));
                         _rtnList = new List<GetPokerInsTranEditRp>();
-                        if (_result == null)
-                        {
+                        if (_result == null) {
                             _result = new GetPokerInsTranEditRp();
                         }
                         _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerInsTranEditRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -390,17 +324,12 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -409,35 +338,28 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void GetPokerPlayerSummaryTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetPokerPlayerSummary"))
-            {
+        public void GetPokerPlayerSummaryTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetPokerPlayerSummary")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPokerPlayerSummary").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetPokerPlayerSummaryRp> _rtnList = null;
-                    try
-                    {
+                    try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetPokerPlayerSummary(JsonConvert.DeserializeObject<GetPokerPlayerSummaryRt>(_t.wInputJson));
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerPlayerSummaryRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -445,17 +367,12 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -464,42 +381,34 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void GetPokerTranAgentLstTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetPokerTranAgentLst"))
-            {
+        public void GetPokerTranAgentLstTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetPokerTranAgentLst")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPokerTranAgentLst").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetPokerTranAgentLstRp _result = null;
                     List<GetPokerTranAgentLstRp> _rtnList = null;
-                    try
-                    {
+                    try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetPokerTranAgentLst(JsonConvert.DeserializeObject<GetPokerTranAgentLstRt>(_t.wInputJson));
                         _rtnList = new List<GetPokerTranAgentLstRp>();
-                        if (_result == null)
-                        {
+                        if (_result == null) {
                             _result = new GetPokerTranAgentLstRp();
                         }
                         _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerTranAgentLstRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -507,17 +416,12 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -526,42 +430,34 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void GetPokerTranLstTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetPokerTranLst"))
-            {
+        public void GetPokerTranLstTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetPokerTranLst")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPokerTranLst").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetPokerTranLstRp _result = null;
                     List<GetPokerTranLstRp> _rtnList = null;
-                    try
-                    {
+                    try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetPokerTranLst(JsonConvert.DeserializeObject<GetPokerTranLstRt>(_t.wInputJson));
                         _rtnList = new List<GetPokerTranLstRp>();
-                        if (_result == null)
-                        {
+                        if (_result == null) {
                             _result = new GetPokerTranLstRp();
                         }
                         _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerTranLstRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -569,17 +465,12 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -588,40 +479,32 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void GetTeamTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetTeam"))
-            {
+        public void GetTeamTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetTeam")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTeam").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetTeamRp _result = null;
                     List<GetTeamRp> _rtnList = null;
-                    try
-                    {
+                    try {
                         _rtnList = new List<GetTeamRp>();
-                        if (_result == null)
-                        {
+                        if (_result == null) {
                             _result = new GetTeamRp();
                         }
                         _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTeamRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -629,17 +512,12 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -648,42 +526,34 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void GetUserInfoByActionCodeTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetUserInfoByActionCode"))
-            {
+        public void GetUserInfoByActionCodeTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetUserInfoByActionCode")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetUserInfoByActionCode").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetUserInfoByActionCodeRp _result = null;
                     List<GetUserInfoByActionCodeRp> _rtnList = null;
-                    try
-                    {
+                    try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetUserInfoByActionCode(JsonConvert.DeserializeObject<GetUserInfoByActionCodeRt>(_t.wInputJson));
                         _rtnList = new List<GetUserInfoByActionCodeRp>();
-                        if (_result == null)
-                        {
+                        if (_result == null) {
                             _result = new GetUserInfoByActionCodeRp();
                         }
                         _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetUserInfoByActionCodeRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -691,17 +561,12 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -710,29 +575,22 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void SetPokerAddCapitalRequestTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetPokerAddCapitalRequest"))
-            {
+        public void SetPokerAddCapitalRequestTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "SetPokerAddCapitalRequest")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPokerAddCapitalRequest").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     ResponseBaseModel _rtnList = null;
-                    try
-                    {
-                        if (Func.IsSetUnitTestCase(_t.wType))
-                        {
-                            using (TransactionScope scope = new TransactionScope())
-                            {
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetPokerAddCapitalRequest(JsonConvert.DeserializeObject<SetPokerAddCapitalRequestRt>(_t.wInputJson));
-                                if (_rtnList != null)
-                                {
+                                if (_rtnList != null) {
                                     _t.wRtnErrCode = 0;
                                     _t.wRtnMsg = "OK";
                                     _rtnMsg = "OK";
@@ -741,35 +599,26 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
 
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(rtnMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -778,29 +627,22 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void SetPokerInsRatioTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetPokerInsRatio"))
-            {
+        public void SetPokerInsRatioTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "SetPokerInsRatio")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPokerInsRatio").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     ResponseBaseModel _rtnList = null;
-                    try
-                    {
-                        if (Func.IsSetUnitTestCase(_t.wType))
-                        {
-                            using (TransactionScope scope = new TransactionScope())
-                            {
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetPokerInsRatio(JsonConvert.DeserializeObject<SetPokerInsRatioRt>(_t.wInputJson));
-                                if (_rtnList != null)
-                                {
+                                if (_rtnList != null) {
                                     _t.wRtnErrCode = 0;
                                     _t.wRtnMsg = "OK";
                                     _rtnMsg = "OK";
@@ -809,35 +651,26 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
 
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(rtnMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -846,29 +679,22 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void SetPokerInsTranDtlTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetPokerInsTranDtl"))
-            {
+        public void SetPokerInsTranDtlTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "SetPokerInsTranDtl")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPokerInsTranDtl").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     ResponseBaseModel _rtnList = null;
-                    try
-                    {
-                        if (Func.IsSetUnitTestCase(_t.wType))
-                        {
-                            using (TransactionScope scope = new TransactionScope())
-                            {
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetPokerInsTranDtl(JsonConvert.DeserializeObject<SetPokerInsTranDtlRt>(_t.wInputJson));
-                                if (_rtnList != null)
-                                {
+                                if (_rtnList != null) {
                                     _t.wRtnErrCode = 0;
                                     _t.wRtnMsg = "OK";
                                     _rtnMsg = "OK";
@@ -877,35 +703,26 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
 
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(rtnMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -914,29 +731,22 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void SetPokerSettlementTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetPokerSettlement"))
-            {
+        public void SetPokerSettlementTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "SetPokerSettlement")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPokerSettlement").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     ResponseBaseModel _rtnList = null;
-                    try
-                    {
-                        if (Func.IsSetUnitTestCase(_t.wType))
-                        {
-                            using (TransactionScope scope = new TransactionScope())
-                            {
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetPokerSettlement(JsonConvert.DeserializeObject<SetPokerSettlementRt>(_t.wInputJson));
-                                if (_rtnList != null)
-                                {
+                                if (_rtnList != null) {
                                     _t.wRtnErrCode = 0;
                                     _t.wRtnMsg = "OK";
                                     _rtnMsg = "OK";
@@ -945,35 +755,26 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
 
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(rtnMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -982,29 +783,22 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void SetPokerTranTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetPokerTran"))
-            {
+        public void SetPokerTranTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "SetPokerTran")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPokerTran").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     ResponseBaseModel _rtnList = null;
-                    try
-                    {
-                        if (Func.IsSetUnitTestCase(_t.wType))
-                        {
-                            using (TransactionScope scope = new TransactionScope())
-                            {
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetPokerTran(JsonConvert.DeserializeObject<SetProcessPokerTranPokerRt>(_t.wInputJson));
-                                if (_rtnList != null)
-                                {
+                                if (_rtnList != null) {
                                     _t.wRtnErrCode = 0;
                                     _t.wRtnMsg = "OK";
                                     _rtnMsg = "OK";
@@ -1013,35 +807,26 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
 
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(rtnMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -1050,29 +835,22 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void SetPokerTranAgentLeaveTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetPokerTranAgentLeave"))
-            {
+        public void SetPokerTranAgentLeaveTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "SetPokerTranAgentLeave")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPokerTranAgentLeave").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     ResponseBaseModel _rtnList = null;
-                    try
-                    {
-                        if (Func.IsSetUnitTestCase(_t.wType))
-                        {
-                            using (TransactionScope scope = new TransactionScope())
-                            {
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetPokerTranAgentLeave(JsonConvert.DeserializeObject<SetPokerSettlementRt>(_t.wInputJson));
-                                if (_rtnList != null)
-                                {
+                                if (_rtnList != null) {
                                     _t.wRtnErrCode = 0;
                                     _t.wRtnMsg = "OK";
                                     _rtnMsg = "OK";
@@ -1081,35 +859,26 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
 
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(rtnMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -1118,29 +887,22 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void SetProcessPokerTranTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetProcessPokerTran"))
-            {
+        public void SetProcessPokerTranTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "SetProcessPokerTran")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetProcessPokerTran").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     ResponseBaseModel _rtnList = null;
-                    try
-                    {
-                        if (Func.IsSetUnitTestCase(_t.wType))
-                        {
-                            using (TransactionScope scope = new TransactionScope())
-                            {
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetProcessPokerTran(JsonConvert.DeserializeObject<SetProcessPokerTranPokerRt>(_t.wInputJson));
-                                if (_rtnList != null)
-                                {
+                                if (_rtnList != null) {
                                     _t.wRtnErrCode = 0;
                                     _t.wRtnMsg = "OK";
                                     _rtnMsg = "OK";
@@ -1149,35 +911,26 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
 
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(rtnMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -1186,29 +939,22 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void AgentLoginTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "AgentLogin"))
-            {
+        public void AgentLoginTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "AgentLogin")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "AgentLogin").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<AgentLoginRp> _rtnList = null;
-                    try
-                    {
-                        if (Func.IsSetUnitTestCase(_t.wType))
-                        {
-                            using (TransactionScope scope = new TransactionScope())
-                            {
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.AgentLogin(JsonConvert.DeserializeObject<AgentLoginRt>(_t.wInputJson));
-                                if (_rtnList != null)
-                                {
+                                if (_rtnList != null) {
                                     _t.wRtnErrCode = 0;
                                     _t.wRtnMsg = "OK";
                                     _rtnMsg = "OK";
@@ -1217,35 +963,26 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
 
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(rtnMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -1254,29 +991,22 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void CageLoginTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "CageLogin"))
-            {
+        public void CageLoginTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "CageLogin")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "CageLogin").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     CageLoginRp _rtnList = null;
-                    try
-                    {
-                        if (Func.IsSetUnitTestCase(_t.wType))
-                        {
-                            using (TransactionScope scope = new TransactionScope())
-                            {
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.CageLogin(JsonConvert.DeserializeObject<CageLoginRt>(_t.wInputJson));
-                                if (_rtnList != null)
-                                {
+                                if (_rtnList != null) {
                                     _t.wRtnErrCode = 0;
                                     _t.wRtnMsg = "OK";
                                     _rtnMsg = "OK";
@@ -1285,35 +1015,26 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
 
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(rtnMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -1322,29 +1043,22 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void GenInsuranceRatioTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GenInsuranceRatio"))
-            {
+        public void GenInsuranceRatioTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GenInsuranceRatio")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GenInsuranceRatio").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     GenInsuranceRationRp _rtnList = null;
-                    try
-                    {
-                        if (Func.IsSetUnitTestCase(_t.wType))
-                        {
-                            using (TransactionScope scope = new TransactionScope())
-                            {
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.GenInsuranceRatio(JsonConvert.DeserializeObject<GenInsuranceRationRt>(_t.wInputJson));
-                                if (_rtnList != null)
-                                {
+                                if (_rtnList != null) {
                                     _t.wRtnErrCode = 0;
                                     _t.wRtnMsg = "OK";
                                     _rtnMsg = "OK";
@@ -1353,35 +1067,26 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
 
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(rtnMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -1390,29 +1095,22 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
         }
 
         [Test()]
-        public void TestEncryptTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "TestEncrypt"))
-            {
+        public void TestEncryptTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "TestEncrypt")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "TestEncrypt").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     EncryptRp _rtnList = null;
-                    try
-                    {
-                        if (Func.IsSetUnitTestCase(_t.wType))
-                        {
-                            using (TransactionScope scope = new TransactionScope())
-                            {
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.TestEncrypt(JsonConvert.DeserializeObject<EncryptRt>(_t.wInputJson));
-                                if (_rtnList != null)
-                                {
+                                if (_rtnList != null) {
                                     _t.wRtnErrCode = 0;
                                     _t.wRtnMsg = "OK";
                                     _rtnMsg = "OK";
@@ -1421,35 +1119,75 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
 
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(rtnMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-            else
-            {
+        }
+
+        [Test()]
+        public void GetPokerTranDtlTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetPokerTranDtl")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPokerTranDtl").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    GetPokerTranDtlRp _result = null;
+                    List<GetPokerTranDtlRp> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetPokerTranDtl(JsonConvert.DeserializeObject<GetPokerTranDtlRt>(_t.wInputJson));
+                        _rtnList = new List<GetPokerTranDtlRp>();
+                        if (_result == null) {
+                            _result = new GetPokerTranDtlRp();
+                        }
+                        _rtnList.Add(_result);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerTranDtlRp), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(errMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));

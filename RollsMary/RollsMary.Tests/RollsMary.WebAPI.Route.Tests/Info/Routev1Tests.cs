@@ -1,19 +1,9 @@
 ﻿using NUnit.Framework;
-using Newtonsoft.Json;
 using Rollsmary.WebAPI.Route.Controllers.V1;
-using Rollsmary.WebAPI.Route.DataContext;
-using Rollsmary.WebAPI.Route.Models;
 using RollsMary.UnitTest;
 using RollsMary.UnitTest.Models;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Diagnostics;
-using System.Transactions;
-using System.Web.Http.Results;
-using System.Reflection;
 
 namespace RollsMary.WebAPI.Route.Info.Tests {
     [TestFixture()]
@@ -46,6 +36,11 @@ namespace RollsMary.WebAPI.Route.Info.Tests {
 
                 throw;
             }
+        }
+
+        [Test()]
+        public void GetVersionTest() {
+            //Get version
         }
 
         //    [Test()]
