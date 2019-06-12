@@ -2011,7 +2011,13 @@ namespace RollsMary.Base.ViewModel.Popup {
                 _rt.pTelNo = _telNo;
                 _rt.pCountryCode = _countryCode;
                 _rt.pAction = _action;
-                _rt.pVerifyDigits = Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
+
+                if (SysInfo.mSysTable.Where(q => q.wItemCode == "APPS_IVR_FULLPW_On_Off").Select(s => s.wValue).FirstOrDefault() == "Y") {
+                    _rt.pVerifyDigits = "";
+                } else {
+                    _rt.pVerifyDigits = Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
+                }
+                
 
                 GetAppsLatestStatusRp _rp = new GetAppsLatestStatusRp();
                 SC_SetRequestIDResult _requestLst = new SC_SetRequestIDResult();
@@ -2224,7 +2230,12 @@ namespace RollsMary.Base.ViewModel.Popup {
                 _rt.pTelNo = _telNo;
                 _rt.pCountryCode = _countryCode;
                 _rt.pAction = _action;
-                _rt.pVerifyDigits = Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
+
+                if (SysInfo.mSysTable.Where(q => q.wItemCode == "APPS_IVR_FULLPW_On_Off").Select(s => s.wValue).FirstOrDefault() == "Y") {
+                    _rt.pVerifyDigits = "";
+                } else {
+                    _rt.pVerifyDigits = Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
+                }
 
                 GetAppsLatestStatusRp _rp = new GetAppsLatestStatusRp();
                 SC_SetRequestIDResult _requestLst = new SC_SetRequestIDResult();
@@ -2527,7 +2538,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 }
             }
 
-            //OnAppAuthCommand();
+            OnAppAuthCommand();
         }
 
 

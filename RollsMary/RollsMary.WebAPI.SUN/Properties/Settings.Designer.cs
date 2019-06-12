@@ -26,21 +26,11 @@ namespace RollsMary.WebAPI.SUN.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=" +
-            "sa")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=ACS-SQL17-SVR01;Initial Catalog=SUNERP;Persist Security Info=True;Use" +
+            "r ID=RollsmaryUser;Password=1qaz@WSX")]
         public string RollsMaryConnectionString {
             get {
                 return ((string)(this["RollsMaryConnectionString"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=V2-DB01;Initial Catalog=RollsMary;Integrated Security=True")]
-        public string RollsMaryConnectionString1 {
-            get {
-                return ((string)(this["RollsMaryConnectionString1"]));
             }
         }
         
@@ -63,17 +53,6 @@ namespace RollsMary.WebAPI.SUN.Properties {
         public string SUNERPRptConnectionString {
             get {
                 return ((string)(this["SUNERPRptConnectionString"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;" +
-            "User ID=RollsmaryUser;Password=1qaz@WSX")]
-        public string RollsMaryConnectionString2 {
-            get {
-                return ((string)(this["RollsMaryConnectionString2"]));
             }
         }
         
