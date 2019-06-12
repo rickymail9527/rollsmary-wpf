@@ -393,7 +393,7 @@ namespace RollsMary.Data.Infos.Base {
             int? pErrCode = 0;
             string pErrMsg = "";
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_sunerp)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_sunerpRpt)) {
                     _rtn = _dc.SUNCRM_GetAgentScheduleByDate(pRt.AgentCodeIn, pRt.pFmDate, pRt.pToDate, ref pErrCode, ref pErrMsg).ToList();
                 }
                 return _rtn;

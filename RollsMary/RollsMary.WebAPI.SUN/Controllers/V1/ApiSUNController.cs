@@ -372,7 +372,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         // 1.7  Get Agent Current Month Detail Summary (本月積分明細)
         [HttpPost]
-        public AgentPointDtlByMthLst GetAgentPointDtlByMth(string pData) {
+        public AgentPointDtlByMthLst GetAgentPointDtlByMth(string pData, bool pIsUnitTestMode = false) {
             AgentPointDtlByMthLst _rtn = new AgentPointDtlByMthLst();
             List<AgentPointDtlByMth> _list = new List<AgentPointDtlByMth>();
             bool _isValid = true;
@@ -418,7 +418,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             _rp.yearmth = _compShift.wYear + _compShift.wMonth;
                         }
 
-                        MthEndInfoGenerate(_rp.yearmth, _rp.agent_codein, 1000000000, ref ErrCode, ref pMsg);
+                        if (pIsUnitTestMode == false)
+                        {
+                            MthEndInfoGenerate(_rp.yearmth, _rp.agent_codein, 1000000000, ref ErrCode, ref pMsg);
+                        }
                         if (pMsg == "OK") {
 
                             pMsg = "";
@@ -3989,7 +3992,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _resultLst.wMemberCardNo + "|" + string.Empty + "|" +
                         createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" +
                         _rp.agent_codein + "|" + string.Empty + "|" +
-                        _rp.device_id;
+                        _rp.device_id + "|" + string.Empty + "|" +
+                        _rp.sys_source;
+
                     Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
                     _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
                     string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
@@ -4044,7 +4049,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _resultLst.wMemberCardNo + "|" + string.Empty + "|" +
                         createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" +
                         _rp.agent_codein + "|" + string.Empty + "|" +
-                        _rp.device_id;
+                        _rp.device_id + "|" + string.Empty + "|" +
+                        _rp.sys_source;
                     Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
                     _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
                     string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');

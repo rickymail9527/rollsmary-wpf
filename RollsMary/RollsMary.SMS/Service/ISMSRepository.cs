@@ -19,5 +19,7 @@ namespace RollsMary.SMS.Service {
         SetTransferSMSRp SetTransferSMSCRM(SetTransferSMSCRMRt pRt);
 
         Task<string> SetSMSRecovery(SetSMSRecoveryRt pRt);
+
+        Task<string> SetOneTimePassword(SetOneTimePWRt pRt);
     }
 }

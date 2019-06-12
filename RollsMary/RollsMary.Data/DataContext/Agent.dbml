@@ -7178,4 +7178,12 @@
       <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetAgentAccountTypeLabel" Method="GetAgentAccountTypeLabel">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetAgentAccountTypeLabelResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wLabelCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

@@ -966,6 +966,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (_UcCreditDescVM == null) {
                     _UcCreditDescVM = new UcCreditDescViewModel();
                     _UcCreditDescVM.PopPageCommand = new RelayCommand<object>((param) => Pop_Page(param));
+                    _UcCreditDescVM.SearchLabelCommand = new RelayCommand<string[]>((param) => OnSearchLabelCommand(param));  //2019-05-29 OP#28413,月結按XXX，轉移到積分概況顯示
                 }
                 return _UcCreditDescVM;
             }
@@ -4673,6 +4674,14 @@ namespace RollsMary.Agent.ViewModel {
         public bool IsShowCreditStatus_V2 { get { return __IsShowCreditStatus_V2; } set { Set(() => IsShowCreditStatus_V2, ref __IsShowCreditStatus_V2, value); } }
         public bool IsShowCreditStatus_V2Dtl { get { return __IsShowCreditStatus_V2Dtl; } set { Set(() => IsShowCreditStatus_V2Dtl, ref __IsShowCreditStatus_V2Dtl, value); } }
 
+        private bool __IsShowAccLabelN = false;
+        public bool IsShowAccLabelN { get { return __IsShowAccLabelN; } set { Set(() => IsShowAccLabelN, ref __IsShowAccLabelN, value); } }
+        private bool __IsShowAccLabelG = false;
+        public bool IsShowAccLabelG { get { return __IsShowAccLabelG; } set { Set(() => IsShowAccLabelG, ref __IsShowAccLabelG, value); } }
+        private bool __IsShowAccLabelA = false;
+        public bool IsShowAccLabelA { get { return __IsShowAccLabelA; } set { Set(() => IsShowAccLabelA, ref __IsShowAccLabelA, value); } }
+        private bool __IsShowAccLabelS = false;
+        public bool IsShowAccLabelS { get { return __IsShowAccLabelS; } set { Set(() => IsShowAccLabelS, ref __IsShowAccLabelS, value); } }
         #endregion Header Visibilty
 
         #region Button Visibilty
@@ -8827,6 +8836,23 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             #endregion Dev Call Popup
+        }
+
+        /// <summary>
+        /// 2019-05-29 OP#28413,獲取月結按XXX，label
+        /// </summary>
+        /// <param name="pValues"></param>
+        private async void OnSearchLabelCommand(string[] pValues) {
+            var _rp = await __repository.GetAgentAccountTypeLabel(new GetAgentAccountTypeLabelRt() { pAgentCodeIn = pValues[0], pYearMth = pValues[1] });
+            if (_rp.msg == "OK") {
+                IsShowAccLabelN = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE1");
+                IsShowAccLabelG = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE2");
+                IsShowAccLabelA = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE3");
+                IsShowAccLabelS = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE4");
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
+
         }
 
         private Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rp Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(string pAgentCodeIn, char pIsUpAgent, string pType, string pMode) {

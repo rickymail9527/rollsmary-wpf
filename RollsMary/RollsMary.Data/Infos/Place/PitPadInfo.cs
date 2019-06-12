@@ -1382,7 +1382,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetMDContactNotesByRollTranNoResult> _rtnList = null;
 
             try {
-                using (Place_PitPadDataContext _dc = new Place_PitPadDataContext(connectionString_rpt)) {
+                using (Place_PitPadDataContext _dc = new Place_PitPadDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetMDContactNotesByRollTranNo(pRt.pRollTranNo).ToList();
                 }

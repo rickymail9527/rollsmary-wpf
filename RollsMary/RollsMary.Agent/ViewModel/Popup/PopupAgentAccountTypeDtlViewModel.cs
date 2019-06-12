@@ -93,13 +93,14 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
         public override void Run_SaveCommand() {
+            //2019-05-30  save 的時候, 需要行動碼. 有時會顯示出要求行動碼, 但是會有時閃走左.,
             //2019-5-29 Poup時Click有填經手人, 再Save時就不會再操作,所以加上,不管外面有沒填過, 都再填一次
-            if (RollsMary.Share.Global.LoginInfo.RoleFunctionList.Where(s => s.wFunctionCd == this.FunctionCd && s.wActionType == "VIEW" && s.wChkStaffCard == 'Y').Count() > 0) {
-                Check_ActionCodeProcess(ActionType.UPDATE.ToString(), null, FunctionCd, null, false);
-            } else {
-                //外面沒填經手人, 本身會彈經手人, 避免彈兩次
-                SaveData();
-            }
+            //if (RollsMary.Share.Global.LoginInfo.RoleFunctionList.Where(s => s.wFunctionCd == this.FunctionCd && s.wActionType == "VIEW" && s.wChkStaffCard == 'Y').Count() > 0) {
+            Check_ActionCodeProcess(ActionType.UPDATE.ToString(), null, FunctionCd, null, false);
+            //} else {
+            //    //外面沒填經手人, 本身會彈經手人, 避免彈兩次
+            //    SaveData();
+            //}
 
             base.Run_SaveCommand();
         }

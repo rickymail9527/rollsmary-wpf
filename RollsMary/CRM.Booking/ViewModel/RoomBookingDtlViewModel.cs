@@ -2917,7 +2917,7 @@ namespace CRM.Booking.ViewModel {
         #region Event
         // 加床，重新計算總值、成本
         public void ExtraBed() {
-            if (BookingRoomResult.wBookingStatus.IsNull("P") == "P") {
+            if (__oldBookingStatus.IsNull("P") == "P") {
                 CalculateAmount();
             }
         }

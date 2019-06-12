@@ -1890,7 +1890,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.19 SUNCRM_GetAgentScheduleByDate
         [HttpPost]//1.19 GetAgentScheduleByDate
-        public AgentScheduleByDateModel GetAgentScheduleByDate(string token, string user_id, string agent_codein, DateTime from_date, DateTime to_date) {
+        public AgentScheduleByDateModel GetAgentScheduleByDate(string token, string user_id, string agent_codein, DateTime? from_date, DateTime? to_date) {
             AgentScheduleByDateModel _rtn = new AgentScheduleByDateModel();
             List<SUNCRM_GetAgentScheduleByDateResult> _list = new List<SUNCRM_GetAgentScheduleByDateResult>();
 
@@ -2887,7 +2887,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.27 GetAgentSavingHistoryV2
         [HttpPost] //GetAgentSavingHistoryV2
-        public AgentSavingHistoryV2Model GetAgentSavingHistoryV2(string token, string user_id, string agent_codein, DateTime cutoff_date, int page_index) {
+        public AgentSavingHistoryV2Model GetAgentSavingHistoryV2(string token, string user_id, string agent_codein, DateTime? cutoff_date, int page_index) {
 
             AgentSavingHistoryV2Model _rtn = new AgentSavingHistoryV2Model();
             List<Data.DataContext.WebApiContext.SUNCRM_GetAgentSavingHistoryV2Result> _list = new List<Data.DataContext.WebApiContext.SUNCRM_GetAgentSavingHistoryV2Result>();

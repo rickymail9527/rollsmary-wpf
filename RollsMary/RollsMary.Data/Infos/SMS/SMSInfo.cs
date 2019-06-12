@@ -7,6 +7,7 @@ using RollsMary.Data.DataContext.SMSContext;
 using RollsMary.Data.Extend.SMS;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Share;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
@@ -260,6 +261,52 @@ namespace RollsMary.Data.Infos.SMS {
                 lv1List = _dc.GetSMSLvl1Template(SMSTemplateType, RecipientType, lang, 99999, 1).Select(s => s.CastWithPropertyNames<SMSStage1Model>()).ToList();
                 lv2List = _dc.GetSMSLvl2Template(SMSTemplateType, RecipientType, "zh-TW", 99999, 1).Select(s => s.CastWithPropertyNames<SMSStage2Model>()).ToList();
                 lv3List = _dc.GetSMSLvl3Template(SMSTemplateType, RecipientType, "zh-TW", 99999, 1).Select(s => s.CastWithPropertyNames<SMSStage3Model>()).ToList();
+            }
+        }
+
+        public void SetOneTimePassword(string pDialCode, string pTel, string pAgentCodeIn, string pOneTimePassword, long pRequestID, int pCompNo = 95) {
+            try {
+                string pPostData = "";
+                GetAgent_ByKeyResult _agent = new GetAgent_ByKeyResult();
+                using (SMSDataContext _dc = new SMSDataContext(connectionString)) {
+                    _agent = _dc.GetAgent_ByKey(pAgentCodeIn).FirstOrDefault();
+                }
+
+                APISMSModel _APISMS = new APISMSModel();
+                _APISMS.wDialCode = pDialCode;
+                _APISMS.wTel = pTel;
+                _APISMS.wRequestID = pRequestID;
+                _APISMS.wSystem = "rollsmary";
+                _APISMS.wGroup = "";
+                _APISMS.wService = "sunfinance";
+
+
+                APISMSContentModel _APISMSContent = new APISMSContentModel();
+                _APISMSContent.wOneTimePassword = pOneTimePassword;
+                _APISMSContent.wRequestID2 = pRequestID.ToString();
+                _APISMSContent.wSendDT = Func.ConvertDateFormat(DateTime.UtcNow.AddHours(8), ConstantString.STR_DATEMINUTE, "Y");
+                _APISMSContent.wSMSType = "OTP";
+                if (_agent.wWrittenLang == "CNY")
+                    _APISMSContent.wLang = "SC";
+                else
+                    _APISMSContent.wLang = "TC";
+                _APISMS.wContent = new APISMSContentModel();
+                _APISMS.wContent = _APISMSContent;
+
+                pPostData = Newtonsoft.Json.JsonConvert.SerializeObject(_APISMS);
+
+                WriteApiLog(pCompNo, "SMS_SC", "", pPostData, "O", "SC", "", pRequestID, "O", null, "SYNC");
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SMS_SetOneTimePassword", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        private void WriteApiLog(int pCompNo, string pApiName, string pQueryStr, string pPostData, string pTranType, string pSrc, string pResponse, Int64? pReferRID, string pStatus = "O", DateTime? pActionDt = null, string pType = "") {
+            int? _errCode = 0;
+            string _errMessage = "";
+            using (SMSDataContext _dc = new SMSDataContext(connectionString)) {
+                _dc.WriteApiLog(pCompNo, pApiName, pQueryStr, pPostData, pTranType, pSrc, pResponse, 0, pReferRID, pStatus, pActionDt, pType, ref _errCode, ref _errMessage);
             }
         }
 
@@ -2860,7 +2907,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT;
                                 _smsDataObj = _SCMv3_GetSMSTelebeAgentBuyPointResult;
                                 break;
-                            #endregion
+                                #endregion
                         }
                         #region set sms ebola
                         GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)_smsRecipientType, _lang, ref _l1List, ref _l2List, ref _l3List);

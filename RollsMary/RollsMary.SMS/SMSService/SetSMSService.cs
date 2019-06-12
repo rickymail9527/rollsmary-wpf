@@ -406,5 +406,17 @@ namespace RollsMary.SMS.ViewModel {
 
             await __repository.SetSMSRecovery(pRt);
         }
+        public async void SetOneTimePassword(string pDialCode, string pTel, string pAgentCodeIn, string pOneTimePassword, long pRequestID) {
+            SetOneTimePWRt pRt = new SetOneTimePWRt();
+
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.pCompNo = 95;
+            pRt.pDialCode = pDialCode;
+            pRt.pOneTimePassword = pOneTimePassword;
+            pRt.pRequestID = pRequestID;
+            pRt.pTel = pTel;
+
+            await __repository.SetOneTimePassword(pRt);
+        }
     }
 }

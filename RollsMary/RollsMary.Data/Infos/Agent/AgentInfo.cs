@@ -5057,5 +5057,21 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetAgentAccountTypeLabelResult> GetAgentAccountTypeLabel(GetAgentAccountTypeLabelRt pRt, ref string pMsg) {
+            List<GetAgentAccountTypeLabelResult> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentAccountTypeLabel(pRt.pAgentCodeIn, pRt.pYearMth).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentAccountTypeLabel", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

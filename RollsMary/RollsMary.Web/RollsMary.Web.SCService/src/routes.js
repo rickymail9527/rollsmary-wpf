@@ -12,6 +12,15 @@ const routes = [
   },
 
   {
+    path: "/AUTH_FIVR_OTP",
+    name: "AUTH_FIVR_OTP",
+    component: Loadable({
+      loader: () => import("./containers/Authorization/FIVR_OTPContainers"),
+      loading: Loading
+    })
+  },
+
+  {
     path: "/AUTH_IVR_OTP",
     name: "AUTH_IVR_OTP",
     component: Loadable({
@@ -48,6 +57,17 @@ const routes = [
       loading: Loading
     })
   },
+
+  {
+    path: "/AUTH_CHANGE_FIVR_OTP",
+    name: "AUTH_CHANGE_FIVR_OTP",
+    component: Loadable({
+      loader: () =>
+        import("./containers/Authorization/Change_FIVR_OTPContainers"),
+      loading: Loading
+    })
+  },
+
 
   {
     path: "/AUTH_CAPTCHA",

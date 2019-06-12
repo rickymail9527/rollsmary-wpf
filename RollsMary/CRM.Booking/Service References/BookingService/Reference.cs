@@ -6138,6 +6138,9 @@ namespace CRM.Booking.BookingService {
         private string wBookingStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wBreakfastPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wCostField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6154,6 +6157,12 @@ namespace CRM.Booking.BookingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wExtentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wExtraBedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wExtraBedPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wExtraRoomField;
@@ -6264,6 +6273,19 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wBreakfastPrice {
+            get {
+                return this.wBreakfastPriceField;
+            }
+            set {
+                if ((this.wBreakfastPriceField.Equals(value) != true)) {
+                    this.wBreakfastPriceField = value;
+                    this.RaisePropertyChanged("wBreakfastPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wCost {
             get {
                 return this.wCostField;
@@ -6337,6 +6359,32 @@ namespace CRM.Booking.BookingService {
                 if ((this.wExtentField.Equals(value) != true)) {
                     this.wExtentField = value;
                     this.RaisePropertyChanged("wExtent");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wExtraBed {
+            get {
+                return this.wExtraBedField;
+            }
+            set {
+                if ((this.wExtraBedField.Equals(value) != true)) {
+                    this.wExtraBedField = value;
+                    this.RaisePropertyChanged("wExtraBed");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wExtraBedPrice {
+            get {
+                return this.wExtraBedPriceField;
+            }
+            set {
+                if ((this.wExtraBedPriceField.Equals(value) != true)) {
+                    this.wExtraBedPriceField = value;
+                    this.RaisePropertyChanged("wExtraBedPrice");
                 }
             }
         }

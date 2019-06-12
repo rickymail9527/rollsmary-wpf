@@ -1850,6 +1850,7 @@
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Agent\GenAgentSpecialCreateSMSRt.cs" />
     <Compile Include="RequestModels\Agent\AgentTestModel.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentAccountTypeLabelRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentProfileAppsSettingRt.cs" />
     <Compile Include="RequestModels\Agent\GetRemittanceTranListRt.cs" />
     <Compile Include="RequestModels\Agent\GetCustWinLossTranEditLogRt.cs" />
@@ -2040,6 +2041,7 @@
     <Compile Include="RequestModels\Settlement\GetWynnPointByAgentRt.cs" />
     <Compile Include="RequestModels\Settlement\SetProcessAgentWynnPointSpecialSetRt.cs" />
     <Compile Include="RequestModels\SMS\GetSMSPurchase_ReminderRt.cs" />
+    <Compile Include="RequestModels\SMS\SetOneTimePWRt.cs" />
     <Compile Include="RequestModels\SMS\SetSMSRecoveryRt.cs" />
     <Compile Include="RequestModels\Store\CheckAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Store\GetAgentIsCreateQualifiedRt.cs" />

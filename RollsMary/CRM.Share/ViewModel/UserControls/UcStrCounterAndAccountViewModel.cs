@@ -1813,7 +1813,7 @@ namespace CRM.Share.ViewModel.UserControls {
                     // MD轉介玩家
                     this.__isMDAgent = _rp.wLst.Any(item => item.wAgentType == "GAMBLERS" && item.wDeptCd == "DEVELOP");
                     // MD跟進戶口
-                    this.__isMDFollow = _rp.wLst.Any(item => item.wDeptCd == "DEVELOP");
+                    this.__isMDFollow = true; //_rp.wLst.Any(item => item.wDeptCd == "DEVELOP");
                 }
             }
         }

@@ -175,6 +175,19 @@ namespace RollsMary.Wcf.Services {
             }
         }
 
+        public string SetOneTimePassword(SetOneTimePWRt pRt) {
+            string _rtn = string.Empty;
+            string _msg = String.Empty;
+
+            try {
+                SMSInfo _info = new SMSInfo();
+                _info.SetOneTimePassword(pRt.pDialCode, pRt.pTel, pRt.pAgentCodeIn, pRt.pOneTimePassword, pRt.pRequestID);
+            } catch (Exception _ex) {
+                _msg = _msg + " " + _ex.Message;
+            }
+            return _rtn;
+        }
+
         public string SetSMSRecovery(SetSMSRecoveryRt pRt) {
             string _rtnList = string.Empty;
             int? pErrCode = 0;

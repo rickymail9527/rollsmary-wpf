@@ -860,6 +860,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAdviceLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAccountTypeLabelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAccountTypeTranListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

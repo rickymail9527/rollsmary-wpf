@@ -430,6 +430,8 @@ namespace CRM.Master.ViewModel {
                             wUpdBy = _wUpdBy,
                             wStatus = 'T',
                             wIsBase = '0',
+                            wIsSunTrip = result.wIsSunTrip,
+                            wNeedDocument = result.wNeedDocument
                         }
                     };
 

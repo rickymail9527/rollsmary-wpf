@@ -6649,6 +6649,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to SMS(SC).
+        /// </summary>
+        public static string global_SCSMS {
+            get {
+                return ResourceManager.GetString("global_SCSMS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 請選擇指令.
         /// </summary>
         public static string global_SelectAction {
@@ -18354,6 +18363,42 @@ namespace RollsMary.Share.Resources {
         public static string txtAgentAccountType7 {
             get {
                 return ResourceManager.GetString("txtAgentAccountType7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 月結按尊盈卡.
+        /// </summary>
+        public static string txtAgentAccTypeA {
+            get {
+                return ResourceManager.GetString("txtAgentAccTypeA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 月結按尊悅卡.
+        /// </summary>
+        public static string txtAgentAccTypeG {
+            get {
+                return ResourceManager.GetString("txtAgentAccTypeG", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 月結按尊華會卡.
+        /// </summary>
+        public static string txtAgentAccTypeN {
+            get {
+                return ResourceManager.GetString("txtAgentAccTypeN", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 月結按尊皇卡.
+        /// </summary>
+        public static string txtAgentAccTypeS {
+            get {
+                return ResourceManager.GetString("txtAgentAccTypeS", resourceCulture);
             }
         }
         

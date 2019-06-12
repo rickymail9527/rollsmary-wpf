@@ -33,6 +33,7 @@ namespace RollsMary.Data.Infos.Base {
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
         private string connectionString_sunerp = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+        private string connectionString_sunerpRpt = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
 
         public List<GetCheckActionAuthorityResult> GetCheckActionAuthority(GetCheckActionAuthorityRt pRt, ref string pMsg) {
             List<GetCheckActionAuthorityResult> _rtnList = null;
@@ -348,7 +349,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetTransferAllTranResult> GetTransferAllTran(GetByGUIDRt pRt, ref string pMsg) {
             List<GetTransferAllTranResult> _rtnList = new List<GetTransferAllTranResult>();
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _rtnList = _dc.GetTransferAllTran(pRt.pGuid).ToList();
                 }
                 pMsg = "OK";

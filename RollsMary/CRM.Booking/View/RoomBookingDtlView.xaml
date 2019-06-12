@@ -721,7 +721,7 @@
                                             <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wExtraBedPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                                 <TextBox.IsEnabled>
                                                     <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
-                                                        <Binding Path="wExtraBed" Converter="{Comparison}" ConverterParameter="Y" />
+                                                        <Binding Path="Value.BookingRoomResult.wIsExtraBed" Source="{StaticResource DataContextProxy}" Converter="{Comparison}" ConverterParameter="Y" />
                                                         <Binding Path="Value.UseAgencyAllotment" Source="{StaticResource DataContextProxy}" />
                                                         <Binding Path="Value.IsBookingInProcess" Source="{StaticResource DataContextProxy}" />
                                                     </MultiBinding>

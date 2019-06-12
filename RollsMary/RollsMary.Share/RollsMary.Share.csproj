@@ -1002,6 +1002,7 @@
     <Compile Include="Models\CountryCodeModel.cs" />
     <Compile Include="Models\CustWinLossModel.cs" />
     <Compile Include="Models\DualMonDataModel.cs" />
+    <Compile Include="Models\SMS\APISMSModel.cs" />
     <Compile Include="Models\SMS\CustWinLossRemarkModel.cs" />
     <Compile Include="Models\SMS\GetOperateTranDtl_PLACEModel.cs" />
     <Compile Include="Models\SMS\SetSMSCentreModel.cs" />

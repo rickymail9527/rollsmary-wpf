@@ -230,27 +230,27 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     _day = 0;
                     _columnIndex = 2;
                     while (_startDate.AddDays(_day) <= _endDate) {
-                        var _lst = group.Where(item => item.wDate == _startDate.AddDays(_day)).ToArray();
+                        var _lst = group.Where(item => item.wDate == _startDate.AddDays(_day)).OrderBy(item => item.wHotelName).ToArray();
 
                         for (int i = 0; i < _maxRow; i++) {
                             // 入住酒店
-                            ws.Cells[_rowIndex + i, _columnIndex].Value = _maxRow > _lst.Length ? (i == 0 ? Lang.global_msgNoRecord : string.Empty) : _lst[i].wHotelName;
+                            ws.Cells[_rowIndex + i, _columnIndex].Value = _lst.Length == 0 ? (i == 0 ? Lang.global_msgNoRecord : string.Empty) : (i < _lst.Length ? _lst[i].wHotelName : string.Empty);
                             ws.Cells[_rowIndex + i, _columnIndex].Style.Borders.SetBorders(MultipleBorders.Left, _borderColor, LineStyle.Medium);
                             ws.Cells[_rowIndex + i, _columnIndex].Style.Borders.SetBorders(MultipleBorders.Right, _borderColor, LineStyle.Thin);
                             // 房數
-                            ws.Cells[_rowIndex + i, _columnIndex + 1].Value = _maxRow > _lst.Length ? string.Empty : _lst[i].wBookedRoomQty.ToString("#,##0.##");
+                            ws.Cells[_rowIndex + i, _columnIndex + 1].Value = _lst.Length == 0 || i >= _lst.Length ? string.Empty : _lst[i].wBookedRoomQty.ToString("#,##0.##");
                             ws.Cells[_rowIndex + i, _columnIndex + 1].Style.Borders.SetBorders(MultipleBorders.Left, _borderColor, LineStyle.Thin);
                             ws.Cells[_rowIndex + i, _columnIndex + 1].Style.Borders.SetBorders(MultipleBorders.Right, _borderColor, LineStyle.Medium);
                             // 轉碼場館
-                            ws.Cells[_rowIndex + i, _columnIndex + 2].Value = _maxRow > _lst.Length ? string.Empty : _lst[i].wCompanyName;
+                            ws.Cells[_rowIndex + i, _columnIndex + 2].Value = _lst.Length == 0 || i >= _lst.Length ? string.Empty : _lst[i].wCompanyName;
                             ws.Cells[_rowIndex + i, _columnIndex + 2].Style.Borders.SetBorders(MultipleBorders.Left, _borderColor, LineStyle.Medium);
                             ws.Cells[_rowIndex + i, _columnIndex + 2].Style.Borders.SetBorders(MultipleBorders.Right, _borderColor, LineStyle.Thin);
                             // 貨幣
-                            ws.Cells[_rowIndex + i, _columnIndex + 3].Value = _maxRow > _lst.Length ? string.Empty : _lst[i].wCurrCode;
+                            ws.Cells[_rowIndex + i, _columnIndex + 3].Value = _lst.Length == 0 || i >= _lst.Length ? string.Empty : _lst[i].wCurrCode;
                             ws.Cells[_rowIndex + i, _columnIndex + 3].Style.Borders.SetBorders(MultipleBorders.Left, _borderColor, LineStyle.Thin);
                             ws.Cells[_rowIndex + i, _columnIndex + 3].Style.Borders.SetBorders(MultipleBorders.Right, _borderColor, LineStyle.Thin);
                             // 轉碼數量
-                            ws.Cells[_rowIndex + i, _columnIndex + 4].Value = _maxRow > _lst.Length ? string.Empty : _lst[i].wRollingAmt.ToString("#,##0.##");
+                            ws.Cells[_rowIndex + i, _columnIndex + 4].Value = _lst.Length == 0 || i >= _lst.Length ? string.Empty : _lst[i].wRollingAmt?.ToString("#,##0.##");
                             ws.Cells[_rowIndex + i, _columnIndex + 4].Style.Borders.SetBorders(MultipleBorders.Left, _borderColor, LineStyle.Thin);
                             ws.Cells[_rowIndex + i, _columnIndex + 4].Style.Borders.SetBorders(MultipleBorders.Right, _borderColor, LineStyle.Medium);
 
@@ -268,8 +268,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                         _day++;
                     }
 
-                    var _totalRollingAmt = group.Sum(item => item.wRollingAmt);
-                    var _totalWinLossAmt = group.Sum(item => item.wWinLossAmt);
+                    var _totalRollingAmt = group.Sum(item => item.wRollingAmt.GetValueOrDefault());
+                    var _totalWinLossAmt = group.Sum(item => item.wWinLossAmt.GetValueOrDefault());
                     var _totalRoomQty = group.Sum(item => item.wBookedRoomQty);
 
                     // 期間轉碼
