@@ -898,7 +898,7 @@ namespace RollsMary.UnitTest {
                                     _testResult = "Fail";
 
                                 } else {
-                                    _sMessage = "Unexpected Case : Set Test case is passed.";
+                                    _sMessage = "Unexpected Case : " + (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "");
                                     _testResult = "Fail";
                                 }
                                 _sMessage += " (SP Return Error Code: " + pTestCase.wRtnErrCode.ToString() + " Error Message: " + pTestCase.wRtnMsg + ")";
