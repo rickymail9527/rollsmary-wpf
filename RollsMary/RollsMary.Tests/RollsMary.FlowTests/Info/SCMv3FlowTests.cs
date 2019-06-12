@@ -691,7 +691,7 @@ namespace RollsMary.Data.FlowTests {
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentre" && refKey != "" && _walletTranRID > 0) {
 
                             // Replace Params
-                            _t.wParams = _t.wParams.Replace("<<CustRID>>", refKey);
+                            //_t.wParams = _t.wParams.Replace("<<CustRID>>", refKey);
                             _t.wParams = _t.wParams.Replace("<<TranRID>>", _walletTranRID.ToString());
 
                             _transferCentreRt = JsonConvert.DeserializeObject<SetTransferCentreRt>(_t.wParams);
@@ -1262,7 +1262,7 @@ namespace RollsMary.Data.FlowTests {
 
                             _rp = __rollingInfo.SetAgentFollowForMDClient(_rt, ref _rtnErrCode, ref _rtnErrMsg);
 
-                            if (_rtnErrCode == 0 || _rtnErrCode == 300) {
+                            if (_rtnErrCode == 0 || _rtnErrCode == 300 || _rtnErrCode == 100 ) {
                                 _rtnList = _rp;
                                 _t.wRtnErrCode = 0;
                                 _t.wRtnMsg = "OK";
