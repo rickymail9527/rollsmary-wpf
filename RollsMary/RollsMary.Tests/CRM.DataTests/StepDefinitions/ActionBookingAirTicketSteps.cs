@@ -1,11 +1,11 @@
-﻿using CRM.Booking.Model;
-using CRM.Data.DataContext.BookingDataContext;
+﻿using CRM.Data.DataContext.BookingDataContext;
 using CRM.Data.DataContext.ShareContext;
 using CRM.Data.Helpers;
 using CRM.Data.Infos.Booking;
 using CRM.Data.Infos.Share;
 using CRM.Data.RequestModels.Booking;
 using CRM.Data.RequestModels.Share;
+using CRM.DataTests.Model.Booking;
 using CRM.Share.Global;
 using CRM.Share.Global.Constants;
 using NUnit.Framework;
@@ -684,7 +684,7 @@ namespace CRM.DataTests.StepDefinitions {
             __ucPassengerInfoModel.Currency = __currencyLst.FirstOrDefault(x => x.Key == __actionBookingAirTicketResultData.pBookingAirTicketResult.wCurrCode)?.Title;
 
             __ucPassengerInfoModel.ReqAgentCodeIn = Convert.ToInt64(__agentData.wAgentCodeIn);
-            __ucPassengerInfoModel.GetPassengerDetailsResult = new CRM.Booking.BookingService.GetPassengerByBookingRidResult() { wCrtDt = RollsMary.Share.Utils.Now, wStatus = "A", wCrtBy = LoginInfo.wUserRid ?? 0 };
+            __ucPassengerInfoModel.GetPassengerDetailsResult = new GetPassengerByBookingRidResult() { wCrtDt = RollsMary.Share.Utils.Now, wStatus = "A", wCrtBy = LoginInfo.wUserRid ?? 0 };
             __ucPassengerInfoModel.PassengerBookingStatus = string.Empty;
             __ucPassengerInfoModel.GetPassengerDetailsResult.RowID = 0;
 
@@ -733,9 +733,9 @@ namespace CRM.DataTests.StepDefinitions {
             //__ucPassengerInfoModel.GetPassengerDetailsResult.wPersonTravelDocTypeName = _personTravelDocTypes;
             //__ucPassengerInfoModel.GetPassengerDetailsResult.wPersonTravelDocNo = _personTravelDocIDNumbers;
 
-            List<CRM.Booking.BookingService.GetAirTicketRouteLstResult> _tmpRouteLst = new List<CRM.Booking.BookingService.GetAirTicketRouteLstResult>();
+            List<GetAirTicketRouteLstResult> _tmpRouteLst = new List<GetAirTicketRouteLstResult>();
             foreach (var _routeItem in __actionBookingAirTicketResultData.pAirTicketRouteLst) {
-                var _rec = new CRM.Booking.BookingService.GetAirTicketRouteLstResult();
+                var _rec = new GetAirTicketRouteLstResult();
                 RollsMary.Share.Utils.CopyClassProperties(_routeItem, ref _rec);
                 _rec.RowID = _routeItem.RowID;
                 _rec.wUpdDt = RollsMary.Share.Utils.Now;

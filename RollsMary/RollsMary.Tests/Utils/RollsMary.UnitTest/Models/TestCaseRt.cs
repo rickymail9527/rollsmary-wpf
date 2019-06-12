@@ -28,5 +28,9 @@ namespace RollsMary.UnitTest.Models {
         public object pDataStr { get; set; } 
         public string pRefKey { get; set; }
         public string pApplyKeyName { get; set; }
+        public int pDelayTime { get; set; }        
+        public string pStatus { get; set; }
+        public long pUpdBy { get; set; }
+
     }
 }

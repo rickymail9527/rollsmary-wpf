@@ -372,7 +372,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         // 1.7  Get Agent Current Month Detail Summary (本月積分明細)
         [HttpPost]
-        public AgentPointDtlByMthLst GetAgentPointDtlByMth(string pData) {
+        public AgentPointDtlByMthLst GetAgentPointDtlByMth(string pData, bool pIsUnitTestMode = false) {
             AgentPointDtlByMthLst _rtn = new AgentPointDtlByMthLst();
             List<AgentPointDtlByMth> _list = new List<AgentPointDtlByMth>();
             bool _isValid = true;
@@ -418,7 +418,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             _rp.yearmth = _compShift.wYear + _compShift.wMonth;
                         }
 
-                        MthEndInfoGenerate(_rp.yearmth, _rp.agent_codein, 1000000000, ref ErrCode, ref pMsg);
+                        if (pIsUnitTestMode == false)
+                        {
+                            MthEndInfoGenerate(_rp.yearmth, _rp.agent_codein, 1000000000, ref ErrCode, ref pMsg);
+                        }
                         if (pMsg == "OK") {
 
                             pMsg = "";
