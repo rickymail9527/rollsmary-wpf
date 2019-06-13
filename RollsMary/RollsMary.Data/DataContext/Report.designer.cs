@@ -32,12 +32,6 @@ namespace RollsMary.Data.DataContext.ReportContext
     partial void OnCreated();
     #endregion
 		
-		public ReportDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString3, mappingSource)
-		{
-			OnCreated();
-		}
-		
 		public ReportDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
