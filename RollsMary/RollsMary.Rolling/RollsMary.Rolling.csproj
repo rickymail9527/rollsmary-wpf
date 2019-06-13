@@ -421,31 +421,7 @@
     <None Include="Service References\RollingService\RollingService11.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\RollingService\RollingService111.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\RollingService\RollingService112.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\RollingService\RollingService113.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\RollingService\RollingService114.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\RollingService\RollingService115.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\RollingService\RollingService116.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\RollingService\RollingService117.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\RollingService\RollingService12.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\RollingService\RollingService112.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\RollingService\RollingService2.xsd">
@@ -722,9 +698,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingBatchRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingCentreCheckOutRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingCentreChipIRp.datasource">

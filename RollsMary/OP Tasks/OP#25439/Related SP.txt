@@ -3,8 +3,9 @@
 3.[SUNERP].[spa].[SetAgentWynnPointSpecialSet]
 4.[SUNERP].[spa].[SetProcessAgentWynnPointSpecialSet]
 5.[RollsMary].[spq].[GetAgentLabel] 
+6.[RollsMary].[spq].[GetExpenseDtl_BF]
 
-6.Insert data to mAgentLabel:
+7.Insert data to mAgentLabel:
 
 IF NOT EXISTS(SELECT 1 FROM dbo.mAgentLabel WHERE wLabelCode = 'MONTH_ACCOUNT_TYPE1')
 BEGIN

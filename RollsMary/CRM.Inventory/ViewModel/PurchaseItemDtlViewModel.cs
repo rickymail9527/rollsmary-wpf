@@ -703,7 +703,7 @@ namespace CRM.Inventory.ViewModel {
             bool _rtn = false;
             IsBusy = true;
             try {
-                GetPurchaseDtlLstRp _rp = __repository.GetPurchaseDtlLst(new GetPurchaseDtlLstRt() { pPurchaseRid = pRid, pStatus = 'A', pLang = LoginInfo.wUsrSysLang, pPageNum = 1, pPageSize = 99999, bIp = LoginInfo.wCurrentIp });
+                GetPurchaseDtlLstRp _rp = __repository.GetPurchaseDtlLst(new GetPurchaseDtlLstRt() { pPurchaseRid = pRid, pLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                 if (_rp != null && _rp.wLst.Count() > 0 && _rp.wLst.Count(q => q.wItemRid == pItemRid && (CurrentRid == 0 || q.RowID != CurrentRid)) > 0) {
                     _rtn = true;
                 }

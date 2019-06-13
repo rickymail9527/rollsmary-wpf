@@ -28,12 +28,17 @@ namespace CRM.Booking.Model {
         }
 
         static RoomRequestModel() {
+            // 酒店
+            __hotelLst = new ReadOnlyObservableCollection<Option>(Helper.OptionLst.HotelLst.Get(null, false));
+
             // 要求人
             __applyStaffLst = new ReadOnlyObservableCollection<Option>(DeptRoomStaffLst.Get(RequestRoomDeptLst.Get(true).Select(item => item.Key).ToArray()));
 
             // 跟進人
-            var _mdStaffLst = DeptRoomStaffLst.Get("DEVELOP").Foreach(item => item.IsEnabled = false);
+            // 跟進人只能是房務部（IsEnabled=true）, 市場部、VIP部（IsEnabled = false），凈喺為佐舊數據Load出來可以正常顯示，但喺界面唔比User揀到呢D人）
+            //********************************************************
             var _csStaffLst = DeptRoomStaffLst.Get("ROOM");
+            var _mdStaffLst = DeptRoomStaffLst.Get("DEVELOP").Foreach(item => item.IsEnabled = false);
             var _vipStaffLst = DeptRoomStaffLst.Get("HOUSEKEEPER").Foreach(item => item.IsEnabled = false);
 
             var _staffLst = new ObservableCollection<Option>();
@@ -42,7 +47,12 @@ namespace CRM.Booking.Model {
             _staffLst.AddRange(_vipStaffLst);
 
             __followedStaffLst = new ReadOnlyObservableCollection<Option>(_staffLst);
+            //********************************************************
         }
+
+        // Save Session，每次Update都要把上一次Get到的GUID回傳到DB
+        [JsonIgnore]
+        public Guid GUID { get; set; }
 
         private bool __isEditabled = true;
         [JsonIgnore]
@@ -119,10 +129,7 @@ namespace CRM.Booking.Model {
             }
         }
 
-        // 訂單上一次修改標識
-        public Guid GUID { get; set; }
-
-        // 請求編號
+        // 需求編號
         private string __requestNo;
         public string RequestNo {
             get { return __requestNo; }
@@ -130,7 +137,7 @@ namespace CRM.Booking.Model {
                 if (__requestNo != value) {
                     this.SetValue(ref __requestNo, value);
 
-                    this.SetRoomResponse("RequestNo", value);
+                    this.SetRoomResponse(nameof(RequestNo), value);
                 }
             }
         }
@@ -143,7 +150,7 @@ namespace CRM.Booking.Model {
                 if (__eventRid != value) {
                     __eventRid = value;
                     // 反射方式給Room Response設置AgentCodeIn
-                    this.SetRoomResponse("EventRid", value);
+                    this.SetRoomResponse(nameof(EventRid), value);
                 }
             }
         }
@@ -151,8 +158,12 @@ namespace CRM.Booking.Model {
         // 要求部門
         private string __requestDeptCd;
         public string RequestDeptCd {
-            get { return string.IsNullOrWhiteSpace(__requestDeptCd) ? "DEVELOP" : __requestDeptCd; }
-            private set { this.SetValue(ref __requestDeptCd, value); }
+            get { return __requestDeptCd.IsNull("DEVELOP"); }
+            private set {
+                this.SetValue(ref __requestDeptCd, value);
+                // 反射方式給Room RequestDeptCd
+                this.SetRoomResponse(nameof(RequestDeptCd), value);
+            }
         }
 
         // 戶口編號
@@ -165,7 +176,7 @@ namespace CRM.Booking.Model {
                     this.SetValue(ref __agentCodeIn, value);
 
                     // 反射方式給Room Response設置AgentCodeIn
-                    this.SetRoomResponse("AgentCodeIn", value);
+                    this.SetRoomResponse(nameof(AgentCodeIn), value);
                 }
             }
         }
@@ -202,6 +213,10 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __agentLevel, value); }
         }
 
+        // 是否加載過肖像原圖，如果加載過不再加載
+        [JsonIgnore]
+        public bool IsOrgPortraitLoaded { get; set; }
+
         // 戶口肖像（縮略）
         private ImageSource __agentPortrait;
         [JsonIgnore]
@@ -209,10 +224,6 @@ namespace CRM.Booking.Model {
             get { return __agentPortrait; }
             set { this.SetValue(ref __agentPortrait, value); }
         }
-
-        // 是否加載過肖像原圖，如果加載過不再加載
-        [JsonIgnore]
-        public bool IsOrgPortraitLoaded { get; set; }
 
         // 戶口肖像
         private ImageSource __agentOrgPortrait;
@@ -222,12 +233,42 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __agentOrgPortrait, value); }
         }
 
-        // 酒店
-        private ObservableCollection<Option> __hotelLst;
+        // 重視程度
+        private int __importantLevel;
         [JsonIgnore]
-        public ObservableCollection<Option> HotelLst {
-            get { return __hotelLst ?? (__hotelLst = Helper.OptionLst.HotelLst.Get(null, false)); }
+        public int ImportantLevel {
+            get { return __importantLevel; }
+            set { this.SetValue(ref __importantLevel, value); }
         }
+
+        // 轉碼數
+        private decimal __totalRollingAmt;
+        [JsonIgnore]
+        public decimal TotalRollingAmt {
+            get { return __totalRollingAmt; }
+            set { this.SetValue(ref __totalRollingAmt, value); }
+        }
+
+        // 戶口當日已訂房數
+        private int __totalBookedRoomQty;
+        [JsonIgnore]
+        public int TotalBookedRoomQty {
+            get { return __totalBookedRoomQty; }
+            set { this.SetValue(ref __totalBookedRoomQty, value); }
+        }
+
+        // 續房
+        private bool __isExtRoom;
+        [JsonIgnore]
+        public bool IsExtRoom {
+            get { return __isExtRoom; }
+            set { this.SetValue(ref __isExtRoom, value); }
+        }
+
+        // 酒店
+        private static ReadOnlyObservableCollection<Option> __hotelLst;
+        [JsonIgnore]
+        public ReadOnlyObservableCollection<Option> HotelLst => __hotelLst;
 
         // 酒店
         // 酒店不允許為空，如果選擇了空值，用oldvalue替換回去
@@ -261,7 +302,7 @@ namespace CRM.Booking.Model {
                     this.SelectedHotel = this.HotelLst?.FirstOrDefault(item => item.KeyID == value);
 
                     // 反射方式給Room Response設置Hotel RowId
-                    this.SetRoomResponse("HotelRid", value);
+                    this.SetRoomResponse(nameof(HotelRid), value);
                 }
             }
         }
@@ -406,9 +447,7 @@ namespace CRM.Booking.Model {
         // 跟進人
         private static ReadOnlyObservableCollection<Option> __followedStaffLst;
         [JsonIgnore]
-        public ReadOnlyObservableCollection<Option> FollowedStaffLst {
-            get { return __followedStaffLst; }
-        }
+        public ReadOnlyObservableCollection<Option> FollowedStaffLst => __followedStaffLst;
 
         // 跟進人
         private Option __oldFollowedStaff;
@@ -460,7 +499,7 @@ namespace CRM.Booking.Model {
         [JsonIgnore]
         public string FollowedStaffTel {
             get { return __followedStaffTel; }
-            set { this.SetValue(ref __followedStaffTel, string.IsNullOrWhiteSpace(value) ? null : value); }
+            set { this.SetValue(ref __followedStaffTel, value.IsNull(null)); }
         }
 
         // 跟進人電話區號
@@ -468,7 +507,7 @@ namespace CRM.Booking.Model {
         [JsonIgnore]
         public string FollowedStaffTelExt {
             get { return __followedStaffTelExt; }
-            set { this.SetValue(ref __followedStaffTelExt, string.IsNullOrWhiteSpace(value) ? null : value); }
+            set { this.SetValue(ref __followedStaffTelExt, value.IsNull(null)); }
         }
 
         // 跟進人電話國家
@@ -476,26 +515,24 @@ namespace CRM.Booking.Model {
         [JsonIgnore]
         public string FollowedStaffTelCountryCd {
             get { return __followedStaffTelCountryCd; }
-            set { this.SetValue(ref __followedStaffTelCountryCd, string.IsNullOrWhiteSpace(value) ? null : value); }
+            set { this.SetValue(ref __followedStaffTelCountryCd, value.IsNull(null)); }
         }
 
         // 要求部門
         private string __applyDeptCd;
         public string ApplyDeptCd {
             get { return __applyDeptCd; }
-            private set {
+            set {
                 this.SetValue(ref __applyDeptCd, value);
                 // 反射方式給Room Response設置AgentCodeIn
-                this.SetRoomResponse("ApplyDeptCd", value);
+                this.SetRoomResponse(nameof(ApplyDeptCd), value);
             }
         }
 
         // 要求人
         private static ReadOnlyObservableCollection<Option> __applyStaffLst;
         [JsonIgnore]
-        public ReadOnlyObservableCollection<Option> ApplyStaffLst {
-            get { return __applyStaffLst; }
-        }
+        public ReadOnlyObservableCollection<Option> ApplyStaffLst => __applyStaffLst;
 
         // 要求人
         private Option __oldApplyStaff;
@@ -546,7 +583,7 @@ namespace CRM.Booking.Model {
         [JsonIgnore]
         public string ApplyStaffTel {
             get { return __applyStaffTel; }
-            set { this.SetValue(ref __applyStaffTel, string.IsNullOrWhiteSpace(value) ? null : value); }
+            set { this.SetValue(ref __applyStaffTel, value.IsNull(null)); }
         }
 
         // 要求人電話區號
@@ -554,7 +591,7 @@ namespace CRM.Booking.Model {
         [JsonIgnore]
         public string ApplyStaffTelExt {
             get { return __applyStaffTelExt; }
-            set { this.SetValue(ref __applyStaffTelExt, string.IsNullOrWhiteSpace(value) ? null : value); }
+            set { this.SetValue(ref __applyStaffTelExt, value.IsNull(null)); }
         }
 
         // 要求人電話國家
@@ -562,7 +599,7 @@ namespace CRM.Booking.Model {
         [JsonIgnore]
         public string ApplyStaffTelCountryCd {
             get { return __applyStaffTelCountryCd; }
-            set { this.SetValue(ref __applyStaffTelCountryCd, string.IsNullOrWhiteSpace(value) ? null : value); }
+            set { this.SetValue(ref __applyStaffTelCountryCd, value.IsNull(null)); }
         }
 
         // 由Room Response計算得到
@@ -582,19 +619,43 @@ namespace CRM.Booking.Model {
         }
 
         // 由Room Response計算得到
+        private int __unCompletedRoomQty;
+        [JsonIgnore]
+        public int UnCompletedRoomQty {
+            get { return __unCompletedRoomQty; }
+            set { this.SetValue(ref __unCompletedRoomQty, value); }
+        }
+
+        // 由Room Response計算得到
+        private int __cancelledRoomQty;
+        [JsonIgnore]
+        public int CancelledRoomQty {
+            get { return __cancelledRoomQty; }
+            set { this.SetValue(ref __cancelledRoomQty, value); }
+        }
+
+        // 由Room Response計算得到
+        private int __completedNotReqRoomQty;
+        [JsonIgnore]
+        public int CompletedNotReqRoomQty {
+            get { return __completedNotReqRoomQty; }
+            set { this.SetValue(ref __completedNotReqRoomQty, value); }
+        }
+
+        // 由Room Response計算得到
+        private int __completedReqRoomQty;
+        [JsonIgnore]
+        public int CompletedReqRoomQty {
+            get { return __completedReqRoomQty; }
+            set { this.SetValue(ref __completedReqRoomQty, value); }
+        }
+
+        // 由Room Response計算得到
         private int __completedRoomQty;
         [JsonIgnore]
         public int CompletedRoomQty {
             get { return __completedRoomQty; }
             set { this.SetValue(ref __completedRoomQty, value); }
-        }
-
-        // 由Room Response計算得到
-        private int __approvedRoomQty;
-        [JsonIgnore]
-        public int ApprovedRoomQty {
-            get { return __approvedRoomQty; }
-            set { this.SetValue(ref __approvedRoomQty, value); }
         }
 
         // 創建人

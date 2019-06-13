@@ -56,16 +56,22 @@ namespace RollsMary.Data.Infos.Report.VIPReport {
                         _ws.Rows[_row].Cells["E"].Value = item.wParticipatorName;
                         _ws.Rows[_row].Cells["F"].Value = item.wCategory;
                         _ws.Rows[_row].Cells["G"].Value = item.wSubCategory;
-                        _ws.Rows[_row].Cells["H"].Value = item.wStaffName;
-                        _ws.Rows[_row].Cells["I"].Value = item.wStaffID;
-                        _ws.Rows[_row].Cells["J"].Value = item.wFromDt;
-                        _ws.Rows[_row].Cells["K"].Value = item.wToDt;
-                        _ws.Rows[_row].Cells["L"].Value = item.wLocation;
-                        _ws.Rows[_row].Cells["M"].Value = item.wRemark;
-                        _ws.Rows[_row].Cells["N"].Value = item.wContactStatus;
-                        _ws.Rows[_row].Cells["O"].Value = item.wUpdDt;
-                        _ws.Rows[_row].Cells["P"].Value = item.wDept;
-                        _ws.Rows[_row].Cells["Q"].Value = item.wUpdBy;
+                        _ws.Rows[_row].Cells["H"].Value = item.wContactPurpose;
+                        _ws.Rows[_row].Cells["I"].Value = item.wAdviceRefNo;
+                        _ws.Rows[_row].Cells["J"].Value = $"{item.wCurrCode} {item.wTotalCost?.ToString("#,##0.####")}";
+                        _ws.Rows[_row].Cells["K"].Value = item.wRegion;
+                        _ws.Rows[_row].Cells["L"].Value = item.wAssistantDt;
+                        _ws.Rows[_row].Cells["M"].Value = item.wApproverDt;
+                        _ws.Rows[_row].Cells["N"].Value = item.wStaffName;
+                        _ws.Rows[_row].Cells["O"].Value = item.wStaffID;
+                        _ws.Rows[_row].Cells["P"].Value = item.wFromDt;
+                        _ws.Rows[_row].Cells["Q"].Value = item.wToDt;
+                        _ws.Rows[_row].Cells["R"].Value = item.wLocation;
+                        _ws.Rows[_row].Cells["S"].Value = item.wRemark;
+                        _ws.Rows[_row].Cells["T"].Value = item.wContactStatus;
+                        _ws.Rows[_row].Cells["U"].Value = item.wUpdDt;
+                        _ws.Rows[_row].Cells["V"].Value = item.wDept;
+                        _ws.Rows[_row].Cells["W"].Value = item.wUpdBy;
                     }
 
                     using (var _ms = new MemoryStream()) {

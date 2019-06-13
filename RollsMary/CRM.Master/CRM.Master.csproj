@@ -82,6 +82,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helper\OptionLst\BedTypeLst.cs" />
     <Compile Include="Helper\OptionLst\RoomAllotmentNameDeptLst.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Model\Messages\EditTaskSheetTypeMessage.cs" />
@@ -101,7 +102,6 @@
     <Compile Include="Provider\LineGrpSuggestionProvider.cs" />
     <Compile Include="Provider\EvenCodeRegionSuggestionProvider.cs" />
     <Compile Include="Provider\SellingCounterSuggestionProvider.cs" />
-    <Compile Include="Provider\HotelSuggestionProvider.cs" />
     <Compile Include="Provider\NationalitySuggestionProvider.cs" />
     <Compile Include="Provider\RegionMasterSuggestionProvider.cs" />
     <Compile Include="Service References\MasterService\Reference.cs">

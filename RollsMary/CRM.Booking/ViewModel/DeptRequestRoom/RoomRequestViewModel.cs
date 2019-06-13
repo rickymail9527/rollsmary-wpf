@@ -285,24 +285,26 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         #region FILTER
         private void InitialDefaultFilter() {
+
+            // 2019-05-05
+            // OP#25886
+            // 需求列表上的Filter(酒店/跟進人/要求人/部門狀態/酒店單編號 預設 為不隱藏
             this.FilterLst.Add(new FilterModel("Event", FilterType.AutoCompleteTextBox, 0) { Title = Lang.txtEventTitle, IsManual = false, IsKeyVisible = false, StringFormat = "pEventRid=\"{0}\"" });
             this.FilterLst.Add(new FilterModel("CheckInDate", FilterType.Date, 1) { Title = Lang.txtDateTitle, DateType = DateType.Range, StartDate = DateTime.Today, EndDate = this.IsWeekCalendarVisible ? DateTime.Today.AddDays(6) : default(DateTime?), IsManual = false, StringFormat = "pCheckInDate=\"{0}\" pCheckOutDate=\"{1}\"" });
             this.FilterLst.Add(new FilterModel("Agent", FilterType.TextBox, 2) { Title = Lang.txtAgentCodeInTitle, IsManual = false, StringFormat = "pAgentCodeIn=\"{0}\"" });
             this.FilterLst.Add(new FilterModel("RequestNo", FilterType.TextBox, 3) { Title = Lang.txtRequestNoTitle, IsManual = false, StringFormat = "pRequestNo=\"{0}\"" });
-            this.FilterLst.Add(new FilterModel("RequestSatus", FilterType.ComboBox, 4) { Title = Lang.txtDeptRoomReqStatusTitle, IsManual = false, StringFormat = "pRequestStatus=\"{0}\"" });
-            // 2019-05-05
-            // OP#25886
-            // 需求列表上的Filter(酒店/跟進人/要求人/部門狀態/酒店單編號 預設 為不隱藏
-            this.FilterLst.Add(new FilterModel("Hotel", FilterType.AutoCompleteTextBox, 5) { Title = Lang.txtHotelTitle, OptionType = OptionType.keyID, IsManual = false, StringFormat = "pHotelRid=\"{0}\"" });
-            this.FilterLst.Add(new FilterModel("FollowStaff", FilterType.StaffAutoCompleteTextBox, 6) { Title = Lang.txtFollowStaffTitle, IsManual = false, IsKeyVisible = false, StringFormat = "pFollowStaffRid=\"{0}\"" });
-            this.FilterLst.Add(new FilterModel("RequestStaff", FilterType.StaffAutoCompleteTextBox, 7) { Title = Lang.txtApplyStaffTitle, IsManual = false, IsKeyVisible = false, StringFormat = "pApplyStaffRid=\"{0}\"" });
-            this.FilterLst.Add(new FilterModel("DeptStatus", FilterType.ComboBox, 8) { Title = Lang.txtDeptRoomDeptStatusTitle, IsManual = false, StringFormat = "pDeptStatus=\"{0}\"" });
-            this.FilterLst.Add(new FilterModel("HotelRefNo", FilterType.TextBox, 9) { Title = Lang.txtHotelRefNo, IsManual = false, StringFormat = "pHotelRefNo=\"{0}\"" });
+            this.FilterLst.Add(new FilterModel("HotelRefNo", FilterType.TextBox, 4) { Title = Lang.txtHotelRefNo, IsManual = false, StringFormat = "pHotelRefNo=\"{0}\"" });
+            this.FilterLst.Add(new FilterModel("DeptStatus", FilterType.ComboBox, 5) { Title = Lang.txtDeptRoomDeptStatusTitle, IsManual = false, StringFormat = "pDeptStatus=\"{0}\"" });
+            this.FilterLst.Add(new FilterModel("RequestSatus", FilterType.ComboBox, 6) { Title = Lang.txtDeptRoomReqStatusTitle, IsManual = false, StringFormat = "pRequestStatus=\"{0}\"" });
+            this.FilterLst.Add(new FilterModel("Hotel", FilterType.AutoCompleteTextBox, 8) { Title = Lang.txtHotelTitle, OptionType = OptionType.keyID, IsManual = false, StringFormat = "pHotelRid=\"{0}\"" });
+            this.FilterLst.Add(new FilterModel("FollowStaff", FilterType.StaffAutoCompleteTextBox, 10) { Title = Lang.txtFollowStaffTitle, IsManual = false, IsKeyVisible = false, StringFormat = "pFollowStaffRid=\"{0}\"" });
+            this.FilterLst.Add(new FilterModel("RequestStaff", FilterType.StaffAutoCompleteTextBox, 11) { Title = Lang.txtApplyStaffTitle, IsManual = false, IsKeyVisible = false, StringFormat = "pApplyStaffRid=\"{0}\"" });
         }
 
         private void InitialManualFilter() {
-            this.ManualFilterLst.Add(new FilterModel("Region", FilterType.AutoCompleteTextBox, 10) { Title = Lang.txtRegionTitle, IsManual = true, StringFormat = "pRegionCd=\"{0}\"" });
-            this.ManualFilterLst.Add(new FilterModel("HotelRoom", FilterType.AutoCompleteTextBox, 11) { Title = Lang.txtRoomTypeTitle, IsManual = true, OptionType = OptionType.keyID, StringFormat = "pHotelRoomRid=\"{0}\"" });
+            this.ManualFilterLst.Add(new FilterModel("Region", FilterType.AutoCompleteTextBox, 7) { Title = Lang.txtRegionTitle, IsManual = true, StringFormat = "pRegionCd=\"{0}\"" });
+            this.ManualFilterLst.Add(new FilterModel("HotelRoom", FilterType.AutoCompleteTextBox, 9) { Title = Lang.txtRoomTypeTitle, IsManual = true, OptionType = OptionType.keyID, StringFormat = "pHotelRoomRid=\"{0}\"" });
+            this.ManualFilterLst.Add(new FilterModel("ImportantLevel", FilterType.ComboBox, 12) { Title = Lang.txtDeptReqRoomAgentImportantLevel, IsManual = true, StringFormat = "pImportantLevel=\"{0}\"" });
         }
 
         public void AddFilter(FilterModel filter) {
@@ -317,6 +319,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         this.AddFilter(this.ManualFilterLst.FirstOrDefault(item => item.Name == "Hotel"));
                         var hotelFilter = this.FilterLst.FirstOrDefault(item => item.Name == "Hotel");
                         filter.ItemLst = HotelRoomLst.Get(hotelFilter?.SelectedItem?.KeyID ?? 0);
+                        break;
+                    case "ImportantLevel":
+                        filter.ItemLst = AgentImportantLevelLst.Get(true);
                         break;
                     default:
                         break;
@@ -384,33 +389,35 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private void SetFilterLst(bool shouldUpdateLst = false) {
-            var filterNameLst = new[] { "Hotel", "FollowStaff", "RequestStaff" };
+            if (shouldUpdateLst) {
+                var filterNameLst = new[] { "Hotel", "FollowStaff", "RequestStaff" };
 
-            foreach (var name in filterNameLst) {
-                var filter = this.FilterLst.FirstOrDefault(item => item.Name == name);
+                foreach (var name in filterNameLst) {
+                    var filter = this.FilterLst.FirstOrDefault(item => item.Name == name);
 
-                switch (filter?.Name) {
-                    case "Hotel": // 酒店變化，需要Filter房間類型列表
-                        filter.PropertyChanged -= HotelFilter_PropertyChanged;
-                        filter.PropertyChanged += HotelFilter_PropertyChanged;
-                        var regionFilter = this.FilterLst.FirstOrDefault(item => item.Name == "Region");
-                        filter.ItemLst = Helper.OptionLst.HotelLst.Get(regionFilter?.SelectedItem?.Key);
-                        break;
+                    switch (filter?.Name) {
+                        case "Hotel": // 酒店變化，需要Filter房間類型列表
+                            filter.PropertyChanged -= HotelFilter_PropertyChanged;
+                            filter.PropertyChanged += HotelFilter_PropertyChanged;
+                            var regionFilter = this.FilterLst.FirstOrDefault(item => item.Name == "Region");
+                            filter.ItemLst = Helper.OptionLst.HotelLst.Get(regionFilter?.SelectedItem?.Key);
+                            break;
 
-                    //case "FollowDept": // 跟進部門變化，需要Filter跟進人列表
-                    //    filter.PropertyChanged -= FollowDeptFilter_PropertyChanged;
-                    //    filter.PropertyChanged += FollowDeptFilter_PropertyChanged;
-                    //    filter.ItemLst = RequestRoomDeptLst.Get(true);
-                    //    break;
-                    case "FollowStaff": // 選擇了跟進人Filter，要自動添加跟進部門Filter
-                        // this.AddFilter(this.ManualFilterLst.FirstOrDefault(item => item.Name == "FollowDept"));
-                        // var deptFilter = this.FilterLst.FirstOrDefault(item => item.Name == "FollowDept");
-                        //filter.ItemLst = this.GetDeptStaffLst(deptFilter?.SelectedItem?.Key);
-                        filter.ItemLst = DeptRoomStaffLst.Get("ROOM");
-                        break;
-                    case "RequestStaff":
-                        filter.ItemLst = DeptRoomStaffLst.Get(RequestRoomDeptLst.Get(true).Select(item => item.Key).ToArray());
-                        break;
+                        //case "FollowDept": // 跟進部門變化，需要Filter跟進人列表
+                        //    filter.PropertyChanged -= FollowDeptFilter_PropertyChanged;
+                        //    filter.PropertyChanged += FollowDeptFilter_PropertyChanged;
+                        //    filter.ItemLst = RequestRoomDeptLst.Get(true);
+                        //    break;
+                        case "FollowStaff": // 選擇了跟進人Filter，要自動添加跟進部門Filter
+                                            // this.AddFilter(this.ManualFilterLst.FirstOrDefault(item => item.Name == "FollowDept"));
+                                            // var deptFilter = this.FilterLst.FirstOrDefault(item => item.Name == "FollowDept");
+                                            //filter.ItemLst = this.GetDeptStaffLst(deptFilter?.SelectedItem?.Key);
+                            filter.ItemLst = DeptRoomStaffLst.Get("ROOM");
+                            break;
+                        case "RequestStaff":
+                            filter.ItemLst = DeptRoomStaffLst.Get(RequestRoomDeptLst.Get(true).Select(item => item.Key).ToArray());
+                            break;
+                    }
                 }
             }
         }
@@ -1548,6 +1555,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.AgentIdentity = result.wAgentIdentity;
                 roomReq.AgentLevel = result.wAgentLevel;
                 roomReq.AgentPortrait = this.ConverteToBitmapImage(result.wAgentPortrait?.ToArray());
+                roomReq.ImportantLevel = result.wImportantLevel;
+                roomReq.TotalRollingAmt = result.wTotalRollingAmt / 10000; // 單位【萬】
+                roomReq.TotalBookedRoomQty = result.wTotalBookedRoomQty;
+                roomReq.IsExtRoom = result.wIsExtRoom == 'Y';
                 roomReq.RequestNo = result.wRequestNo;
                 roomReq.HotelRid = result.wHotelRid;
                 roomReq.BigBedRoomQty = result.wBigBedQty;
@@ -1569,8 +1580,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.RequestStatus = result.wReqStatus;
                 roomReq.Status = result.wStatus;
                 roomReq.RequestRoomQty = result.wRequestRoomQty;
+                roomReq.UnCompletedRoomQty = result.wUnCompletedRoomQty;
+                roomReq.CancelledRoomQty = result.wCancelledRoomQty;
+                roomReq.CompletedNotReqRoomQty = result.wCompletedNotReqRoomQty;
+                roomReq.CompletedReqRoomQty = result.wCompletedReqRoomQty;
                 roomReq.CompletedRoomQty = result.wCompletedRoomQty;
-                roomReq.ApprovedRoomQty = result.wApprovedRoomQty;
                 roomReq.IsNewRequest = result.wIsNewReqRoom == 'Y';
                 roomReq.IsCancel = result.wIsCancel == 'Y';
                 roomReq.IsEditabled = result.wIsBookingExpired != 'Y';
@@ -1600,6 +1614,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.AgentIdentity = result.wAgentIdentity;
                 roomReq.AgentLevel = result.wAgentLevel;
                 roomReq.AgentPortrait = this.ConverteToBitmapImage(result.wAgentPortrait?.ToArray());
+                roomReq.ImportantLevel = result.wImportantLevel;
+                roomReq.TotalRollingAmt = result.wTotalRollingAmt / 10000; // 單位【萬】
+                roomReq.TotalBookedRoomQty = result.wTotalBookedRoomQty;
+                roomReq.IsExtRoom = result.wIsExtRoom == 'Y';
                 roomReq.RequestNo = result.wRequestNo;
                 roomReq.HotelRid = result.wHotelRid;
                 roomReq.BigBedRoomQty = result.wBigBedQty;
@@ -1621,8 +1639,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.RequestStatus = result.wReqStatus;
                 roomReq.Status = result.wStatus;
                 roomReq.RequestRoomQty = result.wRequestRoomQty;
+                roomReq.UnCompletedRoomQty = result.wUnCompletedRoomQty;
+                roomReq.CancelledRoomQty = result.wCancelledRoomQty;
+                roomReq.CompletedNotReqRoomQty = result.wCompletedNotReqRoomQty;
+                roomReq.CompletedReqRoomQty = result.wCompletedReqRoomQty;
                 roomReq.CompletedRoomQty = result.wCompletedRoomQty;
-                roomReq.ApprovedRoomQty = result.wApprovedRoomQty;
                 roomReq.IsNewRequest = result.wIsNewReqRoom == 'Y';
                 roomReq.IsCancel = result.wIsCancel == 'Y';
                 roomReq.IsEdit = false;
@@ -1636,6 +1657,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.UpdByCName = result.wUpdByCName;
                 roomReq.UpdByEName = result.wUpdByEName;
                 roomReq.GUID = result.wGUID;
+                roomReq.ApplyDeptCd = result.wApplyDepartment;
             }
         }
 

@@ -9,6 +9,9 @@ using MissingUnitTestCases.Model;
 // Rollsmary
 using RollsMary.Data.Infos.Accounting;
 using RollsMary.Data.Infos.Accounting.Tests;
+using RollsMary.Data.Infos.Agent;
+using Rx_Data_Agent = RollsMary.Data.Infos.Agent;
+using Rx_Data_AgentTests = RollsMary.Data.Infos.Agent.Tests;
 using RollsMary.Data.Infos.Base;
 using RollsMary.Data.Infos.Base.Tests;
 using RollsMary.Data.Infos.BPlay;
@@ -39,10 +42,18 @@ using RollsMary.Data.Infos.Operate;
 using RollsMary.Data.Infos.Operate.Tests;
 using RollsMary.Data.Infos.OperateDb;
 using RollsMary.Data.Infos.OperateDb.Tests;
+using RollsMary.Data.Infos.OpWSDb;
+using RollsMary.Data.Infos.OpWSDb.Tests;
 using RollsMary.Data.Infos.Others;
 using RollsMary.Data.Infos.Others.Tests;
 using RollsMary.Data.Infos.Place;
 using RollsMary.Data.Infos.Place.Tests;
+using RollsMary.Data.Infos.Poker;
+using RollsMary.Data.Infos.Poker.Tests;
+using RollsMary.Data.Infos;     // ReportInfo
+using RollsMary.Data.Infos.Report.Tests;
+using RollsMary.Data.Infos.ReportOperateDb;
+using RollsMary.Data.Infos.ReportOperateDb.Tests;
 using RollsMary.Data.Infos.Rolling;
 using RollsMary.Data.Infos.Rolling.Tests;
 using RollsMary.Data.Infos.Settlement;
@@ -59,41 +70,76 @@ using RollsMary.Data.Infos.UpdateClient;
 using RollsMary.Data.Infos.UpdateClient.Tests;
 using RollsMary.Data.Infos.VIP;
 using RollsMary.Data.Infos.VIP.Tests;
-using RollsMary.Data.Infos.OpWSDb;
-using RollsMary.Data.Infos.OpWSDb.Tests;
-using RollsMary.Data.Infos.ReportOperateDb;
-using RollsMary.Data.Infos.ReportOperateDb.Tests;
+using RollsMary.Data.Infos.WebApi;
+using RollsMary.Data.Infos.WebApi.Tests;
 using RollsMary.Data.Infos.WebApiOperateDb;
 using RollsMary.Data.Infos.WebApiOperateDb.Tests;
-using RollsMary.Data.Infos.Poker;
-using RollsMary.Data.Infos.Poker.Tests;
-using RollsMary.Data.Infos.Report.Tests;
-using RollsMary.Data.Infos;
-using AgentInfo = RollsMary.Data.Infos.Agent.AgentInfo;
-using AgentInfoTests = RollsMary.Data.Infos.Agent.Tests.AgentInfoTests;
 //CRM
+using CRM_Data_Agent = CRM.Data.Infos.Agent;
+using CRM_Data_AgentTests = CRM.Data.Infos.Agent.Tests;
 using CRM.Data.Infos.Booking;
 using CRM.Data.Infos.Booking.Tests;
+using CRM.Data.Infos.IM;
+using CRM.Data.Infos.IM.Tests;
 using CRM.Data.Infos.Inventory;
 using CRM.Data.Infos.Inventory.Tests;
-using CRMMarketingInfo = CRM.Data.Infos.Marketing.MarketingInfo;
-using CRMMarketingInfoTests = CRM.Data.Infos.Marketing.Tests.MarketingInfoTests;
-using CRMMasterInfo = CRM.Data.Infos.Master.MasterInfo;
-using CRMMasterInfoTests = CRM.Data.Infos.Master.Tests.MasterInfoTests;
+using CRM_Data_Marketing = CRM.Data.Infos.Marketing;
+using CRM_Data_MarketingTests = CRM.Data.Infos.Marketing.Tests;
+using CRM_Data_Master = CRM.Data.Infos.Master;
+using CRM_Data_MasterTests = CRM.Data.Infos.Master.Tests;
 using CRM.Data.Infos.Other;
 using CRM.Data.Infos.Other.Tests;
-using CRMReportInfo = CRM.Data.Infos.Report.ReportInfo;
-using CRMExcelReportInfo = CRM.Data.Infos.Report.ExcelReport.ExcelReportInfo;
-using CRMReportInfoTests = CRM.DataTests.Infos.Report.ReportInfoTest;
+using CRM_Data_Report = CRM.Data.Infos.Report;
+using CRM_Data_ReportTests = CRM.DataTests.Infos.Report;
 using CRM.Data.Infos.Share;
 using CRM.Data.Infos.Share.Tests;
-using CRMAgentInfo = CRM.Data.Infos.Agent.AgentInfo;
-using CRMAgentInfoTests = CRM.Data.Infos.Agent.Tests.AgentInfoTests;
 //using CRM.DataTests.Features;
 // WebApi
-using RollsMarySCMWebApiInfo = RollsMary.WebAPI.SCM.Info.DataAccessObject;
-using RollsMarySCMWebApiInfoTests = RollsMary.WebAPI.SCM.Info.Tests.SCMv3Tests;
+using WebApi_BnuInfo = RollsMary.WebAPI.BNU.Controllers;
+using WebApi_BnuInfoTests = RollsMary.WebAPI.BNU.Info.Tests;
+using WebApi_BtmInfo = RollsMary.WebAPI.BTM.Controllers;
+using WebApi_BtmInfoTests = RollsMary.WebAPI.BTM.Info.Tests;
+using WebApi_CerInfo = RollsMary.WebAPI.CER.Controllers;
+using WebApi_CerInfoTests = RollsMary.WebAPI.CER.Info.Tests;
+using WebApi_CiscoInfo = RollsMary.WebAPI.CISCO.Controllers;
+using WebApi_CiscoInfoTests = RollsMary.WebAPI.CISCO.Info.Tests;
+using WebApi_CrmInfo = RollsMary.WebAPI.CRM.Controllers;
+using WebApi_CrmInfoTests = RollsMary.WebAPI.CRM.Info.Tests;
+using WebApi_CrmDbInfo = RollsMary.WebAPI.CRMDB.Controllers;
+using WebApi_CrmDbInfoTests = RollsMary.WebAPI.CRMDB.Info.Tests;
+using WebApi_EmiInfo = RollsMary.WebAPI.EMI.Controllers;
+using WebApi_EmiInfoTests = RollsMary.WebAPI.EMI.Info.Tests;
+using WebApi_LimoInfo = RollsMary.WebAPI.LIMO.Controllers;
+using WebApi_LimoInfoTests = RollsMary.WebAPI.LIMO.Info.Tests;
+using WebApi_LyncsonInfo = Rollsmary.WebAPI.Lyncson.Controllers;
+using WebApi_LyncsonInfoTests = RollsMary.WebAPI.Lyncson.Info.Tests;
+//using WebApi_OpInfo = RollsMary.WebAPI.OP;
+//using WebApi_OpInfoTests = RollsMary.WebAPI.OP.Info.Tests;
+using WebApi_OpApiInfo = RollsMary.WebAPI.OpAPI.Controllers;
+using WebApi_OpApiInfoTests = RollsMary.WebAPI.OPAPI.Info.Tests;
+//using WebApi_OpDbInfo = RollsMary.WebAPI.OPDB;
+//using WebApi_OpDbInfoTests = RollsMary.WebAPI.OPDB.Info.Tests;
+using WebApi_PokerInfo = RollsMary.WebAPI.POKER.Info;
+using WebApi_PokerInfoTests = RollsMary.WebAPI.POKER.Info.Tests;
+using WebApi_RoliPadInfo = RollsMary.WebAPI.RoliPad.Controllers;
+using WebApi_RoliPadInfoTests = RollsMary.WebAPI.RoliPad.Info.Tests;
+using WebApi_RouteInfo = Rollsmary.WebAPI.Route.Controllers;
+using WebApi_RouteInfoTests = RollsMary.WebAPI.Route.Info.Tests;
+using WebApi_ScInfo = RollsMary.WebAPI.SC.Controllers;
+using WebApi_ScInfoTests = RollsMary.WebAPI.SC.Info.Tests;
+using WebApi_ScmInfo = RollsMary.WebAPI.SCM;
+using WebApi_ScmInfoTests = RollsMary.WebAPI.SCM.Info.Tests;
+using WebApi_SunInfo = RollsMary.WebAPI.SUN.Controllers;
+using WebApi_SunInfoTests = RollsMary.WebAPI.SUN.Info.Tests;
 
+using WebApi_SunKitchenInfo = RollsMary.WebAPI.SUNKitchen.Controllers;
+using WebApi_SunKitchenInfoTests = RollsMary.WebAPI.SUNKitchen.Info.Tests;
+using WebApi_TgInfo = RollsMary.WebAPI.TG.Controllers;
+using WebApi_TgInfoTests = RollsMary.WebAPI.TG.Info.Tests;
+using WebApi_UoInfo = RollsMary.WebAPI.UO.Controllers;
+using WebApi_UoInfoTests = RollsMary.WebAPI.UO.Info.Tests;
+using WebApi_YealinkInfo = RollsMary.WebAPI.YEALINK.Controllers;
+using WebApi_YealinkInfoTests = RollsMary.WebAPI.YEALINK.Info.Tests;
 
 
 namespace MissingUnitTestCases {
@@ -117,7 +163,7 @@ namespace MissingUnitTestCases {
             List<CompareModel> lstClasses = new List<CompareModel>();
             CompareModel cls_Test = new CompareModel();
 
-            // Rollsmary
+            // Rollsmary.Data
             //--------------------------------------------------------------------------------
             CompareModel cls_AccountingInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() };
             cls_AccountingInfo.Project = "RollsMary";
@@ -129,8 +175,8 @@ namespace MissingUnitTestCases {
             CompareModel cls_AgentInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             cls_AgentInfo.Project = "RollsMary";
             cls_AgentInfo.ClassName = "AgentInfo";
-            cls_AgentInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(AgentInfo) });
-            cls_AgentInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(AgentInfoTests) });
+            cls_AgentInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(Rx_Data_Agent.AgentInfo) });
+            cls_AgentInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(Rx_Data_AgentTests.AgentInfoTests) });
             lstClasses.Add(cls_AgentInfo);
 
             CompareModel clsBaseInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
@@ -139,7 +185,6 @@ namespace MissingUnitTestCases {
             clsBaseInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(BaseInfo) });
             clsBaseInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(BaseInfoTests) });
             lstClasses.Add(clsBaseInfo);
-
 
             CompareModel cls_BPlayInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             cls_BPlayInfo.Project = "RollsMary";
@@ -169,14 +214,12 @@ namespace MissingUnitTestCases {
             clsEMIInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(EMIInfoTests) });
             lstClasses.Add(clsEMIInfo);
 
-
             CompareModel clsEnquiryInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             clsEnquiryInfo.Project = "RollsMary";
             clsEnquiryInfo.ClassName = "EnquiryInfo";
             clsEnquiryInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(EnquiryInfo) });
             clsEnquiryInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(EnquiryInfoTests) });
             lstClasses.Add(clsEnquiryInfo);
-
 
             CompareModel clsExpenseInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             clsExpenseInfo.Project = "RollsMary";
@@ -185,14 +228,12 @@ namespace MissingUnitTestCases {
             clsExpenseInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(ExpenseInfoTests) });
             lstClasses.Add(clsExpenseInfo);
 
-
             CompareModel clsForeignInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             clsForeignInfo.Project = "RollsMary";
             clsForeignInfo.ClassName = "ForeignInfo";
             clsForeignInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(ForeignInfo) });
             clsForeignInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(ForeignInfoTests) });
             lstClasses.Add(clsForeignInfo);
-
 
             CompareModel clsIVRInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             clsIVRInfo.Project = "RollsMary";
@@ -201,14 +242,12 @@ namespace MissingUnitTestCases {
             clsIVRInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(IVRInfoTests) });
             lstClasses.Add(clsIVRInfo);
 
-
             CompareModel clsMarkerInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             clsMarkerInfo.Project = "RollsMary";
             clsMarkerInfo.ClassName = "MarkerInfo";
             clsMarkerInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(MarkerInfo) });
             clsMarkerInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(MarkerInfoTests) });
             lstClasses.Add(clsMarkerInfo);
-
 
             CompareModel clsMarketingInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             clsMarketingInfo.Project = "RollsMary";
@@ -217,14 +256,12 @@ namespace MissingUnitTestCases {
             clsMarketingInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(MarketingInfoTests) });
             lstClasses.Add(clsMarketingInfo);
 
-
             CompareModel clsMasterInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             clsMasterInfo.Project = "RollsMary";
             clsMasterInfo.ClassName = "MasterInfo";
             clsMasterInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(MasterInfo) });
             clsMasterInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(MasterInfoTests) });
             lstClasses.Add(clsMasterInfo);
-
 
             CompareModel clsOpCentralInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             clsOpCentralInfo.Project = "RollsMary";
@@ -233,7 +270,6 @@ namespace MissingUnitTestCases {
             clsOpCentralInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(OpCentralInfoTests) });
             lstClasses.Add(clsOpCentralInfo);
 
-
             CompareModel clsOperateInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             clsOperateInfo.Project = "RollsMary";
             clsOperateInfo.ClassName = "OperateInfo";
@@ -241,128 +277,12 @@ namespace MissingUnitTestCases {
             clsOperateInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(OperateInfoTests) });
             lstClasses.Add(clsOperateInfo);
 
-
             CompareModel clsOperateDbInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             clsOperateDbInfo.Project = "RollsMary";
             clsOperateDbInfo.ClassName = "OperateDbInfo";
             clsOperateDbInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(OperateDbInfo) });
             clsOperateDbInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(OperateDbInfoTests) });
             lstClasses.Add(clsOperateDbInfo);
-
-
-            CompareModel clsOthersInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
-            clsOthersInfo.Project = "RollsMary";
-            clsOthersInfo.ClassName = "OthersInfo";
-            clsOthersInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(OthersInfo) });
-            clsOthersInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(OthersInfoTests) });
-            lstClasses.Add(clsOthersInfo);
-
-
-            CompareModel clsPlaceInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
-            clsPlaceInfo.Project = "RollsMary";
-            clsPlaceInfo.ClassName = "PlaceInfo";
-            clsPlaceInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(PlaceInfo) });
-            clsPlaceInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(PlaceInfoTests) });
-            lstClasses.Add(clsPlaceInfo);
-
-
-            CompareModel clsRollingInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
-            clsRollingInfo.Project = "RollsMary";
-            clsRollingInfo.ClassName = "RollingInfo";
-            clsRollingInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(RollingInfo) });
-            clsRollingInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(RollingInfoTests) });
-            lstClasses.Add(clsRollingInfo);
-
-
-            CompareModel clsSettlementInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
-            clsSettlementInfo.Project = "RollsMary";
-            clsSettlementInfo.ClassName = "SettlementInfo";
-            clsSettlementInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(SettlementInfo) });
-            clsSettlementInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(SettlementInfoTests) });
-            lstClasses.Add(clsSettlementInfo);
-
-
-            CompareModel clsSMSInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
-            clsSMSInfo.Project = "RollsMary";
-            clsSMSInfo.ClassName = "SMSInfo";
-            clsSMSInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(SMSInfo) });
-            clsSMSInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(SMSInfoTests) });
-            lstClasses.Add(clsSMSInfo);
-
-
-            CompareModel clsSMSOperateDbInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
-            clsSMSOperateDbInfo.Project = "RollsMary";
-            clsSMSOperateDbInfo.ClassName = "SMSOperateDbInfo";
-            clsSMSOperateDbInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(SMSOperateDbInfo) });
-            clsSMSOperateDbInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(SMSOperateDbInfoTests) });
-            lstClasses.Add(clsSMSOperateDbInfo);
-
-
-            CompareModel clsStoreInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
-            clsStoreInfo.Project = "RollsMary";
-            clsStoreInfo.ClassName = "StoreInfo";
-            clsStoreInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(StoreInfo) });
-            clsStoreInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(StoreInfoTests) });
-            lstClasses.Add(clsStoreInfo);
-
-
-            CompareModel clsTelebetInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
-            clsTelebetInfo.Project = "RollsMary";
-            clsTelebetInfo.ClassName = "TelebetInfo";
-            clsTelebetInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(TelebetInfo) });
-            clsTelebetInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(TelebetInfoTests) });
-            lstClasses.Add(clsTelebetInfo);
-
-
-            CompareModel clsUpdateClientInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
-            clsUpdateClientInfo.Project = "RollsMary";
-            clsUpdateClientInfo.ClassName = "UpdateClientInfo";
-            clsUpdateClientInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(UpdateClientInfo) });
-            clsUpdateClientInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(UpdateClientInfoTests) });
-            lstClasses.Add(clsUpdateClientInfo);
-
-
-            CompareModel clsVIPInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
-            clsVIPInfo.Project = "RollsMary";
-            clsVIPInfo.ClassName = "VIPInfo";
-            clsVIPInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(VIPInfo) });
-            clsVIPInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(VIPInfoTests) });
-            lstClasses.Add(clsVIPInfo);
-
-            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
-            cls_Test.Project = "RollsMary";
-            cls_Test.ClassName = "ReportInfo";
-            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(ReportInfo) });
-            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(ReportInfoTests) });
-            lstClasses.Add(cls_Test);
-
-            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
-            cls_Test.Project = "RollsMary";
-            cls_Test.ClassName = "OpWsDbInfo";
-            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(OpWSDbInfo) });
-            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(OpWSDbInfoTests) });
-            lstClasses.Add(cls_Test);
-
-            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
-            cls_Test.Project = "RollsMary";
-            cls_Test.ClassName = "ReportOperateDbInfo";
-            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(ReportOperateDbInfo) });
-            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(ReportOperateDbInfoTests) });
-            lstClasses.Add(cls_Test);
-
-            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
-            cls_Test.Project = "RollsMary";
-            cls_Test.ClassName = "WebApiOperateDbInfo";
-            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApiOperateDbInfo) });
-            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApiOperateDbInfoTests) });
-            lstClasses.Add(cls_Test);
-
-            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
-            cls_Test.Project = "RollsMary";
-            cls_Test.ClassName = "PokerInfo";
-            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(PokerInfo) });
-            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(PokerInfoTests) });
-            lstClasses.Add(cls_Test);
 
             /* OperateSMSDb No File
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() };;
@@ -373,13 +293,125 @@ namespace MissingUnitTestCases {
             lstClasses.Add(cls_Test);
             */
 
-            // CRM
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "OpWsDbInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(OpWSDbInfo) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(OpWSDbInfoTests) });
+            lstClasses.Add(cls_Test);
+
+            CompareModel clsOthersInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            clsOthersInfo.Project = "RollsMary";
+            clsOthersInfo.ClassName = "OthersInfo";
+            clsOthersInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(OthersInfo) });
+            clsOthersInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(OthersInfoTests) });
+            lstClasses.Add(clsOthersInfo);
+
+            CompareModel clsPlaceInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            clsPlaceInfo.Project = "RollsMary";
+            clsPlaceInfo.ClassName = "PlaceInfo";
+            clsPlaceInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(PlaceInfo) });
+            clsPlaceInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(PlaceInfoTests) });
+            lstClasses.Add(clsPlaceInfo);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "PokerInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(PokerInfo) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(PokerInfoTests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "ReportInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(ReportInfo) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(ReportInfoTests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "ReportOperateDbInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(ReportOperateDbInfo) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(ReportOperateDbInfoTests) });
+            lstClasses.Add(cls_Test);
+
+            CompareModel clsRollingInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            clsRollingInfo.Project = "RollsMary";
+            clsRollingInfo.ClassName = "RollingInfo";
+            clsRollingInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(RollingInfo) });
+            clsRollingInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(RollingInfoTests) });
+            lstClasses.Add(clsRollingInfo);
+
+            CompareModel clsSettlementInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            clsSettlementInfo.Project = "RollsMary";
+            clsSettlementInfo.ClassName = "SettlementInfo";
+            clsSettlementInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(SettlementInfo) });
+            clsSettlementInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(SettlementInfoTests) });
+            lstClasses.Add(clsSettlementInfo);
+
+            CompareModel clsSMSInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            clsSMSInfo.Project = "RollsMary";
+            clsSMSInfo.ClassName = "SMSInfo";
+            clsSMSInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(SMSInfo) });
+            clsSMSInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(SMSInfoTests) });
+            lstClasses.Add(clsSMSInfo);
+
+            CompareModel clsSMSOperateDbInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            clsSMSOperateDbInfo.Project = "RollsMary";
+            clsSMSOperateDbInfo.ClassName = "SMSOperateDbInfo";
+            clsSMSOperateDbInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(SMSOperateDbInfo) });
+            clsSMSOperateDbInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(SMSOperateDbInfoTests) });
+            lstClasses.Add(clsSMSOperateDbInfo);
+
+            CompareModel clsStoreInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            clsStoreInfo.Project = "RollsMary";
+            clsStoreInfo.ClassName = "StoreInfo";
+            clsStoreInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(StoreInfo) });
+            clsStoreInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(StoreInfoTests) });
+            lstClasses.Add(clsStoreInfo);
+
+            CompareModel clsTelebetInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            clsTelebetInfo.Project = "RollsMary";
+            clsTelebetInfo.ClassName = "TelebetInfo";
+            clsTelebetInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(TelebetInfo) });
+            clsTelebetInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(TelebetInfoTests) });
+            lstClasses.Add(clsTelebetInfo);
+
+            CompareModel clsUpdateClientInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            clsUpdateClientInfo.Project = "RollsMary";
+            clsUpdateClientInfo.ClassName = "UpdateClientInfo";
+            clsUpdateClientInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(UpdateClientInfo) });
+            clsUpdateClientInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(UpdateClientInfoTests) });
+            lstClasses.Add(clsUpdateClientInfo);
+
+            CompareModel clsVIPInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            clsVIPInfo.Project = "RollsMary";
+            clsVIPInfo.ClassName = "VIPInfo";
+            clsVIPInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(VIPInfo) });
+            clsVIPInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(VIPInfoTests) });
+            lstClasses.Add(clsVIPInfo);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApiInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApiInfo) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApiInfoTests) });
+            lstClasses.Add(clsVIPInfo);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApiOperateDbInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApiOperateDbInfo) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApiOperateDbInfoTests) });
+            lstClasses.Add(cls_Test);
+
+            // CRM.Data
             //--------------------------------------------------------------------------------
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             cls_Test.Project = "CRM";
             cls_Test.ClassName = "AgentInfo";
-            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRMAgentInfo) });
-            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRMAgentInfoTests) });
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRM_Data_Agent.AgentInfo) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRM_Data_AgentTests.AgentInfoTests) });
             lstClasses.Add(cls_Test);
 
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
@@ -387,6 +419,13 @@ namespace MissingUnitTestCases {
             cls_Test.ClassName = "BookingInfo";
             cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(BookingInfo) });
             cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(BookingInfoTests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "IM";
+            cls_Test.ClassName = "IMInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(IMInfo) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(IMInfoTests) });
             lstClasses.Add(cls_Test);
 
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
@@ -399,15 +438,15 @@ namespace MissingUnitTestCases {
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             cls_Test.Project = "CRM";
             cls_Test.ClassName = "MarketingInfo";
-            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRMMarketingInfo) });
-            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRMMarketingInfoTests) });
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRM_Data_Marketing.MarketingInfo) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRM_Data_MarketingTests.MarketingInfoTests) });
             lstClasses.Add(cls_Test);
 
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             cls_Test.Project = "CRM";
             cls_Test.ClassName = "MasterInfo";
-            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRMMasterInfo) });
-            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRMMasterInfoTests) });
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRM_Data_Master.MasterInfo) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRM_Data_MasterTests.MasterInfoTests) });
             lstClasses.Add(cls_Test);
 
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
@@ -419,28 +458,248 @@ namespace MissingUnitTestCases {
 
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             cls_Test.Project = "CRM";
-            cls_Test.ClassName = "ShareInfo";
-            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(ShareInfo) });
-            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(ShareInfoTests) });
+            cls_Test.ClassName = "ReportInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRM_Data_Report.ReportInfo), IsExclude_ByteRtnType = true });
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRM_Data_Report.ExcelReport.ExcelReportInfo), IsExclude_ByteRtnType = true });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRM_Data_ReportTests.ReportInfoTest) });
             lstClasses.Add(cls_Test);
 
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             cls_Test.Project = "CRM";
-            cls_Test.ClassName = "ReportInfo";
-            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRMReportInfo), IsExclude_ByteRtnType = true });
-            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRMExcelReportInfo), IsExclude_ByteRtnType = true });
-            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(CRMReportInfoTests) });
+            cls_Test.ClassName = "ShareInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(ShareInfo) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(ShareInfoTests) });
             lstClasses.Add(cls_Test);
 
             // WebApi
             //--------------------------------------------------------------------------------
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             cls_Test.Project = "RollsMary";
-            cls_Test.ClassName = "WebApi_SCMInfo";
-            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(RollsMarySCMWebApiInfo) });
-            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(RollsMarySCMWebApiInfoTests) });
+            cls_Test.ClassName = "WebApi_BnuInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_BnuInfo.V1.BNUController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_BnuInfoTests.BNUv1Tests) });
             lstClasses.Add(cls_Test);
 
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_BtmInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_BtmInfo.V1.ApiBTMController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_BtmInfoTests.BTMv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_CerInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_CerInfo.V1.CERController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_CerInfoTests.CERv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_CiscoInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_CiscoInfo.V1.MainController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_CiscoInfoTests.CISCOv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_CrmInfo_V1";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_CrmInfo.V1.ApiCRMController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_CrmInfoTests.CRMv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            /* no use 
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_CrmInfo_V2";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_CrmInfo.V2.ApiCRMController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_CrmInfoTests.CRMv1Tests) });
+            lstClasses.Add(cls_Test);
+            */
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_CrmDbInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_CrmDbInfo.V1.ApiCRMDBController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_CrmDbInfoTests.CRMDBv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_EmiInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_EmiInfo.V1.ApiEMIController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_EmiInfoTests.EMIv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_LimoInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_LimoInfo.V1.ApiLIMOController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_LimoInfoTests.LIMOv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_LyncsonInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_LyncsonInfo.V1.LyncsonReportController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_LyncsonInfoTests.Lyncsonv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            /*  Test at Rollsmary.Data.Tests.WebAPI.WebApiInfo
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_OpInfo";
+            */
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_OpApiInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_OpApiInfo.V1.ApiOpAPIController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_OpApiInfoTests.OPAPIv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            /*  Test at Rollsmary.Data.Tests.WebApiOperateDb.WebApiOperateDbInfo
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_OpDbInfo";
+            */
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_PokerInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_PokerInfo.DataAccessObject) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_PokerInfoTests.POKERv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_RoliPadInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_RoliPadInfo.V1.ApiIPADController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_RoliPadInfoTests.RoliPadv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_RouteInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_RouteInfo.V1.ApiRouteController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_RouteInfoTests.Routev1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_ScInfo_V1";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_ScInfo.V1.ApiSCController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_ScInfoTests.SCv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            /* no use             
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_ScInfo_V2";            
+            */
+
+            /* no use
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_ScmInfo_V2";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_ScmInfo.Controllers.V2.SCMController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_ScmInfoTests.SCMv2Tests) });
+            lstClasses.Add(cls_Test);
+            */
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_ScmInfo_V3";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_ScmInfo.Info.DataAccessObject) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_ScmInfoTests.SCMv3Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_SunInfo_SunV1";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfo.V1.ApiSUNController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfoTests.SUNv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_SunInfo_CrmV1";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfo.V1.ApiSUNCRMController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfoTests.SUMCRMv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_SunInfo_MdV1";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfo.V1.ApiSUNMDController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfoTests.SUNMDv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_SunInfo_MdKpiV1";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfo.V1.ApiSUNMDKPIController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfoTests.SUNMDKPIv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_SunInfo_VipV1";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfo.V1.ApiSUNVIPController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfoTests.SUNVIPv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_SunInfo_SunV2";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfo.V2.ApiSUNv2Controller) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfoTests.SUNv2Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_SunInfo_MdV2";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfo.V2.ApiSUNMDController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfoTests.SUNMDv2Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_SunKitchenInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunKitchenInfo.V1.ApiSunKitchenController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunKitchenInfoTests.SUNKitchenv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_TgInfo_TgV1";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_TgInfo.V1.ApiTGController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_TgInfoTests.TGv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_TgInfo_SunTripV1";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_TgInfo.V1.ApiSunTripController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_TgInfoTests.SunTripv1Tests) });
+            lstClasses.Add(cls_Test);
+
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_UoInfo_V1";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_UoInfo.V1.ApiUOController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_UoInfoTests.UOv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            /* no use             
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_UoInfo_V1";            
+            */
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebApi_YealinkInfo";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_YealinkInfo.V1.MainController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_YealinkInfoTests.YEALINKv1Tests) });
+            lstClasses.Add(cls_Test);
 
             //--------------------------------------------------------------------------
             System.Data.DataTable dtMissTest = new System.Data.DataTable();
@@ -521,7 +780,7 @@ namespace MissingUnitTestCases {
 
             foreach (MethodDtl methoditem in sourceMethods) {
                 string srcMethodsName = methoditem.MethodName;
-                itemfind = desMethods.Find(q => q.MethodName.Replace("Test", "") == srcMethodsName);
+                itemfind = desMethods.Find(q => q.MethodName.Substring(0, (q.MethodName.LastIndexOf("Test")) >= 0 ? (q.MethodName.LastIndexOf("Test")) : q.MethodName.Length) == srcMethodsName);
                 if (itemfind == null) {
                     if (srcMethodsName.Contains("Get")) {
                         tag = "Get";
@@ -607,7 +866,7 @@ namespace MissingUnitTestCases {
 
             // open DB connection
             SqlConnection _sqlConn = new SqlConnection(__connectionStrDict["UNITTEST"]);
-            SqlCommand _sqlCmd = new SqlCommand("spa.UnitTest_AddSearchMissing", _sqlConn);
+            SqlCommand _sqlCmd = new SqlCommand("qaSpa.UnitTest_AddSearchMissing", _sqlConn);
             _sqlCmd.CommandType = CommandType.StoredProcedure;
             _sqlConn.Open();
 

@@ -49,6 +49,33 @@
                     </DataTrigger>
                 </Style.Triggers>
             </Style>
+
+            <Style x:Key="InputCheckBoxStyle" TargetType="{x:Type CheckBox}">
+                <Setter Property="IsEnabled" Value="False" />
+                <Setter Property="BorderBrush" Value="LightGray" />
+                <Setter Property="Foreground" Value="{x:Null}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type CheckBox}">
+                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                <TextBlock
+                                    Text="&#xF001;"
+                                    FontFamily="{IconFontFamily}"
+                                    Foreground="{TemplateBinding Foreground}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsChecked" Value="True">
+                        <Setter Property="Foreground" Value="White" />
+                        <Setter Property="BorderBrush" Value="{StaticResource Faded_Blue_FF347BCC}" />
+                        <Setter Property="Background" Value="{StaticResource Faded_Blue_FF347BCC}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -143,9 +170,20 @@
                                     </Setter.Value>
                                 </Setter>
                                 <Style.Triggers>
-                                    <Trigger Property="IsSelected" Value="True">
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding wIsExtRoom}" Value="N" />
+                                            <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsSelected}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
                                         <Setter Property="BorderBrush" Value="{StaticResource SelectedItem_BorderBrush}" />
-                                    </Trigger>
+                                    </MultiDataTrigger>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding wIsExtRoom}" Value="Y" />
+                                            <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsSelected}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="BorderBrush" Value="#FFD8AD27" />
+                                    </MultiDataTrigger>
                                     <DataTrigger Binding="{Binding wRepStatus, Converter={StaticResource InList}, ConverterParameter='CL,RJ'}" Value="True">
                                         <Setter Property="Background" Value="{StaticResource SelectedItem_DisableBackground}" />
                                     </DataTrigger>
@@ -172,17 +210,20 @@
                         </ListView.ContextMenu>
                         <ListView.View>
                             <GridView>
-                                <GridViewColumn Width="8">
+                                <GridViewColumn Width="36">
+                                    <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.global_btnRoomExt}" />
                                     <GridViewColumn.CellTemplate>
-                                        <DataTemplate />
+                                        <DataTemplate>
+                                            <CheckBox Width="20" Height="20" Style="{StaticResource InputCheckBoxStyle}" IsChecked="{Binding wIsExtRoom, Converter={Comparison}, ConverterParameter='Y'}" />
+                                        </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <!--  酒店名稱  -->
-                                <GridViewColumn Width="150" DisplayMemberBinding="{Binding wHotelName}">
+                                <GridViewColumn Width="115" DisplayMemberBinding="{Binding wHotelName}">
                                     <GridViewColumnHeader Content="{x:Static lang:Lang.txtHotelNameTitle}" />
                                 </GridViewColumn>
                                 <!--  房間類型  -->
-                                <GridViewColumn Width="150" DisplayMemberBinding="{Binding wHotelRoomName}">
+                                <GridViewColumn Width="115" DisplayMemberBinding="{Binding wHotelRoomName}">
                                     <GridViewColumnHeader Content="{x:Static lang:Lang.txtRoomTypeTitle}" />
                                 </GridViewColumn>
                                 <!--  大床房數量  -->
@@ -236,7 +277,7 @@
                                     <GridViewColumnHeader Content="{x:Static lang:Lang.txtCheckOutDateTitle}" />
                                 </GridViewColumn>
                                 <!--  備註  -->
-                                <GridViewColumn Width="200" DisplayMemberBinding="{Binding wRemark}">
+                                <GridViewColumn Width="180" DisplayMemberBinding="{Binding wRemark}">
                                     <GridViewColumnHeader Content="{x:Static lang:Lang.txtRemarkTitle}" />
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
@@ -275,6 +316,12 @@
                                             <TextBlock Text="{Binding wRepStatusName}" Foreground="{Binding wRepStatusColor}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <!--  預訂編號  -->
+                                <GridViewColumn DisplayMemberBinding="{Binding wBookingRefNo}">
+                                    <GridViewColumnHeader>
+                                        <TextBlock Text="{x:Static lang:Lang.txtHotelRefNo}" />
+                                    </GridViewColumnHeader>
                                 </GridViewColumn>
                                 <!--  修改日期/時間  -->
                                 <GridViewColumn DisplayMemberBinding="{Binding wUpdDt}">

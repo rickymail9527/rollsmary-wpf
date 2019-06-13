@@ -32,6 +32,12 @@ namespace RollsMary.WebAPI.BTM.Models {
         public long wRequestId { get; set; }
     }
 
+    public class CheckAgentPointRt {
+        [Required]
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+    }
+
     public class NotifyBTMExpenseRt {
         [JsonProperty(PropertyName = "request_id")]
         public string wRequestId { get; set; }
@@ -64,6 +70,12 @@ namespace RollsMary.WebAPI.BTM.Models {
     public class CheckExpenseRp : BTMApiResponseBase {
     }
 
+    public class CheckAgentPointRp : BTMApiResponseBase {
+        [JsonProperty(PropertyName = "tx_i_remain_amount")]
+        public decimal wOutstandingPoints { get; set; }
+        [JsonProperty(PropertyName = "tx_o_remain_amount")]
+        public decimal wOutstandingShoping { get; set; }
+    }
 
     public class BTMApiResponseBase {
         public int wCode { get; set; }

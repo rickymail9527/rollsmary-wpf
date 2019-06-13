@@ -49,7 +49,7 @@ namespace CRM.Data.Infos.Marketing.Tests {
 
             RollsMary.UnitTest.Global.TestInfo.Init(ref __testProcessID, ref __sGUIDForTestBatchNo, ref __dtTestStartTime, "CRM");
 
-            
+
         }
 
         [Test()]
@@ -1722,6 +1722,7 @@ namespace CRM.Data.Infos.Marketing.Tests {
                 int? _errCode = -1;
                 List<SetAgentPreferenceResult> _rtnList;
                 Stopwatch _sw = Stopwatch.StartNew();
+
                 using (TransactionScope scope = new TransactionScope()) {
                     _rtnList = __info.SetAgentPreference(JsonConvert.DeserializeObject<SetAgentPreferenceRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
                 }

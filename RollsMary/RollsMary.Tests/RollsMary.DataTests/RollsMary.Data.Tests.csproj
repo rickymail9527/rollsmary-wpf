@@ -101,6 +101,9 @@
     <Compile Include="Infos\Report\ReportAccountInfoTests.cs" />
     <Compile Include="Infos\Report\ReportInfoTests.cs" />
     <Compile Include="Infos\WebApiOperateDb\WebApiOperateDbInfoTests.cs" />
+    <Compile Include="Infos\WebApi\WebApiInfoTests.cs" />
+    <Compile Include="Infos\WebApi\WebApiInfo_SCTests.cs" />
+    <Compile Include="Infos\WebApi\WebApiInfo_SUNCRMTests.cs" />
     <Compile Include="Models\TestCaseLvlTemplateModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -142,7 +145,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="bin\Release\" />
-    <Folder Include="Infos\WebApi\" />
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />

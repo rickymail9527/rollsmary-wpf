@@ -4,6 +4,7 @@ using RollsMary.WebAPI.BTM.DataContext;
 using RollsMary.WebAPI.BTM.Models;
 using RollsMary.WebAPI.BTM.Service;
 using System;
+using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Web.Http;
@@ -29,8 +30,8 @@ namespace RollsMary.WebAPI.BTM.Controllers.V1 {
             if (!string.IsNullOrEmpty(parameters[3])) {
                 createdDateTime = Convert.ToDateTime(parameters[3]);
             }
-                
-                
+
+
             GetAgentInfoByQRRp _rtn = new GetAgentInfoByQRRp();
 
             if (_pRt == null || !ModelState.IsValid) {
@@ -118,6 +119,87 @@ namespace RollsMary.WebAPI.BTM.Controllers.V1 {
             return Json(_rtn);
         }
 
+        [HttpPost]
+        public JsonResult<CheckAgentPointRp> CheckAgentPoint([FromBody] CheckAgentPointRt pRt) {
 
+            CheckAgentPointRp _rtn = new CheckAgentPointRp();
+            //_rtn.wDatetime = DateTime.UtcNow;
+            if (pRt == null || !ModelState.IsValid || string.IsNullOrEmpty(pRt.wAgentCodeIn)) {
+                _rtn.wCode = 0;
+                _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+
+            } else {
+                try {
+                    string _yearMth = DateTime.Now.ToString("yyyyMM");
+                    int? _code = 0;
+                    string _msg = "";
+                    decimal pFxRate_HKD = 1;
+                    decimal pFxRate_CNY = 1;
+                    decimal pFxRate_PHP = 1;
+                    decimal pFxRate_AUD = 1;
+                    decimal pFxRate_KRW = 1;
+                    decimal pFxRate_USD = 1;
+
+                    using (BTMDataContext _dc = new BTMDataContext(__cs_API)) {
+                        List<GetMthEndCurrListResult> _currList = new List<GetMthEndCurrListResult>();
+                        _currList = _dc.GetMthEndCurrList(_yearMth).ToList();
+                        if (_currList != null) {
+                            pFxRate_HKD = _currList.Where(x => x.wCurrCode == "HKD" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+                            pFxRate_CNY = _currList.Where(x => x.wCurrCode == "CNY" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+                            pFxRate_PHP = _currList.Where(x => x.wCurrCode == "PHP" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+                            pFxRate_AUD = _currList.Where(x => x.wCurrCode == "AUD" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+                            pFxRate_KRW = _currList.Where(x => x.wCurrCode == "KRW" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+                            pFxRate_USD = _currList.Where(x => x.wCurrCode == "USD" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+                        }
+
+                        List<GetAgentPointExp_V2Result> _AgentPointExp_V2Result = new List<GetAgentPointExp_V2Result>();
+                        _AgentPointExp_V2Result = _dc.GetAgentPointExp_V2(_yearMth, pRt.wAgentCodeIn, "", ref _code, ref _msg).ToList();
+
+                        _rtn.wOutstandingPoints =
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "CNY" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_CNY == 0) ? 1 : pFxRate_CNY) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_PHP == 0) ? 1 : pFxRate_PHP) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD);
+
+                        decimal _totalNonSharePoint =
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "CNY" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_CNY == 0) ? 1 : pFxRate_CNY) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_PHP == 0) ? 1 : pFxRate_PHP) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD);
+
+                        //OP#23539,消費計算機的問題，如果永利分Column的總數為負數，才需要加到餘額，否則不需要加
+                        if (_totalNonSharePoint < 0) {
+                            _rtn.wOutstandingPoints = _rtn.wOutstandingPoints + _totalNonSharePoint;
+                        }
+
+                        //OP#23539,消費計算機的問題,積分餘額為負數的時候，不需要改變積分餘額的數，改的是購物餘額，詳情看OP#18807
+                        //if (_rtn.wOutstandingPoints < 0)
+                        //    _rtn.wOutstandingPoints *= 0.8m;   //2018-08-29 OP#18807,當有剔卡外消費且積分餘額為負數時，需 *0.8
+
+                        if (_rtn.wOutstandingPoints >= 0) {
+                            _rtn.wOutstandingShoping = _rtn.wOutstandingPoints * 0.8m;   //2018-08-29 OP#18807,當積分餘額為正數時，需 *0.8
+                        } else {
+                            _rtn.wOutstandingShoping = _rtn.wOutstandingPoints;
+                        }
+
+                        if (_code == 0) {
+                            _rtn.wCode = _code ?? 0;
+                            _rtn.wMessage = "";
+                        }
+                    }
+
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("CheckExpense", _ex);
+                    _rtn.wCode = 999;
+                    _rtn.wMessage = _ex.Message;
+                }
+            }
+
+            return Json(_rtn);
+        }
     }
 }

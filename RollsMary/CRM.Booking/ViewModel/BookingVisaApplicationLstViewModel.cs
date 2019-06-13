@@ -533,7 +533,7 @@ namespace CRM.Booking.ViewModel {
         private void SendSMS(GetBookingVisaLstResult result) {
             try {
                 CreatePopup(typeof(PopupCRMSMSPreviewView), string.Empty, new ModelBase() {
-                    bPageActionType = SMSTemplateType.SMS_CRM_VISABOOKING,
+                    bPageActionType = result.wBookingStatus == "RF" ? SMSTemplateType.SMS_CRM_VISABOOKING_REFUND : SMSTemplateType.SMS_CRM_VISABOOKING,
                     bRowID = result.wBookingRid,
                     bRefNo = "SMS_CRM_VISABOOKING"
                 }, true);

@@ -331,18 +331,19 @@
                             Margin="8,0,0,5"
                             Orientation="Horizontal"
                             DockPanel.Dock="Top">
-                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtSearchBySerial}" />
+                            <!-- OP#25483：銷售，轉倉 要跟制只可以整個批次去處理, 不能單獨只做銷售或轉倉其中一件貨品 -->
+                            <!--<TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtSearchBySerial}" />
                             <RadioButton
                                 Name="SearchBySerial"
                                 Width="50"
                                 IsChecked="True" />
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtSearchByItem}" />
-                            <RadioButton Name="SearchByItem" Width="50" />
+                            <RadioButton Name="SearchByItem" Width="50" />-->
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtSearchByLotNo}" />
                             <RadioButton Name="SearchByLotNo" Width="50" />
                         </StackPanel>
                         <!--  編碼搜尋  -->
-                        <DockPanel LastChildFill="False" Visibility="{Binding ElementName=SearchBySerial, Path=IsChecked, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <!--<DockPanel LastChildFill="False" Visibility="{Binding ElementName=SearchBySerial, Path=IsChecked, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <StackPanel
                                 DockPanel.Dock="Top"
                                 Margin="8,0,0,5"
@@ -424,9 +425,9 @@
                                 Command="{Binding AddPickUpItemDtlBySerialCommand}"
                                 CommandParameter="{Binding ElementName=SerialComboBox, Path=SelectedItem}"
                                 Content="{x:Static lang:Lang.action_INSERT_type}" />
-                        </DockPanel>
+                        </DockPanel>-->
                         <!--  產品搜尋  -->
-                        <DockPanel LastChildFill="False" Visibility="{Binding ElementName=SearchByItem, Path=IsChecked, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <!--<DockPanel LastChildFill="False" Visibility="{Binding ElementName=SearchByItem, Path=IsChecked, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <StackPanel
                                 DockPanel.Dock="Top"
                                 Margin="8,0,0,5"
@@ -478,7 +479,7 @@
                                 Command="{Binding AddPickUpItemDtlByItemCommand}"
                                 CommandParameter="{Binding ElementName=ItemComboBox, Path=SelectedItem}"
                                 Content="{x:Static lang:Lang.action_INSERT_type}" />
-                        </DockPanel>
+                        </DockPanel>-->
                         <!--  批次搜尋  -->
                         <DockPanel LastChildFill="False" Visibility="{Binding ElementName=SearchByLotNo, Path=IsChecked, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
@@ -500,7 +501,7 @@
                                     CommandParameter="{Binding ElementName=LotNoTextBox, Path=SelectedItem}"
                                     Content="{x:Static lang:Lang.txtPickupLotNo}" />
                             </StackPanel>
-                            <TextBlock
+                            <!--<TextBlock
                                 DockPanel.Dock="Top"
                                 TextAlignment="Left"
                                 Padding="0,16,0,8"
@@ -543,7 +544,7 @@
                             <Button
                                 Height="32"
                                 Command="{Binding AddPickUpItemDtlByLotNoCommand}"
-                                Content="{x:Static lang:Lang.txtAddStockAdjustItem}" />
+                                Content="{x:Static lang:Lang.txtAddStockAdjustItem}" />-->
                         </DockPanel>
                     </StackPanel>
                     <!--  一般銷售  -->
@@ -742,7 +743,9 @@
                                     Width="80"
                                     DisplayMemberBinding="{Binding wUnSettledQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.wUnSettledQty}" />
-                                <GridViewColumn Header="{x:Static lang:Lang.wItemQuantity}">
+                                <!--OP#25483：轉倉 - 如揀擇了以批次去轉倉, 只可以by整個批次去轉 -->
+                                <GridViewColumn Header="{x:Static lang:Lang.wItemQuantity}" DisplayMemberBinding="{Binding wItemQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                <!--<GridViewColumn Header="{x:Static lang:Lang.wItemQuantity}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
@@ -754,7 +757,7 @@
                                             </StackPanel>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
-                                </GridViewColumn>
+                                </GridViewColumn>-->
                                 <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.txtStatus}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wCrtDt}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wUpdDate}" />

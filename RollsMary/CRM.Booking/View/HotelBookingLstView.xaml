@@ -69,6 +69,8 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wRoomCancelled}" Header="{x:Static lang:Lang.txtQueryRoomCancelled}" />
                         <!--  狀態  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='HOTEL_BOOKING_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
+                        <!--  預訂來源：CRM、SunTrip  -->
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wSource}" Header="{x:Static lang:Lang.txtBookingSource}" />-->
                         <!--  建立日期  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.txtQueryCrtDt}" />
                         <!--  經手人  -->

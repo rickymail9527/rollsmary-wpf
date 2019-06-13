@@ -97,9 +97,11 @@
                                 </Setter>
                             </Style>
                         </ScrollViewer.Style>
-                        <Border MinWidth="{TemplateBinding skin:ListViewSkin.GridViewHeaderRowActualWidth}">
+                        <!--  這一句會佔用大量內存  -->
+                        <!--<Border MinWidth="{TemplateBinding skin:ListViewSkin.GridViewHeaderRowActualWidth}">
                             <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                        </Border>
+                        </Border>-->
+                        <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                     </ScrollViewer>
                 </ControlTemplate>
             </Setter.Value>

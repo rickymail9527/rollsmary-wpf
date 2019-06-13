@@ -612,7 +612,13 @@
                 <!--<Button Visibility="{Binding ShowAddNewCash, Converter={StaticResource BoolToVisibilityConverter}}" Content="{x:Static lang:Lang.global_fnNewChipTranCash}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" />
                     <Button Visibility="{Binding ShowAddNewBook, Converter={StaticResource BoolToVisibilityConverter}}" Content="{x:Static lang:Lang.global_fnNewChipTranBook}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" />
                     <Button Visibility="{Binding ShowStoreCTransferTo, Converter={StaticResource BoolToVisibilityConverter}}" Content="{x:Static lang:Lang.global_fnStoreCTransferTo}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" />-->
-
+                <Button
+                    Width="110"
+                    Margin="2,0,0,0"
+                    Command="{Binding EditAccountTypeCommand}"
+                    Content="{x:Static lang:Lang.typePOPUPAGENTACCOUNTTYPEDTL_Core}"
+                    Style="{StaticResource ButtonStyle_Default}"
+                    Visibility="{Binding VisEditAgent, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=POPUPAGENTACCOUNTTYPEDTL|VIEW}" />
                 <Button
                     Margin="2,0,0,0"
                     Command="{Binding CreateLIMOBookingCommand}"
@@ -2843,6 +2849,60 @@
                                         </MultiBinding>
                                     </Button.CommandParameter>
                                 </Button>
+
+                                <!--  月結按尊華會卡  -->
+                                <!--  2019-06-05 只需要顯示尊悅尊盈，不需要顯示尊華會  -->
+                                <!--<Border
+                                    Margin="5,6,0,2"
+                                    VerticalAlignment="Top"
+                                    Visibility="{Binding IsShowAccLabelN, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Offset="0" Color="#e5b857" />
+                                            <GradientStop Offset="0.5" Color="#e5b857" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="{x:Static lang:Lang.txtAgentAccTypeN}" />
+                                </Border>-->
+                                <!--  月結按尊悅卡  -->
+                                <Border
+                                    Margin="5,6,0,2"
+                                    VerticalAlignment="Top"
+                                    Visibility="{Binding IsShowAccLabelG, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Offset="0" Color="#e5b857" />
+                                            <GradientStop Offset="0.5" Color="#e5b857" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="{x:Static lang:Lang.txtAgentAccTypeG}" />
+                                </Border>
+                                <!--  月結按尊盈卡  -->
+                                <Border
+                                    Margin="5,6,0,2"
+                                    VerticalAlignment="Top"
+                                    Visibility="{Binding IsShowAccLabelA, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Offset="0" Color="#e5b857" />
+                                            <GradientStop Offset="0.5" Color="#e5b857" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="{x:Static lang:Lang.txtAgentAccTypeA}" />
+                                </Border>
+                                <!--  月結按尊皇卡  -->
+                                <!--<Border
+                                    Margin="5,6,0,2"
+                                    VerticalAlignment="Top"
+                                    Visibility="{Binding IsShowAccLabelS, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Offset="0" Color="#e5b857" />
+                                            <GradientStop Offset="0.5" Color="#e5b857" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="{x:Static lang:Lang.txtAgentAccTypeS}" />
+                                </Border>-->
                             </StackPanel>
                             <StackPanel>
                                 <uc:UcCreditDescView DataContext="{Binding UcCreditDescVM}" />

@@ -1230,7 +1230,9 @@ namespace CRM.Data.Infos.Other.Tests {
                         actiontype = ActionType.INSERT;
                         break;
                 }
-                List<SetPointsTradingHistoryResult> _rtnList = __info.SetPointsTradingHistory(JsonConvert.DeserializeObject<SetPointsTradingHistoryRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+
+                /* pIsUnitTest = "Y" for Rollback */
+                List<SetPointsTradingHistoryResult> _rtnList = __info.SetPointsTradingHistory(JsonConvert.DeserializeObject<SetPointsTradingHistoryRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg, "Y");
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  

@@ -139,8 +139,7 @@ namespace CRM.Share.Global {
 
                 var _rt = new GetHotel_ShareRt() {
                     pStatus = 'A',
-                    bLangCd = LoginInfo.wUsrSysLang,
-                    bPageSize = int.MaxValue,
+                    pLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };
                 var _repository = new ShareRepository();

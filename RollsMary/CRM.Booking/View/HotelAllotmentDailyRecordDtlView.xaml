@@ -163,8 +163,8 @@
                                     <GridViewColumn Header="{x:Static lang:Lang.wQuantityOfExtraRooms}" DisplayMemberBinding="{Binding wExtraQty}" b:GridViewSort.PropertyName="wExtraQty" />
                                     <GridViewColumn Header="{x:Static lang:Lang.wQuantityOfRoomsBooked}" DisplayMemberBinding="{Binding wBookedQty}" b:GridViewSort.PropertyName="wBookedQty" />
                                     <GridViewColumn Header="{x:Static lang:Lang.wNoOfRoomsLeft}" DisplayMemberBinding="{Binding wRoomsLeft}" b:GridViewSort.PropertyName="wRoomsLeft" />
-                                    <GridViewColumn Header="{x:Static lang:Lang.wPriceOfRoom}" DisplayMemberBinding="{Binding wRoomPrice,StringFormat=c}" b:GridViewSort.PropertyName="wRoomPrice" />
-                                    <GridViewColumn Header="{x:Static lang:Lang.wPriceOfBreakfast}" DisplayMemberBinding="{Binding wBreakfastPrice,StringFormat=c}" b:GridViewSort.PropertyName="wBreakfastPrice" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wRoomPrice}" DisplayMemberBinding="{Binding wRoomPrice,StringFormat=c}" b:GridViewSort.PropertyName="wRoomPrice" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wBreakfastPrice}" DisplayMemberBinding="{Binding wBreakfastPrice,StringFormat=c}" b:GridViewSort.PropertyName="wBreakfastPrice" />
                                     <GridViewColumn Header="{x:Static lang:Lang.wStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusConverterKey}}"   b:GridViewSort.PropertyName="wStatus" />
                                     <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}"  b:GridViewSort.PropertyName="wUpdByCName" />
                                     <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateConverterKey} , ConverterParameter={x:Static const:ConstantString.STR_DATE}}"   b:GridViewSort.PropertyName="wUpdDt" />

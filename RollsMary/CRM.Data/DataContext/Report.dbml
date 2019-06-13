@@ -967,40 +967,6 @@
       <Column Name="wComplainCompNo" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptStockSales" Method="GetRptStockSales">
-    <Parameter Name="pXMLFilter" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetRptStockSalesResult">
-      <Column Name="wStockSalesRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wPurchaseRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wLotNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wBatchNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wStockSalesRefNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wWarehouseName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wDebitCounterName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wSalesType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wIsBorrowGoods" Type="System.Char" DbType="NChar(1)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
-      <Column Name="wRecipientAgentCodeIn_Display" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wDebitAgentCodeIn_Display" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wPaymentMethod" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wPurchaseType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wItemType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wItemName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wSaledQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCurrency" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wUnitCost" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotalCost" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wUnitPrice" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSaleStaff" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wSaleDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wSaleStatus" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptStockAdjustment" Method="GetRptStockAdjustment">
     <Parameter Name="pXMLFilter" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
@@ -1024,70 +990,6 @@
       <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wStatus" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetRptPurchase" Method="GetRptPurchase">
-    <Parameter Name="pXMLFilter" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetRptPurchaseResult">
-      <Column Name="wPurchaseRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wPurchaseDtlRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wLotNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wBatchNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wIsCustomerOrder" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wOrderAgentCodeIn_Display" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wGustAgentCodeIn_Display" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wVendorName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wPurchaseType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wItemType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wItemName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wValidDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCurrency" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wUnitCost" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotalCost" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wPurchaseStatus" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wReceiptDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wPurchaseCounter" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wWarehouseName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wStoreWarehouse" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
-      <Column Name="wStoreLocation" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
-      <Column Name="wMaturityDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wStockStatus" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wNoticeRecord" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
-      <Column Name="wPurchaseRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
-      <Column Name="wPurchaseDtlRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
-      <Column Name="wItemStatus" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wBalanceQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wStockQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wAjustQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wSaledQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetRptStockMovement" Method="GetRptStockMovement">
-    <Parameter Name="pXMLFilter" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetRptStockMovementResult">
-      <Column Name="wOutWarehouseName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wInWarehouseName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wLotNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wBatchNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wItemName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wValidDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wUnitCostHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wRemarks" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
-      <Column Name="wMovementStatusName" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wStatusName" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetRptPointsTrading" Method="GetRptPointsTrading">
@@ -1171,6 +1073,185 @@
       <Column Name="wName" Type="System.String" DbType="NVarChar(133) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptDeptRequestRoomSummary" Method="GetRptDeptRequestRoomSummary">
+    <Parameter Name="pEventRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="GetRptDeptRequestRoomSummaryResult">
+      <Column Name="wDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelName" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wEventName" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wTotalBigBedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wTotalTwinBedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wTotalSuiteRoom1Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wTotalSuiteRoom2Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wTotalSuiteRoom3Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wTotalRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptCorpEvent" Method="GetRptCorpEvent">
+    <Parameter Name="pXMLFilter" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetRptCorpEventResult">
+      <Column Name="wCorpEventRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wStartDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wEndDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCorpEventName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wSubCategoryName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wResponseName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wGuestInvited" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCfmGuestAttend" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGuestAttend" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wAttendedPercent" Type="System.Decimal" DbType="Decimal(24,12)" CanBeNull="true" />
+      <Column Name="wIsCharged" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatusName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptStockSales" Method="GetRptStockSales">
+    <Parameter Name="pXMLFilter" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetRptStockSalesResult">
+      <Column Name="wStockSalesRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wPurchaseRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wLotNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wBatchNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wStockSalesRefNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wWarehouseName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wDebitCounterName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSalesType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIsBorrowGoods" Type="System.Char" DbType="NChar(1)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wRecipientAgentCodeIn_Display" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wDebitAgentCodeIn_Display" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wPaymentMethod" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wPurchaseType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wPurchaseTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wItemType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wItemName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wSaledQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCurrency" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wUnitCost" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalCost" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wUnitPrice" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSaleStaff" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSaleDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wSaleStatus" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptStockMovement" Method="GetRptStockMovement">
+    <Parameter Name="pXMLFilter" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetRptStockMovementResult">
+      <Column Name="wStockMovementRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wStockMovementDtlRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wStockMovementItemRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wOutWarehouseName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wInWarehouseName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wLotNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wBatchNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wPurchaseType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wPurchaseTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wItemName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wValidDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wUnitCostHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRemarks" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wMovementStatusName" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wStatusName" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptPurchase" Method="GetRptPurchase">
+    <Parameter Name="pXMLFilter" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetRptPurchaseResult">
+      <Column Name="wPurchaseRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wPurchaseDtlRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wLotNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wBatchNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wIsCustomerOrder" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wOrderAgentCodeIn_Display" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wGustAgentCodeIn_Display" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wVendorName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wPurchaseType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wPurchaseTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wItemType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wItemName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wValidDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCurrency" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wUnitCost" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalCost" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wPurchaseStatus" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wReceiptDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wPurchaseCounter" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wWarehouseName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wStoreWarehouse" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wStoreLocation" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="wMaturityDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wStockStatus" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wNoticeRecord" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wPurchaseRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wPurchaseDtlRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wItemStatus" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wBalanceQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wStockQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAjustQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wSaledQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptDeptResponseRoom" Method="GetRptDeptResponseRoom">
+    <Parameter Name="pXMLDeptReqRoom" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetRptDeptResponseRoomResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRequestNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wDeptRespRoomRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wBigBedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wTwinBedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wSuiteRoom1Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wSuiteRoom2Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wSuiteRoom3Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wDayOfStay" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wStartDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wEndDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wTotalAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCodeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentIdentity" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wRoomName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wIsApproved" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRepStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wDeptStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wFollowedDept" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wFollowedUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wFollowedUserTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wApplyUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wApplyUserTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetRptDeptRequestRoom" Method="GetRptDeptRequestRoom">
     <Parameter Name="pXMLFilter" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
@@ -1204,83 +1285,34 @@
       <Column Name="wFollowedDept" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wFollowedUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wFollowedUserTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wApplyUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wApplyUserTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wUpdUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wReqStatus" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wRequestRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCompleteRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wApprovedRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wReqStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRequestRoomQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wUnCompletedRoomQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCancelledRoomQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompletedNotReqRoomQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompletedReqRoomQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompletedRoomQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptDeptRequestRoomSummary" Method="GetRptDeptRequestRoomSummary">
-    <Parameter Name="pEventRid" Type="System.Int64" DbType="BigInt" />
+  <Function Name="spq.GetRptDeptRequestRoomRolling" Method="GetRptDeptRequestRoomRolling">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="GetRptDeptRequestRoomSummaryResult">
-      <Column Name="wDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="wHotelRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wHotelName" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
-      <Column Name="wEventName" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
-      <Column Name="wTotalBigBedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wTotalTwinBedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wTotalSuiteRoom1Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wTotalSuiteRoom2Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wTotalSuiteRoom3Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wTotalRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetRptDeptResponseRoom" Method="GetRptDeptResponseRoom">
-    <Parameter Name="pXMLDeptReqRoom" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetRptDeptResponseRoomResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wRequestNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wBigBedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wTwinBedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wSuiteRoom1Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wSuiteRoom2Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wSuiteRoom3Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wDayOfStay" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wStartDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="wEndDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
-      <Column Name="wTotalAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    <ElementType Name="GetRptDeptRequestRoomRollingResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCodeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAgentIdentity" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wHotelName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wRoomName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wIsApproved" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wRepStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wDeptStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wFollowedDept" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wFollowedUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wFollowedUserTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetRptCorpEvent" Method="GetRptCorpEvent">
-    <Parameter Name="pXMLFilter" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetRptCorpEventResult">
-      <Column Name="wCorpEventRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wStartDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wEndDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wCorpEventName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
-      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wSubCategoryName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wResponseName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wGuestInvited" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCfmGuestAttend" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wGuestAttend" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wAttendedPercent" Type="System.Decimal" DbType="Decimal(24,12)" CanBeNull="true" />
-      <Column Name="wIsCharged" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
-      <Column Name="wStatusName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wCompanyName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wRollingAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLossAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wBookedRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

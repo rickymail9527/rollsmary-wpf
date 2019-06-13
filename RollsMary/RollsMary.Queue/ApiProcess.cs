@@ -89,6 +89,8 @@ namespace RollsMary.Queue {
                 CallApi_SUN_POKER(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.SUNERP_API) {
                 CallApi_SUNERP_API(pData, ref _isFind);
+            } else if (pData.wQueueType == QueueType.SMS_SC) {
+                CallApi_SMS_SC(pData, ref _isFind);
             }
 
             //如果沒找到，再從所有的function 找.
@@ -1758,6 +1760,13 @@ namespace RollsMary.Queue {
             if (pData.wApiName.StartsWith("SUNPBX")) {
                 pIsFind = true;
                 ProcessSUNPBX(pData);
+            }
+        }
+
+        private void CallApi_SMS_SC(GetApiLogQueueResult pData, ref bool pIsFind) {
+            if (pData.wApiName.StartsWith("SMS_SC")) {
+                pIsFind = true;
+                ProcessSMS_SC(pData);
             }
         }
 
