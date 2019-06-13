@@ -7748,6 +7748,8 @@ false, "", true, 6, 10);
             CurrRow += 2;
 
 
+            decimal total = LstMDInfo[0].wCreditAmtTotal ?? 0;
+
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wCreditDate;
             string wCreditDate = "";
             if (LstMDInfo[0].wCreditDate.HasValue) {
@@ -7755,7 +7757,7 @@ false, "", true, 6, 10);
 
 
             }
-            _ws.Cells["J" + (CurrRow + 1)].Value = wCreditDate;// (LstMDInfo[0].wCreditDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+            _ws.Cells["J" + (CurrRow + 1)].Value = wCreditDate + " (" + total.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.global_txt10k + ")";// (LstMDInfo[0].wCreditDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
             FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 24);
 
