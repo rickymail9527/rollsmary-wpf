@@ -58,7 +58,7 @@
                                             Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
                                     </Button>
                                 </StackPanel>
-                                <uc:UcTelView DataContext="{Binding UcTelVM}" />
+                                <uc:UcTelView DataContext="{Binding UcTelVM2}" />
                             </StackPanel>
                         </StackPanel>
                     </StackPanel>
