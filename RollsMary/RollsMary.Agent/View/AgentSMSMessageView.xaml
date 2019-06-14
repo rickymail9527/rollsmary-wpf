@@ -37,7 +37,12 @@
                 <StackPanel Orientation="Horizontal">
                     <StackPanel>
                         <StackPanel>
+                            <TextBlock
+                                DockPanel.Dock="Top"
+                                Style="{StaticResource TextStyle_ModuleHeader}"
+                                Text="{x:Static lang:Lang.txtSMSTypeSet}" />
                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+
                                 <StackPanel>
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_btnSMS}" />
                                     <Button
