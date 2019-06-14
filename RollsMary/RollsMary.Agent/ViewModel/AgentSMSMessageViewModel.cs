@@ -94,14 +94,14 @@ namespace RollsMary.Agent.ViewModel {
             //----------------------------
             if (__TelData.Count > UcTelVM.TelData.Count)
                 __IsAuthNeeded = true;
-            if (__SMSData.Count != UcTelVM.SMSData.Count)
-                __IsAuthNeeded = true;
-            if (__AppData.Count != UcTelVM.AppData.Count)
-                __IsAuthNeeded = true;
-            if (__SCSMSData.Count != UcTelVM.SCSMSData.Count)
-                __IsAuthNeeded = true;
-            if (__SMSCRMData.Count != UcTelVM.SMSCRMData.Count)
-                __IsAuthNeeded = true;
+            //if (__SMSData.Count != UcTelVM.SMSData.Count)
+            //    __IsAuthNeeded = true;
+            //if (__AppData.Count != UcTelVM.AppData.Count)
+            //    __IsAuthNeeded = true;
+            //if (__SCSMSData.Count != UcTelVM.SCSMSData.Count)
+            //    __IsAuthNeeded = true;
+            //if (__SMSCRMData.Count != UcTelVM.SMSCRMData.Count)
+            //    __IsAuthNeeded = true;
 
 
             if (!__IsAuthNeeded) {
@@ -125,63 +125,63 @@ namespace RollsMary.Agent.ViewModel {
                     }
                 }
             }
-            if (!__IsAuthNeeded) {
-                for (int i = 0; i < __SMSData.Count; i++) {
-                    if (UcTelVM.SMSData[i] != null &&
-                        (!__SMSData[i].wSMSGrp.Equals((UcTelVM.SMSData[i] as GetUsrSMSGroupSetResult).wSMSGrp) ||
-                        !__SMSData[i].wStatus.Equals((UcTelVM.SMSData[i] as GetUsrSMSGroupSetResult).wStatus) ||
-                        !__SMSData[i].wOutputType.Equals((UcTelVM.SMSData[i] as GetUsrSMSGroupSetResult).wOutputType)) && (
-                        !__SMSData[i].wAgentCodeIn.Equals((UcTelVM.SMSData[i] as GetUsrSMSGroupSetResult).wAgentCodeIn)
-                        )) {
+            //if (!__IsAuthNeeded) {
+            //    for (int i = 0; i < __SMSData.Count; i++) {
+            //        if (UcTelVM.SMSData[i] != null &&
+            //            (!__SMSData[i].wSMSGrp.Equals((UcTelVM.SMSData[i] as GetUsrSMSGroupSetResult).wSMSGrp) ||
+            //            !__SMSData[i].wStatus.Equals((UcTelVM.SMSData[i] as GetUsrSMSGroupSetResult).wStatus) ||
+            //            !__SMSData[i].wOutputType.Equals((UcTelVM.SMSData[i] as GetUsrSMSGroupSetResult).wOutputType)) && (
+            //            !__SMSData[i].wAgentCodeIn.Equals((UcTelVM.SMSData[i] as GetUsrSMSGroupSetResult).wAgentCodeIn)
+            //            )) {
 
-                        __IsAuthNeeded = true;
-                        break;
-                    }
-                }
-            }
+            //            __IsAuthNeeded = true;
+            //            break;
+            //        }
+            //    }
+            //}
 
-            if (!__IsAuthNeeded) {
-                for (int i = 0; i < __AppData.Count; i++) {
-                    if (UcTelVM.AppData[i] != null &&
-                       (!__AppData[i].wSMSGrp.Equals((UcTelVM.AppData[i] as GetUsrSMSGroupSetResult).wSMSGrp) ||
-                        !__AppData[i].wStatus.Equals((UcTelVM.SMSData[i] as GetUsrSMSGroupSetResult).wStatus) ||
-                        !__AppData[i].wOutputType.Equals((UcTelVM.AppData[i] as GetUsrSMSGroupSetResult).wOutputType)) && (
-                        !__AppData[i].wAgentCodeIn.Equals((UcTelVM.AppData[i] as GetUsrSMSGroupSetResult).wAgentCodeIn)
-                        )) {
-                        __IsAuthNeeded = true;
-                        break;
-                    }
-                }
+            //if (!__IsAuthNeeded) {
+            //    for (int i = 0; i < __AppData.Count; i++) {
+            //        if (UcTelVM.AppData[i] != null &&
+            //           (!__AppData[i].wSMSGrp.Equals((UcTelVM.AppData[i] as GetUsrSMSGroupSetResult).wSMSGrp) ||
+            //            !__AppData[i].wStatus.Equals((UcTelVM.SMSData[i] as GetUsrSMSGroupSetResult).wStatus) ||
+            //            !__AppData[i].wOutputType.Equals((UcTelVM.AppData[i] as GetUsrSMSGroupSetResult).wOutputType)) && (
+            //            !__AppData[i].wAgentCodeIn.Equals((UcTelVM.AppData[i] as GetUsrSMSGroupSetResult).wAgentCodeIn)
+            //            )) {
+            //            __IsAuthNeeded = true;
+            //            break;
+            //        }
+            //    }
 
-            }
+            //}
 
-            if (!__IsAuthNeeded) {
-                for (int i = 0; i < __SCSMSData.Count; i++) {
-                    if (UcTelVM.SCSMSData[i] != null &&
-                       (!__SCSMSData[i].wSMSGrp.Equals((UcTelVM.SCSMSData[i] as GetUsrSMSGroupSetResult).wSMSGrp) ||
-                        !__SCSMSData[i].wStatus.Equals((UcTelVM.SCSMSData[i] as GetUsrSMSGroupSetResult).wStatus) ||
-                        !__SCSMSData[i].wOutputType.Equals((UcTelVM.SCSMSData[i] as GetUsrSMSGroupSetResult).wOutputType)) && (
-                        !__SCSMSData[i].wAgentCodeIn.Equals((UcTelVM.SCSMSData[i] as GetUsrSMSGroupSetResult).wAgentCodeIn)
-                       )) {
-                        __IsAuthNeeded = true;
-                        break;
-                    }
-                }
+            //if (!__IsAuthNeeded) {
+            //    for (int i = 0; i < __SCSMSData.Count; i++) {
+            //        if (UcTelVM.SCSMSData[i] != null &&
+            //           (!__SCSMSData[i].wSMSGrp.Equals((UcTelVM.SCSMSData[i] as GetUsrSMSGroupSetResult).wSMSGrp) ||
+            //            !__SCSMSData[i].wStatus.Equals((UcTelVM.SCSMSData[i] as GetUsrSMSGroupSetResult).wStatus) ||
+            //            !__SCSMSData[i].wOutputType.Equals((UcTelVM.SCSMSData[i] as GetUsrSMSGroupSetResult).wOutputType)) && (
+            //            !__SCSMSData[i].wAgentCodeIn.Equals((UcTelVM.SCSMSData[i] as GetUsrSMSGroupSetResult).wAgentCodeIn)
+            //           )) {
+            //            __IsAuthNeeded = true;
+            //            break;
+            //        }
+            //    }
 
-            }
+            //}
 
-            if (!__IsAuthNeeded) {
-                for (int i = 0; i < __SMSCRMData.Count; i++) {
-                    if (UcTelVM.SMSCRMData[i] != null &&
-                        (!__SMSCRMData[i].wTemplateType.Equals((UcTelVM.SMSCRMData[i] as GetCRMAgentSMSPreferenceResult).wTemplateType) ||
-                        !__SMSCRMData[i].wStatus.Equals((UcTelVM.SMSCRMData[i] as GetCRMAgentSMSPreferenceResult).wStatus)
-                        )) {
+            //if (!__IsAuthNeeded) {
+            //    for (int i = 0; i < __SMSCRMData.Count; i++) {
+            //        if (UcTelVM.SMSCRMData[i] != null &&
+            //            (!__SMSCRMData[i].wTemplateType.Equals((UcTelVM.SMSCRMData[i] as GetCRMAgentSMSPreferenceResult).wTemplateType) ||
+            //            !__SMSCRMData[i].wStatus.Equals((UcTelVM.SMSCRMData[i] as GetCRMAgentSMSPreferenceResult).wStatus)
+            //            )) {
 
-                        __IsAuthNeeded = true;
-                        break;
-                    }
-                }
-            }
+            //            __IsAuthNeeded = true;
+            //            break;
+            //        }
+            //    }
+            //}
 
             if (__IsAuthNeeded) {
                 Check_ActionCodeProcess("UPDATE", new ModelBase() { bActionType = ActionType.UPDATE }, ViewModelCode.AGENTSMSMESSAGESET);
@@ -205,6 +205,7 @@ namespace RollsMary.Agent.ViewModel {
             get {
                 if (__UcTelVM == null) {
                     __UcTelVM = new UcTelViewModel();
+                    __UcTelVM.IsAgent = false;
                     __UcTelVM.PropertyChanged += UcTelVM_PropertyChanged;
                 }
                 return __UcTelVM;
@@ -435,9 +436,9 @@ namespace RollsMary.Agent.ViewModel {
                         __isModified = false;
                         AgentDtlResult = _rp.wResult;
                         __orgStatus = _rp.wResult.wStatus;
-                        LoadUsrSMSGeoupSet(AgentDtlResult.wAgentCodeIn);
+                        //    LoadUsrSMSGeoupSet(AgentDtlResult.wAgentCodeIn);
                         LoadUsrSMSTel_ByUser(AgentDtlResult.wAgentCodeIn);
-                        LoadCRMAgentSMSPreference(AgentDtlResult.wAgentCodeIn);
+                        //     LoadCRMAgentSMSPreference(AgentDtlResult.wAgentCodeIn);
 
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
@@ -481,35 +482,36 @@ namespace RollsMary.Agent.ViewModel {
                         wRollingAmt = 0,
                         wIsManual = 'Y'
                     };
+                    List<GetUsrSMSGroupSetResult> _tmpSMSGroupSetLst = new List<GetUsrSMSGroupSetResult>();
                     var _rtn = await _repository.SetAgent(
                          new List<GetAgent_ByKeyResult>() { AgentDtlResult },
                          _usrSMSTelChangeList,
-                         new List<GetUsrSMSGroupSetResult>(UsrSMSGroupSet.GetChange()),
-                         new List<GetAgentAccountTypeTranV2LstResult>() { _agentAccountType },
+                         new List<GetUsrSMSGroupSetResult>(_tmpSMSGroupSetLst), //UsrSMSGroupSet.GetChange()
+                         new List<GetAgentAccountTypeTranV2LstResult>() { null }, //_agentAccountType
                          'U');
                     if (_rtn.msg == "OK") {
                         // Update CRM SMS Template Setting
-                        if (AgentDtlResult.wType == "AGENT") {
-                            __SMSCRMData.ForEach(s => s.wAgentCodeIn = AgentDtlResult.wAgentCodeIn);
-                            __SMSCRMData.ForEach(s => s.wUpdBy = base.UpdateUserRid);
-                            foreach (GetCRMAgentSMSPreferenceResult _rec in UcTelVM.SMSCRMData) {
-                                if (__SMSCRMData.Where(x => x.wTemplateType == _rec.wTemplateType).FirstOrDefault().wStatus != _rec.wStatus && _rec.RecordState != "I") {
-                                    __SMSCRMData.Where(x => x.wTemplateType == _rec.wTemplateType).FirstOrDefault().wStatus = _rec.wStatus;
-                                    __SMSCRMData.Where(x => x.wTemplateType == _rec.wTemplateType).FirstOrDefault().RecordState = "U";
-                                } else if (_rec.RecordState == "I") {
-                                    __SMSCRMData.Where(x => x.wTemplateType == _rec.wTemplateType).FirstOrDefault().wStatus = _rec.wStatus;
-                                    __SMSCRMData.Where(x => x.wTemplateType == _rec.wTemplateType).FirstOrDefault().wUpdDt = DateTime.UtcNow.AddHours(8); ;
-                                }
-                            }
-                            var _rp = await _repository.SetCRMAgentSMSPreferenceAsync(new SetCRMAgentSMSPreferenceRt() { pData = __SMSCRMData.ToArray() });
-                            if (_rp.msg != "OK") {
-                                ShowMessage(DialogType.Error, Lang.txtSetCRMAgentSMSPreferenceFail + "\r\n" + _rp.msg);
-                            } else {
-                                foreach (GetCRMAgentSMSPreferenceResult _rec in UcTelVM.SMSCRMData) {
-                                    _rec.RecordState = "N";
-                                }
-                            }
-                        }
+                        //if (AgentDtlResult.wType == "AGENT") {
+                        //    __SMSCRMData.ForEach(s => s.wAgentCodeIn = AgentDtlResult.wAgentCodeIn);
+                        //    __SMSCRMData.ForEach(s => s.wUpdBy = base.UpdateUserRid);
+                        //    foreach (GetCRMAgentSMSPreferenceResult _rec in UcTelVM.SMSCRMData) {
+                        //        if (__SMSCRMData.Where(x => x.wTemplateType == _rec.wTemplateType).FirstOrDefault().wStatus != _rec.wStatus && _rec.RecordState != "I") {
+                        //            __SMSCRMData.Where(x => x.wTemplateType == _rec.wTemplateType).FirstOrDefault().wStatus = _rec.wStatus;
+                        //            __SMSCRMData.Where(x => x.wTemplateType == _rec.wTemplateType).FirstOrDefault().RecordState = "U";
+                        //        } else if (_rec.RecordState == "I") {
+                        //            __SMSCRMData.Where(x => x.wTemplateType == _rec.wTemplateType).FirstOrDefault().wStatus = _rec.wStatus;
+                        //            __SMSCRMData.Where(x => x.wTemplateType == _rec.wTemplateType).FirstOrDefault().wUpdDt = DateTime.UtcNow.AddHours(8); ;
+                        //        }
+                        //    }
+                        //    var _rp = await _repository.SetCRMAgentSMSPreferenceAsync(new SetCRMAgentSMSPreferenceRt() { pData = __SMSCRMData.ToArray() });
+                        //    if (_rp.msg != "OK") {
+                        //        ShowMessage(DialogType.Error, Lang.txtSetCRMAgentSMSPreferenceFail + "\r\n" + _rp.msg);
+                        //    } else {
+                        //        foreach (GetCRMAgentSMSPreferenceResult _rec in UcTelVM.SMSCRMData) {
+                        //            _rec.RecordState = "N";
+                        //        }
+                        //    }
+                        //}
 
                         if (_rtn.wResult != null && LoginInfo.wLineGrp == "" && AgentDtlResult.wAuthIdentity != "MDBOSS") {
                             string _contentChangeStr = "";
