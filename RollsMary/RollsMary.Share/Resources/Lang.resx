@@ -31097,4 +31097,7 @@
   <data name="txtCanRollingAmt10K" xml:space="preserve">
     <value>可轉碼數(萬)</value>
   </data>
+  <data name="typeRPITCONTACTRPT_Report" xml:space="preserve">
+    <value>場面接觸報表</value>
+  </data>
 </root>
