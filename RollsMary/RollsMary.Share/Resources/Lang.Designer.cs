@@ -56864,6 +56864,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 商店名稱.
+        /// </summary>
+        public static string txtStoreName {
+            get {
+                return ResourceManager.GetString("txtStoreName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 負數卡.
         /// </summary>
         public static string txtStoreNegative {

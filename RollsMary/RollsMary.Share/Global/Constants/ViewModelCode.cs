@@ -306,6 +306,7 @@
         public const string UCPHOTOENLARGE = "UCPHOTOENLARGE";
         public const string UCAGENTLIST = "UCAGENTLIST";
         public const string POPUPSMSPREVIEW = "POPUPSMSPREVIEW";
+        public const string POPUPEXPENSESMSPREVIEW = "POPUPEXPENSESMSPREVIEW";
         public const string POPUPCRMSMSPREVIEW = "POPUPCRMSMSPREVIEW";
         public const string UCCUSTOMERID = "UCCUSTOMERID";
         public const string UCTELINPUT = "UCTELINPUT";

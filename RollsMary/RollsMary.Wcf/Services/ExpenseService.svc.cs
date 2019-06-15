@@ -1,9 +1,9 @@
 ﻿using Newtonsoft.Json;
 using RollsMary.Data;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper;
 using RollsMary.Data.Infos.Expense;
 using RollsMary.Data.RequestModels.Expense;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels.Expense;
 using System;
@@ -26,8 +26,7 @@ namespace RollsMary.Wcf.Services {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rp.mLst = _info.GetExpTranCard(pRt, ref _msg);
                 _rp.wRecordCount = _rp.mLst.Count;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.mLst = null;
             }
@@ -42,8 +41,7 @@ namespace RollsMary.Wcf.Services {
             try {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rp.wLst = _info.GetExpTranCard_ByRowId(pRt, ref _msg);
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
@@ -51,17 +49,19 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public string SetExpTranCard(SetExpTranCardRt pRt) {
+        public SetExpTranCardRp SetExpTranCard(SetExpTranCardRt pRt) {
+            SetExpTranCardRp _rtn = new SetExpTranCardRp();
+
             int? _ErrCode = 0;
             string _msg = String.Empty;
-            string _rtn = String.Empty;
+            //   string _rtn = String.Empty;
 
             try {
                 ExpenseInfo _info = new ExpenseInfo();
-                _rtn = _info.SetExpTranCard(pRt, ref _ErrCode, ref _msg);
-            }
-            catch (Exception _ex) {
-                _rtn = (_ex.Message ?? "") + (_msg ?? "");
+                _rtn.wLst = _info.SetExpTranCard(pRt, ref _ErrCode, ref _msg);
+                _rtn.msg = "OK";
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
             }
 
             return _rtn;
@@ -75,8 +75,7 @@ namespace RollsMary.Wcf.Services {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rp.mLst = _info.GetCompCageLst(pRt, ref _msg);
                 _rp.wRecordCount = _rp.mLst.Count;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.mLst = null;
             }
@@ -96,8 +95,7 @@ namespace RollsMary.Wcf.Services {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rp.mLst = _info.GetBFTran(pRt, ref _msg);
                 _rp.wRecordCount = _rp.mLst.Count;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.mLst = null;
             }
@@ -112,8 +110,7 @@ namespace RollsMary.Wcf.Services {
             try {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rp.wResult = _info.GetBFTran_ByRowID(pRt, ref _msg);
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wResult = null;
             }
@@ -129,8 +126,7 @@ namespace RollsMary.Wcf.Services {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rp.mLst = _info.GetBFTranRtn_ByBFRID(pRt, ref _msg);
                 _rp.wRecordCount = _rp.mLst.Count;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.mLst = null;
             }
@@ -145,8 +141,7 @@ namespace RollsMary.Wcf.Services {
             try {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rp.wResult = _info.GetBFTranOutStanding(pRt, ref _msg);
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wResult = null;
             }
@@ -162,8 +157,7 @@ namespace RollsMary.Wcf.Services {
             try {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rtn = _info.SetBFTran(pRt, ref _ErrCode, ref _msg);
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rtn = (_ex.Message ?? "") + (_msg ?? "");
             }
 
@@ -181,8 +175,7 @@ namespace RollsMary.Wcf.Services {
                 _rp.mLst = _info.GetExpenseManagement(pRt, ref _msg);
                 _rp.wRecordCount = _rp.mLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.mLst = null;
             }
@@ -196,8 +189,7 @@ namespace RollsMary.Wcf.Services {
             try {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rtn = _info.GetExpDefault(pRt, ref _msg);
-            }
-            catch (Exception) {
+            } catch (Exception) {
             }
 
             return _rtn;
@@ -215,8 +207,7 @@ namespace RollsMary.Wcf.Services {
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
                 return _rp;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ExpenseService_GenAccessToken", _ex, _exParam);
                 _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
@@ -230,15 +221,13 @@ namespace RollsMary.Wcf.Services {
                 RollsMary.Data.Infos.ReportInfo _ri = new RollsMary.Data.Infos.ReportInfo();
                 _rp.pData = _ri.GetExcelReport(rt.wReportToken);
                 _rp.msg = "OK";
-            }
-            catch (RequestException _re) {
+            } catch (RequestException _re) {
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
                 if (string.IsNullOrWhiteSpace(_re.errorLog))
                     _exParam += ",@ip=" + _re.errorLog;
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ExpenseService_ExcelExport", _re, _exParam);
                 _rp.msg = _re.Message;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ExpenseService_ExcelExport", _ex, _exParam);
                 _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
@@ -254,8 +243,7 @@ namespace RollsMary.Wcf.Services {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rp.wResult = _info.GetBFTranByRowId(pRt, ref _msg);
                 _rp.msg = _msg;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.wResult = null;
                 _rp.msg = (_msg ?? "") + (_ex.Message ?? "");
             }
@@ -272,8 +260,7 @@ namespace RollsMary.Wcf.Services {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rp.mLst = _info.GetAgentCard(pRt, ref _msg);
                 _rp.wRecordCount = _rp.mLst.Count;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.mLst = null;
             }
@@ -288,8 +275,7 @@ namespace RollsMary.Wcf.Services {
             try {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rp.wResult = _info.GetAgentCard_ByRowId(pRt, ref _msg);
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wResult = null;
             }
@@ -305,8 +291,7 @@ namespace RollsMary.Wcf.Services {
             try {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rtn = _info.SetAgentCard(pRt, ref _ErrCode, ref _msg);
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rtn = (_ex.Message ?? "") + (_msg ?? "");
             }
 
@@ -321,8 +306,7 @@ namespace RollsMary.Wcf.Services {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rp.mLst = _info.GetAgentCardCreditTran(pRt, ref _msg);
                 _rp.wRecordCount = _rp.mLst.Count;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.mLst = null;
             }
@@ -337,8 +321,7 @@ namespace RollsMary.Wcf.Services {
             try {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rp.wResult = _info.GetAgentCardCreditTran_ByCardCodeIn(pRt, ref _msg);
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wResult = null;
             }
@@ -354,8 +337,7 @@ namespace RollsMary.Wcf.Services {
             try {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rtn = _info.SetAgentCardCreditTran(pRt, ref _ErrCode, ref _msg);
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rtn = (_ex.Message ?? "") + (_msg ?? "");
             }
 
@@ -370,8 +352,7 @@ namespace RollsMary.Wcf.Services {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rp.mLst = _info.GetAgentCardCashTran(pRt, ref _msg);
                 _rp.wRecordCount = _rp.mLst.Count;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.mLst = null;
             }
@@ -386,8 +367,7 @@ namespace RollsMary.Wcf.Services {
             try {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rp.wResult = _info.GetAgentCardCashTran_ByRowId(pRt, ref _msg);
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wResult = null;
             }
@@ -403,8 +383,7 @@ namespace RollsMary.Wcf.Services {
             try {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rtn = _info.SetAgentCardCashTran(pRt, ref _ErrCode, ref _msg);
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rtn = (_ex.Message ?? "") + (_msg ?? "");
             }
 
@@ -462,20 +441,20 @@ namespace RollsMary.Wcf.Services {
         #endregion AgentCardApplication
 
         public GetOutstandingBFExpListByAgent_ExpenseRp GetOutstandingBFExpListByAgent_Expense(GetOutstandingBFExpListByAgent_ExpenseRt pRt) {
-			GetOutstandingBFExpListByAgent_ExpenseRp _rp = new GetOutstandingBFExpListByAgent_ExpenseRp();
-			string _msg = string.Empty;
-			try {
-				ExpenseInfo _info = new ExpenseInfo();
-				_rp.wLst = _info.GetOutstandingBFExpListByAgent_Expense(pRt, ref _msg);
-				_rp.wRecordCount = _rp.wLst.Count;
-				_rp.msg = _msg;
-			} catch (Exception _ex) {
-				_rp.wLst = null;
-				_rp.msg = (_msg ?? "") + (_ex.Message ?? "");
-			}
-			return _rp;
-		}
+            GetOutstandingBFExpListByAgent_ExpenseRp _rp = new GetOutstandingBFExpListByAgent_ExpenseRp();
+            string _msg = string.Empty;
+            try {
+                ExpenseInfo _info = new ExpenseInfo();
+                _rp.wLst = _info.GetOutstandingBFExpListByAgent_Expense(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.wLst = null;
+                _rp.msg = (_msg ?? "") + (_ex.Message ?? "");
+            }
+            return _rp;
+        }
 
-		
-	}
+
+    }
 }

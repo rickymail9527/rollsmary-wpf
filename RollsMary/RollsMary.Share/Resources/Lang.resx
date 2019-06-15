@@ -31562,4 +31562,7 @@
   <data name="global_SCSMS" xml:space="preserve">
     <value>SMS(SC)</value>
   </data>
+  <data name="txtStoreName" xml:space="preserve">
+    <value>商店名稱</value>
+  </data>
 </root>

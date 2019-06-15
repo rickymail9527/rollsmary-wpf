@@ -374,7 +374,8 @@ namespace RollsMary.SMS.ViewModel {
                 _smsRt.pResend = model.pResend;
                 _smsRt.pFlowCd = model.pFlowCd;
                 _smsRt.pRollingCentreCashAmt = model.pRollingCentreCashAmt;
-
+                _smsRt.pSMSExpenseModel = model.pSMSExpenseModel;
+                _smsRt.bLang = model.pLangCd;
                 if (model.pRowIDList != null)
                     _smsRt.pRowIDList = model.pRowIDList.ToArray();
             }

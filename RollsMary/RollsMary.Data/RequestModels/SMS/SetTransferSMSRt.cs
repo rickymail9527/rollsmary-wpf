@@ -209,5 +209,8 @@ namespace RollsMary.Data.RequestModels.SMS {
 
         [DataMember]
         public decimal pRollingCentreCashAmt { get; set; }
+
+        [DataMember]
+        public SMSExpenseModel pSMSExpenseModel { get; set; }
     }
 }

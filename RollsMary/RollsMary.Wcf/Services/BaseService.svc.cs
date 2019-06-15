@@ -275,6 +275,27 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetSMSHistoryBySMSTypeRp GetSMSHistoryBySMSType(GetSMSHistoryBySMSTypeRt pRt) {
+            GetSMSHistoryBySMSTypeRp _rp = new GetSMSHistoryBySMSTypeRp();
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetSMSHistoryBySMSType(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+
+
+
+            return _rp;
+        }
+
         #region use fileServer
 
         /*        public SetDocumentRp SetDocument(SetDocumentRt pRt) {
@@ -602,6 +623,22 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetExpTranCard_ByRowIDRp GetExpTranCard_ByRowId(GetByRowIdRt_Base pRt) {
+            GetExpTranCard_ByRowIDRp _rp = new GetExpTranCard_ByRowIDRp();
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetExpTranCard_ByRowId(pRt, ref _msg);
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
 
         //public string SetProcessSMS(RollsMary.Data.RequestModels.SMS.SetProcessSMSRt pRt) {
         //    string _rtnList = string.Empty;
@@ -1826,6 +1863,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+
         public GetAgentProfileRp GetAgentProfile(GetAgentCRMBarByKeyRt pRt) {
             GetAgentProfileRp _rp = new GetAgentProfileRp();
 
@@ -2444,6 +2482,44 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+
+
+        public GetSMSLang_ByAgentCodeInRp GetSMSLang_ByAgentCodeIn(GetSMSLang_ByAgentCodeInRt pRt) {
+            GetSMSLang_ByAgentCodeInRp _rp = new GetSMSLang_ByAgentCodeInRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetSMSLang_ByAgentCodeIn(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetAgentAuthTelByAgentCodeInRp GetAgentAuthTelByAgentCodeIn(GetAgentAuthTelByAgentCodeInRt pRt) {
+            GetAgentAuthTelByAgentCodeInRp _rp = new GetAgentAuthTelByAgentCodeInRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetAgentAuthTelByAgentCodeIn(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
         public SetNameCardRp SetNameCard(SetNameCardRt pRt) {
             SetNameCardRp _rp = new SetNameCardRp();
             string _msg = string.Empty;
@@ -2596,6 +2672,21 @@ namespace RollsMary.Wcf.Services {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
             }
 
+            return _rp;
+        }
+
+        public GetSMSTemplateByTemplatePrefixRp GetSMSTemplateByTemplatePrefix(GetSMSTemplateByTemplatePrefixRt pRt) {
+            GetSMSTemplateByTemplatePrefixRp _rp = new GetSMSTemplateByTemplatePrefixRp();
+            string _msg = String.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetSMSTemplateByTemplatePrefix(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
             return _rp;
         }
 
@@ -2770,6 +2861,23 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetAgentCardRp GetAgentCard(GetAgentCardRt pRt) {
+            GetAgentCardRp _rp = new GetAgentCardRp();
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetAgentCard(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         public GetDocumentLstByRefRIDRp GetDocumentLstByRefRID(GetDocumentLstByRefRIDRt pRt) {
             GetDocumentLstByRefRIDRp _rp = new GetDocumentLstByRefRIDRp();
             string _msg = String.Empty;
@@ -2802,6 +2910,8 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+
 
         public GetMDBossPhoto_ByAgentCodeInRp GetMDBossPhoto_ByAgentCodeIn(GetMDBossPhoto_ByAgentCodeInRt pRt) {
             GetMDBossPhoto_ByAgentCodeInRp _rp = new GetMDBossPhoto_ByAgentCodeInRp();
