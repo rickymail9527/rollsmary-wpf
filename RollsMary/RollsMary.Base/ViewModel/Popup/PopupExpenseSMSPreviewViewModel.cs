@@ -273,8 +273,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         public override void Preload() {
             AgentCardResult = (DataList<GetAgentCardResult>)base.ParamIn.bData;
             AgentCardResult.Add(new GetAgentCardResult() {
-                wHolderCName = "手動增加欄",
-                wFullTel = "+853-66666666"
+                wHolderCName = "手動增加欄"
 
             });
             // GetAgentCardResult item = AgentCardResult.Where(a => a.wCardCodeIn == base.ParamIn.bRefNo).FirstOrDefault();
