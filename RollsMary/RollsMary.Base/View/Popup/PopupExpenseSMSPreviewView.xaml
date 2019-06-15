@@ -83,7 +83,7 @@
                                 Foreground="Red"
                                 Text="{x:Static lang:Lang.global_msgInfoTelFormat}" />
                         </StackPanel>
-                        <StackPanel Visibility="{Binding IsAgentAuthTelVisible}">
+                        <!--              <StackPanel Visibility="{Binding IsAgentAuthTelVisible}">
                             <b:ListViewEx
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Bottom"
@@ -114,7 +114,7 @@
                                 HorizontalAlignment="Right"
                                 Foreground="Red"
                                 Text="{x:Static lang:Lang.global_msgInfoTelFormat}" />
-                        </StackPanel>
+                        </StackPanel>-->
 
                         <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
                             <TextBlock

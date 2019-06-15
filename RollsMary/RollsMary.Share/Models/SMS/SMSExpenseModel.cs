@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace RollsMary.Share.Models.SMS {
+﻿namespace RollsMary.Share.Models.SMS {
 
     public class SMSExpenseModel {
         public string wAccountType { get; set; }
@@ -9,11 +7,11 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wLastNumber { get; set; }
 
-        public DateTime wSaveDateTime { get; set; }
+        public string wSaveDateTime { get; set; }
 
         public string wCurrCode { get; set; }
 
-        public decimal wAmtValue { get; set; }
+        public string wAmtValue { get; set; }
 
         public string wShopName { get; set; }
 

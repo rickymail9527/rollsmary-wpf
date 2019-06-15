@@ -272,7 +272,11 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         public override void Preload() {
             AgentCardResult = (DataList<GetAgentCardResult>)base.ParamIn.bData;
+            AgentCardResult.Add(new GetAgentCardResult() {
+                wHolderCName = "手動增加欄",
+                wFullTel = "+853-66666666"
 
+            });
             // GetAgentCardResult item = AgentCardResult.Where(a => a.wCardCodeIn == base.ParamIn.bRefNo).FirstOrDefault();
 
 
@@ -424,9 +428,9 @@ namespace RollsMary.Base.ViewModel.Popup {
                 wAccountType = item.wAccountType.Substring(0, 1),
                 wAgentCardType = Convert.ToInt32(item.wType),
                 wLastNumber = item.wCardNo.Substring(item.wCardNo.Length - 4),
-                wSaveDateTime = Result.wCurDateTime ?? DateTime.Now,
+                wSaveDateTime = (Result.wCurDateTime ?? DateTime.Now).ToString(ConstantString.STR_DATEMINUTE),
                 wCurrCode = Result.wCurCode,
-                wAmtValue = Result.wAmount ?? 0,
+                wAmtValue = string.Format(ConstantString.STR_AMT_FORMAT_SMS, Result.wAmount),
                 wShopName = Result.wShopName
             };
 
@@ -567,21 +571,6 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
 
 
-            /*
-            if (!string.IsNullOrEmpty(_sendNumber)) {
-                string[] extraNumberLst = _sendNumber.Split(',');
-                foreach (string number in extraNumberLst) {
-                    if (_agentTelList != null && _agentTelList.Where(p => p.wTelNo == number).Count() == 0)
-                        _agentTelList.Add(new RollsMary.Share.Models.SMS.eSMSTelDtl() { wTelNo = number, wAgentCodeIn = _sendNumber });
-                }
-
-                if (!string.IsNullOrEmpty(_sendGrp))
-                    _sendGrp += ";";
-                _sendGrp += _sendNumber;
-            }*/
-
-            //_sendGrp += (!string.IsNullOrEmpty(wExtraNumber) && !string.IsNullOrEmpty(wExtraTelNo)) ? ";" + wExtraTelNo : wExtraTelNo;
-
             _sendGrp += ";";
             RollsMary.Share.Models.SMS.eSMSExten _data = new RollsMary.Share.Models.SMS.eSMSExten() {
                 wCompNo = LoginInfo.wCompNo,
@@ -636,25 +625,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             string _u = string.Empty;
             _u = await SendSMS(_rt);
 
-            if (ParamIn.bPageActionType?.ToString() != SMSTemplateType.SMS_CRM_PURCHASE_REMINDER) {
-                //酒店房間和房間相關的其他消費要發送到sunpeople 其他訂務不要發送到sunpeople
-                if (ParamIn?.bRefNo != null && (ParamIn.bRefNo.Contains("SMS_CRM_RESTAURANT") || ParamIn.bRefNo.Contains("SMS_CRM_FERRY") || ParamIn.bRefNo.Contains("SMS_CRM_HELI")
-                || ParamIn.bRefNo.Contains("SMS_CRM_SHOW") || ParamIn.bRefNo.Contains("SMS_CRM_AIRTICK") || ParamIn.bRefNo.Contains("SMS_CRM_PRIVATEPLANE")
-                || ParamIn.bRefNo.Contains("SMS_CRM_LEADING") || ParamIn.bRefNo.Contains("SMS_CRM_VISA") || ParamIn.bRefNo.Contains("SMS_CRM_PICKUP") || ParamIn.bRefNo.Contains("SMS_CRM_TRAVELPACKAGE")
-                || ParamIn.bRefNo.Contains("SMS_CRM_TOURGUID") || ParamIn.bRefNo.Contains("SMS_CRM_CHECKIN"))) {
 
-                    _isSendToSunProple = false;
-
-                } else if (ParamIn.bRefNo.Contains("SMS_CRM_ADDITIONALEXPENSES")) {
-                    //其他消費要判斷是否是房間的其他消費，如果是就要添加發送到 sunpeople 否則不用
-                    if (ParamIn?.bMsg != null && Convert.ToInt64(ParamIn.bMsg) > 0)
-                        _isSendToSunProple = true;
-                    else
-                        _isSendToSunProple = false;
-                } else {
-                    _isSendToSunProple = true;
-                }
-            }
 
             if (_u == "OK") {
                 ShowMessage(DialogType.Information, Lang.txtSendSMSSuccess);
