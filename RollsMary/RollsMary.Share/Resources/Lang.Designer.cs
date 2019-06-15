@@ -71988,6 +71988,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 消費SMS預覽.
+        /// </summary>
+        public static string typePOPUPEXPENSESMSPREVIEW_Core {
+            get {
+                return ResourceManager.GetString("typePOPUPEXPENSESMSPREVIEW_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 出M批核日誌.
         /// </summary>
         public static string typePOPUPIOUREJECT_Core {

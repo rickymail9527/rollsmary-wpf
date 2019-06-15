@@ -31577,4 +31577,7 @@
   <data name="SMS_EXPENSE" xml:space="preserve">
     <value>客人購物提示</value>
   </data>
+  <data name="typePOPUPEXPENSESMSPREVIEW_Core" xml:space="preserve">
+    <value>消費SMS預覽</value>
+  </data>
 </root>
