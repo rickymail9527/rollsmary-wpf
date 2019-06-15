@@ -36,7 +36,8 @@
         public const string AGENTSYSIDENTIFYDTL = "AGENTSYSIDENTIFYDTL";
         public const string AGENTPROFILE = "AGENTPROFILE";
         public const string POPUPAGENTACCOUNTTYPEDTL = "POPUPAGENTACCOUNTTYPEDTL";
-
+        public const string AGENTSMSMESSAGE = "AGENTSMSMESSAGE";
+        public const string AGENTSMSMESSAGESET = "AGENTSMSMESSAGESET";
 
         public const string UCMDAGENTLIST = "UCMDAGENTLIST";
         public const string UCMDNEWASSIGNLIST = "UCMDNEWASSIGNLIST";

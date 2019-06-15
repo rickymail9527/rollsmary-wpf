@@ -1,0 +1,71 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Agent.View.AgentSMSMessageView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:g="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:localUC="clr-namespace:RollsMary.Agent.View.UserControls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d ignore">
+    <DockPanel>
+        <DockPanel.Resources>
+            <converter:StatusConverter x:Key="StatusConverter" />
+            <converter:HideMismatchedStrConverter x:Key="HideMismatchedStrConverter" />
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+            <Style
+                x:Key="ListBoxItemLocationStyle"
+                BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                TargetType="ListBoxItem">
+                <Setter Property="IsSelected" Value="{Binding Mode=TwoWay, Path=wIsSelected}" />
+            </Style>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+
+        <AdornerDecorator>
+            <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel>
+                        <StackPanel>
+                            <TextBlock
+                                DockPanel.Dock="Top"
+                                Style="{StaticResource TextStyle_ModuleHeader}"
+                                Text="{x:Static lang:Lang.txtSMSTypeSet}" />
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_btnSMS}" />
+                                    <Button
+                                        MinWidth="24"
+                                        Margin="5,0"
+                                        HorizontalAlignment="Right"
+                                        Command="{Binding AddSMSTel}"
+                                        ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                        <Image
+                                            Width="20"
+                                            Height="20"
+                                            Margin="0"
+                                            Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
+                                    </Button>
+                                </StackPanel>
+                                <uc:UcTelView DataContext="{Binding UcTelVM2}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+                <!--  相似戶口end  -->
+            </StackPanel>
+        </AdornerDecorator>
+
+    </DockPanel>
+</local:BaseCore>

@@ -19510,6 +19510,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 訊息設定.
+        /// </summary>
+        public static string txtAGENTSMSMESSAGE_Core {
+            get {
+                return ResourceManager.GetString("txtAGENTSMSMESSAGE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 特別會員類型設定.
         /// </summary>
         public static string txtAgentSpecialAccountTypeLabel {
@@ -64604,6 +64613,24 @@ namespace RollsMary.Share.Resources {
         public static string typeAGENTSMSLST_Core {
             get {
                 return ResourceManager.GetString("typeAGENTSMSLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 新增訊息設定.
+        /// </summary>
+        public static string typeAGENTSMSMESSAGE_Core {
+            get {
+                return ResourceManager.GetString("typeAGENTSMSMESSAGE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 更新訊息設定.
+        /// </summary>
+        public static string typeAGENTSMSMESSAGESET_Core {
+            get {
+                return ResourceManager.GetString("typeAGENTSMSMESSAGESET_Core", resourceCulture);
             }
         }
         
