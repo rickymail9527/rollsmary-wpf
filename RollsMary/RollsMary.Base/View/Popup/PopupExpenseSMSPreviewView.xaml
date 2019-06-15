@@ -124,7 +124,8 @@
                             <ComboBox
                                 Margin="2,0"
                                 DisplayMemberPath="Title"
-                                ItemsSource="{Binding TemplateTypeLst}"
+                                IsEnabled="False"
+                                ItemsSource="{x:Static opt:SMSTypeLst.Options}"
                                 SelectedValue="{Binding SelectedTemplateType, Mode=TwoWay}"
                                 SelectedValuePath="Key" />
                         </StackPanel>

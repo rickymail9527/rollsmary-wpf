@@ -296,7 +296,8 @@ namespace RollsMary.Base.ViewModel.Popup {
             string _templateType = "";
             if (ParamIn.bPageActionType != null || !string.IsNullOrEmpty(ParamIn.bGuid)) {
                 __SmsTemplateType = (ParamIn.bPageActionType).ToString();
-                __SmsTemplateMainTypeKey = ParamIn.bRefNo;
+                __SmsTemplateMainTypeKey = (ParamIn.bPageActionType).ToString();
+                //     __SmsTemplateMainTypeKey = ParamIn.bRefNo;
                 __SmsRefKey = ParamIn.bRowID;
                 __ReferRid = __SmsRefKey;
                 __Guid = ParamIn.bGuid ?? "";
@@ -768,6 +769,10 @@ namespace RollsMary.Base.ViewModel.Popup {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
         }
+
+
+
+
 
         private void LoadLangConvert() {
             try {

@@ -16063,6 +16063,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 客人購物提示.
+        /// </summary>
+        public static string SMS_EXPENSE {
+            get {
+                return ResourceManager.GetString("SMS_EXPENSE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 首次入場/回流客人跟進.
         /// </summary>
         public static string SMS_FIRST_ROLL_FOLLOW {

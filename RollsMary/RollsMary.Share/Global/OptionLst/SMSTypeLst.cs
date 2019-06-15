@@ -96,6 +96,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_VIP_BIRTHDAY.ToString(), Title = Lang.SMS_VIP_BIRTHDAY });
 
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_BIRTHDAY_REMINDER_FOLLOW.ToString(), Title = Lang.SMS_BIRTHDAY_REMINDER_FOLLOW });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_EXPENSE.ToString(), Title = Lang.SMS_EXPENSE });
 
             //SUNERP SMS
             _lst.Add(new Option() { Key = SMSTemplateType.MD_TRIP.ToString(), Title = "SUNERP" + Lang.txtMD_TripSMS });
