@@ -37,7 +37,7 @@ namespace RollsMary.Core {
                     __reconnecting = true;
                     while (true) {
                         try {
-                            StartListener(LoginInfo.wCompNo.ToString());
+                            StartListener(LoginInfo.wCompNo.ToString(), LoginInfo.wCageCodeIn.ToString());
                             break;
                         } catch (Exception) {
                         } finally {
@@ -102,7 +102,7 @@ namespace RollsMary.Core {
         private IHubProxy _crmHubProxy;
         private IHubProxy _sunerpHubProxy;
 
-        private void StartListener(string pCompNo) {
+        private void StartListener(string pCompNo, string pCageCodeIn) {
             if (__connection != null && __connection.State == ConnectionState.Connected)
                 return;
 
@@ -132,7 +132,7 @@ namespace RollsMary.Core {
                     ClearConnection();
                 }
 
-                __connection = new HubConnection(SysInfo.mSysTable.Where(w => w.wItemCode == "SIGNAL_R_URL").Select(s => s.wValue).FirstOrDefault() ?? "", "group=" + pCompNo + _channelStr);
+                __connection = new HubConnection(SysInfo.mSysTable.Where(w => w.wItemCode == "SIGNAL_R_URL").Select(s => s.wValue).FirstOrDefault() ?? "", "group=" + pCompNo + "," + "cage=" + pCageCodeIn + _channelStr);
                 //__connection = new HubConnection("http://192.168.0.50:9900", "group =" + pCompNo + _channelStr);                
 
                 __proxy = __connection.CreateHubProxy("RollsMaryHub");

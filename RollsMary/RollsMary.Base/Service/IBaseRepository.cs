@@ -21,6 +21,9 @@ namespace RollsMary.Base.Service {
         Task<GetDocumentByRowIDRp> GetDocumentByRowIDAsync(GetDocumentByRowIDRt pGetDocumentRt);
         GetUserRp GetUser_Base(GetUserRt pRt);
 
+        GetExpTranCard_ByRowIDRp GetExpTranCard_ByRowId(long RowID);
+
+        GetSMSLang_ByAgentCodeInRp GetSMSLang_ByAgentCodeIn(GetSMSLang_ByAgentCodeInRt pRt);
         Task<GetDocumentByCategoryTypeRp> GetDocumentByCategoryTypeAsync(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt);
 
         GetDocumentByRowIDRp GetDocumentByRowID(GetDocumentByRowIDRt pGetDocumentRt);
@@ -309,7 +312,9 @@ namespace RollsMary.Base.Service {
 
         Task<SetIOUDialRp> SetIOUDialAsync(SetIOUDialRt pRt);
 
-
+        GetSMSHistoryBySMSTypeRp GetSMSHistoryBySMSType(GetSMSHistoryBySMSTypeRt pRt);
+        GetAgentAuthTelByAgentCodeInRp GetAgentAuthTelByAgentCodeIn(GetAgentAuthTelByAgentCodeInRt pRt);
+        GetSMSTemplateByTemplatePrefixRp GetSMSTemplateByTemplatePrefix(GetSMSTemplateByTemplatePrefixRt pRt);
         Task<GetMD_AgentDataAnalysis_V2_Manage_MeetingRp> GetMD_AgentDataAnalysis_V2_Manage_MeetingAsync(GetMD_AgentDataAnalysis_V2Rt rt);
         Task<GetMD_AgentDataAnalysis_V2_Manage_DinnerRp> GetMD_AgentDataAnalysis_V2_Manage_DinnerAsync(GetMD_AgentDataAnalysis_V2Rt rt);
         Task<GetAgentPointExp_V2Rp> GetAgentPointExp_V2Async(GetAgentPointExp_V2Rt rt);

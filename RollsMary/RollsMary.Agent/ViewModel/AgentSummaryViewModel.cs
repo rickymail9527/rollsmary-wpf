@@ -295,6 +295,7 @@ namespace RollsMary.Agent.ViewModel {
             AddNewVIPPersonCommand = new RelayCommand(OnAddNewVIPPerson);
             AddRollingCentreCommand = new RelayCommand(OnAddRollingCentreCommand);
             EditMDAgentCommand = new RelayCommand(OnEditMDAgent);
+            EditAgentSMSTypeCommand = new RelayCommand(EditAgentSMSType);
             ShowIOURejectLogCommand = new RelayCommand(OnShowIOURejectLogCommand);
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
@@ -364,6 +365,7 @@ namespace RollsMary.Agent.ViewModel {
 
         public RelayCommand EditMDAgentCommand { get; private set; }
 
+        public RelayCommand EditAgentSMSTypeCommand { get; private set; }
 
         private ICommand __RemarkHisListCommand;
 
@@ -2518,7 +2520,7 @@ namespace RollsMary.Agent.ViewModel {
 
                         if (AgentSummaryData.wType == "AGENT") {
                             VisVIPPersonButton = Visibility.Visible;
-                            VisCreateLIMO = VisNewExp = VisNewMarker = VisEditAgent = VisEditCredit = VisNewUnderAgent = VisNewAuthorize = VisWithdrawChipBook = VisLatestSalary = VisRollingCentre = Visibility.Visible;
+                            VisCreateLIMO = VisNewExp = VisNewMarker = VisEditAgent = VisEditCredit = VisNewUnderAgent = VisNewAuthorize = VisWithdrawChipBook = VisLatestSalary = VisRollingCentre = VisEditAgentSMSType = Visibility.Visible;
                             VisAuthentication = Visibility.Visible;
                             //wDisplay = "N";
 
@@ -3334,7 +3336,7 @@ namespace RollsMary.Agent.ViewModel {
                         // U IOU =========================================================
                         var _Uiouline = from a1 in _CreditDtl.wLst
                                         join a2 in _CreditAgentLv_data on a1.wAgentCodeIn equals a2.wAgentCodeIn
-                                        where a1.wIsNormalM == "Y" && a1.wIsFreeze == "N" && a1.wIOUType == "IOU" && new string[] { "IO","CIO" }.Contains(a1.wTranType)
+                                        where a1.wIsNormalM == "Y" && a1.wIsFreeze == "N" && a1.wIOUType == "IOU" && new string[] { "IO", "CIO" }.Contains(a1.wTranType)
                                         select new { a1.wAgentCodeIn, a1.wExpriedDay, a1.wOutstanding };
 
                         var _Uiou = _Uiouline.Where(q => q.wAgentCodeIn == _wAgentCodeIn).Select(s => new { s.wExpriedDay, s.wOutstanding });
@@ -4710,6 +4712,10 @@ namespace RollsMary.Agent.ViewModel {
                     CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn });
                     break;
 
+                case ViewModelCode.AGENTSMSMESSAGE:
+                    CreatePage("RollsMary.Agent.dll", "RollsMary.Agent.View.AgentSMSMessageView", ViewModelCode.AGENTSMSMESSAGE, new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn, bRowID = AgentSummaryData.RowID });
+                    break;
+
                 case ViewModelCode.POPUPAGENTACCOUNTTYPEDTL:
                     CreatePopup(typeof(View.Popup.PopupAgentAccountTypeDtlView), "", new ModelBase() {
                         bRowID = AgentSummaryData.RowID,
@@ -4793,6 +4799,11 @@ namespace RollsMary.Agent.ViewModel {
 
         private void OnEditMDAgent() {
             Check_ActionCodeProcess("INSERT", new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0 }, "MDAGENTINFODTL");
+
+        }
+
+        private void EditAgentSMSType() {
+            Check_ActionCodeProcess("UPDATE", new ModelBase() { bActionType = ActionType.UPDATE, bRowID = 0 }, "AGENTSMSMESSAGE");
 
         }
         private async void OnReladData(MessengerAction pMessage) {
@@ -5028,6 +5039,10 @@ namespace RollsMary.Agent.ViewModel {
 
         private Visibility _VisRollingCentre = Visibility.Collapsed;
         public Visibility VisRollingCentre { get { return _VisRollingCentre; } set { Set(() => VisRollingCentre, ref _VisRollingCentre, value); } }
+
+        private Visibility _VisEditAgentSMSType = Visibility.Collapsed;
+        public Visibility VisEditAgentSMSType { get { return _VisEditAgentSMSType; } set { Set(() => VisEditAgentSMSType, ref _VisEditAgentSMSType, value); } }
+
 
         #endregion Button Visibilty
 
@@ -8708,7 +8723,7 @@ namespace RollsMary.Agent.ViewModel {
                         pDataSet = data.Cast<object>().ToList(),
                         pTitle = GetCurrencySummary(data)
                     });
-                           
+
                     break;
 
                 case "Dev_PopCS_CI_POKER_IOUNotExpired_p":
@@ -8809,7 +8824,7 @@ namespace RollsMary.Agent.ViewModel {
                         pDataSet = data.Cast<object>().ToList(),
                         pTitle = GetCurrencySummary(data)
                     });
-        
+
                     break;
 
                 case "Dev_PopCS_CI_POKER_IOUExpired_p":
@@ -8909,7 +8924,7 @@ namespace RollsMary.Agent.ViewModel {
                         pDataSet = data.Cast<object>().ToList(),
                         pTitle = GetCurrencySummary(data)
                     });
-            
+
                     break;
 
                 case "Dev_PopCS_CI_POKER_IOU_p":

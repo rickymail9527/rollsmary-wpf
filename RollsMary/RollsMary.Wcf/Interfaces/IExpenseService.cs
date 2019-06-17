@@ -22,7 +22,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetExpTranCard")]
-        string SetExpTranCard(SetExpTranCardRt pRt);
+        SetExpTranCardRp SetExpTranCard(SetExpTranCardRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -124,10 +124,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/ExcelExport")]
         ResponseModels.Report.GetExcelExportRp ExcelExport(RollsMary.Data.RequestModels.GetExcelExportRt rt);
 
-		[OperationInspectorBehavior]
-		[OperationContract]
-		[WebInvoke(Method = "POST", UriTemplate = "/GetOutstandingBFExpListByAgent_Expense")]
-		GetOutstandingBFExpListByAgent_ExpenseRp GetOutstandingBFExpListByAgent_Expense(GetOutstandingBFExpListByAgent_ExpenseRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetOutstandingBFExpListByAgent_Expense")]
+        GetOutstandingBFExpListByAgent_ExpenseRp GetOutstandingBFExpListByAgent_Expense(GetOutstandingBFExpListByAgent_ExpenseRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

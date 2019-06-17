@@ -1,4 +1,6 @@
 ﻿
+using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.View.Popup;
 using RollsMary.Expense.ExpenseService;
 using RollsMary.Expense.Model;
 using RollsMary.Expense.Service;
@@ -13,6 +15,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Threading;
 using System.Windows;
+using System.Windows.Input;
 
 namespace RollsMary.Expense.ViewModel {
     /// <summary>
@@ -123,6 +126,26 @@ namespace RollsMary.Expense.ViewModel {
             }
         }
 
+
+        private ICommand __SelectedCardChgCommand;
+        public ICommand SelectedCardChgCommand {
+            get {
+                if (__SelectedCardChgCommand == null) {
+                    __SelectedCardChgCommand = new RelayCommand(() => SelectedCardChg());
+                }
+                return __SelectedCardChgCommand;
+            }
+        }
+
+
+        private void SelectedCardChg() {
+
+            //SelectedCardCodeIn
+
+
+
+        }
+
         private GetExpTranCard_ByRowIDResult _ExpTranCardResult;
         public GetExpTranCard_ByRowIDResult ExpTranCardResult { get { return _ExpTranCardResult; } set { Set(() => ExpTranCardResult, ref _ExpTranCardResult, value); } }
 
@@ -140,6 +163,12 @@ namespace RollsMary.Expense.ViewModel {
 
         private List<string> _Months;
         public List<string> Months { get { return _Months; } set { Set(() => Months, ref _Months, value); } }
+
+
+        private string _SelectedCardCodeIn;
+
+        public string SelectedCardCodeIn { get { return _SelectedCardCodeIn; } set { Set(() => SelectedCardCodeIn, ref _SelectedCardCodeIn, value); } }
+
 
         //private string _AgentCodeIn;
         //public string AgentCodeIn {
@@ -198,11 +227,19 @@ namespace RollsMary.Expense.ViewModel {
         public override bool Before_SaveCommand() {
             if (!Validation())
                 return false;
+
+
             //Do Checking in Before Command, it will run before all action code checking
             //if (UcDateVM.wYearMth == null || UcAgentCodeVM.AgentData == null || ExpTranCardResult.wCurCode == null) {
             //    ShowMessage(DialogType.Caution, Lang.global_msgInfoInputMissing + ": " + Lang.wDate + "," + Lang.wAgentCode + "," + Lang.wCurrCode);
             //    return false;
             //}
+
+
+
+
+
+
 
             return base.Before_SaveCommand();
         }
@@ -270,12 +307,13 @@ namespace RollsMary.Expense.ViewModel {
         private async void LoadAgentCard(string agentCodeIn) {
             GetAgentCardRp _u = await _repository.GetAgentCard(agentCodeIn);
             AgentCardResult = new ObservableCollection<GetAgentCardResult>(_u.mLst);
-            if (AgentCardResult != null && AgentCardResult.Count > 0) {
-                ExpTranCardResult.wCardCodeIn = AgentCardResult.Select(s => s.wCardCodeIn).FirstOrDefault();
-            }
+            //  if (AgentCardResult != null && AgentCardResult.Count > 0) {
+            ExpTranCardResult.wCardCodeIn = AgentCardResult.Select(s => s.wCardCodeIn).FirstOrDefault();
+            //    }
         }
 
         private async void LoadData() {
+
             UcDateVM.wIsEnabled = false;
             GetExpTranCard_ByRowIDRp _u = await _repository.GetExpTranCard_ByRowId((ParamIn == null) ? -1 : ((EditExpTranCardMessage)ParamIn).RowId);
             ExpTranCardResult = _u.wLst;
@@ -302,25 +340,77 @@ namespace RollsMary.Expense.ViewModel {
         //    }
         //    Months = lstMonths;
         //}
+        private void Call_ExpenseSMSPreview(SetProcessExpTranResult[] wlst) {
+
+            DataList<RollsMary.Base.BaseService.GetAgentCardResult> baseAgentCardResult = new DataList<RollsMary.Base.BaseService.GetAgentCardResult>();
+            string codein = ExpTranCardResult.wCardCodeIn;
+
+
+            foreach (GetAgentCardResult item in AgentCardResult) {
+                baseAgentCardResult.Add(new Base.BaseService.GetAgentCardResult() {
+
+                    RowID = item.RowID,
+                    wAgentCode = item.wAgentCode,
+                    wAgentCodeIn = item.wAgentCodeIn,
+                    wAgentCode_Display = item.wAgentCode_Display,
+                    wAgentCName = item.wAgentCName,
+                    wCardNo = item.wCardNo,
+                    wCardCodeIn = item.wCardCodeIn,
+                    wCName_Last = item.wCName_Last,
+                    wCName_First = item.wCName_First,
+                    wType = item.wType,
+                    wIdNo = item.wIdNo,
+                    wAccountType = item.wAccountType,
+                    wTelNo = item.wTelNo,
+                    wTelCountryCode = item.wTelCountryCode,
+                    wFullTel = item.wTelNo == null ? "" : ("+" + item.wTelCountryCode + "-" + item.wTelNo),
+                    wHolderCName = item.wCName_Last + item.wCName_First
+
+                });
+            }
+
+
+
+
+
+            ModelBase _param = new ModelBase() {
+                bRowID = wlst[0].RowID ?? 0,
+                bActionType = ActionType.UPDATE,
+                bFunctionCd = ViewModelCode.POPUPEXPENSESMSPREVIEW,
+                bData = baseAgentCardResult,
+                bRefNo = "SMS_EXPENSE",
+                bFlowCd = "POPUPEXPENSESMSPREVIEW",
+                bPageActionType = SMSTemplateType.SMS_EXPENSE,
+
+
+            };
+
+            //  ObservableCollection<GetAgentCardResult>
+            CreatePopup(typeof(PopupExpenseSMSPreviewView), _param.bFunctionCd, _param, true);
+
+        }
 
         private async void SaveData() {
+            SetExpTranCardRp _rtn = new SetExpTranCardRp();
+            _rtn = await _repository.SetExpTranCard(new List<GetExpTranCard_ByRowIDResult>() { ExpTranCardResult }, ((EditExpTranCardMessage)ParamIn).pActionType);
+            if (_rtn.msg == "OK") {
 
-            string _rtn = await _repository.SetExpTranCard(new List<GetExpTranCard_ByRowIDResult>() { ExpTranCardResult }, ((EditExpTranCardMessage)ParamIn).pActionType);
-            if (_rtn == "OK") {
+                Call_ExpenseSMSPreview(_rtn.wLst);
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 Run_CloseCommand();
             } else {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + Lang.ResourceManager.GetString(_rtn, Thread.CurrentThread.CurrentUICulture));
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + Lang.ResourceManager.GetString(_rtn.msg, Thread.CurrentThread.CurrentUICulture));
             }
         }
 
         private async void DeleteData() {
-            string _rtn = await _repository.SetExpTranCard(new List<GetExpTranCard_ByRowIDResult>() { ExpTranCardResult }, 'D');
-            if (_rtn == "OK") {
+            SetExpTranCardRp _rtn = new SetExpTranCardRp();
+            _rtn = await _repository.SetExpTranCard(new List<GetExpTranCard_ByRowIDResult>() { ExpTranCardResult }, 'D');
+            if (_rtn.msg == "OK") {
                 ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);
                 Run_CloseCommand();
             } else {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + Lang.ResourceManager.GetString(_rtn, Thread.CurrentThread.CurrentUICulture));
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + Lang.ResourceManager.GetString(_rtn.msg, Thread.CurrentThread.CurrentUICulture));
             }
         }
 
