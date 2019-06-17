@@ -74,6 +74,11 @@ namespace CRM.Booking.ViewModel {
             base.Run_SearchCommand();
         }
 
+        public override void Run_ResetCommand() {
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('RESET','{this.FunctionCd}','{base.UpdateUserRid}')");
+            base.Run_ResetCommand();
+        }
+
 
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
