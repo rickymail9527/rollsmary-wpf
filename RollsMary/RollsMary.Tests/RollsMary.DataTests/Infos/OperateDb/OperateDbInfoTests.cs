@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Transactions;
 
 namespace RollsMary.Data.Infos.OperateDb.Tests {
     [TestFixture()]
@@ -776,7 +777,9 @@ namespace RollsMary.Data.Infos.OperateDb.Tests {
                     List<eOperateSettleProcessResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.EOperateSettleProcess(JsonConvert.DeserializeObject<EOperateSettleProcessRt>(_t.wInputJson), ref _rtn, ref _rtnMsg);
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _rtnList = __info.EOperateSettleProcess(JsonConvert.DeserializeObject<EOperateSettleProcessRt>(_t.wInputJson), ref _rtn, ref _rtnMsg);
+                            }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(eOperateSettleProcessResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

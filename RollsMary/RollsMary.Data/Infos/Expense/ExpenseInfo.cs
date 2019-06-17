@@ -54,21 +54,22 @@ namespace RollsMary.Data.Infos.Expense {
             }
         }
 
-        public string SetExpTranCard(SetExpTranCardRt pRt, ref int? pErrCode, ref string pMsg) {
+        public List<SetProcessExpTranResult> SetExpTranCard(SetExpTranCardRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetProcessExpTranResult> _lst = new List<SetProcessExpTranResult>();
             try {
                 using (ExpenseDataContext _dc = new ExpenseDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetExpTranCard_ByRowIDResult>(pRt.pExpTranData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    _dc.SetProcessExpTran(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                    _lst = _dc.SetProcessExpTran(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
                 }
 
                 // pMsg = (pMsg == "" ? "OK" : pMsg);
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
                 }
-                return pMsg;
+                return _lst;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
@@ -98,6 +99,8 @@ namespace RollsMary.Data.Infos.Expense {
 
         public List<GetAgentCardResult> GetAgentCard(GetAgentCardRt pRt, ref string pMsg) {
             List<GetAgentCardResult> _rtnList = null;
+
+
             try {
                 using (ExpenseDataContext _dc = new ExpenseDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);

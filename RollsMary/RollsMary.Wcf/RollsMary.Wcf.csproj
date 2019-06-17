@@ -537,8 +537,14 @@
     <Compile Include="ResponseModels\Agent\SendTelbAgentWebPasswordSMSRp.cs" />
     <Compile Include="ResponseModels\Agent\SetAgentAppsAuthAccessRp.cs" />
     <Compile Include="ResponseModels\Agent\SetApiGoogleTranslateRp.cs" />
+    <Compile Include="ResponseModels\Base\GetAgentAuthTelByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Base\GetAgentCardRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentProfileOthers_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentByCategoryDocTypeRp.cs" />
+    <Compile Include="ResponseModels\Base\GetExpTranCard_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Base\GetSMSHistoryBySMSTypeRp.cs" />
+    <Compile Include="ResponseModels\Base\GetSMSLang_ByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Base\GetSMSTemplateByTemplatePrefixRp.cs" />
     <Compile Include="ResponseModels\Base\GetTransferAllTran_PrintRp.cs" />
     <Compile Include="ResponseModels\Base\SetApiGoogleTranslateRp.cs" />
     <Compile Include="ResponseModels\BPlay\CheckCanBPlayMaxRatioRp.cs" />
@@ -560,6 +566,7 @@
     <Compile Include="ResponseModels\CreditControl\GetAgentFollowRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetTeamMemberList_CreditControlRp.cs" />
     <Compile Include="ResponseModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRp.cs" />
+    <Compile Include="ResponseModels\Expense\SetExpTranCardRp.cs" />
     <Compile Include="ResponseModels\IVR\GetApiLookUpRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestByRowIDRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestDtlRp.cs" />

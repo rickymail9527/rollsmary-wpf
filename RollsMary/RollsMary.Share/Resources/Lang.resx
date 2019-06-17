@@ -31544,7 +31544,7 @@
   <data name="txtAgentAccTypeS" xml:space="preserve">
     <value>月結按尊皇卡</value>
  </data>
- <data name="txtDeptReqRoomCalandarView" xml:space="preserve">
+  <data name="txtDeptReqRoomCalandarView" xml:space="preserve">
     <value>日曆圖表</value>
   </data>
   <data name="txtDeptReqRoomHotelView" xml:space="preserve">
@@ -31561,5 +31561,23 @@
   </data>
   <data name="global_SCSMS" xml:space="preserve">
     <value>SMS(SC)</value>
+  </data>
+ <data name="txtStoreName" xml:space="preserve">
+    <value>商店名稱</value>
+  </data>
+<data name="typeAGENTSMSMESSAGE_Core" xml:space="preserve">
+    <value>新增訊息設定</value>
+  </data>
+  <data name="typeAGENTSMSMESSAGESET_Core" xml:space="preserve">
+    <value>更新訊息設定</value>
+  </data>
+  <data name="txtAGENTSMSMESSAGE_Core" xml:space="preserve">
+    <value>訊息設定</value>
+  </data>
+  <data name="SMS_EXPENSE" xml:space="preserve">
+    <value>客人購物提示</value>
+  </data>
+  <data name="typePOPUPEXPENSESMSPREVIEW_Core" xml:space="preserve">
+    <value>消費SMS預覽</value>
   </data>
 </root>

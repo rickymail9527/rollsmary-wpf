@@ -8,6 +8,7 @@ using RollsMary.UnitTest.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using System.Diagnostics;
@@ -49,28 +50,42 @@ namespace RollsMary.WebAPI.Lyncson.Info.Tests {
         }
 
         //[Test()]
-        //public void GetCiscoActionHistoryTest() {
-        //    if (__testCaseList.Any(x => x.wFunctionName == "GetCiscoActionHistory")) {
-        //        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCiscoActionHistory").ToList();
+        //public void UploadReportTest()   //Request pass null value
+        //{
+        //    if (__testCaseList.Any(x => x.wFunctionName == "UploadReport"))
+        //    {
+        //        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "UploadReport").ToList();
         //        DateTime dtStart = DateTime.Now;
         //        int iTestCaseSeqNo = 1;
         //        string TestResult = "";
         //        string errMsg = "";
-        //        foreach (TestCaseModel _t in _tcl) {
+        //        foreach (TestCaseModel _t in _tcl)
+        //        {
         //            string _rtnMsg = "";
         //            Stopwatch _sw = Stopwatch.StartNew();
-        //            List<GetCiscoActionHistoryResult> _rtnList = null;
-        //            try {
+        //            HttpResponseMessage _result = null;
+        //            List<HttpResponseMessage> _rtnList = null;
+        //            try
+        //            {
         //                if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-        //                    _rtnList = __info.GetCiscoActionHistory(JsonConvert.DeserializeObject<GetCiscoActionHistoryModel>(_t.wInputJson)).Content.data_list;
+        //                    _result = __info.UploadReport(JsonConvert.DeserializeObject<LyncsonReportUploadRt>(_t.wInputJson));
+        //                _rtnList = new List<HttpResponseMessage>();
+        //                if (_result == null)
+        //                {
+        //                    _result = new HttpResponseMessage();
+        //                }
+        //                _rtnList.Add(_result);
 
-        //                TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCallerInfoResultModel), __testresultlist);
+        //                TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(HttpResponseMessage), __testresultlist);
         //                //__testresultlist.Add(_testResultDtlModel);
-        //                if (_testResultDtlModel.wTestResult == "Fail") {
+        //                if (_testResultDtlModel.wTestResult == "Fail")
+        //                {
         //                    TestResult = "Fail";
         //                    errMsg = _testResultDtlModel.wTestResultMessage;
         //                }
-        //            } catch (Exception _ex) {
+        //            }
+        //            catch (Exception _ex)
+        //            {
         //                TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
         //                //__testresultlist.Add(_testResultDtlModel);
         //                TestResult = "Fail";
@@ -78,12 +93,17 @@ namespace RollsMary.WebAPI.Lyncson.Info.Tests {
         //            }
         //            iTestCaseSeqNo++;
         //        }
-        //        if (TestResult == "Fail") {
+        //        if (TestResult == "Fail")
+        //        {
         //            Assert.Fail(errMsg);
-        //        } else {
+        //        }
+        //        else
+        //        {
         //            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         //        }
-        //    } else {
+        //    }
+        //    else
+        //    {
         //        Stopwatch _sw = Stopwatch.StartNew();
         //        string msg = "No insert record into qa.mUnitTest table for testing.";
         //        __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));

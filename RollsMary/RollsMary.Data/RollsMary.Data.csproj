@@ -499,6 +499,7 @@
     <Compile Include="Extend\Accounting\GetGlVou_ByRowIDResult.cs" />
     <Compile Include="Extend\Accounting\GetVouDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowDtlResult.cs" />
+    <Compile Include="Extend\Base\GetAgentCardResult.cs" />
     <Compile Include="Extend\Base\GetDocumentByCategoryDocTypeResult.cs" />
     <Compile Include="Extend\Base\GetSettleTranDtlSumDeduct_BaseResult.cs" />
     <Compile Include="Extend\IVR\GetIVRActionVerifyRequestByRowIDResult.cs" />
@@ -1860,10 +1861,15 @@
     <Compile Include="RequestModels\Agent\SetApiGoogleTranslateRt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessAgentAccountTypeRt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessAgentStatusChangeSMSRt.cs" />
+    <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Base\GetAgentCardRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentProfileOthers_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentByCategoryDocTypeRt.cs" />
     <Compile Include="RequestModels\Base\GetIVRAuthPersonRt.cs" />
     <Compile Include="RequestModels\Base\BaseTestModel.cs" />
+    <Compile Include="RequestModels\Base\GetSMSHistoryBySMSTypeRt.cs" />
+    <Compile Include="RequestModels\Base\GetSMSLang_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Base\GetSMSTemplateByTemplatePrefixRt.cs" />
     <Compile Include="RequestModels\Base\SCMv3EasyBetApprovalFundInCompleteRt.cs" />
     <Compile Include="RequestModels\Base\SCMv3TeleBetApprovalFundInCompleteRt.cs" />
     <Compile Include="RequestModels\Base\SetApiGoogleTranslateRt.cs" />
@@ -4898,6 +4904,9 @@
     <None Include="DataContext\Poker.dbml.layout">
       <DependentUpon>Poker.dbml</DependentUpon>
     </None>
+    <None Include="DataContext\Expense.dbml.layout">
+      <DependentUpon>Expense.dbml</DependentUpon>
+    </None>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptAccAppForm.resx">
       <DependentUpon>AtRptAccAppForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -5256,9 +5265,6 @@
     </None>
     <None Include="DataContext\CreditControl.dbml.layout">
       <DependentUpon>CreditControl.dbml</DependentUpon>
-    </None>
-    <None Include="DataContext\Expense.dbml.layout">
-      <DependentUpon>Expense.dbml</DependentUpon>
     </None>
     <None Include="DataContext\Store.dbml.layout">
       <DependentUpon>Store.dbml</DependentUpon>

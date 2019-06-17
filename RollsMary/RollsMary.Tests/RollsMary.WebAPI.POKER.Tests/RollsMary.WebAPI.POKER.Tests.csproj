@@ -51,9 +51,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
-    <None Include="DBConfigForAll.config">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
+    <None Include="DBConfigForAll.config" />
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
