@@ -31500,10 +31500,10 @@
     <value>卡錢+出M的金額與出碼金額不一致</value>
   </data>
   <data name="typeREQBOOKING_Core" xml:space="preserve">
-    <value>订务需求管理</value>
+    <value>訂務需求管理</value>
   </data>
   <data name="typeREQBOOKINGMANAGEMENT_Core" xml:space="preserve">
-    <value>订务需求管理</value>
+    <value>訂務需求管理</value>
   </data>
   <data name="typeDEPTREQUESTROOMROLLINGRPT_Core" xml:space="preserve">
     <value>部門酒店訂房轉碼報表</value>
@@ -31543,7 +31543,7 @@
   </data>
   <data name="txtAgentAccTypeS" xml:space="preserve">
     <value>月結按尊皇卡</value>
- </data>
+  </data>
   <data name="txtDeptReqRoomCalandarView" xml:space="preserve">
     <value>日曆圖表</value>
   </data>
@@ -31556,7 +31556,7 @@
   <data name="txtUnCompletedRequestQty" xml:space="preserve">
     <value>需求數</value>
   </data>
-  <data name="txtDeptReqRoomAgentImportantLevel"  xml:space="preserve">
+  <data name="txtDeptReqRoomAgentImportantLevel" xml:space="preserve">
     <value>戶口重視程度</value>
   </data>
   <data name="global_SCSMS" xml:space="preserve">
@@ -31565,7 +31565,7 @@
  <data name="txtStoreName" xml:space="preserve">
     <value>商店名稱</value>
   </data>
-<data name="typeAGENTSMSMESSAGE_Core" xml:space="preserve">
+ <data name="typeAGENTSMSMESSAGE_Core" xml:space="preserve">
     <value>新增訊息設定</value>
   </data>
   <data name="typeAGENTSMSMESSAGESET_Core" xml:space="preserve">

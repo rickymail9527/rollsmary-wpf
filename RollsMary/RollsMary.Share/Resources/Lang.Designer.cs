@@ -73032,7 +73032,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 订务需求管理.
+        ///   Looks up a localized string similar to 訂務需求管理.
         /// </summary>
         public static string typeREQBOOKING_Core {
             get {
@@ -73041,7 +73041,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 订务需求管理.
+        ///   Looks up a localized string similar to 訂務需求管理.
         /// </summary>
         public static string typeREQBOOKINGMANAGEMENT_Core {
             get {
