@@ -65,6 +65,21 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentPreference(JsonConvert.DeserializeObject<GetAgentPreferenceRt>(_t.wInputJson));
 
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wCode == 0) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMessage != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _rtnMsg = _rtnList.Content.wMessage;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentPreferenceRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -107,6 +122,21 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAuthByAgent(JsonConvert.DeserializeObject<GetAuthByAgentRt>(_t.wInputJson));
+
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wCode == 0) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMessage != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _rtnMsg = _rtnList.Content.wMessage;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAuthByAgentRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -151,6 +181,21 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAuthImage(JsonConvert.DeserializeObject<GetAuthImageRt>(_t.wInputJson));
 
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wCode == 0) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMessage != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _rtnMsg = _rtnList.Content.wMessage;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAuthImageRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -193,6 +238,21 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetPreferenceOptionList();
+
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wCode == 0) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMessage != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _rtnMsg = _rtnList.Content.wMessage;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPreferenceOptionListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

@@ -60,10 +60,22 @@ namespace RollsMary.WebAPI.EMI.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAvailableBalByCardNo(JsonConvert.DeserializeObject<EMI_GetAvailableBalRt>(_t.wInputJson));
                         _rtnList = new List<EMI_GetAvailabelBal>();
-                        if (_result == null) {
-                            _result = new EMI_GetAvailabelBal();
+                        if (_result != null) {
+                            if (_result.wSuccess == true) {
+                                _result = new EMI_GetAvailabelBal();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.wMsg != null) {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(EMI_GetAvailabelBal), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -111,11 +123,14 @@ namespace RollsMary.WebAPI.EMI.Info.Tests {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.PerformExpense(JsonConvert.DeserializeObject<EMI_SetUsrChipTranWithdrawRt>(_t.wInputJson));
-
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
+                                    if (_rtnList.wMsg != "") {
+                                        _t.wRtnMsg = _rtnList.wMsg;
+                                        _rtnMsg = _rtnList.wMsg;
+                                    } else {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    }
                                 }
                             }
                         }
@@ -165,9 +180,13 @@ namespace RollsMary.WebAPI.EMI.Info.Tests {
                                 _rtnList = __info.ReverseExpense(JsonConvert.DeserializeObject<EMI_SetUsrChipRollBackRt>(_t.wInputJson));
 
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
+                                    if (_rtnList.wMsg != "") {
+                                        _t.wRtnMsg = _rtnList.wMsg;
+                                        _rtnMsg = _rtnList.wMsg;
+                                    } else {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    }
                                 }
                             }
                         }

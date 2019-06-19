@@ -105,6 +105,18 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetCallerInfo(JsonConvert.DeserializeObject<GetCallerInfoModel>(_t.wInputJson));
 
+                        if (_rtnList != null) {
+                            _t.wRtnErrCode = System.Convert.ToInt32(_rtnList.Content.wCode);
+                            if (_rtnList.Content.wCode != "0") {
+                                _t.wRtnMsg = _rtnList.Content.wMsg;
+                                _rtnMsg = _rtnList.Content.wMsg;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCallerInfoResultModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -192,6 +204,17 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetTranslatePwd(JsonConvert.DeserializeObject<GetTranslatePwdModel>(_t.wInputJson));
 
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.code != "0") {
+                                _t.wRtnMsg = _rtnList.Content.msg;
+                                _rtnMsg = _rtnList.Content.msg;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTranslatePwdResultModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -232,9 +255,21 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     JsonResult<PushDataResultModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsSetUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.ActionPushDeviceNotice(JsonConvert.DeserializeObject<PushDataModel>(_t.wInputJson));
+                                
+                                if (_rtnList != null) {
+                                    _t.wRtnErrCode = System.Convert.ToInt32(_rtnList.Content.code);
+                                    if (_rtnList.Content.code != "0") {
+                                        _t.wRtnMsg = _rtnList.Content.msg;
+                                        _rtnMsg = _rtnList.Content.msg;
+                                        _rtnList = null;
+                                    } else {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    }
+                                }
                             }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(PushDataResultModel), __testresultlist);
@@ -277,9 +312,21 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     JsonResult<UpdateStatusResultModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsSetUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.ActionUpdateStatus(JsonConvert.DeserializeObject<UpdateStatusModel>(_t.wInputJson));
+
+                                if (_rtnList != null) {
+                                    _t.wRtnErrCode = System.Convert.ToInt32(_rtnList.Content.code);
+                                    if (_rtnList.Content.code != "0") {
+                                        _t.wRtnMsg = _rtnList.Content.msg;
+                                        _rtnMsg = _rtnList.Content.msg;
+                                        _rtnList = null;
+                                    } else {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    }
+                                }
                             }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(UpdateStatusResultModel), __testresultlist);
