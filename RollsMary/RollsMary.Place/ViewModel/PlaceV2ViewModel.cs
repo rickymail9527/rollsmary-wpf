@@ -1585,7 +1585,7 @@ namespace RollsMary.Place.ViewModel {
             var obj = (GetCustWinLossTranByCompV2Result)pRecord;
 
             Check_ActionCodeProcess("SEARCH", new ModelBase() {
-                bRowID = obj.wCustomerRid ,
+                bRowID = obj.wCustomerRid ?? 0,
                 bAgentCodeIn = obj.wAgentCodeIn
             }, ViewModelCode.AGENTPREFERENCELST);
         }
