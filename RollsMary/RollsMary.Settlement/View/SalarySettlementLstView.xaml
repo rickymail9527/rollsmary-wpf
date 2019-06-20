@@ -1,0 +1,269 @@
+﻿<local:BaseCore x:Class="RollsMary.Settlement.View.SalarySettlementLstView"
+       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        mc:Ignorable="d">
+
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="{x:Static lang:Lang.typeSALARYSETTLEMENTLST_Core}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Stretch">
+            <local:SearchPanelView   DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+        </StackPanel>
+        <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <AdornerDecorator DockPanel.Dock="Top">
+                    <StackPanel b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                            Orientation="Vertical" HorizontalAlignment="Left">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Top" BorderThickness="1" BorderBrush="Brown" Margin="8"/>
+
+                            <Border DockPanel.Dock="Top" BorderThickness="1" BorderBrush="Brown" Margin="8">
+                                <StackPanel Orientation="Vertical">
+                                    <StackPanel Orientation="Horizontal"  Margin="10,10,0,5">
+                                        <CheckBox x:Name="cbConfirmSettleTran" Content="{x:Static lang:Lang.txtConfirmSettleTran}"
+                                          IsEnabled="{Binding IsConfirmEnable}"
+                                          IsChecked="{Binding IsConfirmChecked,Mode=TwoWay}" Style="{StaticResource CheckBoxTextStyle}">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="Click">
+                                                    <i:InvokeCommandAction Command="{Binding ConfirmCommand}" CommandParameter="{Binding IsChecked,ElementName=cbConfirmSettleTran}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </CheckBox>
+                                        <TextBlock x:Name="tbMthEndNotSettled" Text="{x:Static lang:Lang.global_txtSettleStatusOutstanding}"
+                                           Visibility="{Binding VisMthEndNotSettled}" Foreground="Red" Margin="35,0,0,0" FontSize="14" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="10,0,10,10">
+                                        <!--btnSalarySummaryRpt_Click-->
+                                        <Button x:Name="btnSalaryCreate" Content="{x:Static lang:Lang.txtMthEndProcess}" Command="{Binding SalarySummaryCommand}" IsEnabled="{Binding IsSalCreEnalble}" Padding="5" MinWidth="120" IsTabStop="False" />
+                                        <Button x:Name="btnSalarySummaryRpt" Content="{x:Static lang:Lang.txtPrintSalarySummary}" Command="{Binding SalarySummaryCommand}" IsEnabled="{Binding IsSalSumEnalble}" Padding="5" MinWidth="120" IsTabStop="False" Margin="10,0,0,0"/>
+                                        <!--btnSalaryDtlRpt_Click-->
+                                        <Button x:Name="btnSalaryDtlRpt" Content="{x:Static lang:Lang.txtPrintSalaryDtlSummary}" Command="{Binding SalarySummaryDtlCommand}" IsEnabled="{Binding IsSalDtlEnalble}" Padding="5" MinWidth="120" IsTabStop="False" Margin="5,0,0,0"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Name="spMthEndStatus" Margin="0,0,0,5" Visibility="{Binding VisSpMthEndStatus}">
+                                        <TextBlock Text="{x:Static lang:Lang.wConfirmMthEndUpdBy}" Style="{StaticResource LabelStyle}"/>
+                                        <TextBlock Name="tbUpdBy" Text="{Binding wUpdBy,Mode=TwoWay}" VerticalAlignment="Center" TextAlignment="Right" Width="Auto" />
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtStartTime}" Style="{StaticResource LabelStyle}"/>
+                                        <TextBlock Name="tbStartDateTime" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding wStartDateTime,Mode=TwoWay}" Width="Auto" />
+                                        <TextBlock Text="{x:Static lang:Lang.wEndDateTime}" Style="{StaticResource LabelStyle}"/>
+                                        <TextBlock Name="tbEndDateTime" Text="{Binding wEndDateTime,Mode=TwoWay}" VerticalAlignment="Center" TextAlignment="Right"  Width="Auto"  Margin="0,0,5,0" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border DockPanel.Dock="Top" BorderThickness="1" BorderBrush="Brown" Margin="8">
+                                <StackPanel Orientation="Vertical">
+                                    <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  Margin="10,10,0,5">
+                                        <CheckBox x:Name="cbConfirmSettleTran_TryRun" Content="{x:Static lang:Lang.txtConfirmSettleTranTryRun}"
+                                          IsEnabled="{Binding IsConfirmTryRunEnable}"
+                                          IsChecked="{Binding IsConfirmTryRunChecked,Mode=TwoWay}" Style="{StaticResource CheckBoxTextStyle}">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="Click">
+                                                    <!--chkConfrim_Click-->
+                                                    <i:InvokeCommandAction Command="{Binding ConfirmCommand}" CommandParameter="{Binding IsChecked,ElementName=cbConfirmSettleTran_TryRun}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </CheckBox>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="10,0,10,10">
+                                        <!--btnSalarySummaryRpt_TryRun_Click-->
+                                        <Button x:Name="btnSalaryCreate_TryRun" Content="{x:Static lang:Lang.txtMthEndProcess}" Command="{Binding SalarySummaryTryRunCommand}" IsEnabled="{Binding IsSalCreTryRunEnalble}" Padding="5" MinWidth="120" IsTabStop="False" />
+                                        <Button x:Name="btnSalarySummaryRpt_TryRun" Content="{x:Static lang:Lang.txtPrintSalarySummaryTryRun}" Command="{Binding SalarySummaryTryRunCommand}" IsEnabled="{Binding IsSalSumTryRunEnalble}" Padding="5" MinWidth="120" IsTabStop="False" Margin="10,0,0,0"/>
+                                        <!--btnSalaryDtlRpt_TryRun_Click-->
+                                        <Button x:Name="btnSalaryDtlRpt_TryRun" Content="{x:Static lang:Lang.txtPrintSalarySummaryDetailTryRun}" Command="{Binding SalarySummaryTryDtlRunCommand}" IsEnabled="{Binding IsSalDtlTryRunEnalble}" Padding="5" MinWidth="120" IsTabStop="False" Margin="5,0,0,0"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Name="spMthEndStatusTryRun" Margin="0,0,0,5" Visibility="{Binding VisSpMthEndStatusTryRun}">
+                                        <TextBlock Text="{x:Static lang:Lang.wConfirmPreviewUpdBy}" Style="{StaticResource LabelStyle}"/>
+                                        <TextBlock Name="tbUpdBy_TryRun" Text="{Binding wUpdByTryRun,Mode=TwoWay}" VerticalAlignment="Center" TextAlignment="Right" Width="Auto" />
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtStartTime}" Style="{StaticResource LabelStyle}"/>
+                                        <TextBlock Name="tbStartDateTime_TryRun" Text="{Binding wStartDateTimeTryRun,Mode=TwoWay}" VerticalAlignment="Center" TextAlignment="Right" Width="Auto" />
+                                        <TextBlock Text="{x:Static lang:Lang.wEndDateTime}" Style="{StaticResource LabelStyle}"/>
+                                        <TextBlock Name="tbEndDateTime_TryRun" Text="{Binding wEndDateTimeTryRun,Mode=TwoWay}" VerticalAlignment="Center" TextAlignment="Right" Width="Auto" Margin="0,0,5,0" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <Border DockPanel.Dock="Top" BorderThickness="1" BorderBrush="Brown" Margin="8">
+                                <StackPanel Orientation="Vertical">
+                                    <StackPanel Orientation="Horizontal"  Margin="10,10,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtEasyBetMthEnd}" Style="{StaticResource TextStyle_AgentSummary_Label}"
+                                           />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="10,0,10,10">
+                                        <!--btnSalarySummaryRpt_Click-->
+                                        <Button Content="{x:Static lang:Lang.txtGetEasyBetMthEndData}" Command="{Binding GetEasyBetMthEndInfoCommand}" IsEnabled="{Binding IsTelebetPrepareEnable}" Padding="5" MinWidth="120" IsTabStop="False" />
+                                        <Button Content="{x:Static lang:Lang.txtEasyBetMthEndReport}" Command="{Binding GetRptMthEndEasyBetCommand}"  Padding="5" MinWidth="120" IsTabStop="False" Margin="10,0,0,0"/>
+                                        <!--btnSalaryDtlRpt_Click-->
+                                        <Button Content="{x:Static lang:Lang.txtEasyBetMthEndSettle}" Command="{Binding SetEasyBetMthEndSettleCommand}" IsEnabled="{Binding IsTelebetSettleEnable}" Padding="5" MinWidth="120" IsTabStop="False" Margin="5,0,0,0"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding VisTelebetMthEndStatus}">
+                                        <TextBlock Text="{x:Static lang:Lang.wUpdBy}" Style="{StaticResource LabelStyle}"/>
+                                        <TextBlock Text="{Binding wTelebetUpdBy,Mode=TwoWay}" VerticalAlignment="Center" TextAlignment="Right" Width="Auto" />
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtStartTime}" Style="{StaticResource LabelStyle}"/>
+                                        <TextBlock VerticalAlignment="Center" TextAlignment="Right" Text="{Binding wTelebetStartDateTime,Mode=TwoWay}" Width="Auto" />
+                                        <TextBlock Text="{x:Static lang:Lang.wEndDateTime}" Style="{StaticResource LabelStyle}"/>
+                                        <TextBlock Text="{Binding wTelebetEndDateTime,Mode=TwoWay}" VerticalAlignment="Center" TextAlignment="Right"  Width="Auto"  Margin="0,0,5,0" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <!-- Old ver 201604前-->
+                            <b:ListViewEx x:Name="lvCurrList" Visibility="{Binding VisLvCurrList}"
+                                  ItemsSource="{Binding SettleCurrLst}" SelectionMode="Single"
+                                  ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                  VerticalAlignment="Stretch"
+                                  ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                  Margin="0,0,0,5" >
+                                <b:ListViewEx.View>
+                                    <GridView>
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrencyCode}"
+                                                    DisplayMemberBinding="{Binding wCurr}"/>
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtExchangeCurrCode}"
+                                                    DisplayMemberBinding="{Binding wToCurr}"/>
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrRateProduct}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                        <b:TextBoxEx HorizontalAlignment="Center" Margin="2,5,2,0" 
+                                                  VerticalContentAlignment="Center" Width="70" Text="{Binding wFxRate, Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SIXZERO}}" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrRateDivide}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                        <b:TextBoxEx HorizontalAlignment="Center" Margin="2,5,2,0"
+                                                  VerticalContentAlignment="Center" Width="70" Text="{Binding wFxRateDivide, Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SIXZERO}}"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Header="{x:Static lang:Lang.wCurrRateProductDaily}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                        <b:TextBoxEx HorizontalAlignment="Center"  Margin="2,5,2,0"
+                                                  VerticalContentAlignment="Center" Width="70" Text="{Binding wFxRateDaily, Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SIXZERO}}" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Header="{x:Static lang:Lang.wCurrRateDivideDaily}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                        <b:TextBoxEx HorizontalAlignment="Center" Margin="2,5,2,0"
+                                                  VerticalContentAlignment="Center" Width="70" Text="{Binding wFxRateDivideDaily, Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SIXZERO}}" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                    </GridView>
+                                </b:ListViewEx.View>
+                            </b:ListViewEx>
+
+                            <!-- Old ver 201604後-->
+                            <StackPanel>
+                                <b:ListViewEx Visibility="{Binding VisMthEndRateList}"
+                                  ItemsSource="{Binding MthEndFxRateLst}" SelectionMode="Single"
+                                  ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                  VerticalAlignment="Stretch"
+                                  ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                  Margin="0,0,0,5" >
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrencyCode}"
+                                                    DisplayMemberBinding="{Binding wCurrCode}"/>
+                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtExchangeCurrCode}"
+                                                    DisplayMemberBinding="{Binding wToCurrCode}"/>
+                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrRateProduct}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                            <b:TextBoxEx HorizontalAlignment="Center" Margin="2,5,2,0" 
+                                                  VerticalContentAlignment="Center" Width="70" Text="{Binding wFxRate, Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SIXZERO}}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrRateDivide}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                            <b:TextBoxEx HorizontalAlignment="Center" Margin="2,5,2,0"
+                                                  VerticalContentAlignment="Center" Width="70" Text="{Binding wFxRateDivide, Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SIXZERO}}"/>
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Header="{x:Static lang:Lang.wCurrRateProductDaily}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                            <b:TextBoxEx HorizontalAlignment="Center"  Margin="2,5,2,0"
+                                                  VerticalContentAlignment="Center" Width="70" Text="{Binding wFxRateDaily, Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SIXZERO}}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Header="{x:Static lang:Lang.wCurrRateDivideDaily}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                            <b:TextBoxEx HorizontalAlignment="Center" Margin="2,5,2,0"
+                                                  VerticalContentAlignment="Center" Width="70" Text="{Binding wFxRateDivideDaily, Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SIXZERO}}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+
+                                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding VisMthEndRateList}" >
+                                    <Button ToolTipService.ToolTip="{x:Static lang:Lang.txtRefreshMthEndFxRate}" Height="24" Margin="10,0,0,0" 
+                                    Command="{Binding RefreshFxRateCommand}" >
+                                        <StackPanel Orientation="Horizontal">
+                                            <Image Source="/RollsMary.Share;Component/Resources/Images/icoRefresh_small.png" Stretch="Fill" />
+                                        </StackPanel>
+                                    </Button>
+                                    <TextBlock Text="{x:Static lang:Lang.txtRefreshMthEndFxRate}" VerticalAlignment="Center" TextAlignment="Right" Width="Auto" Margin="5,0,0,0" />
+                                </StackPanel>
+                            </StackPanel>
+
+                        </DockPanel>
+                    </StackPanel>
+                </AdornerDecorator>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,5" >
+                    <Button x:Name="btnRefreshStatus" ToolTipService.ToolTip="{x:Static lang:Lang.txtRefreshMthEndStatus}" Height="24" Margin="10,0,0,0" 
+                                    Command="{Binding RefreshCommand}" >
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="/RollsMary.Share;Component/Resources/Images/icoRefresh_small.png" Stretch="Fill" />
+                        </StackPanel>
+                    </Button>
+                    <TextBlock Text="{x:Static lang:Lang.txtRefreshMthEndStatus}" VerticalAlignment="Center" TextAlignment="Right" Width="Auto" Margin="5,0,0,0" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+
+    </DockPanel>
+</local:BaseCore>

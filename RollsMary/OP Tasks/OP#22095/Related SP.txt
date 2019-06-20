@@ -1,0 +1,2 @@
+﻿1.[telb].[SetTelebetAgentWalletTran]
+2.[telb].[SetTelebetAgentAssignPoint]
