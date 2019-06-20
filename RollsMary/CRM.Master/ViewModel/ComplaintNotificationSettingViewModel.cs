@@ -1,0 +1,80 @@
+﻿using CefSharp;
+using CefSharp.WinForms;
+using CRM.Booking.Helper;
+using RollsMary.Base.ViewModel;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using System;
+using System.Linq;
+using System.Windows;
+using System.Windows.Forms.Integration;
+
+namespace CRM.Master.ViewModel {
+    //2019-06-20 [CRM] OP#29506，投訴信息通知層級設定 (sunerp)  投訴訊息通知層級設定 页面
+    public class ComplaintNotificationSettingViewModel : ViewModelBase {
+        public override void Cleanup() {
+            base.Cleanup();
+            _winFormsBrowser.Dispose();
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<ComplaintNotificationSettingViewModel>(TypeKey);
+        }
+
+        public override void Set_ViewModel() {
+            FunctionCd = ViewModelCode.COMPLAINTNOTIFICATIONSETTING;
+            TitleName = Lang.typeCOMPLAINTNOTIFICATIONSETTING_Core;
+            base.Set_ViewModel();
+        }
+
+        private ChromiumWebBrowser _winFormsBrowser;
+        public WindowsFormsHost ComplaintNotificationSettingWindowsFormsHost {
+            get {
+                var sysMode = RollsMary.Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == "SUNERP_CLIENT_URL" && w.wType == "SYS").FirstOrDefault();
+                if (sysMode == null || string.IsNullOrWhiteSpace(sysMode.wValue)) {
+                    ShowMessage(DialogType.Warning, Lang.msgNotSetClientURL);
+                    return null;
+                }
+                _winFormsBrowser = new ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "ComplaintNotificationSetting");
+                _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
+                _winFormsBrowser.MenuHandler = new MenuHandler();
+                return new WindowsFormsHost() { Child = _winFormsBrowser };
+            }
+        }
+
+        public override void Preload() {
+            base.Preload();
+        }
+
+
+        //Execute js function from react
+        private void ExecuteReactFunction(string functionName) {
+            try {
+                _winFormsBrowser.ExecuteScriptAsync(functionName);
+
+            } catch (Exception e) {
+                MessageBox.Show("Error while executing Javascript: " + e.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        public override void Run_SaveCommand() {
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('SAVE','{this.FunctionCd}','{base.UpdateUserRid}')");
+            base.Run_SaveCommand();
+        }
+
+        public override void Run_SearchCommand() {
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('SEARCH','{this.FunctionCd}','{base.UpdateUserRid}')");
+            base.Run_SearchCommand();
+        }
+
+        public override void Run_ResetCommand() {
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('RESET','{this.FunctionCd}','{base.UpdateUserRid}')");
+            base.Run_ResetCommand();
+        }
+
+
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('{pActionType}','{pFunctionCd}','{base.UpdateUserRid}')");
+        }
+
+    }
+}

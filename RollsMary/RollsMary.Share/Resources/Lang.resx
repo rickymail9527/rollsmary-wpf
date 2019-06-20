@@ -31562,4 +31562,7 @@
   <data name="global_SCSMS" xml:space="preserve">
     <value>SMS(SC)</value>
   </data>
+  <data name="typeCOMPLAINTNOTIFICATIONSETTING_Core" xml:space="preserve">
+    <value>投訴訊息通知層級設定</value>
+  </data>
 </root>

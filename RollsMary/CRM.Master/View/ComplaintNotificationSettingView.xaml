@@ -1,0 +1,12 @@
+﻿<local:BaseCore x:Class="CRM.Master.View.ComplaintNotificationSettingView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
+    <DockPanel x:Name="Container" LastChildFill="True">
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+        <ContentControl Content="{Binding ComplaintNotificationSettingWindowsFormsHost}" />
+    </DockPanel>
+</local:BaseCore>
