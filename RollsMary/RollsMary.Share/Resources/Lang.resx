@@ -31592,10 +31592,10 @@
   <data name="global_SCSMS" xml:space="preserve">
     <value>SMS(SC)</value>
   </data>
- <data name="txtStoreName" xml:space="preserve">
+  <data name="txtStoreName" xml:space="preserve">
     <value>商店名稱</value>
   </data>
- <data name="typeAGENTSMSMESSAGE_Core" xml:space="preserve">
+  <data name="typeAGENTSMSMESSAGE_Core" xml:space="preserve">
     <value>新增訊息設定</value>
   </data>
   <data name="typeAGENTSMSMESSAGESET_Core" xml:space="preserve">
@@ -31629,7 +31629,7 @@
     <value>預定人數</value>
   </data>
   <data name="typePOKERQUEUEDTL_Core" xml:space="preserve">
-    <value>Poker 排隊管理</value>
+    <value>Poker 排隊記錄</value>
   </data>
   <data name="txtPokerReserveStage_Waiting" xml:space="preserve">
     <value>等待中</value>
@@ -31732,5 +31732,8 @@
   </data>
   <data name="txtIsPokerPlayerConfirmToEndGame" xml:space="preserve">
     <value>確定離枱嗎？</value>
+  </data>
+  <data name="typePOKERAMTTYPEVIEW_Core" xml:space="preserve">
+    <value>Poker 本金和離場備註</value>
   </data>
 </root>

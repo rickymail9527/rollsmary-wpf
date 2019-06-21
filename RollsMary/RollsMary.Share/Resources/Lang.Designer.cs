@@ -72204,6 +72204,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Poker 本金和離場備註.
+        /// </summary>
+        public static string typePOKERAMTTYPEVIEW_Core {
+            get {
+                return ResourceManager.GetString("typePOKERAMTTYPEVIEW_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to POKER出碼確認.
         /// </summary>
         public static string typePOKERAPPROVELST_Core {
@@ -72303,7 +72312,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Poker 排隊管理.
+        ///   Looks up a localized string similar to Poker 排隊記錄.
         /// </summary>
         public static string typePOKERQUEUEDTL_Core {
             get {
