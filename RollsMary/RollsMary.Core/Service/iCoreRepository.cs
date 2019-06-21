@@ -106,6 +106,8 @@ namespace RollsMary.Core.Service {
 
         GetServiceCounterRp GetServiceCounter();
 
+        GetCRMReqBookingQtyRp GetCRMReqBookingQty(GetCRMReqBookingQtyRt pRt);
+
         Task<GetCustExternalRollDtlRp> GetCustExternalRollDtl(GetCustExternalRollDtlRt pRt);
 
         Task<GetCreditDaySetRp> GetCreditDaySetAsync();

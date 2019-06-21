@@ -31499,6 +31499,9 @@
   <data name="msgErrorChipB_MarkerAmtNotMatch" xml:space="preserve">
     <value>卡錢+出M的金額與出碼金額不一致</value>
   </data>
+  <data name="txtReqBooking" xml:space="preserve">
+    <value>訂務需求</value>
+  </data>
   <data name="typeREQBOOKING_Core" xml:space="preserve">
     <value>訂務需求管理</value>
   </data>

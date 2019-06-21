@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Web;
 using System.Windows;
 
 namespace RollsMary.Core {
@@ -521,7 +522,23 @@ namespace RollsMary.Core {
 
         #region CRM SignalR
         private void OnCRMDataChanged(string pQueryName, string pChangedData) {
-            Messenger.Default.Send(new Tuple<string, string>(pQueryName, pChangedData), "CRM");
+            try {
+                switch (pQueryName) {
+                    case "ReqBookingFilterLog":
+                        var _params = HttpUtility.ParseQueryString(pChangedData);
+                        var _usr = default(long);
+                        var _qty = default(int);
+                        long.TryParse(_params["Usr"], out _usr);
+                        int.TryParse(_params["Qty"], out _qty);
+                        Messenger.Default.Send(new UpdateReqBookingQtyMessage { wUserRid = _usr, wProgressQty = _qty });
+                        break;
+                    default:
+                        Messenger.Default.Send(new Tuple<string, string>(pQueryName, pChangedData), "CRM");
+                        break;
+                }
+            } catch {
+
+            }
         }
         #endregion
 
