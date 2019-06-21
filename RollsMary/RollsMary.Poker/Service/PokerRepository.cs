@@ -1,0 +1,462 @@
+﻿using RollsMary.Poker.PokerService;
+using RollsMary.Share.Class;
+using RollsMary.Share.Global;
+using System;
+using System.Threading.Tasks;
+
+namespace RollsMary.Poker.Service {
+    public class PokerRepository : IPokerRepository {
+
+        private PokerServiceClient CreateClient() {
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
+            PokerServiceClient _client = new PokerServiceClient(_certBaseBinding, ConnectionSet.PokerEndpointAddress);
+            Share.Utils.ConfigureCustomBinding<IPokerService>(_client);
+            return _client;
+        }
+
+
+        public async Task<SetProcessPokerAddCapitalRequestRp> SetProcessPokerAddCapitalRequest(SetProcessPokerAddCapitalRequestRt pRt) {
+            SetProcessPokerAddCapitalRequestRp _rtn = new SetProcessPokerAddCapitalRequestRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetProcessPokerAddCapitalRequestAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public async Task<GetPokerTranLstRp> GetPokerTranLst(GetPokerTranLstRt pRt) {
+            GetPokerTranLstRp _rtn = new GetPokerTranLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerTranLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerInsuranceTranDtl_byInsRIDRp> GetPokerInsuranceTranDtl_byInsRIDAsync(GetPokerInsuranceTranDtl_byInsRIDRt pRt) {
+            GetPokerInsuranceTranDtl_byInsRIDRp _rtn = new GetPokerInsuranceTranDtl_byInsRIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerInsuranceTranDtl_byInsRIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public async Task<GetPokerInsuranceTranDtlRp> GetPokerInsuranceTranDtl(GetPokerInsuranceTranDtlRt pRt) {
+            GetPokerInsuranceTranDtlRp _rtn = new GetPokerInsuranceTranDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerInsuranceTranDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetPokerTranAgentLstbyFilterRp> GetPokerTranAgentLstbyFilter(GetPokerTranAgentLstbyFilterRt pRt) {
+            GetPokerTranAgentLstbyFilterRp _rtn = new GetPokerTranAgentLstbyFilterRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerTranAgentLstbyFilterAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GenPokerInsuranceRatioLstRp> GenPokerInsuranceRatioLst(GenPokerInsuranceRatioLstRt pRt) {
+            GenPokerInsuranceRatioLstRp _rtn = new GenPokerInsuranceRatioLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GenPokerInsuranceRatioLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerInsuranceTran_ByInsTranRIDRp> GetPokerInsuranceTran_ByInsTranRID(GetPokerInsuranceTran_ByInsTranRIDRt pRt) {
+            GetPokerInsuranceTran_ByInsTranRIDRp _rtn = new GetPokerInsuranceTran_ByInsTranRIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerInsuranceTran_ByInsTranRIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetPokerInsuranceTranRp> SetPokerInsuranceTran(SetPokerInsuranceTranRt pRt) {
+            SetPokerInsuranceTranRp _rtn = new SetPokerInsuranceTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetPokerInsuranceTranAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetProcessPokerTranRp> SetProcessPokerTran(SetProcessPokerTranRt pRt) {
+            SetProcessPokerTranRp _rtn = new SetProcessPokerTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetProcessPokerTranAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public async Task<SetPokerInsuranceRatioRp> SetPokerInsuranceRatio(SetPokerInsuranceRatioRt pRt) {
+            SetPokerInsuranceRatioRp _rtn = new SetPokerInsuranceRatioRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetPokerInsuranceRatioAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerTranAgentLstRp> GetPokerTranAgentLst(GetPokerTranAgentLstRt pRt) {
+            GetPokerTranAgentLstRp _rtn = new GetPokerTranAgentLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerTranAgentLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerInsuranceRatioRp> GetPokerInsuranceRatio(GetPokerInsuranceRatioRt pRt) {
+            GetPokerInsuranceRatioRp _rtn = new GetPokerInsuranceRatioRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerInsuranceRatioAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public async Task<GetPokerInsuranceTranRp> GetPokerInsuranceTran(GetPokerInsuranceTranRt pRt) {
+            GetPokerInsuranceTranRp _rtn = new GetPokerInsuranceTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerInsuranceTranAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+
+        public async Task<GetPokerTran_ByRowIDRp> GetPokerTran_ByRowID(GetPokerTran_ByRowIDRt pRt) {
+            GetPokerTran_ByRowIDRp _rtn = new GetPokerTran_ByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerTran_ByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+
+        public async Task<GetPokerTranCentreRequestRp> GetPokerTranCentreRequest(GetPokerTranCentreRequestRt pRt) {
+            GetPokerTranCentreRequestRp _rtn = new GetPokerTranCentreRequestRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerTranCentreRequestAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerTranCentreRequestByRowIDRp> GetPokerTranCentreRequestByRowID(GetPokerTranCentreRequestByRowIDRt pRt) {
+            GetPokerTranCentreRequestByRowIDRp _rtn = new GetPokerTranCentreRequestByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerTranCentreRequestByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetPokerTranRp> SetPokerTran(SetPokerTranRt pRt) {
+            SetPokerTranRp _rtn = new SetPokerTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetPokerTranAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetProcessPokerSettlementRp> SetProcessPokerSettlementAsync(SetProcessPokerSettlementRt pRt) {
+            SetProcessPokerSettlementRp _rtn = new SetProcessPokerSettlementRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetProcessPokerSettlementAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public SetProcessPokerSettlementRp SetProcessPokerSettlement(SetProcessPokerSettlementRt pRt) {
+            SetProcessPokerSettlementRp _rtn = new SetProcessPokerSettlementRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetProcessPokerSettlement(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public async Task<GetPokerSettlementTranRp> GetPokerSettlementTran(GetPokerSettlementTranRt pRt) {
+            GetPokerSettlementTranRp _rtn = new GetPokerSettlementTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerSettlementTranAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerTranCentreResponse_ByRowIDRp> GetPokerTranCentreResponse_ByRowID(GetPokerTranCentreResponse_ByRowIDRt pRt) {
+            GetPokerTranCentreResponse_ByRowIDRp _rtn = new GetPokerTranCentreResponse_ByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerTranCentreResponse_ByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<SetPokerTranCentreApprovalRp> SetPokerTranCentreApproval(SetPokerTranCentreApprovalRt pRt) {
+            SetPokerTranCentreApprovalRp _rtn = new SetPokerTranCentreApprovalRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetPokerTranCentreApprovalAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GenPokerCommRateRp> GenPokerCommRate(GenPokerCommRateRt pRt) {
+            GenPokerCommRateRp _rtn = new GenPokerCommRateRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GenPokerCommRateAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetPokerCommSetRp> SetPokerCommSet(SetPokerCommSetRt pRt) {
+            SetPokerCommSetRp _rtn = new SetPokerCommSetRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetPokerCommSetAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetPokerInsuranceTranDtlRp> SetPokerInsuranceTranDtl(SetPokerInsuranceTranDtlRt pRt) {
+            SetPokerInsuranceTranDtlRp _rtn = new SetPokerInsuranceTranDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetPokerInsuranceTranDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public async Task<GetTableRp> GetTableAsync(GetTableRt pRt) {
+            GetTableRp _rtn = new GetTableRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTableAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public async Task<GetPokerChipAmtAndLeaveAmtTypeRp> GetPokerChipAmtAndLeaveAmtType() {
+            GetPokerChipAmtAndLeaveAmtTypeRp _rtn = new GetPokerChipAmtAndLeaveAmtTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerChipAmtAndLeaveAmtTypeAsync();
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerTranAgentCapitalLstRp> GetPokerTranAgentCapitalLst(GetPokerTranAgentCapitalLstRt pRt) {
+            GetPokerTranAgentCapitalLstRp _rtn = new GetPokerTranAgentCapitalLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerTranAgentCapitalLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetProcessPokerTranAgentRp> SetProcessPokerTranAgent(SetProcessPokerTranAgentRt pRt) {
+            SetProcessPokerTranAgentRp _rtn = new SetProcessPokerTranAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetProcessPokerTranAgentAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public async Task<SetBaseRp> SetProcessPokerInsuranceTranDtl(SetProcessPokerInsuranceTranDtlRt pRt) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetProcessPokerInsuranceTranDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerReserveLstRp> GetPokerReserveLst(GetPokerReserveLstRt pRt) {
+            GetPokerReserveLstRp _rtn = new GetPokerReserveLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerReserveLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetPokerReserveRp> SetPokerReserve(SetPokerReserveRt pRt) {
+            SetPokerReserveRp _rtn = new SetPokerReserveRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetPokerReserveAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerAgentRollLstRp> GetGetPokerAgentRollLst(GetPokerAgentRollLstRt pRt) {
+            GetPokerAgentRollLstRp _rtn = new GetPokerAgentRollLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerAgentRollLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerAgentRollDtl_ByRowIDRp> GetPokerAgentRollDtl_ByRowID(GetPokerAgentRollDtl_ByRowIDRt pRt) {
+            GetPokerAgentRollDtl_ByRowIDRp _rtn = new GetPokerAgentRollDtl_ByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerAgentRollDtl_ByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetProcessPokerAgentRollRp> SetProcessPokerAgentRoll(SetProcessPokerAgentRollRt pRt) {
+            SetProcessPokerAgentRollRp _rtn = new SetProcessPokerAgentRollRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetProcessPokerAgentRollAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+    }
+}

@@ -1,0 +1,67 @@
+﻿<local:BaseCore x:Class="RollsMary.Settlement.View.InterestRateLstView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ignore="http://www.ignore.com"
+             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+             xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+             xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="600">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
+    <AdornerDecorator>
+        <DockPanel
+            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+            <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeSETTLEINTERESTRATELST_Core}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+            <StackPanel Orientation="Vertical" DockPanel.Dock="Top">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch"  Margin="0,0,0,5">
+                    <TextBlock Text="{x:Static lang:Lang.wYearMth}" Style="{StaticResource LabelStyle}"/>
+                    <ComboBox Width="100" ItemsSource="{Binding Years}" 
+                          SelectedValue="{Binding SelectedYear,Mode=TwoWay}"   />
+                    <ComboBox Width="80" ItemsSource="{Binding Months}" 
+                          SelectedValue="{Binding SelectedMonth,Mode=TwoWay}"  />
+                    <!--<Border BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="0,0,0,0">
+                <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+            </Border>-->
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <uc:UcAgentView x:Name="ucAgent" DataContext="{Binding UcAgentCodeVM}"/>
+                </StackPanel>
+                <StackPanel x:Name="spConfirmed" Orientation="Horizontal" Margin="80,0,0,5" Visibility="{Binding PanelConfirmedVisibility}">
+                    <TextBlock Text="{x:Static lang:Lang.txtAlreadyConfirmedInterestRate}" Foreground="Green" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch"  Margin="0,0,0,5">
+                    <TextBlock Text="" Style="{StaticResource LabelStyle}"/>
+                    <CheckBox Content="{x:Static lang:Lang.txtConfirmInterestRate}" Margin=" 0,0,20,0" IsChecked="{Binding IsConfirmInterestRate,Mode=TwoWay}"
+                      IsEnabled="{Binding IsConfirmEnabled}" VerticalContentAlignment="Center"/>
+                    <CheckBox Content="{x:Static lang:Lang.global_txtGenerateData}"  IsChecked="{Binding IsGenerateData,Mode=TwoWay}" IsEnabled="{Binding IsGenerateEnabled}" VerticalContentAlignment="Center"/>
+                </StackPanel>
+                <StackPanel  Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding ProgressVisibility}">
+                    <TextBlock Text="" Style="{StaticResource LabelStyle}"/>
+                    <ProgressBar Width="200" Height="20" HorizontalAlignment="Left" Value="{Binding ProgressValue}" Minimum="0" Maximum="100"/>
+                </StackPanel>
+            </StackPanel>
+            <b:ListViewEx Height="Auto" x:Name="dgTtlInterest" ItemsSource="{Binding ChipTranInterestLst}"
+                              Visibility="{Binding ChipTranInterestLst.Count,Converter={converters:ComparisonConverter CompareType=LT,IsInverse=True},ConverterParameter=1,FallbackValue=Collapsed}"
+                      VerticalAlignment="Stretch">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.global_txtComp}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wTtlAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wInterested}"/>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </DockPanel>
+    </AdornerDecorator>
+</local:BaseCore>
