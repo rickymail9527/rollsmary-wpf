@@ -1,0 +1,27 @@
+﻿CREATE TABLE [dbo].[GlMth] (
+    [RowID]        INT             IDENTITY (1, 1) NOT NULL,
+    [gmhAcctCode]  NVARCHAR (7)    NULL,
+    [gmhSailCode]  NVARCHAR (20)   NULL,
+    [gmhDeptCode]  NVARCHAR (3)    NULL,
+    [gmhVouPrefix] NVARCHAR (3)    NULL,
+    [gmhVouYear]   NVARCHAR (4)    NULL,
+    [gmhVouNoMm]   NVARCHAR (2)    NULL,
+    [gmhVouNo]     NVARCHAR (4)    NULL,
+    [gmhVouDate]   DATETIME        NULL,
+    [gmhVouTime]   NVARCHAR (8)    NULL,
+    [gmhVouSrc]    NVARCHAR (2)    NULL,
+    [gmhRefNo]     NVARCHAR (9)    NULL,
+    [gmhVouDesc]   NVARCHAR (50)   NULL,
+    [gmhVouCDesc]  NVARCHAR (50)   NULL,
+    [gmhDrAmt]     DECIMAL (18, 6) NULL,
+    [gmhCrAmt]     DECIMAL (18, 6) NULL,
+    [gmhOthCur]    NVARCHAR (3)    NULL,
+    [gmhOcDrAmt]   DECIMAL (18, 6) NULL,
+    [gmhOcCrAmt]   DECIMAL (18, 6) NULL,
+    [gmhFxRate]    DECIMAL (18, 6) NULL,
+    [gmhVolume]    INT             NULL,
+    [gmhCargo]     NVARCHAR (1)    NULL,
+    [gmhReg]       NVARCHAR (2)    NULL,
+    CONSTRAINT [PK__GlMth__FFEE745195C80377] PRIMARY KEY CLUSTERED ([RowID] ASC)
+);
+
