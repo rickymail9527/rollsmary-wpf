@@ -419,5 +419,8 @@ namespace RollsMary.Data.RequestModels.WebApi {
         public int? pTop { get; set; }
         public string pRollTranNo { get; set; }
         public string pDateOption { get; set; }
+        public string pPageName { get; set; }
+        public string pActionType { get; set; }
+        public string pActionDesc { get; set; }
     }
 }
