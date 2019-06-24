@@ -63,7 +63,7 @@ namespace RollsMary.Poker.ViewModel {
                         }
                         break;
                 }
-                LoadPokerTranLst();
+
 
                 base.Preload();
             }
@@ -139,12 +139,9 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
-        private DataList<Option> __GameLst;
+        private DataList<Option> __GameLst = new DataList<Option>();
         public DataList<Option> GameLst {
             get {
-                if (__GameLst == null) {
-                    __GameLst = new DataList<Option>();
-                }
                 return __GameLst;
             }
             set { Set(() => GameLst, ref __GameLst, value); }
@@ -159,9 +156,11 @@ namespace RollsMary.Poker.ViewModel {
             set {
                 Set(() => wPokerGameType, ref __wPokerGameType, value);
                 if (wPokerGameType == "open_area") {
-                    PokerReserveData.PokerTranRID = 0;
+                    LoadPokerTranLst("open_area");
+                } else {
+                    LoadPokerTranLst("public");
                 }
-                RaisePropertyChanged("IsSetToActive");
+                //RaisePropertyChanged("GameLst");
             }
         }
 
@@ -325,7 +324,7 @@ namespace RollsMary.Poker.ViewModel {
 
         }
 
-        private async void LoadPokerTranLst() {
+        private async void LoadPokerTranLst(string GameType) {
             // List<Option> _opLst = new List<Option>();
             try {
                 GetPokerTranLstRt _rt = new GetPokerTranLstRt() {
@@ -339,10 +338,14 @@ namespace RollsMary.Poker.ViewModel {
                 GetPokerTranLstRp _rp = await _repository.GetPokerTranLst(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
-                        GameLst.Add(new Option { KeyID = 0, Title = "" });
-                        foreach (GetPokerTranLstResult item in _rp.wLst.Where(x => x.RecStage == "PENDING" || x.RecStage == "ACTIVE").ToList()) {
-                            GameLst.Add(new Option { KeyID = item.PokerTranRID, Title = "(" + item.StartDT.ToShortDateString() + ")" + "-" + item.RefNo + "-" + item.TableCName });
+                        DataList<Option> tmpGameLst = new DataList<Option>();
+                        tmpGameLst.Add(new Option { KeyID = 0, Title = "" });
+                        foreach (GetPokerTranLstResult item in _rp.wLst.Where(x => (x.RecStage == "PENDING" || x.RecStage == "OPEN") && x.GameType == GameType).ToList()) {
+                            tmpGameLst.Add(new Option { KeyID = item.PokerTranRID, Title = "(" + item.StartDT.ToShortDateString() + ")" + "-" + item.RefNo + "-" + item.TableCName });
                         }
+                        GameLst.Clear();
+
+                        GameLst = tmpGameLst;
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
