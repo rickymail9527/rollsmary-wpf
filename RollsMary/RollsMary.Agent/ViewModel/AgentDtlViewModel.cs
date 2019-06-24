@@ -3388,7 +3388,7 @@ namespace RollsMary.Agent.ViewModel {
                 UsrSMSTel_ByUser_Display = new List<SMSTelModel>();
 
                 foreach (var item in UsrSMSTel_ByUser) {
-                    var _DisplayData = UsrSMSTel_ByUser_Display.Where(q => q.wTel == item.wTel);
+                    var _DisplayData = UsrSMSTel_ByUser_Display.Where(q => q.wTel == item.wTel && q.wDialCode == item.wDialCode);
                     if (!_DisplayData.Any()) {
                         Console.WriteLine(item.wTel.ToString());
                         UsrSMSTel_ByUser_Display.Add(new SMSTelModel() { wTel = item.wTel, wDialCode = item.wDialCode, wCountryCode = item.wCountryCode });
@@ -5479,7 +5479,7 @@ namespace RollsMary.Agent.ViewModel {
                 string _wDialCode = _propInfo_wDialCode.GetValue(item);
                 string _wTel = _propInfo_wTel.GetValue(item);
                 string _wCountryCode = _propInfo_wCountryCode.GetValue(item);
-                var _DisplayData = UsrSMSTel_ByUser_Display.Where(q => q.wTel == item.wTel);
+                var _DisplayData = UsrSMSTel_ByUser_Display.Where(q => q.wTel == item.wTel && q.wDialCode == item.wDialCode);
                 if (!_DisplayData.Any()) {
                     UsrSMSTel_ByUser_Display.Add(new SMSTelModel() {
                         wTel = item.wTel,
@@ -5510,7 +5510,7 @@ namespace RollsMary.Agent.ViewModel {
 
             }
             foreach (SMSTelModel item in UsrSMSTel_ByUser_Display.ToList()) {
-                var _RemoveDisplayData = UcTelVM.TelData.Where(q => q.wTel == item.wTel);
+                var _RemoveDisplayData = UcTelVM.TelData.Where(q => q.wTel == item.wTel && q.wDialCode == item.wDialCode);
                 if (!_RemoveDisplayData.Any()) {
                     UsrSMSTel_ByUser_Display.Remove(item);
                 }
