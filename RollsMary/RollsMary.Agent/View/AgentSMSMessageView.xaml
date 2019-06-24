@@ -52,6 +52,7 @@
                                 <sc:TextBoxEx
                                     Width="150"
                                     Margin="10,0,0,0"
+                                    IsEnabled="False"
                                     Text="{Binding UpLvAgentCName, Mode=TwoWay}" />
                             </StackPanel>
                             <StackPanel
@@ -66,6 +67,7 @@
                                 <sc:TextBoxEx
                                     Width="150"
                                     Margin="10,0,0,0"
+                                    IsEnabled="False"
                                     Text="{Binding AgentDtlResult.wCName, Mode=TwoWay}" />
                             </StackPanel>
 
