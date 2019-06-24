@@ -418,8 +418,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             _rp.yearmth = _compShift.wYear + _compShift.wMonth;
                         }
 
-                        if (pIsUnitTestMode == false)
-                        {
+                        if (pIsUnitTestMode == false) {
                             MthEndInfoGenerate(_rp.yearmth, _rp.agent_codein, 1000000000, ref ErrCode, ref pMsg);
                         }
                         if (pMsg == "OK") {
@@ -1360,6 +1359,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         agent_en_name = _m.wEName,
                         sex = _m.wSex.ToString(),
                         account_type_name = _m.wAccountTypeName,//AgentAccountTypeLst.Options_All.Where(w => w.Key == _m.wAccountType).Select(s => s.Title).FirstOrDefault() ?? "",
+                        account_subtype_name = _m.wAccountSubTypeName,
+                        highly_valued = _m.wHighlyValued ?? 'N',
                         nationality = _m.wNationality,
                         birth_date = _m.wBirthDate,
                         id_card_no = _m.wIDNo,
