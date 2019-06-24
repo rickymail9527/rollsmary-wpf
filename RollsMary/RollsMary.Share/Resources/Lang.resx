@@ -31565,4 +31565,7 @@
   <data name="typeCOMPLAINTNOTIFICATIONSETTING_Core" xml:space="preserve">
     <value>投訴訊息通知層級設定</value>
   </data>
+  <data name="txtReqBooking" xml:space="preserve">
+    <value>訂務需求</value>
+  </data>
 </root>

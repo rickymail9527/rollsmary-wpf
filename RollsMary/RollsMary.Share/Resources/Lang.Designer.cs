@@ -50780,6 +50780,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 訂務需求.
+        /// </summary>
+        public static string txtReqBooking {
+            get {
+                return ResourceManager.GetString("txtReqBooking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 要求現金(萬).
         /// </summary>
         public static string txtReqCashAmt {
