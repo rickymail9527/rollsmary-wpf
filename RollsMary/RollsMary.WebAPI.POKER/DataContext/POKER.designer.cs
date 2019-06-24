@@ -246,8 +246,8 @@ namespace RollsMary.WebAPI.POKER.DataContext {
         }
 
         [global::System.Data.Linq.Mapping.FunctionAttribute(Name = "spq.GetPokerTranAgentLst")]
-        public ISingleResult<GetPokerTranAgentLstResult> GetPokerTranAgentLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "VarChar(36)")] string pPokaiAppRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "BigInt")] System.Nullable<long> pPokerTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "BigInt")] System.Nullable<long> pTableRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Bit")] System.Nullable<bool> pShowLeavePlayer) {
-            IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokaiAppRID, pPokerTranRID, pTableRID, pCompNo, pCageCodeIn, pShowLeavePlayer);
+        public ISingleResult<GetPokerTranAgentLstResult> GetPokerTranAgentLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "VarChar(36)")] string pPokaiAppRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "BigInt")] System.Nullable<long> pPokerTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "BigInt")] System.Nullable<long> pTableRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Bit")] System.Nullable<bool> pShowLeavePlayer, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Bit")] System.Nullable<bool> pShowReservePlayer) {
+            IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokaiAppRID, pPokerTranRID, pTableRID, pCompNo, pCageCodeIn, pShowLeavePlayer, pShowReservePlayer);
             return ((ISingleResult<GetPokerTranAgentLstResult>)(result.ReturnValue));
         }
     }
@@ -3718,6 +3718,8 @@ namespace RollsMary.WebAPI.POKER.DataContext {
 
         private long _TableRID;
 
+        private System.Nullable<int> _CompNo;
+
         private string _RoomCName;
 
         private string _RoomEName;
@@ -3794,6 +3796,8 @@ namespace RollsMary.WebAPI.POKER.DataContext {
 
         private string _AccountType;
 
+        private string _isReservePlayer;
+
         public GetPokerTranAgentLstResult() {
         }
 
@@ -3829,6 +3833,18 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             set {
                 if ((this._TableRID != value)) {
                     this._TableRID = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_CompNo", DbType = "Int")]
+        public System.Nullable<int> CompNo {
+            get {
+                return this._CompNo;
+            }
+            set {
+                if ((this._CompNo != value)) {
+                    this._CompNo = value;
                 }
             }
         }
@@ -4285,6 +4301,18 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             set {
                 if ((this._AccountType != value)) {
                     this._AccountType = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_isReservePlayer", DbType = "VarChar(1) NOT NULL", CanBeNull = false)]
+        public string isReservePlayer {
+            get {
+                return this._isReservePlayer;
+            }
+            set {
+                if ((this._isReservePlayer != value)) {
+                    this._isReservePlayer = value;
                 }
             }
         }

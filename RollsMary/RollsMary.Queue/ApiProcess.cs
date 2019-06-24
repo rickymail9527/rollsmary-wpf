@@ -1508,7 +1508,6 @@ namespace RollsMary.Queue {
                         break;
                     case "SCMV3_MORE_THAN_EIGHT_MILLION_DAILY_SMS"://R#57609,OP#27408,聯盟E城客上大於800萬日結SMS
                         try {
-
                             pData.wSpParam = pData.wSpParam.Replace(" ", "");
                             spParamLst = pData.wSpParam.Split(',');
                             foreach (string spParam in spParamLst) {
@@ -1523,6 +1522,38 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                         }
                         break;
+                    case "POKER_ACTIONSHIFTCUT_PROCESS"://Poker Shiftcut
+                        try {
+
+                            string pCageCodeIn = "";
+                            int pMainCompNo = 10;
+                            int? pErrorCode = 0;
+
+                            pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                            spParamLst = pData.wSpParam.Split(',');
+                            foreach (string spParam in spParamLst) {
+                                if (spParam.StartsWith("@pPokerShiftDate")) {
+                                    pDate = DateTime.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                                }
+                                if (spParam.StartsWith("@pMainCompNo")) {
+                                    pMainCompNo = Convert.ToInt32(spParam.Substring(spParam.IndexOf("=") + 1));
+                                }
+                                if (spParam.StartsWith("@pCageCodeIn")) {
+                                    pCageCodeIn = spParam.Substring(spParam.IndexOf("=") + 1);
+                                }
+                            }
+                            ProcessProcessPokerShiftCut(pDate, pMainCompNo, pCageCodeIn, ref pErrorCode, ref pMsg);
+                            if (pMsg == "OK")
+                                __info.UpdateQueProcs(pData.RowID, "Success", "C"); ;
+                            //    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                        } catch (Exception _ex) {
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                        }
+                        break;
+
+
+
                 }
             } else {
                 bool _isSuccess = false;

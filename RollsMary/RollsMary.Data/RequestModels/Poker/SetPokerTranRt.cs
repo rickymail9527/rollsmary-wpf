@@ -7,7 +7,6 @@ namespace RollsMary.Data.RequestModels.Poker {
     public class SetPokerTranRt : BaseListRt {
 
 
-
         [DataMember]
         public List<setPokerTranItem> pLst { get; set; }
 

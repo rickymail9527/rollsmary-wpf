@@ -202,6 +202,7 @@
     </Compile>
     <Compile Include="Extend\GetApiLogQueueResult.cs" />
     <Compile Include="Extend\GetDelCompRIDLstResult.cs" />
+    <Compile Include="Extend\GetPokerTran_ByRowIDResult.cs" />
     <Compile Include="Extend\GetQueProcsResult.cs" />
     <Compile Include="Extend\GetSMSAirTicketBookingWait_ReminderResult.cs" />
     <Compile Include="Extend\GetSMSOperateTableHisResult.cs" />
@@ -225,12 +226,15 @@
     <Compile Include="Helper\QueueUtil.cs" />
     <Compile Include="Infos\QueueInfo.cs" />
     <Compile Include="Model\ApiCaliParamModel.cs" />
+    <Compile Include="Model\ApiPokerMapping.cs" />
     <Compile Include="Model\ApiSofitelFxRateResult.cs" />
     <Compile Include="Model\ApiSunSMSResult.cs" />
     <Compile Include="Model\ApiSunPeopleResult.cs" />
     <Compile Include="Model\ApiInternalResult.cs" />
     <Compile Include="Model\Api\RequestModels\FundInBPlayInfoRt.cs" />
+    <Compile Include="Model\Api\RequestModels\PokerSyncEventIDRt.cs" />
     <Compile Include="Model\Api\RequestModels\ZoneDayCutOffRt.cs" />
+    <Compile Include="Model\Api\ResponseModels\PokerSyncEventIDRp.cs" />
     <Compile Include="Model\Api\ResponseModels\ZoneDayCutOffRp.cs" />
     <Compile Include="Model\DailyFollowTipModel.cs" />
     <Compile Include="Model\DailyExpModel.cs" />
