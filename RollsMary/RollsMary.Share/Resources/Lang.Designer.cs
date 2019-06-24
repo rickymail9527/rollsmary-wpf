@@ -43504,6 +43504,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 場館沒有Poker 賭枱進行中.
+        /// </summary>
+        public static string txtNoPokerTableExists {
+            get {
+                return ResourceManager.GetString("txtNoPokerTableExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 沒有相關資料.
         /// </summary>
         public static string txtNoRelativeData {
@@ -46976,6 +46985,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerPlayerEndGameType {
             get {
                 return ResourceManager.GetString("txtPokerPlayerEndGameType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家已經存在於其他場館.
+        /// </summary>
+        public static string txtPokerPlayerExists {
+            get {
+                return ResourceManager.GetString("txtPokerPlayerExists", resourceCulture);
             }
         }
         
