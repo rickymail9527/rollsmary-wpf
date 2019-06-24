@@ -240,6 +240,7 @@
     <Compile Include="Model\Messages\TelbWalletTranToFlowModelMessage.cs" />
     <Compile Include="Model\Messages\UcMDMonthScheduleSingleDateSelectedMessage.cs" />
     <Compile Include="Model\Messages\UcMDMonthScheduleStartTimeChangedMessage.cs" />
+    <Compile Include="Model\Messages\UpdateReqBookingQtyMessage.cs" />
     <Compile Include="Model\Messages\UpdateTelebetTranFundInRequestCountMessage.cs" />
     <Compile Include="Model\Messages\UpdateTelebetTranListCountMessage.cs" />
     <Compile Include="Model\Messages\UpdatePitRequestCountMessage.cs" />
