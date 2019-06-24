@@ -458,5 +458,21 @@ namespace RollsMary.Poker.Service {
             }
             return _rtn;
         }
+
+        public GetPokerCompanyLstRp GetPokerCompanyLst() {
+            GetPokerCompanyLstRp _rtn = new GetPokerCompanyLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPokerCompanyLst();
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+
+
     }
 }

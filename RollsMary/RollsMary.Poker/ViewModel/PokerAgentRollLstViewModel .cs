@@ -4,6 +4,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Poker.PokerService;
 using RollsMary.Poker.Service;
 using RollsMary.Poker.View.Popup;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -12,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -387,6 +389,24 @@ namespace RollsMary.Poker.ViewModel {
         private bool _IsDtlBusy;
         public bool IsDtlBusy { get { return _IsDtlBusy; } set { Set(() => IsDtlBusy, ref _IsDtlBusy, value); } }
 
+        private bool __showPokerTranCentre = false;
+        public bool ShowPokerTranCentre {
+            get {
+                return __showPokerTranCentre;
+            }
+            set {
+                Set(() => ShowPokerTranCentre, ref __showPokerTranCentre, value);
+            }
+        }
+
+        private DataList<GetPokerTranAgentLstResult> _PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>();
+        public DataList<GetPokerTranAgentLstResult> PokerTranAgentLst {
+            get { return _PokerTranAgentLst; }
+            set {
+                Set(() => PokerTranAgentLst, ref _PokerTranAgentLst, value);
+            }
+        }
+
         #endregion
 
         #region Command
@@ -484,6 +504,19 @@ namespace RollsMary.Poker.ViewModel {
                 }
             }
 
+            if (!ShowPokerTranCentre) {
+                UcAgentVM.wAgentCodeIn = "";
+                ShowMessage(DialogType.Warning, Lang.txtNoPokerTableExists);
+                return false;
+            }
+
+            if (PokerTranAgentLst.Where(q => q.AgentCodeIn == UcAgentVM.wAgentCodeIn && q.CompNo != LoginInfo.wCompNo && q.RecStage == "ACTIVE").Any()) {
+                UcAgentVM.wAgentCodeIn = "";
+                ShowMessage(DialogType.Warning, Lang.txtPokerPlayerExists);
+                return false;
+            }
+
+
             //decimal? checkAmt = 0;
             //if (IsFoundIn) {
             //    //2019-05-16 Fix 現金買碼不能SAVE, PokerTranCentreResponseECHIPResult爲Null問題
@@ -536,7 +569,9 @@ namespace RollsMary.Poker.ViewModel {
             //2019-04-24 確認出碼頁不需要返回按鈕
             SetCloseCommandEnable(false);
             IsShowReturnBtn = false;
+            ShowPokerTranCentre = IsPokerComp();
             HideColumns = "5";
+            LoadPokerAllAgentLst();
             //LoadData();
             base.Preload();
         }
@@ -922,6 +957,26 @@ namespace RollsMary.Poker.ViewModel {
             }, true, ActionType.EDIT);
             LoadData();
             GetPokerTranCentreByAgentCodeIn(wAgentCodeIn, __FundActionType);
+        }
+
+        private bool IsPokerComp() {
+            if (SysInfo.PokerCompanyLst == null) {
+                GetPokerCompanyLstRp _u = _repository.GetPokerCompanyLst();
+                List<mPokerCompanyModel> _converList = new List<mPokerCompanyModel>();
+                if (_u.wLst != null)
+                    _u.wLst.ToList().ForEach(e => _converList.Add(e.CastWithPropertyNames<mPokerCompanyModel>()));
+
+                SysInfo.PokerCompanyLst = _converList;
+            }
+            if (SysInfo.PokerCompanyLst.Where(w => w.wCompNo == LoginInfo.wCompNo).Any())
+                return true;
+
+            return false;
+        }
+
+        private void LoadPokerAllAgentLst() {
+            var _Task_GetPokerTranAgentLst = Task.Run(() => _repository.GetPokerTranAgentLst(new GetPokerTranAgentLstRt { }));
+            PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>(_Task_GetPokerTranAgentLst.Result.wLst);
         }
 
         private async void SaveData() {

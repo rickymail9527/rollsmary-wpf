@@ -193,5 +193,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetProcessPokerAgentRoll")]
         SetProcessPokerAgentRollRp SetProcessPokerAgentRoll(SetProcessPokerAgentRollRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerCompanyLst")]
+        GetPokerCompanyLstRp GetPokerCompanyLst();
+
     }
 }

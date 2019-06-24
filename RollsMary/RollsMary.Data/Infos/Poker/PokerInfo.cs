@@ -741,5 +741,22 @@ namespace RollsMary.Data.Infos.Poker {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetPokerCompanyLstResult> GetPokerCompanyLst(ref string pMsg) {
+            List<GetPokerCompanyLstResult> _rtnList = new List<GetPokerCompanyLstResult>();
+
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(connectionString)) {
+                    _rtnList = _dc.GetPokerCompanyLst().ToList();
+                }
+                pMsg = "OK";
+
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPokerCompanyLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }
