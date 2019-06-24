@@ -555,6 +555,7 @@
     <Compile Include="ResponseModels\Core\GetALLRollComboRp.cs" />
     <Compile Include="ResponseModels\Core\GetAppSIPTelInfoBySIPNumberRp.cs" />
     <Compile Include="ResponseModels\Base\GetPreviewPrintOutInfoRp.cs" />
+    <Compile Include="ResponseModels\Core\GetCRMReqBookingQtyRp.cs" />
     <Compile Include="ResponseModels\Core\GetPitRequestCountRp.cs" />
     <Compile Include="ResponseModels\Core\GetTelebetTranFundInRequestCountRp.cs" />
     <Compile Include="ResponseModels\Core\GetPokerTranCentreCountRp.cs" />

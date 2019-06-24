@@ -69,6 +69,13 @@ namespace RollsMary.Data.DataContext.CRMDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLangCd);
 			return ((ISingleResult<GetCRMDBLookupResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetReqBookingQty")]
+		public ISingleResult<GetReqBookingQtyResult> GetReqBookingQty([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUserRid)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUserRid);
+			return ((ISingleResult<GetReqBookingQtyResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetServiceCounterResult
@@ -658,6 +665,50 @@ namespace RollsMary.Data.DataContext.CRMDataContext
 				if ((this._wCanSelect != value))
 				{
 					this._wCanSelect = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetReqBookingQtyResult
+	{
+		
+		private long _wUserRid;
+		
+		private int _wProgressQty;
+		
+		public GetReqBookingQtyResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserRid", DbType="BigInt NOT NULL")]
+		public long wUserRid
+		{
+			get
+			{
+				return this._wUserRid;
+			}
+			set
+			{
+				if ((this._wUserRid != value))
+				{
+					this._wUserRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wProgressQty", DbType="Int NOT NULL")]
+		public int wProgressQty
+		{
+			get
+			{
+				return this._wProgressQty;
+			}
+			set
+			{
+				if ((this._wProgressQty != value))
+				{
+					this._wProgressQty = value;
 				}
 			}
 		}
