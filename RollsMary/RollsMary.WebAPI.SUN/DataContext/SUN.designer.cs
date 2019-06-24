@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
     #endregion
 		
 		public SUNDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMary.Data.Properties.Settings.RollsMaryConnectionString"].ConnectionString, mappingSource)
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString1"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -21404,6 +21404,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 		
 		private System.Nullable<char> _wHighlyValued;
 		
+		private string _wCardNo;
+		
 		private System.Nullable<char> _wIsActivatePoker;
 		
 		public SUN_GetAgentResult()
@@ -21806,6 +21808,22 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 				if ((this._wHighlyValued != value))
 				{
 					this._wHighlyValued = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCardNo", DbType="NVarChar(50)")]
+		public string wCardNo
+		{
+			get
+			{
+				return this._wCardNo;
+			}
+			set
+			{
+				if ((this._wCardNo != value))
+				{
+					this._wCardNo = value;
 				}
 			}
 		}

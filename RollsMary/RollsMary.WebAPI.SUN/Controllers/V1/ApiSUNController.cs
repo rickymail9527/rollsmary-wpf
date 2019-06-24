@@ -1361,6 +1361,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         account_type_name = _m.wAccountTypeName,//AgentAccountTypeLst.Options_All.Where(w => w.Key == _m.wAccountType).Select(s => s.Title).FirstOrDefault() ?? "",
                         account_subtype_name = _m.wAccountSubTypeName,
                         highly_valued = _m.wHighlyValued ?? 'N',
+                        card_no = _m.wCardNo,
                         nationality = _m.wNationality,
                         birth_date = _m.wBirthDate,
                         id_card_no = _m.wIDNo,
