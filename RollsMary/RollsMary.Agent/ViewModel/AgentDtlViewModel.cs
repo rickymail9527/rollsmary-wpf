@@ -141,10 +141,10 @@ namespace RollsMary.Agent.ViewModel {
                 SetDtlTitleName(Lang.txtAgentDtl);
                 if (param.Key == "EditAgent" && LoginInfo.wIsCRM_AgentContactMethod) {
                     VisAddEditAgentExtMembership = Visibility.Visible;
-                    VisAddEditAgentSMSMessageSet = Visibility.Visible;
+                    //VisAddEditAgentSMSMessageSet = Visibility.Visible;
                 } else {
                     VisAddEditAgentExtMembership = Visibility.Collapsed;
-                    VisAddEditAgentSMSMessageSet = Visibility.Collapsed;
+                    // VisAddEditAgentSMSMessageSet = Visibility.Collapsed;
                 }
 
             } else if (param.Key == "NewStore" || param.Key == "EditStore") {
@@ -842,8 +842,16 @@ namespace RollsMary.Agent.ViewModel {
         public Visibility ChangeDetailAddressVisibility { get { return __ChangeDetailAddressVisibility; } set { Set(() => ChangeDetailAddressVisibility, ref __ChangeDetailAddressVisibility, value); } }
 
         //btnAgentSMSMessageSet
-        private Visibility __VisAddEditAgentSMSMessageSet = Visibility.Visible;
-        public Visibility VisAddEditAgentSMSMessageSet { get { return __VisAddEditAgentSMSMessageSet; } set { Set(() => VisAddEditAgentSMSMessageSet, ref __VisAddEditAgentSMSMessageSet, value); } }
+        private Visibility __VisAddEditAgentSMSMessageSet = Visibility.Collapsed;
+        public Visibility VisAddEditAgentSMSMessageSet {
+            get {
+                if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == "AGENTSMSMESSAGE" && q.wActionType != "MENU").Any()) {
+                    __VisAddEditAgentSMSMessageSet = Visibility.Visible;
+                }
+                return __VisAddEditAgentSMSMessageSet;
+            }
+            set { Set(() => VisAddEditAgentSMSMessageSet, ref __VisAddEditAgentSMSMessageSet, value); }
+        }
 
         //rbYes,rbNo
         private bool __HasRelation;

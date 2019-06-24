@@ -40,5 +40,7 @@ namespace RollsMary.Poker.Service {
         Task<GetPokerAgentRollLstRp> GetGetPokerAgentRollLst(GetPokerAgentRollLstRt pRt);
         Task<GetPokerAgentRollDtl_ByRowIDRp> GetPokerAgentRollDtl_ByRowID(GetPokerAgentRollDtl_ByRowIDRt pRt);
         Task<SetProcessPokerAgentRollRp> SetProcessPokerAgentRoll(SetProcessPokerAgentRollRt pRt);
+
+        GetPokerCompanyLstRp GetPokerCompanyLst();
     }
 }

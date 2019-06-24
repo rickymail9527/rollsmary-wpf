@@ -250,8 +250,8 @@ namespace RollsMary.Wcf.Services {
                             pRecType = pRt.pTransferModelExtend.RecType,
                             pUUID = pGUID,
                             pAgentCodeIn = pRt.pTransferModel.wAgentCodeIn,
-                            pUpdBy = pRt.pTransferModel.wUpdBy ?? 0
-
+                            pUpdBy = pRt.pTransferModel.wUpdBy ?? 0,
+                            bMainCompNo = pRt.pTransferModel.wCompNo
                         };
                         _info.SetPokerTranCentreResponse(rt, ref _ErrCode, ref _msg);
                     }
