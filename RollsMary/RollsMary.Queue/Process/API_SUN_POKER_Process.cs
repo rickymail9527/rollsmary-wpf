@@ -56,5 +56,11 @@ namespace RollsMary.Queue {
             //}
 
         }
+
+        public void ProcessSUN_PokerSyncEventCd(object data) {
+
+
+
+        }
     }
 }

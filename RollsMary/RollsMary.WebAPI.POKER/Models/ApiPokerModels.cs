@@ -41,6 +41,9 @@ namespace RollsMary.WebAPI.POKER.Models {
 
         [JsonProperty(PropertyName = "show_leave_player")]
         public bool? ShowLeavePlayer { get; set; }
+
+        [JsonProperty(PropertyName = "show_reserve_player")]
+        public bool? ShowReservePlayer { get; set; }
     }
 
     public class GetPokerTranDtlRt {

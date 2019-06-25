@@ -361,7 +361,7 @@ namespace RollsMary.WebAPI.POKER.Info {
             } else {
                 try {
                     using (POKERDataContext _dc = new POKERDataContext(__cs)) {
-                        List<GetPokerTranAgentLstResult> _resultLst = _dc.GetPokerTranAgentLst(pRt.PokaiAppRID, 0, pRt.TableCodeIn, pRt.CompNo, pRt.CageCodeIn, pRt.ShowLeavePlayer == null ? true : pRt.ShowLeavePlayer).ToList();
+                        List<GetPokerTranAgentLstResult> _resultLst = _dc.GetPokerTranAgentLst(pRt.PokaiAppRID, 0, pRt.TableCodeIn, pRt.CompNo, pRt.CageCodeIn, pRt.ShowLeavePlayer == null ? true : pRt.ShowLeavePlayer, pRt.ShowReservePlayer == null ? false : pRt.ShowReservePlayer).ToList();
                         List<GetPokerTranAgentCapitalLstResult> _resultChipAmtLst = _dc.GetPokerTranAgentCapitalLst(pRt.PokaiAppRID, 0, pRt.TableCodeIn, pRt.CompNo).ToList();
                         if (_resultLst.Count() > 0) {
                             foreach (GetPokerTranAgentLstResult item in _resultLst) {
@@ -440,7 +440,8 @@ namespace RollsMary.WebAPI.POKER.Info {
                                     CrtTimestamp = item.CrtTimestamp,
                                     CrtByCName = item.CrtByCName,
                                     HaveIVR = "N",
-                                    AccountType = item.AccountType
+                                    AccountType = item.AccountType,
+                                    isReservePlayer = item.isReservePlayer
                                 });
                             }
                         }
@@ -477,7 +478,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                 try {
                     using (POKERDataContext _dc = new POKERDataContext(__cs)) {
                         GetPokerTran_ByRowIDResult _result = _dc.GetPokerTran_ByRowID(pRt.PokaiAppRID, 0).ToList().FirstOrDefault();
-                        List<GetPokerTranAgentLstResult> _resultLst = _dc.GetPokerTranAgentLst(pRt.PokaiAppRID, 0, 0, 0, "", true).ToList();
+                        List<GetPokerTranAgentLstResult> _resultLst = _dc.GetPokerTranAgentLst(pRt.PokaiAppRID, 0, 0, 0, "", true, false).ToList();
                         //  List<GetPokerInsuranceTranResult> _resultLst1 = _dc.GetPokerInsuranceTran(pRt.PokaiAppRID, 0).ToList();
                         //  List<GetPokerInsuranceRatioResult> _resultLst2 = _dc.GetPokerInsuranceRatio(pRt.PokaiAppRID, 0, 0, "").ToList();
                         if (_result != null) {
@@ -1046,7 +1047,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                         List<GetPokerInsuranceRatioResult> _lst = new List<GetPokerInsuranceRatioResult>();
                         _lst = _dc.GetPokerInsuranceRatio("", 0, pRt.PokerInsTranRID, "A").ToList();
                         List<PokerTranAgentItem> _pokerTranAgentList = new List<PokerTranAgentItem>();
-                        List<GetPokerTranAgentLstResult> _resultLst = _dc.GetPokerTranAgentLst(pRt.PokaiAppRID, 0, 0, 0, "", true).Where(s => s.RecStage == "ACTIVE").ToList();
+                        List<GetPokerTranAgentLstResult> _resultLst = _dc.GetPokerTranAgentLst(pRt.PokaiAppRID, 0, 0, 0, "", true, false).Where(s => s.RecStage == "ACTIVE").ToList();
                         if (_result != null) {
                             _rp.RowID = _result.RowID;
                             _rp.SeqNo = _result.SeqNo;
