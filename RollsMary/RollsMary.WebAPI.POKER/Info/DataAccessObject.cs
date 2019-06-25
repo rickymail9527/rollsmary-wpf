@@ -440,7 +440,8 @@ namespace RollsMary.WebAPI.POKER.Info {
                                     CrtTimestamp = item.CrtTimestamp,
                                     CrtByCName = item.CrtByCName,
                                     HaveIVR = "N",
-                                    AccountType = item.AccountType
+                                    AccountType = item.AccountType,
+                                    isReservePlayer = item.isReservePlayer
                                 });
                             }
                         }

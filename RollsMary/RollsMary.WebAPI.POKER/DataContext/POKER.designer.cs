@@ -3716,7 +3716,7 @@ namespace RollsMary.WebAPI.POKER.DataContext {
 
         private long _PokerAgentRollRID;
 
-        private long _TableRID;
+        private System.Nullable<long> _TableRID;
 
         private System.Nullable<int> _CompNo;
 
@@ -3728,7 +3728,7 @@ namespace RollsMary.WebAPI.POKER.DataContext {
 
         private string _TableEName;
 
-        private long _PokerTranRID;
+        private System.Nullable<long> _PokerTranRID;
 
         private string _PokaiAppRID;
 
@@ -3754,15 +3754,15 @@ namespace RollsMary.WebAPI.POKER.DataContext {
 
         private string _AuthAgent_NickName;
 
-        private decimal _CapitalAmt;
+        private System.Nullable<decimal> _CapitalAmt;
 
-        private decimal _ChipAmt;
+        private System.Nullable<decimal> _ChipAmt;
 
         private System.Nullable<decimal> _PendingAmount;
 
-        private decimal _TableChipAmt;
+        private System.Nullable<decimal> _TableChipAmt;
 
-        private decimal _WinLossAmt;
+        private System.Nullable<decimal> _WinLossAmt;
 
         private string _SysRemark;
 
@@ -3776,21 +3776,21 @@ namespace RollsMary.WebAPI.POKER.DataContext {
 
         private string _RecStage;
 
-        private long _UpdBy;
+        private System.Nullable<long> _UpdBy;
 
         private string _UpdByCName;
 
-        private System.DateTime _UpdDT;
+        private System.Nullable<System.DateTime> _UpdDT;
 
-        private decimal _CompCommRate;
+        private System.Nullable<decimal> _CompCommRate;
 
-        private decimal _AgentCommRate;
+        private System.Nullable<decimal> _AgentCommRate;
 
-        private char _IsOwner;
+        private System.Nullable<char> _IsOwner;
 
-        private System.DateTime _CrtTimestamp;
+        private System.Nullable<System.DateTime> _CrtTimestamp;
 
-        private long _CrtBy;
+        private System.Nullable<long> _CrtBy;
 
         private string _CrtByCName;
 
@@ -3825,8 +3825,8 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_TableRID", DbType = "BigInt NOT NULL")]
-        public long TableRID {
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_TableRID", DbType = "BigInt")]
+        public System.Nullable<long> TableRID {
             get {
                 return this._TableRID;
             }
@@ -3897,8 +3897,8 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_PokerTranRID", DbType = "BigInt NOT NULL")]
-        public long PokerTranRID {
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_PokerTranRID", DbType = "BigInt")]
+        public System.Nullable<long> PokerTranRID {
             get {
                 return this._PokerTranRID;
             }
@@ -3909,7 +3909,7 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_PokaiAppRID", DbType = "VarChar(36) NOT NULL", CanBeNull = false)]
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_PokaiAppRID", DbType = "VarChar(36)")]
         public string PokaiAppRID {
             get {
                 return this._PokaiAppRID;
@@ -4053,8 +4053,8 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_CapitalAmt", DbType = "Decimal(18,4) NOT NULL")]
-        public decimal CapitalAmt {
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_CapitalAmt", DbType = "Decimal(18,4)")]
+        public System.Nullable<decimal> CapitalAmt {
             get {
                 return this._CapitalAmt;
             }
@@ -4065,8 +4065,8 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_ChipAmt", DbType = "Decimal(18,4) NOT NULL")]
-        public decimal ChipAmt {
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_ChipAmt", DbType = "Decimal(18,4)")]
+        public System.Nullable<decimal> ChipAmt {
             get {
                 return this._ChipAmt;
             }
@@ -4089,8 +4089,8 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_TableChipAmt", DbType = "Decimal(18,4) NOT NULL")]
-        public decimal TableChipAmt {
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_TableChipAmt", DbType = "Decimal(18,4)")]
+        public System.Nullable<decimal> TableChipAmt {
             get {
                 return this._TableChipAmt;
             }
@@ -4101,8 +4101,8 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_WinLossAmt", DbType = "Decimal(18,4) NOT NULL")]
-        public decimal WinLossAmt {
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_WinLossAmt", DbType = "Decimal(18,4)")]
+        public System.Nullable<decimal> WinLossAmt {
             get {
                 return this._WinLossAmt;
             }
@@ -4113,7 +4113,7 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_SysRemark", DbType = "NVarChar(200) NOT NULL", CanBeNull = false)]
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_SysRemark", DbType = "NVarChar(200)")]
         public string SysRemark {
             get {
                 return this._SysRemark;
@@ -4125,7 +4125,7 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_SMSRemark", DbType = "NVarChar(200) NOT NULL", CanBeNull = false)]
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_SMSRemark", DbType = "NVarChar(200)")]
         public string SMSRemark {
             get {
                 return this._SMSRemark;
@@ -4173,7 +4173,7 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_RecStage", DbType = "VarChar(10) NOT NULL", CanBeNull = false)]
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_RecStage", DbType = "VarChar(10)")]
         public string RecStage {
             get {
                 return this._RecStage;
@@ -4185,8 +4185,8 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_UpdBy", DbType = "BigInt NOT NULL")]
-        public long UpdBy {
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_UpdBy", DbType = "BigInt")]
+        public System.Nullable<long> UpdBy {
             get {
                 return this._UpdBy;
             }
@@ -4209,8 +4209,8 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_UpdDT", DbType = "DateTime2 NOT NULL")]
-        public System.DateTime UpdDT {
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_UpdDT", DbType = "DateTime2")]
+        public System.Nullable<System.DateTime> UpdDT {
             get {
                 return this._UpdDT;
             }
@@ -4221,8 +4221,8 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_CompCommRate", DbType = "Decimal(18,4) NOT NULL")]
-        public decimal CompCommRate {
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_CompCommRate", DbType = "Decimal(18,4)")]
+        public System.Nullable<decimal> CompCommRate {
             get {
                 return this._CompCommRate;
             }
@@ -4233,8 +4233,8 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_AgentCommRate", DbType = "Decimal(18,4) NOT NULL")]
-        public decimal AgentCommRate {
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_AgentCommRate", DbType = "Decimal(18,4)")]
+        public System.Nullable<decimal> AgentCommRate {
             get {
                 return this._AgentCommRate;
             }
@@ -4245,8 +4245,8 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_IsOwner", DbType = "Char(1) NOT NULL")]
-        public char IsOwner {
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_IsOwner", DbType = "Char(1)")]
+        public System.Nullable<char> IsOwner {
             get {
                 return this._IsOwner;
             }
@@ -4257,8 +4257,8 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_CrtTimestamp", DbType = "DateTime2 NOT NULL")]
-        public System.DateTime CrtTimestamp {
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_CrtTimestamp", DbType = "DateTime2")]
+        public System.Nullable<System.DateTime> CrtTimestamp {
             get {
                 return this._CrtTimestamp;
             }
@@ -4269,8 +4269,8 @@ namespace RollsMary.WebAPI.POKER.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_CrtBy", DbType = "BigInt NOT NULL")]
-        public long CrtBy {
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_CrtBy", DbType = "BigInt")]
+        public System.Nullable<long> CrtBy {
             get {
                 return this._CrtBy;
             }
