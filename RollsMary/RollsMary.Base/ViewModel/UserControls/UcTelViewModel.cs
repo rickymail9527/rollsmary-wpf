@@ -31,6 +31,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private List<object> __AppData;
         public List<object> AppData { get { return __AppData; } set { Set(() => AppData, ref __AppData, value); } }
 
+        private List<object> __SCSMSData;
+        public List<object> SCSMSData { get { return __SCSMSData; } set { Set(() => SCSMSData, ref __SCSMSData, value); } }
+
         private List<object> __SMSCRMData;
         public List<object> SMSCRMData { get { return __SMSCRMData; } set { Set(() => SMSCRMData, ref __SMSCRMData, value); } }
 
@@ -83,7 +86,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             SetCheckAll = true;
         }
 
-        private bool __SetCheckAll=false;
+        private bool __SetCheckAll = false;
         public bool SetCheckAll { get { return __SetCheckAll; } set { Set(() => SetCheckAll, ref __SetCheckAll, value); } }
 
         #endregion

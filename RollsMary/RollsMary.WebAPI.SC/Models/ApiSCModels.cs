@@ -33,6 +33,7 @@ namespace RollsMary.WebAPI.SC.Models {
         public string curr_code { get; set; } = "HKD";
         public string dial_code { get; set; } = "";
         public string phone_no { get; set; } = "";
+        public string sys_source_theme { get; set; }
     }
 
     //1.2 Set Verify All Type of Password (One Time and IVR password)
@@ -835,11 +836,6 @@ public enum OPERATION {
     REFUND
 }
 
-public class BTMInfoSuccessRt {
-    public string deviceId { get; set; }
-    public long requestId { get; set; }
-    public string token { get; set; }
-}
 
 public class SC_GetCompanyLstV2Rp : WsMsg {
     [JsonProperty("result")]

@@ -791,6 +791,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSpecialIOUTran_ByRefNoTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetWynnPointByAgentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.OnlyMsgRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

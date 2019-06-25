@@ -13,6 +13,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = "SUNPPL", Title = "SP" });
             _lst.Add(new Option() { Key = "SUNPPL_ID", Title = "SP" });
             _lst.Add(new Option() { Key = "SUNSMS", Title = "SC" });
+            _lst.Add(new Option() { Key = "SMS_SC", Title = "SCSMS" });
             _lst.Add(new Option() { Key = "INT", Title = RollsMary.Share.Resources.Lang.txtStore });
         }
 

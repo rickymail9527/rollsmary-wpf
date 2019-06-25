@@ -20,7 +20,7 @@ namespace RollsMary.Share.CRM.Converter {
         public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture) {
             var _result = false;
 
-            if (values?.Length == 2 && values[0] != null && values[1] != null && values[0] is string && (values[1] is string || values[1] is IEnumerable<string>)) {
+            if (values?.Length == 2 && values[0] != null && values[1] != null && (values[0] is string || values[0] is char) && (values[1] is string || values[1] is char || values[1] is IEnumerable<string>)) {
                 var _value = values[0]?.ToString();
 
                 var _items = default(IEnumerable<string>);

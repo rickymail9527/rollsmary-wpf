@@ -57,6 +57,14 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\RollsMary.Data\RollsMary.Data.csproj">
+      <Project>{a3ad43ae-44fc-4ffd-949c-0dd2b51c7cf5}</Project>
+      <Name>RollsMary.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\RollsMary.WebAPI.CRM\RollsMary.WebAPI.CRM.csproj">
       <Project>{2000ec43-53c1-4ca2-860e-f08c641ed539}</Project>
       <Name>RollsMary.WebAPI.CRM</Name>

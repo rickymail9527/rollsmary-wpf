@@ -1757,7 +1757,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
         #endregion
 
-        public List<SUNMD_GetVIPLiveStaffMonitorListResult> SUNMD_GetVIPLiveStaffMonitorList(long pUsrRId) {
+        public List<SUNMD_GetVIPLiveStaffMonitorListResult> SUNMD_GetVIPLiveStaffMonitorList(long? pUsrRId) {
             List<SUNMD_GetVIPLiveStaffMonitorListResult> result = null;
 
             using (SUNVIPDataContext _dc = new SUNVIPDataContext(__cs)) {

@@ -2589,7 +2589,9 @@ namespace RollsMary.Data.Infos.Rolling {
                     string _pXMLDtlStr = Transform.ToXML<RollingCentreCheckOut_TransferModel>(pRt.pTransferXML).InnerXml;
                     pRollingDtlXML = XElement.Parse(_pXMLDtlStr);
 
-                    _rtnList = _dc.SetRollingCentreExchange(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRollingDtlXML, ref pTransferXml, pRt.bNonceToken, pRt.pTryRun, ref pGUID, ref pErrCode, ref pMsg).ToList();
+                    XElement pTransferResultXml = null;
+
+                    _rtnList = _dc.SetRollingCentreExchange(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRollingDtlXML, ref pTransferXml, ref pTransferResultXml, pRt.bNonceToken, pRt.pTryRun, 'Y', ref pGUID, ref pErrCode, ref pMsg).ToList();
                 }
 
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {

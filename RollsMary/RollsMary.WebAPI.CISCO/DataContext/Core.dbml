@@ -289,4 +289,15 @@
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spa.SetApiAuthDone_ReferGuid" Method="SetApiAuthDone_ReferGuid">
+    <Parameter Name="pReferGuid" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pGUID" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pIsSuccess" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pQueryStr" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
+    <ElementType Name="SetApiAuthDone_ReferGuidResult">
+      <Column Name="" Member="Column1" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

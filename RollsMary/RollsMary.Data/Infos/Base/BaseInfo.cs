@@ -33,6 +33,7 @@ namespace RollsMary.Data.Infos.Base {
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
         private string connectionString_sunerp = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+        private string connectionString_sunerpRpt = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
 
         public List<GetCheckActionAuthorityResult> GetCheckActionAuthority(GetCheckActionAuthorityRt pRt, ref string pMsg) {
             List<GetCheckActionAuthorityResult> _rtnList = null;
@@ -348,7 +349,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetTransferAllTranResult> GetTransferAllTran(GetByGUIDRt pRt, ref string pMsg) {
             List<GetTransferAllTranResult> _rtnList = new List<GetTransferAllTranResult>();
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _rtnList = _dc.GetTransferAllTran(pRt.pGuid).ToList();
                 }
                 pMsg = "OK";
@@ -1905,6 +1906,25 @@ namespace RollsMary.Data.Infos.Base {
             return _data;
         }
 
+        public GetExpTranCard_ByRowIDResult GetExpTranCard_ByRowId(GetByRowIdRt_Base pRt, ref string pMsg) {
+            GetExpTranCard_ByRowIDResult _rtn = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    var _lineGrp = "";
+                    _dc.GetLineGrp(String.IsNullOrWhiteSpace(pRt.bUsrId) ? pRt.bFromIPadUserId : pRt.bUsrId, ref _lineGrp);
+                    _rtn = _dc.GetExpTranCard_ByRowID(pRt.RowID, _lineGrp).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
         public List<GetAgentSummaryCredit_IOUPenalty_V2Result> GetAgentSummaryCredit_IOUPenalty_V2(GetAgentSummaryCredit_IOUPenalty_V2Rt pRt, ref string pMsg) {
             List<GetAgentSummaryCredit_IOUPenalty_V2Result> _rtnList = new List<GetAgentSummaryCredit_IOUPenalty_V2Result>();
             try {
@@ -2774,6 +2794,8 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+
+
         public SCMv2APIRespModel CallPreFundInComplete_EasyBet(long pTelebetTranDtlRowID, GetTelebetTranLstResult pTelebetTran) {
             SCMv2APIRespModel _rtn = new SCMv2APIRespModel();
             Dictionary<string, string> _dict = new Dictionary<string, string>();
@@ -2843,6 +2865,11 @@ namespace RollsMary.Data.Infos.Base {
                 return _rtn;
             }
         }
+
+
+
+
+
 
         public void SetTelebetTranAndDtl(long pTelebetTranDtlRowID, long pTelebetTranRowID, SCMv2APIRespModel pV2RespModel, GetTelebetTranLstResult pTelebetTranLst, ref int? pErrCode, ref string pMsg) {
             List<GetTelebetTranDtlResult> _telebetDtlLst = new List<GetTelebetTranDtlResult>();
@@ -2925,6 +2952,99 @@ namespace RollsMary.Data.Infos.Base {
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("SetTelebetTran_Base", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetSMSTemplateByTemplatePrefixResult> GetSMSTemplateByTemplatePrefix(GetSMSTemplateByTemplatePrefixRt pRt, ref string pMsg) {
+            List<GetSMSTemplateByTemplatePrefixResult> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSMSTemplateByTemplatePrefix(pRt.pTemplateTypePrefix).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSMSTemplateByTemplatePrefix", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+
+
+        public List<GetAgentCardResult> GetAgentCard(GetAgentCardRt pRt, ref string pMsg) {
+            List<GetAgentCardResult> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentCard(pRt.pAgentCodeIn, pRt.pHolderName, pRt.pStatus, pRt.pCardGroup, pRt.bUserLineGrp, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+
+
+
+        public List<GetAgentAuthTelByAgentCodeInResult> GetAgentAuthTelByAgentCodeIn(GetAgentAuthTelByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetAgentAuthTelByAgentCodeInResult> list = null;
+
+            try {
+                using (var dc = new BaseDataContext(connectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    list = dc.GetAgentAuthTelByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetAgentAuthTelByAgentCodeIn", e);
+            }
+
+            return list;
+        }
+
+        public List<GetSMSLang_ByAgentCodeInResult> GetSMSLang_ByAgentCodeIn(GetSMSLang_ByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetSMSLang_ByAgentCodeInResult> list = null;
+
+            try {
+                using (var dc = new BaseDataContext(connectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    list = dc.GetSMSLang_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetSMSLang_ByAgentCodeIn", e);
+            }
+
+            return list;
+        }
+
+
+        public List<GetSMSHistoryBySMSTypeResult> GetSMSHistoryBySMSType(GetSMSHistoryBySMSTypeRt pRt, ref string pMsg) {
+
+            List<GetSMSHistoryBySMSTypeResult> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSMSHistoryBySMSType(pRt.pReferRowID, pRt.pSMSType).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSMSHistoryBySMSType", _ex);
                 throw new Exception(_ex.Message);
             }
         }

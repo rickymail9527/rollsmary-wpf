@@ -50,6 +50,7 @@ namespace RollsMary.Base.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupTeamMemberListViewModel>();
                 SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV2ViewModel>();
                 SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV3ViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupExpenseSMSPreviewViewModel>();
 
                 //   SimpleIoc.Default.Register<UserControls.UcAgentViewV2Model>();
 
@@ -94,7 +95,7 @@ namespace RollsMary.Base.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupTeamMemberListViewModel>();
                 SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV2ViewModel>();
                 SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV3ViewModel>();
-
+                SimpleIoc.Default.Register<Popup.PopupExpenseSMSPreviewViewModel>();
                 //   SimpleIoc.Default.Register<UserControls.UcAgentViewV2Model>();
 
             }
@@ -158,6 +159,13 @@ namespace RollsMary.Base.ViewModel {
         public static Popup.PopupListViewModel PopupList(string pKey) {
             string _key = Func.Get_RealKey<Popup.PopupListViewModel>(pKey);
             Popup.PopupListViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupListViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupExpenseSMSPreviewViewModel PopupExpenseSMSPreviewView(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupExpenseSMSPreviewViewModel>(pKey);
+            Popup.PopupExpenseSMSPreviewViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupExpenseSMSPreviewViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -398,6 +406,7 @@ namespace RollsMary.Base.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupTeamMemberListViewModel>();
             SimpleIoc.Default.Unregister<CRMDashboard.UCMDAgentListV2ViewModel>();
             SimpleIoc.Default.Unregister<CRMDashboard.UCMDAgentListV3ViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupExpenseSMSPreviewViewModel>();
             //     SimpleIoc.Default.Unregister<UserControls.UcAgentViewV2Model>();
 
         }

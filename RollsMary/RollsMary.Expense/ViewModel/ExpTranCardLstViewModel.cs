@@ -242,7 +242,7 @@ namespace RollsMary.Expense.ViewModel {
                 InquiryModel.pFromDate = null;
                 InquiryModel.pToDate = null;
                 InquiryModel.pExpGroup = "UO";
-                InquiryModel.pLocationGrp = LoginInfo.wCompLocationGrp;
+                InquiryModel.pLocationGrp = _spvm.UcCompanyVM.SelectedLocation.wLocationGrp;
                 InquiryModel.pCurrCode = _spvm.UcCompanyVM.wCurrCode;
                 InquiryModel.pExpSite = "";
                 InquiryModel.pCardNo = _spvm.wText1;

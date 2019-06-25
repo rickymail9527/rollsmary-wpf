@@ -183,6 +183,15 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                                 _rslt.result = "7";
                                 _rslt.code = "0";
                                 _rslt.msg = "";
+
+                                try {
+                                    int? _setApiErrCode = 0;
+                                    string _setApiErrMsg = "";
+                                    SetApiAuthDone(model.guid, _dc, ref _setApiErrCode, ref _setApiErrMsg);
+                                } catch (Exception) {
+
+                                }
+            
                             } else {
                                 model.status = "0006";
                                 _rslt.result = "6";
@@ -491,6 +500,11 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
             long? _rsltRID = -1;
 
             pDc.SetPushData(_XML, 'I', 0, "", ref pErrCode, ref _msg, ref _rsltRID);
+        }
+
+
+        private void SetApiAuthDone(string pGuid, CoreDataContext pDc, ref int? pErrCode, ref string pErrMsg) {
+            pDc.SetApiAuthDone_ReferGuid(pGuid, "", 'Y', "", ref pErrCode, ref pErrMsg); 
         }
 
         [ActionName("get_caller_info")]

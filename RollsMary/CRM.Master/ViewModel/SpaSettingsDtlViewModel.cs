@@ -372,7 +372,7 @@ namespace CRM.Master.ViewModel {
                 pStatus = 'A',
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 999,
+                bPageSize = int.MaxValue,
                 bIp = LoginInfo.wCurrentIp
             };
             GetHotelRp _rp = __repository.GetHotel(_rt);

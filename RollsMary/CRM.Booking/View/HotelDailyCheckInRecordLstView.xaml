@@ -13,38 +13,26 @@
         <convert:CRMStatusConverter x:Key="StatusConverterKey" />
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
     </local:BaseCore.Resources>
+
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-            <TextBlock
-                DockPanel.Dock="Top"
-                Style="{StaticResource TextStyle_ModuleHeader}"
-                Text="{x:Static lang:Lang.typeHOTELDAILYCHECKINRECORDLST_Core}" />
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeHOTELDAILYCHECKINRECORDLST_Core}" />
             <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" />
-            <uc:UcPagerView
-                DockPanel.Dock="Bottom"
-                HorizontalAlignment="Right"
-                DataContext="{Binding UcPagerVM}" />
+            <uc:UcPagerView DockPanel.Dock="Bottom" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM}" />
             <b:ListViewEx
-                x:Name="lvHotelDailyCheckIn"
                 b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
                 b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
                 b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
-                b:GridViewSort.PagerObj="{Binding ElementName=lvHotelDailyCheckIn}"
                 ContextMenu="{StaticResource Template_ContextMenu_All}"
-                ItemsSource="{Binding HotelDailyCheckInRecordData}"
+                ItemsSource="{Binding HotelDailyCheckInLst, Mode=OneWay}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                ScrollViewer.VerticalScrollBarVisibility="Visible"
-                SelectionMode="Single"
-                Tag="HotelDailyCheckInRecordsData">
+                ScrollViewer.VerticalScrollBarVisibility="Visible">
                 <b:ListViewEx.View>
                     <GridView>
                         <GridViewColumn Header="{x:Static lang:Lang.wAction}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <Button
-                                        Command="{Binding Path=DataContext.DisplayDetail, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                        CommandParameter="{Binding}"
-                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                    <Button Command="{Binding Path=DataContext.ShowCheckInDetailCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -74,6 +62,10 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wRoomPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryRoomPrice}" />
                         <!--  成本  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryCost}" />
+                        <!-- 早餐費用 -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wBreakfastPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wBreakfastAmt}" />
+                        <!-- 加床費用 -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wExtraBedPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wExtraBedAmt}" />
                         <!--  續房  -->
                         <GridViewColumn Header="{x:Static lang:Lang.txtQueryExtent}">
                             <GridViewColumn.CellTemplate>
@@ -126,10 +118,7 @@
                         <!--  建立日期  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.wCreateDate}" />
                         <!--  經手人  -->
-                        <GridViewColumn
-                            b:GridViewSort.PropertyName="wUpdByCName"
-                            DisplayMemberBinding="{Binding wUpdByCName}"
-                            Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
+                        <GridViewColumn b:GridViewSort.PropertyName="wUpdByCName" DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
                         <!--  經手日期  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                     </GridView>

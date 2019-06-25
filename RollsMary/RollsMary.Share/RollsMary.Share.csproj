@@ -129,6 +129,7 @@
     <Compile Include="CRM\Converter\DateTimeFormatExtension.cs" />
     <Compile Include="CRM\Converter\DigitalValidatorExtension.cs" />
     <Compile Include="CRM\Converter\GetTypeExtension.cs" />
+    <Compile Include="CRM\Converter\IsNotNullOrWhiteSpaceExtension.cs" />
     <Compile Include="CRM\Converter\MultiBooleanOperatorExtension.cs" />
     <Compile Include="CRM\Converter\MultiBooleanToVisibilityExtension.cs" />
     <Compile Include="CRM\Converter\NotInListExtension.cs" />
@@ -181,6 +182,8 @@
     <Compile Include="Global\Constants\ConstantString.cs" />
     <Compile Include="Global\ErrorCode.cs" />
     <Compile Include="Global\IconFontFamilyExtension.cs" />
+    <Compile Include="Global\OptionLst\AgentLineGrpType.cs" />
+    <Compile Include="Global\OptionLst\AgentTypeLst.cs" />
     <Compile Include="Global\OptionLst\APPSIPStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\DepositSearchTypeLst.cs" />
     <Compile Include="Global\OptionLst\EPlayTypeLst.cs" />
@@ -999,6 +1002,7 @@
     <Compile Include="Models\CountryCodeModel.cs" />
     <Compile Include="Models\CustWinLossModel.cs" />
     <Compile Include="Models\DualMonDataModel.cs" />
+    <Compile Include="Models\SMS\APISMSModel.cs" />
     <Compile Include="Models\SMS\CustWinLossRemarkModel.cs" />
     <Compile Include="Models\SMS\GetOperateTranDtl_PLACEModel.cs" />
     <Compile Include="Models\SMS\SetSMSCentreModel.cs" />
@@ -1023,6 +1027,7 @@
     <Compile Include="Models\SMS\SMSEasyBetAgentDaily_CustModel.cs" />
     <Compile Include="Models\SMS\SMSEasyBetDailyModel.cs" />
     <Compile Include="Models\SMS\SMSEasyBetDaily_TypeModel.cs" />
+    <Compile Include="Models\SMS\SMSExpenseModel.cs" />
     <Compile Include="Models\SMS\SMSForeignTranDtlModel.cs" />
     <Compile Include="Models\SMS\SMSFirstRollFollowModel.cs" />
     <Compile Include="Models\SMS\SMSIntroduceFollowStaffModel.cs" />

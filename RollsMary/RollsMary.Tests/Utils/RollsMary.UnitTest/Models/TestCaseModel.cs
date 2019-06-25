@@ -22,5 +22,7 @@
         public string wKeyValue { get; set; }
         public string wDBName { get; set; }
         public string wTableName { get; set; }
+        public string wSqlBody { get; set; }
+        public string wMappingID { get; set; }
     }
 }

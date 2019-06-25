@@ -2725,6 +2725,25 @@ namespace RollsMary.Data.Infos.Settlement {
             return _result;
 
         }
+
+        public List<GetWynnPointByAgentResult> GetWynnPointByAgent(GetWynnPointByAgentRt pRt, ref string pMsg) {
+            List<GetWynnPointByAgentResult> _rtnList = new List<GetWynnPointByAgentResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetWynnPointByAgent(pRt.pAgentCodeIn, pRt.pYearMth).ToList();
+
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetOutstandingBFPointListByAgent_Settlement", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+
     }
 }
 

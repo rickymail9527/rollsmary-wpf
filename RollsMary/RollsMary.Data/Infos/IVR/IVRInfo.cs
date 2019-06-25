@@ -18,7 +18,7 @@ namespace RollsMary.Data.Infos.IVR {
 
     public class IVRInfo {
         private string ivrConnectionString = RollsMary.Data.Properties.Settings.Default.cisco_ivrConnectionString;
-        private string connectionString = Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         Ipad3BoUtils _ipadUtils = new Ipad3BoUtils();
 
         private const string __publickey_SCService = "BgIAAACkAABSU0ExAAgAAAEAAQDVmGfxNNdy13KdvQP2Mf9z7gwGSGWRZcA3AP3JOHvYNAQvbTEf4LTyyE74Hvzu4GEuR/wPXUatkdDphHRlKMzppqU117u6mveYz3DaLPEuL9WnGdbEjCrt4ola+BROgvOAtvkQV7Sa5My12th75YDq1lHgH6DShjlm/M7eITMO1iLCgL25oUT+OkLqyWjsYtFdZx8yOo/VW3PL/tVn3b51DfccR4TGd3pUukVr/JjAUfXpShJXnZllcvrnUHcNUxZX39gTGnQEuh577xMl9urIsYP274S/yu/LXRxji4dNFl5Ex47K00/Nu9dgDd1xpcGWa6NW6HdmQSLkTEsKIijG";

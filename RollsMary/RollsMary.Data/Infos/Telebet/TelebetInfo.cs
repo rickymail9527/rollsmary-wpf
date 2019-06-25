@@ -2258,6 +2258,7 @@ namespace RollsMary.Data.Infos.Telebet {
             List<SCMv3_ActionTelebetExchangeResult> _rtnList = null;
             try {
                 using (TelebetDataContext _dc = new TelebetDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.SCMv3_ActionTelebetExchange(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRt.pAdmissionID,
                         pRt.pUpdBy, pRt.pAuthBy, pRt.pTryRun, pRt.pRefRid, "", ref pErrCode, ref pMsg, ref pGuid).ToList();
                 }
@@ -2666,7 +2667,7 @@ namespace RollsMary.Data.Infos.Telebet {
                                         OperationMonitorTableRt _rt = new OperationMonitorTableRt();
                                         _rt.admissionId = _admissionID;
                                         try {
-                                            OperationMonitorTableRp _rtn = Utils.CallApi<OperationMonitorTableRp>(_SCMEndPoint, "/api/v3/common/operationMonitorTable", _rt);
+                                            OperationMonitorTableRp _rtn = Utils.CallApi<OperationMonitorTableRp>(_SCMEndPoint, "/api/v3/common/operationMonitorTable", _rt, 5000, Utils.CallApiMethod.GET);
                                             if (_rtn != null && !string.IsNullOrEmpty(_rtn.tableName)) {
                                                 _dc.SCM_OpTeleBetMonitoringSMS("BUYCHIP", _admissionID, _rtn.tableName, 0, 0);
                                             }

@@ -195,7 +195,7 @@ namespace RollsMary.TeleBet.ViewModel {
             if (ParamIn.bFlowCd == "SCMv3_APlay" && CapitalType == "CHIPB_MARKER") {
                 //Check金額是否一致
                 if (TelebetTranFundInRequestByRowID.Amount != ((AmountChipB ?? 0) + (AmountMarker ?? 0))) {
-                    ShowMessage(DialogType.Warning, "卡錢+出M的金額與出碼金額不一致");
+                    ShowMessage(DialogType.Warning, Lang.msgErrorChipB_MarkerAmtNotMatch);
                     return false;
                 }
 
@@ -282,7 +282,7 @@ namespace RollsMary.TeleBet.ViewModel {
                         pCapitalType = CapitalType,
                         pAmountChipB = AmountChipB ?? 0,
                         pAmountMarker = AmountMarker ?? 0,
-                        pUpdBy = TelebetTranFundInRequestByRowID.RefRID
+                        pUpdBy = base.UpdateUserRid ?? 0
 
                     };
                     SetTelebetTranDtlExtRp _rtnExt = await __repository.SetTelebetTranDtlExtAsync(_rtExt);

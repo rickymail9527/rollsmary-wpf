@@ -113,6 +113,7 @@ namespace RollsMary.Agent.ViewModel {
         private ObservableCollection<SMSTelModel> __TelData = new ObservableCollection<SMSTelModel>();
         private List<GetUsrSMSGroupSetResult> __SMSData = new List<GetUsrSMSGroupSetResult>();
         private List<GetUsrSMSGroupSetResult> __AppData = new List<GetUsrSMSGroupSetResult>();
+        private List<GetUsrSMSGroupSetResult> __SCSMSData = new List<GetUsrSMSGroupSetResult>();
         private List<GetCRMAgentSMSPreferenceResult> __SMSCRMData = new List<GetCRMAgentSMSPreferenceResult>();
         private DataList<GetUsrSMSTel_ByAgentCodeInResult> __SMSInputDataList = new DataList<GetUsrSMSTel_ByAgentCodeInResult>();
         private List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
@@ -424,6 +425,8 @@ namespace RollsMary.Agent.ViewModel {
                 __IsAuthNeeded = true;
             if (__AppData.Count != UcTelVM.AppData.Count)
                 __IsAuthNeeded = true;
+            if (__SCSMSData.Count != UcTelVM.SCSMSData.Count)
+                __IsAuthNeeded = true;
             if (__SMSCRMData.Count != UcTelVM.SMSCRMData.Count)
                 __IsAuthNeeded = true;
             if (__SMSInputDataList.Count != UcTelInputVM.InputDataList.Count)
@@ -469,9 +472,24 @@ namespace RollsMary.Agent.ViewModel {
                 for (int i = 0; i < __AppData.Count; i++) {
                     if (UcTelVM.AppData[i] != null &&
                        (!__AppData[i].wSMSGrp.Equals((UcTelVM.AppData[i] as GetUsrSMSGroupSetResult).wSMSGrp) ||
-                        !__SMSData[i].wStatus.Equals((UcTelVM.SMSData[i] as GetUsrSMSGroupSetResult).wStatus) ||
+                        !__AppData[i].wStatus.Equals((UcTelVM.SMSData[i] as GetUsrSMSGroupSetResult).wStatus) ||
                         !__AppData[i].wOutputType.Equals((UcTelVM.AppData[i] as GetUsrSMSGroupSetResult).wOutputType)) && (
                         !__AppData[i].wAgentCodeIn.Equals((UcTelVM.AppData[i] as GetUsrSMSGroupSetResult).wAgentCodeIn) ||
+                        !ParamIn.bActionType.Equals(ActionType.INSERT))) {
+                        __IsAuthNeeded = true;
+                        break;
+                    }
+                }
+
+            }
+
+            if (!__IsAuthNeeded) {
+                for (int i = 0; i < __SCSMSData.Count; i++) {
+                    if (UcTelVM.SCSMSData[i] != null &&
+                       (!__SCSMSData[i].wSMSGrp.Equals((UcTelVM.SCSMSData[i] as GetUsrSMSGroupSetResult).wSMSGrp) ||
+                        !__SCSMSData[i].wStatus.Equals((UcTelVM.SCSMSData[i] as GetUsrSMSGroupSetResult).wStatus) ||
+                        !__SCSMSData[i].wOutputType.Equals((UcTelVM.SCSMSData[i] as GetUsrSMSGroupSetResult).wOutputType)) && (
+                        !__SCSMSData[i].wAgentCodeIn.Equals((UcTelVM.SCSMSData[i] as GetUsrSMSGroupSetResult).wAgentCodeIn) ||
                         !ParamIn.bActionType.Equals(ActionType.INSERT))) {
                         __IsAuthNeeded = true;
                         break;
@@ -1348,8 +1366,7 @@ namespace RollsMary.Agent.ViewModel {
         public List<Option> AgentAccountTypeLst {
             //OP#12731 - 代理,玩家及股東級別
             get { return __agentAccountTypeLst; }
-            set
-            {
+            set {
                 Set(() => AgentAccountTypeLst, ref __agentAccountTypeLst, value);
             }
         }
@@ -3185,15 +3202,26 @@ namespace RollsMary.Agent.ViewModel {
                 foreach (var item in Share.Global.OptionLst.SMSGroupTypeLst.Options_Agent) {
                     UsrSMSGroupSet.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = item.Key, wOutputType = "SMS_UO", wStatus = 'A' });
                     UsrSMSGroupSet.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = item.Key, wOutputType = "APP_UO", wStatus = 'A' });
+                    //UsrSMSGroupSet.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = item.Key, wOutputType = "SMS_SC", wStatus = 'T' });
+                }
+
+
+                if (UsrSMSGroupSet.Where(s => s.wOutputType == "SMS_SC").Count() == 0) {
+                    foreach (var item in Share.Global.OptionLst.SMSGroupTypeLst.Options_Agent) {
+                        UsrSMSGroupSet.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = item.Key, wOutputType = "SMS_SC", wStatus = 'T' });
+                    }
                 }
 
 
                 UcTelVM.SMSData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "SMS_UO"));
                 UcTelVM.AppData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "APP_UO"));
+                UcTelVM.SCSMSData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "SMS_SC"));
                 foreach (GetUsrSMSGroupSetResult result in UcTelVM.SMSData)
                     __SMSData.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = result.wSMSGrp, wOutputType = "SMS_UO", wStatus = result.wStatus });
                 foreach (GetUsrSMSGroupSetResult result in UcTelVM.AppData)
                     __AppData.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = result.wSMSGrp, wOutputType = "APP_UO", wStatus = result.wStatus });
+                foreach (GetUsrSMSGroupSetResult result in UcTelVM.SCSMSData)
+                    __SCSMSData.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = result.wSMSGrp, wOutputType = "SMS_SC", wStatus = result.wStatus });
 
                 LoadCRMAgentSMSPreference("");
                 UcNationVM.LoadNationData(AgentNation, string.Empty, string.Empty, string.Empty);
@@ -3282,12 +3310,21 @@ namespace RollsMary.Agent.ViewModel {
                     }
                 }
 
+                if (UsrSMSGroupSet.Where(s => s.wOutputType == "SMS_SC").Count() == 0) {
+                    foreach (var item in Share.Global.OptionLst.SMSGroupTypeLst.Options_Agent) {
+                        UsrSMSGroupSet.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = item.Key, wOutputType = "SMS_SC", wStatus = 'T', wAgentCodeIn = pAgentCodeIn });
+                    }
+                }
+
                 UcTelVM.SMSData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "SMS_UO"));
                 UcTelVM.AppData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "APP_UO"));
+                UcTelVM.SCSMSData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "SMS_SC"));
                 foreach (GetUsrSMSGroupSetResult result in UcTelVM.SMSData)
                     __SMSData.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = result.wSMSGrp, wOutputType = "SMS_UO", wStatus = result.wStatus, wAgentCodeIn = result.wAgentCodeIn });
                 foreach (GetUsrSMSGroupSetResult result in UcTelVM.AppData)
                     __AppData.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = result.wSMSGrp, wOutputType = "APP_UO", wStatus = result.wStatus, wAgentCodeIn = result.wAgentCodeIn });
+                foreach (GetUsrSMSGroupSetResult result in UcTelVM.SCSMSData)
+                    __SCSMSData.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = result.wSMSGrp, wOutputType = "SMS_SC", wStatus = result.wStatus, wAgentCodeIn = result.wAgentCodeIn });
 
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
@@ -4197,12 +4234,12 @@ namespace RollsMary.Agent.ViewModel {
                         wAccountTypeFm = __wAccountType_Org == null ? string.Empty : __wAccountType_Org,
                         wAccountTypeTo = AgentDtlResult.wAccountType,
                         wUpdBy = base.UpdateUserRid ?? 0,
-                        wUpdDt = DateTime.UtcNow.AddHours(8),                        
+                        wUpdDt = DateTime.UtcNow.AddHours(8),
                         wStatus = '-',
                         wNormalCount = 0,
                         wStarCount = 0,
                         wKingCount = 0,
-                        wRollingAmt = 0,                        
+                        wRollingAmt = 0,
                         wIsManual = 'Y'
                     };
 

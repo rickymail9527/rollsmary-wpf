@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace RollsMary.Share.Global {
 
@@ -57,46 +58,69 @@ namespace RollsMary.Share.Global {
             return pTaskKey + "_" + __taskKeyCountDict[pTaskKey].ToString();
         }
 
+        public static List<TypeKeyTaskModel> TypeKeyTaskLst = new List<TypeKeyTaskModel>();
+        private static bool __isInTaskInProgressThreadStarted = false;
+
         public static void SetTaskInProgress(TypeKeyTaskModel pTypeKeyTask) {
             pTypeKeyTask.TaskKey = pTypeKeyTask.TaskKey ?? "";
 
-            if (TypeKeyIsTaskInProgressDict.ContainsKey(pTypeKeyTask.TypeKey) && TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Where(w => w.TaskKey == pTypeKeyTask.TaskKey).Count() == 1 && !pTypeKeyTask.IsInProgress && pTypeKeyTask.RemoveAfterFinished) {
-                //Remove after finished
-                TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].RemoveAt(TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].IndexOf(TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Where(w => w.TaskKey == pTypeKeyTask.TaskKey).FirstOrDefault()));
-                if (TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Count() == 0) {
-                    TypeKeyIsTaskInProgressDict.Remove(pTypeKeyTask.TypeKey);
-                }
-            } else {
-                if (TypeKeyIsTaskInProgressDict.ContainsKey(pTypeKeyTask.TypeKey)
-                    && TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Where(w => w.TaskKey == pTypeKeyTask.TaskKey).Any()) {
-                    //Change Type Key task data
-                    TypeKeyTaskModel _tkt = TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Where(w => w.TaskKey == pTypeKeyTask.TaskKey).FirstOrDefault();
-                    _tkt.IsInProgress = pTypeKeyTask.IsInProgress;
-                    _tkt.TaskName = pTypeKeyTask.TaskName;
-                    _tkt.IsTargetPopup = pTypeKeyTask.IsTargetPopup;
-                    _tkt.LastUpdateDateTime = DateTime.Now;
-                    _tkt.OriPageLibraryName = pTypeKeyTask.OriPageLibraryName;
-                    _tkt.OriPageNamespace = pTypeKeyTask.OriPageNamespace;
-                    _tkt.TargetPageLibraryName = pTypeKeyTask.TargetPageLibraryName;
-                    _tkt.TargetPageNamespace = pTypeKeyTask.TargetPageNamespace;
-                    _tkt.TargetPageParam = pTypeKeyTask.TargetPageParam;
-                } else if (TypeKeyIsTaskInProgressDict.ContainsKey(pTypeKeyTask.TypeKey)
-                      && !TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Where(w => w.TaskKey == pTypeKeyTask.TaskKey).Any()) {
-                    //Add Type Key task data
-                    TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Add(pTypeKeyTask);
-
-                    CheckMaxCount();
-                } else if (!TypeKeyIsTaskInProgressDict.ContainsKey(pTypeKeyTask.TypeKey)) {
-                    //Add TypeKey task data list
-                    List<TypeKeyTaskModel> _lst = new List<TypeKeyTaskModel>();
-                    _lst.Add(pTypeKeyTask);
-                    TypeKeyIsTaskInProgressDict.Add(pTypeKeyTask.TypeKey, _lst);
-
-                    CheckMaxCount();
-                }
+            TypeKeyTaskLst.Add(pTypeKeyTask);
+            if (!__isInTaskInProgressThreadStarted) {
+                StartTaskInProgressThread();
             }
+        }
 
-            OnGlobalPropertyChanged(Variable.Type.TypeKeyIsTaskInProgress.ToString());
+        public static void StartTaskInProgressThread() {
+            __isInTaskInProgressThreadStarted = true;
+            try {
+                while (TypeKeyTaskLst.Any()) {
+                    Task.Delay(200);
+
+                    TypeKeyTaskModel pTypeKeyTask = TypeKeyTaskLst.FirstOrDefault();
+                    TypeKeyTaskLst.RemoveAt(0);
+
+                    if (TypeKeyIsTaskInProgressDict.ContainsKey(pTypeKeyTask.TypeKey) && TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Where(w => w.TaskKey == pTypeKeyTask.TaskKey).Count() == 1 && !pTypeKeyTask.IsInProgress && pTypeKeyTask.RemoveAfterFinished) {
+                        //Remove after finished
+                        TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].RemoveAt(TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].IndexOf(TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Where(w => w.TaskKey == pTypeKeyTask.TaskKey).FirstOrDefault()));
+                        if (TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Count() == 0) {
+                            TypeKeyIsTaskInProgressDict.Remove(pTypeKeyTask.TypeKey);
+                        }
+                    } else {
+                        if (TypeKeyIsTaskInProgressDict.ContainsKey(pTypeKeyTask.TypeKey)
+                            && TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Where(w => w.TaskKey == pTypeKeyTask.TaskKey).Any()) {
+                            //Change Type Key task data
+                            TypeKeyTaskModel _tkt = TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Where(w => w.TaskKey == pTypeKeyTask.TaskKey).FirstOrDefault();
+                            _tkt.IsInProgress = pTypeKeyTask.IsInProgress;
+                            _tkt.TaskName = pTypeKeyTask.TaskName;
+                            _tkt.IsTargetPopup = pTypeKeyTask.IsTargetPopup;
+                            _tkt.LastUpdateDateTime = DateTime.Now;
+                            _tkt.OriPageLibraryName = pTypeKeyTask.OriPageLibraryName;
+                            _tkt.OriPageNamespace = pTypeKeyTask.OriPageNamespace;
+                            _tkt.TargetPageLibraryName = pTypeKeyTask.TargetPageLibraryName;
+                            _tkt.TargetPageNamespace = pTypeKeyTask.TargetPageNamespace;
+                            _tkt.TargetPageParam = pTypeKeyTask.TargetPageParam;
+                        } else if (TypeKeyIsTaskInProgressDict.ContainsKey(pTypeKeyTask.TypeKey)
+                              && !TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Where(w => w.TaskKey == pTypeKeyTask.TaskKey).Any()) {
+                            //Add Type Key task data
+                            TypeKeyIsTaskInProgressDict[pTypeKeyTask.TypeKey].Add(pTypeKeyTask);
+
+                            CheckMaxCount();
+                        } else if (!TypeKeyIsTaskInProgressDict.ContainsKey(pTypeKeyTask.TypeKey)) {
+                            //Add TypeKey task data list
+                            List<TypeKeyTaskModel> _lst = new List<TypeKeyTaskModel>();
+                            _lst.Add(pTypeKeyTask);
+                            TypeKeyIsTaskInProgressDict.Add(pTypeKeyTask.TypeKey, _lst);
+
+                            CheckMaxCount();
+                        }
+                    }
+
+                    OnGlobalPropertyChanged(Variable.Type.TypeKeyIsTaskInProgress.ToString());
+                }
+            } catch (Exception) {
+            } finally {
+                __isInTaskInProgressThreadStarted = false;
+            }
         }
 
         private static void CheckMaxCount() {

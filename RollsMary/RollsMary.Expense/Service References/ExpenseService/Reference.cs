@@ -6507,6 +6507,72 @@ namespace RollsMary.Expense.ExpenseService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetExpTranCardRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Expense")]
+    [System.SerializableAttribute()]
+    public partial class SetExpTranCardRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Expense.ExpenseService.SetProcessExpTranResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Expense.ExpenseService.SetProcessExpTranResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessExpTranResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.ExpenseContext" +
+        "")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessExpTranResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetBFTranOutStandingRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Expense")]
     [System.SerializableAttribute()]
     public partial class GetBFTranOutStandingRp : RollsMary.Base.BaseService.BaseRp {
@@ -7227,6 +7293,9 @@ namespace RollsMary.Expense.ExpenseService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAccountTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7326,6 +7395,19 @@ namespace RollsMary.Expense.ExpenseService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAccountType {
+            get {
+                return this.wAccountTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAccountTypeField, value) != true)) {
+                    this.wAccountTypeField = value;
+                    this.RaisePropertyChanged("wAccountType");
                 }
             }
         }
@@ -9934,10 +10016,10 @@ namespace RollsMary.Expense.ExpenseService {
         System.Threading.Tasks.Task<RollsMary.Expense.ExpenseService.GetExpTranCard_ByRowIDRp> GetExpTranCard_ByRowIdAsync(RollsMary.Expense.ExpenseService.GetByRowIdRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExpenseService/SetExpTranCard", ReplyAction="http://tempuri.org/IExpenseService/SetExpTranCardResponse")]
-        string SetExpTranCard(RollsMary.Expense.ExpenseService.SetExpTranCardRt pRt);
+        RollsMary.Expense.ExpenseService.SetExpTranCardRp SetExpTranCard(RollsMary.Expense.ExpenseService.SetExpTranCardRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExpenseService/SetExpTranCard", ReplyAction="http://tempuri.org/IExpenseService/SetExpTranCardResponse")]
-        System.Threading.Tasks.Task<string> SetExpTranCardAsync(RollsMary.Expense.ExpenseService.SetExpTranCardRt pRt);
+        System.Threading.Tasks.Task<RollsMary.Expense.ExpenseService.SetExpTranCardRp> SetExpTranCardAsync(RollsMary.Expense.ExpenseService.SetExpTranCardRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExpenseService/GetCompCageLst", ReplyAction="http://tempuri.org/IExpenseService/GetCompCageLstResponse")]
         RollsMary.Expense.ExpenseService.GetCompCageListRp GetCompCageLst(RollsMary.Expense.ExpenseService.GetCompCageRt pRt);
@@ -10129,11 +10211,11 @@ namespace RollsMary.Expense.ExpenseService {
             return base.Channel.GetExpTranCard_ByRowIdAsync(pRt);
         }
         
-        public string SetExpTranCard(RollsMary.Expense.ExpenseService.SetExpTranCardRt pRt) {
+        public RollsMary.Expense.ExpenseService.SetExpTranCardRp SetExpTranCard(RollsMary.Expense.ExpenseService.SetExpTranCardRt pRt) {
             return base.Channel.SetExpTranCard(pRt);
         }
         
-        public System.Threading.Tasks.Task<string> SetExpTranCardAsync(RollsMary.Expense.ExpenseService.SetExpTranCardRt pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Expense.ExpenseService.SetExpTranCardRp> SetExpTranCardAsync(RollsMary.Expense.ExpenseService.SetExpTranCardRt pRt) {
             return base.Channel.SetExpTranCardAsync(pRt);
         }
         

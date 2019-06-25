@@ -35,7 +35,9 @@
         public const string AGENTSYSIDENTIFYLST = "AGENTSYSIDENTIFYLST";
         public const string AGENTSYSIDENTIFYDTL = "AGENTSYSIDENTIFYDTL";
         public const string AGENTPROFILE = "AGENTPROFILE";
-
+        public const string POPUPAGENTACCOUNTTYPEDTL = "POPUPAGENTACCOUNTTYPEDTL";
+        public const string AGENTSMSMESSAGE = "AGENTSMSMESSAGE";
+        public const string AGENTSMSMESSAGESET = "AGENTSMSMESSAGESET";
 
         public const string UCMDAGENTLIST = "UCMDAGENTLIST";
         public const string UCMDNEWASSIGNLIST = "UCMDNEWASSIGNLIST";
@@ -149,6 +151,7 @@
         public const string CUSTBLACKLISTDTL = "CUSTBLACKLISTDTL";
         public const string BOOKINGTRAVELPACKAGELST = "BOOKINGTRAVELPACKAGELST";
         public const string BOOKINGTRAVELPACKAGEDTL = "BOOKINGTRAVELPACKAGEDTL";
+        public const string REQBOOKINGMANAGEMENT = "REQBOOKINGMANAGEMENT";
 
         public const string AGENTJUNKETDTL = "AGENTJUNKETDTL";
         public const string AGENTJUNKETLST = "AGENTJUNKETLST";
@@ -304,6 +307,7 @@
         public const string UCPHOTOENLARGE = "UCPHOTOENLARGE";
         public const string UCAGENTLIST = "UCAGENTLIST";
         public const string POPUPSMSPREVIEW = "POPUPSMSPREVIEW";
+        public const string POPUPEXPENSESMSPREVIEW = "POPUPEXPENSESMSPREVIEW";
         public const string POPUPCRMSMSPREVIEW = "POPUPCRMSMSPREVIEW";
         public const string UCCUSTOMERID = "UCCUSTOMERID";
         public const string UCTELINPUT = "UCTELINPUT";

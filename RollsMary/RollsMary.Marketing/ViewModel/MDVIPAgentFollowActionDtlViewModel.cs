@@ -156,7 +156,7 @@ namespace RollsMary.Marketing.ViewModel {
             get {
                 if (_UcPagerVM == null) {
                     _UcPagerVM = new UcPagerViewModel();
-                    _UcPagerVM.PageSize = 100;
+                    _UcPagerVM.PageSize = 1000;
                     _UcPagerVM.PageNum = 1;
                     _UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
                 }
