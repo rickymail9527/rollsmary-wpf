@@ -20,6 +20,24 @@ namespace CRM.Data.Infos.Booking {
         private readonly string crmrptConnectionString = CRM.Data.Properties.Settings.Default.CRMRptConnectionString;
         private readonly string crmdocConnectionString = CRM.Data.Properties.Settings.Default.CRM_DocConnectionString;
 
+        #region Health Checking
+        public string HealthCheck() {
+            try {
+                if (AcsUtils.GetWebConfigValue("DisableIIS").ToUpper() == "Y") {
+                    return "UNDER_MAINTENANCE";
+                }
+
+                using (var _dc = new BookingDataContext(crmConnectionString)) {
+
+                }
+
+                return "SUCCESS";
+            } catch (Exception) {
+                return "CANNOT_CONNECT_DB";
+            }
+        }
+        #endregion
+
         #region Invoker
         private TResult Invoke<TResult>(string pConnectionString, Func<BookingDataContext, TResult> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
             var _result = default(TResult);

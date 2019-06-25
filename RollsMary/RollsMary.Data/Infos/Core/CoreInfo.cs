@@ -907,6 +907,21 @@ namespace RollsMary.Data.Infos.Core {
             }
         }
 
+        public List<GetReqBookingQtyResult> GetCRMReqBookingQty(GetCRMReqBookingQtyRt pRt, ref string pMsg) {
+            List<GetReqBookingQtyResult> _rtnList = null;
+            try {
+                using (var _dc = new CRMDataContext(__connectionStringCRM)) {
+                    _rtnList = _dc.GetReqBookingQty(pRt.pUserRid).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetReqBookingQty", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetCustExternalRollDtlResult> GetCustExternalRollDtl(GetCustExternalRollDtlRt pRt, ref string pMsg) {
             List<GetCustExternalRollDtlResult> _rtnList = null;
             try {
