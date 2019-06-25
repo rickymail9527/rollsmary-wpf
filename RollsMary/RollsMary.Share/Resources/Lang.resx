@@ -31586,4 +31586,7 @@
   <data name="typeRPITCONTACTRPT_Report" xml:space="preserve">
     <value>場面接觸報表</value>
   </data>
+  <data name="typeCefTableFollowManagement_Core" xml:space="preserve">
+    <value>PitPad跟單員工管理</value>
+  </data>
 </root>
