@@ -20,6 +20,7 @@ import { PostVerify } from "../../actions/PostVerifyServices";
 
 import { rtnFail } from "../../utils/apiUtils"
 import { PostLog } from "../../actions/LogServices";
+import convertSCToken from "../../utils/convertSCToken";
 
 class IVR_OTPContainers extends Component {
   constructor(props) {
@@ -32,8 +33,9 @@ class IVR_OTPContainers extends Component {
 
     const decrypt = new JSEncrypt();
     decrypt.setPrivateKey(getPrivateKey("SCSERVICE"));
-    var uncrypted = decrypt.decrypt(params.sctoken);
-    if (uncrypted) {
+    var uncrypted_s = decrypt.decrypt(params.sctoken);    
+    if (uncrypted_s) {
+      var uncrypted = convertSCToken(uncrypted_s)
       this.setState({ sctoken: JSON.parse(uncrypted) });
 
       // console.log(JSON.parse(uncrypted));
