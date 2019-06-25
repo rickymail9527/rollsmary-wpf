@@ -137,6 +137,23 @@
                         </b:ListViewEx.View>
                     </b:ListViewEx>
                 </TabItem>
+                <TabItem Header="{x:Static lang:Lang.global_SCSMS}" Visibility="{Binding IsAgent, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <b:ListViewEx ItemsSource="{Binding SCSMSData}">
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn DisplayMemberBinding="{Binding wSMSGrp ,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SMSGroupTypeLst.Options_Agent}}" 
+                                                Header="{x:Static lang:Lang.wType}" Width="200"/>
+                                <GridViewColumn Header="{x:Static lang:Lang.wStatus}" Width="60">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding wStatus, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </TabItem>
                 <TabItem Header="{x:Static lang:Lang.txtCRMSMS}" Visibility="{Binding IsAgent, Converter={StaticResource BoolToVisibilityConverter}}">
                     <b:ListViewEx 
                         ItemsSource="{Binding SMSCRMData}"

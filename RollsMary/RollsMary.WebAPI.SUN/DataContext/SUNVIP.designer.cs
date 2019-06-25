@@ -349,6 +349,29 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXMLDeptRoom);
 			return ((ISingleResult<GetDeptRoomRequestChatMessageResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNVIP_GetReqBookingOptionLst")]
+		public ISingleResult<SUNVIP_GetReqBookingOptionLstResult> SUNVIP_GetReqBookingOptionLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLangCd);
+			return ((ISingleResult<SUNVIP_GetReqBookingOptionLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNVIP_GetReqBookingLst")]
+		public ISingleResult<SUNVIP_GetReqBookingLstResult> SUNVIP_GetReqBookingLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML);
+			return ((ISingleResult<SUNVIP_GetReqBookingLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUNVIP_ActionReqBooking")]
+		public ISingleResult<SUNVIP_ActionReqBookingResult> SUNVIP_ActionReqBooking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResult, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pActionType, pReturnResult, pTestMode, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
+			pErrMsg = ((string)(result.GetParameterValue(5)));
+			return ((ISingleResult<SUNVIP_ActionReqBookingResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNVIP_GetTipsOptionLstResult
@@ -7534,6 +7557,102 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				if ((this._wData != value))
 				{
 					this._wData = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNVIP_GetReqBookingOptionLstResult
+	{
+		
+		private System.Xml.Linq.XElement _wValue;
+		
+		public SUNVIP_GetReqBookingOptionLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="Xml")]
+		public System.Xml.Linq.XElement wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNVIP_GetReqBookingLstResult
+	{
+		
+		private string _wBookingType;
+		
+		private System.Xml.Linq.XElement _wValue;
+		
+		public SUNVIP_GetReqBookingLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBookingType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wBookingType
+		{
+			get
+			{
+				return this._wBookingType;
+			}
+			set
+			{
+				if ((this._wBookingType != value))
+				{
+					this._wBookingType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="Xml NOT NULL", CanBeNull=false)]
+		public System.Xml.Linq.XElement wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNVIP_ActionReqBookingResult
+	{
+		
+		private long _RowID;
+		
+		public SUNVIP_ActionReqBookingResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

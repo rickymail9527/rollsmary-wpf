@@ -144,8 +144,10 @@ namespace CRM.Booking.ViewModel {
                           wStatus = HotelDailyCheckInResultData.wStatus,
                           wIncludeBreakfast = HotelDailyCheckInResultData.wIncludeBreakfast,
                           wUpdBy = base.UpdateUserRid ?? 0,
-                          wBookingStatus=HotelDailyCheckInResultData.wBookingStatus
-
+                          wBookingStatus=HotelDailyCheckInResultData.wBookingStatus,
+                          wExtraBedPrice = HotelDailyCheckInResultData.wExtraBedPrice,
+                          wBreakfastPrice = HotelDailyCheckInResultData.wBreakfastPrice,
+                          wExtraBed = HotelDailyCheckInResultData.wExtraBed
                       }
                 };
 

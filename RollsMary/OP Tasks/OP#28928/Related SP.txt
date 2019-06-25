@@ -1,5 +1,6 @@
 ﻿[spa].[SetProcessAgentAccountType]
 [spa].[SetAgentAccountTypeTranV2]
+[spq].[GetAgentUpLvlAccountTypeByAgentCodeIn]
 
 Insert data to table:
 

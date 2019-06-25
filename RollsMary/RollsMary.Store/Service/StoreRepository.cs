@@ -631,6 +631,18 @@ namespace RollsMary.Store.Service {
             return _rp;
         }
 
+        public async Task<GetBPlayTranDtl_StoreRp> GetBPlayTranDtl_StoreAsync(GetBPlayTranDtl_StoreRt pRt) {
+            GetBPlayTranDtl_StoreRp _rtn = new GetBPlayTranDtl_StoreRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBPlayTranDtl_StoreAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         #region "SUNERP"
 
         public async Task<GetAgentProfileOthers_ByAgentCodeInRp> GetAgentProfileOthers_ByAgentCodeInAsync(GetAgentProfileOthers_ByAgentCodeInRt pRt) {

@@ -27,7 +27,7 @@ namespace CRM.Data.Infos.Master.Tests {
         public void Setup() {
             RollsMary.UnitTest.Data.Repository.InitRepository("CRM");
             RollsMary.UnitTest.Data.Repository.InitRepository("CRM_DOC");
-            
+
             if (__testCaseList == null)
                 __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Master", "CRM");
 
@@ -1336,7 +1336,7 @@ namespace CRM.Data.Infos.Master.Tests {
             }
         }
 
-      
+
         [Test()]
         public void SetRouteTicketTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetRouteTicket").ToList();
@@ -1776,7 +1776,10 @@ namespace CRM.Data.Infos.Master.Tests {
                         actiontype = ActionType.INSERT;
                         break;
                 }
-                _rtnList = __info.SetShiftDetails(JsonConvert.DeserializeObject<SetShiftDetailsRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+
+                using (TransactionScope scope = new TransactionScope()) {
+                    _rtnList = __info.SetShiftDetails(JsonConvert.DeserializeObject<SetShiftDetailsRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+                }
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  

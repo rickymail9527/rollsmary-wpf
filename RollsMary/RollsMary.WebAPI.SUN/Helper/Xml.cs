@@ -5,7 +5,7 @@ using System.Xml.Serialization;
 
 namespace RollsMary.WebAPI.SUN.Helper {
     public static class Xml {
-        private static string Serializer<T>(T value) {
+        public static string Serializer<T>(T value) {
             var _ms = new MemoryStream();
             var _xml = new XmlSerializer(typeof(T));
             var _setting = new XmlWriterSettings() { Indent = true, IndentChars = "    ", OmitXmlDeclaration = true };

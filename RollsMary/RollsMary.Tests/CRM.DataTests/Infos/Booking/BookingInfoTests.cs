@@ -394,6 +394,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
             // To test insert -> update -> delete 
+            // so no need to add TransactionScope()
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -811,6 +812,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
             // To test insert -> update -> delete 
+            // so no need to add TransactionScope()
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -1179,6 +1181,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
             // To test insert -> update -> delete 
+            // so no need to add TransactionScope()
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -1409,6 +1412,8 @@ namespace CRM.Data.Infos.Booking.Tests {
             if (_tcl.Count == 0)
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
+            // To test insert -> update -> delete 
+            // so no need to add TransactionScope()
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -1625,6 +1630,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
             // To test insert -> update -> delete 
+            // so no need to add TransactionScope()
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -1932,6 +1938,8 @@ namespace CRM.Data.Infos.Booking.Tests {
             if (_tcl.Count == 0)
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
+            // To test insert -> update -> delete 
+            // so no need to add TransactionScope()
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -2240,6 +2248,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
             // To test insert -> update -> delete 
+            // so no need to add TransactionScope()
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -2462,6 +2471,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
             // To test insert -> update -> delete 
+            // so no need to add TransactionScope()
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -2688,6 +2698,8 @@ namespace CRM.Data.Infos.Booking.Tests {
             if (_tcl.Count == 0)
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
+            // To test insert -> update -> delete 
+            // so no need to add TransactionScope()
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -2946,6 +2958,8 @@ namespace CRM.Data.Infos.Booking.Tests {
             if (_tcl.Count == 0)
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
+            // To test insert -> update -> delete 
+            // so no need to add TransactionScope()
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -3082,9 +3096,11 @@ namespace CRM.Data.Infos.Booking.Tests {
                         break;
                 }
 
-                SetAllotmentsofFerryRecordRt pRt = JsonConvert.DeserializeObject<SetAllotmentsofFerryRecordRt>(_t.wInputJson);
+                using (TransactionScope scope = new TransactionScope()) {
+                    SetAllotmentsofFerryRecordRt pRt = JsonConvert.DeserializeObject<SetAllotmentsofFerryRecordRt>(_t.wInputJson);
+                    _rtnList = __info.SetAllotmentsofFerryRecord(pRt, actiontype, ref _errCode, ref _rtnMsg);
+                }
 
-                _rtnList = __info.SetAllotmentsofFerryRecord(pRt, actiontype, ref _errCode, ref _rtnMsg);
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
@@ -3186,7 +3202,9 @@ namespace CRM.Data.Infos.Booking.Tests {
                         break;
                 }
 
-                _rtnList = __info.SetUpdateFerryHelicopterTicketsCost(JsonConvert.DeserializeObject<SetUpdateFerryHelicopterTicketsCostRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+                using (TransactionScope scope = new TransactionScope()) {
+                    _rtnList = __info.SetUpdateFerryHelicopterTicketsCost(JsonConvert.DeserializeObject<SetUpdateFerryHelicopterTicketsCostRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+                }
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
@@ -3288,7 +3306,9 @@ namespace CRM.Data.Infos.Booking.Tests {
                         break;
                 }
 
-                _rtnList = __info.SetUnitPriceAndCostByRowId(JsonConvert.DeserializeObject<SetUnitPriceAndCostByRowIdRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+                using (TransactionScope scope = new TransactionScope()) {
+                    _rtnList = __info.SetUnitPriceAndCostByRowId(JsonConvert.DeserializeObject<SetUnitPriceAndCostByRowIdRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+                }
 
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
@@ -3368,6 +3388,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
             // To test insert -> update -> delete 
+            // so no need to add TransactionScope()
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -3627,6 +3648,8 @@ namespace CRM.Data.Infos.Booking.Tests {
             if (_tcl.Count == 0)
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
+            // To test insert -> update -> delete 
+            // so no need to add TransactionScope()
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -3901,6 +3924,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
             // To test insert -> update -> delete 
+            // so no need to add TransactionScope()
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -4118,6 +4142,7 @@ namespace CRM.Data.Infos.Booking.Tests {
             if (_tcl.Count == 0)
                 Assert.Fail("There is no corresponding record");
             // To test insert -> update -> delete 
+            // so no need to add TransactionScope()
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -4430,7 +4455,7 @@ namespace CRM.Data.Infos.Booking.Tests {
             if (_tcl.Count == 0)
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
-            // To test insert -> update -> delete 
+            // To test insert
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -4444,8 +4469,11 @@ namespace CRM.Data.Infos.Booking.Tests {
                 _rt.pHotelRequestResult.wUpdDt = DateTime.Now;
                 _rt.pHotelRequestResult.wRemark = "Unit Test";
                 int? iErrorCode = 0;
+                List<ActionHotelBookingRequestResult> _rtnList;
 
-                List<ActionHotelBookingRequestResult> _rtnList = __info.ActionHotelBookingRequest(_rt, ActionType.INSERT, ref iErrorCode, ref _rtnMsg);
+                using (TransactionScope scope = new TransactionScope()) {
+                    _rtnList = __info.ActionHotelBookingRequest(_rt, ActionType.INSERT, ref iErrorCode, ref _rtnMsg);
+                }
                 if (iErrorCode != 0) {
                     sMessage = "Insert Failed. Message = " + _rtnMsg;
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -5052,6 +5080,7 @@ namespace CRM.Data.Infos.Booking.Tests {
             if (_tcl.Count == 0)
                 Assert.Fail("There is no corresponding record");
             // To test insert -> update -> delete 
+            // so no need to add TransactionScope()
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -5315,6 +5344,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 string sMessage = "";
                 DateTime dtStart = DateTime.Now;
                 Stopwatch _sw = Stopwatch.StartNew();
+                List<ActionRoomBookingDetailsResult> _rtnList;
                 var _rt = new ActionRoomBookingDetailsRt();
                 _rt = JsonConvert.DeserializeObject<ActionRoomBookingDetailsRt>(_t.wInputJson);
 
@@ -5324,7 +5354,9 @@ namespace CRM.Data.Infos.Booking.Tests {
                 int? seqNo = 0;
                 int? iErrorCode = 0;
 
-                List<ActionRoomBookingDetailsResult> _rtnList = __info.ActionRoomBookingDetails(_rt, 0, ActionType.INSERT, ref iErrorCode, ref _rtnMsg, ref pBookingRID, ref pBookingRoomID, ref pHotelChangeRID, ref seqNo);
+                using (TransactionScope scope = new TransactionScope()) {
+                    _rtnList = __info.ActionRoomBookingDetails(_rt, 0, ActionType.INSERT, ref iErrorCode, ref _rtnMsg, ref pBookingRID, ref pBookingRoomID, ref seqNo);
+                }
                 if (iErrorCode != 0) {
                     sMessage = "Insert Failed. Message = " + _rtnMsg;
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -5336,6 +5368,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                 //"pSetRoomBookingDetailsResult" get RowID
                 //"pBookingResult"
                 //"pSetHotelCheckInResult"
+
+                /*
                 _rt.pBookingResult.RowID = pBookingRID ?? 0;
                 _rt.pRoomBookingResult.RowID = pBookingRoomID ?? 0;
                 _rt.pRoomBookingResult.wBookingRid = pBookingRID ?? 0;
@@ -5359,7 +5393,7 @@ namespace CRM.Data.Infos.Booking.Tests {
 
 
                 _rt.pRoomBookingResult.wRemark = "After Unit test update";
-                _rtnList = __info.ActionRoomBookingDetails(_rt, pBookingRoomID ?? 0, ActionType.UPDATE, ref iErrorCode, ref _rtnMsg, ref pBookingRID, ref pBookingRoomID, ref pHotelChangeRID, ref seqNo);
+                _rtnList = __info.ActionRoomBookingDetails(_rt, pBookingRoomID ?? 0, ActionType.UPDATE, ref iErrorCode, ref _rtnMsg, ref pBookingRID, ref pBookingRoomID, ref seqNo);
 
                 if (iErrorCode != 0) {
                     sMessage = "Update Failed. Message " + _rtnMsg;
@@ -5368,6 +5402,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                     Assert.Fail(sMessage);
 
                 }
+                */
 
                 sMessage = "Test case is passed";
                 __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -6216,6 +6251,7 @@ namespace CRM.Data.Infos.Booking.Tests {
             if (_tcl.Count == 0)
                 Assert.Fail("There is no corresponding record");
             int iTestCaseSeqNo = 0;
+            // To test insert
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -7631,6 +7667,7 @@ namespace CRM.Data.Infos.Booking.Tests {
             if (_tcl.Count == 0)
                 Assert.Fail("There is no corresponding record");
             // To test insert -> update -> delete 
+            // so no need to add TransactionScope()
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";

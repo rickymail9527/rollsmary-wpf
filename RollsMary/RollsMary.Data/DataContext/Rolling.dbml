@@ -2970,30 +2970,6 @@
       <Column Name="wPitCustCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spa.SetRollingCentreExchange" Method="SetRollingCentreExchange">
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pMainCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pMainCounter" Type="System.String" DbType="VarChar(2)" />
-    <Parameter Name="pRollingXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pTransferXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pTransferResultXML" Type="System.Xml.Linq.XElement" DbType="Xml" Direction="InOut" />
-    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
-    <Parameter Name="pTryRun" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pGUID" Type="System.String" DbType="VarChar(30)" Direction="InOut" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SetRollingCentreExchangeResult">
-      <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wTranType" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCashChip" Type="System.Decimal" DbType="Decimal(18,9)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wGUID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetRollingV2" Method="SetRollingV2">
     <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
@@ -3100,6 +3076,32 @@
       <Column Name="wRelatedRefNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wBatchGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="wPlayType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetRollingCentreExchange" Method="SetRollingCentreExchange">
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pMainCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pMainCounter" Type="System.String" DbType="VarChar(2)" />
+    <Parameter Name="pRollingXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pTransferXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pTransferResultXML" Type="System.Xml.Linq.XElement" DbType="Xml" Direction="InOut" />
+    <Parameter Name="pRCExchangeResultXML" Type="System.Xml.Linq.XElement" DbType="Xml" Direction="InOut" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pTryRun" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pRtnTable" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pGUID" Type="System.String" DbType="VarChar(30)" Direction="InOut" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetRollingCentreExchangeResult">
+      <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCashChip" Type="System.Decimal" DbType="Decimal(18,9)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wGUID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

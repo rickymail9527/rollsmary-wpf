@@ -57,6 +57,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\RollsMary.WebAPI.EMI\RollsMary.WebAPI.EMI.csproj">
       <Project>{5fea7db6-40ea-4621-905e-b36d07d2c51d}</Project>
       <Name>RollsMary.WebAPI.EMI</Name>

@@ -1942,7 +1942,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         }
 
-        
+
 
         private void OnAppAuthCommand() {
             if (IVRAuthPerson == null) {
@@ -2011,7 +2011,13 @@ namespace RollsMary.Base.ViewModel.Popup {
                 _rt.pTelNo = _telNo;
                 _rt.pCountryCode = _countryCode;
                 _rt.pAction = _action;
-                _rt.pVerifyDigits = Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
+
+                if (SysInfo.mSysTable.Where(q => q.wItemCode == "APPS_IVR_FULLPW_On_Off").Select(s => s.wValue).FirstOrDefault() == "Y") {
+                    _rt.pVerifyDigits = "";
+                } else {
+                    _rt.pVerifyDigits = Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
+                }
+                
 
                 GetAppsLatestStatusRp _rp = new GetAppsLatestStatusRp();
                 SC_SetRequestIDResult _requestLst = new SC_SetRequestIDResult();
@@ -2224,7 +2230,12 @@ namespace RollsMary.Base.ViewModel.Popup {
                 _rt.pTelNo = _telNo;
                 _rt.pCountryCode = _countryCode;
                 _rt.pAction = _action;
-                _rt.pVerifyDigits = Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
+
+                if (SysInfo.mSysTable.Where(q => q.wItemCode == "APPS_IVR_FULLPW_On_Off").Select(s => s.wValue).FirstOrDefault() == "Y") {
+                    _rt.pVerifyDigits = "";
+                } else {
+                    _rt.pVerifyDigits = Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
+                }
 
                 GetAppsLatestStatusRp _rp = new GetAppsLatestStatusRp();
                 SC_SetRequestIDResult _requestLst = new SC_SetRequestIDResult();
@@ -3393,7 +3404,12 @@ namespace RollsMary.Base.ViewModel.Popup {
             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
             smsModelList.Add(_smsModel);
 
-            BaseSetSMS(smsModelList);
+            string _disableOTP = SysInfo.mSysTable.Where(x => x.wItemCode == "IS_DISABLE_RM_OTP" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "N";
+            //if (_disableOTP != "Y") {
+                BaseSetSMS(smsModelList);
+                if (IVRAuthPerson.wTel.Contains("+86-"))
+                    SetOneTimePassword("86", IVRAuthPerson.wTel.Replace("+86-", ""), __PageAgentCodeIn, pOneTimePassword, pRequestID);
+            //}
         }
 
         private async void SetApiAuthDone(SetApiAuthDoneRt pRt) {
@@ -3420,7 +3436,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             if (pRtnType == PopupResultType.Success) {
                 if (pFunctionCd == "DEVICESELECTOR") {
                     DeviceModel _data = (DeviceModel)pRtn.bData;
-                    
+
                     if (pRtn.bType == "APPS") {
                         OnAppIpad3BOAuthCommand(_data.wDeviceID);
                     } else {

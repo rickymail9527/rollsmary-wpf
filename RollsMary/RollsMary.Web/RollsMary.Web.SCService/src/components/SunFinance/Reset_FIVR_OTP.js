@@ -2,7 +2,7 @@ import React, { Component } from "react";
 import PropTypes from "prop-types";
 import strings from "../../constants/lang";
 import AlertConfirm from "../AlertConfirm/AlertConfirm";
-import Loading from "../../components/Loading";
+import Loading from "../Loading";
 import trimReqID from "../../utils/trimReqID";
 import { rtnMsgTitle, rtnMsg } from "../../utils/apiUtils"
 

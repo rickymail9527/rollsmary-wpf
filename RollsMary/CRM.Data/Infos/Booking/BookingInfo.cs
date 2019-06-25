@@ -20,6 +20,24 @@ namespace CRM.Data.Infos.Booking {
         private readonly string crmrptConnectionString = CRM.Data.Properties.Settings.Default.CRMRptConnectionString;
         private readonly string crmdocConnectionString = CRM.Data.Properties.Settings.Default.CRM_DocConnectionString;
 
+        #region Health Checking
+        public string HealthCheck() {
+            try {
+                if (AcsUtils.GetWebConfigValue("DisableIIS").ToUpper() == "Y") {
+                    return "UNDER_MAINTENANCE";
+                }
+
+                using (var _dc = new BookingDataContext(crmConnectionString)) {
+
+                }
+
+                return "SUCCESS";
+            } catch (Exception) {
+                return "CANNOT_CONNECT_DB";
+            }
+        }
+        #endregion
+
         #region Invoker
         private TResult Invoke<TResult>(string pConnectionString, Func<BookingDataContext, TResult> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
             var _result = default(TResult);
@@ -45,7 +63,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         private List<TResult> CRM_Get<TResult>(Func<BookingDataContext, ISingleResult<TResult>> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
-            return this.Invoke(crmrptConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
+            return this.Invoke(crmConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
         }
 
         private List<TResult> CRMDoc_Set<TResult>(Func<BookingDataContext, ISingleResult<TResult>> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {

@@ -1289,6 +1289,7 @@
       <Column Name="wApplyUserTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wUpdUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wReqStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRequestRoomQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wUnCompletedRoomQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wCancelledRoomQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wCompletedNotReqRoomQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
@@ -1307,9 +1308,9 @@
       <Column Name="wAgentCodeName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="wHotelName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
       <Column Name="wCompanyName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wRollingAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wWinLossAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wRollingAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLossAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
       <Column Name="wBookedRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>

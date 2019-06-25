@@ -697,6 +697,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 string _rtnMsg = "";
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
+
                 using (TransactionScope scope = new TransactionScope()) {
                     _rtnList = __info.SetVendor(JsonConvert.DeserializeObject<SetVendorRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
                 }
@@ -912,6 +913,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 string _rtnMsg = "";
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
+
                 using (TransactionScope scope = new TransactionScope()) {
                     _rtnList = __info.SetWarehouse(JsonConvert.DeserializeObject<SetWarehouseRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
                 }
@@ -1177,6 +1179,10 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
 
+                if (_t.wInputJson.Contains("pIsUnitTest\":\"Y\"") == false) {
+                    Assert.Fail("pIsUnitTest parameter Invaid");
+                }
+
                 List<SetPurchaseResult> _rtnList = __info.SetPurchase(JsonConvert.DeserializeObject<SetPurchaseRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
@@ -1212,6 +1218,10 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 string _rtnMsg = "";
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
+
+                if (_t.wInputJson.Contains("pIsUnitTest\":\"Y\"") == false) {
+                    Assert.Fail("pIsUnitTest parameter Invaid");
+                }
 
                 List<SetPurchaseDtlResult> _rtnList = __info.SetPurchaseDtl(JsonConvert.DeserializeObject<SetPurchaseDtlRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
 
@@ -1559,6 +1569,10 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 string _rtnMsg = "";
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
+
+                if (_t.wInputJson.Contains("pIsUnitTest\":\"Y\"") == false) {
+                    Assert.Fail("pIsUnitTest parameter Invaid");
+                }
 
                 List<SetStockAdjustmentItemResult> _rtnList = __info.SetStockAdjustmentItem(JsonConvert.DeserializeObject<SetStockAdjustmentItemRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
 
@@ -1947,6 +1961,10 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
 
+                if (_t.wInputJson.Contains("pIsUnitTest\":\"Y\"") == false) {
+                    Assert.Fail("pIsUnitTest parameter Invaid");
+                }
+
                 List<SetStockSalesDtlResult> _rtnList = __info.SetStockSalesDtl(JsonConvert.DeserializeObject<SetStockSalesDtlRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
@@ -1984,6 +2002,9 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
 
+                if (_t.wInputJson.Contains("pIsUnitTest\":\"Y\"") == false) {
+                    Assert.Fail("pIsUnitTest parameter Invaid");
+                }
 
                 List<SetStockSalesItemResult> _rtnList = __info.SetStockSalesItem(JsonConvert.DeserializeObject<SetStockSalesItemRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
 
@@ -2918,6 +2939,10 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 string _rtnMsg = "";
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
+
+                if (_t.wInputJson.Contains("pIsUnitTest\":\"Y\"") == false) {
+                    Assert.Fail("pIsUnitTest parameter Invaid");
+                }
 
                 List<SetStockMovementItemResult> _rtnList = __info.SetStockMovementItem(JsonConvert.DeserializeObject<SetStockMovementItemRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
 

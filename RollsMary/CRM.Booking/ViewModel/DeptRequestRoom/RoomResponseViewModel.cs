@@ -377,6 +377,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         public void CreateBookingHotel(RoomResponseModel roomResponse) {
             var result = new GetHotelBookingRequestResult {
+                wHotelRid = roomResponse.HotelRid?.ToString(),
                 wNumberOfRoom = roomResponse.TotalRoomQty,
                 wStartDate = roomResponse.CheckInDate.Value,
                 wEndDate = roomResponse.CheckOutDate.Value,
@@ -537,7 +538,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                             case "RA": // 需求申請
                                 if (LoginDept == "CS_ROOM") { // 中央服務部
                                     if (item.OldResponseStatus == "NEW") { // '中央訂房部'介面內新增的訂單的需求狀態為"新增中"時可以自選"部門狀態"(客人自訂/需求申請)
-                                        item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CB" || x.Key == "RA" || x.Key == "CS_MM")); // 客人自訂、需求申請、輸入錯誤
+                                        if (this.RoomResponseLst.Count(x => x.RowId > 0 && x.OldResponseStatus != "CL") == 1) {
+                                            item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CB" || x.Key == "RA" || x.Key == "CS_MM")); // 客人自訂、需求申請、輸入錯誤
+                                        } else { // 如果有多條記錄, 只可以做“輸入錯誤”，否則多條的情況可以修改，會出現既有“需求申請”，又有“客人自訂”，整個flow就會出現混亂
+                                            item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CS_MM"));
+                                        }
                                     } else {
                                         item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CS_RQ" || x.Key == "CS_RA" || x.Key == "CS_RC" || x.Key == "CS_RU" || x.Key == "CS_ST" || x.Key == "CS_UQ" || x.Key == "CS_MM")); // CS排隊、 CS直批、CS拒絕、CS確認、CS更正、CS轉介太旅、不達標、不需要、輸入錯誤
 

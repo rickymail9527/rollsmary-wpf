@@ -51,7 +51,7 @@ class IVR_CaptchaContainers extends Component {
     } else {
       this.props.pageLock();
     }
-    switch (JSON.parse(uncrypted).sys_source) {
+    switch (JSON.parse(uncrypted).sys_source_theme) {
       case "SUN":
         import("../../components/SunFinance/IVR_Captcha").then(module =>
           this.setState({ TheComponent: module.default })
@@ -225,7 +225,7 @@ class IVR_CaptchaContainers extends Component {
 
     let { TheComponent } = this.state;
 
-    if (sys_source === "SUN" || sys_source === "SUNTRIP") {
+    if (sys_source === "SUN" || sys_source === "SUNTRIP" || sys_source === "BTM") {
       if (TheComponent) {
         contentComponent = (
           <TheComponent

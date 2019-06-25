@@ -63,5 +63,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetSMSRecovery")]
         string SetSMSRecovery(SetSMSRecoveryRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetOneTimePassword")]
+        string SetOneTimePassword(SetOneTimePWRt pRt);
     }
 }

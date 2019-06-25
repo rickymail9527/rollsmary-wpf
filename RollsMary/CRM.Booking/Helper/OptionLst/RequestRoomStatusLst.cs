@@ -13,7 +13,7 @@ namespace CRM.Booking.Helper.OptionLst {
         public static ObservableCollection<Option> Get(bool pEmptyOption = false) {
             if (__statusLst?.Any() != true) {
                 __statusLst = new ObservableCollection<Option>();
-                __statusLst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "DEPTROOM_RESPONSE_STATUS").Select(item => new Option { Key = item.wCode, Title = item.wTitle }));
+                __statusLst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "DEPTROOM_RESPONSE_STATUS").OrderBy(item => item.wSeqNo).Select(item => new Option { Key = item.wCode, Title = item.wTitle }));
 
                 var _action = new Action<string, string>((key, color) => {
                     __statusLst.Where(item => item.Key == key).Foreach(item => item.Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(color)));

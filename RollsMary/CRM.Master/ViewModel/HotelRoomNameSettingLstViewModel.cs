@@ -408,6 +408,9 @@ namespace CRM.Master.ViewModel {
                             RowID = result.RowID,
                             wUpdBy = _wUpdBy,
                             wStatus = 'T',
+                            wCanExtBedType = result.wCanExtBedType,
+                            wCanRefund = result.wCanRefund,
+                            wIsSunTrip = result.wIsSunTrip
                         }
                     };
 

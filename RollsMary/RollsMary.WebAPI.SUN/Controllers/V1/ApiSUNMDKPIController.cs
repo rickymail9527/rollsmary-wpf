@@ -682,7 +682,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         HistoricalMarkerSumbyYearModel Data = new HistoricalMarkerSumbyYearModel() {
                             wHeader = _year.wDetailTitle,
                             wCommAmt = _year.wOutStandingComm.GetValueOrDefault(),
-                            wOutMarkerAmt = _year.wOutStandingAmtHKD.GetValueOrDefault()
+                            wOutMarkerAmt = _year.wOutStandingAmtHKD.GetValueOrDefault(),
+                            wMarkerSum = _year.wMarkerAmtHKD.GetValueOrDefault(),
+                            wRate = _year.wMarkerAmtHKD.GetValueOrDefault() == 0 ? 0 : Math.Round(_year.wOutStandingAmtHKD.GetValueOrDefault() / _year.wMarkerAmtHKD.GetValueOrDefault() * 100, 2)
                         };
                         _HistoricalMarkerSumbyYearList.Add(Data);
                     }
@@ -1255,6 +1257,134 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
             return Json(_rp);
         }
+
+
+        //GetMDTeamList 
+        [HttpPost]
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public JsonResult<GetMDTeamListRp> GetMDTeamList([FromBody]KPIRequestContent pRt) {
+
+            GetMDTeamListRp _rp = new GetMDTeamListRp();
+            List<GetMDTeamManagerListDataModel> ManagerList = new List<GetMDTeamManagerListDataModel>();
+            List<GetMDTeamListDataModel> wTeamList;
+
+            int _errorCode = 0;
+            string _errorMsg = "";
+
+            KPIRequestContent _token_data = pRt;
+
+            if (_errorCode != 0) {
+                _rp.wCode = _errorCode;
+                _rp.wSuccess = false;
+                _rp.wMessage = _errorMsg;
+                return Json(_rp);
+            }
+
+            try {
+                using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
+                    _dc.CommandTimeout = 300;
+                    //string pYearMth = DateTime.Now.Year.ToString() + DateTime.Now.Month.ToString("00");
+
+                    List<SUNKPI_GetTeamMemberList_byUsrIdResult> _TeamMemberList = _dc.SUNKPI_GetTeamMemberList_byUsrId(_token_data.pUsrID, _token_data.pYearMth).ToList();
+                    string UsrRole = _TeamMemberList.Where(w => w.wUsrRID == _token_data.pUsrID).Select(w => w.wRole).FirstOrDefault();
+                    _rp.wType = UsrRole;
+                    List<long> ManagerUsrRIDList = _TeamMemberList.Where(w => w.wRole == "MANAGER").Select(w => w.wUsrRID).Distinct().ToList();
+
+
+                    Array TeamListArray = _TeamMemberList.GroupBy(w => w.wTeamRID).ToArray();
+
+                    if (UsrRole != "MEMBER") {
+
+                        for (int i = 0; i < ManagerUsrRIDList.Count; i++) {
+                            GetMDTeamManagerListDataModel ManagerItem = new GetMDTeamManagerListDataModel();
+                            //  if (UsrRole == "MANAGEMENT" || UsrRole == "MANAGER") {
+                            ManagerItem.wADAccount = _TeamMemberList.Where(w => w.wUsrRID == ManagerUsrRIDList[i]).Select(w => w.wADAccount).FirstOrDefault();
+                            //     }
+                            ManagerItem.wCName_Manager = _TeamMemberList.Where(w => w.wUsrRID == ManagerUsrRIDList[i]).Select(w => w.wCName).FirstOrDefault();
+                            ManagerItem.wUsrRId = ManagerUsrRIDList[i].ToString();
+
+                            List<GetMDTeamListDataModel> ManagerTeamList = new List<GetMDTeamListDataModel>();
+
+                            List<long> ManagerTeamRIDList = _TeamMemberList.Where(w => w.wRole == "MANAGER" && w.wUsrRID == ManagerUsrRIDList[i]).Select(w => w.wTeamRID).ToList();
+                            for (int a = 0; a < ManagerTeamRIDList.Count; a++) {
+                                GetMDTeamListDataModel ManagerTeamItem = new GetMDTeamListDataModel();
+
+
+                                List<GetMDTeamMemberListDataModel> wTeamLeaderList = new List<GetMDTeamMemberListDataModel>();
+                                wTeamLeaderList = _TeamMemberList.Where(w => w.wTeamRID == ManagerTeamRIDList[a] && w.wRole == "LEADER").Select(w => new GetMDTeamMemberListDataModel { wCName = w.wCName, wADAccount = w.wADAccount, wUsrRId = w.wUsrRID.ToString() }).ToList();
+
+                                List<GetMDTeamMemberListDataModel> wTeamMemberList = new List<GetMDTeamMemberListDataModel>();
+                                wTeamMemberList = _TeamMemberList.Where(w => w.wTeamRID == ManagerTeamRIDList[a] && w.wRole == "MEMBER").Select(w => new GetMDTeamMemberListDataModel { wCName = w.wCName, wADAccount = w.wADAccount, wUsrRId = w.wUsrRID.ToString() }).ToList();
+
+                                ManagerTeamItem.wTeam = _TeamMemberList.Where(w => w.wTeamRID == ManagerTeamRIDList[a]).Select(w => w.wTeamName).FirstOrDefault();
+                                ManagerTeamItem.wTeamLeaderList = wTeamLeaderList;
+                                ManagerTeamItem.wTeamMemberList = wTeamMemberList;
+
+                                ManagerTeamList.Add(ManagerTeamItem);
+                            }
+
+
+                            ManagerItem.wTeamList = ManagerTeamList;
+
+
+                            ManagerList.Add(ManagerItem);
+                        }
+                    }
+                    /*
+                    GetMDTeamManagerListDataModel nonManagerItem = new GetMDTeamManagerListDataModel();
+
+                    List<GetMDTeamListDataModel> nonManagerTeamList = new List<GetMDTeamListDataModel>();
+
+
+                    List<long> haveManagerTeamRIDList = _TeamMemberList.Where(w => w.wRole == "MANAGER").Select(w => w.wTeamRID).Distinct().ToList();
+                    List<long> allManagerTeamRIDList = _TeamMemberList.Select(w => w.wTeamRID).Distinct().ToList();
+
+
+                    List<long> nonManagerTeamRIDList = allManagerTeamRIDList.Except(haveManagerTeamRIDList).ToList();
+
+                    for (int a = 0; a < nonManagerTeamRIDList.Count; a++) {
+                        GetMDTeamListDataModel ManagerTeamItem = new GetMDTeamListDataModel();
+
+
+                        List<GetMDTeamMemberListDataModel> wTeamLeaderList = new List<GetMDTeamMemberListDataModel>();
+                        wTeamLeaderList = _TeamMemberList.Where(w => w.wTeamRID == nonManagerTeamRIDList[a] && w.wRole == "LEADER").Select(w => new GetMDTeamMemberListDataModel { wCName = w.wCName, wADAccount = w.wADAccount, wUsrRId = w.wUsrRID.ToString() }).ToList();
+
+                        List<GetMDTeamMemberListDataModel> wTeamMemberList = new List<GetMDTeamMemberListDataModel>();
+                        wTeamMemberList = _TeamMemberList.Where(w => w.wTeamRID == nonManagerTeamRIDList[a] && w.wRole == "MEMBER").Select(w => new GetMDTeamMemberListDataModel { wCName = w.wCName, wADAccount = w.wADAccount, wUsrRId = w.wUsrRID.ToString() }).ToList();
+
+                        ManagerTeamItem.wTeam = _TeamMemberList.Where(w => w.wTeamRID == nonManagerTeamRIDList[a]).Select(w => w.wTeamName).FirstOrDefault();
+                        ManagerTeamItem.wTeamLeaderList = wTeamLeaderList;
+                        ManagerTeamItem.wTeamMemberList = wTeamMemberList;
+
+                        nonManagerTeamList.Add(ManagerTeamItem);
+                    }
+
+
+                    nonManagerItem.wTeamList = nonManagerTeamList;
+
+
+                    ManagerList.Add(nonManagerItem);
+
+        */
+
+                    //List<SUNKPI_GetAgentInLostLstResult> _dataLst = _dc.SUNKPI_GetAgentInLostLst(_token_data.pUsrID, _token_data.pYearMth, pRt.pShowType, pRt.pSearchKey, pRt.pPageNum, pRt.pPageSize).ToList();
+                    _rp.wManager = ManagerList;
+
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+            return Json(_rp);
+        }
+
+
+
+
 
         private string rgbStringToHex(string pRGBString) {
             try {

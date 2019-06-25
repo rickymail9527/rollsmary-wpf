@@ -2356,14 +2356,14 @@
                             <!--  Expand Detail Button，不允許調整列寬，並且不綁定任何數據，在ListViewItem Template中，此列已佔用， CellTemplate必須要設置為空，否則會顯示Object.ToString()  -->
                             <GridViewColumn Width="48">
                                 <GridViewColumnHeader HorizontalContentAlignment="Center" skin:GridViewHeader.CanResizeColumn="False">
-                                    <ToggleButton Width="48" Height="48" Style="{StaticResource DropDownToggleButtonStyle}" IsChecked="{Binding Value.IsExpandedAll, Source={StaticResource DataContextProxy}, Mode=TwoWay}">
+                                    <!--<ToggleButton Width="48" Height="48" Style="{StaticResource DropDownToggleButtonStyle}" IsChecked="{Binding Value.IsExpandedAll, Source={StaticResource DataContextProxy}, Mode=TwoWay}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="Click">
                                                 <ei:CallMethodAction MethodName="ExpandedAllButton_Click" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
                                             </i:EventTrigger>
                                         </i:Interaction.Triggers>
                                         <Path Style="{StaticResource ExpandedPath_2}" />
-                                    </ToggleButton>
+                                    </ToggleButton>-->
                                 </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate />
@@ -3067,7 +3067,7 @@
                                                         <Binding Mode="OneWay" Path="CancelledRoomQty" />
                                                         <Binding Mode="OneWay" Path="CompletedNotReqRoomQty" />
                                                         <Binding Mode="OneWay" Path="CompletedReqRoomQty" />
-                                                        <Binding Mode="OneWay" Path="CompletedRoomQty" />
+                                                        <Binding Mode="OneWay" Path="RequestRoomQty" />
                                                     </MultiBinding>
                                                 </TextBlock.Text>
                                             </TextBlock>

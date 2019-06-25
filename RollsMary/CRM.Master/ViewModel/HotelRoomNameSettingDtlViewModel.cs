@@ -128,6 +128,10 @@ namespace CRM.Master.ViewModel {
             if (ParamIn.bActionType == ActionType.INSERT) {
                 var _lst = ParamIn.bData as ObservableCollection<GetHotelRoom_MasterResult>;
                 HotelRoomResult.wSeqNo = _lst?.Count > 0 ? _lst.Max(item => item.wSeqNo) + 1 : 1;
+                HotelRoomResult.wCanRefund = 'Y';
+                HotelRoomResult.wCanExtBedType = 'N';
+                HotelRoomResult.wBreakfastType = "NOT AVAILABLE";
+                HotelRoomResult.wIsSunTrip = 'N';
 
                 __oldHotelRoomResult.wStatus = HotelRoomResult.wStatus;
                 __oldHotelRoomResult.wSeqNo = HotelRoomResult.wSeqNo;
@@ -157,7 +161,7 @@ namespace CRM.Master.ViewModel {
                     HotelRoomResult.wCRoomIntroduction = _hotelRoomResult.wCRoomIntroduction;
                     HotelRoomResult.wERoomIntroduction = _hotelRoomResult.wERoomIntroduction;
                     HotelRoomResult.wCRoomDescription = _hotelRoomResult.wCRoomDescription;
-                    HotelRoomResult.wERoomDescription = _hotelRoomResult.wCRoomDescription;
+                    HotelRoomResult.wERoomDescription = _hotelRoomResult.wERoomDescription;
                     HotelRoomResult.wCRoomCondition = _hotelRoomResult.wCRoomCondition;
                     HotelRoomResult.wERoomCondition = _hotelRoomResult.wERoomCondition;
                     HotelRoomResult.wIsSunTrip = _hotelRoomResult.wIsSunTrip;
@@ -202,7 +206,7 @@ namespace CRM.Master.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRoom, " " + Lang.wCode)));
                 return false;
             } else if (string.IsNullOrWhiteSpace(HotelRoomResult.wName)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRoom, " " + Lang.wName)));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wRoomName));
                 return false;
             } else if (HotelRoomResult.wSeqNo <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRoom, " " + Lang.wSeqNo)));

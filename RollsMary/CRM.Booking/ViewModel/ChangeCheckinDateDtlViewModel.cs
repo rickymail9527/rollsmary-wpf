@@ -1590,9 +1590,9 @@ namespace CRM.Booking.ViewModel {
                 wCName = LoginInfo.wUserId,
                 wPrice = roomPrice.wRoomPrice,
                 wCost = roomPrice.wRoomCost,
-                wBreakfastPrice = roomPrice.wBreakfastPrice,
-                wExtraBedPrice = roomPrice.wExtraBedPrice,
-                wExtraBed = HotelChangeResult.wIsExtraBed
+                wBreakfastPrice = HotelChangeResult.wIncludeBreakfast == 'Y' ? roomPrice.wBreakfastPrice : 0,
+                wExtraBedPrice = HotelChangeResult.wIsExtraBed == 'Y' ? roomPrice.wExtraBedPrice : 0,
+                wExtraBed = HotelChangeResult.wIsExtraBed == 'Y' ? 'Y' : 'N'
             });
         }
 
@@ -1613,7 +1613,7 @@ namespace CRM.Booking.ViewModel {
                 wCost = 0,
                 wBreakfastPrice = 0,
                 wExtraBedPrice = 0,
-                wExtraBed = HotelChangeResult.wIsExtraBed,
+                wExtraBed = HotelChangeResult.wIsExtraBed == 'Y' ? 'Y' : 'N',
                 wIncludeBreakfast = HotelChangeResult.wIncludeBreakfast == 'Y' ? 'Y' : 'N',
                 wExtraRoom = 'N',
                 wCrtDt = Utils.Now,
