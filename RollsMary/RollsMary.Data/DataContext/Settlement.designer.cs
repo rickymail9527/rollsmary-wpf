@@ -1485,6 +1485,13 @@ namespace RollsMary.Data.DataContext.SettlementContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pDate, pShift, pYearMth, pAgentCodeIn, pLineGrp, pShowType, pCreateRec, pMode, pSettleTranNo, pUpdBy, pDeductExpOpt, pInstantCardCodeIn, pLocationGrp, pGlobalPointFxRate, pCustomerRid, pAuthBy, pCounter, pRemark, pSettleType, pHavePoint, pCurrLst, pCommLst, pGUID);
 			return ((ISingleResult<SetSettleInstantV3Result>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetWynnPointByAgent")]
+		public ISingleResult<GetWynnPointByAgentResult> GetWynnPointByAgent([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMth);
+			return ((ISingleResult<GetWynnPointByAgentResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetIOUPenaltyRtnResult
@@ -67146,6 +67153,86 @@ namespace RollsMary.Data.DataContext.SettlementContext
 				if ((this._wPt_IsWynnShare != value))
 				{
 					this._wPt_IsWynnShare = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetWynnPointByAgentResult
+	{
+		
+		private string _wPointType;
+		
+		private string _wDrinkGrpStr;
+		
+		private string _wCurrCode;
+		
+		private System.Nullable<decimal> _wPointAmt;
+		
+		public GetWynnPointByAgentResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPointType", DbType="VarChar(20)")]
+		public string wPointType
+		{
+			get
+			{
+				return this._wPointType;
+			}
+			set
+			{
+				if ((this._wPointType != value))
+				{
+					this._wPointType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDrinkGrpStr", DbType="NVarChar(7) NOT NULL", CanBeNull=false)]
+		public string wDrinkGrpStr
+		{
+			get
+			{
+				return this._wDrinkGrpStr;
+			}
+			set
+			{
+				if ((this._wDrinkGrpStr != value))
+				{
+					this._wDrinkGrpStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPointAmt", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wPointAmt
+		{
+			get
+			{
+				return this._wPointAmt;
+			}
+			set
+			{
+				if ((this._wPointAmt != value))
+				{
+					this._wPointAmt = value;
 				}
 			}
 		}

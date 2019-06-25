@@ -14,7 +14,7 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         public string CompetitionRID { get; set; }
 
         [JsonProperty(PropertyName = "room_id")]
-        public long CageCodeIn { get; set; }
+        public string CageCodeIn { get; set; }
 
         [JsonProperty(PropertyName = "table_id")]
         public long TableRID { get; set; }
@@ -47,7 +47,7 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         public int MinPlayer { get; set; }
 
         [JsonProperty(PropertyName = "max_player")]
-        public Decimal MaxPlayer { get; set; }
+        public int MaxPlayer { get; set; }
 
         [JsonProperty(PropertyName = "state")]
         public string RecStage { get; set; }
@@ -79,7 +79,7 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
 
         public string PokaiAppRID { get; set; }
         public string CompetitionRID { get; set; }
-        public long CageCodeIn { get; set; }
+        public string CageCodeIn { get; set; }
         public long TableRID { get; set; }
         public string CurrCode { get; set; }
         public DateTime? PokerDate { get; set; }
@@ -90,7 +90,7 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         public Decimal SmallBlind { get; set; }
         public Decimal BigBlind { get; set; }
         public int MinPlayer { get; set; }
-        public Decimal MaxPlayer { get; set; }
+        public int MaxPlayer { get; set; }
         public string RecStage { get; set; }
         public string GameType { get; set; }
         public string PrivacyJoin { get; set; }
@@ -103,7 +103,7 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         public ApiPokerMapping __mappings = new ApiPokerMapping();
 
         [JsonProperty(PropertyName = "player_id")]
-        public long PokaiAppPlayerRID { get; set; }
+        public string PokaiAppPlayerRID { get; set; }
 
         [JsonProperty(PropertyName = "rxagentcodein")]
         public string AgentCodeIn { get; set; }
@@ -140,5 +140,15 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
 
         [JsonProperty(PropertyName = "updated_at")]
         public DateTime? UpdDT { get; set; }
+
+
+        public string __sysRemark = "";
+        [JsonProperty(PropertyName = "sys_remark")]
+        public string SysRemark {
+            get { return __sysRemark; }
+            set {
+                __sysRemark = "";
+            }
+        }
     }
 }

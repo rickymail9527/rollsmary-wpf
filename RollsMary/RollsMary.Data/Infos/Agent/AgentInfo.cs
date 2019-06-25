@@ -5007,6 +5007,22 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+        public void SetProcessAgentAccountType(SetProcessAgentAccountTypeRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.SetProcessAgentAccountType(pRt.pAgentCodeIn, pRt.pAccountType, pRt.pRemark, pRt.pUpdBy, pRt.bMainCompNo, 0, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         #region "SUNERP"
         public void SendTelbAgentWebPasswordSMS(SendTelbAgentWebPasswordSMSRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
@@ -5025,5 +5041,37 @@ namespace RollsMary.Data.Infos.Agent {
 
         }
         #endregion
+
+        public List<GetAgentUpLvlAccountTypeByAgentCodeInResult> GetAgentUpLvlAccountTypeByAgentCodeIn(RequestModels.GetByAgentCodeIn pRt, ref string pMsg) {
+            List<GetAgentUpLvlAccountTypeByAgentCodeInResult> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentUpLvlAccountTypeByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentUpLvlAccountTypeByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetAgentAccountTypeLabelResult> GetAgentAccountTypeLabel(GetAgentAccountTypeLabelRt pRt, ref string pMsg) {
+            List<GetAgentAccountTypeLabelResult> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentAccountTypeLabel(pRt.pAgentCodeIn, pRt.pYearMth).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentAccountTypeLabel", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

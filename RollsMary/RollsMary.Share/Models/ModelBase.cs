@@ -39,6 +39,8 @@ namespace RollsMary.Share.Models {
         public string bCageCodeIn { get; set; }
 
         public long bRowID2 { get; set; }
+
         public bool bIsPrint { get; set; }
+
     }
 }

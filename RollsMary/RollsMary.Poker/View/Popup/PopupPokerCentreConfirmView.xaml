@@ -23,18 +23,19 @@
                         </Grid.ColumnDefinitions>
 
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="*" />
+                            <RowDefinition Height="0" />
                             <RowDefinition Height="*" />
                             <RowDefinition Height="*" />
                             <RowDefinition Height="*" />
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
-                        <StackPanel Orientation="Horizontal" Grid.Column="0" Grid.Row="0" HorizontalAlignment="Right">
+                        <!--2019-03-27去掉出碼確認->出碼卡-->
+                        <!--<StackPanel Orientation="Horizontal" Grid.Column="0" Grid.Row="0" HorizontalAlignment="Right" Visibility="Collapsed">
                             <TextBlock Text="{x:Static lang:Lang.global_txtPokerCardDisplay}" Style="{StaticResource FooterStyle}"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Grid.Column="1" Grid.Row="0" Margin="10,0,0,0">
                             <TextBlock Text="{Binding wPokerCentreConfirmCard}" Style="{StaticResource TextStyle_Data}" />
-                        </StackPanel>
+                        </StackPanel>-->
                         <StackPanel Orientation="Horizontal" Grid.Column="0" Grid.Row="1" HorizontalAlignment="Right">
                             <TextBlock Text="{x:Static lang:Lang.wCName}" Style="{StaticResource FooterStyle}" />
                         </StackPanel>

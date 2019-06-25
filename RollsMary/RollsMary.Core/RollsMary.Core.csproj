@@ -127,6 +127,7 @@
     <Reference Include="System.Security" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
@@ -366,7 +367,13 @@
     <None Include="Service References\CoreService\CoreService12.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\CoreService\CoreService121.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\CoreService\CoreService122.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CoreService\CoreService123.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\CoreService\CoreService13.xsd">
@@ -502,6 +509,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetmLookUpListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetPokerCompanyLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetPitRequestCountRp.datasource">

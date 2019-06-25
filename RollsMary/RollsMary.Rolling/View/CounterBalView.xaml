@@ -862,7 +862,8 @@
                                             Margin="0,0,0,5"
                                             Padding="5"
                                             Command="{Binding PrintAllSettleCommand}"
-                                            Content="{x:Static lang:Lang.global_btnPrintCounterAllSettle}" />
+                                            Content="{x:Static lang:Lang.global_btnPrintCounterAllSettle}"
+                                            Visibility="{Binding VisIsPokerBal, Converter={StaticResource InverseVisibilityConverter}}" />
                                         <!--  btn 列印轉碼細數表  -->
                                         <Button
                                             x:Name="btnPrintRollDtl"
@@ -911,7 +912,7 @@
                             <TextBlock VerticalAlignment="Center" Text="{x:Static lang:Lang.txtCounterBalBPlayRemark3}" />
                             <TextBlock VerticalAlignment="Center" Text="{x:Static lang:Lang.txtCounterBalBPlayRemark4}" />
                         </StackPanel>
-                        <StackPanel>
+                        <StackPanel Visibility="{Binding VisIsPokerBal, Converter={StaticResource InverseVisibilityConverter}}">
                             <StackPanel Orientation="Horizontal">
                                 <StackPanel>
                                     <Line

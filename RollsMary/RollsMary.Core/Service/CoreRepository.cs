@@ -664,6 +664,18 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
+        public GetCRMReqBookingQtyRp GetCRMReqBookingQty(GetCRMReqBookingQtyRt pRt) {
+            var _rtn = new GetCRMReqBookingQtyRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCRMReqBookingQty(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetCustExternalRollDtlRp> GetCustExternalRollDtl(GetCustExternalRollDtlRt pRt) {
             GetCustExternalRollDtlRp _rtn = new GetCustExternalRollDtlRp();
             using (var _client = CreateClient()) {
@@ -843,6 +855,19 @@ namespace RollsMary.Core.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetALLRollComboAsync();
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public GetPokerCompanyLstRp GetPokerCompanyLst() {
+            GetPokerCompanyLstRp _rtn = new GetPokerCompanyLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPokerCompanyLst();
                 } catch (Exception ex) {
                     throw ex;
                 }

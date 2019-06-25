@@ -22382,6 +22382,9 @@ namespace RollsMary.Marker.MarkerService {
         private string wBadDebtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBatchGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wBindingTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -22529,10 +22532,16 @@ namespace RollsMary.Marker.MarkerService {
         private string wPeriodCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPlayTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wReferRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRelatedRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
@@ -22918,6 +22927,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((object.ReferenceEquals(this.wBadDebtField, value) != true)) {
                     this.wBadDebtField = value;
                     this.RaisePropertyChanged("wBadDebt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBatchGuid {
+            get {
+                return this.wBatchGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBatchGuidField, value) != true)) {
+                    this.wBatchGuidField = value;
+                    this.RaisePropertyChanged("wBatchGuid");
                 }
             }
         }
@@ -23560,6 +23582,19 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPlayType {
+            get {
+                return this.wPlayTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPlayTypeField, value) != true)) {
+                    this.wPlayTypeField = value;
+                    this.RaisePropertyChanged("wPlayType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wRefNo {
             get {
                 return this.wRefNoField;
@@ -23581,6 +23616,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((object.ReferenceEquals(this.wReferRIDField, value) != true)) {
                     this.wReferRIDField = value;
                     this.RaisePropertyChanged("wReferRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRelatedRefNo {
+            get {
+                return this.wRelatedRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRelatedRefNoField, value) != true)) {
+                    this.wRelatedRefNoField = value;
+                    this.RaisePropertyChanged("wRelatedRefNo");
                 }
             }
         }
@@ -34564,13 +34612,16 @@ namespace RollsMary.Marker.MarkerService {
         private string wBorrowerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wCreditDayField;
+        private System.Nullable<int> wCreditDayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wCurDateTimeField;
+        private System.Nullable<System.DateTime> wCurDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDataTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wDaysPassedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wPendingAmountField;
@@ -34640,7 +34691,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wCreditDay {
+        public System.Nullable<int> wCreditDay {
             get {
                 return this.wCreditDayField;
             }
@@ -34653,7 +34704,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wCurDateTime {
+        public System.Nullable<System.DateTime> wCurDateTime {
             get {
                 return this.wCurDateTimeField;
             }
@@ -34674,6 +34725,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((object.ReferenceEquals(this.wDataTypeField, value) != true)) {
                     this.wDataTypeField = value;
                     this.RaisePropertyChanged("wDataType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wDaysPassed {
+            get {
+                return this.wDaysPassedField;
+            }
+            set {
+                if ((this.wDaysPassedField.Equals(value) != true)) {
+                    this.wDaysPassedField = value;
+                    this.RaisePropertyChanged("wDaysPassed");
                 }
             }
         }

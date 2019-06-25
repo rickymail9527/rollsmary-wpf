@@ -267,7 +267,8 @@ namespace RollsMary.SignalR_PitPad.Model {
                                             foreach (var item in _modelList) {
                                                 _context.Clients.Group(item.CageCodeIn).pushPitNotification(item);
                                             }
-                                            CallPitCustDataListApi(_modelList);
+                                            //CallPitCustDataListApi(_modelList);
+                                            CallPitCustDataRedisApi(_modelList);
                                         } else if (__queryName == QueryName.PitNotification.ToString()) {
                                             List<PitNotificationCountModel> _modelList = _tbl.DataTableToList<PitNotificationCountModel>().ToList();
                                             foreach (var item in _modelList) {
@@ -322,7 +323,8 @@ namespace RollsMary.SignalR_PitPad.Model {
                                                 }
                                             }
 
-                                            CallPitCustDataListApi(_pushList);
+                                            //CallPitCustDataListApi(_pushList);
+                                            CallPitCustDataRedisApi(_pushList);
                                         }
                                     }
 
@@ -360,7 +362,7 @@ namespace RollsMary.SignalR_PitPad.Model {
                 }
             } catch (Exception _ex) {
                 Console.WriteLine(_ex.Message);
-                EventLog.WriteEntry("RollsMarySignalR_PitPadService", "SignalR Push Data Error:" + _ex.Message, EventLogEntryType.Error);
+                EventLog.WriteEntry("RollsMarySignalR_PitPadService", "SignalR Push Data Error:" + __queryName + " " + _ex.Message, EventLogEntryType.Error);
             } finally {
                 RebindDependency();
             }
@@ -393,6 +395,21 @@ namespace RollsMary.SignalR_PitPad.Model {
                 _dict.Add("cageCodeIn", item.CageCodeIn);
                 _dict.Add("followBy", "0");
                 _dict.Add("isShiftCut", "N");
+
+                string _res = string.Empty;
+                _res = Utils.PostDataToRESTSimple2(_url, Utils.CreateFormattedPostRequest(_dict));
+            }
+        }
+
+        private void CallPitCustDataRedisApi(List<NotificationPushModel> _modelList) {
+            string _urlValue = __info.GetSysTableValue_ByItemCode("Pit_Server_URL");
+
+            foreach (var item in _modelList) {
+                string _url = _urlValue + "/api/v3/pit/ClearCustDataRedis";
+
+
+                Dictionary<string, string> _dict = new Dictionary<string, string>();                
+                _dict.Add("cageCodeIn", item.CageCodeIn);
 
                 string _res = string.Empty;
                 _res = Utils.PostDataToRESTSimple2(_url, Utils.CreateFormattedPostRequest(_dict));

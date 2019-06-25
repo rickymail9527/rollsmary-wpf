@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
 
-namespace RollsMary.WebAPICRMDB.Controllers.V1 {
+namespace RollsMary.WebAPI.CRMDB.Controllers.V1 {
 
     public class ApiCRMDBController : ApiController {
         CrmDBWebApiInfo _webApiInfo = new CrmDBWebApiInfo();

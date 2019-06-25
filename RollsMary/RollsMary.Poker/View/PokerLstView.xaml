@@ -103,6 +103,7 @@
 
                                 <GridViewColumn DisplayMemberBinding="{Binding GameType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PokerGameTypeOptLst.Options}}" Header="{x:Static lang:Lang.txtPokerGameType}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding CompCName}" Header="{x:Static lang:Lang.global_txtComp}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding TableCName}" Header="{x:Static lang:Lang.global_txtGambleTable}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtPokerActivityNo}" />
                                 <!--<GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ActiveStatusLst.Options}}"
                                                     Header="{x:Static lang:Lang.wStatus}" />-->
@@ -119,7 +120,7 @@
                                     Width="170"
                                     DisplayMemberBinding="{Binding EndDT, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"
                                     Header="{x:Static lang:Lang.global_txtEndTime}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding BigBlind, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPokerBigblind}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding BigBlind, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPokerBigblind}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding RecStage, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PokerGameStageOptLst.Options}}" Header="{x:Static lang:Lang.global_txtStatus}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding UpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
                                 <GridViewColumn

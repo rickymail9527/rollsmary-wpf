@@ -533,6 +533,13 @@
                 <Button
                     Margin="2,0,0,0"
                     Padding="5"
+                    Command="{Binding EditAgentSMSTypeCommand}"
+                    Content="{x:Static lang:Lang.txtSMSTypeSet}"
+                    Style="{StaticResource ButtonStyle_Default}"
+                    Visibility="{Binding VisEditAgentSMSType, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTSMSMESSAGE}" />
+                <Button
+                    Margin="2,0,0,0"
+                    Padding="5"
                     Command="{Binding EditAgentExtMembershipCommand}"
                     Content="{x:Static lang:Lang.btnAgentExtMembership}"
                     Style="{StaticResource ButtonStyle_Default}"
@@ -623,7 +630,13 @@
                 <!--<Button Visibility="{Binding ShowAddNewCash, Converter={StaticResource BoolToVisibilityConverter}}" Content="{x:Static lang:Lang.global_fnNewChipTranCash}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" />
                     <Button Visibility="{Binding ShowAddNewBook, Converter={StaticResource BoolToVisibilityConverter}}" Content="{x:Static lang:Lang.global_fnNewChipTranBook}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" />
                     <Button Visibility="{Binding ShowStoreCTransferTo, Converter={StaticResource BoolToVisibilityConverter}}" Content="{x:Static lang:Lang.global_fnStoreCTransferTo}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" />-->
-
+                <Button
+                    Width="110"
+                    Margin="2,0,0,0"
+                    Command="{Binding EditAccountTypeCommand}"
+                    Content="{x:Static lang:Lang.typePOPUPAGENTACCOUNTTYPEDTL_Core}"
+                    Style="{StaticResource ButtonStyle_Default}"
+                    Visibility="{Binding VisEditAgent, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=POPUPAGENTACCOUNTTYPEDTL|VIEW}" />
                 <Button
                     Margin="2,0,0,0"
                     Command="{Binding CreateLIMOBookingCommand}"
@@ -676,6 +689,14 @@
                     Content="{x:Static lang:Lang.txtAddRollingCentre}"
                     Style="{StaticResource ButtonStyle_Default}"
                     Visibility="{Binding VisRollingCentre}" />
+                <Button
+                    Width="100"
+                    Margin="2,0,27,0"
+                    Command="{Binding EditMDAgentCommand}"
+                    Content="{x:Static lang:Lang.txtMDAGENTINFO}"
+                    Style="{StaticResource ButtonStyle_Default}"
+                    Visibility="{Binding VisEditMDAgentCommand}" />
+                <!--  , Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=EditMDAgent}" />  -->
             </StackPanel>
             <StackPanel
                 Margin="-380,0,0,0"
@@ -2981,6 +3002,60 @@
                                         </MultiBinding>
                                     </Button.CommandParameter>
                                 </Button>
+
+                                <!--  月結按尊華會卡  -->
+                                <!--  2019-06-05 只需要顯示尊悅尊盈，不需要顯示尊華會  -->
+                                <!--<Border
+                                    Margin="5,6,0,2"
+                                    VerticalAlignment="Top"
+                                    Visibility="{Binding IsShowAccLabelN, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Offset="0" Color="#e5b857" />
+                                            <GradientStop Offset="0.5" Color="#e5b857" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="{x:Static lang:Lang.txtAgentAccTypeN}" />
+                                </Border>-->
+                                <!--  月結按尊悅卡  -->
+                                <Border
+                                    Margin="5,6,0,2"
+                                    VerticalAlignment="Top"
+                                    Visibility="{Binding IsShowAccLabelG, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Offset="0" Color="#e5b857" />
+                                            <GradientStop Offset="0.5" Color="#e5b857" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="{x:Static lang:Lang.txtAgentAccTypeG}" />
+                                </Border>
+                                <!--  月結按尊盈卡  -->
+                                <Border
+                                    Margin="5,6,0,2"
+                                    VerticalAlignment="Top"
+                                    Visibility="{Binding IsShowAccLabelA, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Offset="0" Color="#e5b857" />
+                                            <GradientStop Offset="0.5" Color="#e5b857" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="{x:Static lang:Lang.txtAgentAccTypeA}" />
+                                </Border>
+                                <!--  月結按尊皇卡  -->
+                                <!--<Border
+                                    Margin="5,6,0,2"
+                                    VerticalAlignment="Top"
+                                    Visibility="{Binding IsShowAccLabelS, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Offset="0" Color="#e5b857" />
+                                            <GradientStop Offset="0.5" Color="#e5b857" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="{x:Static lang:Lang.txtAgentAccTypeS}" />
+                                </Border>-->
                             </StackPanel>
                             <StackPanel>
                                 <uc:UcCreditDescView DataContext="{Binding UcCreditDescVM}" />
@@ -4057,8 +4132,8 @@
                                                         Text="( "
                                                         Visibility="{Binding CI_FOREIGN.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
                                                     <!--<TextBlock Text="{Binding CI_FOREIGN.wIOUExpired_loan_p, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                        							Visibility="{Binding CI_FOREIGN.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
-                        							Foreground="{StaticResource Brush_AgentSummary_3_Text}" />-->
+                                                    Visibility="{Binding CI_FOREIGN.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                                                    Foreground="{StaticResource Brush_AgentSummary_3_Text}" />-->
                                                     <TextBlock
                                                         Foreground="{StaticResource Brush_AgentSummary_3_Text}"
                                                         Style="{StaticResource TextStyle_Path}"
@@ -4152,8 +4227,8 @@
                                                         Text="( "
                                                         Visibility="{Binding CI_OPERATE.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
                                                     <!--<TextBlock Text="{Binding CI_OPERATE.wIOUExpired_loan_p, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                        							Visibility="{Binding CI_OPERATE.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
-                        							Foreground="{StaticResource Brush_AgentSummary_3_Text}" />-->
+                                                    Visibility="{Binding CI_OPERATE.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                                                    Foreground="{StaticResource Brush_AgentSummary_3_Text}" />-->
                                                     <TextBlock
                                                         Foreground="{StaticResource Brush_AgentSummary_3_Text}"
                                                         Style="{StaticResource TextStyle_Path}"
@@ -4369,8 +4444,8 @@
                                                         Text="( "
                                                         Visibility="{Binding CI_FOREIGN.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
                                                     <!--<TextBlock Text="{Binding CI_FOREIGN.wIOU_loan_p, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                        							Visibility="{Binding CI_FOREIGN.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
-                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                                    Visibility="{Binding CI_FOREIGN.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                                                    Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
                                                     <TextBlock
                                                         Foreground="{StaticResource Brush_AgentSummary_4_Text}"
                                                         Style="{StaticResource TextStyle_Path}"
@@ -4416,9 +4491,9 @@
                                                         Text="( "
                                                         Visibility="{Binding CI_FOREIGN.wVis_IOU_Store_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
 
-                                                    <!--<TextBlock Text="{Binding CI_FOREIGN.wIOU_Store_p, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"                        							
+                                                    <!--<TextBlock Text="{Binding CI_FOREIGN.wIOU_Store_p, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                     Visibility="{Binding CI_FOREIGN.wVis_IOU_Store_p, Converter={StaticResource YesNoToVisibilityConverter}}"
-                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                                    Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
                                                     <TextBlock
                                                         Foreground="{StaticResource Brush_AgentSummary_4_Text}"
                                                         Style="{StaticResource TextStyle_Path}"
@@ -4464,8 +4539,8 @@
                                                         Visibility="{Binding CI_FOREIGN.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
 
                                                     <!--<TextBlock Text="{Binding CI_FOREIGN.wIOU_NSettle_p, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                        							Visibility="{Binding CI_FOREIGN.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}"
-                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                                    Visibility="{Binding CI_FOREIGN.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                                                    Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
                                                     <TextBlock
                                                         Foreground="{StaticResource Brush_AgentSummary_4_Text}"
                                                         Style="{StaticResource TextStyle_Path}"
@@ -4561,8 +4636,8 @@
                                                         Visibility="{Binding CI_OPERATE.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
 
                                                     <!--<TextBlock Text="{Binding CI_OPERATE.wIOU_loan_p, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                        							Visibility="{Binding CI_OPERATE.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
-                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                                    Visibility="{Binding CI_OPERATE.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                                                    Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
 
                                                     <TextBlock
                                                         Foreground="{StaticResource Brush_AgentSummary_4_Text}"
@@ -4612,8 +4687,8 @@
                                                         Visibility="{Binding CI_OPERATE.wVis_IOU_Store_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
 
                                                     <!--<TextBlock Text="{Binding CI_OPERATE.wIOU_Store_p, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                        							Visibility="{Binding CI_OPERATE.wVis_IOU_Store_p, Converter={StaticResource YesNoToVisibilityConverter}}"
-                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                                    Visibility="{Binding CI_OPERATE.wVis_IOU_Store_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                                                    Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
 
                                                     <TextBlock
                                                         Foreground="{StaticResource Brush_AgentSummary_4_Text}"
@@ -4662,8 +4737,8 @@
                                                         Visibility="{Binding CI_OPERATE.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
 
                                                     <!-- <TextBlock Text="{Binding CI_OPERATE.wIOU_NSettle_p, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                        							Visibility="{Binding CI_OPERATE.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}"
-                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                                    Visibility="{Binding CI_OPERATE.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                                                    Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
 
                                                     <TextBlock
                                                         Foreground="{StaticResource Brush_AgentSummary_4_Text}"

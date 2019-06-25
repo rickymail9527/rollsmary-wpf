@@ -98,8 +98,14 @@
                             IsTextSearchEnabled="True"
                             SelectedValuePath="Key"
                             SelectedValue="{Binding PaymentMethod, Mode=TwoWay}"
-                            IsEnabled="{Binding IsProcessEnable}"
-                            ItemsSource="{Binding PaymentMethodLst, Mode=OneWay}" />
+                            ItemsSource="{Binding PaymentMethodLst, Mode=OneWay}">
+                            <ComboBox.IsEnabled>
+                                <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
+                                    <Binding Path="IsProcessEnable" />
+                                    <!--<Binding Path="BookingHotelResult.wSource" Converter="{Comparison Operator=NotEqual}" ConverterParameter="SunTrip"/>-->
+                                </MultiBinding>
+                            </ComboBox.IsEnabled>
+                        </ComboBox>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">
@@ -307,6 +313,7 @@
                                 <GridViewColumn DisplayMemberBinding="{Binding wDayOfStay}" Header="{x:Static lang:Lang.wDayOfStay}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wClient}" Header="{x:Static lang:Lang.wClient}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='ROOM_BOOKING_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
+                                <!--<GridViewColumn DisplayMemberBinding="{Binding wSource}" Header="{x:Static lang:Lang.txtBookingSource}" />-->
                                 <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" b:GridViewSort.PropertyName="wUpdByCName" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.wUpdDt}" />
                             </GridView>

@@ -397,11 +397,6 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetVisaCollection")]
         GetVisaCollectionRp GetVisaCollection(GetVisaCollectionRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetVisaCollection")]
-        SetVisaCollectionRp SetVisaCollection(SetVisaCollectionRt pRt, ActionType pType);
         #endregion
 
         #region 旅遊套票
@@ -651,6 +646,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetHotelDailyCheckIn")]
         SetHotelDailyCheckInRecordRp SetHotelDailyCheckIn(SetHotelDailyCheckInRecordRt pRt, ActionType pType);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAllotmentRoomLst")]
+        GetAllotmentRoomLstRp GetAllotmentRoomLst(GetAllotmentRoomLstRt pRt);
         #endregion
 
         #region 更改入住日期
@@ -806,8 +806,8 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingAndWinLossForThreeMonth")]
-        GetRollingAndWinLossForThreeMonthRp GetRollingAndWinLossForThreeMonth(GetRollingAndWinLossForThreeMonthRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingWinLossForDeptRoom")]
+        GetRollingWinLossForDeptRoomRp GetRollingWinLossForDeptRoom(GetRollingWinLossForDeptRoomRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -851,9 +851,8 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetSMSDeptResponseRoom")]
-        SetSMSDeptResponseRoomRp SetSMSDeptResponseRoom(SetSMSDeptResponseRoomRt pRt);
-
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRoomActionLogByDeptRespRoomRid")]
+        GetDeptRoomActionLogByDeptRespRoomRidRp GetDeptRoomActionLogByDeptRespRoomRid(GetDeptRoomActionLogByDeptRespRoomRidRt pRt);
         #endregion
 
         #region Cash Transfer

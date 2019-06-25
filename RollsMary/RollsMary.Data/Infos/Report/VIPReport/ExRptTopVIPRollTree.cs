@@ -45,11 +45,13 @@ namespace RollsMary.Data.Infos.Report {
             List<GetRptTopVIPRollTreeResult> _allLst = _info.GetTopVIPRollTree(pCompNo, pCageCodeIn, pLineGrp, pAgentCodeIn, pVIP, pVVIP, pHolder, pGolden, pNormal);
             Dictionary<string, List<GetRptTopVIPRollTreeResult>> _dict = new Dictionary<string, List<GetRptTopVIPRollTreeResult>>();
             if (_allLst.Count() > 0) {
+                string _curCode = "";
                 foreach (GetRptTopVIPRollTreeResult _rec in _allLst) {
-                    if (_dict.ContainsKey(_rec.wCurrCode)) {
-                        _dict[_rec.wCurrCode].Add(_rec);
+                    _curCode = string.IsNullOrWhiteSpace(_rec.wCurrCode) ? "" : _rec.wCurrCode;
+                    if (_dict.ContainsKey(_curCode)) {
+                        _dict[_curCode].Add(_rec);
                     } else {
-                        _dict.Add(_rec.wCurrCode, new List<GetRptTopVIPRollTreeResult>() { _rec });
+                        _dict.Add(_curCode, new List<GetRptTopVIPRollTreeResult>() { _rec });
                     }
                 }
             }
@@ -109,7 +111,7 @@ namespace RollsMary.Data.Infos.Report {
                 int _tempStartRow = 5;
 
                 foreach (KeyValuePair<string, List<GetRptTopVIPRollTreeResult>> _itemLst in _dict) {
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                     _ws.Cells["C3"].Value = Lang.wCurrCode + ":";
                     _ws.Cells["D3"].Value = _itemLst.Key;
                     List<GetRptTopVIPRollTreeResult> _List = _itemLst.Value;

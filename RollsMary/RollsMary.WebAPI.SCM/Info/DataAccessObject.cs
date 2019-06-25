@@ -22,7 +22,7 @@ namespace RollsMary.WebAPI.SCM.Info {
 
         #region Gunner Apps Call
         /// <summary>
-        /// 對槍手行動碼
+        /// 核對槍手行動碼
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
@@ -55,7 +55,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("getUserInfoByActionCode", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0);
+            Logging("getUserInfoByActionCode", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -87,7 +87,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("setGunnerType", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0);
+            Logging("setGunnerType", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, pRt.pAdmissionID.ToString());
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -115,18 +115,19 @@ namespace RollsMary.WebAPI.SCM.Info {
 
                         long? _CustomerRID = 0;
                         _dc.SCM_TelebetGameOperatorLogin(pRt.pCompanyCode, pRt.pUserId, pRt.pUserName, pRt.pCustTelSMS, 0, ref _CustomerRID, ref _errCode, ref _errMsg);
-                        InspectError(_errCode, _errMsg);
 
-                        if (pRt.pAdmissionID > 0) {
-                            _dc.SCM_TelebetGameOperatorFundInOut(pRt.pAdmissionID, pRt.pTranRID, "FUND_IN", pRt.pCompanyCode, pRt.pUserId, pRt.pCurrCode, pRt.pAmount, 0, ref _CustomerRID, ref _errCode, ref _errMsg);
-                            InspectError(_errCode, _errMsg);
+                        if (_errCode == 0) {
+                            if (pRt.pAdmissionID > 0) {
+                                _dc.SCM_TelebetGameOperatorFundInOut(pRt.pAdmissionID, pRt.pTranRID, "FUND_IN", pRt.pCompanyCode, pRt.pUserId, pRt.pCurrCode, pRt.pAmount, 0, ref _CustomerRID, ref _errCode, ref _errMsg);
+                            }
                         }
 
-                        SCM_GetTelbCustInfoByCustomerRIDResult _rtn = _dc.SCM_GetTelbCustInfoByCustomerRID(_CustomerRID).FirstOrDefault();
-                        if (_rtn != null) {
-                            _rp = _rtn.CastWithPropertyNames<GameOperatorLoginRp>();
+                        if (_errCode == 0) {
+                            SCM_GetTelbCustInfoByCustomerRIDResult _rtn = _dc.SCM_GetTelbCustInfoByCustomerRID(_CustomerRID).FirstOrDefault();
+                            if (_rtn != null) {
+                                _rp = _rtn.CastWithPropertyNames<GameOperatorLoginRp>();
+                            }
                         }
-
                     }
                 } catch (Exception _ex) {
                     _errCode = 999;
@@ -134,7 +135,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("gameOperatorLogin", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0);
+            Logging("gameOperatorLogin", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, pRt.pAdmissionID.ToString());
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -167,11 +168,12 @@ namespace RollsMary.WebAPI.SCM.Info {
 
                         long? _CustomerRID = 0;
                         _dc.SCM_TelebetGameOperatorFundInOut(pRt.pAdmissionID, pRt.pTranRID, _actionType, pRt.pCompanyCode, pRt.pGameOpUserId, pRt.pCurrCode, pRt.pAmount, 0, ref _CustomerRID, ref _errCode, ref _errMsg);
-                        InspectError(_errCode, _errMsg);
 
-                        SCM_GetTelbCustInfoByCustomerRIDResult _rtn = _dc.SCM_GetTelbCustInfoByCustomerRID(_CustomerRID).FirstOrDefault();
-                        if (_rtn != null) {
-                            _rp = _rtn.CastWithPropertyNames<GameOperatorFundInOutRp>();
+                        if (_errCode == 0) {
+                            SCM_GetTelbCustInfoByCustomerRIDResult _rtn = _dc.SCM_GetTelbCustInfoByCustomerRID(_CustomerRID).FirstOrDefault();
+                            if (_rtn != null) {
+                                _rp = _rtn.CastWithPropertyNames<GameOperatorFundInOutRp>();
+                            }
                         }
                     }
                 } catch (Exception _ex) {
@@ -180,7 +182,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("gameOperatorFundInOut", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0);
+            Logging("gameOperatorFundInOut", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, pRt.pAdmissionID.ToString());
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -261,7 +263,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("agentLogin", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("agentLogin", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -294,7 +296,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("setAgentLoginPw", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(""), _errCode == 0 ? 200 : 400, 0);
+            Logging("setAgentLoginPw", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(""), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -353,7 +355,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("upLvlCustLogin", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("upLvlCustLogin", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -393,7 +395,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("cageLogin", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("cageLogin", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -432,7 +434,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("getCustSummaryByAgent", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("getCustSummaryByAgent", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -463,11 +465,13 @@ namespace RollsMary.WebAPI.SCM.Info {
                         //Get up level customer information
                         SCM_GetTelbCustInfoByCustomerRIDResult _upLvlCust = new SCM_GetTelbCustInfoByCustomerRIDResult();
                         _upLvlCust = _dc.SCM_GetTelbCustInfoByCustomerRID(pRt.pUpLvlCustomerRid).FirstOrDefault();
-                        _rp.AmountPoint = _upLvlCust.AmountPoint;
-                        _rp.AmountWinLoss = _upLvlCust.AmountWinLoss;
-                        _rp.AmountGameOp = _upLvlCust.AmountGameOp;
-                        _rp.AvailCredit = _upLvlCust.AvailCredit ?? 0;
-                        _rp.TelbCustWallet = _upLvlCust.TelbCustWallet;
+                        if (_upLvlCust != null) {
+                            _rp.AmountPoint = _upLvlCust.AmountPoint;
+                            _rp.AmountWinLoss = _upLvlCust.AmountWinLoss;
+                            _rp.AmountGameOp = _upLvlCust.AmountGameOp;
+                            _rp.AvailCredit = _upLvlCust.AvailCredit ?? 0;
+                            _rp.TelbCustWallet = _upLvlCust.TelbCustWallet;
+                        }
 
                         _rp.TotRec = _lst.Select(s => s.TotRec).FirstOrDefault() ?? 0;
                     }
@@ -480,7 +484,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("getCustSummaryByUpLvlCust", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("getCustSummaryByUpLvlCust", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -513,7 +517,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("getCustSummaryByCage", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("getCustSummaryByCage", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -550,7 +554,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("getTelebetWalletBal", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("getTelebetWalletBal", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -577,15 +581,16 @@ namespace RollsMary.WebAPI.SCM.Info {
 
                     using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
                         _dc.SCM_ActionTelebetCreditPointInOut(pRt.pRefRid, _actionType, pRt.pAgentCodeIn, pRt.pCustomerRID, pRt.pCurrCode, pRt.pCustPointAmt, pRt.pUpLvlCustomerRid, ref _errCode, ref _errMsg);
-                        InspectError(_errCode, _errMsg);
 
-                        List<SCM_GetTelbCustInfoByCustomerRIDResult> _rtnLst = new List<SCM_GetTelbCustInfoByCustomerRIDResult>();
-                        _rtnLst.Add(_dc.SCM_GetTelbCustInfoByCustomerRID(pRt.pCustomerRID).FirstOrDefault());
-                        if (pRt.pUpLvlCustomerRid != 0) {
-                            _rtnLst.Add(_dc.SCM_GetTelbCustInfoByCustomerRID(pRt.pUpLvlCustomerRid).FirstOrDefault());
+                        if (_errCode == 0) {
+                            List<SCM_GetTelbCustInfoByCustomerRIDResult> _rtnLst = new List<SCM_GetTelbCustInfoByCustomerRIDResult>();
+                            _rtnLst.Add(_dc.SCM_GetTelbCustInfoByCustomerRID(pRt.pCustomerRID).FirstOrDefault());
+                            if (pRt.pUpLvlCustomerRid != 0) {
+                                _rtnLst.Add(_dc.SCM_GetTelbCustInfoByCustomerRID(pRt.pUpLvlCustomerRid).FirstOrDefault());
+                            }
+
+                            _rtnLst.ForEach(s => _rp.EditCustMemebetDataList.Add(s.CastWithPropertyNames<EditCustPointDataModel>()));
                         }
-
-                        _rtnLst.ForEach(s => _rp.EditCustMemebetDataList.Add(s.CastWithPropertyNames<EditCustPointDataModel>()));
                     }
                 } else {
                     _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
@@ -597,7 +602,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("editCustPoint", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("editCustPoint", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -617,9 +622,10 @@ namespace RollsMary.WebAPI.SCM.Info {
 
                     using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
                         _dc.SCM_ActionTelebetCreditWinLossInOut(0, pRt.pRefRid, "AGENT_EDIT", pRt.pAgentCodeIn, pRt.pCustomerRID, pRt.pCurrCode, pRt.pCustWinLossAmt, ref _errCode, ref _errMsg);
-                        InspectError(_errCode, _errMsg);
 
-                        _rp = _dc.SCM_GetTelbCustInfoByCustomerRID(pRt.pCustomerRID).FirstOrDefault().CastWithPropertyNames<EditCustWinLossRp>();
+                        if (_errCode == 0) {
+                            _rp = _dc.SCM_GetTelbCustInfoByCustomerRID(pRt.pCustomerRID).FirstOrDefault().CastWithPropertyNames<EditCustWinLossRp>();
+                        }
                     }
                 } else {
                     _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
@@ -630,7 +636,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("editCustWinLoss", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("editCustWinLoss", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -672,7 +678,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("telebetAssignPoint", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("telebetAssignPoint", _now, JsonConvert.SerializeObject(pRt), _errCode == 0 ? JsonConvert.SerializeObject(_rp) : JsonConvert.SerializeObject(new SCMv3Exception(_errCode, _errMsg)), _errCode == 0 ? 200 : 400, 0, pRt.pAdmissionID.ToString());
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -713,7 +719,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("telebetPremiumAssignPoint", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("telebetPremiumAssignPoint", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, pRt.pAdmissionIDFrom.ToString());
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -871,7 +877,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("newTelebetCustomer", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("newTelebetCustomer", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -988,7 +994,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("updateTelebetCustomer", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("updateTelebetCustomer", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1023,7 +1029,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("getTelebetCreditTran", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("getTelebetCreditTran", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1060,7 +1066,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("getAgentDetails", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("getAgentDetails", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1097,7 +1103,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("getCageDetails", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("getCageDetails", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1130,7 +1136,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("getTelebetWalletTran", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("getTelebetWalletTran", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1173,7 +1179,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("telebetCustLogin", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("telebetCustLogin", _now, JsonConvert.SerializeObject(pRt), _errCode == 0 ? JsonConvert.SerializeObject(_rp) : JsonConvert.SerializeObject(new SCMv3Exception(_errCode, _errMsg)), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1206,7 +1212,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("telebetFundOut", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("telebetFundOut", _now, JsonConvert.SerializeObject(pRt), _errCode == 0 ? JsonConvert.SerializeObject(_rp) : JsonConvert.SerializeObject(new SCMv3Exception(_errCode, _errMsg)), _errCode == 0 ? 200 : 400, 0, pRt.pAdmissionID.ToString());
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1244,7 +1250,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("telebetExit", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("telebetExit", _now, JsonConvert.SerializeObject(pRt), _errCode == 0 ? JsonConvert.SerializeObject(_rp) : JsonConvert.SerializeObject(new SCMv3Exception(_errCode, _errMsg)), _errCode == 0 ? 200 : 400, 0, pRt.pAdmissionID.ToString());
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1286,7 +1292,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("telebetFundInRequest", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("telebetFundInRequest", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, pRt.pAdmissionID.ToString());
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1328,7 +1334,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("easybetFundInRequest", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("easybetFundInRequest", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, pRt.pAdmissionID.ToString());
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1369,7 +1375,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("telebetFundInFromEasyBet", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("telebetFundInFromEasyBet", _now, JsonConvert.SerializeObject(pRt), _errCode == 0 ? JsonConvert.SerializeObject(_rp) : JsonConvert.SerializeObject((new SCMv3Exception(_errCode, _errMsg))), _errCode == 0 ? 200 : 400, 0, pRt.pAdmissionIDFrom.ToString());
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1388,17 +1394,18 @@ namespace RollsMary.WebAPI.SCM.Info {
             List<SetTelebetGameHistModel> _spXMLParamLst = new List<SetTelebetGameHistModel>();
             string _pXMLSting = string.Empty;
 
-            int _defaultMainCompNo = int.Parse(ConfigurationManager.AppSettings["DefaultMainCompNo"].ToString());
-
             if (pRt == null || !pRt.pDataList.Any() || pRt.pDataList.Where(q => q.AdmissionID <= 0).Any()) {
                 _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
                 try {
+                    int _defaultMainCompNo = int.Parse(ConfigurationManager.AppSettings["DefaultMainCompNo"].ToString());
+
                     foreach (var _data in pRt.pDataList) {
                         _spXMLParamLst.Add(new SetTelebetGameHistModel() {
                             ZoneCd = _data.ZoneCd,
-                            TranDateTime = _data.TranDateTime,
+                            // 暫時見 UTC format 就當係 +0800, 上左幾日後可以改番完全跟 timezone 做 translate
+                            TranDateTime = (_data.TranDateTime.Kind == DateTimeKind.Utc ? _data.TranDateTime : _data.TranDateTime.ToUniversalTime().AddHours(8)).ToString(Share.WebAPI.Global.Constants.ConstantString.STR_DATETIME_LONG),
                             AdmissionID = _data.AdmissionID,
                             TranTypeCd = _data.TranTypeCd,
                             BetAmt = _data.BetAmt,
@@ -1433,7 +1440,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("SyncGamehistory", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("syncGameHistory", _now, JsonConvert.SerializeObject(pRt), _errCode == 0 ? "" : JsonConvert.SerializeObject(new SCMv3Exception(_errCode, _errMsg)), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1481,7 +1488,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("ChangeZone", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0);
+            Logging("ChangeZone", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, pRt.AdmissionID.ToString());
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1514,7 +1521,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("setCustomerLoginPw", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(""), _errCode == 0 ? 200 : 400, 0);
+            Logging("setCustomerLoginPw", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(""), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1553,7 +1560,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("setPitGamingInfo", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0);
+            Logging("setPitGamingInfo", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1593,7 +1600,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("telebetMonitoringSMS", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0);
+            Logging("telebetMonitoringSMS", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, pRt.AdmissionID.ToString());
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1627,7 +1634,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("opTelebetMonitoringSMS", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0);
+            Logging("opTelebetMonitoringSMS", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, pRt.AdmissionID.ToString());
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1661,7 +1668,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("startTeleBettingSMS", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0);
+            Logging("startTeleBettingSMS", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1693,7 +1700,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("resendPassword", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0);
+            Logging("resendPassword", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1744,14 +1751,14 @@ namespace RollsMary.WebAPI.SCM.Info {
 
                                 _dc.SetAgentUpdate("", ref _errCode, ref _errMsg, 33, "U", pXML, true, null, null);
 
-                                InspectError(_errCode, _errMsg);
+                                if (_errCode == 0) {
+                                    //Send SMS to Agent.
+                                    using (SCM_SUNERPDataContext _sunerpDc = new SCM_SUNERPDataContext(__cs)) {
+                                        _sunerpDc.CommandTimeout = 45;
 
+                                        _sunerpDc.SCM_TelbAgentWebPasswordSMS(pRt.AgentCodeIn, ref _errCode, ref _errMsg);
+                                    }
 
-                                //Send SMS to Agent.
-                                using (SCM_SUNERPDataContext _sunerpDc = new SCM_SUNERPDataContext(__cs)) {
-                                    _sunerpDc.CommandTimeout = 45;
-
-                                    _sunerpDc.SCM_TelbAgentWebPasswordSMS(pRt.AgentCodeIn, ref _errCode, ref _errMsg);
                                 }
                             } else {
                                 _errCode = (int)SCMv3ErrorCode.ERR_AGENT_NOT_FOUND;
@@ -1801,11 +1808,11 @@ namespace RollsMary.WebAPI.SCM.Info {
 
                                 _dc.SetCustomer(pXML, 'U', 33, "", 'N', ref _rtnRowId, ref _errCode, ref _errMsg);
 
-                                InspectError(_errCode, _errMsg);
-
-                                //Send SMS to Customer
-                                SendTelebetSMS(new SendTelebetSMSRt() { CustomerRID = _cust.RowID, SMSType = "ResetPw" });
-                                //AddSMSRequestToApiLog("ResetPw", _cust.RowID);
+                                if (_errCode == 0) {
+                                    //Send SMS to Customer
+                                    SendTelebetSMS(new SendTelebetSMSRt() { CustomerRID = _cust.RowID, SMSType = "ResetPw" });
+                                    //AddSMSRequestToApiLog("ResetPw", _cust.RowID);
+                                }
                             } else {
                                 _errCode = (int)SCMv3ErrorCode.ERR_CUST_NOT_FOUND;
                                 _errMsg = SCMv3ErrorCode.ERR_CUST_NOT_FOUND.ToString();
@@ -1820,7 +1827,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
 
-            Logging("resetPassword", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0);
+            Logging("resetPassword", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1917,7 +1924,7 @@ namespace RollsMary.WebAPI.SCM.Info {
             }
         }
 
-        private void Logging(string pApiName, DateTime pRequestTimeUTC, string pRequestBody, string pResponseBody, decimal pResponseStatus, long pUserRid) {
+        private void Logging(string pApiName, DateTime pRequestTimeUTC, string pRequestBody, string pResponseBody, decimal pResponseStatus, long pUserRid, string pAdditionalKey) {
             if (ConfigurationManager.AppSettings["ElasticSearchEndPoint"] != null) {
                 string _elasticEndpoint = ConfigurationManager.AppSettings["ElasticSearchEndPoint"].ToString();
                 string _indexName = "rollsmary-webapi-scmv3-" + Utils.Now.ToString("yyyyMMdd");
@@ -1932,7 +1939,8 @@ namespace RollsMary.WebAPI.SCM.Info {
                     RequestBody = pRequestBody,
                     ResponseStatus = pResponseStatus,
                     ResponseBody = pResponseBody,
-                    UserRID = pUserRid
+                    UserRID = pUserRid,
+                    AdditionalKey = pAdditionalKey
                 };
 
                 Utils.ElasticLoggingApiCall(_elasticEndpoint, _indexName, _log);
@@ -1959,6 +1967,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                 }
             }
         }
+
         #endregion
     }
 }

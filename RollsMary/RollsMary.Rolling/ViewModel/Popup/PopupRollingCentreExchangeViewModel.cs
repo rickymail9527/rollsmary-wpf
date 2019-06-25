@@ -5,7 +5,6 @@ using RollsMary.Rolling.RollingService;
 using RollsMary.Rolling.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -33,16 +32,6 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
 
 
-        private UcCustomerViewModel __ucCustomerVM;
-        public UcCustomerViewModel UcCustomerVM {
-            get {
-                if (__ucCustomerVM == null) {
-                    __ucCustomerVM = new UcCustomerViewModel() { ShowUpload = false, IsPopImage = false, IsDisplayImageRight = false };
-                }
-                return __ucCustomerVM;
-            }
-        }
-
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -69,9 +58,10 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             VisRtnNNChip = (((RollingTranModel)ParamIn).wCardStatus) == "O";
             wRateType = (((RollingTranModel)ParamIn).wRateType) ?? 'D';
 
-            
+
 
             switch (wExchangeType) {
+                case "R_CHECKOUT":
                 case "CHECKOUT":
                     LoadICR(((RollingTranModel)ParamIn).wBatchGuid);
                     Load_IOUOutstandingByAgent(wAgentCodeIn, ((RollingTranModel)ParamIn).bCompNo, LoginInfo.wCompLocationGrp, wCurrCode, ((RollingTranModel)ParamIn).wUsedIOU);
@@ -110,7 +100,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                     return false;
                 }
 
-                if ((wChipCardAmt + wDrawCashAmt + wReturnMAmt) != wTableCheckOutAmt) {
+                if ((wChipCardAmt + wDrawCashAmt + wReturnMAmt + wPenaltyAmt) != wTableCheckOutAmt) {
                     ShowMessage(DialogType.Warning, Lang.global_msgInfoNotEqualRollSource);
                     return false;
                 }
@@ -141,13 +131,18 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 return false;
             }
 
-            if (wCheckOutCashAmt < 0 || wCheckOutChipAmt < 0 || wChipCardAmt < 0 || wDrawCashAmt < 0) {
+            if (wCheckOutCashAmt < 0 || wCheckOutChipAmt < 0) {
+                ShowMessage(DialogType.Warning, Lang.global_msgInputAmountError);
+                return false;
+            }
+
+            if (wCheckOutCashAmt < 0 || wCheckOutChipAmt < 0 || wChipCardAmt < 0 || wDrawCashAmt < 0 || wPenaltyAmt < 0) {
                 ShowMessage(DialogType.Warning, Lang.global_msgInputAmountError);
                 return false;
             }
 
             if (UcCustomerVM == null || string.IsNullOrEmpty(UcCustomerVM.wCustCName)) {
-                ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wBorrower));
+                ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wCustCName));
                 return false;
             }
 
@@ -175,6 +170,34 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         }
 
         #region Data Binding
+
+
+        private UcCustomerViewModel __ucCustomerVM;
+        public UcCustomerViewModel UcCustomerVM {
+            get {
+                if (__ucCustomerVM == null) {
+                    __ucCustomerVM = new UcCustomerViewModel() { ShowUpload = true, IsPopImage = false, IsDisplayImageRight = true };
+                    __ucCustomerVM.PropertyChanged += __ucCustomerVM_PropertyChanged;
+                }
+                return __ucCustomerVM;
+            }
+        }
+
+        private void __ucCustomerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "wRefRID":
+                    wIDNo = UcCustomerVM.wIDNo;
+                    break;
+
+                case "CustomerData":
+
+                    break;
+            }
+        }
+
+        private string __wIDNo;
+        public string wIDNo { get { return __wIDNo; } set { Set(() => wIDNo, ref __wIDNo, value); } }
+
         private string _wHeader;
         public string wHeader {
             get { return _wHeader; }
@@ -316,7 +339,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         }
 
         public decimal? wWinLoss {
-            get { return GetRollingCenterLst_CHIPI.Sum(s => s.wICRAmount) + wPreTableCheckOutAmt + wTableCheckOutAmt - wRollingKey + wTips + wCashOut; }
+            get { return wPreTableCheckOutAmt + wTableCheckOutAmt - wRollingKey + wTips + wCashOut; }
             set { }
         }
 
@@ -410,17 +433,17 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         }
 
         public bool VisTableCheckOut {
-            get { return wExchangeType == "CHECKOUT"; }
+            get { return new string[] { "R_CHECKOUT", "CHECKOUT" }.Contains(wExchangeType); }
             set { }
         }
 
         public bool VisIOU {
-            get { return new string[] { "CHECKOUT", "RTNIOU" }.Contains(wExchangeType); }
+            get { return new string[] { "R_CHECKOUT", "CHECKOUT", "RTNIOU" }.Contains(wExchangeType); }
             set { }
         }
 
         public bool VisIOU_old {
-            get { return new string[] { "CHECKOUT" }.Contains(wExchangeType); }
+            get { return new string[] { "R_CHECKOUT", "CHECKOUT" }.Contains(wExchangeType); }
             set { }
         }
 
@@ -430,7 +453,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         }
 
         public bool VisExchangeBackCurr {
-            get { return new string[] { "CHECKOUT", "RTNCHIP" }.Contains(wExchangeType); }
+            get { return new string[] { "R_CHECKOUT", "CHECKOUT", "RTNCHIP" }.Contains(wExchangeType); }
             set { }
         }
 
@@ -526,9 +549,10 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         wChip = wCheckOutChipAmt ?? 0,
                         wCashChip = wCheckOutCashAmt ?? 0,
                         wCurrCode = wCurrCode,
-                        wRtnType = GetRtnType(),                        
+                        wRtnType = GetRtnType(),
                         wCustomerRid = UcCustomerVM.wCustomerRID ?? 0,
-                        wDepositor = UcCustomerVM.wCustCName
+                        wDepositor = UcCustomerVM.wCustCName,
+                        wIDNo = wIDNo
                     }
                 };
 
@@ -622,13 +646,14 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
                 //SetRollingCentreExchangeRp _rp = await _repository.SetRollingCentreExchangeAsync(rt);
 
-                CreatePopup(typeof(View.Popup.PopupRollingCentreExchangeDtlView), "PopRollingCentreExchange", new ModelBase() {
+                CreatePopup(typeof(View.Popup.PopupRollingCentreExchangeDtlView), "PopRollingCentreExchange", new RollingTranModel() {
                     bType = "CHECKOUT",
                     bRt = rt,
-                    bIsPrint = pPrint
+                    bIsPrint = pPrint,
+                    bRefNo = wTranNo,
+                    wChipCode = ((RollingTranModel)ParamIn).wChipCode, 
+                    bData = UcCustomerVM
                 }, false);
-
-
 
             } finally {
                 IsBusy = false;
@@ -638,9 +663,9 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            if (pRtnType == PopupResultType.Success)
-
+            if (pRtnType == PopupResultType.Success) {
                 PopupClose(true);
+            }            
 
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
@@ -717,7 +742,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
                         foreach (GetIOUOutstandingByAgentResult item
                                     in new ObservableCollection<GetIOUOutstandingByAgentResult>
-                                    (_u.wLst.Where(q => q.wRateType == wRateType).Except(_tempUsingLst).OrderByDescending(o => o.wCurDateTime))) {
+                                    (_u.wLst.Where(q => q.wRateType == wRateType && q.wDbType == "IOU" && q.wIOUType == "IOU").Except(_tempUsingLst).OrderByDescending(o => o.wCurDateTime))) {
 
                             temp_OtherIOULst.Add(item);
                         }
@@ -753,7 +778,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, ex.Message);
-            } 
+            }
         }
 
         private async void LoadRollingCentrePreCheckOut(string pBatchGuid, string pTranNo) {
@@ -763,8 +788,10 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
                 if (_u.wRecordCount > 0) {
                     wPreTableCheckOutAmt = _u.wLst.Select(s => s.wAmount).FirstOrDefault();
-                } else {
-                    wPreTableCheckOutAmt = 0;
+
+                    //if (_u.wLst.Select(s => s.wPitCustCount).FirstOrDefault() > 0) {
+                    //    ShowMessage(DialogType.Warning, Lang.txtPitnotcheckout);
+                    //}
                 }
 
             } catch (Exception ex) {
@@ -823,12 +850,14 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         private void SetTableCheckOutAmt() {
             wTableCheckOutAmt = 0;
-            wTableCheckOutAmt = wCheckOutCashAmt + wCheckOutChipAmt + GetRollingCenterLst_CHIPI.Select(x => x.wICRAmount).Sum();
+            wTableCheckOutAmt = (wCheckOutCashAmt ?? 0) + (wCheckOutChipAmt ?? 0) + GetRollingCenterLst_CHIPI.Select(x => x.wICRAmount).Sum();
         }
 
         private string GetRtnType() {
 
             switch (wExchangeType) {
+                case "R_CHECKOUT":
+                    return IsExchangeBackCurrCode ? "RTN_R_ALL" : "RTN_R_LOCATION";
                 case "CHECKOUT":
                     return IsExchangeBackCurrCode ? "RTN_ALL" : "RTN_LOCATION";
                 case "RTNIOU":
@@ -843,6 +872,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         private decimal GetTableCheckOutAmt() {
             switch (wExchangeType) {
+                case "R_CHECKOUT":
                 case "CHECKOUT":
                     return wTableCheckOutAmt ?? 0;
                 case "RTNIOU":
@@ -856,6 +886,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                     return 0;
             }
         }
+         
+        
 
         #endregion
 

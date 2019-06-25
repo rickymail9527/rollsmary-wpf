@@ -15,6 +15,7 @@ namespace RollsMary.Poker.Service {
         Task<GetPokerInsuranceRatioRp> GetPokerInsuranceRatio(GetPokerInsuranceRatioRt pRt);
         Task<GetPokerTran_ByRowIDRp> GetPokerTran_ByRowID(GetPokerTran_ByRowIDRt pRt);
         Task<GetPokerTranCentreRequestRp> GetPokerTranCentreRequest(GetPokerTranCentreRequestRt pRt);
+        Task<GetPokerTranCentreRequestByRowIDRp> GetPokerTranCentreRequestByRowID(GetPokerTranCentreRequestByRowIDRt pRt);
         Task<GetPokerTranAgentLstbyFilterRp> GetPokerTranAgentLstbyFilter(GetPokerTranAgentLstbyFilterRt pRt);
         Task<SetProcessPokerSettlementRp> SetProcessPokerSettlement(SetProcessPokerSettlementRt pRt);
         Task<SetProcessPokerTranRp> SetProcessPokerTran(SetProcessPokerTranRt pRt);
@@ -24,5 +25,10 @@ namespace RollsMary.Poker.Service {
 
         Task<GetPokerTranCentreResponse_ByRowIDRp> GetPokerTranCentreResponse_ByRowID(GetPokerTranCentreResponse_ByRowIDRt pRt);
         Task<SetPokerTranCentreApprovalRp> SetPokerTranCentreApproval(SetPokerTranCentreApprovalRt pRt);
+        Task<GenPokerCommRateRp> GenPokerCommRate(GenPokerCommRateRt pRt);
+        Task<SetPokerCommSetRp> SetPokerCommSet(SetPokerCommSetRt pRt);
+        Task<SetPokerInsuranceTranDtlRp> SetPokerInsuranceTranDtl(SetPokerInsuranceTranDtlRt pRt);
+
+
     }
 }

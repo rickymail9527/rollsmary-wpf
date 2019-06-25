@@ -433,5 +433,12 @@ namespace CRM.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetServiceCounterDeptTel")]
         GetServiceCounterDeptTel_ShareRp GetServiceCounterDeptTel(GetServiceCounterDeptTel_ShareRt pRt);
         #endregion
+
+        #region 戶口跟進人
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollowLst")]
+        GetAgentFollowLstRp GetAgentFollowLst(GetAgentFollowLstRt pRt);
+        #endregion
     }
 }

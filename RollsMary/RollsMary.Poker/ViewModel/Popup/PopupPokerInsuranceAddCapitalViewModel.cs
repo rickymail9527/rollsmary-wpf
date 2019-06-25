@@ -72,10 +72,14 @@ namespace RollsMary.Poker.ViewModel.Popup {
         }
 
         public override bool Before_SaveCommand() {
-            //if (string.IsNullOrEmpty(PokerInsuranceTranDtlResult.SysBalChipAmt.ToString())) {
-            //    ShowMessage(DialogType.Caution, Lang.global_msgMissData);
-            //    return false;
-            //}
+            if (wPokerInsuranceAddCapital_ByCard < 0) {
+                ShowMessage(DialogType.Caution, Lang.global_msgErrAmountSmallerThanZero);
+                return false;
+            }
+            if (wPokerInsuranceAddCapital_ByCard == 0) {
+                ShowMessage(DialogType.Caution, Lang.global_msgErrCannotBeZero);
+                return false;
+            }
             return base.Before_SaveCommand();
         }
 
@@ -125,23 +129,17 @@ namespace RollsMary.Poker.ViewModel.Popup {
 
                 PokeraddCapitalRp = await __repositoryDb.SetProcessPokerAddCapitalRequest(pRt);
                 if (PokeraddCapitalRp.msg == "OK") {
-
+                    base.Run_CloseCommand(true);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + PokeraddCapitalRp.msg);
-
                 }
-
-
-            } catch (Exception ex) {
-
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-
-
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
             } finally {
                 IsBusy = false;
             }
 
-            Run_CloseCommand(PopupResultType.Success);
+
         }
         #endregion
 

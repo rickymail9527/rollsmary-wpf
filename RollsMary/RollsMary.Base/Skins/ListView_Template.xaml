@@ -674,4 +674,15 @@
                 TextWrapping="Wrap" />
         </Border>
     </DataTemplate>
+
+    <DataTemplate x:Key="Template_SUNERP_SysRemark">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="100"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding SysRemark}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
 </ResourceDictionary>

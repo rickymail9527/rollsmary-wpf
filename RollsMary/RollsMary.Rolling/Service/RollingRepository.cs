@@ -407,6 +407,19 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        public async Task<GetRollTranDtlByTranNo_CheckOutRp> GetRollTranDtlByTranNo_CheckOut(GetRollingTranDtlByTranNoRt pRt) {
+            GetRollTranDtlByTranNo_CheckOutRp _rtn = new GetRollTranDtlByTranNo_CheckOutRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetRollTranDtlByTranNo_CheckOutAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetCounterRollingPrincipalDtlRp> GetCounterRollingPrincipalDtl(GetCounterRollingPrincipalDtlRt pRt) {
             GetCounterRollingPrincipalDtlRp _rtn = new GetCounterRollingPrincipalDtlRp();
             using (var _client = CreateClient()) {

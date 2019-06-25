@@ -25,44 +25,115 @@
         <StackPanel b:AdornerBehaviour.Control="{StaticResource UcBusy}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
             <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeChipTran_CHIPI}" />
 
-            <StackPanel Margin="0,5" Orientation="Horizontal">
-                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}" />
 
-                <TextBox IsReadOnly="True" Style="{StaticResource TextBoxStyle}">
-                    <TextBox.Text>
-                        <Binding Mode="TwoWay" Path="wAgentCardCodeDisplay" />
-                    </TextBox.Text>
-                </TextBox>
-
-                <TextBlock
-                    Margin="30,0,0,0"
-                    Style="{StaticResource LabelStyle}"
-                    Text="{x:Static lang:Lang.txtAgentCName}" />
-
-                <TextBox IsReadOnly="True" Style="{StaticResource TextBoxStyle}">
-                    <TextBox.Text>
-                        <Binding Mode="TwoWay" Path="wAgentCName" />
-                    </TextBox.Text>
-                </TextBox>
-
-                <TextBlock
-                    Margin="30,0,0,0"
-                    Style="{StaticResource LabelStyle}"
-                    Text="{x:Static lang:Lang.wCurrCode}" />
-
-                <TextBox
-                    IsReadOnly="True"
-                    Style="{StaticResource TextBoxStyle}"
-                    Text="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
-
-                <TextBlock
-                    Margin="30,0,0,0"
-                    Style="{StaticResource TextStyle_Data}"
-                    Text="{x:Static lang:Lang.txtCustCName}" />
-                <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300" />
+                    <ColumnDefinition Width="300" />
+                    <ColumnDefinition Width="300" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
 
 
-            </StackPanel>
+
+                <StackPanel
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Orientation="Horizontal">
+
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}" />
+
+                    <TextBox IsReadOnly="True" Style="{StaticResource TextBoxStyle}">
+                        <TextBox.Text>
+                            <Binding Mode="TwoWay" Path="wAgentCardCodeDisplay" />
+                        </TextBox.Text>
+                    </TextBox>
+
+                </StackPanel>
+
+
+                <StackPanel
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtAgentCName}" />
+
+                    <TextBox IsReadOnly="True" Style="{StaticResource TextBoxStyle}">
+                        <TextBox.Text>
+                            <Binding Mode="TwoWay" Path="wAgentCName" />
+                        </TextBox.Text>
+                    </TextBox>
+
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Row="0"
+                    Grid.Column="2"
+                    Orientation="Horizontal">
+
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCurrCode}" />
+
+                    <TextBox
+                        HorizontalAlignment="Left"
+                        IsReadOnly="True"
+                        Style="{StaticResource TextBoxStyle}"
+                        Text="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Orientation="Horizontal">
+
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCustCName}" />
+                    <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" />
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Row="1"
+                    Grid.Column="2"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Style="{StaticResource LabelStyle}"
+                        Text="{x:Static lang:Lang.wIDNo}" />
+
+                    <TextBox
+                        Width="100"
+                        HorizontalAlignment="Left"
+                        Style="{StaticResource TextBoxStyle}"
+                        Text="{Binding wIDNo}" />
+
+
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Orientation="Horizontal">
+
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtBChipStoreType}" />
+                    <b:ListBoxEx
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        DisplayMemberPath="Title"
+                        ItemsSource="{x:Static opt:ChipStoreTypeLst.Options_I}"
+                        SelectedValue="{Binding ChipStoreType}"
+                        SelectedValuePath="Key" />
+                </StackPanel>
+
+
+            </Grid>
+
 
 
             <StackPanel Margin="0,0,0,10">
@@ -78,7 +149,6 @@
 
                 <Border BorderBrush="DarkGray" BorderThickness="1">
                     <StackPanel>
-
 
 
                         <StackPanel Margin="0,5,0,0" Orientation="Horizontal">

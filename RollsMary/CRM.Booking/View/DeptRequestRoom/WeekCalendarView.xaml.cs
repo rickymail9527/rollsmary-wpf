@@ -15,5 +15,11 @@ namespace CRM.Booking.View.DeptRequestRoom {
             get { return (bool)this.GetValue(IsWeekCalendarVisibleProperty); }
             set { this.SetValue(IsWeekCalendarVisibleProperty, value); }
         }
+
+        public static readonly DependencyProperty WeekCalendarTypeProperty = DependencyProperty.Register("WeekCalendarType", typeof(string), typeof(WeekCalendarView));
+        public string WeekCalendarType {
+            get { return (string)this.GetValue(WeekCalendarTypeProperty); }
+            set { this.SetValue(WeekCalendarTypeProperty, value); }
+        }
     }
 }

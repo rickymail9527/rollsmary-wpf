@@ -1655,6 +1655,9 @@
       <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
       <Column Name="wBindingType" Type="System.String" DbType="VarChar(7) NOT NULL" CanBeNull="false" />
       <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRelatedRefNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wBatchGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wPlayType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
@@ -2197,23 +2200,6 @@
       <Column Name="wExpiryDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wExtGrpCreditAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="wExtGrpCreditAmtDiff" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetIOUBonusWorkListDtl" Method="GetIOUBonusWorkListDtl">
-    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="GetIOUBonusWorkListDtlResult">
-      <Column Name="wRollingWithoutCash" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wBorrower" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wPendingAmount" Type="System.Decimal" DbType="Decimal(19,4)" CanBeNull="true" />
-      <Column Name="wTranType" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
-      <Column Name="wCreditDay" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
-      <Column Name="wUserName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wBorrowDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wDataType" Type="System.String" DbType="VarChar(4) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
   <Function Name="spa.SetTelebetTranDtl" Method="SetTelebetTranDtl">
@@ -2942,6 +2928,24 @@
       <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="wIsSysTran" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
       <Column Name="wCanWithdraw" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetIOUBonusWorkListDtl" Method="GetIOUBonusWorkListDtl">
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetIOUBonusWorkListDtlResult">
+      <Column Name="wRollingWithoutCash" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wBorrower" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wPendingAmount" Type="System.Decimal" DbType="Decimal(19,4)" CanBeNull="true" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wCreditDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Column Name="wUserName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wBorrowDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wDataType" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="wDaysPassed" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

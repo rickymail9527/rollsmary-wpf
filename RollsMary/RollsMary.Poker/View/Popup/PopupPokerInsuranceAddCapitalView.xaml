@@ -13,6 +13,7 @@
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst.Poker;assembly=RollsMary.Share"
+    xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     mc:Ignorable="d ignore">
 
@@ -36,31 +37,26 @@
                                 Text="{x:Static lang:Lang.typePOKERINSURANCEADDCAPITAL_Core}" />
                         </StackPanel>
 
-
                         <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
-
-
                             <TextBlock
-                                Width="85"
+                                Width="120"
                                 Style="{StaticResource LabelStyle}"
                                 Text="{x:Static lang:Lang.wPokerInsuranceAddCapital_ByCard}"
                                 TextAlignment="Right" />
-
-
-
-                            <TextBox
-                                Width="100"
+                            <sc:TextBoxEx
+                                Width="150"
                                 Margin="10,0,0,0"
+                                Background="LightGray"
                                 Text="{Binding wPokerInsuranceAddCapital_ByCard, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                        </StackPanel>
 
-
-                            <!--   <TextBox
+                        <!--   <TextBox
                                 Width="100"
                                 Margin="10,0,0,0"
                                 Style="{StaticResource TextBoxStyle}"
                                 Text="{Binding wPokerInsuranceAddCapital_ByCard, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />-->
 
-                        </StackPanel>
+
                         <!--  <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
                             <TextBlock
                                 Width="85"

@@ -189,6 +189,18 @@ namespace RollsMary.Poker.Service {
             return _rtn;
         }
 
+        public async Task<GetPokerTranCentreRequestByRowIDRp> GetPokerTranCentreRequestByRowID(GetPokerTranCentreRequestByRowIDRt pRt) {
+            GetPokerTranCentreRequestByRowIDRp _rtn = new GetPokerTranCentreRequestByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerTranCentreRequestByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<SetPokerTranRp> SetPokerTran(SetPokerTranRt pRt) {
             SetPokerTranRp _rtn = new SetPokerTranRp();
             using (var _client = CreateClient()) {
@@ -247,6 +259,43 @@ namespace RollsMary.Poker.Service {
             }
             return _rtn;
         }
+
+        public async Task<GenPokerCommRateRp> GenPokerCommRate(GenPokerCommRateRt pRt) {
+            GenPokerCommRateRp _rtn = new GenPokerCommRateRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GenPokerCommRateAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetPokerCommSetRp> SetPokerCommSet(SetPokerCommSetRt pRt) {
+            SetPokerCommSetRp _rtn = new SetPokerCommSetRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetPokerCommSetAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetPokerInsuranceTranDtlRp> SetPokerInsuranceTranDtl(SetPokerInsuranceTranDtlRt pRt) {
+            SetPokerInsuranceTranDtlRp _rtn = new SetPokerInsuranceTranDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetPokerInsuranceTranDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
 
 
     }

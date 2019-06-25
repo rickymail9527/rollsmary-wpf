@@ -48,10 +48,11 @@ namespace RollsMary.WebAPI.SC.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=192.168.1.22;Initial Catalog=RollsMary;Integrated Security=True")]
-        public string RollsMaryConnectionString1 {
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary_Sync;User ID=RollsmaryUser;" +
+            "Password=1qaz@WSX")]
+        public string RollsMary_SyncConnectionString {
             get {
-                return ((string)(this["RollsMaryConnectionString1"]));
+                return ((string)(this["RollsMary_SyncConnectionString"]));
             }
         }
     }

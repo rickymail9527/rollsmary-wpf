@@ -14,6 +14,10 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
     }
 
     public class GetAgentInLostRt {
+        [JsonProperty(PropertyName = "usrRid")]
+        public long? pUsrID { get; set; }
+        [JsonProperty(PropertyName = "yearMth")]
+        public string pYearMth { get; set; }
         [JsonProperty(PropertyName = "token")]
         public string pToken { get; set; }
         [JsonProperty(PropertyName = "showType")]
@@ -41,18 +45,27 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
     }
 
     public class GetAgentSummaryDetailRt {
-        //[JsonProperty(PropertyName = "usrId")]
-        //public long? pUsrID { get; set; }
+        [JsonProperty(PropertyName = "usrRid")]
+        public long? pUsrID { get; set; }
 
-        //[JsonProperty(PropertyName = "yearMth")]
-        //public string pYearMth { get; set; }
+        [JsonProperty(PropertyName = "yearMth")]
+        public string pYearMth { get; set; }
 
         [JsonProperty(PropertyName = "token")]
         public string pToken { get; set; }
 
     }
 
+    public class GetHistoricalMarkerSumbyAgentnYearRt {
+        [JsonProperty(PropertyName = "usrRid")]
+        public long? pUsrID { get; set; }
 
+        [JsonProperty(PropertyName = "year")]
+        public string pYear { get; set; }
+
+        [JsonProperty(PropertyName = "token")]
+        public string pToken { get; set; }
+    }
 
     #endregion
 
@@ -70,14 +83,20 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         [JsonProperty(PropertyName = "InLost_In")]
         public List<GetAgentInLostDataModel> wLst_In { get; set; } //本月入場
 
-        [JsonProperty(PropertyName = "InLost_NotIn")]
-        public List<GetAgentInLostDataModel> wLst_NotIn { get; set; } //本月無入場
-
-        [JsonProperty(PropertyName = "InLost_Lost")]
-        public List<GetAgentInLostDataModel> wLst_Lost { get; set; } //本月流失
-
         [JsonProperty(PropertyName = "InLost_CreditRollNonStd")]
         public List<GetAgentInLostDataModel> wLst_CreditRollNonStd { get; set; } //本月轉碼不達標
+
+        [JsonProperty(PropertyName = "InLost_NotIn")]
+        public List<GetAgentInLostDataModel> wLst_NotIn { get; set; } //本月無入場 - 準備流失 (今個月無入場 + < 30日冇入場 + 特批戶口)
+
+        [JsonProperty(PropertyName = "InLost_PreLost1")]
+        public List<GetAgentInLostDataModel> wLst_PreLost1 { get; set; } //本月無入場-30 - 59日流失
+
+        [JsonProperty(PropertyName = "InLost_PreLost2")]
+        public List<GetAgentInLostDataModel> wLst_PreLost2 { get; set; } //本月無入場-60 - 89日流失
+
+        [JsonProperty(PropertyName = "InLost_Lost")]
+        public List<GetAgentInLostDataModel> wLst_Lost { get; set; } //本月無入場-90日以上流失
     }
 
     public class GetAgentMarkerRp : SUNKPIApiResponseBase {
@@ -90,11 +109,25 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         public List<GetAgentSummaryDetailDataModel> wLst { get; set; } //全部
     }
 
+    public class GetHistoricalMarkerSumbyAgentnYearRp : SUNKPIApiResponseBase {
+        [JsonProperty(PropertyName = "Result")]
+        public List<HistoricalMarkerSumbyAgentnYearModel> wLst { get; set; } //全部
+    }
 
+    public class GetMDTeamListRp : SUNKPIApiResponseBase {
+        [JsonProperty(PropertyName = "wType")]
+        public string wType { get; set; }
 
+        [JsonProperty(PropertyName = "wManager")]
+        public List<GetMDTeamManagerListDataModel> wManager { get; set; }
+
+    }
     #endregion
 
     #region Data Models
+
+
+
 
     public class SUNKPIApiResponseBase {
         [JsonProperty(PropertyName = "wMsgNo")]
@@ -215,6 +248,35 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         public decimal wMissAgentRollHKD { get; set; }
     }
 
+    public class DataReturnMRatioModel {
+        [JsonProperty(PropertyName = "wStart")]
+        public string wStart { get; set; }
+
+        [JsonProperty(PropertyName = "wEnd")]
+        public string wEnd { get; set; }
+
+        [JsonProperty(PropertyName = "wCurrReturnMAmt")]
+        public decimal wCurrReturnMAmt { get; set; }
+
+        //[JsonProperty(PropertyName = "wRate_CurrReturnM")]
+        //public decimal wRate_CurrReturnM { get; set; }
+
+        [JsonProperty(PropertyName = "wTtlReturnMAmt")]
+        public decimal wTtlReturnMAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wRate_TtlReturnM")]
+        public decimal wRate_TtlReturnM { get; set; }
+
+        [JsonProperty(PropertyName = "wOutstadingM")]
+        public decimal wOutstadingM { get; set; }
+
+        [JsonProperty(PropertyName = "wRate_OutsadingM")]
+        public decimal wRate_OutsadingM { get; set; }
+
+        [JsonProperty(PropertyName = "wTotalMAmt")]
+        public decimal wTotalMAmt { get; set; }
+    }
+
     public class GetAgentMarkerDataModel {
         [JsonProperty(PropertyName = "wRecordType")]
         public string wRecordType { get; set; }
@@ -264,6 +326,9 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         [JsonProperty(PropertyName = "wCheckOutDateTime")]
         public DateTime? wCheckOutDateTime { get; set; }
 
+        [JsonProperty(PropertyName = "wYear")]
+        public string wYear { get; set; } // wCheckOutDateTime 的年份
+
         [JsonProperty(PropertyName = "wLatestReturnDateTime")]
         public DateTime? wLatestReturnDateTime { get; set; }
 
@@ -271,10 +336,10 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         public string wStatus { get; set; }
 
         [JsonProperty(PropertyName = "wIsCurMthIOU")]
-        public string wIsCurMthIOU { get; set; }
+        public string wIsCurMthIOU { get; set; } // Non nullable 
 
         [JsonProperty(PropertyName = "wIsCurMthRTN")]
-        public string wIsCurMthRTN { get; set; }
+        public string wIsCurMthRTN { get; set; } // Non nullable
     }
 
     public class GetAgentSummaryDetailDataModel {
@@ -292,6 +357,24 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
         [JsonProperty(PropertyName = "wCommM_Amt")]
         public decimal wCommM_Amt { get; set; } //M業績(2)
+
+        [JsonProperty(PropertyName = "wCashRoleCommAmt")]
+        public decimal wCashRoleCommAmt { get; set; } //Cash(本月)佣金
+
+        [JsonProperty(PropertyName = "wRate_CashRoleCommAmt")]
+        public decimal wRate_CashRoleCommAmt { get; set; } //Cash(本月)佣金率
+
+        [JsonProperty(PropertyName = "wCommM_Amt_Cur")]
+        public decimal wCommM_Amt_Cur { get; set; } //回M(本月)佣金
+
+        [JsonProperty(PropertyName = "wRate_CommM_Amt_Cur")]
+        public decimal wRate_CommM_Amt_Cur { get; set; } //回M(本月)佣金率
+
+        [JsonProperty(PropertyName = "wCommM_Amt_Old")]
+        public decimal wCommM_Amt_Old { get; set; } //回M(上月)佣金
+
+        [JsonProperty(PropertyName = "wRate_CommM_Amt_Old")]
+        public decimal wRate_CommM_Amt_Old { get; set; } //回M(上月)佣金率
 
         [JsonProperty(PropertyName = "wCommM_Win_Amt")]
         public decimal wCommM_Win_Amt { get; set; } //M業績上(4)
@@ -365,7 +448,7 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         public List<CommByDataModel> wCommM { get; set; }
 
         [JsonProperty(PropertyName = "wActiveList")] //開發比例
-        public List<CommByDataModel> wActiveList { get; set; }
+        public List<ActiveDataModel> wActiveList { get; set; }
 
         [JsonProperty(PropertyName = "wCreditRatioTargetRate")]
         public decimal wCreditRatioTargetRate { get; set; } //批額倍數不達標%
@@ -402,13 +485,35 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
         [JsonProperty(PropertyName = "wDataMissAgentLst")] //Marker Header List
         public List<DataMissAgentModel> wDataMissAgentLst { get; set; }
+
+        [JsonProperty(PropertyName = "wReturnMRatio")] //Marker Header List
+        public List<DataReturnMRatioModel> wReturnMRatio { get; set; }
+
+        [JsonProperty(PropertyName = "wRollingCNYRatio")] //人民幣/ 其他(非人民幣)的業績Bar Chart (人民幣轉碼比例)
+        public List<YTACNYRatioModel> wRollingCNYRatio { get; set; }
+
+        [JsonProperty(PropertyName = "wRollingYTARatio")] //營運 / 其他(非營運) 的業績Bar Chart (轉碼比例)
+        public List<YTACNYRatioModel> wRollingYTARatio { get; set; }
+
+        [JsonProperty(PropertyName = "wRollingCNYRatioAgentLst")]
+        public List<RollingCNYRatioAgentModel> wRollingCNYRatioAgentLst { get; set; }
+
+        [JsonProperty(PropertyName = "wRollingYTARatioAgentLst")]
+        public List<RollingYTARatioAgentModel> wRollingYTARatioAgentLst { get; set; }
+
+        [JsonProperty(PropertyName = "wHistoricalMarkerSumbyYearLst")]
+        public List<HistoricalMarkerSumbyYearModel> wHistoricalMarkerSumbyYearLst { get; set; }
+
+        [JsonProperty(PropertyName = "wHistoricalMarkerSumbyAgentnYearLst")]
+        public List<HistoricalMarkerSumbyAgentnYearModel> wHistoricalMarkerSumbyAgentnYearLst { get; set; }
+
     }
 
     public class KPIRequestContent {
         //Required fields
         [JsonProperty(PropertyName = "requestDt")]
         public DateTime pRequestDt { get; set; }
-        [JsonProperty(PropertyName = "usrId")]
+        [JsonProperty(PropertyName = "usrRid")]
         public long pUsrID { get; set; }
         [JsonProperty(PropertyName = "yearMth")]
         public string pYearMth { get; set; }
@@ -436,6 +541,40 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
         [JsonProperty(PropertyName = "wCommLossAmt")]
         public decimal wCommLossAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wCommAmt_HKD")]
+        public decimal wCommAmt_HKD { get; set; }
+
+        [JsonProperty(PropertyName = "wCommAmt_CNY")]
+        public decimal wCommAmt_CNY { get; set; }
+    }
+
+    public class YTACNYRatioModel {
+        [JsonProperty(PropertyName = "wHeader")]
+        public string wHeader { get; set; }
+
+        [JsonProperty(PropertyName = "wRollingAmtHKD")]
+        public decimal wRollingAmtHKD { get; set; }
+
+        [JsonProperty(PropertyName = "wCount")]
+        public int wCount { get; set; }
+
+        [JsonProperty(PropertyName = "wRate")]
+        public decimal wRate { get; set; }
+    }
+
+    public class ActiveDataModel {
+        [JsonProperty(PropertyName = "wHeader")]
+        public string wHeader { get; set; }
+
+        [JsonProperty(PropertyName = "wRate")]
+        public decimal wRate { get; set; }
+
+        [JsonProperty(PropertyName = "wCommAmt")]
+        public decimal wCommAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wColor")]
+        public string wColor { get; set; }
     }
 
     public class AgentMissDataModel {
@@ -453,6 +592,166 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
         [JsonProperty(PropertyName = "wCount")]
         public decimal wCount { get; set; }
+    }
+
+    public abstract class RollingRatioAgentModel {
+        [JsonProperty(PropertyName = "wAgentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "wAgentCode_Display")]
+        public string wAgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "wAgentCName")]
+        public string wAgentCName { get; set; }
+
+        [JsonProperty(PropertyName = "wAgentNickName")]
+        public string wAgentNickName { get; set; }
+
+        [JsonProperty(PropertyName = "wMDBossCName")]
+        public string wMDBossCName { get; set; }
+
+        [JsonProperty(PropertyName = "wMDBossNickName")]
+        public string wMDBossNickName { get; set; }
+
+        [JsonProperty(PropertyName = "wAccountType")]
+        public string wAccountType { get; set; }
+
+        [JsonProperty(PropertyName = "wStayArea")]
+        public string wStayArea { get; set; }
+
+        [JsonProperty(PropertyName = "wLanguage")]
+        public string wLanguage { get; set; }
+
+        [JsonProperty(PropertyName = "wFollowTeam")]
+        public string wFollowTeam { get; set; }
+
+        [JsonProperty(PropertyName = "wFollowMember")]
+        public string wFollowMember { get; set; }
+
+        [JsonProperty(PropertyName = "wActivePeriodInDays")]
+        public int wActivePeriodInDays { get; set; }
+
+        [JsonProperty(PropertyName = "wLatestCompCName")]
+        public string wLatestCompCName { get; set; }
+
+        [JsonProperty(PropertyName = "wLatestInDateTime")]
+        public DateTime? wLatestInDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "wIsBossSpecial")]
+        public string wIsBossSpecial { get; set; }
+
+        [JsonProperty(PropertyName = "wOtherRollingAmt")]
+        public decimal wOtherRollingAmt { get; set; }
+
+    }
+
+    public class RollingCNYRatioAgentModel : RollingRatioAgentModel {
+        [JsonProperty(PropertyName = "wCNYRollingAmt")]
+        public decimal wCNYRollingAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wCNYRollingRatio")]
+        public decimal wCNYRollingRatio { get; set; }
+
+        [JsonProperty(PropertyName = "wIsCNYRolling")]
+        public string wIsCNYRolling { get; set; }
+    }
+
+    public class RollingYTARatioAgentModel : RollingRatioAgentModel {
+        [JsonProperty(PropertyName = "wYTARollingAmt")]
+        public decimal wYTARollingAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wYTARollingRatio")]
+        public decimal wYTARollingRatio { get; set; }
+
+        [JsonProperty(PropertyName = "wIsYTARolling")]
+        public string wIsYTARolling { get; set; }
+    }
+
+    public class HistoricalMarkerSumbyYearModel {
+        [JsonProperty(PropertyName = "wHeader")]
+        public string wHeader { get; set; }
+
+        [JsonProperty(PropertyName = "wCommAmt")]
+        public decimal wCommAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wOutMarkerAmt")]
+        public decimal wOutMarkerAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wMarkerSum")]
+        public decimal wMarkerSum { get; set; }
+
+        [JsonProperty(PropertyName = "wRate")]
+        public decimal wRate { get; set; }
+    }
+
+    public class HistoricalMarkerSumbyAgentnYearModel {
+        [JsonProperty(PropertyName = "wAgentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "wAgentCode_Display")]
+        public string wAgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "wAgentCName")]
+        public string wAgentCName { get; set; }
+
+        [JsonProperty(PropertyName = "wAgentNickName")]
+        public string wAgentNickName { get; set; }
+
+        [JsonProperty(PropertyName = "wAmountHKD")]
+        public decimal wAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "wOutStandingAmtHKD")]
+        public decimal wOutStandingAmtHKD { get; set; }
+
+        [JsonProperty(PropertyName = "wOutStandingComm")]
+        public decimal wOutStandingComm { get; set; }
+    }
+
+
+    public class GetMDTeamManagerListDataModel {
+
+        [JsonProperty(PropertyName = "wCName_Manager")]
+        public string wCName_Manager { get; set; }
+
+        [JsonProperty(PropertyName = "wADAccount")]
+        public string wADAccount { get; set; }
+
+        [JsonProperty(PropertyName = "wUsrRId")]
+        public string wUsrRId { get; set; }
+
+        [JsonProperty(PropertyName = "wTeamList")]
+
+        public List<GetMDTeamListDataModel> wTeamList { get; set; }
+    }
+
+
+
+    public class GetMDTeamListDataModel {
+
+        [JsonProperty(PropertyName = "wTeam")]
+        public string wTeam { get; set; }
+
+        [JsonProperty(PropertyName = "Leader")]
+        public List<GetMDTeamMemberListDataModel> wTeamLeaderList { get; set; }
+
+        [JsonProperty(PropertyName = "wTeamMemberList")]
+        public List<GetMDTeamMemberListDataModel> wTeamMemberList { get; set; }
+
+    }
+
+
+
+    public class GetMDTeamMemberListDataModel {
+
+        [JsonProperty(PropertyName = "wCName")]
+        public string wCName { get; set; }
+
+        [JsonProperty(PropertyName = "wADAccount")]
+        public string wADAccount { get; set; }
+
+        [JsonProperty(PropertyName = "wUsrRId")]
+        public string wUsrRId { get; set; }
+
     }
     #endregion
 

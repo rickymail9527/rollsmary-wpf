@@ -154,9 +154,9 @@ namespace RollsMary.Data.DataContext.ReportAccountContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAccountRateDiff")]
-		public ISingleResult<GetRptAccountRateDiffResult> GetRptAccountRateDiff([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(15)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pFDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pTDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pLineGrp)
+		public ISingleResult<GetRptAccountRateDiffResult> GetRptAccountRateDiff([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(15)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pFDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pTDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pChipType)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLocationGrp, pCompNo, pAgentCodeIn, pFDate, pTDate, pLineGrp);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLocationGrp, pCompNo, pAgentCodeIn, pFDate, pTDate, pLineGrp, pChipType);
 			return ((ISingleResult<GetRptAccountRateDiffResult>)(result.ReturnValue));
 		}
 	}
@@ -3692,6 +3692,8 @@ namespace RollsMary.Data.DataContext.ReportAccountContext
 		
 		private string _wChipCode;
 		
+		private string _wShowType;
+		
 		private System.Nullable<long> _wIOURowID;
 		
 		private System.Nullable<System.DateTime> _wIOUDateTime;
@@ -4036,6 +4038,22 @@ namespace RollsMary.Data.DataContext.ReportAccountContext
 				if ((this._wChipCode != value))
 				{
 					this._wChipCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShowType", DbType="VarChar(3)")]
+		public string wShowType
+		{
+			get
+			{
+				return this._wShowType;
+			}
+			set
+			{
+				if ((this._wShowType != value))
+				{
+					this._wShowType = value;
 				}
 			}
 		}

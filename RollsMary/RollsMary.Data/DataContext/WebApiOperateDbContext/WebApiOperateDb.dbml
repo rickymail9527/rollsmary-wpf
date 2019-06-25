@@ -527,4 +527,11 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
+  <Function Name="apiGet.OPDB_GetValue_BindingOperateRefNo" Method="OPDB_GetValue_BindingOperateRefNo">
+    <Parameter Name="pOperateRefNo" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="OPDB_GetValue_BindingOperateRefNoResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

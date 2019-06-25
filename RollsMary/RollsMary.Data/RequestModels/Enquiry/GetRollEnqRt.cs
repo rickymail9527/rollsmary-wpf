@@ -66,6 +66,8 @@ namespace RollsMary.Data.RequestModels.Enquiry {
         [DataMember]
         public string pIncludeLineGrpType { get; set; }
 
+        [DataMember]
+        public string pExcludePropsChipAcct { get; set; }
 
 
     }

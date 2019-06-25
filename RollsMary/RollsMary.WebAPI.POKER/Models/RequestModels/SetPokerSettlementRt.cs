@@ -23,8 +23,8 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         public List<agent_list> AgentList { get; set; }
 
 
-        //[JsonProperty(PropertyName = "poker_ins_tran_list")]
-        //public List<poker_ins_tran_list> PokerInsTranList { get; set; }
+        [JsonProperty(PropertyName = "poker_ins_tran_list")]
+        public List<poker_ins_tran_list> PokerInsTranList { get; set; }
 
         [JsonProperty(PropertyName = "poker_insurance_rowid")]
         public long PokerInsTranRID { get; set; }
@@ -38,11 +38,8 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "win_loss_amt")]
         public decimal WinLossAmt { get; set; }
 
-
-
-        //[JsonProperty(PropertyName = "poker_ins_ratio_list")]
-        //public List<poker_ins_ratio_list> PokerInsRatioList { get; set; }
-
+        [JsonProperty(PropertyName = "poker_ins_ratio_list")]
+        public List<poker_ins_ratio_list> PokerInsRatioList { get; set; }
     }
 
 
@@ -90,8 +87,9 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
 
         [JsonProperty(PropertyName = "ratio")]
         public Decimal Ratio { get; set; }
+
+        [JsonProperty(PropertyName = "record_state")]
+        public string RecordState { get; set; }
     }
-
-
 
 }

@@ -50,13 +50,13 @@ namespace RollsMary.Marketing.ViewModel {
 
 
                     //編號
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
-                        pControl = SearchControl.Text1,
-                        pVisibility = true,
-                        pSeq = 1,
-                        pText_Text = Lang.txtNumber,
-                        pParentPanel = ParentPanel.NormalPanel
-                    });
+                    //_spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                    //    pControl = SearchControl.Text1,
+                    //    pVisibility = true,
+                    //    pSeq = 1,
+                    //    pText_Text = Lang.txtNumber,
+                    //    pParentPanel = ParentPanel.NormalPanel
+                    //});
 
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.AgentCode, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
 
@@ -115,14 +115,14 @@ namespace RollsMary.Marketing.ViewModel {
                     });
 
                     //有戶口/無戶口
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pControl = SearchControl.UcList4,
-                        pSeq = 8,
-                        pVisibility = true,
-                        pParentPanel = ParentPanel.NormalPanel,
-                        pUcList_ItemList = Share.Global.OptionLst.HasNotOptLst.Options_All,
-                        pUcList_ItemListName = Lang.txtHasAgentCode
-                    });
+                    //_spvm.SearchPanelModel.Add(new SearchPanelModel {
+                    //    pControl = SearchControl.UcList4,
+                    //    pSeq = 8,
+                    //    pVisibility = true,
+                    //    pParentPanel = ParentPanel.NormalPanel,
+                    //    pUcList_ItemList = Share.Global.OptionLst.HasNotOptLst.Options_All,
+                    //    pUcList_ItemListName = Lang.txtHasAgentCode
+                    //});
 
 
                     //InitControl();
@@ -140,7 +140,7 @@ namespace RollsMary.Marketing.ViewModel {
                     _spvm.UcList3VM.PropertyChanged -= UcList3VM_PropertyChanged;
                     _spvm.UcList3VM.PropertyChanged += UcList3VM_PropertyChanged;
 
-                    _spvm.UcList4VM.SelectedItem.Key = "";
+                    //  _spvm.UcList4VM.SelectedItem.Key = "";
                 }
                 return _spvm;
             }
@@ -305,11 +305,13 @@ namespace RollsMary.Marketing.ViewModel {
                 GetEAgentMDLstRt _rt = new GetEAgentMDLstRt() {
                     pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn ?? "",
                     pAgentCName = _spvm.wText3,
-                    pRefNo = _spvm.wText1,
+                    //  pRefNo = _spvm.wText1,
+                    pRefNo = "",
                     pTeamRid = _pTeamRid,
                     pUsrRid = _pUsrRid,
                     pIDNo = _spvm.wText2,
-                    pIsAgent = _spvm.UcList4VM.SelectedItem.Key
+                    // pIsAgent = _spvm.UcList4VM.SelectedItem.Key
+                    pIsAgent = ""
 
 
                 };

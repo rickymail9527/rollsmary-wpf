@@ -65,6 +65,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             lblMIOU.Text = langDict["txtMIOURoll"];
             lblTotal.Text = langDict["txtTotal10k"];
             //lblUpdBy.Text = langDict["txtUpdBy"];
+            lblShowType.Text = langDict["txtShowType"];
             lblRemark.Text = langDict["txtRemark"];
         }
 

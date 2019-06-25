@@ -80,7 +80,6 @@ namespace RollsMary.Master.ViewModel
                         pCompIsShowAllCompany = true,
                         pCompIsShowBPlayCompany = false
                     });
-                    _spvm.UcCompanyVM.IsBPlayCompany = true;
                     _spvm.UcCompanyVM.IsShowComp = true;
                 }
                 return _spvm;

@@ -10817,6 +10817,9 @@ namespace RollsMary.TeleBet.TelebetService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pMmemberLoginField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -10914,6 +10917,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((object.ReferenceEquals(this.pMmemberLoginField, value) != true)) {
                     this.pMmemberLoginField = value;
                     this.RaisePropertyChanged("pMmemberLogin");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
                 }
             }
         }
@@ -11160,6 +11176,9 @@ namespace RollsMary.TeleBet.TelebetService {
         private long AdmissionIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IsCallApiFundInBPlayInfoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PlayTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -11193,6 +11212,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.AdmissionIDField.Equals(value) != true)) {
                     this.AdmissionIDField = value;
                     this.RaisePropertyChanged("AdmissionID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IsCallApiFundInBPlayInfo {
+            get {
+                return this.IsCallApiFundInBPlayInfoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IsCallApiFundInBPlayInfoField, value) != true)) {
+                    this.IsCallApiFundInBPlayInfoField = value;
+                    this.RaisePropertyChanged("IsCallApiFundInBPlayInfo");
                 }
             }
         }
@@ -11829,6 +11861,131 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.pUpdByField.Equals(value) != true)) {
                     this.pUpdByField = value;
                     this.RaisePropertyChanged("pUpdBy");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetTelebetTranDtlExtRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class SetTelebetTranDtlExtRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal pAmountChipBField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal pAmountMarkerField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCapitalTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pTelebetTranDtlRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pUpdateUserRidField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal pAmountChipB {
+            get {
+                return this.pAmountChipBField;
+            }
+            set {
+                if ((this.pAmountChipBField.Equals(value) != true)) {
+                    this.pAmountChipBField = value;
+                    this.RaisePropertyChanged("pAmountChipB");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal pAmountMarker {
+            get {
+                return this.pAmountMarkerField;
+            }
+            set {
+                if ((this.pAmountMarkerField.Equals(value) != true)) {
+                    this.pAmountMarkerField = value;
+                    this.RaisePropertyChanged("pAmountMarker");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCapitalType {
+            get {
+                return this.pCapitalTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCapitalTypeField, value) != true)) {
+                    this.pCapitalTypeField = value;
+                    this.RaisePropertyChanged("pCapitalType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pTelebetTranDtlRID {
+            get {
+                return this.pTelebetTranDtlRIDField;
+            }
+            set {
+                if ((this.pTelebetTranDtlRIDField.Equals(value) != true)) {
+                    this.pTelebetTranDtlRIDField = value;
+                    this.RaisePropertyChanged("pTelebetTranDtlRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pUpdateUserRid {
+            get {
+                return this.pUpdateUserRidField;
+            }
+            set {
+                if ((this.pUpdateUserRidField.Equals(value) != true)) {
+                    this.pUpdateUserRidField = value;
+                    this.RaisePropertyChanged("pUpdateUserRid");
                 }
             }
         }
@@ -17165,6 +17322,9 @@ namespace RollsMary.TeleBet.TelebetService {
         private string wTranTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTransferNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTransferTranTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -17626,6 +17786,19 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTransferName {
+            get {
+                return this.wTransferNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTransferNameField, value) != true)) {
+                    this.wTransferNameField = value;
+                    this.RaisePropertyChanged("wTransferName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wTransferTranType {
             get {
                 return this.wTransferTranTypeField;
@@ -17670,6 +17843,26 @@ namespace RollsMary.TeleBet.TelebetService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetTelebetTranDtlExtRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class SetTelebetTranDtlExtRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wDataField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wData {
+            get {
+                return this.wDataField;
+            }
+            set {
+                this.wDataField = value;
             }
         }
     }
@@ -27833,6 +28026,9 @@ namespace RollsMary.TeleBet.TelebetService {
         private System.Nullable<int> RecordCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal RemainAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -28204,6 +28400,19 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal RemainAmount {
+            get {
+                return this.RemainAmountField;
+            }
+            set {
+                if ((this.RemainAmountField.Equals(value) != true)) {
+                    this.RemainAmountField = value;
+                    this.RaisePropertyChanged("RemainAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string Remark {
             get {
                 return this.RemarkField;
@@ -28438,6 +28647,9 @@ namespace RollsMary.TeleBet.TelebetService {
         private System.Nullable<decimal> InAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> NotReturnMAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> OutAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -28536,6 +28748,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.InAmountField.Equals(value) != true)) {
                     this.InAmountField = value;
                     this.RaisePropertyChanged("InAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> NotReturnMAmt {
+            get {
+                return this.NotReturnMAmtField;
+            }
+            set {
+                if ((this.NotReturnMAmtField.Equals(value) != true)) {
+                    this.NotReturnMAmtField = value;
+                    this.RaisePropertyChanged("NotReturnMAmt");
                 }
             }
         }
@@ -29758,6 +29983,12 @@ namespace RollsMary.TeleBet.TelebetService {
         private decimal AmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> AmountChipBField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> AmountMarkerField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> AvailCreditField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -29917,6 +30148,32 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.AmountField.Equals(value) != true)) {
                     this.AmountField = value;
                     this.RaisePropertyChanged("Amount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> AmountChipB {
+            get {
+                return this.AmountChipBField;
+            }
+            set {
+                if ((this.AmountChipBField.Equals(value) != true)) {
+                    this.AmountChipBField = value;
+                    this.RaisePropertyChanged("AmountChipB");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> AmountMarker {
+            get {
+                return this.AmountMarkerField;
+            }
+            set {
+                if ((this.AmountMarkerField.Equals(value) != true)) {
+                    this.AmountMarkerField = value;
+                    this.RaisePropertyChanged("AmountMarker");
                 }
             }
         }
@@ -30379,6 +30636,9 @@ namespace RollsMary.TeleBet.TelebetService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> UpdDTField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTotTipsField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -30932,6 +31192,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.UpdDTField.Equals(value) != true)) {
                     this.UpdDTField = value;
                     this.RaisePropertyChanged("UpdDT");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTotTips {
+            get {
+                return this.wTotTipsField;
+            }
+            set {
+                if ((this.wTotTipsField.Equals(value) != true)) {
+                    this.wTotTipsField = value;
+                    this.RaisePropertyChanged("wTotTips");
                 }
             }
         }
@@ -31514,6 +31787,9 @@ namespace RollsMary.TeleBet.TelebetService {
         private string TranTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TransferNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TransferTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -31824,6 +32100,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((object.ReferenceEquals(this.TranTypeField, value) != true)) {
                     this.TranTypeField = value;
                     this.RaisePropertyChanged("TranType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TransferName {
+            get {
+                return this.TransferNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TransferNameField, value) != true)) {
+                    this.TransferNameField = value;
+                    this.RaisePropertyChanged("TransferName");
                 }
             }
         }
@@ -33057,6 +33346,12 @@ namespace RollsMary.TeleBet.TelebetService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/SCMv3_ActionExtGrpConfirm", ReplyAction="http://tempuri.org/ITelebetService/SCMv3_ActionExtGrpConfirmResponse")]
         System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.SCMv3_ActionExtGrpConfirmRp> SCMv3_ActionExtGrpConfirmAsync(RollsMary.TeleBet.TelebetService.SCMv3_ActionExtGrpConfirmRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/SetTelebetTranDtlExt", ReplyAction="http://tempuri.org/ITelebetService/SetTelebetTranDtlExtResponse")]
+        RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRp SetTelebetTranDtlExt(RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/SetTelebetTranDtlExt", ReplyAction="http://tempuri.org/ITelebetService/SetTelebetTranDtlExtResponse")]
+        System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRp> SetTelebetTranDtlExtAsync(RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -33804,6 +34099,14 @@ namespace RollsMary.TeleBet.TelebetService {
         
         public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.SCMv3_ActionExtGrpConfirmRp> SCMv3_ActionExtGrpConfirmAsync(RollsMary.TeleBet.TelebetService.SCMv3_ActionExtGrpConfirmRt pRt) {
             return base.Channel.SCMv3_ActionExtGrpConfirmAsync(pRt);
+        }
+        
+        public RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRp SetTelebetTranDtlExt(RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRt pRt) {
+            return base.Channel.SetTelebetTranDtlExt(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRp> SetTelebetTranDtlExtAsync(RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRt pRt) {
+            return base.Channel.SetTelebetTranDtlExtAsync(pRt);
         }
     }
 }

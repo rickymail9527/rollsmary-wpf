@@ -80,6 +80,7 @@ namespace RollsMary.Marketing.ViewModel {
                         pMth = _Filter_KPICommSet.wMonth,
                         pDeptRID = 0,
                         pGroup = null,
+                        pTeamLocation = null,
                         pAddRecord = "Y"
                     };
                 } else if (__ActionType == ActionType.UPDATE) {
@@ -89,6 +90,7 @@ namespace RollsMary.Marketing.ViewModel {
                         pMth = _Filter_KPICommSet.wMonth,
                         pDeptRID = _Filter_KPICommSet.wDeptRid,
                         pGroup = _Filter_KPICommSet.wGroupID,
+                        pTeamLocation = _Filter_KPICommSet.wLocation,
                         pAddRecord = "N"
                     };
                 }

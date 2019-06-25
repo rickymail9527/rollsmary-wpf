@@ -30,7 +30,7 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
             return Json(_rp);
         }
 
-        //0.2 test_encrypt
+        //0.3 test_encrypt
         [ActionName("test_encrypt")]
         [HttpPost]
         public JsonResult<EncryptRp> TestEncrypt([FromBody] EncryptRt pRt) {
@@ -147,7 +147,7 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
         [HttpPost]
         public ResponseBaseModel SetPokerSettlement([FromBody] SetPokerSettlementRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            pRt.ActionType = 'F';
+            //pRt.ActionType = 'F';
             var _rp = _dao.SetPokerSettlement(pRt);
 
             return _rp;
@@ -158,7 +158,7 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
         [HttpPost]
         public ResponseBaseModel SetPokerTranAgentLeave([FromBody] SetPokerSettlementRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            pRt.ActionType = 'L';
+            //pRt.ActionType = 'L';
             var _rp = _dao.SetPokerSettlement(pRt);
 
             return _rp;
@@ -235,6 +235,16 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
             return _rp;
         }
 
+        //3.0 SetProcessPokerTranAgent
+        [ActionName("set_process_poker_tran_agent")]
+        [HttpPost]
+        public ResponseBaseModel SetProcessPokerTranAgent([FromBody] SetProcessPokerTranAgentRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.SetProcessPokerTranAgent(pRt);
+
+            return _rp;
+        }
+
         //3.9 SetPokerInsuranceSettlement
         [ActionName("get_poker_player_summary")]
         [HttpPost]
@@ -244,5 +254,6 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
 
             return Json(_rp);
         }
+
     }
 }

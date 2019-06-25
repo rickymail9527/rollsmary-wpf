@@ -389,6 +389,12 @@
         //--R#55695, OP#23490, 轉場的入場/離場（E城）
         public const string SMS_SCMV3_TELEBET_CHANGE_ZONE = "SMS_SCMV3_TELEBET_CHANGE_ZONE";
 
+        //電投買點（E城）
+        public const string SMS_SCMV3_TELB_AGENT_BUYPOINT = "SMS_SCMV3_TELB_AGENT_BUYPOINT";
+
+        //R#57609,OP#27408,聯盟E城客上大於800萬日結SMS
+        public const string SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY = "SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY";
+
 
         public const string SMS_CRM_DEPTRESPROOM_CL2 = "SMS_CRM_DEPTRESPROOM_CL2";
         public const string SMS_CRM_DEPTRESPROOM_CL3 = "SMS_CRM_DEPTRESPROOM_CL3";
@@ -402,5 +408,8 @@
         public const string PITTRAN_CHECKIN = "PITTRAN_CHECKIN";
         public const string PITTRAN_TRIP = "PITTRAN_TRIP";
         public const string TABLEROLL = "TABLEROLL";
+
+        //OP#30626 卡消費管理增加發送信息功能
+        public const string SMS_EXPENSE = "SMS_EXPENSE";
     }
 }

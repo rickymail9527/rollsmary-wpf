@@ -249,6 +249,9 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthTelByCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentFollowLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentSMSPreferenceRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -434,6 +437,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\ShareService\ShareService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ShareService\ShareService10.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\ShareService\ShareService2.xsd">

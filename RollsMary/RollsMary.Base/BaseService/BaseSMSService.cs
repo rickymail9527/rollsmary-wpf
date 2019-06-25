@@ -427,5 +427,10 @@ namespace RollsMary.Base.ViewModel {
 
             BaseSetSMS(smsModelList);
         }
+
+        public void SetOneTimePassword(string pDialCode, string pTel, string pAgentCodeIn, string pOneTimePassword, long pRequestID) {
+            SMS.ViewModel.SMSProcess _sms = new SMS.ViewModel.SMSProcess();
+            _sms.SetOneTimePassword(pDialCode, pTel, pAgentCodeIn, pOneTimePassword, pRequestID);
+        }
     }
 }

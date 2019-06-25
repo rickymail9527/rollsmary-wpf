@@ -23,6 +23,8 @@ class AuthRoutesContainers extends Component {
 
       switch (JSON.parse(uncrypted).sys_function) {
         case "IVR_PARTIAL":
+          this.props.history.push("/AUTH_FIVR_OTP" + this.props.location.search);
+          break
         case "SETAUTH":
         case "SETTRANSFERCENTRE":
         case "SET_AUTH_ACCESS":
@@ -48,7 +50,7 @@ class AuthRoutesContainers extends Component {
           break;
         case "IVR_CHANGE":
           this.props.history.push(
-            "/AUTH_CHANGE_IVR_OTP" + this.props.location.search
+            "/AUTH_CHANGE_FIVR_OTP" + this.props.location.search
           );
           break;
         case "SYNC_EXPENSE_V2":

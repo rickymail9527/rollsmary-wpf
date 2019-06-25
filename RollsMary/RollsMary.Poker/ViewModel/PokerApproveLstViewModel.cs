@@ -91,6 +91,8 @@ namespace RollsMary.Poker.ViewModel {
 
         public override void Preload() {
             Run_SearchCommand();
+            //2019-04-24 確認出碼頁不需要返回按鈕
+            SetCloseCommandEnable(false);
             //LoadData();
             base.Preload();
         }
@@ -101,7 +103,6 @@ namespace RollsMary.Poker.ViewModel {
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            LoadData();
 
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
@@ -157,10 +158,10 @@ namespace RollsMary.Poker.ViewModel {
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + rp.msg);
                 }
-                LoadData();
             } else if (pParam.bFunctionCd == "Edit") {
                 CreatePopup(typeof(PokerCentreDtlView), "", pParam, true, ActionType.EDIT);
             }
+            LoadData();
         }
 
 

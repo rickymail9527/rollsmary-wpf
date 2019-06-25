@@ -12,6 +12,8 @@
 
         public bool wIsKey { get; set; }
 
+        public string pTitle { get; set; }
+
 
     }
 }

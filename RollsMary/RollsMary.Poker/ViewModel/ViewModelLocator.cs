@@ -30,9 +30,10 @@ namespace RollsMary.Poker.ViewModel {
                 SimpleIoc.Default.Register<PopupPokerEndViewModel>();
                 SimpleIoc.Default.Register<PopupPokerInsuranceBettingViewModel>();
                 SimpleIoc.Default.Register<PopupPokerInsuranceTranEditViewModel>();
-                SimpleIoc.Default.Register<PopupPokerPlayerDtlViewModel>();
                 SimpleIoc.Default.Register<PokerCentreDtlViewModel>();
                 SimpleIoc.Default.Register<PopupPokerCentreConfirmViewModel>();
+                SimpleIoc.Default.Register<PokerCommRateSetViewModel>();
+                SimpleIoc.Default.Register<PokerRatioViewModel>();
 
 
 
@@ -49,9 +50,10 @@ namespace RollsMary.Poker.ViewModel {
                 SimpleIoc.Default.Register<PopupPokerEndViewModel>();
                 SimpleIoc.Default.Register<PopupPokerInsuranceBettingViewModel>();
                 SimpleIoc.Default.Register<PopupPokerInsuranceTranEditViewModel>();
-                SimpleIoc.Default.Register<PopupPokerPlayerDtlViewModel>();
                 SimpleIoc.Default.Register<PokerCentreDtlViewModel>();
                 SimpleIoc.Default.Register<PopupPokerCentreConfirmViewModel>();
+                SimpleIoc.Default.Register<PokerCommRateSetViewModel>();
+                SimpleIoc.Default.Register<PokerRatioViewModel>();
 
             }
 
@@ -123,12 +125,7 @@ namespace RollsMary.Poker.ViewModel {
             return _vm;
         }
 
-        public static PopupPokerPlayerDtlViewModel PopupPokerPlayerDtlView(string pKey) {
-            string _key = Func.Get_RealKey<PopupPokerPlayerDtlViewModel>(pKey);
-            PopupPokerPlayerDtlViewModel _vm = ServiceLocator.Current.GetInstance<PopupPokerPlayerDtlViewModel>(_key);
-            _vm.TypeKey = _key;
-            return _vm;
-        }
+
 
         public static PokerCentreDtlViewModel PokerCentreDtlViewModel(string pKey) {
             string _key = Func.Get_RealKey<PokerCentreDtlViewModel>(pKey);
@@ -140,6 +137,20 @@ namespace RollsMary.Poker.ViewModel {
         public static PopupPokerCentreConfirmViewModel PopupPokerCentreConfirmViewModel(string pKey) {
             string _key = Func.Get_RealKey<PopupPokerCentreConfirmViewModel>(pKey);
             PopupPokerCentreConfirmViewModel _vm = ServiceLocator.Current.GetInstance<PopupPokerCentreConfirmViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PokerCommRateSetViewModel PokerCommRateSetViewModel(string pKey) {
+            string _key = Func.Get_RealKey<PokerCommRateSetViewModel>(pKey);
+            PokerCommRateSetViewModel _vm = ServiceLocator.Current.GetInstance<PokerCommRateSetViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PokerRatioViewModel PokerRatioViewModel(string pKey) {
+            string _key = Func.Get_RealKey<PokerRatioViewModel>(pKey);
+            PokerRatioViewModel _vm = ServiceLocator.Current.GetInstance<PokerRatioViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -158,10 +169,10 @@ namespace RollsMary.Poker.ViewModel {
             SimpleIoc.Default.Unregister<PopupPokerEndViewModel>();
             SimpleIoc.Default.Unregister<PopupPokerInsuranceBettingViewModel>();
             SimpleIoc.Default.Unregister<PopupPokerInsuranceTranEditViewModel>();
-            SimpleIoc.Default.Unregister<PopupPokerPlayerDtlViewModel>();
             SimpleIoc.Default.Unregister<PokerCentreDtlViewModel>();
             SimpleIoc.Default.Unregister<PopupPokerCentreConfirmViewModel>();
-
+            SimpleIoc.Default.Unregister<PokerCommRateSetViewModel>();
+            SimpleIoc.Default.Unregister<PokerRatioViewModel>();
         }
 
 

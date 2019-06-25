@@ -222,16 +222,16 @@ namespace RollsMary.Master.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtCRMTeam));
                 return false;
 
-            } else if (Team.wGroupID == null || string.IsNullOrEmpty(Team.wGroupID.Trim())) {
-                //Group ID is missing
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtTeam));
-                return false;
+                //} else if (Team.wGroupID == null || string.IsNullOrEmpty(Team.wGroupID.Trim())) {
+                //    //Group ID is missing
+                //    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtTeam));
+                //    return false;
 
-            } else if (SysInfo.Department.Where(s => s.RowID == Team.wDept).Select(s => s.wCode).FirstOrDefault().Equals("DEVELOP") && !MDTeamLst.Options.Any(s => s.Key == Team.wGroupID)) {
-                //Group ID is wrong.
-                Team.wGroupID = string.Empty;
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtTeam));
-                return false;
+            //} else if (SysInfo.Department.Where(s => s.RowID == Team.wDept).Select(s => s.wCode).FirstOrDefault().Equals("DEVELOP") && !MDTeamLst.Options.Any(s => s.Key == Team.wGroupID)) {
+            //    //Group ID is wrong.
+            //    Team.wGroupID = string.Empty;
+            //    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtTeam));
+            //    return false;
             } else if (UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count() == 0) {
                 //Group ID is missing
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtSunPeopleGrp));
@@ -317,7 +317,7 @@ namespace RollsMary.Master.ViewModel {
                         __inputDataListOriginal = new DataList<GetTeamTelByRidResult>(_rp.wLst.Where(w => !string.IsNullOrWhiteSpace(w.Tel)).ToList());
                         foreach (GetTeamTelByRidResult UsrTel_Display in UcTelInputVM.InputDataList.Where(m => !string.IsNullOrWhiteSpace(m.Tel))) {
                             if (UsrTel_Display.RowID == 0) {
-                                tmpData.Add(new GetTeamTelByRidResult() { RowID = 0, FlowType = "MANAGE", UserLineGrp = "", DialCode = "", Tel = UsrTel_Display.Tel, SMSGrp = "SMS_GRP_SUNPEOPLE_MD_TRIP", Seq = 0, SunBinding = 'N', RefTable = "wTeam", RefRID = Team.RowID, RecipientType = 5, IsHoldable = 'N', RecordState = "I" });
+                                tmpData.Add(new GetTeamTelByRidResult() { RowID = 0, FlowType = "FOLLOW", UserLineGrp = "", DialCode = "", Tel = UsrTel_Display.Tel, SMSGrp = "", Seq = 0, SunBinding = 'N', RefTable = "mTeam", RefRID = Team.RowID, RecipientType = 5, IsHoldable = 'N', RecordState = "I" });
                             } else {
                                 if (UsrTel_Display.Tel != InputDataListOriginal.Where(m => m.RowID == UsrTel_Display.RowID).FirstOrDefault().Tel) {
                                     tmpData.Add(new GetTeamTelByRidResult() {

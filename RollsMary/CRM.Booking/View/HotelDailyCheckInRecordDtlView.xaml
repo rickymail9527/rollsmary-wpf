@@ -15,10 +15,6 @@
         <convert:CRMStatusConverter x:Key="StatusConverterKey" />
         <convert:CRMDateConverter x:Key="DateConverterKey" />
 
-        <DataTemplate x:Key="AutoTemplate">
-            <TextBlock Text="{Binding Path=Title}" />
-        </DataTemplate>
-
         <Style x:Key="LabelStyle" TargetType="TextBlock">
             <Setter Property="Margin" Value="0,0,5,0" />
             <Setter Property="FontSize" Value="16" />
@@ -30,10 +26,7 @@
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
 
-        <Style
-            x:Key="TextBoxDerivedStyle"
-            BasedOn="{StaticResource TextBoxStyle}"
-            TargetType="TextBox">
+        <Style x:Key="TextBoxDerivedStyle" BasedOn="{StaticResource TextBoxStyle}" TargetType="TextBox">
             <Setter Property="MinWidth" Value="220" />
         </Style>
 
@@ -49,14 +42,11 @@
             <Setter Property="Width" Value="220" />
         </Style>
     </local:BaseCore.Resources>
+
     <AdornerDecorator>
-        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-            <TextBlock
-                DockPanel.Dock="Top"
-                Margin="10"
-                Style="{StaticResource TextStyle_ModuleHeader}"
-                Text="{x:Static lang:Lang.typeHOTELDAILYCHECKINRECORDDTL_Core}" />
-            <DockPanel Margin="10,5" DockPanel.Dock="Top">
+        <DockPanel Margin="10" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeHOTELDAILYCHECKINRECORDDTL_Core}" />
+            <DockPanel Margin="0,5" DockPanel.Dock="Top">
                 <TextBlock DockPanel.Dock="Right" Style="{StaticResource TextStyle_Data}">
                     <Run Text="{x:Static lang:Lang.wStatus}" />
                     <Run Text="  " />
@@ -71,21 +61,12 @@
             <DockPanel DockPanel.Dock="Top">
                 <Rectangle
                     DockPanel.Dock="Top"
-                    Margin="10,4"
+                    Margin="0,5"
                     Fill="Black"
                     Height="2" />
-                <uc:UcAgentView
-                    DockPanel.Dock="Top"
-                    IsEnabled="False"
-                    DataContext="{Binding UcAgentVM}" />
-                <StackPanel
-                    DockPanel.Dock="Top"
-                    Orientation="Horizontal"
-                    IsEnabled="False">
-                    <TextBlock
-                        Width="160"
-                        Style="{StaticResource LabelStyle}"
-                        Text="{x:Static lang:Lang.wDebitServiceCounter}" />
+                <uc:UcAgentView DockPanel.Dock="Top" IsEnabled="False" DataContext="{Binding UcAgentVM}" />
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" IsEnabled="False">
+                    <TextBlock Width="160" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDebitServiceCounter}" />
                     <ComboBox
                         Width="150"
                         Margin="5,0,0,0"
@@ -154,17 +135,19 @@
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRoomPrice}" />
-                    <TextBox
-                        IsEnabled="{Binding IsEnable}"
-                        Style="{StaticResource TextBoxDerivedStyle}"
-                        Text="{Binding HotelDailyCheckInResultData.wRoomPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                    <TextBox IsEnabled="{Binding IsEnable}" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelDailyCheckInResultData.wRoomPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wBreakfastAmt}" />
+                    <TextBox IsEnabled="{Binding IsEnable}" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelDailyCheckInResultData.wBreakfastPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wExtraBedAmt}" />
+                    <TextBox IsEnabled="{Binding IsEnable}" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelDailyCheckInResultData.wExtraBedPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCost}" />
-                    <TextBox
-                        IsEnabled="{Binding HotelDailyCheckInResultData.IsAgencyRoom}"
-                        Style="{StaticResource TextBoxDerivedStyle}"
-                        Text="{Binding HotelDailyCheckInResultData.wCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                    <TextBox IsEnabled="{Binding HotelDailyCheckInResultData.IsAgencyRoom}" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelDailyCheckInResultData.wCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCurrency}" />
@@ -178,7 +161,7 @@
                     </TextBlock>
                     <TextBlock Style="{StaticResource LabelValueStyle}" Text="{Binding HotelDailyCheckInResultData.wUpdByCName}" />
                 </StackPanel>
-                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal" Visibility="{Binding}">
                     <StackPanel.Style>
                         <Style TargetType="{x:Type StackPanel}">
                             <Style.Triggers>

@@ -1757,61 +1757,60 @@ namespace RollsMary.Settlement.Service {
             return _rtn;
         }
 
-        public async Task<GetAgentWynnPointSpecialSetLstRp> GetAgentWynnPointSpecialSetLst(GetAgentWynnPointSpecialSetLstRt pRt)
-        {
+        public async Task<GetAgentWynnPointSpecialSetLstRp> GetAgentWynnPointSpecialSetLst(GetAgentWynnPointSpecialSetLstRt pRt) {
             GetAgentWynnPointSpecialSetLstRp _rtn = new GetAgentWynnPointSpecialSetLstRp();
-            using(var _client = CreateClient())
-            {
-                try
-                {
+            using (var _client = CreateClient()) {
+                try {
                     _rtn = await _client.GetAgentWynnPointSpecialSetLstAsync(pRt);
-                }
-                catch(Exception ex)
-                {
+                } catch (Exception ex) {
                     throw ex;
                 }
             }
             return _rtn;
-            
+
         }
 
-        public async Task<GetAgentWynnPointSpecialSetByRowIDRp> GetAgentWynnPointSpecialSetByRowIDRp(GetAgentWynnPointSpecialSetByRowIDRt pRt)
-        {
+        public async Task<GetAgentWynnPointSpecialSetByRowIDRp> GetAgentWynnPointSpecialSetByRowIDRp(GetAgentWynnPointSpecialSetByRowIDRt pRt) {
             GetAgentWynnPointSpecialSetByRowIDRp _rtn = new GetAgentWynnPointSpecialSetByRowIDRp();
-            using (var _client = CreateClient())
-            {
-                try
-                {
-                    _rtn =  await _client.GetAgentWynnPointSpecialSetByRowIDAsync(pRt);
-                }
-                catch (Exception ex)
-                {
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentWynnPointSpecialSetByRowIDAsync(pRt);
+                } catch (Exception ex) {
                     throw ex;
                 }
             }
             return _rtn;
         }
 
-        public async Task<SetProcessAgentWynnPointSpecialSetRp> SetProcessAgentWynnPointSpecialSetRp(List<GetAgentWynnPointSpecialSetByRowIDResult> pDate, char pReturnResultSet)
-        {
+        public async Task<SetProcessAgentWynnPointSpecialSetRp> SetProcessAgentWynnPointSpecialSetRp(List<GetAgentWynnPointSpecialSetByRowIDResult> pDate, char pReturnResultSet) {
             SetProcessAgentWynnPointSpecialSetRp _rtn = new SetProcessAgentWynnPointSpecialSetRp();
-            using (var _client = CreateClient())
-            {
-                try
-                {
+            using (var _client = CreateClient()) {
+                try {
                     _rtn = await _client.SetProcessAgentWynnPointSpecialSetAsync(
                         new SetProcessAgentWynnPointSpecialSetRt() {
                             pData = pDate.ToArray(),
                             pReturnResultSet = pReturnResultSet
                         }
                             );
-                }
-                catch (Exception ex)
-                {
+                } catch (Exception ex) {
                     throw ex;
                 }
             }
             return _rtn;
         }
+
+        public async Task<GetWynnPointByAgentRp> GetWynnPointByAgent(GetWynnPointByAgentRt pRt) {
+            GetWynnPointByAgentRp _rtn = new GetWynnPointByAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetWynnPointByAgentAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
     }
 }

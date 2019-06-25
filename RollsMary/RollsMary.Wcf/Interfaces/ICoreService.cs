@@ -294,6 +294,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCRMReqBookingQty")]
+        GetCRMReqBookingQtyRp GetCRMReqBookingQty(GetCRMReqBookingQtyRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCustExternalRollDtl")]
         GetCustExternalRollDtlRp GetCustExternalRollDtl(GetCustExternalRollDtlRt pRt);
 
@@ -360,5 +365,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetPokerTranCentreCount")]
         GetPokerTranCentreCountRp GetPokerTranCentreCount(GetPokerTranCentreCountRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerCompanyLst")]
+        GetPokerCompanyLstRp GetPokerCompanyLst();
     }
 }

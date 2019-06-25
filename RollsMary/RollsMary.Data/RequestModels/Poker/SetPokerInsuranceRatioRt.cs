@@ -14,7 +14,7 @@ namespace RollsMary.Data.RequestModels.Poker {
     public class PokerInsuranceRatioItem : BaseListRt {
 
         [DataMember]
-        public long PokerTranRID { get; set; }
+        public long PokerInsTranRID { get; set; }
         [DataMember]
         public string AgentCodeIn { get; set; }
         [DataMember]
@@ -24,7 +24,7 @@ namespace RollsMary.Data.RequestModels.Poker {
         [DataMember]
         public DateTime UpdDT { get; set; }
         [DataMember]
-        public long Crt { get; set; }
+        public long CrtBy { get; set; }
         [DataMember]
         public DateTime CrtTimestamp { get; set; }
         [DataMember]

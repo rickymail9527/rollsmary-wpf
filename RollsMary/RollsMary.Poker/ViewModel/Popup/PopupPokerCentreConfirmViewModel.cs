@@ -1,8 +1,8 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Poker.Model;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Resources;
 
 namespace RollsMary.Poker.ViewModel.Popup {
     public class PopupPokerCentreConfirmViewModel : ViewModelBase {
@@ -17,7 +17,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
         public PopupPokerCentreConfirmViewModel() {
             FunctionCd = ViewModelCode.POKERCENTRCONFIRM;
             //Set title here
-            TitleName = Lang.typePOKERCENTRECONFIRM_Core;
+            TitleName = SysInfo.PopupDtlTitle;
         }
 
         public override void Preload() {

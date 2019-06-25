@@ -67,7 +67,7 @@
                                     <ColumnDefinition Width="150" />
                                     <ColumnDefinition Width="200" />
                                     <ColumnDefinition Width="150" />
-                                    <ColumnDefinition Width="200" />
+                                    <ColumnDefinition Width="350" />
 
                                 </Grid.ColumnDefinitions>
                                 <!--  活動ID  -->
@@ -110,10 +110,7 @@
                                     Orientation="Vertical">
 
 
-
-
                                     <TextBox
-                                        Width="250"
                                         Height="25"
                                         Margin="0,2,0,0"
                                         HorizontalAlignment="Left"
@@ -121,19 +118,8 @@
                                         Style="{StaticResource TextBoxStyle}"
                                         Text="{Binding PokerTranData.CompetitionRID, Mode=TwoWay}" />
 
-
-
-                                    <!--      <TextBox
-                                        Width="150"
-                                        Height="25"
-                                        Margin="0,2,0,0"
-                                        HorizontalAlignment="Left"
-                                        BorderBrush="LightGray"
-                                        IsEnabled="False"
-                                        Text="{Binding PokerTranData.CompetitionRID, Mode=TwoWay}" />
-
-                                  <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding PokerTranData.CompetitionRID, Mode=TwoWay}" />-->
                                 </StackPanel>
+
 
                                 <!--  賭局類型/活動組ID  -->
                                 <StackPanel
@@ -155,11 +141,39 @@
                                         ItemsSource="{x:Static opt:PokerGameTypeOptLst.Options}"
                                         SelectedValue="{Binding Path=PokerTranData.GameType, Mode=TwoWay}"
                                         SelectedValuePath="Key" />
-                                    <!--  Style="{StaticResource CRM_Combobox}"  -->
-                                    <!--   <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding PokerTranData.GameType, Mode=TwoWay}" />
-
-                                    {Binding GameType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PokerGameTypeOptLst.Options}-->
                                 </StackPanel>
+
+
+                                <!--  賭枱  -->
+                                <StackPanel
+                                    Grid.Row="1"
+                                    Grid.Column="2"
+                                    Orientation="Vertical">
+
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtGambleTable}" />
+
+                                </StackPanel>
+
+                                <StackPanel
+                                    Grid.Row="1"
+                                    Grid.Column="3"
+                                    Orientation="Vertical">
+
+                                    <!-- <uc:UcCompanyView DataContext="{Binding UcLocationVM}" IsEnabled="False" />-->
+
+
+                                    <TextBox
+                                        Width="150"
+                                        HorizontalAlignment="Left"
+                                        IsEnabled="False"
+                                        Style="{StaticResource TextBoxStyle}"
+                                        Text="{Binding PokerTranData.TableCName, Mode=TwoWay}" />
+
+
+                                </StackPanel>
+
+
+
 
 
                                 <!--  公司編號  -->
@@ -196,6 +210,8 @@
 
 
                                     <TextBox
+                                        Width="150"
+                                        HorizontalAlignment="Left"
                                         IsEnabled="False"
                                         Style="{StaticResource TextBoxStyle}"
                                         Text="{Binding UcLocationVM.SelectedLocation.wTitle, Mode=TwoWay}" />
@@ -222,7 +238,10 @@
 
 
 
-                                    <uc:UcDateViewV2 Margin="0,0,5,0" DataContext="{Binding UcDateVM_In}" />
+                                    <uc:UcDateViewV2
+                                        Margin="0,0,5,0"
+                                        DataContext="{Binding UcDateVM_In}"
+                                        IsEnabled="False" />
 
                                     <!--  <uc:UcDateViewV2 Margin="0,0,5,0" DataContext="{Binding PokerTranData.StartDT}" />
                                       <TextBlock Style="{StaticResource TextStyle_Data_V2}" Text="{Binding PokerTranData.StartDT, ConverterParameter={x:Static const:ConstantString.STR_DATE}, Converter={converter:DateTimeConverter}}" />-->
@@ -279,6 +298,7 @@
 
                                     <ComboBox
                                         DisplayMemberPath="Title"
+                                        IsEnabled="False"
                                         ItemsSource="{x:Static opt:PokerCurrCodeOptLst.Options}"
                                         SelectedValue="{Binding Path=PokerTranData.CurrCode, Mode=TwoWay}"
                                         SelectedValuePath="Key" />
@@ -298,6 +318,7 @@
                                 <StackPanel
                                     Grid.Row="4"
                                     Grid.Column="3"
+                                    HorizontalAlignment="Left"
                                     IsEnabled="False"
                                     Orientation="Vertical">
 
@@ -309,7 +330,7 @@
                                         HorizontalAlignment="Left"
                                         IsEnabled="False"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Text="{Binding PokerTranData.MinCapital, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        Text="{Binding PokerTranData.MinCapital, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
 
                                     <!--    <TextBox
                                         Width="150"
@@ -348,7 +369,7 @@
                                         HorizontalAlignment="Left"
                                         IsEnabled="False"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Text="{Binding PokerTranData.SmallBlind, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        Text="{Binding PokerTranData.SmallBlind, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
 
                                     <!--    <TextBox
                                         Width="150"
@@ -373,10 +394,12 @@
                                 <StackPanel
                                     Grid.Row="5"
                                     Grid.Column="3"
+                                    Width="150"
+                                    HorizontalAlignment="Left"
                                     Orientation="Vertical">
-                                    <TextBox Text="{Binding PokerTranData.BigBlind, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                    <TextBox Text="{Binding PokerTranData.BigBlind, Converter={StaticResource Amount10kConvertor}, UpdateSourceTrigger=LostFocus, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                         <i:Interaction.Triggers>
-                                            <i:EventTrigger EventName="TextChanged">
+                                            <i:EventTrigger EventName="LostFocus">
                                                 <i:InvokeCommandAction Command="{Binding BigBlindChgCommand}" />
                                             </i:EventTrigger>
                                         </i:Interaction.Triggers>
@@ -427,6 +450,8 @@
                                 <StackPanel
                                     Grid.Row="6"
                                     Grid.Column="3"
+                                    Width="150"
+                                    HorizontalAlignment="Left"
                                     Orientation="Vertical">
                                     <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding PokerTranData.MaxPlayer, Mode=TwoWay}" />
                                 </StackPanel>
@@ -468,6 +493,8 @@
                                 <StackPanel
                                     Grid.Row="7"
                                     Grid.Column="3"
+                                    Width="150"
+                                    HorizontalAlignment="Left"
                                     Orientation="Vertical">
 
 
@@ -498,20 +525,18 @@
                                         ItemsSource="{x:Static opt:PokerGameStageOptLst.Options}"
                                         SelectedValue="{Binding Path=PokerTranData.RecStage, Mode=TwoWay}"
                                         SelectedValuePath="Key">
-                                        <!--   <ComboBox.Style>
 
-                                            <Style BasedOn="{StaticResource NewStyle_Combobox}" TargetType="ComboBox">
+                                        <ComboBox.Style>
+
+                                            <Style BasedOn="{StaticResource {x:Type ComboBox}}" TargetType="ComboBox">
                                                 <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding PokerTranData_org.RecStage}" Value="FINISHED">
+                                                    <DataTrigger Binding="{Binding orgPokerTranData.RecStage}" Value="FINISHED">
                                                         <Setter Property="IsEnabled" Value="False" />
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
-                                        </ComboBox.Style>-->
+                                        </ComboBox.Style>
                                     </ComboBox>
-
-                                    <!--<TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding PokerTranData.RecStage, Mode=TwoWay, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PokerGameStageOptLst.Options}}" />
-                                    -->
                                 </StackPanel>
 
                                 <!--  備注  -->
@@ -565,8 +590,19 @@
                                 Margin="0,0,15,0"
                                 Command="{Binding Call_AddPokerPlayerCommand}"
                                 CommandParameter="{Binding}"
-                                Content="{x:Static lang:Lang.action_INSERT_type}"
-                                Style="{StaticResource ButtonStyle_Global}" />
+                                Content="{x:Static lang:Lang.action_INSERT_type}">
+                                <Button.Style>
+
+                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding orgPokerTranData.RecStage}" Value="FINISHED">
+                                                <Setter Property="IsEnabled" Value="False" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+
+                            </Button>
 
                         </StackPanel>
                     </DockPanel>
@@ -603,7 +639,7 @@
                                                 <Button.Style>
                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                         <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding RecStage}" Value="CLOSED">
+                                                            <DataTrigger Binding="{Binding RecStage}" Value="TERM">
                                                                 <Setter Property="IsEnabled" Value="False" />
                                                             </DataTrigger>
                                                             <DataTrigger Binding="{Binding RecStage}" Value="REJECT">
@@ -672,12 +708,12 @@
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn DisplayMemberBinding="{Binding AgentCode_Display}" Header="{x:Static lang:Lang.txtAgentCode}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding Agent_CName}" Header="{x:Static lang:Lang.wCustName}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding Agent_CName}" Header="{x:Static lang:Lang.txtAgentCName}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding Agent_NickName}" Header="{x:Static lang:Lang.txtNickName}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding PokerNickName}" Header="{x:Static lang:Lang.txtPlayerNickName}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding CapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtCapital10k}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding PendingAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPokerPendingCapital}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding CapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPokerBalance}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding ChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPokerBalance}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding StartDT, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.global_txtStartTime}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding EndDT, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.global_txtEndTime}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding TableChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtOperate_TableAmt}" />
@@ -714,7 +750,8 @@
                         <b:ListViewEx.View>
 
                             <GridView>
-                                <GridViewColumn DisplayMemberBinding="{Binding Agent_CName}" Header="{x:Static lang:Lang.txtAgentCode}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding AgentCode_Display}" Header="{x:Static lang:Lang.txtAgentCode}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding Agent_CName}" Header="{x:Static lang:Lang.txtAgentCName}" />
 
                                 <GridViewColumn DisplayMemberBinding="{Binding Ratio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wBPlayRatio}" />
                             </GridView>
@@ -732,8 +769,19 @@
                                 Margin="0,0,15,0"
                                 Command="{Binding Call_PokerInsuranceSettlementCommand}"
                                 CommandParameter="{Binding}"
-                                Content="{x:Static lang:Lang.txtEditOrSettlement}"
-                                Style="{StaticResource ButtonStyle_Global}" />
+                                Content="{x:Static lang:Lang.txtEditOrSettlement}">
+
+                                <Button.Style>
+
+                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding orgPokerTranData.RecStage}" Value="FINISHED">
+                                                <Setter Property="IsEnabled" Value="False" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
 
                         </DockPanel>
                         <DockPanel DockPanel.Dock="Right">
@@ -743,8 +791,19 @@
                                 Margin="0,0,15,0"
                                 Command="{Binding Call_PokerInsuranceAddCapitalCommand}"
                                 CommandParameter="{Binding}"
-                                Content="{x:Static lang:Lang.txtInsuranceAddCapital}"
-                                Style="{StaticResource ButtonStyle_Global}" />
+                                Content="{x:Static lang:Lang.txtInsuranceAddCapital}">
+
+                                <Button.Style>
+
+                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding orgPokerTranData.RecStage}" Value="FINISHED">
+                                                <Setter Property="IsEnabled" Value="False" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
 
                         </DockPanel>
                         <StackPanel DockPanel.Dock="Top">
@@ -775,7 +834,7 @@
                                 SelectedItem="{Binding PokerInsuranceData}">
                                 <b:ListViewEx.View>
                                     <GridView>
-                                        <GridViewColumn Width="50" Header="">
+                                        <!--    <GridViewColumn Width="50" Header="">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Button
@@ -784,7 +843,7 @@
                                                         Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
-                                        </GridViewColumn>
+                                        </GridViewColumn>-->
                                         <GridViewColumn DisplayMemberBinding="{Binding SeqNo}" Header="{x:Static lang:Lang.txtInsuranceSeq}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding CapitalChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtCapital10k}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding PendingAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPokerPendingCapital}" />
@@ -796,30 +855,30 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding EndDT, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.global_txtEndTime}" />
 
                                         <GridViewColumn DisplayMemberBinding="{Binding RecStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PokerInsuranceStatusOptLst.Options}}" Header="{x:Static lang:Lang.global_txtStatus}" />
-                                        <!--      <GridViewColumn Header="">
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <Button
-                                                    Width="50"
-                                                    Margin="5,0,0,0"
-                                                    Command="{Binding Path=DataContext.Call_PokerInsuranceBettingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Content="{x:Static lang:Lang.txtBet}">
+                                        <GridViewColumn Header="">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button
+                                                        Width="50"
+                                                        Margin="5,0,0,0"
+                                                        Command="{Binding Path=DataContext.Call_PokerInsuranceBettingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        Content="{x:Static lang:Lang.txtBet}">
 
-                                                    <Button.Style>
-                                                        <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
-                                                            <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding RecStatus}" Value="T">
-                                                                    <Setter Property="IsEnabled" Value="False" />
-                                                                </DataTrigger>
-                                                            </Style.Triggers>
-                                                        </Style>
-                                                    </Button.Style>
-                                                </Button>
+                                                        <Button.Style>
+                                                            <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding RecStatus}" Value="T">
+                                                                        <Setter Property="IsEnabled" Value="False" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Button.Style>
+                                                    </Button>
 
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>-->
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
 
                                     </GridView>
                                 </b:ListViewEx.View>

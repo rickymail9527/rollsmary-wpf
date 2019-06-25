@@ -695,6 +695,9 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetProcessAgentWynnPointSpecialSet")]
         SetProcessAgentWynnPointSpecialSetRp SetProcessAgentWynnPointSpecialSet(SetProcessAgentWynnPointSpecialSetRt pRt);
 
-
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetWynnPointByAgent")]
+        GetWynnPointByAgentRp GetWynnPointByAgent(GetWynnPointByAgentRt pRt);
     }
 }

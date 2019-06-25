@@ -26,6 +26,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "IOU", Title = Lang.RollSourceType_IOU });
             __lst.Add(new Option() { Key = "HOLD_STORE", Title = Lang.RollSourceType_HOLD_STORE });
             __lst.Add(new Option() { Key = "HOLD_COMM", Title = Lang.RollSourceType_HOLD_COMM });
+            __lst.Add(new Option() { Key = "POKER", Title = Lang.RollSourceType_POKER });
         }
 
         public static List<Option> Options { get { return __lst; } }

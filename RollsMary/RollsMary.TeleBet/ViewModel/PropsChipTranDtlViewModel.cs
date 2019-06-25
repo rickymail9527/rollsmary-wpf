@@ -60,8 +60,8 @@ namespace RollsMary.TeleBet.ViewModel {
             get { return __IsEnableSCMv3; }
             set { Set(() => IsEnableSCMv3, ref __IsEnableSCMv3, value); }
         }
-        //好E投場館 也是只有 卡卡灣, 晨2, OKADA
-        private const string __showEBListCompList = "30,34,43";
+        //好E投場館 也是只有 卡卡灣, 晨2, 柬埔寨西港,OKADA,2019-05-03 好E投加多一個場館:柬埔寨西港(CompNo = 54)
+        private const string __showEBListCompList = "30,34,43,54";
 
         private List<Option> __CompEPlayTypeLst = (__showEBListCompList.Contains(LoginInfo.wCompNo.ToString())) ? EPlayTypeLst.Options : EPlayTypeLst.Options_TB;
         public List<Option> CompEPlayTypeLst {
@@ -80,6 +80,9 @@ namespace RollsMary.TeleBet.ViewModel {
                 //2019-02-23 ,OP#25666 晨麗1 和 晨麗2 只顯示 E城碼
                 if ((LoginInfo.wCompNo == 33 || LoginInfo.wCompNo == 34) && Share.Global.SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
                     return _RollComboLst.Where(w => w.wPlayType == wPlayType && w.wChipCode == "EC").ToList();
+                } else if (LoginInfo.wCompNo == 30) {
+                    //排除重複 wChipCode
+                    return _RollComboLst.Where(w => w.wPlayType == wPlayType && (w.wShowType != "" || (w.wChipCode != "TB" && w.wChipCode != "NEB"))).ToList();
                 }
 
                 return _RollComboLst.Where(w => w.wPlayType == wPlayType).ToList();
@@ -189,13 +192,30 @@ namespace RollsMary.TeleBet.ViewModel {
             if (IsEnableSCMv3) {
                 string _selectChipCode = "NEB";
                 if (_wEPlayType == "TB") {
-                    _selectChipCode = "TB";
+                    if (LoginInfo.wCompNo == 51) {
+                        _selectChipCode = "HKDCNYB";
+                    } else {
+                        _selectChipCode = "TB";
+                    }
                 }
-                if (LoginInfo.wCompNo == 33 || LoginInfo.wCompNo == 34) {
+                if (LoginInfo.wCompNo == 33 || LoginInfo.wCompNo == 34 || LoginInfo.wCompNo == 54) {
                     _selectChipCode = "EC";
                 }
 
-                var _select = RollComboLst.Where(s => s.wChipCode == _selectChipCode).FirstOrDefault();
+                //2019-04-24  看LIVE 的DATA... 除了卡卡灣是CNY 其他都是HKD
+                //所以作出修改, 所有場都是HKD, 除了卡卡灣是CNY 
+                string _defaultCurrCode = "HKD";
+                if (LoginInfo.wCompNo == 30) { //"30"爲卡卡灣
+                    _defaultCurrCode = "CNY";
+                }
+                RollComboModel _select = null;
+                if (RollComboLst.Where(s => s.wChipCode == _selectChipCode && s.wCurrCode == _defaultCurrCode).Count() > 0) {
+                    _select = RollComboLst.Where(s => s.wChipCode == _selectChipCode && s.wCurrCode == _defaultCurrCode).FirstOrDefault();
+                } else {
+                    _select = RollComboLst.Where(s => s.wChipCode == _selectChipCode).FirstOrDefault();
+
+                }
+
                 if (_select != null) {
                     wRollCombo = _select.wRollCombo;
                 }
@@ -218,8 +238,8 @@ namespace RollsMary.TeleBet.ViewModel {
                 wRollCombo = wIsInsert ? "" : PropsChipTranResult.wChipCode + "|" + PropsChipTranResult.wCurrCode;
                 //wChipCode = wIsInsert ? LoginInfo.wChipCodeAvailable.Split(',')[0] : PropsChipTranResult.wChipCode;
                 //wCurrCode = wIsInsert ? LoginInfo.wCurrCode : PropsChipTranResult.wCurrCode;
-                wDate = wIsInsert ? DateTime.Now : PropsChipTranResult.wDate;
-                wShift = wIsInsert ? '1' : PropsChipTranResult.wShift;
+                wDate = wIsInsert ? (LoginInfo.wInputDate ?? DateTime.Now) : PropsChipTranResult.wDate;
+                wShift = wIsInsert ? LoginInfo.wInputShift[0] : PropsChipTranResult.wShift;
                 wType = wIsInsert ? "TELEBET_CHIP" : PropsChipTranResult.wType;
                 wAmount = wIsInsert ? 0 : PropsChipTranResult.wAmount;
                 wRemark = wIsInsert ? string.Empty : PropsChipTranResult.wRemark;

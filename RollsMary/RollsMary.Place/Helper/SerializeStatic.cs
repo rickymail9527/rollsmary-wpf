@@ -14,7 +14,13 @@ namespace RollsMary.Place.Helper {
                 dynamic DynamicObj = new System.Dynamic.ExpandoObject();
                 int i = 0;
                 foreach (PropertyInfo field in filteredFields) {
-                    if (field.Name == "wExternalIPSite1" || field.Name == "wExternalIPSite2" || field.Name == "wPrinterExp")
+                    if (field.Name == "wExternalIPSite1" || 
+                        field.Name == "wExternalIPSite2" || 
+                        field.Name == "wPrinterExp" ||
+                        field.Name == "wCompEName" ||
+                        field.Name == "wLineGrpCompEName" ||
+                        field.Name == "wImgUrl"
+                        )
                         continue;
 
                     ((IDictionary<String, Object>)DynamicObj).Add(field.Name, field.GetValue(null));

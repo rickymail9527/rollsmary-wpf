@@ -64,6 +64,7 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <Button
+                                            IsEnabled="{Binding ResponseStatus, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter= 'S' }" 
                                             Command="{Binding Path=DataContext.RejectCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                             CommandParameter="{Binding}"
                                             Content="{x:Static lang:Lang.btnReject}" />

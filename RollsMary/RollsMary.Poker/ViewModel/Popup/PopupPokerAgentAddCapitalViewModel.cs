@@ -1,14 +1,14 @@
-﻿using GalaSoft.MvvmLight.Command;
-using RollsMary.Poker.PokerService;
+﻿using RollsMary.Poker.PokerService;
 using RollsMary.Poker.Service;
+using RollsMary.Poker.View.Popup;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
-using System.Windows.Input;
 
 namespace RollsMary.Poker.ViewModel.Popup {
     public class PopupPokerAgentAddCapitalViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -40,8 +40,8 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 //Load when using control
                 if (_UcAgentCodeVM == null) {
                     _UcAgentCodeVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
-                    _UcAgentCodeVM.IncludeTerminate = "I";
                     _UcAgentCodeVM.VisAgentCodeText = Visibility.Collapsed;
+                    _UcAgentCodeVM.IsShowAgentRemark = false;
                 }
                 return _UcAgentCodeVM;
             }
@@ -59,12 +59,21 @@ namespace RollsMary.Poker.ViewModel.Popup {
             }
         }
 
-        private GetPokerInsuranceTran_ByInsTranRIDResult __PokerInsuranceTranResult;
-        public GetPokerInsuranceTran_ByInsTranRIDResult PokerInsuranceTranResult { get { return __PokerInsuranceTranResult; } set { Set(() => PokerInsuranceTranResult, ref __PokerInsuranceTranResult, value); } }
+        //private GetPokerInsuranceTran_ByInsTranRIDResult __PokerInsuranceTranResult;
+        //public GetPokerInsuranceTran_ByInsTranRIDResult PokerInsuranceTranResult { get { return __PokerInsuranceTranResult; } set { Set(() => PokerInsuranceTranResult, ref __PokerInsuranceTranResult, value); } }
 
-        private DataList<GenPokerInsuranceRatioResult> __PokerInsuranceRatioLst;
+        //private DataList<GetPokerInsuranceRatioResult> __PokerInsuranceRatioLst;
+        //public DataList<GetPokerInsuranceRatioResult> PokerInsuranceRatioLst { get { return __PokerInsuranceRatioLst; } set { Set(() => PokerInsuranceRatioLst, ref __PokerInsuranceRatioLst, value); } }
 
-        public DataList<GenPokerInsuranceRatioResult> PokerInsuranceRatioLst { get { return __PokerInsuranceRatioLst; } set { Set(() => PokerInsuranceRatioLst, ref __PokerInsuranceRatioLst, value); } }
+
+
+        private List<Option> __AgentStageOptLst;
+        public List<Option> AgentStageOptLst {
+            get { return __AgentStageOptLst; }
+            set {
+                Set(() => AgentStageOptLst, ref __AgentStageOptLst, value);
+            }
+        }
 
         private string __wPokerPlayerStatus;
         public string wPokerPlayerStatus {
@@ -74,8 +83,29 @@ namespace RollsMary.Poker.ViewModel.Popup {
             }
             set {
                 Set(() => wPokerPlayerStatus, ref __wPokerPlayerStatus, value);
+                if (wPokerPlayerStatus != "ACTIVE") {
+                    wPokerAddedCapitalAmt_ByCard = 0;
+                    wPokerAddedCapitalAmt_IOU = 0;
+                    wPokerChipAmt = 0;
+                }
+                RaisePropertyChanged("IsSetToActive");
             }
         }
+
+        private bool __IsSetToActive;
+        public bool IsSetToActive {
+            get {
+                return __IsSetToActive = wPokerPlayerStatus != "ACTIVE" ? true : false;
+            }
+            set {
+                Set(() => IsSetToActive, ref __IsSetToActive, value);
+            }
+        }
+
+
+
+
+
 
         private decimal __wPokerAddedCapitalAmt_ByCard;
         public decimal wPokerAddedCapitalAmt_ByCard {
@@ -109,17 +139,6 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 Set(() => wPokerChipAmt, ref __wPokerChipAmt, value);
             }
         }
-
-        //private bool __wIsPlayerActived;
-        //public bool wIsPlayerActived {
-        //    get {
-
-        //        return __wIsPlayerActived;
-        //    }
-        //    set {
-        //        Set(() => wIsPlayerActived, ref __wIsPlayerActived, value);
-        //    }
-        //}
 
         private bool __IsNewPlayer;
         public bool IsNewPlayer {
@@ -170,48 +189,85 @@ namespace RollsMary.Poker.ViewModel.Popup {
             }
         }
 
-        //private string __wPokerTeamAgent_Commission;
-        //public string wPokerTeamAgent_Commission {
+        private Visibility __IsShowCapital_ByCard = Visibility.Visible;
+        public Visibility IsShowCapital_ByCard {
+            get { return __IsShowCapital_ByCard; }
+            set {
+                Set(() => IsShowCapital_ByCard, ref __IsShowCapital_ByCard, value);
+            }
+        }
+
+        private Visibility __IsShowCapital_IOU = Visibility.Visible;
+        public Visibility IsShowCapital_IOU {
+            get { return __IsShowCapital_IOU; }
+            set {
+                Set(() => IsShowCapital_IOU, ref __IsShowCapital_IOU, value);
+            }
+        }
+
+        //private decimal __wCapitalChipAmt;
+        //public decimal wCapitalChipAmt {
         //    get {
 
-        //        return __wPokerTeamAgent_Commission = "2%";
+        //        return __wCapitalChipAmt;
         //    }
         //    set {
-        //        Set(() => wPokerTeamAgent_Commission, ref __wPokerTeamAgent_Commission, value);
+        //        Set(() => wCapitalChipAmt, ref __wCapitalChipAmt, value);
         //    }
         //}
 
-        //private string __wPokerCompany_Commission;
-        //public string wPokerCompany_Commission {
+        //private decimal __wBalChipAmt;
+        //public decimal wBalChipAmt {
         //    get {
 
-        //        return __wPokerCompany_Commission = "1%";
+        //        return __wBalChipAmt;
         //    }
         //    set {
-        //        Set(() => wPokerCompany_Commission, ref __wPokerCompany_Commission, value);
+        //        Set(() => wBalChipAmt, ref __wBalChipAmt, value);
+        //    }
+        //}
+
+        //private decimal __wWinLossAmt;
+        //public decimal wWinLossAmt {
+        //    get {
+
+        //        return __wWinLossAmt;
+        //    }
+        //    set {
+        //        Set(() => wWinLossAmt, ref __wWinLossAmt, value);
         //    }
         //}
 
 
+        //private bool __IsEnableBalChipAmtField;
+        //public bool IsEnableBalChipAmtField {
+        //    get {
+
+        //        return __IsEnableBalChipAmtField;
+        //    }
+        //    set {
+        //        Set(() => IsEnableBalChipAmtField, ref __IsEnableBalChipAmtField, value);
+        //    }
+        //}
         #endregion
 
         #region command
-        private ICommand __BalChipAmtChgCommand;
-        public ICommand BalChipAmtChgCommand {
-            get {
-                if (__BalChipAmtChgCommand == null) {
-                    __BalChipAmtChgCommand = new RelayCommand(() => OnBalChipAmtChgCommand());
-                }
-                return __BalChipAmtChgCommand;
-            }
-        }
+        //private ICommand __BalChipAmtChgCommand;
+        //public ICommand BalChipAmtChgCommand {
+        //    get {
+        //        if (__BalChipAmtChgCommand == null) {
+        //            __BalChipAmtChgCommand = new RelayCommand(() => OnBalChipAmtChgCommand());
+        //        }
+        //        return __BalChipAmtChgCommand;
+        //    }
+        //}
         #endregion
 
         #region public function
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.POPUPPOKERPLAYERADDCAPITAL;
-            ModuleTitle = Lang.typePOKERPLAYERADDCAPITAL_Core;
-            this.TitleName = Lang.typePOKERPLAYERADDCAPITAL_Core;
+            ModuleTitle = "";
+            this.TitleName = "";
             base.Set_ViewModel();
         }
 
@@ -226,6 +282,14 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
             }
+            if (wPokerAddedCapitalAmt_ByCard < 0 || wPokerAddedCapitalAmt_IOU < 0 || wPokerChipAmt < 0) {
+                ShowMessage(DialogType.Caution, Lang.global_msgErrAmountSmallerThanZero);
+                return false;
+            }
+            if (wPokerPlayerStatus == "ACTIVE" && wPokerAddedCapitalAmt_ByCard == 0 && wPokerAddedCapitalAmt_IOU == 0 && wPokerChipAmt == 0) {
+                ShowMessage(DialogType.Caution, Lang.global_msgErrCannotBeZero);
+                return false;
+            }
             return base.Before_SaveCommand();
         }
 
@@ -238,62 +302,89 @@ namespace RollsMary.Poker.ViewModel.Popup {
 
         #region private function
 
-        private void OnBalChipAmtChgCommand() {
-            UpdateWinLoss();
-        }
-        private void UpdateWinLoss() {
-            if (PokerInsuranceTranResult != null) {
-                PokerInsuranceTranResult.WinLossAmt = PokerInsuranceTranResult.BalChipAmt - PokerInsuranceTranResult.CapitalChipAmt;
-            }
-        }
+        //private void OnBalChipAmtChgCommand() {
+        //    UpdateWinLoss();
+        //}
+        //private void UpdateWinLoss() {
+        //    if (PokerInsuranceTranResult != null) {
+        //        wWinLossAmt = wBalChipAmt - wCapitalChipAmt;
+        //    }
+        //}
         private async void LoadData() {
+            IsBusy = true;
             try {
-                IsBusy = true;
-                GetPokerInsuranceTran_ByInsTranRIDRp _rp2 = new GetPokerInsuranceTran_ByInsTranRIDRp();
+                var __obj = ParamIn.bData as GetPokerTranAgentLstResult;
+                //GetPokerInsuranceTran_ByInsTranRIDRp _rp2 = new GetPokerInsuranceTran_ByInsTranRIDRp();
                 GetPokerTranAgentLstRp _rp = await __repositoryDb.GetPokerTranAgentLst(new GetPokerTranAgentLstRt() {
                     pPokerTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID
                 });
-                if (ParamIn.bRowID2 != 0) {
-                    _rp2 = await __repositoryDb.GetPokerInsuranceTran_ByInsTranRID(new GetPokerInsuranceTran_ByInsTranRIDRt {
-                        pPokerInsTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID2
-                    });
-                }
-                GenPokerInsuranceRatioLstRp _rp3 = await __repositoryDb.GenPokerInsuranceRatioLst(new GenPokerInsuranceRatioLstRt() {
-                    pPokerTranRid = (ParamIn == null) ? -1 : ParamIn.bRowID,
+                //if (ParamIn.bRowID2 != 0) {
+                //    _rp2 = await __repositoryDb.GetPokerInsuranceTran_ByInsTranRID(new GetPokerInsuranceTran_ByInsTranRIDRt {
+                //        pPokerInsTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID2
+                //    });
+                //    IsEnableBalChipAmtField = true;
+                //} else {
+                //    IsEnableBalChipAmtField = false;
+                //}
+                GetPokerInsuranceRatioRp _rp3 = await __repositoryDb.GetPokerInsuranceRatio(new GetPokerInsuranceRatioRt() {
+                    pPokerTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID,
 
                 });
 
                 if (ParamIn.bFunctionCd == "POPUPPOKERINSURANCEADDCAPITAL") {
                     IsNewPlayer = false;
-                    IsEditPlayer = false;
+                    if (__obj.RecStage == "ACTIVE") {
+                        IsEditPlayer = false;
+                    } else {
+                        IsEditPlayer = true;
+                    }
                     IsAddCapital = Visibility.Visible;
                     IsShowChipAmt = Visibility.Collapsed;
                     ViewModeTitle = Lang.typePOKERPLAYERADDCAPITAL_Core;
+                    AgentStageOptLst = new List<Option>(RollsMary.Share.Global.OptionLst.Poker.AgentStageOptLst.Options_addPlayer);
                 } else if (ParamIn.bFunctionCd == "POPUPPOKERPLAYERDTL" && ParamIn.bAgentCodeIn == "") {
                     IsNewPlayer = true;
                     IsEditPlayer = true;
-                    IsAddCapital = Visibility.Visible;
+                    IsAddCapital = Visibility.Collapsed;
                     IsShowChipAmt = Visibility.Visible;
                     ViewModeTitle = Lang.typePOKERPLAYERDTL_core;
+                    AgentStageOptLst = new List<Option>(RollsMary.Share.Global.OptionLst.Poker.AgentStageOptLst.Options_addPlayer);
                 } else if (ParamIn.bFunctionCd == "POPUPPOKERPLAYERDTL" && ParamIn.bAgentCodeIn != "") {
                     IsNewPlayer = false;
                     IsEditPlayer = true;
                     IsAddCapital = Visibility.Collapsed;
-                    IsShowChipAmt = Visibility.Collapsed;
+                    IsShowChipAmt = Visibility.Visible;
+                    IsShowCapital_ByCard = Visibility.Collapsed;
+                    IsShowCapital_IOU = Visibility.Collapsed;
                     ViewModeTitle = Lang.typePOKERPLAYERDTL_core;
+                    AgentStageOptLst = new List<Option>(RollsMary.Share.Global.OptionLst.Poker.AgentStageOptLst.Options_addCapital);
+                } else {
+                    IsNewPlayer = false;
+                    IsEditPlayer = false;
+                    IsAddCapital = Visibility.Collapsed;
+                    IsShowChipAmt = Visibility.Collapsed;
+                    IsShowCapital_ByCard = Visibility.Collapsed;
+                    IsShowCapital_IOU = Visibility.Collapsed;
                 }
-
-                if (_rp.msg == "OK" && _rp3.msg == "OK" && _rp.wRecordCount > 0) {
+                if (_rp.msg == "OK" && _rp3.msg == "OK") {
                     UcAgentCodeVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
-                    PokerInsuranceRatioLst = new DataList<GenPokerInsuranceRatioResult>(_rp3.wLst);
+                    //PokerInsuranceRatioLst = new DataList<GetPokerInsuranceRatioResult>(_rp3.wLst);
                     __PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>(_rp.wLst);
-                    if (ParamIn.bAgentCodeIn != "") {
+                    if (ParamIn.bAgentCodeIn != "" && _rp.wRecordCount > 0) {
                         wPokerPlayerStatus = __PokerTranAgentLst.Where(x => x.AgentCodeIn == ParamIn.bAgentCodeIn).FirstOrDefault().RecStage;
                     }
-                    // wIsPlayerActived = (wPokerPlayerStatus == "ACTIVE") ? false : true;
-                    if (_rp2.msg == "OK") {
-                        PokerInsuranceTranResult = _rp2.wResult;
+                    //if (_rp2.msg == "OK") {
+                    //    PokerInsuranceTranResult = _rp2.wResult;
+                    //    wBalChipAmt = PokerInsuranceTranResult.CapitalChipAmt;
+                    //    wCapitalChipAmt = PokerInsuranceTranResult.CapitalChipAmt;
+                    //    wWinLossAmt = PokerInsuranceTranResult.WinLossAmt;
+                    //}
+                    if (IsNewPlayer) {
+                        UcAgentCodeVM.wIsEnabled = true;
+                    } else {
+                        UcAgentCodeVM.wIsEnabled = false;
                     }
+
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
@@ -305,17 +396,16 @@ namespace RollsMary.Poker.ViewModel.Popup {
 
             } finally {
                 IsBusy = false;
+
             }
 
         }
 
         private async void SaveData() {
+            SetProcessPokerAddCapitalRequestRp PokeraddCapitalRp = new SetProcessPokerAddCapitalRequestRp();
             try {
                 IsBusy = true;
-
-                SetProcessPokerAddCapitalRequestRp PokeraddCapitalRp = new SetProcessPokerAddCapitalRequestRp();
                 SetProcessPokerAddCapitalRequestRt pRt = new SetProcessPokerAddCapitalRequestRt();
-
                 List<PokerAddCapitalItem> Item = new List<PokerAddCapitalItem>();
                 Item.Add(new PokerAddCapitalItem {
                     RowID = 0,
@@ -333,7 +423,6 @@ namespace RollsMary.Poker.ViewModel.Popup {
                     UUID = "",
                     HasIVR = "",
                     IVRPWD = "",
-                    InsBalanceChipAmt = PokerInsuranceTranResult.BalChipAmt
                 });
 
 
@@ -344,38 +433,8 @@ namespace RollsMary.Poker.ViewModel.Popup {
 
 
                 if (PokeraddCapitalRp.msg == "OK") {
-                    //if (PokerInsuranceTranResult.WinLossAmt != 0) {
-                    //    SetProcessPokerSettlementRp _rtn = new SetProcessPokerSettlementRp();
-                    //    SetProcessPokerSettlementRt _rt = new SetProcessPokerSettlementRt();
-                    //    List<AgentListItem> _agentList = new List<AgentListItem>();
-                    //    if (ParamIn != null) {
-                    //        foreach (GetPokerTranAgentLstResult item in PokerTranAgentLst) {
-                    //            _agentList.Add(new AgentListItem {
-                    //                AgentCodeIn = item.AgentCodeIn,
-                    //                RecStage = item.RecStage,
-                    //                CapitalAmt = item.CapitalAmt,
-                    //                ChipAmt = item.ChipAmt,
-                    //                tableChipAmt = item.TableChipAmt,
-                    //                WinLossAmt = item.WinLossAmt
-                    //            });
-                    //        }
-                    //        _rt.pAgentList = _agentList.ToArray();
-                    //        _rt.pPokerTranRID = ParamIn.bRowID;
-                    //        _rt.pMainCompNo = 10;
-                    //        _rt.pUpdBy = base.UpdateUserRid ?? 0;
-                    //        _rt.pActionType = 'S';
-                    //        _rt.pPokerInsTranRID = ParamIn.bRowID2;
-                    //        _rt.pPokerInsBalChipAmt = PokerInsuranceTranResult.BalChipAmt;
-                    //        _rt.pMainCompNo = 10;
-                    //        _rt.pUpdBy = base.UpdateUserRid ?? 0;
-                    //        _rtn = await __repositoryDb.SetProcessPokerSettlement(_rt);
-                    //        if (_rtn.msg == "OK") {
-
-                    //        } else {
-                    //            ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + PokeraddCapitalRp.msg);
-                    //        }
-                    //    }
-                    //}
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    base.Run_CloseCommand(true);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + PokeraddCapitalRp.msg);
                 }
@@ -384,6 +443,15 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
             } finally {
                 IsBusy = false;
+                if (ParamIn.bFunctionCd == "POPUPPOKERPLAYERDTL" && ParamIn.bAgentCodeIn == "" && PokeraddCapitalRp.msg == "OK") {
+                    ModelBase _param = new ModelBase() {
+                        bActionType = ActionType.EDIT,
+                        bFunctionCd = ViewModelCode.POPUPPOKERINSURANCETRAN,
+                        bRowID = ParamIn.bRowID,
+                        bRowID2 = ParamIn.bRowID2
+                    };
+                    CreatePopup(typeof(PopupPokerInsuranceTranEditView), _param.bFunctionCd, _param, true);
+                }
             }
 
 

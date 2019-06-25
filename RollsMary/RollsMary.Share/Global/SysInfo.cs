@@ -706,6 +706,17 @@ namespace RollsMary.Share.Global {
                 __RollComboAll = value;
             }
         }
+        private static List<mPokerCompanyModel> __PokerCompanyLst;
+
+        public static List<mPokerCompanyModel> PokerCompanyLst {
+            get {
+                return __PokerCompanyLst;
+            }
+            set {
+                __PokerCompanyLst = value;
+            }
+        }
+
 
         public static string ApplicationPath { get; set; }
 
@@ -859,6 +870,8 @@ namespace RollsMary.Share.Global {
                 __CountryDtlModel = value;
             }
         }
+
+        public static string PopupDtlTitle { get; set; }
 
         //private static List<RollsMary.Share.Models.GlDeptModel> __GlDept = new List<RollsMary.Share.Models.GlDeptModel>();
 

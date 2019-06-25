@@ -298,5 +298,9 @@ namespace CRM.Share.Service {
 
         GetServiceCounterDeptTel_ShareRp GetServiceCounterDeptTel(GetServiceCounterDeptTel_ShareRt pRt);
         #endregion
+
+        #region 戶口跟進人
+        GetAgentFollowLstRp GetAgentFollowLst(GetAgentFollowLstRt pRt);
+        #endregion
     }
 }

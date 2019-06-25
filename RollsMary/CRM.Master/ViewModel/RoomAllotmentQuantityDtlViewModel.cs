@@ -53,16 +53,7 @@ namespace CRM.Master.ViewModel {
         private ObservableCollection<Option> __hotelLst;
         public ObservableCollection<Option> HotelLst {
             get { return __hotelLst; }
-            set {
-                Set(() => HotelLst, ref __hotelLst, value);
-                this.HotelSuggestionProvider = new HotelSuggestionProvider(value);
-            }
-        }
-
-        private HotelSuggestionProvider __hotelSuggestionProvider;
-        public HotelSuggestionProvider HotelSuggestionProvider {
-            get { return __hotelSuggestionProvider; }
-            set { Set(() => HotelSuggestionProvider, ref __hotelSuggestionProvider, value); }
+            set { Set(() => HotelLst, ref __hotelLst, value); }
         }
 
         private ObservableCollection<Option> __RoomLst;

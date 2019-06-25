@@ -99,17 +99,17 @@ namespace RollsMary.Data.Infos.Report {
                     AddLangDict(iou.Key, _info.GetRptTranslatedCode(_langLst, pLangCode, iou.Key, iou.Title, "rMarkerLstReport"));
 
                 Dictionary<string, List<GetRptMarkerListResult>> _dict = new Dictionary<string, List<GetRptMarkerListResult>>();
-
+                string _curCode = "";
                 foreach (GetRptMarkerListResult _rec in _allLst) {
                     if (!__isMacauTime && _rec.wCurDateTime != null) {
                         _rec.wCurDateTime = ((DateTime)_rec.wCurDateTime).AddHours(-8).AddHours(__timeZoneDiff);
                         ((DateTime)_rec.wCurDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wCurDateTime)) ? 1 : 0);
                     }
-
-                    if (_dict.ContainsKey(_rec.wCurrCode)) {
-                        _dict[_rec.wCurrCode].Add(_rec);
+                    _curCode = string.IsNullOrWhiteSpace(_rec.wCurrCode) ? "" : _rec.wCurrCode;
+                    if (_dict.ContainsKey(_curCode)) {
+                        _dict[_curCode].Add(_rec);
                     } else {
-                        _dict.Add(_rec.wCurrCode, new List<GetRptMarkerListResult>() { _rec });
+                        _dict.Add(_curCode, new List<GetRptMarkerListResult>() { _rec });
                     }
                 }
 
@@ -158,7 +158,7 @@ namespace RollsMary.Data.Infos.Report {
                 _tempWS.Cells["B4"].Value = (pShowOverDueOnly == "Y") ? langDict["txtOverdueMarkerM"] : langDict["txtAll"];
                 int _startRow = 6;
                 foreach (KeyValuePair<string, List<GetRptMarkerListResult>> _itemLst in _dict) {
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                     int startRow = _startRow;
                     _ws.Cells["E2"].Value = _itemLst.Key;
                     List<GetRptMarkerListResult> _lst = _itemLst.Value;

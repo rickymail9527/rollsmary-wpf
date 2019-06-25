@@ -31874,9 +31874,6 @@ namespace RollsMary.Place.PlaceService {
         private string wAccountTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> wAdmissionIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -32001,9 +31998,6 @@ namespace RollsMary.Place.PlaceService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsTripField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wIsUsedRouteMachineField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLeaveRemarkField;
@@ -32184,19 +32178,6 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wAccountTypeField, value) != true)) {
                     this.wAccountTypeField = value;
                     this.RaisePropertyChanged("wAccountType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> wAdmissionID {
-            get {
-                return this.wAdmissionIDField;
-            }
-            set {
-                if ((this.wAdmissionIDField.Equals(value) != true)) {
-                    this.wAdmissionIDField = value;
-                    this.RaisePropertyChanged("wAdmissionID");
                 }
             }
         }
@@ -32743,19 +32724,6 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wIsTripField, value) != true)) {
                     this.wIsTripField = value;
                     this.RaisePropertyChanged("wIsTrip");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wIsUsedRouteMachine {
-            get {
-                return this.wIsUsedRouteMachineField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wIsUsedRouteMachineField, value) != true)) {
-                    this.wIsUsedRouteMachineField = value;
-                    this.RaisePropertyChanged("wIsUsedRouteMachine");
                 }
             }
         }

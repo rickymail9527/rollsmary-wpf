@@ -58,21 +58,22 @@ namespace RollsMary.Data.Infos.Report {
                     foreach (var item in _lst.OrderBy(item => item.RefRID)) {
                         _row++;
                         _ws.Rows[_row].Cells["A"].Value = item.CrtTimestamp;
-                        _ws.Rows[_row].Cells["B"].Value = item.TelbTranVerName;
-                        _ws.Rows[_row].Cells["C"].Value = item.AgentCode_Display;
-                        _ws.Rows[_row].Cells["D"].Value = item.AgentCName;
-                        _ws.Rows[_row].Cells["E"].Value = _action;
-                        _ws.Rows[_row].Cells["F"].Value = item.CustName;
-                        _ws.Rows[_row].Cells["G"].Value = item.CurrCode;
-                        _ws.Rows[_row].Cells["H"].Value = item.Amount;
+                        _ws.Rows[_row].Cells["B"].Value = item.AgentCode_Display;
+                        _ws.Rows[_row].Cells["C"].Value = item.AgentCName;
+                        _ws.Rows[_row].Cells["D"].Value = _action;
+                        _ws.Rows[_row].Cells["E"].Value = item.TelbCustomerNumID;
+                        _ws.Rows[_row].Cells["F"].Value = item.CurrCode;
+                        _ws.Rows[_row].Cells["G"].Value = item.Amount;
+                        _ws.Rows[_row].Cells["H"].Value = item.FromTelbTranVerName;
                         _ws.Rows[_row].Cells["I"].Value = item.FromAdmissionID;
-                        _ws.Rows[_row].Cells["J"].Value = item.ToAdmissionID;
-                        _ws.Rows[_row].Cells["K"].Value = item.UpdByCName;
+                        _ws.Rows[_row].Cells["J"].Value = item.ToTelbTranVerName;
+                        _ws.Rows[_row].Cells["K"].Value = item.ToAdmissionID;
+                        _ws.Rows[_row].Cells["L"].Value = item.UpdByCName;
 
-                        _ws.Rows[_row].Cells["H"].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
-                        _ws.Rows[_row].Cells["H"].Style.NumberFormat = "#,##0;-#,##0";
+                        _ws.Rows[_row].Cells["G"].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                        _ws.Rows[_row].Cells["G"].Style.NumberFormat = "#,##0;-#,##0";
                         _ws.Rows[_row].Cells["I"].Style.NumberFormat = "###0";
-                        _ws.Rows[_row].Cells["J"].Style.NumberFormat = "###0";
+                        _ws.Rows[_row].Cells["K"].Style.NumberFormat = "###0";
                     }
 
                     using (var _ms = new MemoryStream()) {

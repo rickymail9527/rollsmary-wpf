@@ -434,6 +434,23 @@
                         </StackPanel>
                     </Button>
 
+                    <!-- 訂務需求 -->
+                    <Button
+                        x:Name="btnReqBookingManagement"
+                        Width="Auto"
+                        MaxWidth="300"
+                        Margin="0,0,3,0"
+                        Command="{Binding ReqBookingManagementCommand}"
+                        Style="{StaticResource ButtonStyle_CoreFooter}"
+                        Background="{Binding ReqBookingManagementBtnBackgroundColor}"
+                        Foreground="{Binding ReqBookingManagementBtnForegroundColor}"
+                        Visibility="{Binding ShowReqBookingManagementBtn, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock>
+                            <Run Text="{x:Static lang:Lang.txtReqBooking}" />
+                            <Run Text="{Binding ReqBookingQty}" />
+                        </TextBlock>
+                    </Button>
+
                     <TextBlock
                         Margin="0,0,3,0"
                         Style="{StaticResource DataTextBlock}"

@@ -9,6 +9,7 @@ using RollsMary.WebAPI.SC.DataContext;
 using RollsMary.WebAPI.SC.DataContext.ApiSCDataContext;
 using RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext;
 using RollsMary.WebAPI.SC.DataContext.RequestModel;
+using RollsMary.WebAPI.SC.DataContext.Rollsmary_SyncDataContext;
 using RollsMary.WebAPI.SC.Models.RequestModel;
 using System;
 using System.Collections.Generic;
@@ -24,6 +25,7 @@ namespace RollsMary.WebAPI.SC.Service {
         }
 
         private string connectionString = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
+        private string Rollsmary_SyncconnectionString = ConfigurationManager.ConnectionStrings["RollsMary_syncConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMary_syncConnectionString"].ConnectionString;
         private string CRMConnectionString = ConfigurationManager.ConnectionStrings["CRMConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["CRMConnectionString"].ConnectionString;
         private string SUNERPConnectionString = ConfigurationManager.ConnectionStrings["SUNERPConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPConnectionString"].ConnectionString;
         private string connectionString_api = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
@@ -1188,13 +1190,43 @@ namespace RollsMary.WebAPI.SC.Service {
             return _rtnList;
         }
 
-        public void SetNotifyUrlLog(string pQueryStr, string pPostData, string pResponse, long pReferRID) {
+
+        public void SetPostrUrlLog(string pApiName, string pQueryStr, string pPostData, string pResponse, long pReferRID) {
             try {
-                WriteApiLog(99, "NotifyUrl", pQueryStr, pPostData, "I", "SC", pResponse, pReferRID, "C");
+                WriteApiLog(99, pApiName, pQueryStr, pPostData, "I", "SC", pResponse, pReferRID, "C");
             } catch (Exception _ex) {
-                AcsUtils.WriteEvtLog("SetNotifyUrlLog", _ex);
+                AcsUtils.WriteEvtLog("SC Write ApiLog Error " + pApiName, _ex);
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetApiLogQueue_ReferRIDResult> GetApiLogQueue_ReferRID(string pApiName, long pReferRID) {
+            List<GetApiLogQueue_ReferRIDResult> _rtn = new List<GetApiLogQueue_ReferRIDResult>();
+            try {
+                using (Rollsmary_SyncDataContext _dc = new Rollsmary_SyncDataContext(Rollsmary_SyncconnectionString)) {
+                    _rtn = _dc.GetApiLogQueue_ReferRID(pApiName, pReferRID).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetApiLogQueue_ReferRID", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public void UpdateApiLog(GetApiLogQueue_ReferRIDResult pApiLog, string pExtLogMsg = "") {
+            try {
+                // __info.UpdateApiLog(_apiLog.RowID,   _apiLog.wResponse, _apiLog.wFailCnt, _apiLog.wStatus, _apiLog.wPostData);
+                string _response = (pApiLog.wResponse ?? string.Empty);
+
+                using (Rollsmary_SyncDataContext _dc = new Rollsmary_SyncDataContext(Rollsmary_SyncconnectionString)) {
+                    _dc.spaUpdateApiLog(pApiLog.RowID, _response, pApiLog.wFailCnt, pApiLog.wStatus, pApiLog.wPostData);
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("UpdateApiLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
     }
 }

@@ -2,6 +2,7 @@
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Rolling.View;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -249,6 +250,15 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
+        private ICommand __EditRollingCentreCommand;
+        public ICommand EditRollingCentreCommand {
+            get {
+                if (__EditRollingCentreCommand == null) {
+                    __EditRollingCentreCommand = new RelayCommand<object>((param) => OnEditRollingCentre(param));
+                }
+                return __EditRollingCentreCommand;
+            }
+        }
         #region Function
 
         private async void LoadData() {
@@ -346,6 +356,72 @@ namespace RollsMary.Store.ViewModel {
                 wCurrCode = ((GetChipTranResult)pRecord).wCurrCode
             }, true, ActionType.UPDATE, false);
         }
+
+        private void OnEditRollingCentre(Object pRecord) {
+            //Call Edit Rolling Centre Model 
+            if (pRecord == null || !(pRecord is GetChipTranResult)) {
+                return;
+            }
+            
+            if (String.IsNullOrEmpty((pRecord as GetChipTranResult).wRelatedRefNo)) {
+                return;
+            } else if ((pRecord as GetChipTranResult).wPlayType.ToUpper() == "A") {
+
+                if (string.IsNullOrEmpty(pRecord.GetType().GetProperty("wBatchGuid").GetValue(pRecord, null).ToString())) {
+                    return;
+                }
+
+                //-------------For edit unit "A' Record---
+                CreatePage(typeof(RollingCenterDtlView).Module.Name
+                    , typeof(RollingCenterDtlView).FullName
+                    , ViewModelCode.ROLLCENTERDTL
+                    , new ModelBase() {
+                        bActionType = ActionType.EDIT
+                                        , bAgentCodeIn = (pRecord as GetChipTranResult).wAgentCodeIn
+                                        , bGuid = (pRecord as GetChipTranResult).wBatchGuid
+                                        , bRefNo = (pRecord as GetChipTranResult).wRelatedRefNo
+                    }
+                    , ActionType.EDIT);
+            } else if ((pRecord as GetChipTranResult).wPlayType.ToUpper() == "B") {
+                //---------------For edit unit "B" Record---
+                call_B_unit_popup(pRecord);
+            }
+        }
+
+        private async void call_B_unit_popup(Object pRecord) {
+            try {
+                IsBusy = true;
+                GetChipTranResult objResult = (GetChipTranResult)pRecord;
+
+                if (!string.IsNullOrEmpty(objResult.wRelatedRefNo)) {
+                    Rolling.RollingService.GetBPlayTranDtlRp _u = await new Rolling.Service.RollingRepository().GetBPlayTranDtlAsync(new Rolling.RollingService.GetBPlayTranDtlRt() {
+                        pAgentCodeIn = objResult.wAgentCodeIn, //"1000049270"
+                        pStartDate = null,
+                        pEndDate = null,
+                        pGameSite = 0,
+                        pBPlayTranRefNo = objResult.wRelatedRefNo, //"BTA00885"
+                        pSettleDate = null,
+                        pStatusBPlay = null,
+                        pRollTranYearMth = null,
+                        pLineGrp = LoginInfo.wLineGrp,
+                        pCageCodeIn = "",
+                        bPageNum = 1,
+                        bPageSize = 20
+                    });
+                    if (_u.wRecordCount > 0) {
+                        Rolling.RollingService.GetBPlayTranDtlResult _bRst = new Rolling.RollingService.GetBPlayTranDtlResult();
+                        _bRst = _u.wLst.FirstOrDefault();
+                        CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL,
+                            new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = _bRst.wRefNo, pCapitalType = _bRst.wCapitalType, pCapLimit = _bRst.wCapLimit ?? 'N', pBPlayRollSource = _bRst.wRollSource, bActionType = ActionType.EDIT, pRateType = _bRst.wRateType },
+                            new BPlayModel() { bRowID = _bRst.RowID, bRefNo = _bRst.wRefNo, pBPlayTranRID = _bRst.wBPlayTranRID }, ActionType.EDIT);
+                    }
+                }
+            } catch (Exception) {
+            } finally {
+                IsBusy = false;
+            }
+        }
+
 
         private UcPagerViewModel _UcPagerVM;
 

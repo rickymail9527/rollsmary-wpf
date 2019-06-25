@@ -221,6 +221,11 @@
                             MinWidth="180"
                             CellTemplate="{StaticResource Template_DataGrid_AgentCode}"
                             Header="{x:Static lang:Lang.wAccountId}" />
+                        <DataGridTextColumn
+                            Width="Auto"
+                            MinWidth="130"
+                            Binding="{Binding wCName}"
+                            Header="{x:Static lang:Lang.wCName}" />
                         <DataGridTemplateColumn Header="{x:Static lang:Lang.txtQueryOrderNo}">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>

@@ -45,7 +45,9 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
         private bool _EnableVoiceBetting = true;
         public bool EnableVoiceBetting {
             get {
-                return (LoginInfo.wCompNo != 30);
+                //2019-05-06 卡卡灣 語音投注 Enable(原本是Disable)
+                return true;
+                //return (LoginInfo.wCompNo != 30);
             }
         }
 

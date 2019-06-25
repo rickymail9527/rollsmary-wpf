@@ -148,6 +148,7 @@ namespace RollsMary.Core.ViewModel {
             ShowTelbDet = false;
             ShowSCMv3Telebet = false;
             ShowBtnTelbV2 = false;
+            ShowPokerTranCentre = false;
             wUserId = LoginInfo.wUserId;
 
             if (SysInfo.IsTouchDevice) {
@@ -176,6 +177,7 @@ namespace RollsMary.Core.ViewModel {
                     ShowSCMv3Telebet = false;
                     ShowBtnTelbV2 = false;
                 }
+                ShowPokerTranCentre = IsPokerComp();
 
                 //檢查Monitor裡面的照片,如果名字不存在就刪除
                 if (LoginInfo.wIsCounter) {
@@ -192,6 +194,7 @@ namespace RollsMary.Core.ViewModel {
                 GetDeptNotificationCount();
                 GetDeviceList();
                 GetPokerTranCentreCount();
+                GetCRMReqBookingQty();
 
                 //Attach Global Property
                 Variable.StaticPropertyChanged += Variable_GlobalPropertyChanged;
@@ -350,6 +353,20 @@ namespace RollsMary.Core.ViewModel {
         //        }
         //    }
         //}
+        private bool IsPokerComp() {
+            if (SysInfo.PokerCompanyLst == null) {
+                GetPokerCompanyLstRp _u = __repository.GetPokerCompanyLst();
+                List<mPokerCompanyModel> _converList = new List<mPokerCompanyModel>();
+                if (_u.wLst != null)
+                    _u.wLst.ToList().ForEach(e => _converList.Add(e.CastWithPropertyNames<mPokerCompanyModel>()));
+
+                SysInfo.PokerCompanyLst = _converList;
+            }
+            if (SysInfo.PokerCompanyLst.Where(w => w.wCompNo == LoginInfo.wCompNo).Any())
+                return true;
+
+            return false;
+        }
 
         private void OnMessageReceived(object sender, XDMessageEventArgs e) {
             if (e == null || e.DataGram.Message == null)
@@ -1501,7 +1518,7 @@ namespace RollsMary.Core.ViewModel {
                     ShowTelbDet = (Visibility)pRtn.bData == Visibility.Visible ? true : false;
                     ShowSCMv3Telebet = (Visibility)pRtn.bData == Visibility.Visible ? true : false;
                     ShowBtnTelbV2 = (Visibility)pRtn.bData == Visibility.Visible ? true : false;
-                    ShowPokerTranCentre = (Visibility)pRtn.bData == Visibility.Visible ? true : false;
+                    ShowPokerTranCentre = IsPokerComp();
                 }
                 if (LoginInfo.wCompMainNo == LoginInfo.wCompNo && LoginInfo.wCageMainCodeIn == LoginInfo.wCageCodeIn)
                     CompNameStr = LoginInfo.wCageCName;
@@ -1568,6 +1585,9 @@ namespace RollsMary.Core.ViewModel {
 
             Messenger.Default.Register<MessengerAction>(this, OnNavigateLastViewMessage);
             Messenger.Default.Register<UpdatePitRequestCountMessage>(this, OnUpdatePitRequestCountMessage);
+
+            // 需求訂務
+            Messenger.Default.Register<UpdateReqBookingQtyMessage>(this, OnUpdateReqBookingQtyMessage);
         }
 
         /// <summary>
@@ -3896,6 +3916,8 @@ namespace RollsMary.Core.ViewModel {
                 PokerTranCentreBtnBackgroundColor = new SolidColorBrush(color);
                 PokerTranCentreBtnForegroundColor = new SolidColorBrush(Colors.White);
             }
+
+            ReqBookingManagementBtnBackgroundColor = ReqBookingQty <= 0 ? "#545554" : (ReqBookingManagementBtnBackgroundColor == "#545554" ? "#FF0000" : "#545554");
         }
 
         private async void SetDICJ() {
@@ -4533,6 +4555,10 @@ namespace RollsMary.Core.ViewModel {
             CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.CounterBalView", ViewModelCode.COUNTERBAL, new ModelBase() { bAgentCodeIn = CompNameStr, bRefNo = CompCurrencyStr });//這裡的bAgentCodeIn暫時當公司名稱用，bRefNo當籌碼代號用
         }
 
+        private void OnReqBookingManagementCommand() {
+            CreatePage("CRM.Booking.dll", "CRM.Booking.View.ReqBookingManagementView", ViewModelCode.REQBOOKINGMANAGEMENT, new ModelBase() { });
+        }
+
         private void OnUserEditCommand() {
             CreatePopup(typeof(ProfileView),
                 "",
@@ -4636,5 +4662,63 @@ namespace RollsMary.Core.ViewModel {
         }
 
         #endregion Commands Binding
+
+        #region 訂務需求
+        private string __showReqBookingManagementBtn;
+        public string ShowReqBookingManagementBtn {
+            get {
+                if (string.IsNullOrWhiteSpace(__showReqBookingManagementBtn)) {
+                    __showReqBookingManagementBtn = LoginInfo.RoleFunctionList?.Count(item => item.wFunctionCd == "REQBOOKING" && item.wActionType == "CSROOM" && item.wStatus == 'A') > 0 ? "Y" : "N";
+                }
+                return __showReqBookingManagementBtn;
+            }
+        }
+
+        private string __reqBookingManagementBtnBackgroundColor = "#545554";
+        public string ReqBookingManagementBtnBackgroundColor {
+            get { return __reqBookingManagementBtnBackgroundColor; }
+            set { Set(() => ReqBookingManagementBtnBackgroundColor, ref __reqBookingManagementBtnBackgroundColor, value); }
+        }
+
+        private string __reqBookingManagementBtnForegroundColor = "#FFFFFF";
+        public string ReqBookingManagementBtnForegroundColor {
+            get { return __reqBookingManagementBtnForegroundColor; }
+            set { Set(() => ReqBookingManagementBtnForegroundColor, ref __reqBookingManagementBtnForegroundColor, value); }
+        }
+
+        private int __reqBookingQty;
+        public int ReqBookingQty {
+            get { return __reqBookingQty; }
+            set { Set(() => ReqBookingQty, ref __reqBookingQty, value); }
+        }
+
+        private ICommand __reqBookingManagementCommand;
+        public ICommand ReqBookingManagementCommand {
+            get { return __reqBookingManagementCommand ?? (__reqBookingManagementCommand = new RelayCommand(OnReqBookingManagementCommand)); }
+        }
+
+        private async void GetCRMReqBookingQty() {
+            try {
+                if (this.ShowReqBookingManagementBtn == "Y" && LoginInfo.wUserRid > 0) {
+                    var _rt = new GetCRMReqBookingQtyRt() {
+                        pUserRid = LoginInfo.wUserRid.Value,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    var _rp = await Task.Run(() => __repository.GetCRMReqBookingQty(_rt));
+                    if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
+                        this.ReqBookingQty = _rp.wLst[0].wProgressQty;
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            }
+        }
+
+        private void OnUpdateReqBookingQtyMessage(UpdateReqBookingQtyMessage pMessage) {
+            if (pMessage?.wUserRid == LoginInfo.wUserRid) {
+                this.ReqBookingQty = pMessage.wProgressQty;
+            }
+        }
+        #endregion
     }
 }

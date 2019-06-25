@@ -60,7 +60,7 @@ namespace RollsMary.Poker.ViewModel {
                 switch (ParamIn.bActionType) {
                     case ActionType.EDIT:
                         pPokerTranRid = ParamIn.bRowID;
-                        LoadData();
+                        LoadData(true);
                         break;
 
                 }
@@ -70,27 +70,33 @@ namespace RollsMary.Poker.ViewModel {
 
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            if (pFunctionCd == ViewModelCode.POPUPPOKERPLAYEREND)
-                LoadData(true);
+            if (pRtn == null) {
+                pRtn = new ModelBase();
+            }
+
+
+
+            if (pFunctionCd == ViewModelCode.POPUPPOKERPLAYEREND && pRtn.bFlowCd == ViewModelCode.POPUPPOKERPLAYEREND)
+                LoadData();
 
             if (pFunctionCd == ViewModelCode.POKERDTL)
-                LoadData(true);
+                LoadData();
 
             if (pFunctionCd == ViewModelCode.POPUPPOKERINSURANCEADDCAPITAL)
-                LoadData(true);
+                LoadData();
 
             if (pFunctionCd == ViewModelCode.POPUPPOKERINSURANCEBETTING)
-                LoadData(true);
+                LoadData();
 
             if (pFunctionCd == ViewModelCode.POPUPPOKERINSURANCETRAN)
-                LoadData(true);
+                LoadData();
 
             if (pFunctionCd == ViewModelCode.POPUPPOKERPLAYERDTL)
-                LoadData(true);
+                LoadData();
 
 
             if (pFunctionCd == ViewModelCode.POPUPPOKERPLAYERADDCAPITAL)
-                LoadData(true);
+                LoadData();
 
 
 
@@ -164,11 +170,11 @@ namespace RollsMary.Poker.ViewModel {
 
 
 
-        private GetPokerTran_ByRowIDResult __PokerTranData_org = new GetPokerTran_ByRowIDResult();
-        public GetPokerTran_ByRowIDResult PokerTranData_org {
-            get { return __PokerTranData_org; }
+        private GetPokerTran_ByRowIDResult __orgPokerTranData = new GetPokerTran_ByRowIDResult();
+        public GetPokerTran_ByRowIDResult orgPokerTranData {
+            get { return __orgPokerTranData; }
             set {
-                Set(() => PokerTranData_org, ref __PokerTranData_org, value);
+                Set(() => orgPokerTranData, ref __orgPokerTranData, value);
 
             }
         }
@@ -382,8 +388,10 @@ namespace RollsMary.Poker.ViewModel {
                 bData = GetPokerTranAgentLstData,
                 bActionType = ActionType.EDIT,
                 bFunctionCd = ViewModelCode.POPUPPOKERPLAYEREND,
+                bFlowCd = ViewModelCode.POPUPPOKERPLAYEREND,
                 bAgentCodeIn = GetPokerTranAgentLstData.AgentCodeIn,
-                bRowID = pPokerTranRid
+                bRowID = pPokerTranRid,
+                bRowID2 = pPokerInsTranRid
             };
             CreatePopup(typeof(PopupPokerEndView), _param.bFunctionCd, _param, true);
 
@@ -430,7 +438,8 @@ namespace RollsMary.Poker.ViewModel {
 
             ModelBase _param = new ModelBase() {
                 bActionType = ActionType.EDIT,
-                bFunctionCd = "POPUPPOKERGAMEEND",
+                bFunctionCd = ViewModelCode.POPUPPOKERPLAYEREND,
+                bFlowCd = "POPUPPOKERGAMEEND",
                 bRowID = pPokerTranRid,
                 bRowID2 = pPokerInsTranRid
             };
@@ -517,8 +526,8 @@ namespace RollsMary.Poker.ViewModel {
 
 
             ModelBase _param = new ModelBase() {
-                bActionType = ActionType.EDIT,
-                bFunctionCd = ViewModelCode.POPUPPOKERINSURANCEBETTING, bRowID = pPokerTranRid
+                bActionType = ActionType.INSERT,
+                bFunctionCd = ViewModelCode.POPUPPOKERINSURANCEBETTING, bRowID = pPokerInsTranRid
             };
 
 
@@ -632,6 +641,10 @@ namespace RollsMary.Poker.ViewModel {
 
 
         public override bool Before_SaveCommand() {
+            if (PokerTranData.RecStage == "FINISHED" && orgPokerTranData.RecStage != "FINISHED") {
+
+                Call_PokerGameEnd();
+            }
 
             /*   if (EReturnAgentFollowSetData.GetChange().Count == 0) {
                    ShowMessage(DialogType.Caution, Lang.global_msgNoChange);
@@ -641,11 +654,7 @@ namespace RollsMary.Poker.ViewModel {
         }
 
         public override void Run_SaveCommand() {
-            if (PokerTranData.RecStage == "FINISHED") {
-                if (PokerTranData_org.RecStage != "Open") {
-                    Call_PokerGameEnd();
-                }
-            }
+
             Save_Data();
 
 
@@ -656,8 +665,6 @@ namespace RollsMary.Poker.ViewModel {
             PokerTranData.SmallBlind = PokerTranData.BigBlind / 2;
             PokerTranData.MinCapital = PokerTranData.BigBlind * 100;
 
-
-
         }
 
 
@@ -666,43 +673,47 @@ namespace RollsMary.Poker.ViewModel {
 
             try {
                 IsBusy = true;
+                if (PokerTranData.RecStage == "FINISHED" && orgPokerTranData.RecStage != "FINISHED") {
 
-                SetPokerTranRt pRt = new SetPokerTranRt();
+                    //} else {
+                    SetPokerTranRt pRt = new SetPokerTranRt();
 
-                List<setPokerTranItem> Item = new List<setPokerTranItem>();
-                Item.Add(new setPokerTranItem {
-                    RowID = PokerTranData.PokerTranRID,
-                    PokaiAppRID = PokerTranData.PokaiAppRID,
-                    RefNo = PokerTranData.RefNo,
-                    GameType = PokerTranData.GameType,
-                    CompetitionRID = PokerTranData.CompetitionRID,
-                    CageCodeIn = PokerTranData.CageCodeIn,
-                    TableRID = PokerTranData.TableRID,
-                    CurrCode = PokerTranData.CurrCode,
-                    PokerDate = PokerTranData.PokerDate,
-                    StartDT = PokerTranData.StartDT,
-                    EndDT = PokerTranData.EndDT,
-                    BigBlind = PokerTranData.BigBlind,
-                    SmallBlind = PokerTranData.SmallBlind,
-                    MinCapital = PokerTranData.MinCapital,
-                    CompNo = PokerTranData.CompNo,
-                    EntryFee = PokerTranData.EntryFee,
-                    RecStatus = 'A',
-                    RecStage = PokerTranData.RecStage,
-                    MinPlayer = PokerTranData.MinPlayer,
-                    MaxPlayer = PokerTranData.MaxPlayer,
-                    PrivacyJoin = PokerTranData.PrivacyJoin,
-                    PrivacyView = PokerTranData.PrivacyView,
-                    CrtTimestamp = PokerTranData.CrtTimestamp,
-                    UpdDT = PokerTranData.UpdDT,
-                    Remark = PokerTranData.Remark,
-                    RecordState = 'U'
-                });
+                    List<setPokerTranItem> Item = new List<setPokerTranItem>();
+                    Item.Add(new setPokerTranItem {
+                        RowID = PokerTranData.PokerTranRID,
+                        PokaiAppRID = PokerTranData.PokaiAppRID,
+                        RefNo = PokerTranData.RefNo,
+                        GameType = PokerTranData.GameType,
+                        CompetitionRID = PokerTranData.CompetitionRID,
+                        CageCodeIn = PokerTranData.CageCodeIn,
+                        TableRID = PokerTranData.TableRID,
+                        CurrCode = PokerTranData.CurrCode,
+                        PokerDate = PokerTranData.PokerDate,
+                        StartDT = PokerTranData.StartDT,
+                        EndDT = PokerTranData.EndDT,
+                        BigBlind = PokerTranData.BigBlind,
+                        SmallBlind = PokerTranData.SmallBlind,
+                        MinCapital = PokerTranData.MinCapital,
+                        CompNo = PokerTranData.CompNo,
+                        EntryFee = PokerTranData.EntryFee,
+                        RecStatus = 'A',
+                        RecStage = PokerTranData.RecStage,
+                        MinPlayer = PokerTranData.MinPlayer,
+                        MaxPlayer = PokerTranData.MaxPlayer,
+                        PrivacyJoin = PokerTranData.PrivacyJoin,
+                        PrivacyView = PokerTranData.PrivacyView,
+                        CrtTimestamp = PokerTranData.CrtTimestamp,
+                        UpdDT = PokerTranData.UpdDT,
+                        UpdBy = base.UpdateUserRid ?? 0,
+                        Remark = PokerTranData.Remark,
+                        RecordState = 'U'
+                    });
 
-                pRt.pCompNo = LoginInfo.wCompNo;
-                pRt.pLst = Item.ToArray();
+                    pRt.pCompNo = LoginInfo.wCompNo;
+                    pRt.pLst = Item.ToArray();
 
-                _repository.SetPokerTran(pRt);
+                    _repository.SetPokerTran(pRt);
+                }
 
                 Run_CloseCommand(PopupResultType.Success);
 
@@ -737,14 +748,14 @@ namespace RollsMary.Poker.ViewModel {
         }
 
         public override bool Before_SearchCommand() {
-            SearchStr = _spvm.GetSearchStr();
+            // SearchStr = _spvm.GetSearchStr();
 
 
             return base.Before_SearchCommand();
         }
 
         public override void Run_SearchCommand() {
-            SearchStr_Org = _spvm.GetSearchStr();
+            //  SearchStr_Org = _spvm.GetSearchStr();
             LoadData(true);
 
             //    _UcPagerVM.PageNum = 1;
@@ -758,16 +769,20 @@ namespace RollsMary.Poker.ViewModel {
                 var _Task_GetPokerInsuranceTran = Task.Run(() => _repository.GetPokerInsuranceTran(new GetPokerInsuranceTranRt { pPokerTranRID = pPokerTranRid }));
                 var _Task_GetPokerTranAgentLst = Task.Run(() => _repository.GetPokerTranAgentLst(new GetPokerTranAgentLstRt { pPokerTranRID = pPokerTranRid }));
                 var _Task_GetPokerTran_ByRowID = Task.Run(() => _repository.GetPokerTran_ByRowID(new GetPokerTran_ByRowIDRt { pPokerTranRID = pPokerTranRid }));
+                var _Task_GetPokerTranorg_ByRowID = Task.Run(() => _repository.GetPokerTran_ByRowID(new GetPokerTran_ByRowIDRt { pPokerTranRID = pPokerTranRid }));
                 var _Task_GetPokerSettlementTran = Task.Run(() => _repository.GetPokerSettlementTran(new GetPokerSettlementTranRt { pPokerTranRID = pPokerTranRid }));
 
                 var _Task_GetPokerInsuranceRatio = Task.Run(() => _repository.GetPokerInsuranceRatio(new GetPokerInsuranceRatioRt { pPokerTranRID = pPokerTranRid, pStatus = "" }));
-                await Task.WhenAll(_Task_GetPokerInsuranceTran, _Task_GetPokerTranAgentLst, _Task_GetPokerInsuranceRatio, _Task_GetPokerTran_ByRowID, _Task_GetPokerSettlementTran);
+                await Task.WhenAll(_Task_GetPokerInsuranceTran, _Task_GetPokerTranAgentLst, _Task_GetPokerInsuranceRatio, _Task_GetPokerTran_ByRowID, _Task_GetPokerSettlementTran, _Task_GetPokerTranorg_ByRowID);
 
 
+                if (search = true) {
 
-                PokerTranData_org = _Task_GetPokerTran_ByRowID.Result.wLst.FirstOrDefault();
+                    orgPokerTranData = _Task_GetPokerTranorg_ByRowID.Result.wLst.FirstOrDefault();
 
+                }
                 PokerTranData = _Task_GetPokerTran_ByRowID.Result.wLst.FirstOrDefault();
+
 
                 UcDateVM_In.wDate = PokerTranData.StartDT;
                 UcDateVM_In.wTime = PokerTranData.StartDT;

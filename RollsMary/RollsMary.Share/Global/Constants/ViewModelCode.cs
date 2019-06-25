@@ -35,7 +35,9 @@
         public const string AGENTSYSIDENTIFYLST = "AGENTSYSIDENTIFYLST";
         public const string AGENTSYSIDENTIFYDTL = "AGENTSYSIDENTIFYDTL";
         public const string AGENTPROFILE = "AGENTPROFILE";
-
+        public const string POPUPAGENTACCOUNTTYPEDTL = "POPUPAGENTACCOUNTTYPEDTL";
+        public const string AGENTSMSMESSAGE = "AGENTSMSMESSAGE";
+        public const string AGENTSMSMESSAGESET = "AGENTSMSMESSAGESET";
 
         public const string UCMDAGENTLIST = "UCMDAGENTLIST";
         public const string UCMDNEWASSIGNLIST = "UCMDNEWASSIGNLIST";
@@ -73,6 +75,7 @@
         public const string PLACEV2TRAVEL = "PLACEV2TRAVEL";
         public const string CEFSHARP = "CefSharpTest";
         public const string CEFPITREGISTER = "CefPitRegister";
+        public const string CEFPITSUPPORT = "CEFPITSUPPORT";
         public const string EDITROUTEMACHINEBETTING = "EDITROUTEMACHINEBETTING";
         public const string EDITROUTEMACHINEBETTINGDTL = "EDITROUTEMACHINEBETTINGDTL";
 
@@ -148,6 +151,7 @@
         public const string CUSTBLACKLISTDTL = "CUSTBLACKLISTDTL";
         public const string BOOKINGTRAVELPACKAGELST = "BOOKINGTRAVELPACKAGELST";
         public const string BOOKINGTRAVELPACKAGEDTL = "BOOKINGTRAVELPACKAGEDTL";
+        public const string REQBOOKINGMANAGEMENT = "REQBOOKINGMANAGEMENT";
 
         public const string AGENTJUNKETDTL = "AGENTJUNKETDTL";
         public const string AGENTJUNKETLST = "AGENTJUNKETLST";
@@ -272,6 +276,7 @@
         public const string COMPANY_PUBLIC_IP = "COMPANY_PUBLIC_IP";
         public const string COMPANYGPS = "COMPANYGPS";
         public const string ROLLINGCENTRESPECIALSETLST = "ROLLINGCENTRESPECIALSETLST";
+        public const string SYSSUPPORTTOOLS = "SYSSUPPORTTOOLS";
 
         //User Control
         public const string USRDTL = "USRDTL";
@@ -302,6 +307,7 @@
         public const string UCPHOTOENLARGE = "UCPHOTOENLARGE";
         public const string UCAGENTLIST = "UCAGENTLIST";
         public const string POPUPSMSPREVIEW = "POPUPSMSPREVIEW";
+        public const string POPUPEXPENSESMSPREVIEW = "POPUPEXPENSESMSPREVIEW";
         public const string POPUPCRMSMSPREVIEW = "POPUPCRMSMSPREVIEW";
         public const string UCCUSTOMERID = "UCCUSTOMERID";
         public const string UCTELINPUT = "UCTELINPUT";
@@ -359,6 +365,9 @@
 
         //2018-08-13好E投櫃數表
         public const string COUNTERBAL_EASYBET = "COUNTERBAL_EASYBET";
+
+        //Poker櫃數表
+        public const string COUNTERBAL_POKER = "COUNTERBAL_POKER";
 
         public const string BPLAY_LST = "BPLAY_LST";
         public const string BPLAY_DTL = "BPLAY_DTL";
@@ -1105,6 +1114,7 @@
         public const string RETURNMCOMMISSIONSETTING_USR = "RETURNMCOMMISSIONSETTING_USR";
         public const string KPIRETURNMCOMMISSIONSETTING = "KPIRETURNMCOMMISSIONSETTING";
         public const string MDPERIODFOLLOW = "MDPERIODFOLLOW";
+        public const string POPUPMDAGENTCOMPINFO = "POPUPMDAGENTCOMPINFO";
 
 
         //VIP
@@ -1226,6 +1236,10 @@
         public const string POPUPPOKERPLAYERDTL = "POPUPPOKERPLAYERDTL";
         public const string POKERCENTREDTL = "POKERCENTREDTL";
         public const string POKERCENTRCONFIRM = "POKERCENTRCONFIRM";
+        public const string POKERCOMMRATESET = "POKERCOMMRATESET";
+        public const string POKERRATIOVIEW = "POKERRATIOVIEW";
+
+
         // KPI
         public const string KPICOMMSETLST = "KPICOMMSETLST";
         public const string KPICOMMSETDTL = "KPICOMMSETDTL";

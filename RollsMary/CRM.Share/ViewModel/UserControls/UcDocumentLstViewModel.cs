@@ -197,9 +197,16 @@ namespace CRM.Share.ViewModel.UserControls {
 
         private void OnDownloadDocumentCmd(object pRecord) {
             ShareService.GetDocumentByRefTable_ShareResult _rec = pRecord as ShareService.GetDocumentByRefTable_ShareResult;
+            //var dialog = new SaveFileDialog {
+            //    DefaultExt = "." + _rec.wDocExt,
+            //    Filter = "JPG Images|*.jpg|Png Image (.png)|*.png|text file (.txt)|*.txt ",
+            //    FilterIndex = 1,
+            //    FileName = _rec.wDocName //默认文件名
+            //};
+            // 2019-04-16: OP#27288，docx的檔案下載後會變成.jpg
             var dialog = new SaveFileDialog {
                 DefaultExt = "." + _rec.wDocExt,
-                Filter = "JPG Images|*.jpg|Png Image (.png)|*.png|text file (.txt)|*.txt ",
+                Filter = string.IsNullOrWhiteSpace(_rec.wDocExt) ? string.Empty : $"*.{_rec.wDocExt}|*.{_rec.wDocExt}",
                 FilterIndex = 1,
                 FileName = _rec.wDocName //默认文件名
             };

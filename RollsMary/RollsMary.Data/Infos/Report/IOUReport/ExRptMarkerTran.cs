@@ -125,7 +125,7 @@ namespace RollsMary.Data.Infos.Report {
 
             string _prevAgentCode = "";
             string _prevAgentName = "";
-
+            string _curCode = "";
             foreach (GetRptMarkerTranResult _r in _markerDataLst) {
                 _r.wTranTypeDesc = (_r.wRptType == "B") ? langDict["txtBFAmount"] + ":" : (_r.wRptType == "D") ? "" : (_r.wRptType == "S") ? langDict["txtBalance"] + ":" : "";
 
@@ -143,11 +143,11 @@ namespace RollsMary.Data.Infos.Report {
                     _r.wTranDate = _r.wTranDate.AddHours(-8).AddHours(__timeZoneDiff);
                     _r.wTranDate.AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime(_r.wTranDate)) ? 1 : 0);
                 }
-
-                if (_dict.ContainsKey(_r.wCurrCode)) {
-                    _dict[_r.wCurrCode].Add(_r);
+                _curCode = string.IsNullOrWhiteSpace(_r.wCurrCode) ? "" : _r.wCurrCode;
+                if (_dict.ContainsKey(_curCode)) {
+                    _dict[_curCode].Add(_r);
                 } else {
-                    _dict.Add(_r.wCurrCode, new List<GetRptMarkerTranResult>() { _r });
+                    _dict.Add(_curCode, new List<GetRptMarkerTranResult>() { _r });
                 }
             }
 
@@ -242,7 +242,7 @@ namespace RollsMary.Data.Infos.Report {
 
 
                 foreach (KeyValuePair<string, List<GetRptMarkerTranResult>> _itemLst in _dict) {
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                     int _rowNum = _startRow;
 
                     _ws.Cells["E4"].Value = _itemLst.Key;

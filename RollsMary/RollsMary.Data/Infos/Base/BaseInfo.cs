@@ -1,5 +1,6 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
+using RollsMary.Data.Api.RequestModels;
 using RollsMary.Data.DataContext.BaseContext;
 using RollsMary.Data.RequestModels.Base;
 using RollsMary.Share;
@@ -32,6 +33,7 @@ namespace RollsMary.Data.Infos.Base {
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
         private string connectionString_sunerp = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+        private string connectionString_sunerpRpt = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
 
         public List<GetCheckActionAuthorityResult> GetCheckActionAuthority(GetCheckActionAuthorityRt pRt, ref string pMsg) {
             List<GetCheckActionAuthorityResult> _rtnList = null;
@@ -347,7 +349,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetTransferAllTranResult> GetTransferAllTran(GetByGUIDRt pRt, ref string pMsg) {
             List<GetTransferAllTranResult> _rtnList = new List<GetTransferAllTranResult>();
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _rtnList = _dc.GetTransferAllTran(pRt.pGuid).ToList();
                 }
                 pMsg = "OK";
@@ -1335,15 +1337,17 @@ namespace RollsMary.Data.Infos.Base {
             return _rtn;
         }
 
-        public List<GetFoodDrinkBalSummaryResult> GetFoodDrinkBalSummary(GetFoodDrinkBalSummaryRt pRt, ref int? ErrCode, ref string pMsg) {
+        public List<GetFoodDrinkBalSummaryResult> GetFoodDrinkBalSummary(GetFoodDrinkBalSummaryRt pRt, ref int? ErrCode, ref string pMsg, bool pIsUnitTestMode = false) {
             List<GetFoodDrinkBalSummaryResult> _rtn = new List<GetFoodDrinkBalSummaryResult>();
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
-                    //Call Month end sp to calculate
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _dc.SetMthEndInfo(pRt.pCompNo, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pTranType,
-                                        pRt.pIsSummary, pRt.pCreateRec, pRt.pTryRunMode, pRt.pLocationGrp, pRt.pGlobalPointFxRate,
-                                        pRt.pFxRate_ForeignToHKD, null, pRt.pUpdBy, ref ErrCode, ref pMsg);
+                    if (pIsUnitTestMode == false) {
+                        //Call Month end sp to calculate
+                        _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                        _dc.SetMthEndInfo(pRt.pCompNo, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pTranType,
+                                            pRt.pIsSummary, pRt.pCreateRec, pRt.pTryRunMode, pRt.pLocationGrp, pRt.pGlobalPointFxRate,
+                                            pRt.pFxRate_ForeignToHKD, null, pRt.pUpdBy, ref ErrCode, ref pMsg);
+                    }
 
                     using (BaseDataContext _dc_rpt = new BaseDataContext(connectionString_rpt)) {
                         //Get Data from eSettleTran_TryRun
@@ -1360,18 +1364,21 @@ namespace RollsMary.Data.Infos.Base {
             return _rtn;
         }
 
-        public List<GetFoodDrinkBalSummary_V2Result> GetFoodDrinkBalSummary_V2(GetFoodDrinkBalSummary_V2Rt pRt, ref int? ErrCode, ref string pMsg) {
+        public List<GetFoodDrinkBalSummary_V2Result> GetFoodDrinkBalSummary_V2(GetFoodDrinkBalSummary_V2Rt pRt, ref int? ErrCode, ref string pMsg, bool pIsUnitTestMode = false) {
             List<GetFoodDrinkBalSummary_V2Result> _rtn = new List<GetFoodDrinkBalSummary_V2Result>();
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     int _timeout = _dc.CommandTimeout;
-                    //Call Month end sp to calculate
-                    _dc.CommandTimeout = 600;
-                    _dc.SetMthEndInfo(pRt.pCompNo, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pTranType,
-                                        pRt.pIsSummary, pRt.pCreateRec, pRt.pTryRunMode, pRt.pLocationGrp, pRt.pGlobalPointFxRate,
-                                        pRt.pFxRate_ForeignToHKD, null, pRt.pUpdBy, ref ErrCode, ref pMsg);
 
-                    _dc.CommandTimeout = _timeout;
+                    if (pIsUnitTestMode == false) {
+                        //Call Month end sp to calculate
+                        _dc.CommandTimeout = 600;
+                        _dc.SetMthEndInfo(pRt.pCompNo, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pTranType,
+                                            pRt.pIsSummary, pRt.pCreateRec, pRt.pTryRunMode, pRt.pLocationGrp, pRt.pGlobalPointFxRate,
+                                            pRt.pFxRate_ForeignToHKD, null, pRt.pUpdBy, ref ErrCode, ref pMsg);
+
+                        _dc.CommandTimeout = _timeout;
+                    }
 
                     //Get Data from eSettleTran_TryRun
                     _rtn = _dc.GetFoodDrinkBalSummary_V2(pRt.pYearMth, pRt.pAgentCodeIn).ToList();
@@ -1898,6 +1905,25 @@ namespace RollsMary.Data.Infos.Base {
 
             return _data;
         }
+
+        public GetExpTranCard_ByRowIDResult GetExpTranCard_ByRowId(GetByRowIdRt_Base pRt, ref string pMsg) {
+            GetExpTranCard_ByRowIDResult _rtn = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    var _lineGrp = "";
+                    _dc.GetLineGrp(String.IsNullOrWhiteSpace(pRt.bUsrId) ? pRt.bFromIPadUserId : pRt.bUsrId, ref _lineGrp);
+                    _rtn = _dc.GetExpTranCard_ByRowID(pRt.RowID, _lineGrp).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
         public List<GetAgentSummaryCredit_IOUPenalty_V2Result> GetAgentSummaryCredit_IOUPenalty_V2(GetAgentSummaryCredit_IOUPenalty_V2Rt pRt, ref string pMsg) {
             List<GetAgentSummaryCredit_IOUPenalty_V2Result> _rtnList = new List<GetAgentSummaryCredit_IOUPenalty_V2Result>();
@@ -2768,6 +2794,8 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+
+
         public SCMv2APIRespModel CallPreFundInComplete_EasyBet(long pTelebetTranDtlRowID, GetTelebetTranLstResult pTelebetTran) {
             SCMv2APIRespModel _rtn = new SCMv2APIRespModel();
             Dictionary<string, string> _dict = new Dictionary<string, string>();
@@ -2837,6 +2865,11 @@ namespace RollsMary.Data.Infos.Base {
                 return _rtn;
             }
         }
+
+
+
+
+
 
         public void SetTelebetTranAndDtl(long pTelebetTranDtlRowID, long pTelebetTranRowID, SCMv2APIRespModel pV2RespModel, GetTelebetTranLstResult pTelebetTranLst, ref int? pErrCode, ref string pMsg) {
             List<GetTelebetTranDtlResult> _telebetDtlLst = new List<GetTelebetTranDtlResult>();
@@ -2919,6 +2952,99 @@ namespace RollsMary.Data.Infos.Base {
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("SetTelebetTran_Base", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetSMSTemplateByTemplatePrefixResult> GetSMSTemplateByTemplatePrefix(GetSMSTemplateByTemplatePrefixRt pRt, ref string pMsg) {
+            List<GetSMSTemplateByTemplatePrefixResult> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSMSTemplateByTemplatePrefix(pRt.pTemplateTypePrefix).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSMSTemplateByTemplatePrefix", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+
+
+        public List<GetAgentCardResult> GetAgentCard(GetAgentCardRt pRt, ref string pMsg) {
+            List<GetAgentCardResult> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentCard(pRt.pAgentCodeIn, pRt.pHolderName, pRt.pStatus, pRt.pCardGroup, pRt.bUserLineGrp, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+
+
+
+        public List<GetAgentAuthTelByAgentCodeInResult> GetAgentAuthTelByAgentCodeIn(GetAgentAuthTelByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetAgentAuthTelByAgentCodeInResult> list = null;
+
+            try {
+                using (var dc = new BaseDataContext(connectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    list = dc.GetAgentAuthTelByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetAgentAuthTelByAgentCodeIn", e);
+            }
+
+            return list;
+        }
+
+        public List<GetSMSLang_ByAgentCodeInResult> GetSMSLang_ByAgentCodeIn(GetSMSLang_ByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetSMSLang_ByAgentCodeInResult> list = null;
+
+            try {
+                using (var dc = new BaseDataContext(connectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    list = dc.GetSMSLang_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetSMSLang_ByAgentCodeIn", e);
+            }
+
+            return list;
+        }
+
+
+        public List<GetSMSHistoryBySMSTypeResult> GetSMSHistoryBySMSType(GetSMSHistoryBySMSTypeRt pRt, ref string pMsg) {
+
+            List<GetSMSHistoryBySMSTypeResult> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSMSHistoryBySMSType(pRt.pReferRowID, pRt.pSMSType).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSMSHistoryBySMSType", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -3063,6 +3189,132 @@ namespace RollsMary.Data.Infos.Base {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetProcessTelebetWalletTranComplete(SetProcessTelebetWalletTranCompleteRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.SetProcessTelebetWalletTranComplete(pRt.pTelebetWalletTranRID, pRt.pUUIDChipB, pRt.pUUIDMarker, pRt.pUpdBy, pRt.bMainCompNo, 0, "", ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetProcessTelebetWalletTranComplete", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SCMv3TeleBetApprovalFundInComplete(SCMv3TeleBetApprovalFundInCompleteRt pRt, ref int? pErrCode, ref string pMsg) {
+            bool _apiSuccess = false;
+            string _SCMEndPoint = string.Empty;
+            DataContext.SUNERP.BaseContext.GetTelebetApprovalFundInCompleteByRowIDResult _teleBetApprovalFundInCompleteResult;
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dcSUNERP = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _dcSUNERP.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pXMLTelebetTranDtlFundInRef = null;
+                    string _pXMLTelebetTranDtlFundInRefStr = Transform.ToXML<TelebetTranDtlFundInRefModel>(pRt.pTelebetTranDtlFundInRefLst).InnerXml;
+                    pXMLTelebetTranDtlFundInRef = XElement.Parse(_pXMLTelebetTranDtlFundInRefStr);
+
+                    XElement pXMLChipTranMapping = null;
+                    string _pXMLChipTranMappingStr = Transform.ToXML<ChipTranMappingModel>(pRt.pChipTranMapping).InnerXml;
+                    pXMLChipTranMapping = XElement.Parse(_pXMLChipTranMappingStr);
+
+                    _dcSUNERP.SetProcessTeleBetApprovalFundInComplete_Begin(pRt.pTelebetTranDtlRID, pXMLTelebetTranDtlFundInRef, pXMLChipTranMapping, pRt.pIsFundInComplete, pRt.pUpdBy, pRt.bMainCompNo, 0, "", ref pErrCode, ref pMsg);
+                    if (pRt.pIsFundInComplete == "Y" && AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        _teleBetApprovalFundInCompleteResult = _dcSUNERP.GetTelebetApprovalFundInCompleteByRowID(pRt.pTelebetTranDtlRID).FirstOrDefault();
+
+                        if (_teleBetApprovalFundInCompleteResult != null) {
+                            using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                                _SCMEndPoint = _dc.GetSysTable_ByItemCode_Base("SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
+                            }
+
+                            try {
+                                FundInCompleteRt _rt = new FundInCompleteRt();
+                                _rt.admissionId = _teleBetApprovalFundInCompleteResult.AdmissionID;
+                                _rt.memberLogin = _teleBetApprovalFundInCompleteResult.TelbCustomerID;
+                                _rt.fundInOutId = _teleBetApprovalFundInCompleteResult.RefRID;
+                                _rt.externalFundInOutId = _teleBetApprovalFundInCompleteResult.RowID;
+                                _rt.isApproved = true;
+                                _rt.availableFundInLimit = (_teleBetApprovalFundInCompleteResult.AvailCredit ?? 0);//這個時候SysStatus 已經為C了
+
+                                CallApiRpMsg _apiRtn = Utils.CallApi<CallApiRpMsg>(_SCMEndPoint, "/api/v3/common/fundInComplete", _rt);
+                                if (_apiRtn != null && !AcsUtils.IsOutputMessageOK(_apiRtn.message, _apiRtn.code) && _apiRtn.code != 7013) {//這個api比較特別,7013：This transaction has been done already;我們就當成功了
+                                    _apiSuccess = false;
+                                } else {
+                                    _apiSuccess = true;
+                                }
+                            } catch (Exception _apiEx) {
+                                //call api error暫時不提醒，並且不要影響現有操作
+                            }
+
+                            _dcSUNERP.SetProcessTeleBetApprovalFundInComplete_End(pRt.pTelebetTranDtlRID, _apiSuccess ? 'S' : 'F', pRt.pUpdBy, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+
+                        }
+                    }
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SCMv3TeleBetApprovalFundInComplete", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SCMv3EasyBetApprovalFundInComplete(SCMv3EasyBetApprovalFundInCompleteRt pRt, ref int? pErrCode, ref string pMsg) {
+            bool _apiSuccess = false;
+            string _SCMEndPoint = string.Empty;
+            DataContext.SUNERP.BaseContext.GetTelebetApprovalFundInCompleteByRowIDResult _easyBetApprovalFundInCompleteResult;
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dcSUNERP = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _dcSUNERP.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dcSUNERP.SetProcessEasyBetApprovalFundInComplete_Begin(pRt.pTelebetTranDtlRID, pRt.pUUIDChipB, pRt.pUUIDMarker, pRt.pTelebetWalletTranRID, pRt.pIsFundInComplete, pRt.pUpdBy, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                    if (pRt.pIsFundInComplete == "Y" && AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        _easyBetApprovalFundInCompleteResult = _dcSUNERP.GetTelebetApprovalFundInCompleteByRowID(pRt.pTelebetTranDtlRID).FirstOrDefault();
+
+                        if (_easyBetApprovalFundInCompleteResult != null) {
+                            using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                                _SCMEndPoint = _dc.GetSysTable_ByItemCode_Base("SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
+                            }
+
+                            try {
+                                FundInCompleteRt _rt = new FundInCompleteRt();
+                                _rt.admissionId = _easyBetApprovalFundInCompleteResult.AdmissionID;
+                                _rt.memberLogin = _easyBetApprovalFundInCompleteResult.TelbCustomerID;
+                                _rt.fundInOutId = _easyBetApprovalFundInCompleteResult.RefRID;
+                                _rt.externalFundInOutId = _easyBetApprovalFundInCompleteResult.RowID;
+                                _rt.isApproved = true;
+                                _rt.availableFundInLimit = (_easyBetApprovalFundInCompleteResult.AvailCredit ?? 0);//這個時候SysStatus 已經為C了
+
+                                CallApiRpMsg _apiRtn = Utils.CallApi<CallApiRpMsg>(_SCMEndPoint, "/api/v3/common/fundInComplete", _rt);
+                                if (_apiRtn != null && !AcsUtils.IsOutputMessageOK(_apiRtn.message, _apiRtn.code) && _apiRtn.code != 7013) {//這個api比較特別,7013：This transaction has been done already;我們就當成功了
+                                    _apiSuccess = false;
+                                } else {
+                                    _apiSuccess = true;
+                                }
+                            } catch (Exception _apiEx) {
+                                //call api error暫時不提醒，並且不要影響現有操作
+                            }
+
+                            _dcSUNERP.SetProcessEasyBetApprovalFundInComplete_End(pRt.pTelebetTranDtlRID, _apiSuccess ? 'S' : 'F', pRt.pUpdBy, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                        }
+
+                    }
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SCMv3EasyBetApprovalFundInComplete", _ex);
                 throw new Exception(_ex.Message);
             }
         }

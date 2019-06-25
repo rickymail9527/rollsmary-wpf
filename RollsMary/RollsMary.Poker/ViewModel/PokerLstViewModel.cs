@@ -54,7 +54,7 @@ namespace RollsMary.Poker.ViewModel {
         }
         public override void Preload() {
 
-
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -70,6 +70,16 @@ namespace RollsMary.Poker.ViewModel {
 
 
 
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            /*  if (pFunctionCd == ViewModelCode.POKERDTL) {
+                  SearchStr_Org = _spvm.GetSearchStr();
+                  Run_SearchCommand();
+              }
+              */
+
+
+            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
+        }
 
 
         private DataList<GetPokerTranLstResult> _PokerTranLst_Org = new DataList<GetPokerTranLstResult>();
@@ -344,7 +354,6 @@ namespace RollsMary.Poker.ViewModel {
 
 
 
-
                 if (SearchPanelVM != null)
                     SearchPanelVM.ShowShortSearchPanel();
 
@@ -372,7 +381,7 @@ namespace RollsMary.Poker.ViewModel {
                     PokerPlayerList = new DataList<GetPokerTranAgentLstbyFilterResult>();
                     _UcPagerVM.RecordCount = 0;
                 }
-
+               
 
                 if (_Task_GetPokerTranAgentLst.Result.wRecordCount > 0) {
                     allPokerTranPlayerList = new DataList<GetPokerTranAgentLstbyFilterResult>(_Task_GetPokerTranAgentLst.Result.wLst);
@@ -382,6 +391,7 @@ namespace RollsMary.Poker.ViewModel {
                 }
 
 
+                UcPagerVM.PageNum = 1;
                 Set_CommandEnable(CommandLst.SaveCommand, true, false);
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + ex.Message);

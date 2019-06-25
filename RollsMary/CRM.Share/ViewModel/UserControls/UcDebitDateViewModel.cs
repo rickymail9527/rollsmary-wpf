@@ -191,11 +191,11 @@ namespace CRM.Share.ViewModel.UserControls {
         #endregion private methods
 
         public bool ValidateCancelStatus(string pStatus, string pBookingType) {
-            if (!string.IsNullOrEmpty(pStatus) && ((pStatus.ToLower().Equals("cl")) || (pStatus.ToLower().Equals("rf")) || (pStatus.ToLower().Equals("r")))) {
-                if (wCancelDate == null || wCancelDate == DateTime.MinValue) {
+            if (new[] { "CL", "RF", "R" }.Contains((pStatus ?? "").ToUpper())) {
+                if (wCancelDate.GetValueOrDefault() == DateTime.MinValue) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(pBookingType, " " + Lang.CancelDate)));
                     return false;
-                } else if (((pStatus.ToLower().Equals("rf")) || (pStatus.ToLower().Equals("r"))) && (wCancelDebitDate == null || wCancelDebitDate == DateTime.MinValue)) {
+                } else if (new[] { "RF", "R" }.Contains(pStatus.ToUpper()) && (wCancelDebitDate.GetValueOrDefault() == DateTime.MinValue)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(pBookingType, " " + Lang.CancelDebitDate)));
                     return false;
                 } else if (string.IsNullOrWhiteSpace(wCancelReason)) {
@@ -206,6 +206,7 @@ namespace CRM.Share.ViewModel.UserControls {
                     return false;
                 }
             }
+
             return true;
         }
 

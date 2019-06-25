@@ -65,6 +65,8 @@ namespace RollsMary.Rolling.Service {
 
         Task<GetRollingTranDtlByTranNoRp> GetRollingTranDtlByTranNo(GetRollingTranDtlByTranNoRt pRt);
 
+        Task<GetRollTranDtlByTranNo_CheckOutRp> GetRollTranDtlByTranNo_CheckOut(GetRollingTranDtlByTranNoRt pRt);
+
         Task<GetCounterRollingPrincipalDtlRp> GetCounterRollingPrincipalDtl(GetCounterRollingPrincipalDtlRt pRt);
 
         Task<String> UpdateRollTranDtlOperate(UpdateRollTranDtlOperateRt pRt);

@@ -106,6 +106,8 @@ namespace RollsMary.Core.Service {
 
         GetServiceCounterRp GetServiceCounter();
 
+        GetCRMReqBookingQtyRp GetCRMReqBookingQty(GetCRMReqBookingQtyRt pRt);
+
         Task<GetCustExternalRollDtlRp> GetCustExternalRollDtl(GetCustExternalRollDtlRt pRt);
 
         Task<GetCreditDaySetRp> GetCreditDaySetAsync();
@@ -135,6 +137,7 @@ namespace RollsMary.Core.Service {
         Task<GetTelebetTranListCountRp> GetTelebetTranListCountAsync(GetTelebetTranListCountRt pRt);
 
         Task<GetALLRollComboRp> GetALLRollCombo();
+        GetPokerCompanyLstRp GetPokerCompanyLst();
 
         Task<GetPokerTranCentreCountRp> GetPokerTranCentreCountAsync(GetPokerTranCentreCountRt pRt);
     }

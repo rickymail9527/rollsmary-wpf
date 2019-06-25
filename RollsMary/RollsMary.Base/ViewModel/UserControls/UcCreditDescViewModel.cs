@@ -826,11 +826,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public RelayCommand<object> PopPageCommand { get; set; }
 
+        public RelayCommand<string[]> SearchLabelCommand { get; set; }
         #endregion ICommand
 
         #region functions
         public async void OnSearchData() {
             IsBusy = true;
+
+            //2019-05-29 OP#28413,月結按XXX，轉移到積分概況顯示
+            SearchLabelCommand.Execute(new string[] { AgentCodeIn, UcDateVM.wYearMth });
+
             VisFoodDrinkV2 = VisFoodDrinkV2Dtl = VisFoodDrinkV1 = Visibility.Collapsed;
             int _newFormatPeriod = 201512;
             //int _newFormatPeriod = 201510;
