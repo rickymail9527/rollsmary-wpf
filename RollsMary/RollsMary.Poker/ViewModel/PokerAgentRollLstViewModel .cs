@@ -331,6 +331,20 @@ namespace RollsMary.Poker.ViewModel {
                     __UcAgentVM.IsShowAgentRemark = false;
                     __UcAgentVM.PropertyChanged += UcAgentVM_PropertyChanged;
                 }
+                if (IsPreLoad) {
+                    if (!ShowPokerTranCentre) {
+                        __UcAgentVM.OnGetAgentCommand("");
+                        __UcAgentVM.isUseCardCode = false;
+                        ShowMessage(DialogType.Warning, Lang.txtNoPokerTableExists);
+
+                    } else {
+                        if ((PokerTranAgentLst.Where(q => q.AgentCodeIn == UcAgentVM.wAgentCodeIn && q.CompNo != LoginInfo.wCompNo && q.RecStage == "ACTIVE").Any())) {
+                            __UcAgentVM.OnGetAgentCommand("");
+                            __UcAgentVM.isUseCardCode = false;
+                            ShowMessage(DialogType.Warning, Lang.txtPokerPlayerExists);
+                        }
+                    }
+                }
                 return __UcAgentVM;
             }
         }
@@ -366,6 +380,7 @@ namespace RollsMary.Poker.ViewModel {
                     selectedAgentRollTran = PokerAgentRollLstPResult.Where(m => m.AgentCodeIn == avm.wAgentCodeIn).FirstOrDefault();
                     __IsSelectFromUC = false;
                 }
+
             }
 
             if (e.PropertyName == "wAgentCName") {
@@ -404,6 +419,14 @@ namespace RollsMary.Poker.ViewModel {
             get { return _PokerTranAgentLst; }
             set {
                 Set(() => PokerTranAgentLst, ref _PokerTranAgentLst, value);
+            }
+        }
+
+        private bool __IsPreLoad = false;
+        public bool IsPreLoad {
+            get { return __IsPreLoad; }
+            set {
+                Set(() => IsPreLoad, ref __IsPreLoad, value);
             }
         }
 
@@ -504,18 +527,6 @@ namespace RollsMary.Poker.ViewModel {
                 }
             }
 
-            if (!ShowPokerTranCentre) {
-                UcAgentVM.wAgentCodeIn = "";
-                ShowMessage(DialogType.Warning, Lang.txtNoPokerTableExists);
-                return false;
-            }
-
-            if (PokerTranAgentLst.Where(q => q.AgentCodeIn == UcAgentVM.wAgentCodeIn && q.CompNo != LoginInfo.wCompNo && q.RecStage == "ACTIVE").Any()) {
-                UcAgentVM.wAgentCodeIn = "";
-                ShowMessage(DialogType.Warning, Lang.txtPokerPlayerExists);
-                return false;
-            }
-
 
             //decimal? checkAmt = 0;
             //if (IsFoundIn) {
@@ -572,6 +583,7 @@ namespace RollsMary.Poker.ViewModel {
             ShowPokerTranCentre = IsPokerComp();
             HideColumns = "5";
             LoadPokerAllAgentLst();
+            IsPreLoad = true;
             //LoadData();
             base.Preload();
         }
