@@ -425,6 +425,7 @@ namespace RollsMary.UnitTest {
 
                 SqlConnection _sqlConn = new SqlConnection(sConnectionString);
                 SqlCommand _sqlCmd = new SqlCommand("qaSpa.FlowTest_SetKeyCompare", _sqlConn);
+                _sqlCmd.CommandTimeout = _sqlCmd.CommandTimeout + pDelayTime;
                 _sqlCmd.CommandType = CommandType.StoredProcedure;
                 _sqlCmd.Parameters.Clear();
                 _sqlCmd.Parameters.Add("@pBatchID", SqlDbType.VarChar).Value = pBatchID;
