@@ -2,7 +2,6 @@
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
-using RollsMary.Rolling.View;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -362,7 +361,7 @@ namespace RollsMary.Store.ViewModel {
             if (pRecord == null || !(pRecord is GetChipTranResult)) {
                 return;
             }
-            
+
             if (String.IsNullOrEmpty((pRecord as GetChipTranResult).wRelatedRefNo)) {
                 return;
             } else if ((pRecord as GetChipTranResult).wPlayType.ToUpper() == "A") {
@@ -372,29 +371,25 @@ namespace RollsMary.Store.ViewModel {
                 }
 
                 //-------------For edit unit "A' Record---
-                CreatePage(typeof(RollingCenterDtlView).Module.Name
-                    , typeof(RollingCenterDtlView).FullName
-                    , ViewModelCode.ROLLCENTERDTL
-                    , new ModelBase() {
-                        bActionType = ActionType.EDIT
+                CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL, new ModelBase() {
+                    bActionType = ActionType.EDIT
                                         , bAgentCodeIn = (pRecord as GetChipTranResult).wAgentCodeIn
                                         , bGuid = (pRecord as GetChipTranResult).wBatchGuid
                                         , bRefNo = (pRecord as GetChipTranResult).wRelatedRefNo
-                    }
-                    , ActionType.EDIT);
+                }, ActionType.EDIT);
             } else if ((pRecord as GetChipTranResult).wPlayType.ToUpper() == "B") {
                 //---------------For edit unit "B" Record---
-                call_B_unit_popup(pRecord);
+                CallBPlayPopup(pRecord);
             }
         }
 
-        private async void call_B_unit_popup(Object pRecord) {
+        private async void CallBPlayPopup(Object pRecord) {
             try {
                 IsBusy = true;
                 GetChipTranResult objResult = (GetChipTranResult)pRecord;
 
                 if (!string.IsNullOrEmpty(objResult.wRelatedRefNo)) {
-                    Rolling.RollingService.GetBPlayTranDtlRp _u = await new Rolling.Service.RollingRepository().GetBPlayTranDtlAsync(new Rolling.RollingService.GetBPlayTranDtlRt() {
+                    GetBPlayTranDtl_StoreRp _u = await _repository.GetBPlayTranDtl_StoreAsync(new GetBPlayTranDtl_StoreRt() {
                         pAgentCodeIn = objResult.wAgentCodeIn, //"1000049270"
                         pStartDate = null,
                         pEndDate = null,
@@ -408,8 +403,9 @@ namespace RollsMary.Store.ViewModel {
                         bPageNum = 1,
                         bPageSize = 20
                     });
+
                     if (_u.wRecordCount > 0) {
-                        Rolling.RollingService.GetBPlayTranDtlResult _bRst = new Rolling.RollingService.GetBPlayTranDtlResult();
+                        GetBPlayTranDtl_StoreResult _bRst = new GetBPlayTranDtl_StoreResult();
                         _bRst = _u.wLst.FirstOrDefault();
                         CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL,
                             new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = _bRst.wRefNo, pCapitalType = _bRst.wCapitalType, pCapLimit = _bRst.wCapLimit ?? 'N', pBPlayRollSource = _bRst.wRollSource, bActionType = ActionType.EDIT, pRateType = _bRst.wRateType },
