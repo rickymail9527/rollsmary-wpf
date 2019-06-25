@@ -10727,7 +10727,13 @@ namespace RollsMary.Poker.PokerService {
         private string AgentCode_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ChipCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CurrCodeField;
@@ -10794,6 +10800,19 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CageCodeIn {
+            get {
+                return this.CageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CageCodeInField, value) != true)) {
+                    this.CageCodeInField = value;
+                    this.RaisePropertyChanged("CageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string ChipCode {
             get {
                 return this.ChipCodeField;
@@ -10802,6 +10821,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((object.ReferenceEquals(this.ChipCodeField, value) != true)) {
                     this.ChipCodeField = value;
                     this.RaisePropertyChanged("ChipCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CompNo {
+            get {
+                return this.CompNoField;
+            }
+            set {
+                if ((this.CompNoField.Equals(value) != true)) {
+                    this.CompNoField = value;
+                    this.RaisePropertyChanged("CompNo");
                 }
             }
         }

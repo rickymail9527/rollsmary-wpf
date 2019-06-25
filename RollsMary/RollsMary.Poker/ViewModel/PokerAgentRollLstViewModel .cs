@@ -13,7 +13,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -331,20 +330,7 @@ namespace RollsMary.Poker.ViewModel {
                     __UcAgentVM.IsShowAgentRemark = false;
                     __UcAgentVM.PropertyChanged += UcAgentVM_PropertyChanged;
                 }
-                if (IsPreLoad) {
-                    if (!ShowPokerTranCentre) {
-                        __UcAgentVM.OnGetAgentCommand("");
-                        __UcAgentVM.isUseCardCode = false;
-                        ShowMessage(DialogType.Warning, Lang.txtNoPokerTableExists);
 
-                    } else {
-                        if ((PokerTranAgentLst.Where(q => q.AgentCodeIn == UcAgentVM.wAgentCodeIn && q.CompNo != LoginInfo.wCompNo && q.RecStage == "ACTIVE").Any())) {
-                            __UcAgentVM.OnGetAgentCommand("");
-                            __UcAgentVM.isUseCardCode = false;
-                            ShowMessage(DialogType.Warning, Lang.txtPokerPlayerExists);
-                        }
-                    }
-                }
                 return __UcAgentVM;
             }
         }
@@ -352,6 +338,26 @@ namespace RollsMary.Poker.ViewModel {
             if (e.PropertyName == "wAgentCodeIn") {
                 UcAgentViewModel avm = sender as UcAgentViewModel;
                 wAgentCodeIn = avm.wAgentCodeIn;
+
+                if (!string.IsNullOrEmpty(wAgentCodeIn)) {
+                    ShowPokerTranCentre = IsPokerComp();
+                    if (!ShowPokerTranCentre) {
+                        __UcAgentVM.OnGetAgentCommand("");
+                        ShowMessage(DialogType.Warning, Lang.txtNoPokerTableExists);
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(wAgentCodeIn) && ShowPokerTranCentre) {
+                    LoadAllPokerAgentRollLst();
+                    if (AllPokerAgentRollLstPResult != null) {
+                        if (AllPokerAgentRollLstPResult.Count() > 0) {
+                            if ((AllPokerAgentRollLstPResult.Where(q => q.AgentCodeIn == UcAgentVM.wAgentCodeIn && q.CageCodeIn != LoginInfo.wCageCodeIn).Any())) {
+                                __UcAgentVM.OnGetAgentCommand("");
+                                ShowMessage(DialogType.Warning, Lang.txtPokerPlayerExists);
+                            }
+                        }
+                    }
+                }
 
 
                 var hasFundOut = PokerAgentRollLstPResult.Where(w => w.AgentCodeIn.Equals(avm.wAgentCodeIn)).Select(s => s.HasFundOut).FirstOrDefault();
@@ -380,6 +386,7 @@ namespace RollsMary.Poker.ViewModel {
                     selectedAgentRollTran = PokerAgentRollLstPResult.Where(m => m.AgentCodeIn == avm.wAgentCodeIn).FirstOrDefault();
                     __IsSelectFromUC = false;
                 }
+
 
             }
 
@@ -414,20 +421,10 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
-        private DataList<GetPokerTranAgentLstResult> _PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>();
-        public DataList<GetPokerTranAgentLstResult> PokerTranAgentLst {
-            get { return _PokerTranAgentLst; }
-            set {
-                Set(() => PokerTranAgentLst, ref _PokerTranAgentLst, value);
-            }
-        }
-
-        private bool __IsPreLoad = false;
-        public bool IsPreLoad {
-            get { return __IsPreLoad; }
-            set {
-                Set(() => IsPreLoad, ref __IsPreLoad, value);
-            }
+        private ObservableCollection<GetPokerAgentRollLstResult> _AllPokerAgentRollLstPResult;
+        public ObservableCollection<GetPokerAgentRollLstResult> AllPokerAgentRollLstPResult {
+            get { return _AllPokerAgentRollLstPResult; }
+            set { Set(() => AllPokerAgentRollLstPResult, ref _AllPokerAgentRollLstPResult, value); }
         }
 
         #endregion
@@ -580,10 +577,7 @@ namespace RollsMary.Poker.ViewModel {
             //2019-04-24 確認出碼頁不需要返回按鈕
             SetCloseCommandEnable(false);
             IsShowReturnBtn = false;
-            ShowPokerTranCentre = IsPokerComp();
             HideColumns = "5";
-            LoadPokerAllAgentLst();
-            IsPreLoad = true;
             //LoadData();
             base.Preload();
         }
@@ -986,9 +980,11 @@ namespace RollsMary.Poker.ViewModel {
             return false;
         }
 
-        private void LoadPokerAllAgentLst() {
-            var _Task_GetPokerTranAgentLst = Task.Run(() => _repository.GetPokerTranAgentLst(new GetPokerTranAgentLstRt { }));
-            PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>(_Task_GetPokerTranAgentLst.Result.wLst);
+        private async void LoadAllPokerAgentRollLst() {
+            GetPokerAgentRollLstRp _rp = await _repository.GetGetPokerAgentRollLst(new GetPokerAgentRollLstRt { });
+            if (_rp.msg == "OK") {
+                AllPokerAgentRollLstPResult = new ObservableCollection<GetPokerAgentRollLstResult>(_rp.wResult);
+            }
         }
 
         private async void SaveData() {
