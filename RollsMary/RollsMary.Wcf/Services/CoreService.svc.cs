@@ -1280,6 +1280,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetCRMReqBookingQtyRp GetCRMReqBookingQty(GetCRMReqBookingQtyRt pRt) {
+            var _rp = new GetCRMReqBookingQtyRp();
+            string _msg = string.Empty;
+            string _pType = string.Empty;
+
+            try {
+                var _info = new CoreInfo();
+                _rp.wLst = _info.GetCRMReqBookingQty(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         public GetCustExternalRollDtlRp GetCustExternalRollDtl(GetCustExternalRollDtlRt pRt) {
             GetCustExternalRollDtlRp _rp = new GetCustExternalRollDtlRp();
 

@@ -940,6 +940,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetBPlayTranDtl_StoreRp GetBPlayTranDtl_Store(GetBPlayTranDtl_StoreRt pRt) {
+            GetBPlayTranDtl_StoreRp _rp = new GetBPlayTranDtl_StoreRp();
+            string _msg = String.Empty;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetBPlayTranDtl_Store(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         #region "SUNERP"
         public GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt) {
             GetAgentProfileOthers_ByAgentCodeInRp _rp = new GetAgentProfileOthers_ByAgentCodeInRp();

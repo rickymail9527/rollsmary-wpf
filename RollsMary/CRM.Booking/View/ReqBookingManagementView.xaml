@@ -1,8 +1,15 @@
 ﻿<local:BaseCore x:Class="CRM.Booking.View.ReqBookingManagementView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Unloaded">
+            <ei:CallMethodAction MethodName="Unloaded" TargetObject="{Binding}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
     <DockPanel x:Name="Container" LastChildFill="True">
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
