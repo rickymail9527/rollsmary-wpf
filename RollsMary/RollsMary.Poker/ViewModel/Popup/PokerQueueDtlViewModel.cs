@@ -157,10 +157,12 @@ namespace RollsMary.Poker.ViewModel {
                 Set(() => wPokerGameType, ref __wPokerGameType, value);
                 if (wPokerGameType == "open_area") {
                     LoadPokerTranLst("open_area");
+                    PokerReserveData.PokerTranRID = 0;
                 } else {
                     LoadPokerTranLst("public");
+                    PokerReserveData.PokerTranRID = 0;
                 }
-                //RaisePropertyChanged("GameLst");
+                RaisePropertyChanged("IsSetToActive");
             }
         }
 

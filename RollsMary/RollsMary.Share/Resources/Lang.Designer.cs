@@ -47142,6 +47142,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 邀請中.
+        /// </summary>
+        public static string txtPokerReserveStage_Invite {
+            get {
+                return ResourceManager.GetString("txtPokerReserveStage_Invite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 等待中.
         /// </summary>
         public static string txtPokerReserveStage_Waiting {

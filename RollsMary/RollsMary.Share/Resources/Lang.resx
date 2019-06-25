@@ -31742,4 +31742,7 @@
   <data name="txtPokerPlayerExists" xml:space="preserve">
     <value>玩家已經存在於其他場館</value>
   </data>
+  <data name="txtPokerReserveStage_Invite" xml:space="preserve">
+    <value>邀請中</value>
+  </data>
 </root>
