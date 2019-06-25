@@ -31,6 +31,11 @@ namespace CRM.Booking.ViewModel {
             base.Set_ViewModel();
         }
 
+        public void Unloaded() {
+            _winFormsBrowser.Dispose();
+            _winFormsBrowser = null;
+        }
+
         private ChromiumWebBrowser _winFormsBrowser;
         public WindowsFormsHost ReqBookingManagementWindowsFormsHost {
             get {
