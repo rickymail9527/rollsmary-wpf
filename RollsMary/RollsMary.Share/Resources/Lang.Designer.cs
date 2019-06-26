@@ -51635,6 +51635,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 退POKER.
+        /// </summary>
+        public static string txtReturnPokerChip {
+            get {
+                return ResourceManager.GetString("txtReturnPokerChip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 回款比例圖.
         /// </summary>
         public static string txtReturnProportionChart {
@@ -52652,11 +52661,11 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 泥碼不能與其他來源同時操作.
+        ///   Looks up a localized string similar to s.
         /// </summary>
-        public static string txtRollSourceWithNNChip {
+        public static string txtRollSourceWithDiffChip {
             get {
-                return ResourceManager.GetString("txtRollSourceWithNNChip", resourceCulture);
+                return ResourceManager.GetString("txtRollSourceWithDiffChip", resourceCulture);
             }
         }
         
@@ -66858,6 +66867,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to POKER.
+        /// </summary>
+        public static string typeChipTran_POKER {
+            get {
+                return ResourceManager.GetString("typeChipTran_POKER", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 存卡報表.
         /// </summary>
         public static string typeCHIPTRANB_Report {
@@ -72398,6 +72416,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOPROLLINGICR_Core {
             get {
                 return ResourceManager.GetString("typePOPROLLINGICR_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 退POKER.
+        /// </summary>
+        public static string typePOPROLLINGPOKER_Core {
+            get {
+                return ResourceManager.GetString("typePOPROLLINGPOKER_Core", resourceCulture);
             }
         }
         
@@ -92326,6 +92353,15 @@ namespace RollsMary.Share.Resources {
         public static string wTableCheckOutNChip {
             get {
                 return ResourceManager.GetString("wTableCheckOutNChip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 離枱POKER碼(萬).
+        /// </summary>
+        public static string wTableCheckOutPokerChip {
+            get {
+                return ResourceManager.GetString("wTableCheckOutPokerChip", resourceCulture);
             }
         }
         

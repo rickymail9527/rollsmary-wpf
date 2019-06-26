@@ -886,6 +886,7 @@
     <Compile Include="ResponseModels\Rolling\GetRollingCentrePreCheckOutRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingSummaryByTranNoRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollTranDtlByTranNo_CheckOutRp.cs" />
+    <Compile Include="ResponseModels\Rolling\SetRollingCentrePokerRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreResumeRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreInOutRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCentreInOutRp.cs" />

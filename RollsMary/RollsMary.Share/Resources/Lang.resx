@@ -13138,6 +13138,9 @@
   <data name="typeChipTran_CHIPI" xml:space="preserve">
     <value>存單</value>
   </data>
+    <data name="typeChipTran_POKER" xml:space="preserve">
+    <value>POKER</value>
+  </data>  
   <data name="typeChipTran_CR" xml:space="preserve">
     <value>提取</value>
   </data>
@@ -27514,6 +27517,9 @@
   <data name="wTableCheckOutNChip" xml:space="preserve">
     <value>離枱泥碼(萬)</value>
   </data>
+  <data name="wTableCheckOutPokerChip" xml:space="preserve">
+    <value>離枱POKER碼(萬)</value>
+  </data>
   <data name="txtUsedMarker" xml:space="preserve">
     <value>已使用借貸單</value>
   </data>
@@ -31394,8 +31400,8 @@
   <data name="txtAddNewMDAGENTINFODTL" xml:space="preserve">
     <value>新增客戶背景資料報告</value>
   </data>
-  <data name="txtRollSourceWithNNChip" xml:space="preserve">
-    <value>泥碼不能與其他來源同時操作</value>
+  <data name="txtRollSourceWithDiffChip" xml:space="preserve">
+    <value>泥碼或POKER碼不能與其他來源同時操作</value>s
   </data>
   <data name="txtTeamLocation" xml:space="preserve">
     <value>組別地區</value>
@@ -31748,4 +31754,11 @@
   <data name="txtPokerReserveStage_Invite" xml:space="preserve">
     <value>邀請中</value>
   </data>
+  <data name="txtReturnPokerChip" xml:space="preserve">
+    <value>退POKER</value>
+  </data>
+  <data name="typePOPROLLINGPOKER_Core" xml:space="preserve">
+    <value>退POKER</value>
+  </data>
+
 </root>

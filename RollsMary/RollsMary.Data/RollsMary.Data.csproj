@@ -709,6 +709,8 @@
     <Compile Include="Extend\Rolling\GetPitRequestListResult.cs" />
     <Compile Include="Extend\Rolling\GetRollTranDtl_ByRowIDResult.cs" />
     <Compile Include="Extend\Rolling\GetRollTranForUpdateByCageResult.cs" />
+    <Compile Include="Extend\Rolling\SetRollingCentreChipIResult.cs" />
+    <Compile Include="Extend\Rolling\SetRollingCentrePokerResult.cs" />
     <Compile Include="Extend\Rolling\SetCounterRollingResult.cs" />
     <Compile Include="Extend\Rolling\SetCounterRollingCheckOutResult.cs" />
     <Compile Include="Extend\Settlement\GetBFTran_ByRowIDResult.cs" />
@@ -2048,6 +2050,7 @@
     <Compile Include="RequestModels\Rolling\GetAgentProfileAppsSettingRt.cs" />
     <Compile Include="RequestModels\Rolling\GetCounterBalV3_RollingAmtRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingCentrePreCheckOutRt.cs" />
+    <Compile Include="RequestModels\Rolling\SetRollingCentrePokerRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreInOutRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingCentreInOutRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingCentreExchangeLogRt.cs" />

@@ -405,6 +405,7 @@
         public const string POPROLLINGEXCHANGEDTL = "POPROLLINGEXCHANGEDTL";
         public const string POPROLLINGRTN = "POPROLLINGRTN";
         public const string POPROLLINGTIPS = "POPROLLINGTIPS";
+        public const string POPROLLINGPOKER = "POPROLLINGPOKER";
 
         //Store
         public const string CHIPTRAN_B_LST = "CHIPTRAN_B_LST";
