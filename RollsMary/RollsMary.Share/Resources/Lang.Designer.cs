@@ -76461,6 +76461,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 匯款管理V2.
+        /// </summary>
+        public static string typeSUNERP_REMITTANCE_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REMITTANCE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 系統SMS修改.
         /// </summary>
         public static string typeSYSSMSEDIT_Core {

@@ -1292,5 +1292,12 @@
 
         //電投記錄管理,上下數Popup
         public const string POPUPSCMV3TELEBETTRANCHECKOUT = "POPUPSCMV3TELEBETTRANCHECKOUT";
+
+                              
+
+        //--V4---------------------------------------------------------------------------------------------
+        public const string SUNERP_REMITTANCE = "SUNERP_REMITTANCE";
+
+
     }
 }

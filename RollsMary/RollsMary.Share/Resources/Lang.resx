@@ -31760,5 +31760,8 @@
   <data name="typePOPROLLINGPOKER_Core" xml:space="preserve">
     <value>退POKER</value>
   </data>
-
+  <data name="typeSUNERP_REMITTANCE_Core" xml:space="preserve">
+    <value>匯款管理V2</value>
+  </data>
+  
 </root>
