@@ -23,6 +23,7 @@ using RollsMary.Data.RequestModels.Store;
 using RollsMary.Data.DataContext.SUNERP.TelebetContext;
 using RollsMary.Data.RequestModels.Rolling;
 using RollsMary.Data.DataContext.RollingContext;
+using System.Transactions;
 
 namespace RollsMary.Data.FlowTests {
     [TestFixture()]
@@ -187,11 +188,11 @@ namespace RollsMary.Data.FlowTests {
                 string _applyKey = "";
                 bool _isContinue = true;
 
-                SetTransferCentreRt _transferCentreRt = new SetTransferCentreRt();
+                            
 
-                List<SetTransferCentreResult> _transferCentreRp = new List<SetTransferCentreResult>();
-
-                foreach (TestFlowCaseModel _t in _tcl) {
+                 SetTransferCentreRt _transferCentreRt = new SetTransferCentreRt();
+                 List<SetTransferCentreResult> _transferCentreRp = new List<SetTransferCentreResult>();
+                 foreach (TestFlowCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     int? _rtnErrCode = 0;
                     int _rtnErrorCode = 0;
@@ -303,11 +304,11 @@ namespace RollsMary.Data.FlowTests {
 
                             if (_fundInRtn != null) {
                                 if (_fundInRtn.TelebetTranDtlRowID > 0) {
-                                    _refFundInRID = _fundInRtn.TelebetTranDtlRowID;                                  
+                                    _refFundInRID = _fundInRtn.TelebetTranDtlRowID;
                                     _t.wRtnErrCode = 0;
                                     _t.wRtnMsg = "OK";
                                     _rtnList = _fundInRtn;
-                                    _rtnMsg = "OK";                                    
+                                    _rtnMsg = "OK";
 
                                 } else {
                                     _t.wRtnErrCode = 901;
@@ -472,9 +473,9 @@ namespace RollsMary.Data.FlowTests {
                             //TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wParams);
 
                             _applyKey = "{\"wAgentCodeIn\":\"" + _agentCodeIn + "\"," +
-                                       "\"wCustomerRID\":" + (refKey =="" ? "-1": refKey) + "," +
+                                       "\"wCustomerRID\":" + (refKey == "" ? "-1" : refKey) + "," +
                                        "\"wAdmissionID\":" + _admissionID.ToString() + "," +
-                                       "\"wAdmissionIDAssign\":\"-1\"," +
+                                       "\"wAdmissionIDAssign\":\"-999\"," +
                                        "\"wSCM_AssignRID\":\"" + _scm_AssignRID.ToString() + "\"}";
 
                             _status = Func.SetKeyFlowTran(__sGUIDForTestBatchNo, _t.RowID, _t, _applyKey, __projectName, __testLogConnection, ref _rtnErrorCode, ref _rtnErrMsg);
@@ -491,7 +492,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Get" && _t.wMethod == "DataCompare" && _refFundInRID > 0 && _applyKey!="" && _isContinue) {
+                        } else if (_t.wAction == "Get" && _t.wMethod == "DataCompare" && _refFundInRID > 0 && _applyKey != "" && _isContinue) {
                             string _rtn = "";
                             TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wParams);
                             _status = Func.SetKeyAndCompareTran(__sGUIDForTestBatchNo, _t, "", _rt.pDelayTime, __testLogConnection, ref _rtn, ref _rtnErrorCode, ref _rtnErrMsg);
@@ -536,6 +537,8 @@ namespace RollsMary.Data.FlowTests {
                     }
                     iTestCaseSeqNo++;
                 }
+       
+
                 if (TestResult == "Fail") {
                     Assert.Fail(rtnMsg);
                 } else {
@@ -573,6 +576,7 @@ namespace RollsMary.Data.FlowTests {
                 string _applyKey = "";
                 string _scm_AssignRID = "";
                 bool _isContinue = true;
+                long _customerRID_Chip = 0;
 
                 SetTransferCentreRt _transferCentreRt = new SetTransferCentreRt();
 
@@ -694,11 +698,12 @@ namespace RollsMary.Data.FlowTests {
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentre" && refKey != "" && _walletTranRID > 0 && _isContinue) {
 
                             // Replace Params
-                            //_t.wParams = _t.wParams.Replace("<<CustRID>>", refKey);
+                           // _t.wParams = _t.wParams.Replace("<<CustRID>>", refKey);
                             _t.wParams = _t.wParams.Replace("<<TranRID>>", _walletTranRID.ToString());
 
                             _transferCentreRt = JsonConvert.DeserializeObject<SetTransferCentreRt>(_t.wParams);
                             _guid = _transferCentreRt.pGUID;
+                            _customerRID_Chip = (long)_transferCentreRt.pTransferModel.wCustomerRid;
 
                             _transferCentreRp = __baseInfo.SetTransferCentre(_transferCentreRt, ref _guid, ref _rtnErrCode, ref _rtnErrMsg);
 
@@ -926,6 +931,7 @@ namespace RollsMary.Data.FlowTests {
                                    "\"wCustomerRID\":" + (refKey == "" ?  "-1" : refKey)+ "," +
                                    "\"wAdmissionID\":" + _admissionID.ToString() + "," +
                                    "\"wAdmissionIDAssign\":\"" + _admissionIDTo.ToString() + "\"," +
+                                   "\"wCustomerRID_Chip\":\"" + _customerRID_Chip.ToString() + "\"," + 
                                    "\"wSCM_AssignRID\":\"" + _scm_AssignRID.ToString() + "\"}";
 
                             _status = Func.SetKeyFlowTran(__sGUIDForTestBatchNo, _t.RowID, _t, _applyKey, __projectName, __testLogConnection, ref _rtnErrorCode, ref _rtnErrMsg);
@@ -1037,7 +1043,7 @@ namespace RollsMary.Data.FlowTests {
                 long? _rtnRollTranDtlRID = 0;
                 long? _rtnRollTranRID = 0;
                 string _applyKey = "";
-                string _admissionIDTo = "-1";
+                string _admissionIDTo = "-999";
                 string _scm_AssignRID = "";
                 string _rollGuid = "";
                 bool _isContinue = true;
