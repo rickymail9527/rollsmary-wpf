@@ -1,7 +1,10 @@
 ﻿using CefSharp;
 using CefSharp.WinForms;
 using CRM.Booking.Helper;
+using CRM.Master.Helper;
+using Newtonsoft.Json;
 using RollsMary.Base.ViewModel;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -36,6 +39,7 @@ namespace CRM.Master.ViewModel {
                 _winFormsBrowser = new ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "ComplaintNotificationSetting");
                 _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
                 _winFormsBrowser.MenuHandler = new MenuHandler();
+                _winFormsBrowser.FrameLoadEnd += _winFormBrowser_FrameLoadEnd;
                 return new WindowsFormsHost() { Child = _winFormsBrowser };
             }
         }
@@ -44,6 +48,11 @@ namespace CRM.Master.ViewModel {
             base.Preload();
         }
 
+        private void _winFormBrowser_FrameLoadEnd(object e, FrameLoadEndEventArgs eventArgs) {
+            var cns = LoginInfo.RoleFunctionList.Where(x => x.wFunctionCd == "COMPLAINTNOTIFICATIONSETTING").ToList();
+            ExecuteReactFunction($"app2maryBridge.getFunctionList('{JsonConvert.SerializeObject(cns)}')");
+            ExecuteReactFunction($"setLoginInfo('{SerializeLoginInfo.ToJson()}')");
+        }
 
         //Execute js function from react
         private void ExecuteReactFunction(string functionName) {
