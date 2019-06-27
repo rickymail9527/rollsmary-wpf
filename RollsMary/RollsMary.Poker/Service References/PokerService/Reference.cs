@@ -15,135 +15,111 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BaseListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranAgentLstRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerInsuranceTranDtlRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GenPokerInsuranceRatioLstRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerInsuranceTran_ByInsTranRIDRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetPokerInsuranceTranRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.PokerInsuranceTranitem))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetPokerInsuranceRatioRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.PokerInsuranceRatioItem))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranAgentLstbyFilterRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerInsuranceRatioRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerInsuranceTranRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTran_ByRowIDRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranCentreRequestRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranCentreRequestByRowIDRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetProcessPokerSettlementRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.InsRatioItem))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetProcessPokerTranRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetPokerTranRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranCentreResponse_ByRowIDRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerSettlementTranRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetPokerTranCentreApprovalRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetProcessPokerAddCapitalRequestRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.PokerAddCapitalItem))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GenPokerCommRateRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetPokerCommSetRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.PokerCommSetItem))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetPokerInsuranceTranDtlRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.PokerInsuranceTranDtlItem))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranAgentCapitalLstRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetProcessPokerTranAgentRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerInsuranceTranDtl_byInsRIDRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetTableRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetProcessPokerInsuranceTranDtlRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetProcessPokerInsuranceTranDtlItem))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerAgentRollLstRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerReserveLstRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetPokerReserveRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.PokerReserveItem))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerAgentRollDtl_ByRowIDRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetProcessPokerAgentRollRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.PokerAgentRollItem))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranLstRt))]
-    public partial class BaseListRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+    public partial class GetPokerTranLstRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string bLangCdField;
+        private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int bPageNumField;
+        private int pCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int bPageSizeField;
+        private string pCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string bSortField;
+        private System.Nullable<System.DateTime> pFromDateField;
         
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRecStageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTableCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pToDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTranAgentRecStatusField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
             get {
-                return this.extensionDataField;
+                return this.pAgentCodeInField;
             }
             set {
-                this.extensionDataField = value;
+                this.pAgentCodeInField = value;
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string bLangCd {
+        public int pCompNo {
             get {
-                return this.bLangCdField;
+                return this.pCompNoField;
             }
             set {
-                if ((object.ReferenceEquals(this.bLangCdField, value) != true)) {
-                    this.bLangCdField = value;
-                    this.RaisePropertyChanged("bLangCd");
-                }
+                this.pCompNoField = value;
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int bPageNum {
+        public string pCurrCode {
             get {
-                return this.bPageNumField;
+                return this.pCurrCodeField;
             }
             set {
-                if ((this.bPageNumField.Equals(value) != true)) {
-                    this.bPageNumField = value;
-                    this.RaisePropertyChanged("bPageNum");
-                }
+                this.pCurrCodeField = value;
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int bPageSize {
+        public System.Nullable<System.DateTime> pFromDate {
             get {
-                return this.bPageSizeField;
+                return this.pFromDateField;
             }
             set {
-                if ((this.bPageSizeField.Equals(value) != true)) {
-                    this.bPageSizeField = value;
-                    this.RaisePropertyChanged("bPageSize");
-                }
+                this.pFromDateField = value;
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string bSort {
+        public string pRecStage {
             get {
-                return this.bSortField;
+                return this.pRecStageField;
             }
             set {
-                if ((object.ReferenceEquals(this.bSortField, value) != true)) {
-                    this.bSortField = value;
-                    this.RaisePropertyChanged("bSort");
-                }
+                this.pRecStageField = value;
             }
         }
         
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTableCodeIn {
+            get {
+                return this.pTableCodeInField;
+            }
+            set {
+                this.pTableCodeInField = value;
+            }
+        }
         
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pToDate {
+            get {
+                return this.pToDateField;
+            }
+            set {
+                this.pToDateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTranAgentRecStatus {
+            get {
+                return this.pTranAgentRecStatusField;
+            }
+            set {
+                this.pTranAgentRecStatusField = value;
             }
         }
     }
@@ -152,7 +128,7 @@ namespace RollsMary.Poker.PokerService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranAgentLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class GetPokerTranAgentLstRt : RollsMary.Poker.PokerService.BaseListRt {
+    public partial class GetPokerTranAgentLstRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> pPokerTranRIDField;
@@ -163,10 +139,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pPokerTranRIDField;
             }
             set {
-                if ((this.pPokerTranRIDField.Equals(value) != true)) {
-                    this.pPokerTranRIDField = value;
-                    this.RaisePropertyChanged("pPokerTranRID");
-                }
+                this.pPokerTranRIDField = value;
             }
         }
     }
@@ -175,7 +148,7 @@ namespace RollsMary.Poker.PokerService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerInsuranceTranDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class GetPokerInsuranceTranDtlRt : RollsMary.Poker.PokerService.BaseListRt {
+    public partial class GetPokerInsuranceTranDtlRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pPokerInsTranDtlRIDField;
@@ -192,10 +165,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pPokerInsTranDtlRIDField;
             }
             set {
-                if ((this.pPokerInsTranDtlRIDField.Equals(value) != true)) {
-                    this.pPokerInsTranDtlRIDField = value;
-                    this.RaisePropertyChanged("pPokerInsTranDtlRID");
-                }
+                this.pPokerInsTranDtlRIDField = value;
             }
         }
         
@@ -205,10 +175,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pPokerInsTranRIDField;
             }
             set {
-                if ((this.pPokerInsTranRIDField.Equals(value) != true)) {
-                    this.pPokerInsTranRIDField = value;
-                    this.RaisePropertyChanged("pPokerInsTranRID");
-                }
+                this.pPokerInsTranRIDField = value;
             }
         }
         
@@ -218,10 +185,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pRecStatusField;
             }
             set {
-                if ((object.ReferenceEquals(this.pRecStatusField, value) != true)) {
-                    this.pRecStatusField = value;
-                    this.RaisePropertyChanged("pRecStatus");
-                }
+                this.pRecStatusField = value;
             }
         }
     }
@@ -230,7 +194,7 @@ namespace RollsMary.Poker.PokerService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GenPokerInsuranceRatioLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class GenPokerInsuranceRatioLstRt : RollsMary.Poker.PokerService.BaseListRt {
+    public partial class GenPokerInsuranceRatioLstRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pPokerTranRidField;
@@ -241,10 +205,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pPokerTranRidField;
             }
             set {
-                if ((this.pPokerTranRidField.Equals(value) != true)) {
-                    this.pPokerTranRidField = value;
-                    this.RaisePropertyChanged("pPokerTranRid");
-                }
+                this.pPokerTranRidField = value;
             }
         }
     }
@@ -253,7 +214,7 @@ namespace RollsMary.Poker.PokerService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerInsuranceTran_ByInsTranRIDRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class GetPokerInsuranceTran_ByInsTranRIDRt : RollsMary.Poker.PokerService.BaseListRt {
+    public partial class GetPokerInsuranceTran_ByInsTranRIDRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pPokerInsTranRIDField;
@@ -264,10 +225,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pPokerInsTranRIDField;
             }
             set {
-                if ((this.pPokerInsTranRIDField.Equals(value) != true)) {
-                    this.pPokerInsTranRIDField = value;
-                    this.RaisePropertyChanged("pPokerInsTranRID");
-                }
+                this.pPokerInsTranRIDField = value;
             }
         }
     }
@@ -276,7 +234,7 @@ namespace RollsMary.Poker.PokerService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerInsuranceTranRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class SetPokerInsuranceTranRt : RollsMary.Poker.PokerService.BaseListRt {
+    public partial class SetPokerInsuranceTranRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Poker.PokerService.PokerInsuranceTranitem[] pLstField;
@@ -287,10 +245,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pLstField;
             }
             set {
-                if ((object.ReferenceEquals(this.pLstField, value) != true)) {
-                    this.pLstField = value;
-                    this.RaisePropertyChanged("pLst");
-                }
+                this.pLstField = value;
             }
         }
     }
@@ -299,7 +254,7 @@ namespace RollsMary.Poker.PokerService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PokerInsuranceTranitem", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class PokerInsuranceTranitem : RollsMary.Poker.PokerService.BaseListRt {
+    public partial class PokerInsuranceTranitem : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal BalChipAmtField;
@@ -355,10 +310,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.BalChipAmtField;
             }
             set {
-                if ((this.BalChipAmtField.Equals(value) != true)) {
-                    this.BalChipAmtField = value;
-                    this.RaisePropertyChanged("BalChipAmt");
-                }
+                this.BalChipAmtField = value;
             }
         }
         
@@ -368,10 +320,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.CapitalChipAmtField;
             }
             set {
-                if ((this.CapitalChipAmtField.Equals(value) != true)) {
-                    this.CapitalChipAmtField = value;
-                    this.RaisePropertyChanged("CapitalChipAmt");
-                }
+                this.CapitalChipAmtField = value;
             }
         }
         
@@ -381,10 +330,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.CrtByField;
             }
             set {
-                if ((this.CrtByField.Equals(value) != true)) {
-                    this.CrtByField = value;
-                    this.RaisePropertyChanged("CrtBy");
-                }
+                this.CrtByField = value;
             }
         }
         
@@ -394,10 +340,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.CrtTimestampField;
             }
             set {
-                if ((this.CrtTimestampField.Equals(value) != true)) {
-                    this.CrtTimestampField = value;
-                    this.RaisePropertyChanged("CrtTimestamp");
-                }
+                this.CrtTimestampField = value;
             }
         }
         
@@ -407,10 +350,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.EndDTField;
             }
             set {
-                if ((this.EndDTField.Equals(value) != true)) {
-                    this.EndDTField = value;
-                    this.RaisePropertyChanged("EndDT");
-                }
+                this.EndDTField = value;
             }
         }
         
@@ -420,10 +360,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.PokerTranRIDField;
             }
             set {
-                if ((this.PokerTranRIDField.Equals(value) != true)) {
-                    this.PokerTranRIDField = value;
-                    this.RaisePropertyChanged("PokerTranRID");
-                }
+                this.PokerTranRIDField = value;
             }
         }
         
@@ -433,10 +370,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.PokerTranRefNoField;
             }
             set {
-                if ((object.ReferenceEquals(this.PokerTranRefNoField, value) != true)) {
-                    this.PokerTranRefNoField = value;
-                    this.RaisePropertyChanged("PokerTranRefNo");
-                }
+                this.PokerTranRefNoField = value;
             }
         }
         
@@ -446,10 +380,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.RecStatusField;
             }
             set {
-                if ((this.RecStatusField.Equals(value) != true)) {
-                    this.RecStatusField = value;
-                    this.RaisePropertyChanged("RecStatus");
-                }
+                this.RecStatusField = value;
             }
         }
         
@@ -459,10 +390,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.RecordStateField;
             }
             set {
-                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
-                    this.RecordStateField = value;
-                    this.RaisePropertyChanged("RecordState");
-                }
+                this.RecordStateField = value;
             }
         }
         
@@ -472,10 +400,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.RowIDField;
             }
             set {
-                if ((this.RowIDField.Equals(value) != true)) {
-                    this.RowIDField = value;
-                    this.RaisePropertyChanged("RowID");
-                }
+                this.RowIDField = value;
             }
         }
         
@@ -485,10 +410,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.SeqNoField;
             }
             set {
-                if ((this.SeqNoField.Equals(value) != true)) {
-                    this.SeqNoField = value;
-                    this.RaisePropertyChanged("SeqNo");
-                }
+                this.SeqNoField = value;
             }
         }
         
@@ -498,10 +420,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.StartDTField;
             }
             set {
-                if ((this.StartDTField.Equals(value) != true)) {
-                    this.StartDTField = value;
-                    this.RaisePropertyChanged("StartDT");
-                }
+                this.StartDTField = value;
             }
         }
         
@@ -511,10 +430,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.SysBalChipAmtField;
             }
             set {
-                if ((this.SysBalChipAmtField.Equals(value) != true)) {
-                    this.SysBalChipAmtField = value;
-                    this.RaisePropertyChanged("SysBalChipAmt");
-                }
+                this.SysBalChipAmtField = value;
             }
         }
         
@@ -524,10 +440,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.UpdByField;
             }
             set {
-                if ((this.UpdByField.Equals(value) != true)) {
-                    this.UpdByField = value;
-                    this.RaisePropertyChanged("UpdBy");
-                }
+                this.UpdByField = value;
             }
         }
         
@@ -537,10 +450,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.UpdDTField;
             }
             set {
-                if ((this.UpdDTField.Equals(value) != true)) {
-                    this.UpdDTField = value;
-                    this.RaisePropertyChanged("UpdDT");
-                }
+                this.UpdDTField = value;
             }
         }
         
@@ -550,10 +460,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.WinLossAmtField;
             }
             set {
-                if ((this.WinLossAmtField.Equals(value) != true)) {
-                    this.WinLossAmtField = value;
-                    this.RaisePropertyChanged("WinLossAmt");
-                }
+                this.WinLossAmtField = value;
             }
         }
     }
@@ -562,7 +469,7 @@ namespace RollsMary.Poker.PokerService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerInsuranceRatioRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class SetPokerInsuranceRatioRt : RollsMary.Poker.PokerService.BaseListRt {
+    public partial class SetPokerInsuranceRatioRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Poker.PokerService.PokerInsuranceRatioItem[] pLstField;
@@ -573,10 +480,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pLstField;
             }
             set {
-                if ((object.ReferenceEquals(this.pLstField, value) != true)) {
-                    this.pLstField = value;
-                    this.RaisePropertyChanged("pLst");
-                }
+                this.pLstField = value;
             }
         }
     }
@@ -585,7 +489,7 @@ namespace RollsMary.Poker.PokerService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PokerInsuranceRatioItem", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class PokerInsuranceRatioItem : RollsMary.Poker.PokerService.BaseListRt {
+    public partial class PokerInsuranceRatioItem : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string AgentCodeInField;
@@ -617,10 +521,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.AgentCodeInField;
             }
             set {
-                if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
-                    this.AgentCodeInField = value;
-                    this.RaisePropertyChanged("AgentCodeIn");
-                }
+                this.AgentCodeInField = value;
             }
         }
         
@@ -630,10 +531,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.CrtByField;
             }
             set {
-                if ((this.CrtByField.Equals(value) != true)) {
-                    this.CrtByField = value;
-                    this.RaisePropertyChanged("CrtBy");
-                }
+                this.CrtByField = value;
             }
         }
         
@@ -643,10 +541,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.CrtTimestampField;
             }
             set {
-                if ((this.CrtTimestampField.Equals(value) != true)) {
-                    this.CrtTimestampField = value;
-                    this.RaisePropertyChanged("CrtTimestamp");
-                }
+                this.CrtTimestampField = value;
             }
         }
         
@@ -656,10 +551,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.PokerInsTranRIDField;
             }
             set {
-                if ((this.PokerInsTranRIDField.Equals(value) != true)) {
-                    this.PokerInsTranRIDField = value;
-                    this.RaisePropertyChanged("PokerInsTranRID");
-                }
+                this.PokerInsTranRIDField = value;
             }
         }
         
@@ -669,10 +561,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.RatioField;
             }
             set {
-                if ((this.RatioField.Equals(value) != true)) {
-                    this.RatioField = value;
-                    this.RaisePropertyChanged("Ratio");
-                }
+                this.RatioField = value;
             }
         }
         
@@ -682,10 +571,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.RecordStateField;
             }
             set {
-                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
-                    this.RecordStateField = value;
-                    this.RaisePropertyChanged("RecordState");
-                }
+                this.RecordStateField = value;
             }
         }
         
@@ -695,10 +581,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.UpdByField;
             }
             set {
-                if ((this.UpdByField.Equals(value) != true)) {
-                    this.UpdByField = value;
-                    this.RaisePropertyChanged("UpdBy");
-                }
+                this.UpdByField = value;
             }
         }
         
@@ -708,10 +591,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.UpdDTField;
             }
             set {
-                if ((this.UpdDTField.Equals(value) != true)) {
-                    this.UpdDTField = value;
-                    this.RaisePropertyChanged("UpdDT");
-                }
+                this.UpdDTField = value;
             }
         }
     }
@@ -720,7 +600,7 @@ namespace RollsMary.Poker.PokerService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranAgentLstbyFilterRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class GetPokerTranAgentLstbyFilterRt : RollsMary.Poker.PokerService.BaseListRt {
+    public partial class GetPokerTranAgentLstbyFilterRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -752,10 +632,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pAgentCodeInField;
             }
             set {
-                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
-                    this.pAgentCodeInField = value;
-                    this.RaisePropertyChanged("pAgentCodeIn");
-                }
+                this.pAgentCodeInField = value;
             }
         }
         
@@ -765,10 +642,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pCompNoField;
             }
             set {
-                if ((this.pCompNoField.Equals(value) != true)) {
-                    this.pCompNoField = value;
-                    this.RaisePropertyChanged("pCompNo");
-                }
+                this.pCompNoField = value;
             }
         }
         
@@ -778,10 +652,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pCurrCodeField;
             }
             set {
-                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
-                    this.pCurrCodeField = value;
-                    this.RaisePropertyChanged("pCurrCode");
-                }
+                this.pCurrCodeField = value;
             }
         }
         
@@ -791,10 +662,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pFromDateField;
             }
             set {
-                if ((this.pFromDateField.Equals(value) != true)) {
-                    this.pFromDateField = value;
-                    this.RaisePropertyChanged("pFromDate");
-                }
+                this.pFromDateField = value;
             }
         }
         
@@ -804,10 +672,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pRecStageField;
             }
             set {
-                if ((object.ReferenceEquals(this.pRecStageField, value) != true)) {
-                    this.pRecStageField = value;
-                    this.RaisePropertyChanged("pRecStage");
-                }
+                this.pRecStageField = value;
             }
         }
         
@@ -817,10 +682,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pTableCodeInField;
             }
             set {
-                if ((object.ReferenceEquals(this.pTableCodeInField, value) != true)) {
-                    this.pTableCodeInField = value;
-                    this.RaisePropertyChanged("pTableCodeIn");
-                }
+                this.pTableCodeInField = value;
             }
         }
         
@@ -830,10 +692,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pToDateField;
             }
             set {
-                if ((this.pToDateField.Equals(value) != true)) {
-                    this.pToDateField = value;
-                    this.RaisePropertyChanged("pToDate");
-                }
+                this.pToDateField = value;
             }
         }
         
@@ -843,10 +702,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pTranAgentRecStatusField;
             }
             set {
-                if ((object.ReferenceEquals(this.pTranAgentRecStatusField, value) != true)) {
-                    this.pTranAgentRecStatusField = value;
-                    this.RaisePropertyChanged("pTranAgentRecStatus");
-                }
+                this.pTranAgentRecStatusField = value;
             }
         }
     }
@@ -855,7 +711,7 @@ namespace RollsMary.Poker.PokerService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerInsuranceRatioRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class GetPokerInsuranceRatioRt : RollsMary.Poker.PokerService.BaseListRt {
+    public partial class GetPokerInsuranceRatioRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pPokerInsTranRIDField;
@@ -872,10 +728,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pPokerInsTranRIDField;
             }
             set {
-                if ((this.pPokerInsTranRIDField.Equals(value) != true)) {
-                    this.pPokerInsTranRIDField = value;
-                    this.RaisePropertyChanged("pPokerInsTranRID");
-                }
+                this.pPokerInsTranRIDField = value;
             }
         }
         
@@ -885,10 +738,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pPokerTranRIDField;
             }
             set {
-                if ((this.pPokerTranRIDField.Equals(value) != true)) {
-                    this.pPokerTranRIDField = value;
-                    this.RaisePropertyChanged("pPokerTranRID");
-                }
+                this.pPokerTranRIDField = value;
             }
         }
         
@@ -898,10 +748,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pStatusField;
             }
             set {
-                if ((object.ReferenceEquals(this.pStatusField, value) != true)) {
-                    this.pStatusField = value;
-                    this.RaisePropertyChanged("pStatus");
-                }
+                this.pStatusField = value;
             }
         }
     }
@@ -910,7 +757,7 @@ namespace RollsMary.Poker.PokerService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerInsuranceTranRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class GetPokerInsuranceTranRt : RollsMary.Poker.PokerService.BaseListRt {
+    public partial class GetPokerInsuranceTranRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pPokerTranRIDField;
@@ -921,10 +768,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pPokerTranRIDField;
             }
             set {
-                if ((this.pPokerTranRIDField.Equals(value) != true)) {
-                    this.pPokerTranRIDField = value;
-                    this.RaisePropertyChanged("pPokerTranRID");
-                }
+                this.pPokerTranRIDField = value;
             }
         }
     }
@@ -933,7 +777,7 @@ namespace RollsMary.Poker.PokerService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTran_ByRowIDRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class GetPokerTran_ByRowIDRt : RollsMary.Poker.PokerService.BaseListRt {
+    public partial class GetPokerTran_ByRowIDRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pPokerTranRIDField;
@@ -944,10 +788,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pPokerTranRIDField;
             }
             set {
-                if ((this.pPokerTranRIDField.Equals(value) != true)) {
-                    this.pPokerTranRIDField = value;
-                    this.RaisePropertyChanged("pPokerTranRID");
-                }
+                this.pPokerTranRIDField = value;
             }
         }
     }
@@ -956,7 +797,7 @@ namespace RollsMary.Poker.PokerService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranCentreRequestRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class GetPokerTranCentreRequestRt : RollsMary.Poker.PokerService.BaseListRt {
+    public partial class GetPokerTranCentreRequestRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int pCompNoField;
@@ -967,10 +808,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pCompNoField;
             }
             set {
-                if ((this.pCompNoField.Equals(value) != true)) {
-                    this.pCompNoField = value;
-                    this.RaisePropertyChanged("pCompNo");
-                }
+                this.pCompNoField = value;
             }
         }
     }
@@ -979,7 +817,7 @@ namespace RollsMary.Poker.PokerService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranCentreRequestByRowIDRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class GetPokerTranCentreRequestByRowIDRt : RollsMary.Poker.PokerService.BaseListRt {
+    public partial class GetPokerTranCentreRequestByRowIDRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pRowIDField;
@@ -990,10 +828,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pRowIDField;
             }
             set {
-                if ((this.pRowIDField.Equals(value) != true)) {
-                    this.pRowIDField = value;
-                    this.RaisePropertyChanged("pRowID");
-                }
+                this.pRowIDField = value;
             }
         }
     }
@@ -1002,7 +837,7 @@ namespace RollsMary.Poker.PokerService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerSettlementRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class SetProcessPokerSettlementRt : RollsMary.Poker.PokerService.BaseListRt {
+    public partial class SetProcessPokerSettlementRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> pActionTypeField;
@@ -1037,10 +872,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pActionTypeField;
             }
             set {
-                if ((this.pActionTypeField.Equals(value) != true)) {
-                    this.pActionTypeField = value;
-                    this.RaisePropertyChanged("pActionType");
-                }
+                this.pActionTypeField = value;
             }
         }
         
@@ -1050,10 +882,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pAgentListField;
             }
             set {
-                if ((object.ReferenceEquals(this.pAgentListField, value) != true)) {
-                    this.pAgentListField = value;
-                    this.RaisePropertyChanged("pAgentList");
-                }
+                this.pAgentListField = value;
             }
         }
         
@@ -1063,10 +892,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pInsRatioListField;
             }
             set {
-                if ((object.ReferenceEquals(this.pInsRatioListField, value) != true)) {
-                    this.pInsRatioListField = value;
-                    this.RaisePropertyChanged("pInsRatioList");
-                }
+                this.pInsRatioListField = value;
             }
         }
         
@@ -1076,10 +902,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pMainCompNoField;
             }
             set {
-                if ((this.pMainCompNoField.Equals(value) != true)) {
-                    this.pMainCompNoField = value;
-                    this.RaisePropertyChanged("pMainCompNo");
-                }
+                this.pMainCompNoField = value;
             }
         }
         
@@ -1089,10 +912,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pPokaiAppRIDField;
             }
             set {
-                if ((object.ReferenceEquals(this.pPokaiAppRIDField, value) != true)) {
-                    this.pPokaiAppRIDField = value;
-                    this.RaisePropertyChanged("pPokaiAppRID");
-                }
+                this.pPokaiAppRIDField = value;
             }
         }
         
@@ -1102,10 +922,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pPokerInsBalChipAmtField;
             }
             set {
-                if ((this.pPokerInsBalChipAmtField.Equals(value) != true)) {
-                    this.pPokerInsBalChipAmtField = value;
-                    this.RaisePropertyChanged("pPokerInsBalChipAmt");
-                }
+                this.pPokerInsBalChipAmtField = value;
             }
         }
         
@@ -1115,10 +932,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pPokerInsTranRIDField;
             }
             set {
-                if ((this.pPokerInsTranRIDField.Equals(value) != true)) {
-                    this.pPokerInsTranRIDField = value;
-                    this.RaisePropertyChanged("pPokerInsTranRID");
-                }
+                this.pPokerInsTranRIDField = value;
             }
         }
         
@@ -1128,10 +942,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pPokerTranRIDField;
             }
             set {
-                if ((this.pPokerTranRIDField.Equals(value) != true)) {
-                    this.pPokerTranRIDField = value;
-                    this.RaisePropertyChanged("pPokerTranRID");
-                }
+                this.pPokerTranRIDField = value;
             }
         }
         
@@ -1141,2519 +952,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.pUpdByField;
             }
             set {
-                if ((this.pUpdByField.Equals(value) != true)) {
-                    this.pUpdByField = value;
-                    this.RaisePropertyChanged("pUpdBy");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="InsRatioItem", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class InsRatioItem : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string AgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal RatioField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RecordStateField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string AgentCodeIn {
-            get {
-                return this.AgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
-                    this.AgentCodeInField = value;
-                    this.RaisePropertyChanged("AgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal Ratio {
-            get {
-                return this.RatioField;
-            }
-            set {
-                if ((this.RatioField.Equals(value) != true)) {
-                    this.RatioField = value;
-                    this.RaisePropertyChanged("Ratio");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RecordState {
-            get {
-                return this.RecordStateField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
-                    this.RecordStateField = value;
-                    this.RaisePropertyChanged("RecordState");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerTranRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetProcessPokerTranRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.SetProcessPokerTranPlayerItem[] PokerTranPlayerItemLstField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.SetProcessPokerTranPokerItem[] PokerTranPokerItemLstField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int pCompNoField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.SetProcessPokerTranPlayerItem[] PokerTranPlayerItemLst {
-            get {
-                return this.PokerTranPlayerItemLstField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.PokerTranPlayerItemLstField, value) != true)) {
-                    this.PokerTranPlayerItemLstField = value;
-                    this.RaisePropertyChanged("PokerTranPlayerItemLst");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.SetProcessPokerTranPokerItem[] PokerTranPokerItemLst {
-            get {
-                return this.PokerTranPokerItemLstField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.PokerTranPokerItemLstField, value) != true)) {
-                    this.PokerTranPokerItemLstField = value;
-                    this.RaisePropertyChanged("PokerTranPokerItemLst");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int pCompNo {
-            get {
-                return this.pCompNoField;
-            }
-            set {
-                if ((this.pCompNoField.Equals(value) != true)) {
-                    this.pCompNoField = value;
-                    this.RaisePropertyChanged("pCompNo");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerTranRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetPokerTranRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int pCompNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.setPokerTranItem[] pLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int pCompNo {
-            get {
-                return this.pCompNoField;
-            }
-            set {
-                if ((this.pCompNoField.Equals(value) != true)) {
-                    this.pCompNoField = value;
-                    this.RaisePropertyChanged("pCompNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.setPokerTranItem[] pLst {
-            get {
-                return this.pLstField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pLstField, value) != true)) {
-                    this.pLstField = value;
-                    this.RaisePropertyChanged("pLst");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranCentreResponse_ByRowIDRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerTranCentreResponse_ByRowIDRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pPokerTranCentreRIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRecTypeField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCodeIn {
-            get {
-                return this.pAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
-                    this.pAgentCodeInField = value;
-                    this.RaisePropertyChanged("pAgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pPokerTranCentreRID {
-            get {
-                return this.pPokerTranCentreRIDField;
-            }
-            set {
-                if ((this.pPokerTranCentreRIDField.Equals(value) != true)) {
-                    this.pPokerTranCentreRIDField = value;
-                    this.RaisePropertyChanged("pPokerTranCentreRID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pRecType {
-            get {
-                return this.pRecTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pRecTypeField, value) != true)) {
-                    this.pRecTypeField = value;
-                    this.RaisePropertyChanged("pRecType");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerSettlementTranRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerSettlementTranRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pPokerTranRIDField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pPokerTranRID {
-            get {
-                return this.pPokerTranRIDField;
-            }
-            set {
-                if ((this.pPokerTranRIDField.Equals(value) != true)) {
-                    this.pPokerTranRIDField = value;
-                    this.RaisePropertyChanged("pPokerTranRID");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerTranCentreApprovalRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetPokerTranCentreApprovalRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal pCapitalCashAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal pFundAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pRowidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pUpdByField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal pCapitalCashAmt {
-            get {
-                return this.pCapitalCashAmtField;
-            }
-            set {
-                if ((this.pCapitalCashAmtField.Equals(value) != true)) {
-                    this.pCapitalCashAmtField = value;
-                    this.RaisePropertyChanged("pCapitalCashAmt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal pFundAmt {
-            get {
-                return this.pFundAmtField;
-            }
-            set {
-                if ((this.pFundAmtField.Equals(value) != true)) {
-                    this.pFundAmtField = value;
-                    this.RaisePropertyChanged("pFundAmt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pRowid {
-            get {
-                return this.pRowidField;
-            }
-            set {
-                if ((this.pRowidField.Equals(value) != true)) {
-                    this.pRowidField = value;
-                    this.RaisePropertyChanged("pRowid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pStatus {
-            get {
-                return this.pStatusField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pStatusField, value) != true)) {
-                    this.pStatusField = value;
-                    this.RaisePropertyChanged("pStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pUpdBy {
-            get {
-                return this.pUpdByField;
-            }
-            set {
-                if ((this.pUpdByField.Equals(value) != true)) {
-                    this.pUpdByField = value;
-                    this.RaisePropertyChanged("pUpdBy");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerAddCapitalRequestRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetProcessPokerAddCapitalRequestRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int MainCompNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.PokerAddCapitalItem[] PokerAddCapitalListField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int MainCompNo {
-            get {
-                return this.MainCompNoField;
-            }
-            set {
-                if ((this.MainCompNoField.Equals(value) != true)) {
-                    this.MainCompNoField = value;
-                    this.RaisePropertyChanged("MainCompNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.PokerAddCapitalItem[] PokerAddCapitalList {
-            get {
-                return this.PokerAddCapitalListField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.PokerAddCapitalListField, value) != true)) {
-                    this.PokerAddCapitalListField = value;
-                    this.RaisePropertyChanged("PokerAddCapitalList");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PokerAddCapitalItem", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class PokerAddCapitalItem : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string AgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal AgentCommRateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal CapitalAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal CapitalCashAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal CapitalMAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CapitalTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal ChipAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal CompCommRateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string HasIVRField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string IVRPWDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string PokaiAppRIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long PokerAgentRollRIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long PokerTranRIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RecStageField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long RowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string UUIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long UpdByField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string AgentCodeIn {
-            get {
-                return this.AgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
-                    this.AgentCodeInField = value;
-                    this.RaisePropertyChanged("AgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal AgentCommRate {
-            get {
-                return this.AgentCommRateField;
-            }
-            set {
-                if ((this.AgentCommRateField.Equals(value) != true)) {
-                    this.AgentCommRateField = value;
-                    this.RaisePropertyChanged("AgentCommRate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal CapitalAmt {
-            get {
-                return this.CapitalAmtField;
-            }
-            set {
-                if ((this.CapitalAmtField.Equals(value) != true)) {
-                    this.CapitalAmtField = value;
-                    this.RaisePropertyChanged("CapitalAmt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal CapitalCashAmt {
-            get {
-                return this.CapitalCashAmtField;
-            }
-            set {
-                if ((this.CapitalCashAmtField.Equals(value) != true)) {
-                    this.CapitalCashAmtField = value;
-                    this.RaisePropertyChanged("CapitalCashAmt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal CapitalMAmt {
-            get {
-                return this.CapitalMAmtField;
-            }
-            set {
-                if ((this.CapitalMAmtField.Equals(value) != true)) {
-                    this.CapitalMAmtField = value;
-                    this.RaisePropertyChanged("CapitalMAmt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string CapitalType {
-            get {
-                return this.CapitalTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.CapitalTypeField, value) != true)) {
-                    this.CapitalTypeField = value;
-                    this.RaisePropertyChanged("CapitalType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal ChipAmt {
-            get {
-                return this.ChipAmtField;
-            }
-            set {
-                if ((this.ChipAmtField.Equals(value) != true)) {
-                    this.ChipAmtField = value;
-                    this.RaisePropertyChanged("ChipAmt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal CompCommRate {
-            get {
-                return this.CompCommRateField;
-            }
-            set {
-                if ((this.CompCommRateField.Equals(value) != true)) {
-                    this.CompCommRateField = value;
-                    this.RaisePropertyChanged("CompCommRate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string HasIVR {
-            get {
-                return this.HasIVRField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.HasIVRField, value) != true)) {
-                    this.HasIVRField = value;
-                    this.RaisePropertyChanged("HasIVR");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string IVRPWD {
-            get {
-                return this.IVRPWDField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.IVRPWDField, value) != true)) {
-                    this.IVRPWDField = value;
-                    this.RaisePropertyChanged("IVRPWD");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string PokaiAppRID {
-            get {
-                return this.PokaiAppRIDField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.PokaiAppRIDField, value) != true)) {
-                    this.PokaiAppRIDField = value;
-                    this.RaisePropertyChanged("PokaiAppRID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long PokerAgentRollRID {
-            get {
-                return this.PokerAgentRollRIDField;
-            }
-            set {
-                if ((this.PokerAgentRollRIDField.Equals(value) != true)) {
-                    this.PokerAgentRollRIDField = value;
-                    this.RaisePropertyChanged("PokerAgentRollRID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long PokerTranRID {
-            get {
-                return this.PokerTranRIDField;
-            }
-            set {
-                if ((this.PokerTranRIDField.Equals(value) != true)) {
-                    this.PokerTranRIDField = value;
-                    this.RaisePropertyChanged("PokerTranRID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RecStage {
-            get {
-                return this.RecStageField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RecStageField, value) != true)) {
-                    this.RecStageField = value;
-                    this.RaisePropertyChanged("RecStage");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long RowID {
-            get {
-                return this.RowIDField;
-            }
-            set {
-                if ((this.RowIDField.Equals(value) != true)) {
-                    this.RowIDField = value;
-                    this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string UUID {
-            get {
-                return this.UUIDField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.UUIDField, value) != true)) {
-                    this.UUIDField = value;
-                    this.RaisePropertyChanged("UUID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long UpdBy {
-            get {
-                return this.UpdByField;
-            }
-            set {
-                if ((this.UpdByField.Equals(value) != true)) {
-                    this.UpdByField = value;
-                    this.RaisePropertyChanged("UpdBy");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GenPokerCommRateRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GenPokerCommRateRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pYearMthField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCodeIn {
-            get {
-                return this.pAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
-                    this.pAgentCodeInField = value;
-                    this.RaisePropertyChanged("pAgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pYearMth {
-            get {
-                return this.pYearMthField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pYearMthField, value) != true)) {
-                    this.pYearMthField = value;
-                    this.RaisePropertyChanged("pYearMth");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerCommSetRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetPokerCommSetRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.PokerCommSetItem[] pLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.PokerCommSetItem[] pLst {
-            get {
-                return this.pLstField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pLstField, value) != true)) {
-                    this.pLstField = value;
-                    this.RaisePropertyChanged("pLst");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PokerCommSetItem", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class PokerCommSetItem : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string AgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> CommRateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> CrtByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> CrtTimestampField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RecStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RecordStateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> RowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> UpdByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> UpdDTField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string YearMthField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string AgentCodeIn {
-            get {
-                return this.AgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
-                    this.AgentCodeInField = value;
-                    this.RaisePropertyChanged("AgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> CommRate {
-            get {
-                return this.CommRateField;
-            }
-            set {
-                if ((this.CommRateField.Equals(value) != true)) {
-                    this.CommRateField = value;
-                    this.RaisePropertyChanged("CommRate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> CrtBy {
-            get {
-                return this.CrtByField;
-            }
-            set {
-                if ((this.CrtByField.Equals(value) != true)) {
-                    this.CrtByField = value;
-                    this.RaisePropertyChanged("CrtBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> CrtTimestamp {
-            get {
-                return this.CrtTimestampField;
-            }
-            set {
-                if ((this.CrtTimestampField.Equals(value) != true)) {
-                    this.CrtTimestampField = value;
-                    this.RaisePropertyChanged("CrtTimestamp");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RecStatus {
-            get {
-                return this.RecStatusField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RecStatusField, value) != true)) {
-                    this.RecStatusField = value;
-                    this.RaisePropertyChanged("RecStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RecordState {
-            get {
-                return this.RecordStateField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
-                    this.RecordStateField = value;
-                    this.RaisePropertyChanged("RecordState");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> RowID {
-            get {
-                return this.RowIDField;
-            }
-            set {
-                if ((this.RowIDField.Equals(value) != true)) {
-                    this.RowIDField = value;
-                    this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> UpdBy {
-            get {
-                return this.UpdByField;
-            }
-            set {
-                if ((this.UpdByField.Equals(value) != true)) {
-                    this.UpdByField = value;
-                    this.RaisePropertyChanged("UpdBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> UpdDT {
-            get {
-                return this.UpdDTField;
-            }
-            set {
-                if ((this.UpdDTField.Equals(value) != true)) {
-                    this.UpdDTField = value;
-                    this.RaisePropertyChanged("UpdDT");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string YearMth {
-            get {
-                return this.YearMthField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.YearMthField, value) != true)) {
-                    this.YearMthField = value;
-                    this.RaisePropertyChanged("YearMth");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerInsuranceTranDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetPokerInsuranceTranDtlRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.PokerInsuranceTranDtlItem[] pLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.PokerInsuranceTranDtlItem[] pLst {
-            get {
-                return this.pLstField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pLstField, value) != true)) {
-                    this.pLstField = value;
-                    this.RaisePropertyChanged("pLst");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PokerInsuranceTranDtlItem", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class PokerInsuranceTranDtlItem : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string AgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> AmountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CardDetailField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> CrtByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> CrtTimestampField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> InsuranceAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> InsuranceRateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> OutsField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> PokerInsTranRIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RecStageField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> RecStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RecTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RecordStateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> RowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> UpdByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> UpdDTField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string AgentCodeIn {
-            get {
-                return this.AgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
-                    this.AgentCodeInField = value;
-                    this.RaisePropertyChanged("AgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> Amount {
-            get {
-                return this.AmountField;
-            }
-            set {
-                if ((this.AmountField.Equals(value) != true)) {
-                    this.AmountField = value;
-                    this.RaisePropertyChanged("Amount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string CardDetail {
-            get {
-                return this.CardDetailField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.CardDetailField, value) != true)) {
-                    this.CardDetailField = value;
-                    this.RaisePropertyChanged("CardDetail");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> CrtBy {
-            get {
-                return this.CrtByField;
-            }
-            set {
-                if ((this.CrtByField.Equals(value) != true)) {
-                    this.CrtByField = value;
-                    this.RaisePropertyChanged("CrtBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> CrtTimestamp {
-            get {
-                return this.CrtTimestampField;
-            }
-            set {
-                if ((this.CrtTimestampField.Equals(value) != true)) {
-                    this.CrtTimestampField = value;
-                    this.RaisePropertyChanged("CrtTimestamp");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> InsuranceAmt {
-            get {
-                return this.InsuranceAmtField;
-            }
-            set {
-                if ((this.InsuranceAmtField.Equals(value) != true)) {
-                    this.InsuranceAmtField = value;
-                    this.RaisePropertyChanged("InsuranceAmt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> InsuranceRate {
-            get {
-                return this.InsuranceRateField;
-            }
-            set {
-                if ((this.InsuranceRateField.Equals(value) != true)) {
-                    this.InsuranceRateField = value;
-                    this.RaisePropertyChanged("InsuranceRate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> Outs {
-            get {
-                return this.OutsField;
-            }
-            set {
-                if ((this.OutsField.Equals(value) != true)) {
-                    this.OutsField = value;
-                    this.RaisePropertyChanged("Outs");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> PokerInsTranRID {
-            get {
-                return this.PokerInsTranRIDField;
-            }
-            set {
-                if ((this.PokerInsTranRIDField.Equals(value) != true)) {
-                    this.PokerInsTranRIDField = value;
-                    this.RaisePropertyChanged("PokerInsTranRID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RecStage {
-            get {
-                return this.RecStageField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RecStageField, value) != true)) {
-                    this.RecStageField = value;
-                    this.RaisePropertyChanged("RecStage");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> RecStatus {
-            get {
-                return this.RecStatusField;
-            }
-            set {
-                if ((this.RecStatusField.Equals(value) != true)) {
-                    this.RecStatusField = value;
-                    this.RaisePropertyChanged("RecStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RecType {
-            get {
-                return this.RecTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RecTypeField, value) != true)) {
-                    this.RecTypeField = value;
-                    this.RaisePropertyChanged("RecType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RecordState {
-            get {
-                return this.RecordStateField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
-                    this.RecordStateField = value;
-                    this.RaisePropertyChanged("RecordState");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> RowID {
-            get {
-                return this.RowIDField;
-            }
-            set {
-                if ((this.RowIDField.Equals(value) != true)) {
-                    this.RowIDField = value;
-                    this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> UpdBy {
-            get {
-                return this.UpdByField;
-            }
-            set {
-                if ((this.UpdByField.Equals(value) != true)) {
-                    this.UpdByField = value;
-                    this.RaisePropertyChanged("UpdBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> UpdDT {
-            get {
-                return this.UpdDTField;
-            }
-            set {
-                if ((this.UpdDTField.Equals(value) != true)) {
-                    this.UpdDTField = value;
-                    this.RaisePropertyChanged("UpdDT");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranAgentCapitalLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerTranAgentCapitalLstRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pPokerTranRIDField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pPokerTranRID {
-            get {
-                return this.pPokerTranRIDField;
-            }
-            set {
-                if ((this.pPokerTranRIDField.Equals(value) != true)) {
-                    this.pPokerTranRIDField = value;
-                    this.RaisePropertyChanged("pPokerTranRID");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerTranAgentRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetProcessPokerTranAgentRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string PokaiAppRIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> PokerTranRIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.SetProcessPokerTranAgentItem[] pAgentListField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.AmtItem[] pChipAmtListField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRecStageField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.AmtItem[] pTableChipAmtListField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pTableRIDField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string PokaiAppRID {
-            get {
-                return this.PokaiAppRIDField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.PokaiAppRIDField, value) != true)) {
-                    this.PokaiAppRIDField = value;
-                    this.RaisePropertyChanged("PokaiAppRID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> PokerTranRID {
-            get {
-                return this.PokerTranRIDField;
-            }
-            set {
-                if ((this.PokerTranRIDField.Equals(value) != true)) {
-                    this.PokerTranRIDField = value;
-                    this.RaisePropertyChanged("PokerTranRID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.SetProcessPokerTranAgentItem[] pAgentList {
-            get {
-                return this.pAgentListField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pAgentListField, value) != true)) {
-                    this.pAgentListField = value;
-                    this.RaisePropertyChanged("pAgentList");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.AmtItem[] pChipAmtList {
-            get {
-                return this.pChipAmtListField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pChipAmtListField, value) != true)) {
-                    this.pChipAmtListField = value;
-                    this.RaisePropertyChanged("pChipAmtList");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pRecStage {
-            get {
-                return this.pRecStageField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pRecStageField, value) != true)) {
-                    this.pRecStageField = value;
-                    this.RaisePropertyChanged("pRecStage");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.AmtItem[] pTableChipAmtList {
-            get {
-                return this.pTableChipAmtListField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pTableChipAmtListField, value) != true)) {
-                    this.pTableChipAmtListField = value;
-                    this.RaisePropertyChanged("pTableChipAmtList");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pTableRID {
-            get {
-                return this.pTableRIDField;
-            }
-            set {
-                if ((this.pTableRIDField.Equals(value) != true)) {
-                    this.pTableRIDField = value;
-                    this.RaisePropertyChanged("pTableRID");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerInsuranceTranDtl_byInsRIDRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerInsuranceTranDtl_byInsRIDRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pPokerInsTranRIDField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pPokerInsTranRID {
-            get {
-                return this.pPokerInsTranRIDField;
-            }
-            set {
-                if ((this.pPokerInsTranRIDField.Equals(value) != true)) {
-                    this.pPokerInsTranRIDField = value;
-                    this.RaisePropertyChanged("pPokerInsTranRID");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTableRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetTableRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pCageCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> pCompNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> pPageNumberField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> pPageSizeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRoomCNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pTableCNameField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pCageCodeIn {
-            get {
-                return this.pCageCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pCageCodeInField, value) != true)) {
-                    this.pCageCodeInField = value;
-                    this.RaisePropertyChanged("pCageCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> pCompNo {
-            get {
-                return this.pCompNoField;
-            }
-            set {
-                if ((this.pCompNoField.Equals(value) != true)) {
-                    this.pCompNoField = value;
-                    this.RaisePropertyChanged("pCompNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> pPageNumber {
-            get {
-                return this.pPageNumberField;
-            }
-            set {
-                if ((this.pPageNumberField.Equals(value) != true)) {
-                    this.pPageNumberField = value;
-                    this.RaisePropertyChanged("pPageNumber");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> pPageSize {
-            get {
-                return this.pPageSizeField;
-            }
-            set {
-                if ((this.pPageSizeField.Equals(value) != true)) {
-                    this.pPageSizeField = value;
-                    this.RaisePropertyChanged("pPageSize");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pRoomCName {
-            get {
-                return this.pRoomCNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pRoomCNameField, value) != true)) {
-                    this.pRoomCNameField = value;
-                    this.RaisePropertyChanged("pRoomCName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pStatus {
-            get {
-                return this.pStatusField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pStatusField, value) != true)) {
-                    this.pStatusField = value;
-                    this.RaisePropertyChanged("pStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pTableCName {
-            get {
-                return this.pTableCNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pTableCNameField, value) != true)) {
-                    this.pTableCNameField = value;
-                    this.RaisePropertyChanged("pTableCName");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerInsuranceTranDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetProcessPokerInsuranceTranDtlRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.SetProcessPokerInsuranceTranDtlItem[] pLstField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pPokerTranRIDField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.SetProcessPokerInsuranceTranDtlItem[] pLst {
-            get {
-                return this.pLstField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pLstField, value) != true)) {
-                    this.pLstField = value;
-                    this.RaisePropertyChanged("pLst");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pPokerTranRID {
-            get {
-                return this.pPokerTranRIDField;
-            }
-            set {
-                if ((this.pPokerTranRIDField.Equals(value) != true)) {
-                    this.pPokerTranRIDField = value;
-                    this.RaisePropertyChanged("pPokerTranRID");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerInsuranceTranDtlItem", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetProcessPokerInsuranceTranDtlItem : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string AgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> AmountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CardDetailField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> CrtByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> CrtTimestampField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> InsuranceAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> InsuranceRateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> OutsField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> PokerInsTranRIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RecStageField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> RecStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RecTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RecordStateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> RowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> UpdByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> UpdDTField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string AgentCodeIn {
-            get {
-                return this.AgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
-                    this.AgentCodeInField = value;
-                    this.RaisePropertyChanged("AgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> Amount {
-            get {
-                return this.AmountField;
-            }
-            set {
-                if ((this.AmountField.Equals(value) != true)) {
-                    this.AmountField = value;
-                    this.RaisePropertyChanged("Amount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string CardDetail {
-            get {
-                return this.CardDetailField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.CardDetailField, value) != true)) {
-                    this.CardDetailField = value;
-                    this.RaisePropertyChanged("CardDetail");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> CrtBy {
-            get {
-                return this.CrtByField;
-            }
-            set {
-                if ((this.CrtByField.Equals(value) != true)) {
-                    this.CrtByField = value;
-                    this.RaisePropertyChanged("CrtBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> CrtTimestamp {
-            get {
-                return this.CrtTimestampField;
-            }
-            set {
-                if ((this.CrtTimestampField.Equals(value) != true)) {
-                    this.CrtTimestampField = value;
-                    this.RaisePropertyChanged("CrtTimestamp");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> InsuranceAmt {
-            get {
-                return this.InsuranceAmtField;
-            }
-            set {
-                if ((this.InsuranceAmtField.Equals(value) != true)) {
-                    this.InsuranceAmtField = value;
-                    this.RaisePropertyChanged("InsuranceAmt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> InsuranceRate {
-            get {
-                return this.InsuranceRateField;
-            }
-            set {
-                if ((this.InsuranceRateField.Equals(value) != true)) {
-                    this.InsuranceRateField = value;
-                    this.RaisePropertyChanged("InsuranceRate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> Outs {
-            get {
-                return this.OutsField;
-            }
-            set {
-                if ((this.OutsField.Equals(value) != true)) {
-                    this.OutsField = value;
-                    this.RaisePropertyChanged("Outs");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> PokerInsTranRID {
-            get {
-                return this.PokerInsTranRIDField;
-            }
-            set {
-                if ((this.PokerInsTranRIDField.Equals(value) != true)) {
-                    this.PokerInsTranRIDField = value;
-                    this.RaisePropertyChanged("PokerInsTranRID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RecStage {
-            get {
-                return this.RecStageField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RecStageField, value) != true)) {
-                    this.RecStageField = value;
-                    this.RaisePropertyChanged("RecStage");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> RecStatus {
-            get {
-                return this.RecStatusField;
-            }
-            set {
-                if ((this.RecStatusField.Equals(value) != true)) {
-                    this.RecStatusField = value;
-                    this.RaisePropertyChanged("RecStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RecType {
-            get {
-                return this.RecTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RecTypeField, value) != true)) {
-                    this.RecTypeField = value;
-                    this.RaisePropertyChanged("RecType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RecordState {
-            get {
-                return this.RecordStateField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
-                    this.RecordStateField = value;
-                    this.RaisePropertyChanged("RecordState");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> RowID {
-            get {
-                return this.RowIDField;
-            }
-            set {
-                if ((this.RowIDField.Equals(value) != true)) {
-                    this.RowIDField = value;
-                    this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> UpdBy {
-            get {
-                return this.UpdByField;
-            }
-            set {
-                if ((this.UpdByField.Equals(value) != true)) {
-                    this.UpdByField = value;
-                    this.RaisePropertyChanged("UpdBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> UpdDT {
-            get {
-                return this.UpdDTField;
-            }
-            set {
-                if ((this.UpdDTField.Equals(value) != true)) {
-                    this.UpdDTField = value;
-                    this.RaisePropertyChanged("UpdDT");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerAgentRollLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerAgentRollLstRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pCageCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int pCompNoField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pCageCodeIn {
-            get {
-                return this.pCageCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pCageCodeInField, value) != true)) {
-                    this.pCageCodeInField = value;
-                    this.RaisePropertyChanged("pCageCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int pCompNo {
-            get {
-                return this.pCompNoField;
-            }
-            set {
-                if ((this.pCompNoField.Equals(value) != true)) {
-                    this.pCompNoField = value;
-                    this.RaisePropertyChanged("pCompNo");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerReserveLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerReserveLstRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pCageCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> pCompNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pGameTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pPokerTranRIDField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCodeIn {
-            get {
-                return this.pAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
-                    this.pAgentCodeInField = value;
-                    this.RaisePropertyChanged("pAgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pCageCodeIn {
-            get {
-                return this.pCageCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pCageCodeInField, value) != true)) {
-                    this.pCageCodeInField = value;
-                    this.RaisePropertyChanged("pCageCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> pCompNo {
-            get {
-                return this.pCompNoField;
-            }
-            set {
-                if ((this.pCompNoField.Equals(value) != true)) {
-                    this.pCompNoField = value;
-                    this.RaisePropertyChanged("pCompNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pGameType {
-            get {
-                return this.pGameTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pGameTypeField, value) != true)) {
-                    this.pGameTypeField = value;
-                    this.RaisePropertyChanged("pGameType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pPokerTranRID {
-            get {
-                return this.pPokerTranRIDField;
-            }
-            set {
-                if ((this.pPokerTranRIDField.Equals(value) != true)) {
-                    this.pPokerTranRIDField = value;
-                    this.RaisePropertyChanged("pPokerTranRID");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerReserveRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetPokerReserveRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.PokerReserveItem[] pLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.PokerReserveItem[] pLst {
-            get {
-                return this.pLstField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pLstField, value) != true)) {
-                    this.pLstField = value;
-                    this.RaisePropertyChanged("pLst");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PokerReserveItem", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class PokerReserveItem : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string AgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CageCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int CompNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> CrtByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> CrtTimestampField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string GameTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> PokerAgentRollRIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> PokerDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> PokerReserveRIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long PokerTranRIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RecStageField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RecordStateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> ReservedCountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> ReservedDTField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> UpdByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> UptDTField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string AgentCodeIn {
-            get {
-                return this.AgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
-                    this.AgentCodeInField = value;
-                    this.RaisePropertyChanged("AgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string CageCodeIn {
-            get {
-                return this.CageCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.CageCodeInField, value) != true)) {
-                    this.CageCodeInField = value;
-                    this.RaisePropertyChanged("CageCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int CompNo {
-            get {
-                return this.CompNoField;
-            }
-            set {
-                if ((this.CompNoField.Equals(value) != true)) {
-                    this.CompNoField = value;
-                    this.RaisePropertyChanged("CompNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> CrtBy {
-            get {
-                return this.CrtByField;
-            }
-            set {
-                if ((this.CrtByField.Equals(value) != true)) {
-                    this.CrtByField = value;
-                    this.RaisePropertyChanged("CrtBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> CrtTimestamp {
-            get {
-                return this.CrtTimestampField;
-            }
-            set {
-                if ((this.CrtTimestampField.Equals(value) != true)) {
-                    this.CrtTimestampField = value;
-                    this.RaisePropertyChanged("CrtTimestamp");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string GameType {
-            get {
-                return this.GameTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.GameTypeField, value) != true)) {
-                    this.GameTypeField = value;
-                    this.RaisePropertyChanged("GameType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> PokerAgentRollRID {
-            get {
-                return this.PokerAgentRollRIDField;
-            }
-            set {
-                if ((this.PokerAgentRollRIDField.Equals(value) != true)) {
-                    this.PokerAgentRollRIDField = value;
-                    this.RaisePropertyChanged("PokerAgentRollRID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> PokerDate {
-            get {
-                return this.PokerDateField;
-            }
-            set {
-                if ((this.PokerDateField.Equals(value) != true)) {
-                    this.PokerDateField = value;
-                    this.RaisePropertyChanged("PokerDate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> PokerReserveRID {
-            get {
-                return this.PokerReserveRIDField;
-            }
-            set {
-                if ((this.PokerReserveRIDField.Equals(value) != true)) {
-                    this.PokerReserveRIDField = value;
-                    this.RaisePropertyChanged("PokerReserveRID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long PokerTranRID {
-            get {
-                return this.PokerTranRIDField;
-            }
-            set {
-                if ((this.PokerTranRIDField.Equals(value) != true)) {
-                    this.PokerTranRIDField = value;
-                    this.RaisePropertyChanged("PokerTranRID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RecStage {
-            get {
-                return this.RecStageField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RecStageField, value) != true)) {
-                    this.RecStageField = value;
-                    this.RaisePropertyChanged("RecStage");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RecordState {
-            get {
-                return this.RecordStateField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
-                    this.RecordStateField = value;
-                    this.RaisePropertyChanged("RecordState");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> ReservedCount {
-            get {
-                return this.ReservedCountField;
-            }
-            set {
-                if ((this.ReservedCountField.Equals(value) != true)) {
-                    this.ReservedCountField = value;
-                    this.RaisePropertyChanged("ReservedCount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> ReservedDT {
-            get {
-                return this.ReservedDTField;
-            }
-            set {
-                if ((this.ReservedDTField.Equals(value) != true)) {
-                    this.ReservedDTField = value;
-                    this.RaisePropertyChanged("ReservedDT");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> UpdBy {
-            get {
-                return this.UpdByField;
-            }
-            set {
-                if ((this.UpdByField.Equals(value) != true)) {
-                    this.UpdByField = value;
-                    this.RaisePropertyChanged("UpdBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> UptDT {
-            get {
-                return this.UptDTField;
-            }
-            set {
-                if ((this.UptDTField.Equals(value) != true)) {
-                    this.UptDTField = value;
-                    this.RaisePropertyChanged("UptDT");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerAgentRollDtl_ByRowIDRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerAgentRollDtl_ByRowIDRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pPokerAgentRollRIDField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pPokerAgentRollRID {
-            get {
-                return this.pPokerAgentRollRIDField;
-            }
-            set {
-                if ((this.pPokerAgentRollRIDField.Equals(value) != true)) {
-                    this.pPokerAgentRollRIDField = value;
-                    this.RaisePropertyChanged("pPokerAgentRollRID");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerAgentRollRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetProcessPokerAgentRollRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int MainCompNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.PokerAgentRollItem[] PokerAgentRollListField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int MainCompNo {
-            get {
-                return this.MainCompNoField;
-            }
-            set {
-                if ((this.MainCompNoField.Equals(value) != true)) {
-                    this.MainCompNoField = value;
-                    this.RaisePropertyChanged("MainCompNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.PokerAgentRollItem[] PokerAgentRollList {
-            get {
-                return this.PokerAgentRollListField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.PokerAgentRollListField, value) != true)) {
-                    this.PokerAgentRollListField = value;
-                    this.RaisePropertyChanged("PokerAgentRollList");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PokerAgentRollItem", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class PokerAgentRollItem : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string AgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CageCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal CapitalAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal CashAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal ChipAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int CompNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CurrCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long PokerAgentRollRIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RecTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long UpdByField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string AgentCodeIn {
-            get {
-                return this.AgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
-                    this.AgentCodeInField = value;
-                    this.RaisePropertyChanged("AgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string CageCodeIn {
-            get {
-                return this.CageCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.CageCodeInField, value) != true)) {
-                    this.CageCodeInField = value;
-                    this.RaisePropertyChanged("CageCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal CapitalAmt {
-            get {
-                return this.CapitalAmtField;
-            }
-            set {
-                if ((this.CapitalAmtField.Equals(value) != true)) {
-                    this.CapitalAmtField = value;
-                    this.RaisePropertyChanged("CapitalAmt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal CashAmt {
-            get {
-                return this.CashAmtField;
-            }
-            set {
-                if ((this.CashAmtField.Equals(value) != true)) {
-                    this.CashAmtField = value;
-                    this.RaisePropertyChanged("CashAmt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal ChipAmt {
-            get {
-                return this.ChipAmtField;
-            }
-            set {
-                if ((this.ChipAmtField.Equals(value) != true)) {
-                    this.ChipAmtField = value;
-                    this.RaisePropertyChanged("ChipAmt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int CompNo {
-            get {
-                return this.CompNoField;
-            }
-            set {
-                if ((this.CompNoField.Equals(value) != true)) {
-                    this.CompNoField = value;
-                    this.RaisePropertyChanged("CompNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string CurrCode {
-            get {
-                return this.CurrCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.CurrCodeField, value) != true)) {
-                    this.CurrCodeField = value;
-                    this.RaisePropertyChanged("CurrCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long PokerAgentRollRID {
-            get {
-                return this.PokerAgentRollRIDField;
-            }
-            set {
-                if ((this.PokerAgentRollRIDField.Equals(value) != true)) {
-                    this.PokerAgentRollRIDField = value;
-                    this.RaisePropertyChanged("PokerAgentRollRID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RecType {
-            get {
-                return this.RecTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RecTypeField, value) != true)) {
-                    this.RecTypeField = value;
-                    this.RaisePropertyChanged("RecType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long UpdBy {
-            get {
-                return this.UpdByField;
-            }
-            set {
-                if ((this.UpdByField.Equals(value) != true)) {
-                    this.UpdByField = value;
-                    this.RaisePropertyChanged("UpdBy");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerTranLstRt : RollsMary.Poker.PokerService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int pCompNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pCurrCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pFromDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRecStageField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pTableCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pToDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pTranAgentRecStatusField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCodeIn {
-            get {
-                return this.pAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
-                    this.pAgentCodeInField = value;
-                    this.RaisePropertyChanged("pAgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int pCompNo {
-            get {
-                return this.pCompNoField;
-            }
-            set {
-                if ((this.pCompNoField.Equals(value) != true)) {
-                    this.pCompNoField = value;
-                    this.RaisePropertyChanged("pCompNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pCurrCode {
-            get {
-                return this.pCurrCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
-                    this.pCurrCodeField = value;
-                    this.RaisePropertyChanged("pCurrCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pFromDate {
-            get {
-                return this.pFromDateField;
-            }
-            set {
-                if ((this.pFromDateField.Equals(value) != true)) {
-                    this.pFromDateField = value;
-                    this.RaisePropertyChanged("pFromDate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pRecStage {
-            get {
-                return this.pRecStageField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pRecStageField, value) != true)) {
-                    this.pRecStageField = value;
-                    this.RaisePropertyChanged("pRecStage");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pTableCodeIn {
-            get {
-                return this.pTableCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pTableCodeInField, value) != true)) {
-                    this.pTableCodeInField = value;
-                    this.RaisePropertyChanged("pTableCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pToDate {
-            get {
-                return this.pToDateField;
-            }
-            set {
-                if ((this.pToDateField.Equals(value) != true)) {
-                    this.pToDateField = value;
-                    this.RaisePropertyChanged("pToDate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pTranAgentRecStatus {
-            get {
-                return this.pTranAgentRecStatusField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pTranAgentRecStatusField, value) != true)) {
-                    this.pTranAgentRecStatusField = value;
-                    this.RaisePropertyChanged("pTranAgentRecStatus");
-                }
+                this.pUpdByField = value;
             }
         }
     }
@@ -3955,6 +1254,98 @@ namespace RollsMary.Poker.PokerService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="InsRatioItem", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class InsRatioItem : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal RatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AgentCodeIn {
+            get {
+                return this.AgentCodeInField;
+            }
+            set {
+                this.AgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Ratio {
+            get {
+                return this.RatioField;
+            }
+            set {
+                this.RatioField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                this.RecordStateField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerTranRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessPokerTranRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.SetProcessPokerTranPlayerItem[] PokerTranPlayerItemLstField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.SetProcessPokerTranPokerItem[] PokerTranPokerItemLstField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pCompNoField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.SetProcessPokerTranPlayerItem[] PokerTranPlayerItemLst {
+            get {
+                return this.PokerTranPlayerItemLstField;
+            }
+            set {
+                this.PokerTranPlayerItemLstField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.SetProcessPokerTranPokerItem[] PokerTranPokerItemLst {
+            get {
+                return this.PokerTranPokerItemLstField;
+            }
+            set {
+                this.PokerTranPokerItemLstField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                this.pCompNoField = value;
             }
         }
     }
@@ -4499,6 +1890,39 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerTranRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetPokerTranRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.setPokerTranItem[] pLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                this.pCompNoField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.setPokerTranItem[] pLst {
+            get {
+                return this.pLstField;
+            }
+            set {
+                this.pLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="setPokerTranItem", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
     public partial class setPokerTranItem : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -4976,6 +2400,948 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranCentreResponse_ByRowIDRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerTranCentreResponse_ByRowIDRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pPokerTranCentreRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRecTypeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pPokerTranCentreRID {
+            get {
+                return this.pPokerTranCentreRIDField;
+            }
+            set {
+                this.pPokerTranCentreRIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRecType {
+            get {
+                return this.pRecTypeField;
+            }
+            set {
+                this.pRecTypeField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerSettlementTranRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerSettlementTranRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pPokerTranRIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pPokerTranRID {
+            get {
+                return this.pPokerTranRIDField;
+            }
+            set {
+                this.pPokerTranRIDField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerTranCentreApprovalRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetPokerTranCentreApprovalRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal pCapitalCashAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal pFundAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pRowidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal pCapitalCashAmt {
+            get {
+                return this.pCapitalCashAmtField;
+            }
+            set {
+                this.pCapitalCashAmtField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal pFundAmt {
+            get {
+                return this.pFundAmtField;
+            }
+            set {
+                this.pFundAmtField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pRowid {
+            get {
+                return this.pRowidField;
+            }
+            set {
+                this.pRowidField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                this.pStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                this.pUpdByField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerAddCapitalRequestRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessPokerAddCapitalRequestRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int MainCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.PokerAddCapitalItem[] PokerAddCapitalListField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int MainCompNo {
+            get {
+                return this.MainCompNoField;
+            }
+            set {
+                this.MainCompNoField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.PokerAddCapitalItem[] PokerAddCapitalList {
+            get {
+                return this.PokerAddCapitalListField;
+            }
+            set {
+                this.PokerAddCapitalListField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PokerAddCapitalItem", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class PokerAddCapitalItem : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AgentCommRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal CapitalAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal CapitalCashAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal CapitalMAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CapitalTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal ChipAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal CompCommRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string HasIVRField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IVRPWDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PokaiAppRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long PokerAgentRollRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long PokerTranRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecStageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UUIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long UpdByField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AgentCodeIn {
+            get {
+                return this.AgentCodeInField;
+            }
+            set {
+                this.AgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal AgentCommRate {
+            get {
+                return this.AgentCommRateField;
+            }
+            set {
+                this.AgentCommRateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal CapitalAmt {
+            get {
+                return this.CapitalAmtField;
+            }
+            set {
+                this.CapitalAmtField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal CapitalCashAmt {
+            get {
+                return this.CapitalCashAmtField;
+            }
+            set {
+                this.CapitalCashAmtField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal CapitalMAmt {
+            get {
+                return this.CapitalMAmtField;
+            }
+            set {
+                this.CapitalMAmtField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CapitalType {
+            get {
+                return this.CapitalTypeField;
+            }
+            set {
+                this.CapitalTypeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal ChipAmt {
+            get {
+                return this.ChipAmtField;
+            }
+            set {
+                this.ChipAmtField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal CompCommRate {
+            get {
+                return this.CompCommRateField;
+            }
+            set {
+                this.CompCommRateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string HasIVR {
+            get {
+                return this.HasIVRField;
+            }
+            set {
+                this.HasIVRField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IVRPWD {
+            get {
+                return this.IVRPWDField;
+            }
+            set {
+                this.IVRPWDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PokaiAppRID {
+            get {
+                return this.PokaiAppRIDField;
+            }
+            set {
+                this.PokaiAppRIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long PokerAgentRollRID {
+            get {
+                return this.PokerAgentRollRIDField;
+            }
+            set {
+                this.PokerAgentRollRIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long PokerTranRID {
+            get {
+                return this.PokerTranRIDField;
+            }
+            set {
+                this.PokerTranRIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecStage {
+            get {
+                return this.RecStageField;
+            }
+            set {
+                this.RecStageField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                this.RowIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UUID {
+            get {
+                return this.UUIDField;
+            }
+            set {
+                this.UUIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long UpdBy {
+            get {
+                return this.UpdByField;
+            }
+            set {
+                this.UpdByField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GenPokerCommRateRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GenPokerCommRateRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pYearMthField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pYearMth {
+            get {
+                return this.pYearMthField;
+            }
+            set {
+                this.pYearMthField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerCommSetRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetPokerCommSetRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.PokerCommSetItem[] pLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.PokerCommSetItem[] pLst {
+            get {
+                return this.pLstField;
+            }
+            set {
+                this.pLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PokerCommSetItem", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class PokerCommSetItem : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> CommRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> CrtByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> CrtTimestampField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> UpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> UpdDTField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string YearMthField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AgentCodeIn {
+            get {
+                return this.AgentCodeInField;
+            }
+            set {
+                this.AgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> CommRate {
+            get {
+                return this.CommRateField;
+            }
+            set {
+                this.CommRateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> CrtBy {
+            get {
+                return this.CrtByField;
+            }
+            set {
+                this.CrtByField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> CrtTimestamp {
+            get {
+                return this.CrtTimestampField;
+            }
+            set {
+                this.CrtTimestampField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecStatus {
+            get {
+                return this.RecStatusField;
+            }
+            set {
+                this.RecStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                this.RecordStateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                this.RowIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> UpdBy {
+            get {
+                return this.UpdByField;
+            }
+            set {
+                this.UpdByField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> UpdDT {
+            get {
+                return this.UpdDTField;
+            }
+            set {
+                this.UpdDTField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string YearMth {
+            get {
+                return this.YearMthField;
+            }
+            set {
+                this.YearMthField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerInsuranceTranDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetPokerInsuranceTranDtlRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.PokerInsuranceTranDtlItem[] pLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.PokerInsuranceTranDtlItem[] pLst {
+            get {
+                return this.pLstField;
+            }
+            set {
+                this.pLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PokerInsuranceTranDtlItem", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class PokerInsuranceTranDtlItem : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> AmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CardDetailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> CrtByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> CrtTimestampField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> InsuranceAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> InsuranceRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> OutsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> PokerInsTranRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecStageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> RecStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> UpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> UpdDTField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AgentCodeIn {
+            get {
+                return this.AgentCodeInField;
+            }
+            set {
+                this.AgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> Amount {
+            get {
+                return this.AmountField;
+            }
+            set {
+                this.AmountField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CardDetail {
+            get {
+                return this.CardDetailField;
+            }
+            set {
+                this.CardDetailField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> CrtBy {
+            get {
+                return this.CrtByField;
+            }
+            set {
+                this.CrtByField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> CrtTimestamp {
+            get {
+                return this.CrtTimestampField;
+            }
+            set {
+                this.CrtTimestampField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> InsuranceAmt {
+            get {
+                return this.InsuranceAmtField;
+            }
+            set {
+                this.InsuranceAmtField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> InsuranceRate {
+            get {
+                return this.InsuranceRateField;
+            }
+            set {
+                this.InsuranceRateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> Outs {
+            get {
+                return this.OutsField;
+            }
+            set {
+                this.OutsField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> PokerInsTranRID {
+            get {
+                return this.PokerInsTranRIDField;
+            }
+            set {
+                this.PokerInsTranRIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecStage {
+            get {
+                return this.RecStageField;
+            }
+            set {
+                this.RecStageField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> RecStatus {
+            get {
+                return this.RecStatusField;
+            }
+            set {
+                this.RecStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecType {
+            get {
+                return this.RecTypeField;
+            }
+            set {
+                this.RecTypeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                this.RecordStateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                this.RowIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> UpdBy {
+            get {
+                return this.UpdByField;
+            }
+            set {
+                this.UpdByField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> UpdDT {
+            get {
+                return this.UpdDTField;
+            }
+            set {
+                this.UpdDTField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranAgentCapitalLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerTranAgentCapitalLstRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pPokerTranRIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pPokerTranRID {
+            get {
+                return this.pPokerTranRIDField;
+            }
+            set {
+                this.pPokerTranRIDField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerTranAgentRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessPokerTranAgentRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PokaiAppRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> PokerTranRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.SetProcessPokerTranAgentItem[] pAgentListField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.AmtItem[] pChipAmtListField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRecStageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.AmtItem[] pTableChipAmtListField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pTableRIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PokaiAppRID {
+            get {
+                return this.PokaiAppRIDField;
+            }
+            set {
+                this.PokaiAppRIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> PokerTranRID {
+            get {
+                return this.PokerTranRIDField;
+            }
+            set {
+                this.PokerTranRIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.SetProcessPokerTranAgentItem[] pAgentList {
+            get {
+                return this.pAgentListField;
+            }
+            set {
+                this.pAgentListField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.AmtItem[] pChipAmtList {
+            get {
+                return this.pChipAmtListField;
+            }
+            set {
+                this.pChipAmtListField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRecStage {
+            get {
+                return this.pRecStageField;
+            }
+            set {
+                this.pRecStageField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.AmtItem[] pTableChipAmtList {
+            get {
+                return this.pTableChipAmtListField;
+            }
+            set {
+                this.pTableChipAmtListField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pTableRID {
+            get {
+                return this.pTableRIDField;
+            }
+            set {
+                this.pTableRIDField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="AmtItem", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
     public partial class AmtItem : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -5149,764 +3515,896 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BaseRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerInsuranceTranDtl_byInsRIDRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetPokerInsuranceTranRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetPokerInsuranceRatioRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetProcessPokerSettlementRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetProcessPokerTranRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetPokerTranRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetPokerTranCentreApprovalRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetProcessPokerAddCapitalRequestRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetPokerCommSetRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetPokerInsuranceTranDtlRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetProcessPokerTranAgentRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetPokerReserveRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetProcessPokerAgentRollRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.SetBaseRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.BaseListRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranAgentLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerInsuranceTranDtlRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GenPokerInsuranceRatioLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerInsuranceTran_ByInsTranRIDRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranAgentLstbyFilterRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerInsuranceRatioRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerInsuranceTranRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTran_ByRowIDRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranCentreRequestRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranCentreRequestByRowIDRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranCentreResponse_ByRowIDRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerSettlementTranRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GenPokerCommRateRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerChipAmtAndLeaveAmtTypeRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranAgentCapitalLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerInsuranceTranDtl_byInsRIDRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetTableRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerAgentRollLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerReserveLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerAgentRollDtl_ByRowIDRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerCompanyLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranLstRp))]
-    public partial class BaseRp : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+    public partial class GetPokerInsuranceTranDtl_byInsRIDRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> ErrCodeField;
+        private long pPokerInsTranRIDField;
         
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string msgField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string msgInfoField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pPokerInsTranRID {
             get {
-                return this.extensionDataField;
+                return this.pPokerInsTranRIDField;
             }
             set {
-                this.extensionDataField = value;
+                this.pPokerInsTranRIDField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTableRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetTableRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> pCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> pPageNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> pPageSizeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRoomCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTableCNameField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCageCodeIn {
+            get {
+                return this.pCageCodeInField;
+            }
+            set {
+                this.pCageCodeInField = value;
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> ErrCode {
+        public System.Nullable<int> pCompNo {
             get {
-                return this.ErrCodeField;
+                return this.pCompNoField;
             }
             set {
-                if ((this.ErrCodeField.Equals(value) != true)) {
-                    this.ErrCodeField = value;
-                    this.RaisePropertyChanged("ErrCode");
-                }
+                this.pCompNoField = value;
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string msg {
+        public System.Nullable<int> pPageNumber {
             get {
-                return this.msgField;
+                return this.pPageNumberField;
             }
             set {
-                if ((object.ReferenceEquals(this.msgField, value) != true)) {
-                    this.msgField = value;
-                    this.RaisePropertyChanged("msg");
-                }
+                this.pPageNumberField = value;
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string msgInfo {
+        public System.Nullable<int> pPageSize {
             get {
-                return this.msgInfoField;
+                return this.pPageSizeField;
             }
             set {
-                if ((object.ReferenceEquals(this.msgInfoField, value) != true)) {
-                    this.msgInfoField = value;
-                    this.RaisePropertyChanged("msgInfo");
-                }
+                this.pPageSizeField = value;
             }
         }
         
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRoomCName {
+            get {
+                return this.pRoomCNameField;
+            }
+            set {
+                this.pRoomCNameField = value;
+            }
+        }
         
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                this.pStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTableCName {
+            get {
+                return this.pTableCNameField;
+            }
+            set {
+                this.pTableCNameField = value;
             }
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerInsuranceTranRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerInsuranceTranDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class SetPokerInsuranceTranRp : RollsMary.Poker.PokerService.BaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerInsuranceRatioRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetPokerInsuranceRatioRp : RollsMary.Poker.PokerService.BaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerSettlementRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetProcessPokerSettlementRp : RollsMary.Poker.PokerService.BaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerTranRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetProcessPokerTranRp : RollsMary.Poker.PokerService.BaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerTranRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetPokerTranRp : RollsMary.Poker.PokerService.BaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerTranCentreApprovalRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetPokerTranCentreApprovalRp : RollsMary.Poker.PokerService.BaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerAddCapitalRequestRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetProcessPokerAddCapitalRequestRp : RollsMary.Poker.PokerService.BaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerCommSetRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetPokerCommSetRp : RollsMary.Poker.PokerService.BaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerInsuranceTranDtlRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetPokerInsuranceTranDtlRp : RollsMary.Poker.PokerService.BaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerTranAgentRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetProcessPokerTranAgentRp : RollsMary.Poker.PokerService.BaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerReserveRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetPokerReserveRp : RollsMary.Poker.PokerService.BaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerAgentRollRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class SetProcessPokerAgentRollRp : RollsMary.Poker.PokerService.BaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetBaseRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
-    [System.SerializableAttribute()]
-    public partial class SetBaseRp : RollsMary.Poker.PokerService.BaseRp {
+    public partial class SetProcessPokerInsuranceTranDtlRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long ReturnRowIDField;
+        private RollsMary.Poker.PokerService.SetProcessPokerInsuranceTranDtlItem[] pLstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long[] ReturnRowIDListField;
+        private long pPokerTranRIDField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long ReturnRowID {
+        public RollsMary.Poker.PokerService.SetProcessPokerInsuranceTranDtlItem[] pLst {
             get {
-                return this.ReturnRowIDField;
+                return this.pLstField;
             }
             set {
-                if ((this.ReturnRowIDField.Equals(value) != true)) {
-                    this.ReturnRowIDField = value;
-                    this.RaisePropertyChanged("ReturnRowID");
-                }
+                this.pLstField = value;
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long[] ReturnRowIDList {
+        public long pPokerTranRID {
             get {
-                return this.ReturnRowIDListField;
+                return this.pPokerTranRIDField;
             }
             set {
-                if ((object.ReferenceEquals(this.ReturnRowIDListField, value) != true)) {
-                    this.ReturnRowIDListField = value;
-                    this.RaisePropertyChanged("ReturnRowIDList");
-                }
+                this.pPokerTranRIDField = value;
             }
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BaseListRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerInsuranceTranDtlItem", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranAgentLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerInsuranceTranDtlRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GenPokerInsuranceRatioLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerInsuranceTran_ByInsTranRIDRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranAgentLstbyFilterRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerInsuranceRatioRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerInsuranceTranRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTran_ByRowIDRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranCentreRequestRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranCentreRequestByRowIDRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranCentreResponse_ByRowIDRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerSettlementTranRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GenPokerCommRateRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerChipAmtAndLeaveAmtTypeRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranAgentCapitalLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerInsuranceTranDtl_byInsRIDRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetTableRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerAgentRollLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerReserveLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerAgentRollDtl_ByRowIDRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerCompanyLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Poker.PokerService.GetPokerTranLstRp))]
-    public partial class BaseListRp : RollsMary.Poker.PokerService.BaseRp {
+    public partial class SetProcessPokerInsuranceTranDtlItem : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wRecordCountField;
+        private string AgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> AmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CardDetailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> CrtByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> CrtTimestampField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> InsuranceAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> InsuranceRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> OutsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> PokerInsTranRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecStageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> RecStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> UpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> UpdDTField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wRecordCount {
+        public string AgentCodeIn {
             get {
-                return this.wRecordCountField;
+                return this.AgentCodeInField;
             }
             set {
-                if ((this.wRecordCountField.Equals(value) != true)) {
-                    this.wRecordCountField = value;
-                    this.RaisePropertyChanged("wRecordCount");
-                }
+                this.AgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> Amount {
+            get {
+                return this.AmountField;
+            }
+            set {
+                this.AmountField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CardDetail {
+            get {
+                return this.CardDetailField;
+            }
+            set {
+                this.CardDetailField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> CrtBy {
+            get {
+                return this.CrtByField;
+            }
+            set {
+                this.CrtByField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> CrtTimestamp {
+            get {
+                return this.CrtTimestampField;
+            }
+            set {
+                this.CrtTimestampField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> InsuranceAmt {
+            get {
+                return this.InsuranceAmtField;
+            }
+            set {
+                this.InsuranceAmtField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> InsuranceRate {
+            get {
+                return this.InsuranceRateField;
+            }
+            set {
+                this.InsuranceRateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> Outs {
+            get {
+                return this.OutsField;
+            }
+            set {
+                this.OutsField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> PokerInsTranRID {
+            get {
+                return this.PokerInsTranRIDField;
+            }
+            set {
+                this.PokerInsTranRIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecStage {
+            get {
+                return this.RecStageField;
+            }
+            set {
+                this.RecStageField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> RecStatus {
+            get {
+                return this.RecStatusField;
+            }
+            set {
+                this.RecStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecType {
+            get {
+                return this.RecTypeField;
+            }
+            set {
+                this.RecTypeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                this.RecordStateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                this.RowIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> UpdBy {
+            get {
+                return this.UpdByField;
+            }
+            set {
+                this.UpdByField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> UpdDT {
+            get {
+                return this.UpdDTField;
+            }
+            set {
+                this.UpdDTField = value;
             }
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranAgentLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerAgentRollLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class GetPokerTranAgentLstRp : RollsMary.Poker.PokerService.BaseListRp {
+    public partial class GetPokerAgentRollLstRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetPokerTranAgentLstResult[] wLstField;
+        private string pCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pCompNoField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetPokerTranAgentLstResult[] wLst {
+        public string pCageCodeIn {
             get {
-                return this.wLstField;
+                return this.pCageCodeInField;
             }
             set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
+                this.pCageCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                this.pCompNoField = value;
             }
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerInsuranceTranDtlRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerReserveLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class GetPokerInsuranceTranDtlRp : RollsMary.Poker.PokerService.BaseListRp {
+    public partial class GetPokerReserveLstRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetPokerInsuranceTranDtlResult wResultField;
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> pCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pGameTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pPokerTranRIDField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetPokerInsuranceTranDtlResult wResult {
+        public string pAgentCodeIn {
             get {
-                return this.wResultField;
+                return this.pAgentCodeInField;
             }
             set {
-                if ((object.ReferenceEquals(this.wResultField, value) != true)) {
-                    this.wResultField = value;
-                    this.RaisePropertyChanged("wResult");
-                }
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCageCodeIn {
+            get {
+                return this.pCageCodeInField;
+            }
+            set {
+                this.pCageCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                this.pCompNoField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pGameType {
+            get {
+                return this.pGameTypeField;
+            }
+            set {
+                this.pGameTypeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pPokerTranRID {
+            get {
+                return this.pPokerTranRIDField;
+            }
+            set {
+                this.pPokerTranRIDField = value;
             }
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GenPokerInsuranceRatioLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerReserveRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class GenPokerInsuranceRatioLstRp : RollsMary.Poker.PokerService.BaseListRp {
+    public partial class SetPokerReserveRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GenPokerInsuranceRatioResult[] wLstField;
+        private RollsMary.Poker.PokerService.PokerReserveItem[] pLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GenPokerInsuranceRatioResult[] wLst {
+        public RollsMary.Poker.PokerService.PokerReserveItem[] pLst {
             get {
-                return this.wLstField;
+                return this.pLstField;
             }
             set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
+                this.pLstField = value;
             }
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerInsuranceTran_ByInsTranRIDRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PokerReserveItem", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class GetPokerInsuranceTran_ByInsTranRIDRp : RollsMary.Poker.PokerService.BaseListRp {
+    public partial class PokerReserveItem : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetPokerInsuranceTran_ByInsTranRIDResult wResultField;
+        private string AgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> CrtByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> CrtTimestampField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string GameTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> PokerAgentRollRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> PokerDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> PokerReserveRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long PokerTranRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecStageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> ReservedCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> ReservedDTField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> UpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> UptDTField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetPokerInsuranceTran_ByInsTranRIDResult wResult {
+        public string AgentCodeIn {
             get {
-                return this.wResultField;
+                return this.AgentCodeInField;
             }
             set {
-                if ((object.ReferenceEquals(this.wResultField, value) != true)) {
-                    this.wResultField = value;
-                    this.RaisePropertyChanged("wResult");
-                }
+                this.AgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CageCodeIn {
+            get {
+                return this.CageCodeInField;
+            }
+            set {
+                this.CageCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CompNo {
+            get {
+                return this.CompNoField;
+            }
+            set {
+                this.CompNoField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> CrtBy {
+            get {
+                return this.CrtByField;
+            }
+            set {
+                this.CrtByField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> CrtTimestamp {
+            get {
+                return this.CrtTimestampField;
+            }
+            set {
+                this.CrtTimestampField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string GameType {
+            get {
+                return this.GameTypeField;
+            }
+            set {
+                this.GameTypeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> PokerAgentRollRID {
+            get {
+                return this.PokerAgentRollRIDField;
+            }
+            set {
+                this.PokerAgentRollRIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> PokerDate {
+            get {
+                return this.PokerDateField;
+            }
+            set {
+                this.PokerDateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> PokerReserveRID {
+            get {
+                return this.PokerReserveRIDField;
+            }
+            set {
+                this.PokerReserveRIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long PokerTranRID {
+            get {
+                return this.PokerTranRIDField;
+            }
+            set {
+                this.PokerTranRIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecStage {
+            get {
+                return this.RecStageField;
+            }
+            set {
+                this.RecStageField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                this.RecordStateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> ReservedCount {
+            get {
+                return this.ReservedCountField;
+            }
+            set {
+                this.ReservedCountField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> ReservedDT {
+            get {
+                return this.ReservedDTField;
+            }
+            set {
+                this.ReservedDTField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> UpdBy {
+            get {
+                return this.UpdByField;
+            }
+            set {
+                this.UpdByField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> UptDT {
+            get {
+                return this.UptDTField;
+            }
+            set {
+                this.UptDTField = value;
             }
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranAgentLstbyFilterRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerAgentRollDtl_ByRowIDRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class GetPokerTranAgentLstbyFilterRp : RollsMary.Poker.PokerService.BaseListRp {
+    public partial class GetPokerAgentRollDtl_ByRowIDRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetPokerTranAgentLstbyFilterResult[] wLstField;
+        private long pPokerAgentRollRIDField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetPokerTranAgentLstbyFilterResult[] wLst {
+        public long pPokerAgentRollRID {
             get {
-                return this.wLstField;
+                return this.pPokerAgentRollRIDField;
             }
             set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
+                this.pPokerAgentRollRIDField = value;
             }
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerInsuranceRatioRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerAgentRollRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class GetPokerInsuranceRatioRp : RollsMary.Poker.PokerService.BaseListRp {
+    public partial class SetProcessPokerAgentRollRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetPokerInsuranceRatioResult[] wLstField;
+        private int MainCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.PokerAgentRollItem[] PokerAgentRollListField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetPokerInsuranceRatioResult[] wLst {
+        public int MainCompNo {
             get {
-                return this.wLstField;
+                return this.MainCompNoField;
             }
             set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
+                this.MainCompNoField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.PokerAgentRollItem[] PokerAgentRollList {
+            get {
+                return this.PokerAgentRollListField;
+            }
+            set {
+                this.PokerAgentRollListField = value;
             }
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerInsuranceTranRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PokerAgentRollItem", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class GetPokerInsuranceTranRp : RollsMary.Poker.PokerService.BaseListRp {
+    public partial class PokerAgentRollItem : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetPokerInsuranceTranResult[] wLstField;
+        private string AgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal CapitalAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal CashAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal ChipAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long PokerAgentRollRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long UpdByField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetPokerInsuranceTranResult[] wLst {
+        public string AgentCodeIn {
             get {
-                return this.wLstField;
+                return this.AgentCodeInField;
             }
             set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
+                this.AgentCodeInField = value;
             }
         }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTran_ByRowIDRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerTran_ByRowIDRp : RollsMary.Poker.PokerService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetPokerTran_ByRowIDResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetPokerTran_ByRowIDResult[] wLst {
+        public string CageCodeIn {
             get {
-                return this.wLstField;
+                return this.CageCodeInField;
             }
             set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
+                this.CageCodeInField = value;
             }
         }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranCentreRequestRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerTranCentreRequestRp : RollsMary.Poker.PokerService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetPokerTranCentreRequestResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetPokerTranCentreRequestResult[] wLst {
+        public decimal CapitalAmt {
             get {
-                return this.wLstField;
+                return this.CapitalAmtField;
             }
             set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
+                this.CapitalAmtField = value;
             }
         }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranCentreRequestByRowIDRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerTranCentreRequestByRowIDRp : RollsMary.Poker.PokerService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetPokerTranCentreRequestByRowIDResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetPokerTranCentreRequestByRowIDResult[] wLst {
+        public decimal CashAmt {
             get {
-                return this.wLstField;
+                return this.CashAmtField;
             }
             set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
+                this.CashAmtField = value;
             }
         }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranCentreResponse_ByRowIDRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerTranCentreResponse_ByRowIDRp : RollsMary.Poker.PokerService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetPokerTranCentreResponse_ByRowIDResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetPokerTranCentreResponse_ByRowIDResult[] wLst {
+        public decimal ChipAmt {
             get {
-                return this.wLstField;
+                return this.ChipAmtField;
             }
             set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
+                this.ChipAmtField = value;
             }
         }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerSettlementTranRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerSettlementTranRp : RollsMary.Poker.PokerService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetPokerSettlementTranResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetPokerSettlementTranResult[] wLst {
+        public int CompNo {
             get {
-                return this.wLstField;
+                return this.CompNoField;
             }
             set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
+                this.CompNoField = value;
             }
         }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GenPokerCommRateRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GenPokerCommRateRp : RollsMary.Poker.PokerService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GenPokerCommRateResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GenPokerCommRateResult[] wLst {
+        public string CurrCode {
             get {
-                return this.wLstField;
+                return this.CurrCodeField;
             }
             set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
+                this.CurrCodeField = value;
             }
         }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerChipAmtAndLeaveAmtTypeRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerChipAmtAndLeaveAmtTypeRp : RollsMary.Poker.PokerService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetPokerChipAmtAndLeaveAmtTypeResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetPokerChipAmtAndLeaveAmtTypeResult[] wLst {
+        public long PokerAgentRollRID {
             get {
-                return this.wLstField;
+                return this.PokerAgentRollRIDField;
             }
             set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
+                this.PokerAgentRollRIDField = value;
             }
         }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranAgentCapitalLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerTranAgentCapitalLstRp : RollsMary.Poker.PokerService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetPokerTranAgentCapitalLstResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetPokerTranAgentCapitalLstResult[] wLst {
+        public string RecType {
             get {
-                return this.wLstField;
+                return this.RecTypeField;
             }
             set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
+                this.RecTypeField = value;
             }
         }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerInsuranceTranDtl_byInsRIDRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerInsuranceTranDtl_byInsRIDRp : RollsMary.Poker.PokerService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetPokerInsuranceTranDtl_byInsRIDResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetPokerInsuranceTranDtl_byInsRIDResult[] wLst {
+        public long UpdBy {
             get {
-                return this.wLstField;
+                return this.UpdByField;
             }
             set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTableRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetTableRp : RollsMary.Poker.PokerService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetTableResult[] wLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetTableResult[] wLst {
-            get {
-                return this.wLstField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerAgentRollLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerAgentRollLstRp : RollsMary.Poker.PokerService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetPokerAgentRollLstResult[] wResultField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetPokerAgentRollLstResult[] wResult {
-            get {
-                return this.wResultField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wResultField, value) != true)) {
-                    this.wResultField = value;
-                    this.RaisePropertyChanged("wResult");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerReserveLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerReserveLstRp : RollsMary.Poker.PokerService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetPokerReserveLstResult[] wLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetPokerReserveLstResult[] wLst {
-            get {
-                return this.wLstField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerAgentRollDtl_ByRowIDRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerAgentRollDtl_ByRowIDRp : RollsMary.Poker.PokerService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetPokerAgentRollDtl_ByRowIDResult[] wResultField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetPokerAgentRollDtl_ByRowIDResult[] wResult {
-            get {
-                return this.wResultField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wResultField, value) != true)) {
-                    this.wResultField = value;
-                    this.RaisePropertyChanged("wResult");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerCompanyLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
-    [System.SerializableAttribute()]
-    public partial class GetPokerCompanyLstRp : RollsMary.Poker.PokerService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Poker.PokerService.GetPokerCompanyLstResult[] wLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Poker.PokerService.GetPokerCompanyLstResult[] wLst {
-            get {
-                return this.wLstField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
+                this.UpdByField = value;
             }
         }
     }
@@ -5915,7 +4413,7 @@ namespace RollsMary.Poker.PokerService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class GetPokerTranLstRp : RollsMary.Poker.PokerService.BaseListRp {
+    public partial class GetPokerTranLstRp : RollsMary.Base.BaseService.BaseListRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Poker.PokerService.GetPokerTranLstResult[] wLstField;
@@ -5926,10 +4424,7 @@ namespace RollsMary.Poker.PokerService {
                 return this.wLstField;
             }
             set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
+                this.wLstField = value;
             }
         }
     }
@@ -6455,6 +4950,143 @@ namespace RollsMary.Poker.PokerService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerInsuranceTranRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetPokerInsuranceTranRp : RollsMary.Base.BaseService.BaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerInsuranceRatioRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetPokerInsuranceRatioRp : RollsMary.Base.BaseService.BaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerSettlementRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessPokerSettlementRp : RollsMary.Base.BaseService.BaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerTranRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessPokerTranRp : RollsMary.Base.BaseService.BaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerTranRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetPokerTranRp : RollsMary.Base.BaseService.BaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerTranCentreApprovalRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetPokerTranCentreApprovalRp : RollsMary.Base.BaseService.BaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerAddCapitalRequestRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessPokerAddCapitalRequestRp : RollsMary.Base.BaseService.BaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerCommSetRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetPokerCommSetRp : RollsMary.Base.BaseService.BaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerInsuranceTranDtlRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetPokerInsuranceTranDtlRp : RollsMary.Base.BaseService.BaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerTranAgentRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessPokerTranAgentRp : RollsMary.Base.BaseService.BaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerReserveRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetPokerReserveRp : RollsMary.Base.BaseService.BaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessPokerAgentRollRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessPokerAgentRollRp : RollsMary.Base.BaseService.BaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetBaseRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
+    [System.SerializableAttribute()]
+    public partial class SetBaseRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long ReturnRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long[] ReturnRowIDListField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long ReturnRowID {
+            get {
+                return this.ReturnRowIDField;
+            }
+            set {
+                this.ReturnRowIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long[] ReturnRowIDList {
+            get {
+                return this.ReturnRowIDListField;
+            }
+            set {
+                this.ReturnRowIDListField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranAgentLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerTranAgentLstRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerTranAgentLstResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerTranAgentLstResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
             }
         }
     }
@@ -7162,6 +5794,26 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerInsuranceTranDtlRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerInsuranceTranDtlRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerInsuranceTranDtlResult wResultField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerInsuranceTranDtlResult wResult {
+            get {
+                return this.wResultField;
+            }
+            set {
+                this.wResultField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerInsuranceTranDtlResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext")]
     [System.SerializableAttribute()]
     public partial class GetPokerInsuranceTranDtlResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -7527,6 +6179,26 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GenPokerInsuranceRatioLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GenPokerInsuranceRatioLstRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GenPokerInsuranceRatioResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GenPokerInsuranceRatioResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GenPokerInsuranceRatioResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext")]
     [System.SerializableAttribute()]
     public partial class GenPokerInsuranceRatioResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -7662,6 +6334,26 @@ namespace RollsMary.Poker.PokerService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerInsuranceTran_ByInsTranRIDRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerInsuranceTran_ByInsTranRIDRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerInsuranceTran_ByInsTranRIDResult wResultField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerInsuranceTran_ByInsTranRIDResult wResult {
+            get {
+                return this.wResultField;
+            }
+            set {
+                this.wResultField = value;
             }
         }
     }
@@ -7921,6 +6613,26 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranAgentLstbyFilterRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerTranAgentLstbyFilterRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerTranAgentLstbyFilterResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerTranAgentLstbyFilterResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranAgentLstbyFilterResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext")]
     [System.SerializableAttribute()]
     public partial class GetPokerTranAgentLstbyFilterResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -8094,6 +6806,26 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerInsuranceRatioRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerInsuranceRatioRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerInsuranceRatioResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerInsuranceRatioResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerInsuranceRatioResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext")]
     [System.SerializableAttribute()]
     public partial class GetPokerInsuranceRatioResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -8261,6 +6993,26 @@ namespace RollsMary.Poker.PokerService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerInsuranceTranRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerInsuranceTranRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerInsuranceTranResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerInsuranceTranResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
             }
         }
     }
@@ -8514,6 +7266,26 @@ namespace RollsMary.Poker.PokerService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTran_ByRowIDRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerTran_ByRowIDRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerTran_ByRowIDResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerTran_ByRowIDResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
             }
         }
     }
@@ -9045,6 +7817,26 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranCentreRequestRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerTranCentreRequestRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerTranCentreRequestResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerTranCentreRequestResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranCentreRequestResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext")]
     [System.SerializableAttribute()]
     public partial class GetPokerTranCentreRequestResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -9516,6 +8308,26 @@ namespace RollsMary.Poker.PokerService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranCentreRequestByRowIDRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerTranCentreRequestByRowIDRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerTranCentreRequestByRowIDResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerTranCentreRequestByRowIDResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
             }
         }
     }
@@ -9999,6 +8811,26 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranCentreResponse_ByRowIDRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerTranCentreResponse_ByRowIDRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerTranCentreResponse_ByRowIDResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerTranCentreResponse_ByRowIDResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranCentreResponse_ByRowIDResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext")]
     [System.SerializableAttribute()]
     public partial class GetPokerTranCentreResponse_ByRowIDResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -10204,6 +9036,26 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerSettlementTranRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerSettlementTranRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerSettlementTranResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerSettlementTranResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerSettlementTranResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext")]
     [System.SerializableAttribute()]
     public partial class GetPokerSettlementTranResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -10387,6 +9239,26 @@ namespace RollsMary.Poker.PokerService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GenPokerCommRateRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GenPokerCommRateRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GenPokerCommRateResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GenPokerCommRateResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
             }
         }
     }
@@ -10630,6 +9502,26 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerChipAmtAndLeaveAmtTypeRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerChipAmtAndLeaveAmtTypeRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerChipAmtAndLeaveAmtTypeResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerChipAmtAndLeaveAmtTypeResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerChipAmtAndLeaveAmtTypeResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext")]
     [System.SerializableAttribute()]
     public partial class GetPokerChipAmtAndLeaveAmtTypeResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -10701,6 +9593,26 @@ namespace RollsMary.Poker.PokerService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranAgentCapitalLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerTranAgentCapitalLstRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerTranAgentCapitalLstResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerTranAgentCapitalLstResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
             }
         }
     }
@@ -10954,6 +9866,26 @@ namespace RollsMary.Poker.PokerService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerInsuranceTranDtl_byInsRIDRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerInsuranceTranDtl_byInsRIDRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerInsuranceTranDtl_byInsRIDResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerInsuranceTranDtl_byInsRIDResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
             }
         }
     }
@@ -11319,6 +10251,26 @@ namespace RollsMary.Poker.PokerService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTableRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetTableRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetTableResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetTableResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
             }
         }
     }
@@ -11802,6 +10754,26 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerAgentRollLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerAgentRollLstRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerAgentRollLstResult[] wResultField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerAgentRollLstResult[] wResult {
+            get {
+                return this.wResultField;
+            }
+            set {
+                this.wResultField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerAgentRollLstResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext")]
     [System.SerializableAttribute()]
     public partial class GetPokerAgentRollLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -12103,6 +11075,26 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerReserveLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerReserveLstRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerReserveLstResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerReserveLstResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerReserveLstResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext")]
     [System.SerializableAttribute()]
     public partial class GetPokerReserveLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -12169,6 +11161,12 @@ namespace RollsMary.Poker.PokerService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime ReservedDTField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TableCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> TableRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string UpdByCNameField;
@@ -12447,6 +11445,32 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TableCName {
+            get {
+                return this.TableCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TableCNameField, value) != true)) {
+                    this.TableCNameField = value;
+                    this.RaisePropertyChanged("TableCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> TableRID {
+            get {
+                return this.TableRIDField;
+            }
+            set {
+                if ((this.TableRIDField.Equals(value) != true)) {
+                    this.TableRIDField = value;
+                    this.RaisePropertyChanged("TableRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string UpdByCName {
             get {
                 return this.UpdByCNameField;
@@ -12478,6 +11502,26 @@ namespace RollsMary.Poker.PokerService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerAgentRollDtl_ByRowIDRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerAgentRollDtl_ByRowIDRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerAgentRollDtl_ByRowIDResult[] wResultField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerAgentRollDtl_ByRowIDResult[] wResult {
+            get {
+                return this.wResultField;
+            }
+            set {
+                this.wResultField = value;
             }
         }
     }
@@ -12651,6 +11695,26 @@ namespace RollsMary.Poker.PokerService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerCompanyLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerCompanyLstRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerCompanyLstResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerCompanyLstResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
             }
         }
     }
