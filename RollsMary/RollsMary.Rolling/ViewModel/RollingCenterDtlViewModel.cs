@@ -2330,6 +2330,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wDrawChipAmount = 0;
                     wDrawCashAmount = 0;
                     wDrawNNChipAmount = 0;
+                    wDrawPokerChipAmount = 0;
 
                     LoadInfo(curBatchGuid);
                     LoadData(curBatchGuid);
