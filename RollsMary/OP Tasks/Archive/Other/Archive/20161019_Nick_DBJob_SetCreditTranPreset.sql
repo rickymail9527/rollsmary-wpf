@@ -1,0 +1,1 @@
+EXEC [spa].[SetCreditTranPresetProcess] @pDate = null, @pIsUpdate = 'Y', @pErrCode = 0, @pErrMsg = N'' 
