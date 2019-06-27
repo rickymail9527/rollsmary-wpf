@@ -229,6 +229,10 @@ namespace RollsMary.Poker.ViewModel {
             //    ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
             //    return false;
             //}
+            if (PokerTranRID == 0) {
+                ShowMessage(DialogType.Caution, Lang.txtPokerTranRefNoCanNotBeNull);
+                return false;
+            }
 
             return base.Before_SaveCommand();
         }

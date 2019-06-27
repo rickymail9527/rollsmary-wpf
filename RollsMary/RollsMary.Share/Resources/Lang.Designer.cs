@@ -47313,6 +47313,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 賭局編號不能為空.
+        /// </summary>
+        public static string txtPokerTranRefNoCanNotBeNull {
+            get {
+                return ResourceManager.GetString("txtPokerTranRefNoCanNotBeNull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 警察聯絡號碼.
         /// </summary>
         public static string txtPolicePhoneNo {

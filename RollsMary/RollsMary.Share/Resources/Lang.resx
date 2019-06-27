@@ -13138,9 +13138,9 @@
   <data name="typeChipTran_CHIPI" xml:space="preserve">
     <value>存單</value>
   </data>
-    <data name="typeChipTran_POKER" xml:space="preserve">
+  <data name="typeChipTran_POKER" xml:space="preserve">
     <value>POKER</value>
-  </data>  
+  </data>
   <data name="typeChipTran_CR" xml:space="preserve">
     <value>提取</value>
   </data>
@@ -31763,8 +31763,10 @@
   <data name="typeSUNERP_REMITTANCE_Core" xml:space="preserve">
     <value>匯款管理V2</value>
   </data>
-  
   <data name="txtPokerReserveStage_Pending" xml:space="preserve">
     <value>受邀</value>
+  </data>
+  <data name="txtPokerTranRefNoCanNotBeNull" xml:space="preserve">
+    <value>賭局編號不能為空</value>
   </data>
 </root>
