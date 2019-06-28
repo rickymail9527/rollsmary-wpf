@@ -277,6 +277,7 @@
         public const string COMPANYGPS = "COMPANYGPS";
         public const string ROLLINGCENTRESPECIALSETLST = "ROLLINGCENTRESPECIALSETLST";
         public const string SYSSUPPORTTOOLS = "SYSSUPPORTTOOLS";
+        public const string COMPLAINTNOTIFICATIONSETTING = "COMPLAINTNOTIFICATIONSETTING";
 
         //User Control
         public const string USRDTL = "USRDTL";

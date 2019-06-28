@@ -22,8 +22,8 @@ namespace RollsMary.Queue {
             }
 
             if (_xml != new XmlDocument()) {
-                if (_xml.GetElementsByTagName("InnerXML").Count == 1) {
-                    if (_xml.GetElementsByTagName("InnerXML").Item(0).FirstChild.InnerText.Equals("true")) {
+                if (_xml.GetElementsByTagName("root").Count == 1) {
+                    if (_xml.GetElementsByTagName("root").Item(0).FirstChild.InnerText.Equals("true")) {
                         _apiLog.wStatus = "C";
                         QueueInfo.AddApiLogDone(_apiLog.RowID, __res);
                     }

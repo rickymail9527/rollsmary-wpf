@@ -69,6 +69,7 @@ namespace RollsMary.Core.ViewModel {
         private DispatcherTimer __timer;
         private DispatcherTimer __telbTimer;
         private DispatcherTimer __pitTimer;
+        private DispatcherTimer __exchangeTimer;
         private bool __cardReaderInited = false;
         private volatile bool __isQRDataNamedPipeServerStreamStarted = false;
         //FileSystemWatcher __watcher = null;
@@ -99,6 +100,11 @@ namespace RollsMary.Core.ViewModel {
             __pitTimer.Tick += PitTimer_Tick;
             __pitTimer.Interval = new TimeSpan(0, 0, 0, 0, 550);
             __pitTimer.Start();
+
+            __exchangeTimer = new DispatcherTimer();
+            __exchangeTimer.Tick += ExchangeTimer_Tick;
+            __exchangeTimer.Interval = new TimeSpan(0, 0, 0, 0, 550);
+            __exchangeTimer.Start();
 
             __telbTimer = new DispatcherTimer();
             __telbTimer.Tick += TelbTimer_Tick;
@@ -185,6 +191,7 @@ namespace RollsMary.Core.ViewModel {
                     StartCageCardRead();
                 }
                 GetPitRequestCount();
+                GetRemittanceTranExchangeCount();
                 GetCustomerCountTelebetTran();
                 GetTelebetTranFundInRequestCount();
                 GetTelebetTranListCount();
@@ -1163,6 +1170,15 @@ namespace RollsMary.Core.ViewModel {
             get { return __pitCnt; }
             set { Set(() => PitCnt, ref __pitCnt, value); }
         }
+
+        private int __exchangeCnt = 0;
+
+        public int ExchangeCnt
+        {
+            get { return __exchangeCnt; }
+            set { Set(() => ExchangeCnt, ref __exchangeCnt, value); }
+        }
+
         private int __PokerTranCentreCnt = 0;
 
         public int PokerTranCentreCnt {
@@ -1231,6 +1247,22 @@ namespace RollsMary.Core.ViewModel {
         public SolidColorBrush PitBtnBackgroundColor {
             get { return __pitBtnBackgroundColor; }
             set { Set(() => PitBtnBackgroundColor, ref __pitBtnBackgroundColor, value); }
+        }
+
+        private SolidColorBrush __exchangeBtnForegroundColor = new SolidColorBrush(Colors.White);
+
+        public SolidColorBrush ExchangeBtnForegroundColor
+        {
+            get { return __exchangeBtnForegroundColor; }
+            set { Set(() => ExchangeBtnForegroundColor, ref __exchangeBtnForegroundColor, value); }
+        }
+
+        private SolidColorBrush __exchangeBtnBackgroundColor = new SolidColorBrush(Colors.Black);
+
+        public SolidColorBrush ExchangeBtnBackgroundColor
+        {
+            get { return __exchangeBtnBackgroundColor; }
+            set { Set(() => ExchangeBtnBackgroundColor, ref __exchangeBtnBackgroundColor, value); }
         }
 
         private SolidColorBrush __PokerTranCentreBtnForegroundColor = new SolidColorBrush(Colors.White);
@@ -1558,6 +1590,7 @@ namespace RollsMary.Core.ViewModel {
                 __signalRHubService.RegisterListener();
 
                 GetPitRequestCount();
+                GetRemittanceTranExchangeCount();
                 GetCustomerCountTelebetTran();
                 GetTelebetTranFundInRequestCount();
                 GetTelebetTranListCount();
@@ -1603,6 +1636,7 @@ namespace RollsMary.Core.ViewModel {
 
             Messenger.Default.Register<MessengerAction>(this, OnNavigateLastViewMessage);
             Messenger.Default.Register<UpdatePitRequestCountMessage>(this, OnUpdatePitRequestCountMessage);
+            Messenger.Default.Register<UpdateRemittanceTranExchangeCountMessage>(this, OnUpdateRemittanceTranExchangeCountMessage);
 
             // 需求訂務
             Messenger.Default.Register<UpdateReqBookingQtyMessage>(this, OnUpdateReqBookingQtyMessage);
@@ -2364,6 +2398,10 @@ namespace RollsMary.Core.ViewModel {
 
         private void OnUpdatePitRequestCountMessage(UpdatePitRequestCountMessage pMessage) {
             GetPitRequestCount();
+        }
+
+        private void OnUpdateRemittanceTranExchangeCountMessage(UpdateRemittanceTranExchangeCountMessage pMessage) {
+            GetRemittanceTranExchangeCount();
         }
 
 
@@ -3458,6 +3496,23 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
+        private async void GetRemittanceTranExchangeCount() {
+            try {
+                GetRemittanceTranExchangeCountRt _rt = new GetRemittanceTranExchangeCountRt() { pCompNo = LoginInfo.wCompNo, pCageCodeIn = LoginInfo.wCageCodeIn };
+                GetRemittanceTranExchangeCountRp _u = await __repository.GetRemittanceTranExchangeCount(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.wLst == null) {
+                        ShowMessage(DialogType.Information, Lang.txtNoData);
+                    } else {
+                        GetRemittanceTranExchangeCountResult _data = _u.wLst.FirstOrDefault();
+                        ExchangeCnt = _data.ExchangeCount ?? 0;
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            }
+        }
+
         private async void GetCustomerCountTelebetTran(bool pIsChangeComp = false) {
             try {
                 GetCustomerCountTelebetTranRt _rt = new GetCustomerCountTelebetTranRt() { pCompNo = LoginInfo.wCompNo, pOperateType = "CAGE" };
@@ -3840,6 +3895,21 @@ namespace RollsMary.Core.ViewModel {
                 Color color = (Color)ColorConverter.ConvertFromString("#545554");
                 PitBtnBackgroundColor = new SolidColorBrush(color);
                 PitBtnForegroundColor = new SolidColorBrush(Colors.White);
+            }
+        }
+
+        private void ExchangeTimer_Tick(object sender, EventArgs e) {
+            if (ExchangeCnt > 0) {
+                if (Colors.Red.Equals(ExchangeBtnBackgroundColor.Color)) {
+                    Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                    ExchangeBtnBackgroundColor = new SolidColorBrush(color);
+                } else {
+                    ExchangeBtnBackgroundColor = new SolidColorBrush(Colors.Red);
+                }
+            } else {
+                Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                ExchangeBtnBackgroundColor = new SolidColorBrush(color);
+                ExchangeBtnForegroundColor = new SolidColorBrush(Colors.White);
             }
         }
 
