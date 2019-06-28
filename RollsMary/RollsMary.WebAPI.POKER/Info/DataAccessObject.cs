@@ -441,7 +441,8 @@ namespace RollsMary.WebAPI.POKER.Info {
                                     CrtByCName = item.CrtByCName,
                                     HaveIVR = "N",
                                     AccountType = item.AccountType,
-                                    isReservePlayer = item.isReservePlayer
+                                    isReservePlayer = item.isReservePlayer,
+                                    PokerReserveRID = item.PokerReserveRID
                                 });
                             }
                         }
