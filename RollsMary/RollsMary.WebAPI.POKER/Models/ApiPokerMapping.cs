@@ -27,8 +27,10 @@ namespace RollsMary.WebAPI.POKER.Models {
             __lst.Add(new Mapping() { MappingKey = "RecStage", SunerpOption = "ACTIVE", PokerOption = "O", TableName = "PokerTranAgent" });
             __lst.Add(new Mapping() { MappingKey = "RecStage", SunerpOption = "TERM", PokerOption = "X", TableName = "PokerTranAgent" });
             __lst.Add(new Mapping() { MappingKey = "RecStage", SunerpOption = "WAITING", PokerOption = "W", TableName = "PokerTranAgent" });
+            __lst.Add(new Mapping() { MappingKey = "RecStage", SunerpOption = "CONFIRM", PokerOption = "C", TableName = "PokerTranAgent" });
             __lst.Add(new Mapping() { MappingKey = "IsOwner", SunerpOption = "Y", PokerOption = "O", TableName = "PokerTranAgent" });
             __lst.Add(new Mapping() { MappingKey = "IsOwner", SunerpOption = "N", PokerOption = "X", TableName = "PokerTranAgent" });
+
         }
 
         public static List<Mapping> Mappings { get { return __lst; } }
