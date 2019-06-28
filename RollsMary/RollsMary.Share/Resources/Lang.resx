@@ -13138,9 +13138,9 @@
   <data name="typeChipTran_CHIPI" xml:space="preserve">
     <value>存單</value>
   </data>
-    <data name="typeChipTran_POKER" xml:space="preserve">
+  <data name="typeChipTran_POKER" xml:space="preserve">
     <value>POKER</value>
-  </data>  
+  </data>
   <data name="typeChipTran_CR" xml:space="preserve">
     <value>提取</value>
   </data>
@@ -30377,12 +30377,6 @@
   <data name="msgNotSetClientURL" xml:space="preserve">
     <value>未設置客戶端URL</value>
   </data>
-  <data name="wNeedDocument" xml:space="preserve">
-    <value>需提供証件照片</value>
-  </data>
-  <data name="txtQueryNeedDocument" xml:space="preserve">
-    <value>需提供証件照片</value>
-  </data>
   <data name="wIsSunTrip" xml:space="preserve">
     <value>SunTrip使用</value>
   </data>
@@ -30649,15 +30643,6 @@
   </data>
   <data name="txtPart4_LoyaltyRatingDef" xml:space="preserve">
     <value>定義/條件</value>
-  </data>
-  <data name="txtMinPeopleAmt" xml:space="preserve">
-    <value>入住人數</value>
-  </data>
-  <data name="txtMaxPeopleAmt" xml:space="preserve">
-    <value>入住人數上限</value>
-  </data>
-  <data name="txtCanRefund" xml:space="preserve">
-    <value>可否退款</value>
   </data>
   <data name="txtCanExtBedType" xml:space="preserve">
     <value>可否加床</value>
@@ -31763,5 +31748,85 @@
   <data name="typeSUNERP_REMITTANCE_Core" xml:space="preserve">
     <value>匯款管理V2</value>
   </data>
-  
+  <data name="txtHasWIFI" xml:space="preserve">
+    <value>有WIFI</value>
+  </data>
+  <data name="wNeedEntrancePaper" xml:space="preserve">
+    <value>入境紙</value>
+  </data>
+  <data name="wEntrancePaperTips" xml:space="preserve">
+    <value>入境紙提示</value>
+  </data>
+  <data name="wGetKey_RoomService" xml:space="preserve">
+    <value>服務部</value>
+  </data>
+  <data name="wGetKey_RoomServiceDescr" xml:space="preserve">
+    <value>服務部描述</value>
+  </data>
+  <data name="wGetKey_HotelDesktop" xml:space="preserve">
+    <value>酒店前台</value>
+  </data>
+  <data name="wGetKey_HotelDesktopDescr" xml:space="preserve">
+    <value>前台描述</value>
+  </data>
+  <data name="txtPassengerInfo" xml:space="preserve">
+    <value>住客所需資料</value>
+  </data>
+  <data name="wNeedPassengerName" xml:space="preserve">
+    <value>客戶資料</value>
+  </data>
+  <data name="wNeedPassengerID" xml:space="preserve">
+    <value>證件資料</value>
+  </data>
+  <data name="wNeedPassengerBirthday" xml:space="preserve">
+    <value>出生日期</value>
+  </data>
+  <data name="wNeedUploadID" xml:space="preserve">
+    <value>上傳資料</value>
+  </data>
+  <data name="wUploadIDType_Immediately" xml:space="preserve">
+    <value>即時</value>
+  </data>
+  <data name="wUploadIDType_Later" xml:space="preserve">
+    <value>後補</value>
+  </data>
+  <data name="wRoomQtyOfPerID" xml:space="preserve">
+    <value>每個證件可訂房間數</value>
+  </data>
+  <data name="wMaxPeopleQty" xml:space="preserve">
+    <value>入住人數上限</value>
+  </data>
+  <data name="wRoomArea" xml:space="preserve">
+    <value>房間面積</value>
+  </data>
+  <data name="wAllOpenDeposit" xml:space="preserve">
+    <value>All Open押金</value>
+  </data>
+  <data name="wAllLockDeposit" xml:space="preserve">
+    <value>All Lock押金</value>
+  </data>
+  <data name="txtMiniBar" xml:space="preserve">
+    <value>Mini Bar</value>
+  </data>
+  <data name="wIsMinibarFree" xml:space="preserve">
+    <value>免費</value>
+  </data>
+  <data name="wIsMinibarLock" xml:space="preserve">
+    <value>上鎖</value>
+  </data>
+  <data name="wIsSmoking" xml:space="preserve">
+    <value>吸菸房</value>
+  </data>
+  <data name="wIsNoSmoking" xml:space="preserve">
+    <value>非吸菸房</value>
+  </data>
+  <data name="typeCOMPLAINTNOTIFICATIONSETTING_Core" xml:space="preserve">
+    <value>訊息通知層級設定</value>
+  </data>
+  <data name="txtCheckInDateLessThanTodayError" xml:space="preserve">
+    <value>入住日期不能小於今天</value>
+  </data>
+  <data name="txtCheckInDateLessThanTodayTips" xml:space="preserve">
+    <value>入住日期小於今天，是否要保存？</value>
+  </data>
 </root>
