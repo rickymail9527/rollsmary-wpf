@@ -31829,4 +31829,19 @@
   <data name="txtCheckInDateLessThanTodayTips" xml:space="preserve">
     <value>入住日期小於今天，是否要保存？</value>
   </data>
+  <data name="wNeedDocument" xml:space="preserve">
+    <value>需提供証件照片</value>
+  </data>
+  <data name="txtQueryNeedDocument" xml:space="preserve">
+    <value>需提供証件照片</value>
+  </data>
+  <data name="txtMinPeopleAmt" xml:space="preserve">
+    <value>入住人數</value>
+  </data>
+  <data name="txtMaxPeopleAmt" xml:space="preserve">
+    <value>入住人數上限</value>
+  </data>
+  <data name="txtCanRefund" xml:space="preserve">
+    <value>可否退款</value>
+  </data>
 </root>

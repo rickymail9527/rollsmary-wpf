@@ -23194,6 +23194,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 可否退款.
+        /// </summary>
+        public static string txtCanRefund {
+            get {
+                return ResourceManager.GetString("txtCanRefund", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 可轉碼數(萬).
         /// </summary>
         public static string txtCanRollingAmt10K {
@@ -38859,6 +38868,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 入住人數上限.
+        /// </summary>
+        public static string txtMaxPeopleAmt {
+            get {
+                return ResourceManager.GetString("txtMaxPeopleAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to SMSRoomID 超出範圍，請重新輸入.
         /// </summary>
         public static string txtMaxSMSRoomID {
@@ -41546,6 +41564,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMining {
             get {
                 return ResourceManager.GetString("txtMining", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 入住人數.
+        /// </summary>
+        public static string txtMinPeopleAmt {
+            get {
+                return ResourceManager.GetString("txtMinPeopleAmt", resourceCulture);
             }
         }
         
@@ -49281,6 +49308,15 @@ namespace RollsMary.Share.Resources {
         public static string txtQueryNationality {
             get {
                 return ResourceManager.GetString("txtQueryNationality", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 需提供証件照片.
+        /// </summary>
+        public static string txtQueryNeedDocument {
+            get {
+                return ResourceManager.GetString("txtQueryNeedDocument", resourceCulture);
             }
         }
         
@@ -87448,6 +87484,15 @@ namespace RollsMary.Share.Resources {
         public static string wNationality {
             get {
                 return ResourceManager.GetString("wNationality", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 需提供証件照片.
+        /// </summary>
+        public static string wNeedDocument {
+            get {
+                return ResourceManager.GetString("wNeedDocument", resourceCulture);
             }
         }
         
