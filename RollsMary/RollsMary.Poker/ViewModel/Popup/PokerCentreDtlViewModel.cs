@@ -281,7 +281,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 new FinancialCentreModel() {
                     bFunctionCd = ViewModelCode.POKERCENTREDTL,
                     bActionType = ActionType.INSERT,
-                    pDisplayType = (string)param == "HOLD" ? FinancialDisplayType.HOLD_DEPOSIT : FinancialDisplayType.CHIP_B,
+                    pDisplayType = IsFoundIn ? FinancialDisplayType.CHIP_B_WITHDRAWAL : FinancialDisplayType.CHIP_B_DEPOSIT,
                     bAgentCodeIn = ((GetPokerTranCentreRequestResult)ParamIn.bData).AgentCodeIn,
                     wCurrCode = ((GetPokerTranCentreRequestResult)ParamIn.bData).CurrCode,
                     wAmount = IsFoundIn ? ((GetPokerTranCentreRequestResult)ParamIn.bData).ReqChipBAmt.Value : 0,

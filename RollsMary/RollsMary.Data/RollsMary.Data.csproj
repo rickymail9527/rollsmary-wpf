@@ -499,6 +499,7 @@
     <Compile Include="Extend\Accounting\GetGlVou_ByRowIDResult.cs" />
     <Compile Include="Extend\Accounting\GetVouDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowDtlResult.cs" />
+    <Compile Include="Extend\Base\GetAgentCardResult.cs" />
     <Compile Include="Extend\Base\GetDocumentByCategoryDocTypeResult.cs" />
     <Compile Include="Extend\Base\GetSettleTranDtlSumDeduct_BaseResult.cs" />
     <Compile Include="Extend\IVR\GetIVRActionVerifyRequestByRowIDResult.cs" />
@@ -616,6 +617,8 @@
     <Compile Include="Extend\Place\GetRollTranInForPlaceByCageV2Result.cs" />
     <Compile Include="Extend\Place\SUNCRM_GetAgentResult.cs" />
     <Compile Include="Extend\Place\SUNCRM_GetAgentCheckinActivitiesResult.cs" />
+    <Compile Include="Extend\Poker\GetPokerReserveLstResult.cs" />
+    <Compile Include="Extend\Poker\GetPokerTranAgentCapitalLstResult.cs" />
     <Compile Include="Extend\ReportAccount\GetRptVouDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgentExpCreditResult.cs" />
     <Compile Include="Extend\Agent\GetAgentSummaryCredit_UpLvlResult.cs">
@@ -706,6 +709,8 @@
     <Compile Include="Extend\Rolling\GetPitRequestListResult.cs" />
     <Compile Include="Extend\Rolling\GetRollTranDtl_ByRowIDResult.cs" />
     <Compile Include="Extend\Rolling\GetRollTranForUpdateByCageResult.cs" />
+    <Compile Include="Extend\Rolling\SetRollingCentreChipIResult.cs" />
+    <Compile Include="Extend\Rolling\SetRollingCentrePokerResult.cs" />
     <Compile Include="Extend\Rolling\SetCounterRollingResult.cs" />
     <Compile Include="Extend\Rolling\SetCounterRollingCheckOutResult.cs" />
     <Compile Include="Extend\Settlement\GetBFTran_ByRowIDResult.cs" />
@@ -1810,6 +1815,7 @@
     <Compile Include="ReportTemplate\ActiveReport\RptRollingPrintCard.designer.cs">
       <DependentUpon>RptRollingPrintCard.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportTemplate\SetPokerAgentLevelRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingAgentShareRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingConditionRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingIncomeItemRt.cs" />
@@ -1852,6 +1858,7 @@
     <Compile Include="RequestModels\Agent\AgentTestModel.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeLabelRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentProfileAppsSettingRt.cs" />
+    <Compile Include="RequestModels\Agent\GetNewPokerAgentCodeRt.cs" />
     <Compile Include="RequestModels\Agent\GetRemittanceTranListRt.cs" />
     <Compile Include="RequestModels\Agent\GetCustWinLossTranEditLogRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAppsAuthAccessRt.cs" />
@@ -1860,10 +1867,15 @@
     <Compile Include="RequestModels\Agent\SetApiGoogleTranslateRt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessAgentAccountTypeRt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessAgentStatusChangeSMSRt.cs" />
+    <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Base\GetAgentCardRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentProfileOthers_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentByCategoryDocTypeRt.cs" />
     <Compile Include="RequestModels\Base\GetIVRAuthPersonRt.cs" />
     <Compile Include="RequestModels\Base\BaseTestModel.cs" />
+    <Compile Include="RequestModels\Base\GetSMSHistoryBySMSTypeRt.cs" />
+    <Compile Include="RequestModels\Base\GetSMSLang_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Base\GetSMSTemplateByTemplatePrefixRt.cs" />
     <Compile Include="RequestModels\Base\SCMv3EasyBetApprovalFundInCompleteRt.cs" />
     <Compile Include="RequestModels\Base\SCMv3TeleBetApprovalFundInCompleteRt.cs" />
     <Compile Include="RequestModels\Base\SetApiGoogleTranslateRt.cs" />
@@ -1898,6 +1910,7 @@
     <Compile Include="RequestModels\IVR\SetProcessIVRActionVerifyRequestRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_PermitRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpTranSummaryByAgentCageRt.cs" />
+    <Compile Include="RequestModels\Marker\GetBPlayTranDtl_MarkerRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDCompInfoRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamTelByRidRt.cs" />
     <Compile Include="RequestModels\Marker\CheckAgentIsCanCancelCreditRt.cs" />
@@ -1995,8 +2008,12 @@
     <Compile Include="RequestModels\Place\GetPitGamingInfoTotalAmtRt.cs" />
     <Compile Include="RequestModels\Place\GetTelebetCompSetRt.cs" />
     <Compile Include="RequestModels\Place\SetOpenTranRequestRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerReserveLstRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerAgentRollDtl_ByRowIDRt.cs" />
+    <Compile Include="RequestModels\Poker\SetProcessPokerAgentRollRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerInsuranceTranDtlRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerInsuranceRatioRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerInsuranceTranDtl_byInsRIDRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerInsuranceTranRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerInsuranceTran_ByInsTranRIDRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerSettlementTranRt.cs" />
@@ -2007,8 +2024,14 @@
     <Compile Include="RequestModels\Poker\GetPokerTranCentreRequestRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerTranCentreResponse_ByRowIDRt.cs" />
     <Compile Include="RequestModels\Poker\GenPokerCommRateRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerTranAgentCapitalLstRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerTranLstRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerTran_ByRowIDRt.cs" />
+    <Compile Include="RequestModels\Poker\GetTableRt.cs" />
+    <Compile Include="RequestModels\Poker\SetPokerReserveRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerAgentRollLstRt.cs" />
+    <Compile Include="RequestModels\Poker\SetProcessPokerInsuranceTranDtlRt.cs" />
+    <Compile Include="RequestModels\Poker\SetProcessPokerTranAgentRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerInsuranceTranDtlRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerTranCentreApprovalRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerCommSetRt.cs" />
@@ -2027,6 +2050,7 @@
     <Compile Include="RequestModels\Rolling\GetAgentProfileAppsSettingRt.cs" />
     <Compile Include="RequestModels\Rolling\GetCounterBalV3_RollingAmtRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingCentrePreCheckOutRt.cs" />
+    <Compile Include="RequestModels\Rolling\SetRollingCentrePokerRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreInOutRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingCentreInOutRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingCentreExchangeLogRt.cs" />
@@ -2047,6 +2071,7 @@
     <Compile Include="RequestModels\Store\CheckAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Store\GetAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Store\GetAgentProfileAppsSettingRt.cs" />
+    <Compile Include="RequestModels\Store\GetBPlayTranDtl_StoreRt.cs" />
     <Compile Include="RequestModels\Store\GetAgentProfileOthers_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRt.cs" />
     <Compile Include="RequestModels\Store\SendOpTeleBetMonitoringSMSRt.cs" />
@@ -4899,6 +4924,9 @@
     <None Include="DataContext\Poker.dbml.layout">
       <DependentUpon>Poker.dbml</DependentUpon>
     </None>
+    <None Include="DataContext\Expense.dbml.layout">
+      <DependentUpon>Expense.dbml</DependentUpon>
+    </None>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptAccAppForm.resx">
       <DependentUpon>AtRptAccAppForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -5257,9 +5285,6 @@
     </None>
     <None Include="DataContext\CreditControl.dbml.layout">
       <DependentUpon>CreditControl.dbml</DependentUpon>
-    </None>
-    <None Include="DataContext\Expense.dbml.layout">
-      <DependentUpon>Expense.dbml</DependentUpon>
     </None>
     <None Include="DataContext\Store.dbml.layout">
       <DependentUpon>Store.dbml</DependentUpon>

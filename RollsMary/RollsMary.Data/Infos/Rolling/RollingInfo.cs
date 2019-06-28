@@ -2910,6 +2910,30 @@ namespace RollsMary.Data.Infos.Rolling {
             return _rtnList;
         }
 
+        public List<SetRollingCentrePokerResult> SetRollingCentrePoker(SetRollingCentrePokerRt pRt, ref string pGUID, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingCentrePokerResult> _rtnList = new List<SetRollingCentrePokerResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    XElement pRollingXML = null;
+                    string _pXMLStr = Transform.ToXML<RollingCentrePokerModel>(pRt.pRollingXML).InnerXml;
+                    pRollingXML = XElement.Parse(_pXMLStr);
+
+                    _rtnList = _dc.SetRollingCentrePoker(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRt.bNonceToken, pRt.pTryRun, ref pGUID, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreChipI", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
         #region sunerp
         public List<DataContext.SUNERP.RollingContext.GetAgentProfileAppsSettingResult> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt, ref string pMsg) {

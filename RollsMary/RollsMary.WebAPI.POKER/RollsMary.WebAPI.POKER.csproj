@@ -108,6 +108,7 @@
     <Compile Include="Info\DataAccessObject.cs" />
     <Compile Include="Models\ApiPokerMapping.cs" />
     <Compile Include="Models\ApiPokerModels.cs" />
+    <Compile Include="Models\RequestModels\GetPokerInsTranEditRt.cs" />
     <Compile Include="Models\RequestModels\GetPokerPlayerSummaryRt.cs" />
     <Compile Include="Models\RequestModels\EncryptRt.cs" />
     <Compile Include="Models\RequestModels\GetUserInfoByActionCodeRt.cs" />
@@ -116,13 +117,16 @@
     <Compile Include="Models\RequestModels\GetPokerEndRt.cs" />
     <Compile Include="Models\RequestModels\SetPokerAddCapitalRequestRt.cs" />
     <Compile Include="Models\RequestModels\SetPokerInsTranDtlRt.cs" />
-    <Compile Include="Models\RequestModels\GetPokerInsTranEditRt.cs" />
+    <Compile Include="Models\RequestModels\GetPokerReserveLstRt.cs" />
     <Compile Include="Models\RequestModels\GetPokerInsTranDtlRt.cs" />
     <Compile Include="Models\RequestModels\SetPokerAgentLeaveRt.cs" />
     <Compile Include="Models\RequestModels\SetPokerInsRatioRt.cs" />
     <Compile Include="Models\RequestModels\SetPokerSettlementRt.cs" />
+    <Compile Include="Models\RequestModels\SetPokerReserveRt.cs" />
+    <Compile Include="Models\RequestModels\SetProcessPokerPlayerQueueRt.cs" />
     <Compile Include="Models\RequestModels\SetProcessPokerTranAgentRt.cs" />
     <Compile Include="Models\RequestModels\SetProcessPokerTranPokerRt.cs" />
+    <Compile Include="Models\ResponseModels\GetPokerReserveLstRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerTranAgentCapitalLstByTableRidRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerTranAgentLstRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerPlayerSummaryRp.cs" />

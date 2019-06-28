@@ -521,6 +521,12 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranDtlByTranNo_CheckOut")]
         GetRollTranDtlByTranNo_CheckOutRp GetRollTranDtlByTranNo_CheckOut(GetRollingTranDtlByTranNoRt pRt);
 
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentrePoker")]
+        SetRollingCentrePokerRp SetRollingCentrePoker(SetRollingCentrePokerRt pRt);
+
         #region SUNERP
         [OperationInspectorBehavior]
         [OperationContract]

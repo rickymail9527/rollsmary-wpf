@@ -10,8 +10,11 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
     }
 
     public class PokerTranAgentByTableRidItem {
-        [JsonProperty(PropertyName = "poker_tran_agent_rid")]
-        public long? PokerTranAgentRID { get; set; }
+        [JsonProperty(PropertyName = "poker_tran_agent_roll_rid")]
+        public long? PokerTranAgentRollRID { get; set; }
+
+        [JsonProperty(PropertyName = "poker_agent_roll_rid")]
+        public long? PokerAgentRollRID { get; set; }
 
         [JsonProperty(PropertyName = "room_cname")]
         public string RoomCName { get; set; }
@@ -28,8 +31,12 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "table_rid")]
         public long? TableRID { get; set; }
 
-        [JsonProperty(PropertyName = "player_id")]
-        public string PokaiAppPlayerRID { get; set; }
+        [JsonProperty(PropertyName = "seat_id")]
+        public int? SeatID { get; set; }
+
+        [JsonProperty(PropertyName = "seat_type")]
+        public string SeatType { get; set; }
+
 
         [JsonProperty(PropertyName = "poker_tran_rid")]
         public long? PokerTranRID { get; set; }
@@ -40,14 +47,29 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "agent_code_in")]
         public string AgentCodeIn { get; set; }
 
+        [JsonProperty(PropertyName = "agentcodein")]
+        public string IVRAgentCodeIn { get; set; }
+
         [JsonProperty(PropertyName = "agent_code_display")]
         public string AgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "agentcodedisplay")]
+        public string AgentCodeDisplay { get; set; }
 
         [JsonProperty(PropertyName = "agent_cname")]
         public string Agent_CName { get; set; }
 
+        [JsonProperty(PropertyName = "agentcname")]
+        public string AgentCName { get; set; }
+
+        [JsonProperty(PropertyName = "custnamedisplay")]
+        public string CustNameDisplay { get; set; }
+
         [JsonProperty(PropertyName = "agent_nickname")]
         public string Agent_NickName { get; set; }
+
+        [JsonProperty(PropertyName = "nickname")]
+        public string AgentNickName { get; set; }
 
         [JsonProperty(PropertyName = "poker_nick_name")]
         public string PokerNickName { get; set; }
@@ -115,17 +137,29 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "ishost")]
         public char? IsOwner { get; set; }
 
+        [JsonProperty(PropertyName = "poker_tran_agent_roll_status")]
+        public char? PokerTranAgentRollStatus { get; set; }
+
         [JsonProperty(PropertyName = "created_at")]
         public DateTime? CrtTimestamp { get; set; }
 
         [JsonProperty(PropertyName = "created_cname")]
         public string CrtByCName { get; set; }
+
+        [JsonProperty(PropertyName = "haveivr")]
+        public string HaveIVR { get; set; }
+
+        [JsonProperty(PropertyName = "accounttype")]
+        public string AccountType { get; set; }
+
+        [JsonProperty(PropertyName = "is_reserve_player")]
+        public string isReservePlayer { get; set; }
     }
 
     public class AmtItem {
 
-        [JsonProperty(PropertyName = "poker_tran_capital_rid")]
-        public long PokerTranCapitalRID { get; set; }
+        [JsonProperty(PropertyName = "poker_agent_roll_capital_rid")]
+        public long PokerAgentRollCapitalRID { get; set; }
 
         [JsonProperty(PropertyName = "seq_no")]
         public int? SeqNo { get; set; }

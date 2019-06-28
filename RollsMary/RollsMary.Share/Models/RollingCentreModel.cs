@@ -55,6 +55,7 @@ namespace RollsMary.Share.Models {
         public decimal wCIOUAmt { get; set; }
         public decimal wMIOUAmt { get; set; }
         public string wSetType { get; set; }
+        public decimal wPokerChipAmt { get; set; }
 
     }
 

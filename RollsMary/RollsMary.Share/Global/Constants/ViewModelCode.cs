@@ -36,7 +36,8 @@
         public const string AGENTSYSIDENTIFYDTL = "AGENTSYSIDENTIFYDTL";
         public const string AGENTPROFILE = "AGENTPROFILE";
         public const string POPUPAGENTACCOUNTTYPEDTL = "POPUPAGENTACCOUNTTYPEDTL";
-
+        public const string AGENTSMSMESSAGE = "AGENTSMSMESSAGE";
+        public const string AGENTSMSMESSAGESET = "AGENTSMSMESSAGESET";
 
         public const string UCMDAGENTLIST = "UCMDAGENTLIST";
         public const string UCMDNEWASSIGNLIST = "UCMDNEWASSIGNLIST";
@@ -307,6 +308,7 @@
         public const string UCPHOTOENLARGE = "UCPHOTOENLARGE";
         public const string UCAGENTLIST = "UCAGENTLIST";
         public const string POPUPSMSPREVIEW = "POPUPSMSPREVIEW";
+        public const string POPUPEXPENSESMSPREVIEW = "POPUPEXPENSESMSPREVIEW";
         public const string POPUPCRMSMSPREVIEW = "POPUPCRMSMSPREVIEW";
         public const string UCCUSTOMERID = "UCCUSTOMERID";
         public const string UCTELINPUT = "UCTELINPUT";
@@ -404,6 +406,7 @@
         public const string POPROLLINGEXCHANGEDTL = "POPROLLINGEXCHANGEDTL";
         public const string POPROLLINGRTN = "POPROLLINGRTN";
         public const string POPROLLINGTIPS = "POPROLLINGTIPS";
+        public const string POPROLLINGPOKER = "POPROLLINGPOKER";
 
         //Store
         public const string CHIPTRAN_B_LST = "CHIPTRAN_B_LST";
@@ -1230,6 +1233,7 @@
         public const string POPUPPOKERINSURANCEBETTING = "POPUPPOKERINSURANCEBETTING";
         public const string POPUPPOKERPLAYEREND = "POPUPPOKERPLAYEREND";
         public const string POKERAPPROVELST = "POKERAPPROVELST";
+        public const string POKERAGENTROLLLST = "POKERAGENTROLLLST";
         public const string POPUPPOKERPLAYERADDCAPITAL = "POPUPPOKERPLAYERADDCAPITAL";
         public const string POPUPPOKERINSURANCEADDCAPITAL = "POPUPPOKERINSURANCEADDCAPITAL";
         public const string POPUPPOKERPLAYERDTL = "POPUPPOKERPLAYERDTL";
@@ -1237,7 +1241,10 @@
         public const string POKERCENTRCONFIRM = "POKERCENTRCONFIRM";
         public const string POKERCOMMRATESET = "POKERCOMMRATESET";
         public const string POKERRATIOVIEW = "POKERRATIOVIEW";
-
+        public const string POKERAMTTYPEVIEW = "POKERAMTTYPEVIEW";
+        public const string POPPOPUPPOKERINSURANCEDTL = "POPPOPUPPOKERINSURANCEDTL";
+        public const string POKERQUEUELSTMANAGEMENT = "POKERQUEUELSTMANAGEMENT";
+        public const string POKERQUEUEDTL = "POKERQUEUEDTL";
 
         // KPI
         public const string KPICOMMSETLST = "KPICOMMSETLST";
@@ -1286,5 +1293,12 @@
 
         //電投記錄管理,上下數Popup
         public const string POPUPSCMV3TELEBETTRANCHECKOUT = "POPUPSCMV3TELEBETTRANCHECKOUT";
+
+                              
+
+        //--V4---------------------------------------------------------------------------------------------
+        public const string SUNERP_REMITTANCE = "SUNERP_REMITTANCE";
+
+
     }
 }

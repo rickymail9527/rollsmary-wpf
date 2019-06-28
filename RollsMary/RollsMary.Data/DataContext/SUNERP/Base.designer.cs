@@ -31,12 +31,6 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
     #region Extensibility Method Definitions
     partial void OnCreated();
     #endregion
-	
-		public BaseDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString, mappingSource)
-		{
-			OnCreated();
-		}
 		
 		public BaseDataContext(string connection) : 
 				base(connection, mappingSource)
@@ -90,15 +84,6 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowId);
 			return ((ISingleResult<GetTelebetTranDtlByRowIDResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetPokerTranCentreResponse")]
-		public ISingleResult<SetPokerTranCentreResponseResult> SetPokerTranCentreResponse([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pUUID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRecType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pUUID, pRecType, pMainCompNo, pTestMode, pNonceToken, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
-			pErrMsg = ((string)(result.GetParameterValue(7)));
-			return ((ISingleResult<SetPokerTranCentreResponseResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetFundInBPlayInfo")]
@@ -158,6 +143,15 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(9)));
 			pErrMsg = ((string)(result.GetParameterValue(10)));
 			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetPokerTranCentreResponse")]
+		public ISingleResult<SetPokerTranCentreResponseResult> SetPokerTranCentreResponse([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pUUID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRecType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pAgentCodeIn, pUUID, pRecType, pUpdBy, pMainCompNo, pTestMode, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(8)));
+			pErrMsg = ((string)(result.GetParameterValue(9)));
+			return ((ISingleResult<SetPokerTranCentreResponseResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -1273,32 +1267,6 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 		}
 	}
 	
-	public partial class SetPokerTranCentreResponseResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		public SetPokerTranCentreResponseResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetFundInBPlayInfoResult
 	{
 		
@@ -1562,6 +1530,32 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 				if ((this._BPlayRefNo != value))
 				{
 					this._BPlayRefNo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetPokerTranCentreResponseResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetPokerTranCentreResponseResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

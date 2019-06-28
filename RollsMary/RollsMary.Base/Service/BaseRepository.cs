@@ -52,6 +52,8 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+
+
         public async Task<GetAgentByAgentCodeUCRp> GetAgentByAgentCodeUCAsync(GetAgentByAgentCodeUCRt pGetAgentByAgentCodeUCRt) {
             GetAgentByAgentCodeUCRp _rtn = new GetAgentByAgentCodeUCRp();
             using (var _client = CreateClient()) {
@@ -244,6 +246,8 @@ namespace RollsMary.Base.Service {
 
             return _rtn;
         }
+
+
 
         public async Task<GetAgentByAgentCodeRp> GetAgentByAgentCode(GetAgentByAgentCodeUCRt pRt) {
             GetAgentByAgentCodeRp _rtn = new GetAgentByAgentCodeRp();
@@ -1615,6 +1619,17 @@ namespace RollsMary.Base.Service {
             }
             return _rtn;
         }
+        public GetExpTranCard_ByRowIDRp GetExpTranCard_ByRowId(long RowID) {
+            GetExpTranCard_ByRowIDRp _rtn = new GetExpTranCard_ByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetExpTranCard_ByRowId(new GetByRowIdRt_Base() { RowID = RowID, bUsrId = LoginInfo.wUserId, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
         public async Task<GetAgentGamingProductsRp> GetAgentGamingProductsAsync(GetAgentCRMBarByKeyRt pRt) {
             GetAgentGamingProductsRp _rtn = new GetAgentGamingProductsRp();
@@ -2355,6 +2370,61 @@ namespace RollsMary.Base.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetUsrSMSTel_ByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetSMSTemplateByTemplatePrefixRp GetSMSTemplateByTemplatePrefix(GetSMSTemplateByTemplatePrefixRt pRt) {
+            GetSMSTemplateByTemplatePrefixRp _rtn = new GetSMSTemplateByTemplatePrefixRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSTemplateByTemplatePrefix(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+
+        }
+
+
+        public GetAgentAuthTelByAgentCodeInRp GetAgentAuthTelByAgentCodeIn(GetAgentAuthTelByAgentCodeInRt pRt) {
+            GetAgentAuthTelByAgentCodeInRp _rtn = new GetAgentAuthTelByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentAuthTelByAgentCodeIn(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+
+        }
+
+
+        public GetSMSLang_ByAgentCodeInRp GetSMSLang_ByAgentCodeIn(GetSMSLang_ByAgentCodeInRt pRt) {
+            GetSMSLang_ByAgentCodeInRp _rtn = new GetSMSLang_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSLang_ByAgentCodeIn(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+
+        }
+
+
+
+        public GetSMSHistoryBySMSTypeRp GetSMSHistoryBySMSType(GetSMSHistoryBySMSTypeRt pRt) {
+            GetSMSHistoryBySMSTypeRp _rtn = new GetSMSHistoryBySMSTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSHistoryBySMSType(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

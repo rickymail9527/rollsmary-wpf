@@ -393,6 +393,9 @@
         //一次性新會籍通知
         SMS_AGENT_TIERS_AG,
         SMS_AGENT_TIERS_S,
-        SMS_AGENT_TIERS_N
+        SMS_AGENT_TIERS_N,
+
+        //OP#30626 卡消費管理增加發送信息功能
+        SMS_EXPENSE
     }
 }

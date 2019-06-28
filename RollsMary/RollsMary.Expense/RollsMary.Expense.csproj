@@ -255,15 +255,6 @@
     <None Include="Service References\ExpenseService\ExpenseService6.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ExpenseService\ExpenseService61.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExpenseService\ExpenseService62.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExpenseService\ExpenseService63.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\ExpenseService\ExpenseService7.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -325,6 +316,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetOutstandingBFExpListByAgent_ExpenseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.SetExpTranCardRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
   </ItemGroup>

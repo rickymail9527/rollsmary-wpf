@@ -533,6 +533,13 @@
                 <Button
                     Margin="2,0,0,0"
                     Padding="5"
+                    Command="{Binding EditAgentSMSTypeCommand}"
+                    Content="{x:Static lang:Lang.txtSMSTypeSet}"
+                    Style="{StaticResource ButtonStyle_Default}"
+                    Visibility="{Binding VisEditAgentSMSType, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTSMSMESSAGE}" />
+                <Button
+                    Margin="2,0,0,0"
+                    Padding="5"
                     Command="{Binding EditAgentExtMembershipCommand}"
                     Content="{x:Static lang:Lang.btnAgentExtMembership}"
                     Style="{StaticResource ButtonStyle_Default}"
@@ -1026,6 +1033,7 @@
                                 <RowDefinition Height="*" />
                                 <!--  Address  -->
                                 <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
                             </Grid.RowDefinitions>
                             <!--  Image  -->
                             <!--<Image Grid.Column="7" Grid.RowSpan="7" Source="{Binding UcPhotoVM.wPhoto}" Height="200"></Image>-->
@@ -1154,6 +1162,8 @@
                                 </Border>
                             </Border>
 
+
+
                             <!--  Column 2  -->
 
                             <Border
@@ -1214,6 +1224,9 @@
                                     </TextBlock>
                                 </Border>
                             </Border>
+
+
+
 
                             <Border
                                 Grid.Row="5"
@@ -1494,6 +1507,7 @@
                                     </StackPanel>
                                 </Border>
                             </Border>
+
 
                             <!--  Column 3  -->
 
@@ -1777,6 +1791,9 @@
                                     </StackPanel>
                                 </Border>
                             </Border>
+
+
+
                             <!--  Column 5  -->
 
                             <Border

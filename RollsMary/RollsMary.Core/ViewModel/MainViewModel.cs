@@ -1159,8 +1159,7 @@ namespace RollsMary.Core.ViewModel {
 
         private int __pitCnt = 0;
 
-        public int PitCnt
-        {
+        public int PitCnt {
             get { return __pitCnt; }
             set { Set(() => PitCnt, ref __pitCnt, value); }
         }
@@ -1169,6 +1168,13 @@ namespace RollsMary.Core.ViewModel {
         public int PokerTranCentreCnt {
             get { return __PokerTranCentreCnt; }
             set { Set(() => PokerTranCentreCnt, ref __PokerTranCentreCnt, value); }
+        }
+
+        private int __PokerAgentRollLstCnt = 0;
+
+        public int PokerAgentRollLstCnt {
+            get { return __PokerAgentRollLstCnt; }
+            set { Set(() => PokerAgentRollLstCnt, ref __PokerAgentRollLstCnt, value); }
         }
 
         private int __teleBCnt = 0;
@@ -1215,16 +1221,14 @@ namespace RollsMary.Core.ViewModel {
 
         private SolidColorBrush __pitBtnForegroundColor = new SolidColorBrush(Colors.White);
 
-        public SolidColorBrush PitBtnForegroundColor
-        {
+        public SolidColorBrush PitBtnForegroundColor {
             get { return __pitBtnForegroundColor; }
             set { Set(() => PitBtnForegroundColor, ref __pitBtnForegroundColor, value); }
         }
 
         private SolidColorBrush __pitBtnBackgroundColor = new SolidColorBrush(Colors.Black);
 
-        public SolidColorBrush PitBtnBackgroundColor
-        {
+        public SolidColorBrush PitBtnBackgroundColor {
             get { return __pitBtnBackgroundColor; }
             set { Set(() => PitBtnBackgroundColor, ref __pitBtnBackgroundColor, value); }
         }
@@ -1241,6 +1245,20 @@ namespace RollsMary.Core.ViewModel {
         public SolidColorBrush PokerTranCentreBtnBackgroundColor {
             get { return __PokerTranCentreBtnBackgroundColor; }
             set { Set(() => PokerTranCentreBtnBackgroundColor, ref __PokerTranCentreBtnBackgroundColor, value); }
+        }
+
+        private SolidColorBrush __PokerAgentRollLstBtnForegroundColor = new SolidColorBrush(Colors.White);
+
+        public SolidColorBrush PokerAgentRollLstBtnForegroundColor {
+            get { return __PokerAgentRollLstBtnForegroundColor; }
+            set { Set(() => PokerAgentRollLstBtnForegroundColor, ref __PokerAgentRollLstBtnForegroundColor, value); }
+        }
+
+        private SolidColorBrush __PokerAgentRollLstBtnBackgroundColor = new SolidColorBrush(Colors.Black);
+
+        public SolidColorBrush PokerAgentRollLstBtnBackgroundColor {
+            get { return __PokerAgentRollLstBtnBackgroundColor; }
+            set { Set(() => PokerAgentRollLstBtnBackgroundColor, ref __PokerAgentRollLstBtnBackgroundColor, value); }
         }
 
 
@@ -2730,7 +2748,7 @@ namespace RollsMary.Core.ViewModel {
 
             if ((new string[] { "MARKERDTLV2" }.Contains(pCurrentVM.FunctionCd) || pCurrentVM.ClassNamespace == "RollsMary.Store.View.ChipTranDtlView")
                 && pNimList.Count() == 0
-                
+
                 ) {
                 return pNimList;
             }
@@ -4169,10 +4187,8 @@ namespace RollsMary.Core.ViewModel {
 
         private ICommand _PitCommand;
 
-        public ICommand PitCommand
-        {
-            get
-            {
+        public ICommand PitCommand {
+            get {
                 if (_PitCommand == null) {
                     _PitCommand = new RelayCommand(OnPitCommand);
                 }
@@ -4187,6 +4203,17 @@ namespace RollsMary.Core.ViewModel {
                     _PokerTranCentreCommand = new RelayCommand(OnPokerTranCentreCommand);
                 }
                 return _PokerTranCentreCommand;
+            }
+        }
+
+        private ICommand _PokerAgentRollLstCommand;
+
+        public ICommand PokerAgentRollLstCommand {
+            get {
+                if (_PokerAgentRollLstCommand == null) {
+                    _PokerAgentRollLstCommand = new RelayCommand(OnPokerAgentRollLstCommand);
+                }
+                return _PokerAgentRollLstCommand;
             }
         }
         //private ICommand __telExtAgentCommand;
@@ -4485,6 +4512,16 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
+        private bool __showPokerAgentRollLst = true;
+        public bool ShowPokerAgentRollLst {
+            get {
+                return __showPokerAgentRollLst;
+            }
+            set {
+                Set(() => ShowPokerAgentRollLst, ref __showPokerAgentRollLst, value);
+            }
+        }
+
         private int __deptNotificationCnt = 0;
 
         public int DeptNotificationCnt {
@@ -4539,8 +4576,12 @@ namespace RollsMary.Core.ViewModel {
             CreatePage("RollsMary.Poker.dll", "RollsMary.Poker.View.PokerApproveLstView", ViewModelCode.POKERAPPROVELST, new ModelBase() { });
         }
 
+        private void OnPokerAgentRollLstCommand() {
+            CreatePage("RollsMary.Poker.dll", "RollsMary.Poker.View.PokerAgentRollLstView", ViewModelCode.POKERAGENTROLLLST, new ModelBase() { });
+        }
+
         private void OnPitCommand() {
-            CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.PitRequestLstView", ViewModelCode.PITREQUESTLST, new ModelBase() {  });
+            CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.PitRequestLstView", ViewModelCode.PITREQUESTLST, new ModelBase() { });
         }
         //private void OnTelExtAgentCommand() {
         //    if (TelExtAgentList.Count() > 0) {

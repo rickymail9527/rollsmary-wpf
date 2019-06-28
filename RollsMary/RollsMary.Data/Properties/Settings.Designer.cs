@@ -192,7 +192,7 @@ namespace RollsMary.Data.Properties {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
         [global::System.Configuration.DefaultSettingValueAttribute("Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;Use" +
-            "r ID=RollsmaryUser")]
+            "r ID=RollsmaryUser;Password=1qaz@WSX")]
         public string RollsMaryConnectionString3 {
             get {
                 return ((string)(this["RollsMaryConnectionString3"]));

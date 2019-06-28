@@ -14,6 +14,9 @@ namespace RollsMary.Share.Global.OptionLst.Financial {
             __lst.Add(new FinancialDisplayModel() { DisplayType = FinancialDisplayType.ALL, wServiceType = new string[] { "WITHDRAWAL", "DEPOSIT", "TRANSFER" }, wTranType = new string[] { "CHIPB", "CHIPI", "MTHINTEREST", "CAPITAL", "FREEZE", "HOLD", "IOUSTORE", "GROUPM" } });
 
             __lst.Add(new FinancialDisplayModel() { DisplayType = FinancialDisplayType.CHIP_B, wServiceType = new string[] { "WITHDRAWAL", "DEPOSIT" }, wTranType = new string[] { "CHIPB" } });
+            __lst.Add(new FinancialDisplayModel() { DisplayType = FinancialDisplayType.CHIP_B_DEPOSIT, wServiceType = new string[] { "DEPOSIT" }, wTranType = new string[] { "CHIPB" } });
+            __lst.Add(new FinancialDisplayModel() { DisplayType = FinancialDisplayType.CHIP_B_WITHDRAWAL, wServiceType = new string[] { "WITHDRAWAL" }, wTranType = new string[] { "CHIPB" } });
+
 
             __lst.Add(new FinancialDisplayModel() { DisplayType = FinancialDisplayType.CHIP_I, wServiceType = new string[] { "WITHDRAWAL", "DEPOSIT" }, wTranType = new string[] { "CHIPI" } });
             __lst.Add(new FinancialDisplayModel() { DisplayType = FinancialDisplayType.CHIP_I_DEPOSIT, wServiceType = new string[] { "DEPOSIT" }, wTranType = new string[] { "CHIPI" } });

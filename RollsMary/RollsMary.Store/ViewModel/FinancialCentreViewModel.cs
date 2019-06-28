@@ -215,17 +215,12 @@ namespace RollsMary.Store.ViewModel {
                 Raise_Vis_Detail();
             }
 
-            if (ParamIn.bFunctionCd == "POKERCENTREDTL") {
+            if (ParamIn.bFunctionCd == "POKERCENTREDTL" || ParamIn.bFunctionCd == "POKERAGENTROLLLST") {
                 FinancialServiceType = ((FinancialCentreModel)ParamIn).wFinancialServiceType;
-                if (((FinancialCentreModel)ParamIn).pDisplayType == FinancialDisplayType.CHIP_B) {
-                    FinancialActionType = "CASH";
-                    AreaType = "L";
-                    FinancialTranType = "CHIPB";
-                } else {
-                    FinancialTranType = "HOLD";
-                }
-                UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
-                UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                FinancialActionType = "CASH";
+                FinancialTranType = "CHIPB";
+                AreaType = "L";
+
                 UcCustomerVM.wCustCName = ((FinancialCentreModel)ParamIn).bMsg;
                 wRemark = ParamIn.bRefNo;
             }
@@ -1410,6 +1405,24 @@ namespace RollsMary.Store.ViewModel {
                         UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode ?? "";
                         UcAmountVM.IsEnabledwCurrCode = true;
                         UcAmountVM_To.IsEnabledwCurrCode = false;
+                    }
+                }
+
+                //2019-05-24 poker出碼跨區時default金額
+                if (ParamIn.bFunctionCd == "POKERCENTREDTL" || ParamIn.bFunctionCd == "POKERAGENTROLLLST") {
+                    //2019-05-24 貨幣不能編輯             
+                    if (AreaType == "L") {
+                        UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+                        UcAmountVM.IsEnabledwCurrCode = false;
+                        UcAmountVM_To.IsEnabledwCurrCode = false;
+                        UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+
+                    } else {
+                        UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+                        UcAmountVM.IsEnabledwCurrCode = true;
+                        UcAmountVM_To.IsEnabledwCurrCode = false;
+                        UcAmountVM.wAmount_Win = ((FinancialCentreModel)ParamIn).wAmount;
+
                     }
                 }
 
@@ -4699,6 +4712,15 @@ namespace RollsMary.Store.ViewModel {
                         pTCM.pTME = new TransferModelExtend();
                     }
                     pTCM.pTME.FlowCd = ViewModelCode.POKERCENTREDTL;
+                    pTCM.pTME.PokerTranCentreRowID = ((ModelBase)ParamIn.bData).bRowID;
+                    pTCM.pTME.RecType = ((ModelBase)ParamIn.bData).bType;
+                }
+
+                if (ParamIn.bFunctionCd == ViewModelCode.POKERAGENTROLLLST) {
+                    if (pTCM.pTME == null) {
+                        pTCM.pTME = new TransferModelExtend();
+                    }
+                    pTCM.pTME.FlowCd = ViewModelCode.POKERAGENTROLLLST;
                     pTCM.pTME.PokerTranCentreRowID = ((ModelBase)ParamIn.bData).bRowID;
                     pTCM.pTME.RecType = ((ModelBase)ParamIn.bData).bType;
                 }

@@ -163,16 +163,21 @@
       <DependentUpon>ListViewSkin.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Utils\ChineseCalendar.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerErrorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerReserveStageOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerLeaveActionTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCompOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCurrCodeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerInsuranceStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerOutsRateOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerPlayerEndGameTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerPrivacyJoinOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAmtTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerPrivacyViewOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerRecTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerTranCentreStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerTranTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentRollOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerType.cs" />
     <Compile Include="Global\Constants\SMSTemplateType.cs" />
     <Compile Include="Global\Constants\Enum.cs" />
@@ -967,6 +972,7 @@
     <Compile Include="Models\NationModel.cs" />
     <Compile Include="Models\RollingCardCodeModel.cs" />
     <Compile Include="Models\RollingCentreCheckOutModel.cs" />
+    <Compile Include="Models\RollingCentrePokerModel.cs" />
     <Compile Include="Models\RollingCentreRtnCurr_TransferModel.cs" />
     <Compile Include="Models\RollingCentreCheckOut_TransferModel.cs" />
     <Compile Include="Models\RollingCentreChipIDtlModel.cs" />
@@ -1027,6 +1033,7 @@
     <Compile Include="Models\SMS\SMSEasyBetAgentDaily_CustModel.cs" />
     <Compile Include="Models\SMS\SMSEasyBetDailyModel.cs" />
     <Compile Include="Models\SMS\SMSEasyBetDaily_TypeModel.cs" />
+    <Compile Include="Models\SMS\SMSExpenseModel.cs" />
     <Compile Include="Models\SMS\SMSForeignTranDtlModel.cs" />
     <Compile Include="Models\SMS\SMSFirstRollFollowModel.cs" />
     <Compile Include="Models\SMS\SMSIntroduceFollowStaffModel.cs" />
