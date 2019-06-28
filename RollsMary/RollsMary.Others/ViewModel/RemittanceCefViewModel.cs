@@ -98,7 +98,7 @@ namespace RollsMary.Others.ViewModel {
 
 
         public override void Run_SaveCommand() {
-            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('UPDATE','{this.FunctionCd}','{UpdateUserRid}')");
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('UPDATE','{this.FunctionCd}','{UpdateUserRid}','{UpdateAuthRid}')");
             base.Run_SaveCommand();
         }
         public override void Run_AddCommand() {
