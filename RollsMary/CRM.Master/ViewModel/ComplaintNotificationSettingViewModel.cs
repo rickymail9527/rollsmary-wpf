@@ -25,7 +25,12 @@ namespace CRM.Master.ViewModel {
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.COMPLAINTNOTIFICATIONSETTING;
             TitleName = Lang.typeCOMPLAINTNOTIFICATIONSETTING_Core;
+
             base.Set_ViewModel();
+
+            Set_CommandEnable(CommandLst.AddCommand, false);
+            Set_CommandEnable(CommandLst.DelCommand, false);
+            Set_CommandEnable(CommandLst.SaveCommand, false);
         }
 
         public void Unloaded() {
