@@ -284,5 +284,15 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
             return Json(_rp);
         }
 
+        //3.4 set_process_poker_reserve --apps 排隊
+        [ActionName("set_process_poker_reserve")]
+        [HttpPost]
+        public ResponseBaseModel SetProcessPokerReserve([FromBody] SetProcessPokerReserveRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.SetProcessPokerReserve(pRt);
+
+            return _rp;
+        }
+
     }
 }
