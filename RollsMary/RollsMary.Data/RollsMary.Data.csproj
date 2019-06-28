@@ -801,6 +801,7 @@
     <Compile Include="Extend\WinLossReward.cs" />
     <Compile Include="Helpers\AcsUtils.cs" />
     <Compile Include="Helpers\InitSysInfo.cs" />
+    <Compile Include="Helpers\SUNERP_EXUtils.cs" />
     <Compile Include="Helpers\Ipad3BoUtils.cs" />
     <Compile Include="Helpers\SyncLogUtil.cs" />
     <Compile Include="Helpers\SyncLogWsUtil.cs" />
@@ -1938,6 +1939,7 @@
     <Compile Include="RequestModels\Master\GetSMSRecoveryRt.cs" />
     <Compile Include="RequestModels\Master\SetProcessRollingCentreSpecialSetRt.cs" />
     <Compile Include="RequestModels\Master\SetUsrSMSTel1Rt.cs" />
+    <Compile Include="RequestModels\Others\GetRemittanceTranExchangeRt.cs" />
     <Compile Include="RequestModels\PitPad\CheckCustWinLossSeatRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentByAgentCodeUCRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentByKeyRt.cs" />
