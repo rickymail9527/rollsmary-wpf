@@ -1690,6 +1690,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                         _rp.msg = _errMsg;
                     } else {
                         __pokerReserve.RecStage = Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", pRt.RecStage, "PokerTranAgent"));
+                        __pokerReserveList.Add(__pokerReserve);
                     }
                     if (_rp.code == "0") {
                         string _pXMLPokerReserveStr = Transform.ToXML<SetPokerReserveRt>(__pokerReserveList).InnerXml;
