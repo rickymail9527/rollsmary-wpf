@@ -31769,4 +31769,7 @@
   <data name="txtPokerTranRefNoCanNotBeNull" xml:space="preserve">
     <value>賭局編號不能為空</value>
   </data>
+  <data name="txtPokerPlayEndGame" xml:space="preserve">
+    <value>玩家已離場</value>
+  </data>
 </root>

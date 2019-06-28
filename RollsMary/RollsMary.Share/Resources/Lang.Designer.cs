@@ -46962,6 +46962,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 玩家已離場.
+        /// </summary>
+        public static string txtPokerPlayEndGame {
+            get {
+                return ResourceManager.GetString("txtPokerPlayEndGame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 玩家離場.
         /// </summary>
         public static string txtPokerPlayer_Departured {

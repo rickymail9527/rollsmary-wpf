@@ -366,6 +366,18 @@ namespace RollsMary.Poker.ViewModel {
                     }
                 }
 
+                if (!string.IsNullOrEmpty(wAgentCodeIn) && ShowPokerTranCentre) {
+                    LoadAllPokerAgentRollLst();
+                    if (AllPokerAgentRollLstPResult != null) {
+                        if (AllPokerAgentRollLstPResult.Count() > 0) {
+                            if ((AllPokerAgentRollLstPResult.Where(q => q.AgentCodeIn == UcAgentVM.wAgentCodeIn && q.CageCodeIn == LoginInfo.wCageCodeIn && q.RecStatus == 'T').Any())
+                                && !(AllPokerAgentRollLstPResult.Where(q => q.AgentCodeIn == UcAgentVM.wAgentCodeIn && q.CageCodeIn == LoginInfo.wCageCodeIn && q.RecStatus == 'A').Any())) {
+                                __UcAgentVM.OnGetAgentCommand("");
+                                ShowMessage(DialogType.Warning, Lang.txtPokerPlayEndGame);
+                            }
+                        }
+                    }
+                }
 
                 var hasFundOut = PokerAgentRollLstPResult.Where(w => w.AgentCodeIn.Equals(avm.wAgentCodeIn)).Select(s => s.HasFundOut).FirstOrDefault();
                 if (hasFundOut != null) {
