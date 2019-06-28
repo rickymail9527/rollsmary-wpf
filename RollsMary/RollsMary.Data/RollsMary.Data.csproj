@@ -208,11 +208,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Core.dbml</DependentUpon>
     </Compile>
-    <Compile Include="DataContext\Core_SUNERP.designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Core_SUNERP.dbml</DependentUpon>
-    </Compile>
     <Compile Include="DataContext\CreditControl.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -801,6 +796,7 @@
     <Compile Include="Extend\WinLossReward.cs" />
     <Compile Include="Helpers\AcsUtils.cs" />
     <Compile Include="Helpers\InitSysInfo.cs" />
+    <Compile Include="Helpers\SUNERP_EXUtils.cs" />
     <Compile Include="Helpers\Ipad3BoUtils.cs" />
     <Compile Include="Helpers\SyncLogUtil.cs" />
     <Compile Include="Helpers\SyncLogWsUtil.cs" />
@@ -1890,6 +1886,7 @@
     <Compile Include="RequestModels\BPlay\SetBPlayTranCommRateHistoryRt.cs" />
     <Compile Include="RequestModels\BPlay\SetProcessTelebetTranPlayTypeInfoRt.cs" />
     <Compile Include="RequestModels\Core\GetCRMReqBookingQtyRt.cs" />
+    <Compile Include="RequestModels\Core\GetRemittanceTranExchangeCountRt.cs" />
     <Compile Include="RequestModels\Core\GetPokerTranCentreCountRt.cs" />
     <Compile Include="RequestModels\Core\GetAppSIPTelInfoBySIPNumberRt.cs" />
     <Compile Include="RequestModels\Base\GetPreviewPrintOutInfoRt.cs" />
@@ -1938,6 +1935,7 @@
     <Compile Include="RequestModels\Master\GetSMSRecoveryRt.cs" />
     <Compile Include="RequestModels\Master\SetProcessRollingCentreSpecialSetRt.cs" />
     <Compile Include="RequestModels\Master\SetUsrSMSTel1Rt.cs" />
+    <Compile Include="RequestModels\Others\GetRemittanceTranExchangeRt.cs" />
     <Compile Include="RequestModels\PitPad\CheckCustWinLossSeatRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentByAgentCodeUCRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentByKeyRt.cs" />
@@ -3926,6 +3924,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="Settings.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
@@ -3962,14 +3961,6 @@
       <Generator>MSLinqToSQLGenerator</Generator>
       <LastGenOutput>Core.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
-    </None>
-    <None Include="DataContext\Core_SUNERP.dbml">
-      <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>Core_SUNERP.designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="DataContext\Core_SUNERP.dbml.layout">
-      <DependentUpon>Core_SUNERP.dbml</DependentUpon>
     </None>
     <None Include="DataContext\CreditControl.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>

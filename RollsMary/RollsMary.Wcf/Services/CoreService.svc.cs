@@ -1557,5 +1557,21 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetRemittanceTranExchangeCountRp GetRemittanceTranExchangeCount(GetRemittanceTranExchangeCountRt pRt) {
+            GetRemittanceTranExchangeCountRp _rp = new GetRemittanceTranExchangeCountRp();
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.GetRemittanceTranExchangeCount(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }
