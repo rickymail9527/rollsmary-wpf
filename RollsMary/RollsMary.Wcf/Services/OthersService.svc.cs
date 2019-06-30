@@ -943,8 +943,6 @@ namespace RollsMary.Wcf.Services {
 
 
 
-
-
         //SUNERP_EX
         public GetRemittanceTranExchangeRp GetRemittanceTranExchange(GetRemittanceTranExchangeRt pRt) {
             GetRemittanceTranExchangeRp _rp = new GetRemittanceTranExchangeRp();
@@ -954,16 +952,15 @@ namespace RollsMary.Wcf.Services {
             SUNERP_EXUtils _SUNERP_EXUtils = new SUNERP_EXUtils();
 
             try {
-                _SUNERP_EXUtils.SUNERP_EX_GetRemittanceTranExchange(pRt, ref _msgCode, ref _msg);
-
+                _rp.wLst = _SUNERP_EXUtils.SUNERP_EX_GetRemittanceTranExchange(pRt, ref _msgCode, ref _msg);
                 _rp.ErrCode = _msgCode;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception ex) {
 
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
             }
             
-
-         
 
             return _rp;
         }
