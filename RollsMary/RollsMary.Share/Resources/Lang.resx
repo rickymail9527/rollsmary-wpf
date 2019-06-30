@@ -31844,4 +31844,7 @@
   <data name="txtCanRefund" xml:space="preserve">
     <value>可否退款</value>
   </data>
+  <data name="typeSUNERP_REMITTANCE_EXCHNAGE_Core" xml:space="preserve">
+    <value>匯款交易</value>
+  </data>
 </root>

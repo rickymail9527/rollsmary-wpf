@@ -1,7 +1,13 @@
-﻿using System;
+﻿using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace RollsMary.Share.Models.SUNERP_EX {
-    public class GetRemittanceTranExchangeModel {
+    public class GetRemittanceTranExchangeModel : INotifyPropertyChanged {
+
+
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
         public long RowID { get; set; }
         public string RefNo { get; set; }
         public string Location { get; set; }
@@ -48,5 +54,6 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public long AuthByExchange { get; set; }
         public string ResponseStatus { get; set; }
         public string RecStatusExchange { get; set; }
+
     }
 }

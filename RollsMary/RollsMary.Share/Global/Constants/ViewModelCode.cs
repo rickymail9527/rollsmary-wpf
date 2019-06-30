@@ -1298,6 +1298,7 @@
 
         //--V4---------------------------------------------------------------------------------------------
         public const string SUNERP_REMITTANCE = "SUNERP_REMITTANCE";
+        public const string SUNERP_REMITTANCE_EXCHNAGE = "SUNERP_REMITTANCE_EXCHNAGE";
 
 
     }

@@ -4265,6 +4265,18 @@ namespace RollsMary.Core.ViewModel {
                 return _PitCommand;
             }
         }
+
+        private ICommand _RemittanceCommand;
+
+        public ICommand RemittanceCommand {
+            get {
+                if (_RemittanceCommand == null) {
+                    _RemittanceCommand = new RelayCommand(OnRemittanceCommand);
+                }
+                return _RemittanceCommand;
+            }
+        }
+
         private ICommand _PokerTranCentreCommand;
 
         public ICommand PokerTranCentreCommand {
@@ -4653,6 +4665,12 @@ namespace RollsMary.Core.ViewModel {
         private void OnPitCommand() {
             CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.PitRequestLstView", ViewModelCode.PITREQUESTLST, new ModelBase() { });
         }
+
+        private void OnRemittanceCommand() {
+            CreatePage("RollsMary.Others.dll", "RollsMary.Others.View.RemittanceTranExchangeView", ViewModelCode.REMITTANCETRANLST, new ModelBase() { });
+            //CreatePage("RollsMary.Others.dll", "RollsMary.Others.View.RemittanceTranExchangeView", ViewModelCode.REMITTANCEEXCHANGE, new ModelBase() { });
+        }
+
         //private void OnTelExtAgentCommand() {
         //    if (TelExtAgentList.Count() > 0) {
         //        CreatePopup(typeof(TelExtView), "", new ModelBase() { bData = TelExtAgentList }, true);

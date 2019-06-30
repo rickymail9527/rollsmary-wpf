@@ -1,11 +1,12 @@
 ﻿using Newtonsoft.Json;
 using RollsMary.Data.DataContext.BaseContext;
 using RollsMary.Share;
-using RollsMary.Share.Models;
+using RollsMary.Share.Models.SUNERP_EX;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using RollsMary.Data.RequestModels.Others;
+using RollsMary.Share.Helper;
 
 namespace RollsMary.Data.Helpers {
 
@@ -13,40 +14,40 @@ namespace RollsMary.Data.Helpers {
 
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
 
-        public void SUNERP_EX_GetRemittanceTranExchange(GetRemittanceTranExchangeRt _request, ref int? pErrCode, ref string pErrMsg) {
+        public List<GetRemittanceTranExchangeModel> SUNERP_EX_GetRemittanceTranExchange(GetRemittanceTranExchangeRt _request, ref int? pErrCode, ref string pErrMsg) {
             string _res = string.Empty;
             string _syncURL = string.Empty;
             pErrCode = 0;
             pErrMsg = "";
-
-            int? __ApierrorCode = 0;
+            List<GetRemittanceTranExchangeModel> _rtn = new List<GetRemittanceTranExchangeModel>();
+            int ? __ApierrorCode = 0;
             string __ApierrMsg = "";
 
-
-            Dictionary<string, string> _dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(JsonConvert.SerializeObject(_request));
+            var settings = new JsonSerializerSettings {
+                DateFormatString = "yyyy-MM-ddTH:mm:ss.fffZ",
+                DateTimeZoneHandling = DateTimeZoneHandling.Utc
+            };
+            Dictionary<string, string> _dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(JsonConvert.SerializeObject(_request, settings));
 
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
-                    _syncURL = _dc.GetSysTable_ByItemCode_Base("SUNERP_EX_CLIENT_URL").Select(s => s.wValue).FirstOrDefault();
-                    _syncURL += "/GetRemittanceTranExchange";
+                    _syncURL = _dc.GetSysTable_ByItemCode_Base("SUNERP_EX_SERVER_URL").Select(s => s.wValue).FirstOrDefault();
+                    //_syncURL += "/api/v3/remittance/GetRemittanceTranExchange";
 
-                    _res = Utils.PostDataToRESTSimple(_syncURL, Utils.CreateFormattedPostRequest(_dict));
 
-                    if (!_res.StartsWith("[Err]")) {
-                        SUNERP_EX_ApiResponseObj _resObj = JsonConvert.DeserializeObject<SUNERP_EX_ApiResponseObj>(_res);
-                        if (_resObj != null) {
-                            pErrCode = _resObj.baseRp.errCode == 1 ? 0 : 999;
-                            pErrMsg = _resObj.baseRp.errmsg;
-                        } else {
-                            pErrCode = 999;
-                            pErrMsg = _res;
-                        }
+                    SUNERP_EX_ApiResponseObj _apiRtn = Utils.CallApi_JsonStr<SUNERP_EX_ApiResponseObj>(_syncURL, "/api/v3/remittance/GetRemittanceTranExchange", JsonConvert.SerializeObject(_request));
+
+
+                    if (_apiRtn.baseRp.errCode == 0) {                        
+                        _rtn = JsonConvert.DeserializeObject<List<GetRemittanceTranExchangeModel>>(_apiRtn.result);       
                     } else {
-                        pErrCode = 999;
-                        pErrMsg = ConvertErrMsg(_res, _syncURL);
+                        pErrCode = _apiRtn.baseRp.errCode;
+                        pErrMsg = _apiRtn.baseRp.errmsg;
                     }
 
                     _dc.WriteApiLog(99, "SUNERP_EX_GetRemittanceTranExchange", _syncURL, Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", _res, 0, 0, "C", DateTime.UtcNow.AddHours(8), "", ref __ApierrorCode, ref __ApierrMsg);
+
+                    return _rtn;
                 }
             } catch (System.Exception _ex) {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
@@ -59,7 +60,7 @@ namespace RollsMary.Data.Helpers {
 
         public class SUNERP_EX_ApiResponseObj {
             public SUNERP_EX_BaseRp baseRp { get; set; }
-            public object result { get; set; }
+            public string result { get; set; }
         }
 
         public class SUNERP_EX_BaseRp {
