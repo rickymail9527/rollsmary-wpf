@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 
 namespace RollsMary.Share.Models.SUNERP_EX {
@@ -11,10 +12,10 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public double Amt_CR { get; set; }
         public double Amt_CS { get; set; }
 
-        public string CrtTimestampSync { get; set; }
+        public DateTime CrtTimestampSync { get; set; }
         public string BatchUUID { get; set; }
 
-        public string UpdDtExchange { get; set; }
+        public DateTime UpdDtExchange { get; set; }
 
         public long UpdByMap { get; set; }
         public long AuthByMap { get; set; }

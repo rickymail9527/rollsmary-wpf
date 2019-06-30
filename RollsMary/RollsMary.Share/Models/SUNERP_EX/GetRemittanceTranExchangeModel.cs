@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 
 namespace RollsMary.Share.Models.SUNERP_EX {
@@ -13,7 +14,7 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public string Location { get; set; }
         public int CompNo { get; set; }
         public string CageCodeIn { get; set; }
-        public string CrtTimestamp { get; set; }
+        public DateTime CrtTimestamp { get; set; }
         public string AgentCodeIn { get; set; }
         public string TranType { get; set; }
         public string FromCurrCode { get; set; }
@@ -31,11 +32,11 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public string IsPriority { get; set; }
         public string RecStatus { get; set; }
         public long UpdBy { get; set; }
-        public string UpdDT { get; set; }
+        public DateTime UpdDT { get; set; }
         public long AuthBy { get; set; }
         public string BatchUUID { get; set; }
         public long UpdByMap { get; set; }
-        public string UpdDTMap { get; set; }
+        public DateTime UpdDTMap { get; set; }
         public long AuthByMap { get; set; }
         public string AgentCode_Display { get; set; }
         public string CName { get; set; }
@@ -47,10 +48,10 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public string UpdByExchangeCName { get; set; }
         public string AuthByExchangeCName { get; set; }
 
-        public string CrtTimestampSync { get; set; }
+        public DateTime CrtTimestampSync { get; set; }
         public string UUID { get; set; }
         public long UpdByExchange { get; set; }
-        public string UpdDtExchange { get; set; }
+        public DateTime UpdDtExchange { get; set; }
         public long AuthByExchange { get; set; }
         public string ResponseStatus { get; set; }
         public string RecStatusExchange { get; set; }
