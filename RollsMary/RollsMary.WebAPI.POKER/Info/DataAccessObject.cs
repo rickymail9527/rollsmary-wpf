@@ -293,6 +293,9 @@ namespace RollsMary.WebAPI.POKER.Info {
             List<PokerTranItem> _pokerTranList = new List<PokerTranItem>();
             _rtn.wDatetime = DateTime.UtcNow;
 
+            var setting = new JsonSerializerSettings();
+            setting.DateTimeZoneHandling = DateTimeZoneHandling.Utc;
+
             try {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
                     List<GetPokerTranLstResult> _resultList = _dc.GetPokerTranLst("", "", 0, pRt.pFromPokerDate, pRt.pToPokerDate, "", "OPEN", "").ToList();
@@ -307,6 +310,9 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 CompEName = item.CompEName,
                                 CageCodeIn = item.CageCodeIn,
                                 TableCName = item.TableCName,
+                                TimeZone = item.TimeZone,
+                                TableRID = item.TableRID,
+                                Location = item.Location,
                                 CurrCode = item.CurrCode,
                                 PokerDate = item.PokerDate,
                                 StartDT = item.StartDT,
@@ -1677,7 +1683,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                     __pokerReserve.UpdBy = pRt.UpdBy;
                     __pokerReserve.RecordState = "U";
 
-                    if (pRt.RecStage == "A") {
+                    if (pRt.RecStage == "A" && pRt.PokerReserveRID != 0) {
                         _pRt.RecStage = Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", pRt.RecStage, "PokerTranAgent"));
                         __pokerReserve.RecStage = Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", "C", "PokerTranAgent"));
                         _setDataLst.Add(_pRt);

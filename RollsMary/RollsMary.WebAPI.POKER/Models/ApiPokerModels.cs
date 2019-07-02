@@ -320,6 +320,15 @@ namespace RollsMary.WebAPI.POKER.Models {
         [JsonProperty(PropertyName = "cage_code_in")]
         public string CageCodeIn { get; set; }
 
+        [JsonProperty(PropertyName = "time_zone")]
+        public int? TimeZone { get; set; }
+
+        [JsonProperty(PropertyName = "rx_table_id")]
+        public long? TableRID { get; set; }
+
+        [JsonProperty(PropertyName = "rx_location")]
+        public string Location { get; set; }
+
         [JsonProperty(PropertyName = "table_name")]
         public string TableCName { get; set; }
 

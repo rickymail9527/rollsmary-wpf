@@ -1,4 +1,5 @@
-﻿using RollsMary.WebAPI.POKER.Info;
+﻿using Newtonsoft.Json;
+using RollsMary.WebAPI.POKER.Info;
 using RollsMary.WebAPI.POKER.Models;
 using RollsMary.WebAPI.POKER.Models.RequestModels;
 using RollsMary.WebAPI.POKER.Models.ResponseModels;
@@ -75,9 +76,10 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
         [HttpPost]
         public JsonResult<GetPokerTranLstRp> GetPokerTranLst([FromBody] GetPokerTranLstRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
+            var setting = new JsonSerializerSettings();
+            setting.DateTimeZoneHandling = DateTimeZoneHandling.Utc;
             var _rp = _dao.GetPokerTranLst(pRt);
-
-            return Json(_rp);
+            return Json(_rp, setting);
         }
 
         //1.5 GetPokerTranAgentLst --PitPad 場面List
@@ -86,7 +88,6 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
         public JsonResult<GetPokerTranAgentLstRp> GetPokerTranAgentLst([FromBody] GetPokerTranAgentLstRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetPokerTranAgentLst(pRt);
-
             return Json(_rp);
         }
 
