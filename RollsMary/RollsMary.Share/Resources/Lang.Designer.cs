@@ -66462,6 +66462,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to PitPad跟單員工管理.
+        /// </summary>
+        public static string typeCefTableFollowManagement_Core {
+            get {
+                return ResourceManager.GetString("typeCefTableFollowManagement_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 更改入住日期.
         /// </summary>
         public static string typeCHANGECHECKINDATEDTL_Core {
@@ -74864,6 +74873,15 @@ namespace RollsMary.Share.Resources {
         public static string typeROVETRANMERGER_Core {
             get {
                 return ResourceManager.GetString("typeROVETRANMERGER_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 場面接觸報表.
+        /// </summary>
+        public static string typeRPITCONTACTRPT_Report {
+            get {
+                return ResourceManager.GetString("typeRPITCONTACTRPT_Report", resourceCulture);
             }
         }
         

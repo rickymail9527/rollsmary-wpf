@@ -158,6 +158,7 @@
     </Compile>
     <Compile Include="Service\PlaceRepository.cs" />
     <Compile Include="Service\IPlaceRepository.cs" />
+    <Compile Include="ViewModel\CefTableFollowManagementViewModel.cs" />
     <Compile Include="ViewModel\PitSupportCefViewModel.cs" />
     <Compile Include="ViewModel\CefSharpViewModel.cs" />
     <Compile Include="ViewModel\CefPitRegisterViewModel.cs" />
@@ -191,6 +192,9 @@
     <Compile Include="ViewModel\TableTranViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcCaptialRollDtlViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\CefTableFollowManagementView.xaml.cs">
+      <DependentUpon>CefTableFollowManagementView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\PitSupportCefView.xaml.cs">
       <DependentUpon>PitSupportCefView.xaml</DependentUpon>
     </Compile>
@@ -751,6 +755,10 @@
     <Folder Include="Skins\" />
   </ItemGroup>
   <ItemGroup>
+    <Page Include="View\CefTableFollowManagementView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\PitSupportCefView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
