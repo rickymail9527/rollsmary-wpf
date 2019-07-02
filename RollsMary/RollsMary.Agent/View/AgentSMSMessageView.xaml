@@ -16,6 +16,7 @@
     xmlns:localUC="clr-namespace:RollsMary.Agent.View.UserControls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     mc:Ignorable="d ignore">
     <DockPanel>
@@ -33,7 +34,7 @@
         </DockPanel.Resources>
 
         <AdornerDecorator>
-            <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <StackPanel sc:AdornerBehaviour.Control="{StaticResource BusyCtrl}" sc:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
                 <StackPanel Orientation="Horizontal">
                     <StackPanel>
                         <StackPanel>
@@ -41,7 +42,37 @@
                                 DockPanel.Dock="Top"
                                 Style="{StaticResource TextStyle_ModuleHeader}"
                                 Text="{x:Static lang:Lang.txtSMSTypeSet}" />
+
+                            <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="50"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.txtAgentCName}"
+                                    TextAlignment="Right" />
+                                <sc:TextBoxEx
+                                    Width="150"
+                                    Margin="10,0,0,0"
+                                    IsEnabled="False"
+                                    Text="{Binding UpLvAgentCName, Mode=TwoWay}" />
+                            </StackPanel>
+                            <StackPanel
+                                Margin="0,5,0,5"
+                                Orientation="Horizontal"
+                                Visibility="{Binding IsShowAuth}">
+                                <TextBlock
+                                    Width="50"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.AuthIdentityAUTH}"
+                                    TextAlignment="Right" />
+                                <sc:TextBoxEx
+                                    Width="150"
+                                    Margin="10,0,0,0"
+                                    IsEnabled="False"
+                                    Text="{Binding AgentDtlResult.wCName, Mode=TwoWay}" />
+                            </StackPanel>
+
                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+
 
                                 <StackPanel>
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_btnSMS}" />

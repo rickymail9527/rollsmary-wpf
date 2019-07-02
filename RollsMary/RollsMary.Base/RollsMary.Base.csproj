@@ -240,6 +240,7 @@
     <Compile Include="Model\Messages\TelbWalletTranToFlowModelMessage.cs" />
     <Compile Include="Model\Messages\UcMDMonthScheduleSingleDateSelectedMessage.cs" />
     <Compile Include="Model\Messages\UcMDMonthScheduleStartTimeChangedMessage.cs" />
+    <Compile Include="Model\Messages\UpdateRemittanceTranExchangeCountMessage.cs" />
     <Compile Include="Model\Messages\UpdateReqBookingQtyMessage.cs" />
     <Compile Include="Model\Messages\UpdateTelebetTranFundInRequestCountMessage.cs" />
     <Compile Include="Model\Messages\UpdateTelebetTranListCountMessage.cs" />
@@ -1889,15 +1890,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService23.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService231.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService232.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService233.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService3.xsd">

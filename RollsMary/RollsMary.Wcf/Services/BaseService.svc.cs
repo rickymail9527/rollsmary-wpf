@@ -244,11 +244,14 @@ namespace RollsMary.Wcf.Services {
                         _setProcessTelebetWalletTranCompleteRt.bMainCompNo = pRt.pTransferModel.wCompNo;
                         _setProcessTelebetWalletTranCompleteRt.pUpdBy = pRt.pTransferModel.wUpdBy ?? 0;
                         _info.SetProcessTelebetWalletTranComplete(_setProcessTelebetWalletTranCompleteRt, ref _ErrCode, ref _msg);
-                    } else if (pRt.pTransferModelExtend.FlowCd == "POKERCENTREDTL") {
+                    } else if (pRt.pTransferModelExtend.FlowCd == "POKERCENTREDTL" || pRt.pTransferModelExtend.FlowCd == "POKERAGENTROLLLST") {
                         SetPokerTranCentreResponseRt rt = new SetPokerTranCentreResponseRt() {
                             pRowID = pRt.pTransferModelExtend.PokerTranCentreRowID,
                             pRecType = pRt.pTransferModelExtend.RecType,
-                            pUUID = pGUID
+                            pUUID = pGUID,
+                            pAgentCodeIn = pRt.pTransferModel.wAgentCodeIn,
+                            pUpdBy = pRt.pTransferModel.wUpdBy ?? 0,
+                            bMainCompNo = pRt.pTransferModel.wCompNo
                         };
                         _info.SetPokerTranCentreResponse(rt, ref _ErrCode, ref _msg);
                     }

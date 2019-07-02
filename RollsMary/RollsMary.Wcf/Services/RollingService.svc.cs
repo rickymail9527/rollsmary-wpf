@@ -1712,6 +1712,26 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public SetRollingCentrePokerRp SetRollingCentrePoker(SetRollingCentrePokerRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            string _GUID = pRt.pGUID;
+
+            SetRollingCentrePokerRp _rp = new SetRollingCentrePokerRp();
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.SetRollingCentrePoker(pRt, ref _GUID, ref _ErrCode, ref _msg);
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+                _rp.wGUID = _GUID;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
         #region SUNERP
 
         public GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {

@@ -228,110 +228,110 @@ namespace RollsMary.Poker.ViewModel.Popup {
         }
 
         private async void SaveData() {
-            try {
-                IsBusy = true;
-                SetProcessPokerSettlementRp _rtn = new SetProcessPokerSettlementRp();
-                SetProcessPokerSettlementRt _rt = new SetProcessPokerSettlementRt();
-                List<AgentListItem> _agentList = new List<AgentListItem>();
-                List<InsRatioItem> _insRatioList = new List<InsRatioItem>();
-                DataList<GenPokerInsuranceRatioResult> _tmpRatioLst = new DataList<GenPokerInsuranceRatioResult>();
-                GenPokerInsuranceRatioLstRp _rp = await __repositoryDb.GenPokerInsuranceRatioLst(new GenPokerInsuranceRatioLstRt() {
-                    pPokerTranRid = (ParamIn == null) ? -1 : ParamIn.bRowID,
-                });
-                if (_rp.msg == "OK") {
-                    OldPokerInsuranceRatioLst = new DataList<GenPokerInsuranceRatioResult>(_rp.wLst);
-                    foreach (GenPokerInsuranceRatioResult item in PokerInsuranceRatioLst) {
-                        if (OldPokerInsuranceRatioLst.Where(q => q.AgentCodeIn == item.AgentCodeIn && q.Ratio != item.Ratio).Any()) {
-                            if (item.RecordState != "I") {
-                                _tmpRatioLst.Add(new GenPokerInsuranceRatioResult {
-                                    AgentCodeIn = item.AgentCodeIn,
-                                    Ratio = item.Ratio,
-                                    RecordState = "U"
-                                });
-                            } else {
+            /*    try {
+                    IsBusy = true;
+                    SetProcessPokerSettlementRp _rtn = new SetProcessPokerSettlementRp();
+                    SetProcessPokerSettlementRt _rt = new SetProcessPokerSettlementRt();
+                    List<AgentListItem> _agentList = new List<AgentListItem>();
+                    List<InsRatioItem> _insRatioList = new List<InsRatioItem>();
+                    DataList<GenPokerInsuranceRatioResult> _tmpRatioLst = new DataList<GenPokerInsuranceRatioResult>();
+                    GenPokerInsuranceRatioLstRp _rp = await __repositoryDb.GenPokerInsuranceRatioLst(new GenPokerInsuranceRatioLstRt() {
+                        pPokerTranRid = (ParamIn == null) ? -1 : ParamIn.bRowID,
+                    });
+                    if (_rp.msg == "OK") {
+                        OldPokerInsuranceRatioLst = new DataList<GenPokerInsuranceRatioResult>(_rp.wLst);
+                        foreach (GenPokerInsuranceRatioResult item in PokerInsuranceRatioLst) {
+                            if (OldPokerInsuranceRatioLst.Where(q => q.AgentCodeIn == item.AgentCodeIn && q.Ratio != item.Ratio).Any()) {
+                                if (item.RecordState != "I") {
+                                    _tmpRatioLst.Add(new GenPokerInsuranceRatioResult {
+                                        AgentCodeIn = item.AgentCodeIn,
+                                        Ratio = item.Ratio,
+                                        RecordState = "U"
+                                    });
+                                } else {
+                                    _tmpRatioLst.Add(new GenPokerInsuranceRatioResult {
+                                        AgentCodeIn = item.AgentCodeIn,
+                                        Ratio = item.Ratio,
+                                        RecordState = "I"
+                                    });
+                                }
+                            }
+
+                            if (item.RecordState == "I") {
                                 _tmpRatioLst.Add(new GenPokerInsuranceRatioResult {
                                     AgentCodeIn = item.AgentCodeIn,
                                     Ratio = item.Ratio,
                                     RecordState = "I"
                                 });
                             }
+
+                            if (DelPokerInsuranceRatioLst.Where(q => q.AgentCodeIn == item.AgentCodeIn).Any()) {
+                                var _DelItem = DelPokerInsuranceRatioLst.Where(x => x.AgentCodeIn == item.AgentCodeIn).FirstOrDefault();
+                                DelPokerInsuranceRatioLst.Remove(_DelItem);
+                            }
+
+                            if (item.RecordState == "N") {
+                                _tmpRatioLst.Add(new GenPokerInsuranceRatioResult {
+                                    AgentCodeIn = item.AgentCodeIn,
+                                    Ratio = item.Ratio,
+                                    RecordState = "N"
+                                });
+                            }
+
+
                         }
-
-                        if (item.RecordState == "I") {
-                            _tmpRatioLst.Add(new GenPokerInsuranceRatioResult {
-                                AgentCodeIn = item.AgentCodeIn,
-                                Ratio = item.Ratio,
-                                RecordState = "I"
-                            });
-                        }
-
-                        if (DelPokerInsuranceRatioLst.Where(q => q.AgentCodeIn == item.AgentCodeIn).Any()) {
-                            var _DelItem = DelPokerInsuranceRatioLst.Where(x => x.AgentCodeIn == item.AgentCodeIn).FirstOrDefault();
-                            DelPokerInsuranceRatioLst.Remove(_DelItem);
-                        }
-
-                        if (item.RecordState == "N") {
-                            _tmpRatioLst.Add(new GenPokerInsuranceRatioResult {
-                                AgentCodeIn = item.AgentCodeIn,
-                                Ratio = item.Ratio,
-                                RecordState = "N"
-                            });
-                        }
-
-
                     }
-                }
 
-                foreach (GenPokerInsuranceRatioResult item in DelPokerInsuranceRatioLst) {
-                    _tmpRatioLst.Add(new GenPokerInsuranceRatioResult {
-                        AgentCodeIn = item.AgentCodeIn,
-                        Ratio = item.Ratio,
-                        RecordState = "D"
-                    });
-                }
-
-
-                if (ParamIn != null) {
-                    foreach (GetPokerTranAgentLstResult item in PokerTranAgentLst) {
-                        _agentList.Add(new AgentListItem {
+                    foreach (GenPokerInsuranceRatioResult item in DelPokerInsuranceRatioLst) {
+                        _tmpRatioLst.Add(new GenPokerInsuranceRatioResult {
                             AgentCodeIn = item.AgentCodeIn,
-                            RecStage = item.RecStage,
-                            CapitalAmt = item.CapitalAmt,
-                            ChipAmt = item.ChipAmt,
-                            TableChipAmt = item.TableChipAmt,
-                            WinLossAmt = item.WinLossAmt
+                            Ratio = item.Ratio,
+                            RecordState = "D"
                         });
                     }
-                    foreach (GenPokerInsuranceRatioResult item in _tmpRatioLst) {
-                        _insRatioList.Add(new InsRatioItem {
-                            AgentCodeIn = item.AgentCodeIn,
-                            Ratio = item.Ratio ?? 0,
-                            RecordState = item.RecordState
-                        });
+
+
+                    if (ParamIn != null) {
+                        foreach (GetPokerTranAgentLstResult item in PokerTranAgentLst) {
+                            _agentList.Add(new AgentListItem {
+                                AgentCodeIn = item.AgentCodeIn,
+                                RecStage = item.RecStage,
+                                CapitalAmt = item.CapitalAmt,
+                                ChipAmt = item.ChipAmt,
+                                TableChipAmt = item.TableChipAmt,
+                                WinLossAmt = item.WinLossAmt
+                            });
+                        }
+                        foreach (GenPokerInsuranceRatioResult item in _tmpRatioLst) {
+                            _insRatioList.Add(new InsRatioItem {
+                                AgentCodeIn = item.AgentCodeIn,
+                                Ratio = item.Ratio ?? 0,
+                                RecordState = item.RecordState
+                            });
+                        }
+                        _rt.pAgentList = _agentList.ToArray();
+                        _rt.pInsRatioList = _insRatioList.ToArray();
+                        _rt.pPokerTranRID = ParamIn.bRowID;
+                        _rt.pMainCompNo = 10;
+                        _rt.pUpdBy = base.UpdateUserRid ?? 0;
+                        _rt.pActionType = 'S';
+                        _rt.pPokerInsTranRID = ParamIn.bRowID2;
+                        _rt.pPokerInsBalChipAmt = wBalChipAmt;
+                        _rt.pMainCompNo = 10;
+                        _rt.pUpdBy = base.UpdateUserRid ?? 0;
+                        _rtn = await __repositoryDb.SetProcessPokerSettlement(_rt);
+                        if (_rtn.msg == "OK") {
+                            ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                            base.Run_CloseCommand(true);
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.ToString());
+                        }
                     }
-                    _rt.pAgentList = _agentList.ToArray();
-                    _rt.pInsRatioList = _insRatioList.ToArray();
-                    _rt.pPokerTranRID = ParamIn.bRowID;
-                    _rt.pMainCompNo = 10;
-                    _rt.pUpdBy = base.UpdateUserRid ?? 0;
-                    _rt.pActionType = 'S';
-                    _rt.pPokerInsTranRID = ParamIn.bRowID2;
-                    _rt.pPokerInsBalChipAmt = wBalChipAmt;
-                    _rt.pMainCompNo = 10;
-                    _rt.pUpdBy = base.UpdateUserRid ?? 0;
-                    _rtn = await __repositoryDb.SetProcessPokerSettlement(_rt);
-                    if (_rtn.msg == "OK") {
-                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                        base.Run_CloseCommand(true);
-                    } else {
-                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.ToString());
-                    }
-                }
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
-            } finally {
-                IsBusy = false;
-            }
+                } catch (Exception _ex) {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
+                } finally {
+                    IsBusy = false;
+                }*/
         }
 
         private void Add_Ratio() {

@@ -32,6 +32,18 @@ namespace RollsMary.WebAPI.POKER.Models {
 
         [JsonProperty(PropertyName = "event_id")]
         public string PokaiAppRID { get; set; }
+
+        [JsonProperty(PropertyName = "comp_no")]
+        public int CompNo { get; set; }
+
+        [JsonProperty(PropertyName = "cage_id")]
+        public string CageCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "show_leave_player")]
+        public bool? ShowLeavePlayer { get; set; }
+
+        [JsonProperty(PropertyName = "show_reserve_player")]
+        public bool? ShowReservePlayer { get; set; }
     }
 
     public class GetPokerTranDtlRt {
@@ -373,11 +385,11 @@ namespace RollsMary.WebAPI.POKER.Models {
     }
 
     public class PokerTranAgentItem {
-        [JsonProperty(PropertyName = "rolls_event_player_rid")]
-        public long? PokerTranAgentRID { get; set; }
+        [JsonProperty(PropertyName = "poker_tran_agent_roll_rid")]
+        public long? PokerTranAgentRollRID { get; set; }
 
-        [JsonProperty(PropertyName = "player_id")]
-        public string PokaiAppPlayerRID { get; set; }
+        [JsonProperty(PropertyName = "poker_agent_roll_rid")]
+        public long? PokerAgentRollRID { get; set; }
 
         [JsonProperty(PropertyName = "event_id")]
         public string PokaiAppRID { get; set; }

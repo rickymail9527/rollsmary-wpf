@@ -278,6 +278,7 @@
         public const string COMPANYGPS = "COMPANYGPS";
         public const string ROLLINGCENTRESPECIALSETLST = "ROLLINGCENTRESPECIALSETLST";
         public const string SYSSUPPORTTOOLS = "SYSSUPPORTTOOLS";
+        public const string COMPLAINTNOTIFICATIONSETTING = "COMPLAINTNOTIFICATIONSETTING";
 
         //User Control
         public const string USRDTL = "USRDTL";
@@ -406,6 +407,7 @@
         public const string POPROLLINGEXCHANGEDTL = "POPROLLINGEXCHANGEDTL";
         public const string POPROLLINGRTN = "POPROLLINGRTN";
         public const string POPROLLINGTIPS = "POPROLLINGTIPS";
+        public const string POPROLLINGPOKER = "POPROLLINGPOKER";
 
         //Store
         public const string CHIPTRAN_B_LST = "CHIPTRAN_B_LST";
@@ -1232,6 +1234,7 @@
         public const string POPUPPOKERINSURANCEBETTING = "POPUPPOKERINSURANCEBETTING";
         public const string POPUPPOKERPLAYEREND = "POPUPPOKERPLAYEREND";
         public const string POKERAPPROVELST = "POKERAPPROVELST";
+        public const string POKERAGENTROLLLST = "POKERAGENTROLLLST";
         public const string POPUPPOKERPLAYERADDCAPITAL = "POPUPPOKERPLAYERADDCAPITAL";
         public const string POPUPPOKERINSURANCEADDCAPITAL = "POPUPPOKERINSURANCEADDCAPITAL";
         public const string POPUPPOKERPLAYERDTL = "POPUPPOKERPLAYERDTL";
@@ -1239,7 +1242,10 @@
         public const string POKERCENTRCONFIRM = "POKERCENTRCONFIRM";
         public const string POKERCOMMRATESET = "POKERCOMMRATESET";
         public const string POKERRATIOVIEW = "POKERRATIOVIEW";
-
+        public const string POKERAMTTYPEVIEW = "POKERAMTTYPEVIEW";
+        public const string POPPOPUPPOKERINSURANCEDTL = "POPPOPUPPOKERINSURANCEDTL";
+        public const string POKERQUEUELSTMANAGEMENT = "POKERQUEUELSTMANAGEMENT";
+        public const string POKERQUEUEDTL = "POKERQUEUEDTL";
 
         // KPI
         public const string KPICOMMSETLST = "KPICOMMSETLST";
@@ -1288,5 +1294,13 @@
 
         //電投記錄管理,上下數Popup
         public const string POPUPSCMV3TELEBETTRANCHECKOUT = "POPUPSCMV3TELEBETTRANCHECKOUT";
+
+                              
+
+        //--V4---------------------------------------------------------------------------------------------
+        public const string SUNERP_REMITTANCE = "SUNERP_REMITTANCE";
+        public const string SUNERP_REMITTANCE_EXCHNAGE = "SUNERP_REMITTANCE_EXCHNAGE";
+
+
     }
 }

@@ -34,8 +34,11 @@ namespace RollsMary.Poker.ViewModel {
                 SimpleIoc.Default.Register<PopupPokerCentreConfirmViewModel>();
                 SimpleIoc.Default.Register<PokerCommRateSetViewModel>();
                 SimpleIoc.Default.Register<PokerRatioViewModel>();
-
-
+                SimpleIoc.Default.Register<PokerAmtTypeViewModel>();
+                SimpleIoc.Default.Register<PopupPokerInsuranceTranDetailViewModel>();
+                SimpleIoc.Default.Register<PokerQueueLstManagementViewModel>();
+                SimpleIoc.Default.Register<PokerQueueDtlViewModel>();
+                SimpleIoc.Default.Register<PokerAgentRollLstViewModel>();
 
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
@@ -54,7 +57,11 @@ namespace RollsMary.Poker.ViewModel {
                 SimpleIoc.Default.Register<PopupPokerCentreConfirmViewModel>();
                 SimpleIoc.Default.Register<PokerCommRateSetViewModel>();
                 SimpleIoc.Default.Register<PokerRatioViewModel>();
-
+                SimpleIoc.Default.Register<PokerAmtTypeViewModel>();
+                SimpleIoc.Default.Register<PopupPokerInsuranceTranDetailViewModel>();
+                SimpleIoc.Default.Register<PokerQueueLstManagementViewModel>();
+                SimpleIoc.Default.Register<PokerQueueDtlViewModel>();
+                SimpleIoc.Default.Register<PokerAgentRollLstViewModel>();
             }
 
         }
@@ -79,6 +86,18 @@ namespace RollsMary.Poker.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+
+        public static PopupPokerInsuranceTranDetailViewModel PopupPokerInsuranceTranDetailView(string pKey) {
+
+
+            string _key = Func.Get_RealKey<PopupPokerInsuranceTranDetailViewModel>(pKey);
+
+            PopupPokerInsuranceTranDetailViewModel _vm = ServiceLocator.Current.GetInstance<PopupPokerInsuranceTranDetailViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
 
 
         public static PopupPokerInsuranceTranEditViewModel PopupPokerInsuranceTranEditView(string pKey) {
@@ -107,6 +126,14 @@ namespace RollsMary.Poker.ViewModel {
             string _key = Func.Get_RealKey<PokerApproveLstViewModel>(pKey);
 
             PokerApproveLstViewModel _vm = ServiceLocator.Current.GetInstance<PokerApproveLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PokerAgentRollLstViewModel PokerAgentRollLstView(string pKey) {
+            string _key = Func.Get_RealKey<PokerAgentRollLstViewModel>(pKey);
+
+            PokerAgentRollLstViewModel _vm = ServiceLocator.Current.GetInstance<PokerAgentRollLstViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -155,6 +182,27 @@ namespace RollsMary.Poker.ViewModel {
             return _vm;
         }
 
+        public static PokerAmtTypeViewModel PokerAmtTypeViewModel(string pKey) {
+            string _key = Func.Get_RealKey<PokerAmtTypeViewModel>(pKey);
+            PokerAmtTypeViewModel _vm = ServiceLocator.Current.GetInstance<PokerAmtTypeViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PokerQueueLstManagementViewModel PokerQueueLstManagementViewModel(string pKey) {
+            string _key = Func.Get_RealKey<PokerQueueLstManagementViewModel>(pKey);
+            PokerQueueLstManagementViewModel _vm = ServiceLocator.Current.GetInstance<PokerQueueLstManagementViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PokerQueueDtlViewModel PokerQueueDtlViewModel(string pKey) {
+            string _key = Func.Get_RealKey<PokerQueueDtlViewModel>(pKey);
+            PokerQueueDtlViewModel _vm = ServiceLocator.Current.GetInstance<PokerQueueDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -173,6 +221,11 @@ namespace RollsMary.Poker.ViewModel {
             SimpleIoc.Default.Unregister<PopupPokerCentreConfirmViewModel>();
             SimpleIoc.Default.Unregister<PokerCommRateSetViewModel>();
             SimpleIoc.Default.Unregister<PokerRatioViewModel>();
+            SimpleIoc.Default.Unregister<PokerAmtTypeViewModel>();
+            SimpleIoc.Default.Unregister<PopupPokerInsuranceTranDetailViewModel>();
+            SimpleIoc.Default.Unregister<PokerQueueLstManagementViewModel>();
+            SimpleIoc.Default.Unregister<PokerQueueDtlViewModel>();
+            SimpleIoc.Default.Unregister<PokerAgentRollLstViewModel>();
         }
 
 

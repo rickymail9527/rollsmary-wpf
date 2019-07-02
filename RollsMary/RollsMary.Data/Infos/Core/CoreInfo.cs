@@ -1,5 +1,4 @@
 ﻿using AcsFabric.Data.Helper;
-using RollsMary.Data.DataContext.Core_SUNERPContext;
 using RollsMary.Data.DataContext.CoreContext;
 using RollsMary.Data.DataContext.CRMDataContext;
 using RollsMary.Data.RequestModels.Core;
@@ -1095,10 +1094,10 @@ namespace RollsMary.Data.Infos.Core {
             return _rtn;
         }
 
-        public List<GetPitRequestCountResult> GetPitRequestCount(GetPitRequestCountRt pRt, ref string pMsg) {
-            List<GetPitRequestCountResult> _rtn = new List<GetPitRequestCountResult>();
+        public List<DataContext.SUNERP.CoreContext.GetPitRequestCountResult> GetPitRequestCount(GetPitRequestCountRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.CoreContext.GetPitRequestCountResult> _rtn = new List<DataContext.SUNERP.CoreContext.GetPitRequestCountResult>();
             try {
-                using (Core_SUNERPDataContext _dc = new Core_SUNERPDataContext(SUNERPConnectionString)) {
+                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtn = _dc.GetPitRequestCount(pRt.pCompNo, pRt.pCageCodeIn).ToList();
                     pMsg = "OK";
@@ -1187,6 +1186,22 @@ namespace RollsMary.Data.Infos.Core {
                 AcsUtils.WriteEvtLog("GetPokerTranCentreCount", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public List<DataContext.SUNERP.CoreContext.GetRemittanceTranExchangeCountResult> GetRemittanceTranExchangeCount(GetRemittanceTranExchangeCountRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.CoreContext.GetRemittanceTranExchangeCountResult> _rtn = new List<DataContext.SUNERP.CoreContext.GetRemittanceTranExchangeCountResult>();
+            try {
+                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetRemittanceTranExchangeCount(pRt.pCompNo, pRt.pCageCodeIn).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRemittanceTranExchangeCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
         }
 
 

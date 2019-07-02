@@ -1,4 +1,4 @@
-﻿using RollsMary.Data.DataContext.Core_SUNERPContext;
+﻿using RollsMary.Data.DataContext.SUNERP.CoreContext;
 using System;
 using System.Collections.Generic;
 using System.Linq;
