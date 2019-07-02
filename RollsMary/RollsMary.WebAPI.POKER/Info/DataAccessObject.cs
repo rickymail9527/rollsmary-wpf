@@ -293,9 +293,6 @@ namespace RollsMary.WebAPI.POKER.Info {
             List<PokerTranItem> _pokerTranList = new List<PokerTranItem>();
             _rtn.wDatetime = DateTime.UtcNow;
 
-            var setting = new JsonSerializerSettings();
-            setting.DateTimeZoneHandling = DateTimeZoneHandling.Utc;
-
             try {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
                     List<GetPokerTranLstResult> _resultList = _dc.GetPokerTranLst("", "", 0, pRt.pFromPokerDate, pRt.pToPokerDate, "", "OPEN", "").ToList();
