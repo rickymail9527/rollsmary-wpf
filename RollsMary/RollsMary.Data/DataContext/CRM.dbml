@@ -47,4 +47,11 @@
       <Column Name="wCanSelect" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetReqBookingQty" Method="GetReqBookingQty">
+    <Parameter Name="pUserRid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetReqBookingQtyResult">
+      <Column Name="wUserRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wProgressQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

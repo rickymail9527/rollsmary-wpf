@@ -5,7 +5,6 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marker.MarkerService;
 using RollsMary.Marker.Service;
 using RollsMary.Marker.View;
-using RollsMary.Rolling.View;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -326,29 +325,26 @@ namespace RollsMary.Marker.ViewModel {
                 }
 
                 //-------------For edit unit "A' Record---
-                CreatePage(typeof(RollingCenterDtlView).Module.Name
-                    , typeof(RollingCenterDtlView).FullName
-                    , ViewModelCode.ROLLCENTERDTL
+                CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL
                     , new ModelBase() {
                         bActionType = ActionType.EDIT
                                         , bAgentCodeIn = (pRecord as GetIOUTran_ByCageResult).wAgentCodeIn
                                         , bGuid = (pRecord as GetIOUTran_ByCageResult).wBatchGuid
                                         , bRefNo = (pRecord as GetIOUTran_ByCageResult).wRelatedRefNo
-                    }
-                    , ActionType.EDIT);
+                    }, ActionType.EDIT);
             } else if ((pRecord as GetIOUTran_ByCageResult).wPlayType.ToUpper() == "B") {
                 //---------------For edit unit "B" Record---
-                call_B_unit_popup(pRecord);
+                CallBPlayPopup(pRecord);
             }
         }
 
-        private async void call_B_unit_popup(Object pRecord) {
+        private async void CallBPlayPopup(Object pRecord) {
             try {
                 IsBusy = true;
                 GetIOUTran_ByCageResult objResult = (GetIOUTran_ByCageResult)pRecord;
 
                 if (!string.IsNullOrEmpty(objResult.wRelatedRefNo)) {
-                    Rolling.RollingService.GetBPlayTranDtlRp _u = await new Rolling.Service.RollingRepository().GetBPlayTranDtlAsync(new Rolling.RollingService.GetBPlayTranDtlRt() {
+                    GetBPlayTranDtl_MarkerRp _u = await _repository.GetBPlayTranDtl_MarkerAsync(new GetBPlayTranDtl_MarkerRt() {
                         pAgentCodeIn = objResult.wAgentCodeIn, //"1000049270"
                         pStartDate = null,
                         pEndDate = null,
@@ -363,7 +359,7 @@ namespace RollsMary.Marker.ViewModel {
                         bPageSize = 20
                     });
                     if (_u.wRecordCount > 0) {
-                        Rolling.RollingService.GetBPlayTranDtlResult _bRst = new Rolling.RollingService.GetBPlayTranDtlResult();
+                        GetBPlayTranDtl_MarkerResult _bRst = new GetBPlayTranDtl_MarkerResult();
                         _bRst = _u.wLst.FirstOrDefault();
                         CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL,
                             new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = _bRst.wRefNo, pCapitalType = _bRst.wCapitalType, pCapLimit = _bRst.wCapLimit ?? 'N', pBPlayRollSource = _bRst.wRollSource, bActionType = ActionType.EDIT, pRateType = _bRst.wRateType },

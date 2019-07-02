@@ -25,6 +25,7 @@
         public const string CRM_DeptReqRoom = "DeptReqRoom";
         public const string CRM_DeptRespRoom = "DeptRespRoom";
         public const string CRM_AllotmentHotelDaily = "AllotmentHotelDaily";
+        public const string CRM_ReqBookingFilterLog = "ReqBookingFilterLog";
 
         //SUNERP
         public const string PitRequest = "PitRequest";

@@ -1519,6 +1519,36 @@ namespace RollsMary.Data.Infos.Marker {
             return _rtnRid ?? 0;
         }
 
+        public List<GetBPlayTranDtl_MarkerResult> GetBPlayTranDtl_Marker(GetBPlayTranDtl_MarkerRt pRt, ref string pMsg) {
+            List<GetBPlayTranDtl_MarkerResult> _rtnList = null;
+            try {
+                using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
+
+                    _rtnList = _dc.GetBPlayTranDtl_Marker(
+                        pRt.pRowID,
+                        pRt.pAgentCodeIn,
+                        pRt.pBPlayTranRefNo,
+                        pRt.pStartDate,
+                        pRt.pEndDate,
+                        pRt.pSettleDate,
+                        pRt.pStatusBPlay,
+                        pRt.pGameSite,
+                        pRt.pRollTranYearMth,
+                        pRt.pLineGrp,
+                        pRt.pCageCodeIn,
+                        pRt.bPageSize,
+                        pRt.bPageNum
+                        ).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         // "SUNERP db"
         #region "SUNERP db"
         public List<DataContext.SUNERP.MarkerContext.GetTelebetWalletTranByRowIDResult> GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt, ref string pMsg) {
