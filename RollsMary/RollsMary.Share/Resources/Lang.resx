@@ -259,7 +259,7 @@
     <value>退款</value>
   </data>
   <data name="action_REJECT_type" xml:space="preserve">
-    <value>不批準</value>
+    <value>不批准</value>
   </data>
   <data name="action_REPORTGRP_type" xml:space="preserve">
     <value>報表GRP</value>
@@ -541,7 +541,7 @@
     <value>系統登錄</value>
   </data>
   <data name="btnReject" xml:space="preserve">
-    <value>不批準</value>
+    <value>不批准</value>
   </data>
   <data name="btnRemarkCount" xml:space="preserve">
     <value>戶口重要備註</value>
@@ -1009,7 +1009,7 @@
     <value>注冊</value>
   </data>
   <data name="global_btnReject" xml:space="preserve">
-    <value>不批準</value>
+    <value>不批准</value>
   </data>
   <data name="global_btnReprint" xml:space="preserve">
     <value>重印</value>
@@ -29963,6 +29963,9 @@
   <data name="typeSCMV3TELBTRANLST_Core" xml:space="preserve">
     <value>電投記錄管理V3</value>
   </data>
+  <data name="typeSCMV3TELEBETPROPSCHIPTRANLST_Core" xml:space="preserve">
+    <value>E城道具碼管理V3</value>
+  </data>
   <data name="txtIDFront" xml:space="preserve">
     <value>正面</value>
   </data>
@@ -31583,4 +31586,23 @@
   <data name="typePOPUPEXPENSESMSPREVIEW_Core" xml:space="preserve">
     <value>消費SMS預覽</value>
   </data>
+  <data name="txtRequest_2" xml:space="preserve">
+    <value>要求</value>
+  </data>
+  <data name="txt_CallOut_fail" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="txt_CallOut_non" xml:space="preserve">
+    <value>未有</value>
+  </data>
+  <data name="txt_CallOut_status" xml:space="preserve">
+    <value>SCM狀態</value>
+  </data>
+  <data name="txt_CallOut_success" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="txtApproveData_TelebetPropsChip" xml:space="preserve">
+    <value>批准資料(道具碼)</value>
+  </data>
 </root>
+

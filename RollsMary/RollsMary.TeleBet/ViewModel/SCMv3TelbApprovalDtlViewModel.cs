@@ -8,6 +8,7 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.TeleBet.Service;
 using RollsMary.TeleBet.TelebetService;
+using RollsMary.TeleBet.View;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -51,6 +52,12 @@ namespace RollsMary.TeleBet.ViewModel {
         public ObservableCollection<GetTelebetTranFundInRequestResult> EasyBetTranFundInRequestResult {
             get { return _EasyBetTranFundInRequestResult; }
             set { Set(() => EasyBetTranFundInRequestResult, ref _EasyBetTranFundInRequestResult, value); }
+        }
+
+        private ObservableCollection<GetTelebetPropsChipTranListRequestResult> _TelebetPropsChipTranLstRequestResult;
+        public ObservableCollection<GetTelebetPropsChipTranListRequestResult> TelebetPropsChipTranLstRequestResult {
+            get { return _TelebetPropsChipTranLstRequestResult; }
+            set { Set(() => TelebetPropsChipTranLstRequestResult, ref _TelebetPropsChipTranLstRequestResult, value); }
         }
 
         public bool VisCounterDtl {
@@ -158,6 +165,26 @@ namespace RollsMary.TeleBet.ViewModel {
                 return _EasyBetApproveCommand;
             }
         }
+
+        private ICommand _Reject_TeletbetPropsChip_Command;
+        public ICommand Reject_TeletbetPropsChip_Command {
+            get {
+                if (_Reject_TeletbetPropsChip_Command == null) {
+                    _Reject_TeletbetPropsChip_Command = new RelayCommand<GetTelebetPropsChipTranListRequestResult>((param) => OnRejectData_TeletbetPropsChip(param));
+                }
+                return _Reject_TeletbetPropsChip_Command;
+            }
+        }
+        
+        private ICommand _Approve_TeletbetPropsChip_Command;
+        public ICommand Approve_TeletbetPropsChip_Command {
+            get {
+                if (_Approve_TeletbetPropsChip_Command == null) {
+                    _Approve_TeletbetPropsChip_Command = new RelayCommand<GetTelebetPropsChipTranListRequestResult>((param) => OnApproveData_TeletbetPropsChip(param));
+                }
+                return _Approve_TeletbetPropsChip_Command;
+            }
+        }
         #endregion
 
         #region public function
@@ -226,6 +253,24 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         private async void LoadRequestList() {
+            //telebetpropschip list
+            IsBusy = true;
+            GetTelebetPropsChipTranListRequestRt objTPCHTRList_Request = new GetTelebetPropsChipTranListRequestRt();
+            GetTelebetPropsChipTranListRequestRp objTPCHTRList_Response = new GetTelebetPropsChipTranListRequestRp();
+            objTPCHTRList_Request.pCompNo = LoginInfo.wCompNo;
+            objTPCHTRList_Request.pCageCodeIn = LoginInfo.wCageCodeIn;
+
+            objTPCHTRList_Response = await _repository.GetTelebetPropsChipTranListRequestAsync(objTPCHTRList_Request);
+            if (objTPCHTRList_Response.msg == "OK") {
+                TelebetPropsChipTranLstRequestResult = new ObservableCollection<GetTelebetPropsChipTranListRequestResult>(objTPCHTRList_Response.wLst);
+                                              
+
+                TelebetPropsChipTranLstRequestResult.Where(r => (r.CanClickRejectButton.Equals("Y")))
+                                .ToList()
+                                .ForEach(r => r.IsShowRejectButton = true);
+            }
+            IsBusy = false;
+
             // Current request record.
             IsBusy = true;
             GetTelebetTranFundInRequestRt _rt = new GetTelebetTranFundInRequestRt();
@@ -362,8 +407,118 @@ namespace RollsMary.TeleBet.ViewModel {
             }
         }
 
+        private void OnRejectData_TeletbetPropsChip(GetTelebetPropsChipTranListRequestResult _Result) {
+            if (_Result.SysStatus == 'I') {
+                __TelbOption = TelbOption.Reject;
+                try {
+                    Check_ActionCodeProcess("EDIT", new ModelBase() { bData = _Result }, ViewModelCode.SCMV3TELBAPPROVALDTL);
+
+                } catch (Exception _ex) {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.txtMsgCustStatusTerminated);
+            }
+        }
+   
+        private void OnApproveData_TeletbetPropsChip(GetTelebetPropsChipTranListRequestResult _Result) {
+            if (_Result.SysStatus == 'I') {
+                __TelbOption = TelbOption.ATELEBETPROPSCHIP;
+                try {
+                    Check_ActionCodeProcess("EDIT", new ModelBase() { bData = _Result }, ViewModelCode.SCMV3TELBAPPROVALDTL);
+
+                } catch (Exception _ex) {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.txtMsgCustStatusTerminated);
+            }
+        }
+
+        private async void CallPropsChipComplete(GetTelebetPropsChipTranListRequestResult pData, bool pIsUpdateSysStatus, bool pReLoad = false , bool isApprove = false ) {
+            if (pData != null) {
+                GetTelebetPropsChipTranListRequestResult _requestResult = pData;
+
+                try {
+                    IsBusy = true;
+                    CallPropsChipCompleteRt __fundInCompleteRt = new CallPropsChipCompleteRt {
+                        pExternalFundInOutId = _requestResult.RowID,
+                        pFundInOutId = (long)_requestResult.RefRID,
+                        pIsApproved = isApprove,
+                        pUpdBy = base.UpdateUserRid ?? 0
+                    };
+
+                    CallPropsChipCompleteRp _fundInCompleteRp = await _repository.CallPropsChipCompleteAsync(__fundInCompleteRt);
+                    if (_fundInCompleteRp.msg == "OK") {
+                        if (pReLoad) {
+                            LoadData();
+                        } else {
+                            //_requestResult.ResponseStatus = 'S';//call api 成功之後不可以再選擇不批准
+                            //LoadData();
+                        }
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _fundInCompleteRp.msg);
+                    }
+                } finally {
+                    IsBusy = false;
+                    LoadData();
+                }
+            }
+        }
+
         public override async void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            if (pParam.bData is GetTelebetTranFundInRequestResult) {
+            if (pParam.bData is GetTelebetPropsChipTranListRequestResult) {
+                GetTelebetPropsChipTranListRequestResult _RequestResult = pParam.bData as GetTelebetPropsChipTranListRequestResult;
+
+                if (_RequestResult.SysStatus == 'I') {
+                    //reject 
+                    if (__TelbOption == TelbOption.Reject) {
+                        CallPropsChipComplete(_RequestResult, true, true,false);
+                    }
+
+                    //approve
+                    if (__TelbOption == TelbOption.ATELEBETPROPSCHIP) {
+
+                        //================
+                        var _rp = await _repository.GetTelebetPropsChipTranListByRowIDAsync(new GetTelebetPropsChipTranListByRowIDRt { pRowID = _RequestResult.RowID });
+                        if (_rp.msg == "OK") {
+                            if (_rp.wLst.Length > 0) {
+
+                                CreateFlowPopup(
+                                    typeof(SCMv3TelebetPropsChipTranDtlView).Module.Name
+                                    , typeof(SCMv3TelebetPropsChipTranDtlView).FullName
+                                    , ViewModelCode.SCMV3TELEBETPROPSCHIPTRANDTL
+                                    , new FlowModel() {
+                                        bFlowCd = "SCMv3_PropsChip"
+                                        , pPropsChipRowID = _RequestResult.RowID
+                                        , bActionType = ActionType.EDIT
+                                    }
+                                    , new Model.SCMv3TelbApprovalTelebetPropChips_Model() {
+                                        wRowID = _RequestResult.RowID,
+                                        bFlowCd = "SCMv3_PropsChip",
+                                        bData = _rp.wLst.FirstOrDefault()
+                                    }
+                                    , ActionType.EDIT);
+
+                                //checking system status is updated.
+                                var _rp2 = await _repository.GetTelebetPropsChipTranListByRowIDAsync(new GetTelebetPropsChipTranListByRowIDRt { pRowID = _RequestResult.RowID });
+                                if (_rp2.wLst.FirstOrDefault().SysStatus =='S') {
+                                    CallPropsChipComplete(_RequestResult, true, true, true);
+                                }
+
+                            } else {
+                                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
+                            }
+
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                        }
+                        //   ================
+
+                    }
+                }
+
+            } else  if (pParam.bData is GetTelebetTranFundInRequestResult) {
                 GetTelebetTranFundInRequestResult _fundInRequestResult = pParam.bData as GetTelebetTranFundInRequestResult;
 
                 if (_fundInRequestResult.ReservedBy > 0 && _fundInRequestResult.ReservedBy != (base.UpdateUserRid ?? 0)) {

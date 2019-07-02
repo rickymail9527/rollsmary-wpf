@@ -378,6 +378,14 @@ namespace RollsMary.WebAPI.SCM.Controllers.V3 {
             return Json(_rp);
         }
 
+        [ActionName("setTelebetPropsChipTran")]
+        [HttpPost]
+        public IHttpActionResult SetTelebetPropsChipTran([FromBody] SetTelebetPropsChipTranRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.SetTelebetPropsChipTran(pRt);
+            return Ok(_rp);
+        }
+
         #region 海外現場路紙機收本金/輸贏數/離枱數
         [ActionName("setPitGamingInfo")]
         [HttpPost]

@@ -186,6 +186,7 @@
     <Compile Include="Models\RequestModels\V3\EasybetFundInRequestRt.cs" />
     <Compile Include="Models\RequestModels\V3\SetPitGamingInfoRt.cs" />
     <Compile Include="Models\RequestModels\V3\ResendPasswordRt.cs" />
+    <Compile Include="Models\RequestModels\V3\SetTelebetPropsChipTranRt.cs" />
     <Compile Include="Models\RequestModels\V3\StartTeleBettingSMSRt.cs" />
     <Compile Include="Models\RequestModels\V3\TelebetMonitoringSMSRt.cs" />
     <Compile Include="Models\RequestModels\V3\TelebetPremiumAssignPointRt.cs" />
@@ -241,6 +242,7 @@
     <Compile Include="Models\ResponseModels\V3\SendTelebetSMSRp.cs" />
     <Compile Include="Models\ResponseModels\V3\SetPitGamingInfoRp.cs" />
     <Compile Include="Models\ResponseModels\V3\ResendPasswordRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\SetTelebetPropsChipTranRp.cs" />
     <Compile Include="Models\ResponseModels\V3\StartTeleBettingSMSRp.cs" />
     <Compile Include="Models\ResponseModels\V3\TelebetMonitoringSMSRp.cs" />
     <Compile Include="Models\ResponseModels\V3\TelebetPremiumAssignPointRp.cs" />

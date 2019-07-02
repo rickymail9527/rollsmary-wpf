@@ -1189,6 +1189,9 @@ namespace RollsMary.Rolling.ViewModel {
 
                         //2019-04-10  道具碼flow, showtype都設置為BE
                         value = "BE";
+                    } else if (((Model.RollingModel)ParamIn).bFlowCd == "SCMv3_PropsChip") {
+                        // 道具碼flow, showtype都設置為BE
+                        value = "BE";
                     }
                 }
 
@@ -1883,6 +1886,23 @@ namespace RollsMary.Rolling.ViewModel {
                         RollComboLst = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && (q.wPlayType == (string.IsNullOrEmpty(wPlayType) ? "" : wPlayType) || string.IsNullOrEmpty(q.wPlayType)) && q.wShowType == _showType).ToList();
                         wRollCombo = ((Model.RollingModel)ParamIn).wChipCode + "|" + ((Model.RollingModel)ParamIn).wCurrCode;
                         wCashAmount = (((Model.RollingModel)ParamIn).wTranType == "CR") ? ((Model.RollingModel)ParamIn).wAmount : ((Model.RollingModel)ParamIn).wAmount * -1;
+                    } else if (((Model.RollingModel)ParamIn).bFlowCd == "SCMv3_PropsChip") {
+                        if (((Model.RollingModel)ParamIn).wCardCode != null) {
+                            UcAgentVM.wCardCode = ((Model.RollingModel)ParamIn).wCardCode;
+                            UcAgentVM.wAgentCodeIn = ((Model.RollingModel)ParamIn).bAgentCodeIn;
+                            UcAgentVM.wIsEnabled = false;
+                        }
+                        //道具碼flow, showtype都設置為BE
+                        _showType = "BE";
+                        wShowType = _showType;
+
+                        wPassShowTypeCheck = 'Y';
+
+                        if (VisPlayType == Visibility.Visible)
+                            wPlayType = "TEL";
+                        RollComboLst = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && (q.wPlayType == (string.IsNullOrEmpty(wPlayType) ? "" : wPlayType) || string.IsNullOrEmpty(q.wPlayType)) && q.wShowType == _showType).ToList();
+                        wRollCombo = ((Model.RollingModel)ParamIn).wChipCode + "|" + ((Model.RollingModel)ParamIn).wCurrCode;
+                        wCashAmount = (((Model.RollingModel)ParamIn).wTranType == "CR") ? ((Model.RollingModel)ParamIn).wAmount : ((Model.RollingModel)ParamIn).wAmount * -1;
                     } else {
                         RollComboLst = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && (q.wPlayType == wPlayType || string.IsNullOrEmpty(q.wPlayType)) && q.wShowType == _showType).ToList();
                         wRollCombo = _chipCode + "|" + _currCode;
@@ -2421,6 +2441,11 @@ namespace RollsMary.Rolling.ViewModel {
                     wPassShowTypeCheck = 'Y';
                 }
 
+                if (ParamIn.bFlowCd == "SCMv3_PropsChip") {
+                    _saveShowType = "BE";
+                    wPassShowTypeCheck = 'Y';
+                }
+
                 GetRollTranDtlByTranNoResult _RollTranDtl = new GetRollTranDtlByTranNoResult() {
                     wAgentCodeIn = UcAgentVM.wAgentCodeIn,
                     wAgentCode = UcAgentVM.AgentData.wAgentCode,
@@ -2711,6 +2736,14 @@ namespace RollsMary.Rolling.ViewModel {
                                     pChipCode = _RollTranDtl.wChipCode,
                                     pIsEnableSCMv3 = Share.Global.SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "")
                                 });
+                            }
+
+                            if (((Model.RollingModel)ParamIn).bFlowCd == "SCMv3_PropsChip") {
+                                CallSCMTelebetPropsChipFundIn(
+                                     (((Model.RollingModel)ParamIn).wPropsChipRowID ?? 0)
+                                    , __Guid
+                                    ,  base.UpdateUserRid ?? 0
+                                    );
                             }
 
                             if (((Model.RollingModel)ParamIn).bFlowCd == "CustExtRoll" && _RollTranDtl.wSetType == "KEY") {
@@ -3276,6 +3309,22 @@ namespace RollsMary.Rolling.ViewModel {
                                 });
                             }
 
+                            if (((Model.RollingModel)ParamIn).bFlowCd == "SCMv3_PropsChip") {
+                                PropsChipFundInRt _pRt_SCMv3_PropsChip = new PropsChipFundInRt();
+                                _pRt_SCMv3_PropsChip.pCompNo = LoginInfo.wCompNo;
+                                _pRt_SCMv3_PropsChip.pCageCodeIn = LoginInfo.wCageCodeIn;
+                                _pRt_SCMv3_PropsChip.pRollTranRid = _rtn_wRollTranRID ?? 0;
+                                _pRt_SCMv3_PropsChip.pFundInTranRid = ((Model.RollingModel)ParamIn).wPropsChipRowID ?? 0;
+                                _pRt_SCMv3_PropsChip.pTranType = ((Model.RollingModel)ParamIn).wTranType;
+                                _pRt_SCMv3_PropsChip.pEPlayType = ((Model.RollingModel)ParamIn).wEPlayType;//--2019-02-19 OP#25666 因聯盟E城後晨麗只有一隻籌碼(E城碼)玩好E投及電投所以要在道具碼管理中加入(遊戲類)方便分開2個不同的遊戲 ePropsChipTran add wEPlayType
+                                _pRt_SCMv3_PropsChip.pAmount = _RollTranDtl.wRolling;
+                                _pRt_SCMv3_PropsChip.pCurrCode = _RollTranDtl.wCurrCode;
+                                _pRt_SCMv3_PropsChip.pChipCode = _RollTranDtl.wChipCode;
+                                _pRt_SCMv3_PropsChip.pIsEnableSCMv3 = Share.Global.SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "");
+                            
+                                CallSCMPropsChipFundIn(_pRt_SCMv3_PropsChip);
+                            }
+
                             if (((Model.RollingModel)ParamIn).bFlowCd == "CustExtRoll" && _RollTranDtl.wSetType == "KEY") {
                                 SetProcessCustExternalRollRp _rtnCustExtRoll = await __repository.SetProcessCustExternalRoll(
                                                                                        new SetProcessCustExternalRollRt {
@@ -3369,6 +3418,11 @@ namespace RollsMary.Rolling.ViewModel {
 
         private async void CallSCMPropsChipFundIn(PropsChipFundInRt pRt) {
             await __repository.PropsChipFundIn(pRt);
+        }
+
+        private async void CallSCMTelebetPropsChipFundIn(long telebetPropsChipRowId, string inputGuid, long pUpdBy) {
+            //await __repository.PropsChipFundIn(pRt);
+            await __repository.SetTelebetPropsChipTranByRowIdAsync(telebetPropsChipRowId, inputGuid, pUpdBy);
         }
 
         private void SendSMS(long wRollTranDtlRID) {

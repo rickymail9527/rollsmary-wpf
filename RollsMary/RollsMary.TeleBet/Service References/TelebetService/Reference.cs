@@ -55,8 +55,11 @@ namespace RollsMary.TeleBet.TelebetService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.TeleBet.TelebetService.GetTelebetWalletTranAmountInfoRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.TeleBet.TelebetService.GetTelebetTranFundInRequestRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.TeleBet.TelebetService.GetTelebetTranFundInRequestByRowIDRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListByRowIDRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.TeleBet.TelebetService.GetTelebetTranPlayTypeInfoListRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.TeleBet.TelebetService.GetTelebetTranListRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRequestRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_ByAdmissionIDRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.TeleBet.TelebetService.GetTelebetTranList_ByAdmissionIDRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.TeleBet.TelebetService.GetTelebetTranDtlTransferAllTranRt))]
@@ -3637,6 +3640,29 @@ namespace RollsMary.TeleBet.TelebetService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetPropsChipTranListByRowIDRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class GetTelebetPropsChipTranListByRowIDRt : RollsMary.TeleBet.TelebetService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pRowIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pRowID {
+            get {
+                return this.pRowIDField;
+            }
+            set {
+                if ((this.pRowIDField.Equals(value) != true)) {
+                    this.pRowIDField = value;
+                    this.RaisePropertyChanged("pRowID");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetTranPlayTypeInfoListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Telebet")]
     [System.SerializableAttribute()]
     public partial class GetTelebetTranPlayTypeInfoListRt : RollsMary.TeleBet.TelebetService.BaseListRt {
@@ -3836,6 +3862,212 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.pToDateField.Equals(value) != true)) {
                     this.pToDateField = value;
                     this.RaisePropertyChanged("pToDate");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetPropsChipTranListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class GetTelebetPropsChipTranListRt : RollsMary.TeleBet.TelebetService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pChipCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pECityPlayTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pFmDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pResponseStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pSysStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pToDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pYearMthField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCageCodeIn {
+            get {
+                return this.pCageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCageCodeInField, value) != true)) {
+                    this.pCageCodeInField = value;
+                    this.RaisePropertyChanged("pCageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pChipCode {
+            get {
+                return this.pChipCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pChipCodeField, value) != true)) {
+                    this.pChipCodeField = value;
+                    this.RaisePropertyChanged("pChipCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCurrCode {
+            get {
+                return this.pCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
+                    this.pCurrCodeField = value;
+                    this.RaisePropertyChanged("pCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pECityPlayType {
+            get {
+                return this.pECityPlayTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pECityPlayTypeField, value) != true)) {
+                    this.pECityPlayTypeField = value;
+                    this.RaisePropertyChanged("pECityPlayType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pFmDate {
+            get {
+                return this.pFmDateField;
+            }
+            set {
+                if ((this.pFmDateField.Equals(value) != true)) {
+                    this.pFmDateField = value;
+                    this.RaisePropertyChanged("pFmDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pResponseStatus {
+            get {
+                return this.pResponseStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pResponseStatusField, value) != true)) {
+                    this.pResponseStatusField = value;
+                    this.RaisePropertyChanged("pResponseStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pSysStatus {
+            get {
+                return this.pSysStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pSysStatusField, value) != true)) {
+                    this.pSysStatusField = value;
+                    this.RaisePropertyChanged("pSysStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pToDate {
+            get {
+                return this.pToDateField;
+            }
+            set {
+                if ((this.pToDateField.Equals(value) != true)) {
+                    this.pToDateField = value;
+                    this.RaisePropertyChanged("pToDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pYearMth {
+            get {
+                return this.pYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pYearMthField, value) != true)) {
+                    this.pYearMthField = value;
+                    this.RaisePropertyChanged("pYearMth");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetPropsChipTranListRequestRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class GetTelebetPropsChipTranListRequestRt : RollsMary.TeleBet.TelebetService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pCompNoField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCageCodeIn {
+            get {
+                return this.pCageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCageCodeInField, value) != true)) {
+                    this.pCageCodeInField = value;
+                    this.RaisePropertyChanged("pCageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
                 }
             }
         }
@@ -11026,6 +11258,192 @@ namespace RollsMary.TeleBet.TelebetService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CallPropsChipCompleteRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class CallPropsChipCompleteRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pExternalFundInOutIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pFundInOutIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool pIsApprovedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pExternalFundInOutId {
+            get {
+                return this.pExternalFundInOutIdField;
+            }
+            set {
+                if ((this.pExternalFundInOutIdField.Equals(value) != true)) {
+                    this.pExternalFundInOutIdField = value;
+                    this.RaisePropertyChanged("pExternalFundInOutId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pFundInOutId {
+            get {
+                return this.pFundInOutIdField;
+            }
+            set {
+                if ((this.pFundInOutIdField.Equals(value) != true)) {
+                    this.pFundInOutIdField = value;
+                    this.RaisePropertyChanged("pFundInOutId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool pIsApproved {
+            get {
+                return this.pIsApprovedField;
+            }
+            set {
+                if ((this.pIsApprovedField.Equals(value) != true)) {
+                    this.pIsApprovedField = value;
+                    this.RaisePropertyChanged("pIsApproved");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CallRetryTelebetPropsChipApprovalCallOutCompleteRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class CallRetryTelebetPropsChipApprovalCallOutCompleteRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pExternalFundInOutIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pFundInOutIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool pIsApprovedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pExternalFundInOutId {
+            get {
+                return this.pExternalFundInOutIdField;
+            }
+            set {
+                if ((this.pExternalFundInOutIdField.Equals(value) != true)) {
+                    this.pExternalFundInOutIdField = value;
+                    this.RaisePropertyChanged("pExternalFundInOutId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pFundInOutId {
+            get {
+                return this.pFundInOutIdField;
+            }
+            set {
+                if ((this.pFundInOutIdField.Equals(value) != true)) {
+                    this.pFundInOutIdField = value;
+                    this.RaisePropertyChanged("pFundInOutId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool pIsApproved {
+            get {
+                return this.pIsApprovedField;
+            }
+            set {
+                if ((this.pIsApprovedField.Equals(value) != true)) {
+                    this.pIsApprovedField = value;
+                    this.RaisePropertyChanged("pIsApproved");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="CallFundInRequestRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Telebet")]
     [System.SerializableAttribute()]
     public partial class CallFundInRequestRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -16511,6 +16929,20 @@ namespace RollsMary.TeleBet.TelebetService {
     [System.Runtime.Serialization.DataContractAttribute(Name="CallFundInCompleteRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Telebet")]
     [System.SerializableAttribute()]
     public partial class CallFundInCompleteRp : RollsMary.Base.BaseService.BaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CallPropsChipCompleteRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class CallPropsChipCompleteRp : RollsMary.Base.BaseService.BaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CallRetryTelebetPropsChipApprovalCallOutCompleteRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class CallRetryTelebetPropsChipApprovalCallOutCompleteRp : RollsMary.Base.BaseService.BaseRp {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -30559,6 +30991,328 @@ namespace RollsMary.TeleBet.TelebetService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetPropsChipTranListByRowIDRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class GetTelebetPropsChipTranListByRowIDRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListByRowIDResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListByRowIDResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetPropsChipTranListByRowIDResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.Telebet" +
+        "Context")]
+    [System.SerializableAttribute()]
+    public partial class GetTelebetPropsChipTranListByRowIDResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CageCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal CashChipAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChipCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> CrtTimestampField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ECityPlayTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal NNChipAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RefRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> ResponseStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> SysStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> UpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UpdByCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> UpdDTField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string YearMthField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CageCName {
+            get {
+                return this.CageCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CageCNameField, value) != true)) {
+                    this.CageCNameField = value;
+                    this.RaisePropertyChanged("CageCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CageCodeIn {
+            get {
+                return this.CageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CageCodeInField, value) != true)) {
+                    this.CageCodeInField = value;
+                    this.RaisePropertyChanged("CageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal CashChipAmt {
+            get {
+                return this.CashChipAmtField;
+            }
+            set {
+                if ((this.CashChipAmtField.Equals(value) != true)) {
+                    this.CashChipAmtField = value;
+                    this.RaisePropertyChanged("CashChipAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChipCode {
+            get {
+                return this.ChipCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChipCodeField, value) != true)) {
+                    this.ChipCodeField = value;
+                    this.RaisePropertyChanged("ChipCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CompNo {
+            get {
+                return this.CompNoField;
+            }
+            set {
+                if ((this.CompNoField.Equals(value) != true)) {
+                    this.CompNoField = value;
+                    this.RaisePropertyChanged("CompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> CrtTimestamp {
+            get {
+                return this.CrtTimestampField;
+            }
+            set {
+                if ((this.CrtTimestampField.Equals(value) != true)) {
+                    this.CrtTimestampField = value;
+                    this.RaisePropertyChanged("CrtTimestamp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CurrCode {
+            get {
+                return this.CurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CurrCodeField, value) != true)) {
+                    this.CurrCodeField = value;
+                    this.RaisePropertyChanged("CurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ECityPlayType {
+            get {
+                return this.ECityPlayTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ECityPlayTypeField, value) != true)) {
+                    this.ECityPlayTypeField = value;
+                    this.RaisePropertyChanged("ECityPlayType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal NNChipAmt {
+            get {
+                return this.NNChipAmtField;
+            }
+            set {
+                if ((this.NNChipAmtField.Equals(value) != true)) {
+                    this.NNChipAmtField = value;
+                    this.RaisePropertyChanged("NNChipAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RefRID {
+            get {
+                return this.RefRIDField;
+            }
+            set {
+                if ((this.RefRIDField.Equals(value) != true)) {
+                    this.RefRIDField = value;
+                    this.RaisePropertyChanged("RefRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> ResponseStatus {
+            get {
+                return this.ResponseStatusField;
+            }
+            set {
+                if ((this.ResponseStatusField.Equals(value) != true)) {
+                    this.ResponseStatusField = value;
+                    this.RaisePropertyChanged("ResponseStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> SysStatus {
+            get {
+                return this.SysStatusField;
+            }
+            set {
+                if ((this.SysStatusField.Equals(value) != true)) {
+                    this.SysStatusField = value;
+                    this.RaisePropertyChanged("SysStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> UpdBy {
+            get {
+                return this.UpdByField;
+            }
+            set {
+                if ((this.UpdByField.Equals(value) != true)) {
+                    this.UpdByField = value;
+                    this.RaisePropertyChanged("UpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UpdByCName {
+            get {
+                return this.UpdByCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UpdByCNameField, value) != true)) {
+                    this.UpdByCNameField = value;
+                    this.RaisePropertyChanged("UpdByCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> UpdDT {
+            get {
+                return this.UpdDTField;
+            }
+            set {
+                if ((this.UpdDTField.Equals(value) != true)) {
+                    this.UpdDTField = value;
+                    this.RaisePropertyChanged("UpdDT");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string YearMth {
+            get {
+                return this.YearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.YearMthField, value) != true)) {
+                    this.YearMthField = value;
+                    this.RaisePropertyChanged("YearMth");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetTranPlayTypeInfoListRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Telebet")]
     [System.SerializableAttribute()]
     public partial class GetTelebetTranPlayTypeInfoListRp : RollsMary.Base.BaseService.BaseListRp {
@@ -31301,6 +32055,698 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.wTotTipsField.Equals(value) != true)) {
                     this.wTotTipsField = value;
                     this.RaisePropertyChanged("wTotTips");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetPropsChipTranListRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class GetTelebetPropsChipTranListRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetPropsChipTranListResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.Telebet" +
+        "Context")]
+    [System.SerializableAttribute()]
+    public partial class GetTelebetPropsChipTranListResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CageCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal CashChipAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChipCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> CrtTimestampField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ECityPlayTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal NNChipAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> RecordCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RefRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> ResponseStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowNumField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> SysStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> UpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UpdByCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> UpdDTField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string YearMthField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CageCName {
+            get {
+                return this.CageCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CageCNameField, value) != true)) {
+                    this.CageCNameField = value;
+                    this.RaisePropertyChanged("CageCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CageCodeIn {
+            get {
+                return this.CageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CageCodeInField, value) != true)) {
+                    this.CageCodeInField = value;
+                    this.RaisePropertyChanged("CageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal CashChipAmt {
+            get {
+                return this.CashChipAmtField;
+            }
+            set {
+                if ((this.CashChipAmtField.Equals(value) != true)) {
+                    this.CashChipAmtField = value;
+                    this.RaisePropertyChanged("CashChipAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChipCode {
+            get {
+                return this.ChipCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChipCodeField, value) != true)) {
+                    this.ChipCodeField = value;
+                    this.RaisePropertyChanged("ChipCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CompNo {
+            get {
+                return this.CompNoField;
+            }
+            set {
+                if ((this.CompNoField.Equals(value) != true)) {
+                    this.CompNoField = value;
+                    this.RaisePropertyChanged("CompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> CrtTimestamp {
+            get {
+                return this.CrtTimestampField;
+            }
+            set {
+                if ((this.CrtTimestampField.Equals(value) != true)) {
+                    this.CrtTimestampField = value;
+                    this.RaisePropertyChanged("CrtTimestamp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CurrCode {
+            get {
+                return this.CurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CurrCodeField, value) != true)) {
+                    this.CurrCodeField = value;
+                    this.RaisePropertyChanged("CurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ECityPlayType {
+            get {
+                return this.ECityPlayTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ECityPlayTypeField, value) != true)) {
+                    this.ECityPlayTypeField = value;
+                    this.RaisePropertyChanged("ECityPlayType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal NNChipAmt {
+            get {
+                return this.NNChipAmtField;
+            }
+            set {
+                if ((this.NNChipAmtField.Equals(value) != true)) {
+                    this.NNChipAmtField = value;
+                    this.RaisePropertyChanged("NNChipAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> RecordCount {
+            get {
+                return this.RecordCountField;
+            }
+            set {
+                if ((this.RecordCountField.Equals(value) != true)) {
+                    this.RecordCountField = value;
+                    this.RaisePropertyChanged("RecordCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RefRID {
+            get {
+                return this.RefRIDField;
+            }
+            set {
+                if ((this.RefRIDField.Equals(value) != true)) {
+                    this.RefRIDField = value;
+                    this.RaisePropertyChanged("RefRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> ResponseStatus {
+            get {
+                return this.ResponseStatusField;
+            }
+            set {
+                if ((this.ResponseStatusField.Equals(value) != true)) {
+                    this.ResponseStatusField = value;
+                    this.RaisePropertyChanged("ResponseStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowNum {
+            get {
+                return this.RowNumField;
+            }
+            set {
+                if ((this.RowNumField.Equals(value) != true)) {
+                    this.RowNumField = value;
+                    this.RaisePropertyChanged("RowNum");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> SysStatus {
+            get {
+                return this.SysStatusField;
+            }
+            set {
+                if ((this.SysStatusField.Equals(value) != true)) {
+                    this.SysStatusField = value;
+                    this.RaisePropertyChanged("SysStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> UpdBy {
+            get {
+                return this.UpdByField;
+            }
+            set {
+                if ((this.UpdByField.Equals(value) != true)) {
+                    this.UpdByField = value;
+                    this.RaisePropertyChanged("UpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UpdByCName {
+            get {
+                return this.UpdByCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UpdByCNameField, value) != true)) {
+                    this.UpdByCNameField = value;
+                    this.RaisePropertyChanged("UpdByCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> UpdDT {
+            get {
+                return this.UpdDTField;
+            }
+            set {
+                if ((this.UpdDTField.Equals(value) != true)) {
+                    this.UpdDTField = value;
+                    this.RaisePropertyChanged("UpdDT");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string YearMth {
+            get {
+                return this.YearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.YearMthField, value) != true)) {
+                    this.YearMthField = value;
+                    this.RaisePropertyChanged("YearMth");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetPropsChipTranListRequestRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class GetTelebetPropsChipTranListRequestRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRequestResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRequestResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetPropsChipTranListRequestResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.Telebet" +
+        "Context")]
+    [System.SerializableAttribute()]
+    public partial class GetTelebetPropsChipTranListRequestResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CageCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CanClickRejectButtonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal CashChipAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChipCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> CrtTimestampField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ECityPlayTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal NNChipAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RefRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> ResponseStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> SysStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> UpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UpdByCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> UpdDTField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string YearMthField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CageCName {
+            get {
+                return this.CageCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CageCNameField, value) != true)) {
+                    this.CageCNameField = value;
+                    this.RaisePropertyChanged("CageCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CageCodeIn {
+            get {
+                return this.CageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CageCodeInField, value) != true)) {
+                    this.CageCodeInField = value;
+                    this.RaisePropertyChanged("CageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CanClickRejectButton {
+            get {
+                return this.CanClickRejectButtonField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CanClickRejectButtonField, value) != true)) {
+                    this.CanClickRejectButtonField = value;
+                    this.RaisePropertyChanged("CanClickRejectButton");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal CashChipAmt {
+            get {
+                return this.CashChipAmtField;
+            }
+            set {
+                if ((this.CashChipAmtField.Equals(value) != true)) {
+                    this.CashChipAmtField = value;
+                    this.RaisePropertyChanged("CashChipAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChipCode {
+            get {
+                return this.ChipCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChipCodeField, value) != true)) {
+                    this.ChipCodeField = value;
+                    this.RaisePropertyChanged("ChipCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CompNo {
+            get {
+                return this.CompNoField;
+            }
+            set {
+                if ((this.CompNoField.Equals(value) != true)) {
+                    this.CompNoField = value;
+                    this.RaisePropertyChanged("CompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> CrtTimestamp {
+            get {
+                return this.CrtTimestampField;
+            }
+            set {
+                if ((this.CrtTimestampField.Equals(value) != true)) {
+                    this.CrtTimestampField = value;
+                    this.RaisePropertyChanged("CrtTimestamp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CurrCode {
+            get {
+                return this.CurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CurrCodeField, value) != true)) {
+                    this.CurrCodeField = value;
+                    this.RaisePropertyChanged("CurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ECityPlayType {
+            get {
+                return this.ECityPlayTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ECityPlayTypeField, value) != true)) {
+                    this.ECityPlayTypeField = value;
+                    this.RaisePropertyChanged("ECityPlayType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal NNChipAmt {
+            get {
+                return this.NNChipAmtField;
+            }
+            set {
+                if ((this.NNChipAmtField.Equals(value) != true)) {
+                    this.NNChipAmtField = value;
+                    this.RaisePropertyChanged("NNChipAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RefRID {
+            get {
+                return this.RefRIDField;
+            }
+            set {
+                if ((this.RefRIDField.Equals(value) != true)) {
+                    this.RefRIDField = value;
+                    this.RaisePropertyChanged("RefRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> ResponseStatus {
+            get {
+                return this.ResponseStatusField;
+            }
+            set {
+                if ((this.ResponseStatusField.Equals(value) != true)) {
+                    this.ResponseStatusField = value;
+                    this.RaisePropertyChanged("ResponseStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> SysStatus {
+            get {
+                return this.SysStatusField;
+            }
+            set {
+                if ((this.SysStatusField.Equals(value) != true)) {
+                    this.SysStatusField = value;
+                    this.RaisePropertyChanged("SysStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> UpdBy {
+            get {
+                return this.UpdByField;
+            }
+            set {
+                if ((this.UpdByField.Equals(value) != true)) {
+                    this.UpdByField = value;
+                    this.RaisePropertyChanged("UpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UpdByCName {
+            get {
+                return this.UpdByCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UpdByCNameField, value) != true)) {
+                    this.UpdByCNameField = value;
+                    this.RaisePropertyChanged("UpdByCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> UpdDT {
+            get {
+                return this.UpdDTField;
+            }
+            set {
+                if ((this.UpdDTField.Equals(value) != true)) {
+                    this.UpdDTField = value;
+                    this.RaisePropertyChanged("UpdDT");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string YearMth {
+            get {
+                return this.YearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.YearMthField, value) != true)) {
+                    this.YearMthField = value;
+                    this.RaisePropertyChanged("YearMth");
                 }
             }
         }
@@ -33333,11 +34779,33 @@ namespace RollsMary.TeleBet.TelebetService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/CallFundInComplete", ReplyAction="http://tempuri.org/ITelebetService/CallFundInCompleteResponse")]
         System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.CallFundInCompleteRp> CallFundInCompleteAsync(RollsMary.TeleBet.TelebetService.CallFundInCompleteRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/CallPropsChipComplete", ReplyAction="http://tempuri.org/ITelebetService/CallPropsChipCompleteResponse")]
+        RollsMary.TeleBet.TelebetService.CallPropsChipCompleteRp CallPropsChipComplete(RollsMary.TeleBet.TelebetService.CallPropsChipCompleteRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/CallPropsChipComplete", ReplyAction="http://tempuri.org/ITelebetService/CallPropsChipCompleteResponse")]
+        System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.CallPropsChipCompleteRp> CallPropsChipCompleteAsync(RollsMary.TeleBet.TelebetService.CallPropsChipCompleteRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/CallRetryTelebetPropsChipApprovalCallOutComple" +
+            "te", ReplyAction="http://tempuri.org/ITelebetService/CallRetryTelebetPropsChipApprovalCallOutComple" +
+            "teResponse")]
+        RollsMary.TeleBet.TelebetService.CallRetryTelebetPropsChipApprovalCallOutCompleteRp CallRetryTelebetPropsChipApprovalCallOutComplete(RollsMary.TeleBet.TelebetService.CallRetryTelebetPropsChipApprovalCallOutCompleteRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/CallRetryTelebetPropsChipApprovalCallOutComple" +
+            "te", ReplyAction="http://tempuri.org/ITelebetService/CallRetryTelebetPropsChipApprovalCallOutComple" +
+            "teResponse")]
+        System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.CallRetryTelebetPropsChipApprovalCallOutCompleteRp> CallRetryTelebetPropsChipApprovalCallOutCompleteAsync(RollsMary.TeleBet.TelebetService.CallRetryTelebetPropsChipApprovalCallOutCompleteRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/GetTelebetTranFundInRequestByRowID", ReplyAction="http://tempuri.org/ITelebetService/GetTelebetTranFundInRequestByRowIDResponse")]
         RollsMary.TeleBet.TelebetService.GetTelebetTranFundInRequestByRowIDRp GetTelebetTranFundInRequestByRowID(RollsMary.TeleBet.TelebetService.GetTelebetTranFundInRequestByRowIDRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/GetTelebetTranFundInRequestByRowID", ReplyAction="http://tempuri.org/ITelebetService/GetTelebetTranFundInRequestByRowIDResponse")]
         System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.GetTelebetTranFundInRequestByRowIDRp> GetTelebetTranFundInRequestByRowIDAsync(RollsMary.TeleBet.TelebetService.GetTelebetTranFundInRequestByRowIDRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/GetTelebetPropsChipTranListByRowID", ReplyAction="http://tempuri.org/ITelebetService/GetTelebetPropsChipTranListByRowIDResponse")]
+        RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListByRowIDRp GetTelebetPropsChipTranListByRowID(RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListByRowIDRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/GetTelebetPropsChipTranListByRowID", ReplyAction="http://tempuri.org/ITelebetService/GetTelebetPropsChipTranListByRowIDResponse")]
+        System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListByRowIDRp> GetTelebetPropsChipTranListByRowIDAsync(RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListByRowIDRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/CallFundInRequest", ReplyAction="http://tempuri.org/ITelebetService/CallFundInRequestResponse")]
         RollsMary.TeleBet.TelebetService.CallFundInRequestRp CallFundInRequest(RollsMary.TeleBet.TelebetService.CallFundInRequestRt pRt);
@@ -33362,6 +34830,18 @@ namespace RollsMary.TeleBet.TelebetService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/GetTelebetTranList", ReplyAction="http://tempuri.org/ITelebetService/GetTelebetTranListResponse")]
         System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.GetTelebetTranListRp> GetTelebetTranListAsync(RollsMary.TeleBet.TelebetService.GetTelebetTranListRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/GetTelebetPropsChipTranList", ReplyAction="http://tempuri.org/ITelebetService/GetTelebetPropsChipTranListResponse")]
+        RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRp GetTelebetPropsChipTranList(RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/GetTelebetPropsChipTranList", ReplyAction="http://tempuri.org/ITelebetService/GetTelebetPropsChipTranListResponse")]
+        System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRp> GetTelebetPropsChipTranListAsync(RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/GetTelebetPropsChipTranListRequest", ReplyAction="http://tempuri.org/ITelebetService/GetTelebetPropsChipTranListRequestResponse")]
+        RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRequestRp GetTelebetPropsChipTranListRequest(RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRequestRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/GetTelebetPropsChipTranListRequest", ReplyAction="http://tempuri.org/ITelebetService/GetTelebetPropsChipTranListRequestResponse")]
+        System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRequestRp> GetTelebetPropsChipTranListRequestAsync(RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRequestRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/GetTelebetTranDtlLst_ByAdmissionID", ReplyAction="http://tempuri.org/ITelebetService/GetTelebetTranDtlLst_ByAdmissionIDResponse")]
         RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_ByAdmissionIDRp GetTelebetTranDtlLst_ByAdmissionID(RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_ByAdmissionIDRt pRt);
@@ -34053,12 +35533,36 @@ namespace RollsMary.TeleBet.TelebetService {
             return base.Channel.CallFundInCompleteAsync(pRt);
         }
         
+        public RollsMary.TeleBet.TelebetService.CallPropsChipCompleteRp CallPropsChipComplete(RollsMary.TeleBet.TelebetService.CallPropsChipCompleteRt pRt) {
+            return base.Channel.CallPropsChipComplete(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.CallPropsChipCompleteRp> CallPropsChipCompleteAsync(RollsMary.TeleBet.TelebetService.CallPropsChipCompleteRt pRt) {
+            return base.Channel.CallPropsChipCompleteAsync(pRt);
+        }
+        
+        public RollsMary.TeleBet.TelebetService.CallRetryTelebetPropsChipApprovalCallOutCompleteRp CallRetryTelebetPropsChipApprovalCallOutComplete(RollsMary.TeleBet.TelebetService.CallRetryTelebetPropsChipApprovalCallOutCompleteRt pRt) {
+            return base.Channel.CallRetryTelebetPropsChipApprovalCallOutComplete(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.CallRetryTelebetPropsChipApprovalCallOutCompleteRp> CallRetryTelebetPropsChipApprovalCallOutCompleteAsync(RollsMary.TeleBet.TelebetService.CallRetryTelebetPropsChipApprovalCallOutCompleteRt pRt) {
+            return base.Channel.CallRetryTelebetPropsChipApprovalCallOutCompleteAsync(pRt);
+        }
+        
         public RollsMary.TeleBet.TelebetService.GetTelebetTranFundInRequestByRowIDRp GetTelebetTranFundInRequestByRowID(RollsMary.TeleBet.TelebetService.GetTelebetTranFundInRequestByRowIDRt pRt) {
             return base.Channel.GetTelebetTranFundInRequestByRowID(pRt);
         }
         
         public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.GetTelebetTranFundInRequestByRowIDRp> GetTelebetTranFundInRequestByRowIDAsync(RollsMary.TeleBet.TelebetService.GetTelebetTranFundInRequestByRowIDRt pRt) {
             return base.Channel.GetTelebetTranFundInRequestByRowIDAsync(pRt);
+        }
+        
+        public RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListByRowIDRp GetTelebetPropsChipTranListByRowID(RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListByRowIDRt pRt) {
+            return base.Channel.GetTelebetPropsChipTranListByRowID(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListByRowIDRp> GetTelebetPropsChipTranListByRowIDAsync(RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListByRowIDRt pRt) {
+            return base.Channel.GetTelebetPropsChipTranListByRowIDAsync(pRt);
         }
         
         public RollsMary.TeleBet.TelebetService.CallFundInRequestRp CallFundInRequest(RollsMary.TeleBet.TelebetService.CallFundInRequestRt pRt) {
@@ -34091,6 +35595,22 @@ namespace RollsMary.TeleBet.TelebetService {
         
         public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.GetTelebetTranListRp> GetTelebetTranListAsync(RollsMary.TeleBet.TelebetService.GetTelebetTranListRt pRt) {
             return base.Channel.GetTelebetTranListAsync(pRt);
+        }
+        
+        public RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRp GetTelebetPropsChipTranList(RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRt pRt) {
+            return base.Channel.GetTelebetPropsChipTranList(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRp> GetTelebetPropsChipTranListAsync(RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRt pRt) {
+            return base.Channel.GetTelebetPropsChipTranListAsync(pRt);
+        }
+        
+        public RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRequestRp GetTelebetPropsChipTranListRequest(RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRequestRt pRt) {
+            return base.Channel.GetTelebetPropsChipTranListRequest(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRequestRp> GetTelebetPropsChipTranListRequestAsync(RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRequestRt pRt) {
+            return base.Channel.GetTelebetPropsChipTranListRequestAsync(pRt);
         }
         
         public RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_ByAdmissionIDRp GetTelebetTranDtlLst_ByAdmissionID(RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_ByAdmissionIDRt pRt) {

@@ -638,4 +638,17 @@
       <Column Name="outUserTypeCd" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="apiSet.SCM_ActionPropsChip" Method="SCM_ActionPropsChip">
+    <Parameter Name="pZoneCd" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pECityPlayType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCashChipAmt" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pNNChipAmt" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pRefId" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SCM_ActionPropsChipResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

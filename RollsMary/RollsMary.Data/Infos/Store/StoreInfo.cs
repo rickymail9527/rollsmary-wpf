@@ -1314,6 +1314,43 @@ namespace RollsMary.Data.Infos.Store {
             }
 
         }
+        
+        public void SetTelebetPropsChipTranByRowId(SetTelebetPropsChipTranByRowIdRt pRt, ref int? pErrCode, ref string pMsg) {
+            string _apiMsg = string.Empty;
+            bool _apiSuccess = false;
+            string _SCMEndPoint = string.Empty;
+            decimal _availCredit = 0;
+
+            try {
+                using (DataContext.SUNERP.StoreContext.StoreDataContext _dcSUNERP = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
+                    _dcSUNERP.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    //改為直接call sp
+
+                    _dcSUNERP.SetTelebetPropChipByRowId(
+                        pRt.pRowID
+                        , pRt.pUuidChipB
+                        , pRt.pUuidRolling
+                        , pRt.pIsUuidChipB
+                        , pRt.pIsUuidRolling
+                        , pRt.pUpdBy
+                        , 0
+                        , ref pErrCode
+                        , ref pMsg);
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    if (_apiSuccess) {
+                        pMsg = "OK";
+                    } else {
+                        pMsg = _apiMsg;
+                    }
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetTelebetPropsChipTranByRowId_Store", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
         #endregion  "SUNERP db"
 
     }

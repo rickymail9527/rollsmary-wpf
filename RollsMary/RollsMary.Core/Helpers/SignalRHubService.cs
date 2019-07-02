@@ -140,6 +140,7 @@ namespace RollsMary.Core {
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateCount", OnUpdateCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetCount", OnUpdateTelebetCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetTranFundInRequestCount", OnUpdateTelebetTranFundInRequestCount);
+                __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetPropsChipTranRequestCount", OnUpdateTelebetPropsChipTranRequestCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetTranListCount", OnUpdateTelebetTranListCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetV2Count", OnUpdateTelebetV2Count);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdatePitRequestCount", OnUpdatePitRequestCount);
@@ -331,6 +332,19 @@ namespace RollsMary.Core {
             });
         }
 
+        private static void OnUpdateTelebetPropsChipTranRequestCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {
+            Messenger.Default.Send(new UpdateTelebetTranFundInRequestCountMessage {
+                Type = pType,
+                Count = pCount
+            });
+
+            OnPushMessage(new UpdateTelebetTranFundInRequestCountMessage {
+                Type = pType,
+                Count = pCount,
+                UpdByName = pUpdByName
+            });
+        }
+        
         private static void OnUpdateTelebetTranListCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {
             Messenger.Default.Send(new UpdateTelebetTranListCountMessage {
                 Type = pType,

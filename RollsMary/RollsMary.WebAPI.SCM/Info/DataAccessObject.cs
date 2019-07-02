@@ -20,6 +20,65 @@ namespace RollsMary.WebAPI.SCM.Info {
         public string __cs = ConfigurationManager.ConnectionStrings["SUNERPConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPConnectionString"].ConnectionString;
         public string __csMary = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
 
+        /// <summary>
+        /// CheckAgentSiteLogin
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public SetTelebetPropsChipTranRp SetTelebetPropsChipTran(SetTelebetPropsChipTranRt pRt) {
+
+            int? _errCode = 0;
+
+            string _errMsg = string.Empty;
+
+            DateTime _now = DateTime.UtcNow;
+
+            SetTelebetPropsChipTranRp _rp = new SetTelebetPropsChipTranRp();
+
+            if (string.IsNullOrEmpty(pRt.ZoneCd)) {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
+
+                        _dc.CommandTimeout = 45;
+
+                        List<SCM_ActionPropsChipResult> _lst = new List<SCM_ActionPropsChipResult>();
+
+                        SCM_ActionPropsChipResult objSCM_ActionPropsChipResult = new SCM_ActionPropsChipResult();
+
+                        SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+
+                        _symCrpt.Salt = Lang.wSaltAgentWebPassword;
+
+                        _lst = _dc.SCM_ActionPropsChip(pRt.ZoneCd,
+                                                        pRt.YearMth,
+                                                        pRt.ECityPlayType,
+                                                        pRt.CashChipAmt,
+                                                        pRt.NNChipAmt,
+                                                        pRt.RefRid,
+                                                        ref _errCode,
+                                                        ref _errMsg)
+                                                       .ToList();
+
+                        if (_lst.Any() && _errCode == (int)SCMv3ErrorCode.NoError) {
+                            objSCM_ActionPropsChipResult = _lst.FirstOrDefault();
+
+                            _rp.RollexFundIOLongRowId = objSCM_ActionPropsChipResult.RowID;
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = 999;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("setTelebetPropsChipTran", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
         #region Gunner Apps Call
         /// <summary>
         /// 核對槍手行動碼

@@ -323,6 +323,24 @@ namespace RollsMary.Store.ViewModel {
                                 UcAmount_DepositTypeVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
                             }
                             break;
+                        case "SCMv3_PropsChip":
+                            if (((FinancialCentreModel)ParamIn).wTranType == "CR") {
+                                FinancialServiceType = "WITHDRAWAL";
+                            } else {
+                                FinancialServiceType = "DEPOSIT";
+                            }
+
+                            UcCustomerVM.wCustomerRID = ((FinancialCentreModel)ParamIn).wCustomerRID;
+                            UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                            UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+                            UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+
+                            //2019-05-22 fix bug 道具碼管理 發現回柴時... 如果點了本地後... 金額貨幣全不同了
+                            if (FinancialServiceType == "DEPOSIT") {
+                                UcAmount_DepositTypeVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                                UcAmount_DepositTypeVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+                            }
+                            break;
                         case "Telebet_V2":
                         case "TelebetB_V2":
                         case "EasyBet":
@@ -4799,6 +4817,10 @@ namespace RollsMary.Store.ViewModel {
                             SetPropsChipTran(_data);
 
                             break;
+                        case "SCMv3_PropsChip":
+                            UpdateTelebetPropsChipTran(((FinancialCentreModel)ParamIn).wPropsChipRowID,pTCM.pGUID,(base.UpdateUserRid ?? 0));
+
+                            break;
                         case "Telebet_V2":
                         case "TelebetB_V2":
                         case "EasyBet":
@@ -6718,6 +6740,10 @@ namespace RollsMary.Store.ViewModel {
 
         private async void SetPropsChipTran(GetPropsChipTran_StoreResult pData) {
             await __repository.SetPropsChipTran(pData, 'U');
+        }
+
+        private async void UpdateTelebetPropsChipTran(long telebetPropsChipRowId,string inputGuid,long pUpdBy) {
+            await __repository.SetTelebetPropsChipTranByRowIdAsync(telebetPropsChipRowId, inputGuid, pUpdBy);
         }
 
         private async void SetChipTranMapping(SetChipTranMappingRt pRt) {

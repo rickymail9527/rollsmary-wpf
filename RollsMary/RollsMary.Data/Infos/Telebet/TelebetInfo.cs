@@ -2481,6 +2481,21 @@ namespace RollsMary.Data.Infos.Telebet {
             }
         }
 
+        public List<DataContext.SUNERP.TelebetContext.GetTelebetPropsChipTranListByRowIDResult> GetTelebetPropsChipTranListByRowID(GetTelebetPropsChipTranListByRowIDRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.TelebetContext.GetTelebetPropsChipTranListByRowIDResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.TelebetContext.TelebetDataContext _dc = new DataContext.SUNERP.TelebetContext.TelebetDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetTelebetPropsChipTranListByRowID(pRt.pRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public void CallFundInComplete(CallFundInCompleteRt pRt, ref int? pErrCode, ref string pMsg) {
             string _apiMsg = string.Empty;
             bool _apiSuccess = false;
@@ -2557,6 +2572,113 @@ namespace RollsMary.Data.Infos.Telebet {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("FundInComplete", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void CallPropsChipComplete(CallPropsChipCompleteRt pRt, ref int? pErrCode, ref string pMsg) {
+            string _apiMsg = string.Empty;
+            bool _apiSuccess = false;
+            string _SCMEndPoint = string.Empty;
+            decimal _availCredit = 0;
+            
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext(connectionString)) {
+                    _SCMEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
+
+                    try {
+                        CallApiRpMsg _apiRtn = Utils.CallApi<CallApiRpMsg>(_SCMEndPoint, "/api/v3/common/propZoneWallet/fundInComplete", pRt);
+                        if (_apiRtn != null && !AcsUtils.IsOutputMessageOK(_apiRtn.message, _apiRtn.code) && _apiRtn.code != 7013) {
+                            _apiMsg = "Call Api fundInComplete Failed:" + "code:" + _apiRtn.code.ToString() + ((_apiRtn != null && !string.IsNullOrEmpty(_apiRtn.message)) ? ("Message:" + _apiRtn.message) : string.Empty);
+                        } else {
+                            _apiSuccess = true;
+                        }
+                    } catch (Exception _apiEx) {
+                        _apiMsg = "Call Api fundInComplete Failed;" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                    }
+                }
+
+                using (DataContext.SUNERP.TelebetContext.TelebetDataContext _dcSUNERP = new DataContext.SUNERP.TelebetContext.TelebetDataContext(SUNERPConnectionString)) {
+                    _dcSUNERP.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    //改為直接call sp
+                    
+                    _dcSUNERP.SetTelebetPropsChipApprovalAfterCallApiFundInComplete(
+                        pRt.pFundInOutId
+                        ,pRt.pExternalFundInOutId
+                        , pRt.pIsApproved ? "Y" : "N"
+                        , _apiSuccess ? "Y" : "N"
+                        , pRt.pUpdBy
+                        , pRt.bMainCompNo
+                        , 0
+                        , pRt.bNonceToken
+                        , ref pErrCode
+                        , ref pMsg);
+                }
+                
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    if (_apiSuccess) {
+                        pMsg = "OK";
+                    } else {
+                        pMsg = _apiMsg;
+                    }
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("PropsChipComplete", _ex);
+                throw new Exception(_ex.Message);
+            }         
+        }
+
+        public void CallRetryTelebetPropsChipApprovalCallOutComplete(CallRetryTelebetPropsChipApprovalCallOutCompleteRt pRt, ref int? pErrCode, ref string pMsg) {
+            string _apiMsg = string.Empty;
+            bool _apiSuccess = false;
+            string _SCMEndPoint = string.Empty;
+            decimal _availCredit = 0;
+
+            try {
+                //call other Api
+                using (TelebetDataContext _dc = new TelebetDataContext(connectionString)) {
+                    _SCMEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
+                    try {
+
+                        CallApiRpMsg _apiRtn = Utils.CallApi<CallApiRpMsg>(_SCMEndPoint, "/api/v3/common/propZoneWallet/fundInComplete", pRt);
+                        if (_apiRtn != null && !AcsUtils.IsOutputMessageOK(_apiRtn.message, _apiRtn.code) && _apiRtn.code != 7013) {//這個api比較特別,7013：This transaction has been done already;我們就當成功了
+                            _apiMsg = "Call Api fundInComplete Failed:" + "code:" + _apiRtn.code.ToString() + ((_apiRtn != null && !string.IsNullOrEmpty(_apiRtn.message)) ? ("Message:" + _apiRtn.message) : string.Empty);
+                        } else {
+                            _apiSuccess = true;
+                        }
+                    } catch (Exception _apiEx) {
+                        _apiMsg = "Call Api fundInComplete Failed;" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                    }
+                }
+
+                //call system sp to update value
+                using (DataContext.SUNERP.TelebetContext.TelebetDataContext _dcSUNERP = new DataContext.SUNERP.TelebetContext.TelebetDataContext(SUNERPConnectionString)) {
+                    _dcSUNERP.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    //改為直接call sp
+
+                    _dcSUNERP.RetryTelebetPropsChipApprovalCallOutComplete(
+                        pRt.pFundInOutId
+                        , pRt.pExternalFundInOutId
+                        , _apiSuccess ? "Y" : "N"
+                        , pRt.pUpdBy
+                        , pRt.bMainCompNo
+                        , 0
+                        , pRt.bNonceToken
+                        , ref pErrCode
+                        , ref pMsg);
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    if (_apiSuccess) {
+                        pMsg = "OK";
+                    } else {
+                        pMsg = _apiMsg;
+                    }
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("RetryTelebetPropsChipApprovalCallOutComplete", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -2717,6 +2839,36 @@ namespace RollsMary.Data.Infos.Telebet {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetTelebetTranList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.TelebetContext.GetTelebetPropsChipTranListResult> GetTelebetPropsChipTranList(GetTelebetPropsChipTranListRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.TelebetContext.GetTelebetPropsChipTranListResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.TelebetContext.TelebetDataContext _dc = new DataContext.SUNERP.TelebetContext.TelebetDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetTelebetPropsChipTranList(pRt.pCompNo, pRt.pCageCodeIn, pRt.pCurrCode, pRt.pFmDate, pRt.pToDate, pRt.pYearMth, pRt.pChipCode, pRt.pECityPlayType, pRt.pSysStatus, pRt.pResponseStatus, pRt.bPageNum, pRt.bPageSize, pRt.bSort).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTelebetPropsChipTranList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.TelebetContext.GetTelebetPropsChipTranListRequestResult> GetTelebetPropsChipTranListRequest(GetTelebetPropsChipTranListRequestRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.TelebetContext.GetTelebetPropsChipTranListRequestResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.TelebetContext.TelebetDataContext _dc = new DataContext.SUNERP.TelebetContext.TelebetDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetTelebetPropsChipTranListRequest(pRt.pCompNo, pRt.pCageCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTelebetPropsChipTranListRequest", _ex);
                 throw new Exception(_ex.Message);
             }
         }

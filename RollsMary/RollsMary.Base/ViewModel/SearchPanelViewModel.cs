@@ -2566,10 +2566,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList2VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList2).Any()) {
                     _UcList2VM = new UserControls.UcListViewModel();
 
+                    _UcList2VM.IsShowAllOption = Get_Record(SearchControl.UcList2).pUcList_IsShowAllOption;
                     _UcList2VM.ShowType = Get_Record(SearchControl.UcList2).pUcList_ShowType;
                     _UcList2VM.ItemListName = Get_Record(SearchControl.UcList2).pUcList_ItemListName;
                     _UcList2VM.ItemList = new List<Share.Models.Option>();
-
+                    if (_UcList2VM.IsShowAllOption == true) {
+                        _UcList2VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
                     foreach (var item in Get_Record(SearchControl.UcList2).pUcList_ItemList) {
                         _UcList2VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
                     }
@@ -2614,9 +2617,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList3VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList3).Any()) {
                     _UcList3VM = new UserControls.UcListViewModel();
 
+                    _UcList3VM.IsShowAllOption = Get_Record(SearchControl.UcList3).pUcList_IsShowAllOption;
                     _UcList3VM.ShowType = Get_Record(SearchControl.UcList3).pUcList_ShowType;
                     _UcList3VM.ItemListName = Get_Record(SearchControl.UcList3).pUcList_ItemListName;
                     _UcList3VM.ItemList = new List<Share.Models.Option>();
+                    if (_UcList3VM.IsShowAllOption == true) {
+                        _UcList3VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
 
                     foreach (var item in Get_Record(SearchControl.UcList3).pUcList_ItemList) {
                         _UcList3VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
@@ -2662,9 +2669,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList4VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList4).Any()) {
                     _UcList4VM = new UserControls.UcListViewModel();
 
+                    _UcList4VM.IsShowAllOption = Get_Record(SearchControl.UcList4).pUcList_IsShowAllOption;
                     _UcList4VM.ShowType = Get_Record(SearchControl.UcList4).pUcList_ShowType;
                     _UcList4VM.ItemListName = Get_Record(SearchControl.UcList4).pUcList_ItemListName;
                     _UcList4VM.ItemList = new List<Share.Models.Option>();
+                    if (_UcList4VM.IsShowAllOption == true) {
+                        _UcList4VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
 
                     foreach (var item in Get_Record(SearchControl.UcList4).pUcList_ItemList) {
                         _UcList4VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
@@ -2710,9 +2721,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList5VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList5).Any()) {
                     _UcList5VM = new UserControls.UcListViewModel();
 
+                    _UcList5VM.IsShowAllOption = Get_Record(SearchControl.UcList5).pUcList_IsShowAllOption;
                     _UcList5VM.ShowType = Get_Record(SearchControl.UcList5).pUcList_ShowType;
                     _UcList5VM.ItemListName = Get_Record(SearchControl.UcList5).pUcList_ItemListName;
                     _UcList5VM.ItemList = new List<Share.Models.Option>();
+                    if (_UcList5VM.IsShowAllOption == true) {
+                        _UcList5VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
 
                     foreach (var item in Get_Record(SearchControl.UcList5).pUcList_ItemList) {
                         _UcList5VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
@@ -2758,9 +2773,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList6VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList6).Any()) {
                     _UcList6VM = new UserControls.UcListViewModel();
 
+                    _UcList6VM.IsShowAllOption = Get_Record(SearchControl.UcList6).pUcList_IsShowAllOption;
                     _UcList6VM.ShowType = Get_Record(SearchControl.UcList6).pUcList_ShowType;
                     _UcList6VM.ItemListName = Get_Record(SearchControl.UcList6).pUcList_ItemListName;
                     _UcList6VM.ItemList = new List<Share.Models.Option>();
+                    if (_UcList6VM.IsShowAllOption == true) {
+                        _UcList6VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
 
                     foreach (var item in Get_Record(SearchControl.UcList6).pUcList_ItemList) {
                         _UcList6VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
@@ -2806,9 +2825,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList7VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList7).Any()) {
                     _UcList7VM = new UserControls.UcListViewModel();
 
+                    _UcList7VM.IsShowAllOption = Get_Record(SearchControl.UcList7).pUcList_IsShowAllOption;
                     _UcList7VM.ShowType = Get_Record(SearchControl.UcList7).pUcList_ShowType;
                     _UcList7VM.ItemListName = Get_Record(SearchControl.UcList7).pUcList_ItemListName;
                     _UcList7VM.ItemList = new List<Share.Models.Option>();
+                    if (_UcList7VM.IsShowAllOption == true) {
+                        _UcList7VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
 
                     foreach (var item in Get_Record(SearchControl.UcList7).pUcList_ItemList) {
                         _UcList7VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
@@ -2854,9 +2877,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList8VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList8).Any()) {
                     _UcList8VM = new UserControls.UcListViewModel();
 
+                    _UcList8VM.IsShowAllOption = Get_Record(SearchControl.UcList8).pUcList_IsShowAllOption;
                     _UcList8VM.ShowType = Get_Record(SearchControl.UcList8).pUcList_ShowType;
                     _UcList8VM.ItemListName = Get_Record(SearchControl.UcList8).pUcList_ItemListName;
                     _UcList8VM.ItemList = new List<Share.Models.Option>();
+                    if (_UcList8VM.IsShowAllOption == true) {
+                        _UcList8VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
 
                     foreach (var item in Get_Record(SearchControl.UcList8).pUcList_ItemList) {
                         _UcList8VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
@@ -2902,9 +2929,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList9VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList9).Any()) {
                     _UcList9VM = new UserControls.UcListViewModel();
 
+                    _UcList9VM.IsShowAllOption = Get_Record(SearchControl.UcList9).pUcList_IsShowAllOption;
                     _UcList9VM.ShowType = Get_Record(SearchControl.UcList9).pUcList_ShowType;
                     _UcList9VM.ItemListName = Get_Record(SearchControl.UcList9).pUcList_ItemListName;
                     _UcList9VM.ItemList = new List<Share.Models.Option>();
+                    if (_UcList9VM.IsShowAllOption == true) {
+                        _UcList9VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
 
                     foreach (var item in Get_Record(SearchControl.UcList9).pUcList_ItemList) {
                         _UcList9VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
@@ -2950,9 +2981,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList10VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList10).Any()) {
                     _UcList10VM = new UserControls.UcListViewModel();
 
+                    _UcList10VM.IsShowAllOption = Get_Record(SearchControl.UcList10).pUcList_IsShowAllOption;
                     _UcList10VM.ShowType = Get_Record(SearchControl.UcList10).pUcList_ShowType;
                     _UcList10VM.ItemListName = Get_Record(SearchControl.UcList10).pUcList_ItemListName;
                     _UcList10VM.ItemList = new List<Share.Models.Option>();
+                    if (_UcList10VM.IsShowAllOption == true) {
+                        _UcList10VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
 
                     foreach (var item in Get_Record(SearchControl.UcList10).pUcList_ItemList) {
                         _UcList10VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
@@ -2998,9 +3033,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList11VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList11).Any()) {
                     _UcList11VM = new UserControls.UcListViewModel();
 
+                    _UcList11VM.IsShowAllOption = Get_Record(SearchControl.UcList11).pUcList_IsShowAllOption;
                     _UcList11VM.ShowType = Get_Record(SearchControl.UcList11).pUcList_ShowType;
                     _UcList11VM.ItemListName = Get_Record(SearchControl.UcList11).pUcList_ItemListName;
                     _UcList11VM.ItemList = new List<Share.Models.Option>();
+                    if (_UcList11VM.IsShowAllOption == true) {
+                        _UcList11VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
 
                     foreach (var item in Get_Record(SearchControl.UcList11).pUcList_ItemList) {
                         _UcList11VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
@@ -3046,9 +3085,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList12VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList12).Any()) {
                     _UcList12VM = new UserControls.UcListViewModel();
 
+                    _UcList12VM.IsShowAllOption = Get_Record(SearchControl.UcList12).pUcList_IsShowAllOption;
                     _UcList12VM.ShowType = Get_Record(SearchControl.UcList12).pUcList_ShowType;
                     _UcList12VM.ItemListName = Get_Record(SearchControl.UcList12).pUcList_ItemListName;
                     _UcList12VM.ItemList = new List<Share.Models.Option>();
+                    if (_UcList12VM.IsShowAllOption == true) {
+                        _UcList12VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
 
                     foreach (var item in Get_Record(SearchControl.UcList12).pUcList_ItemList) {
                         _UcList12VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
@@ -3094,9 +3137,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList13VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList13).Any()) {
                     _UcList13VM = new UserControls.UcListViewModel();
 
+                    _UcList13VM.IsShowAllOption = Get_Record(SearchControl.UcList13).pUcList_IsShowAllOption;
                     _UcList13VM.ShowType = Get_Record(SearchControl.UcList13).pUcList_ShowType;
                     _UcList13VM.ItemListName = Get_Record(SearchControl.UcList13).pUcList_ItemListName;
                     _UcList13VM.ItemList = new List<Share.Models.Option>();
+                    if (_UcList13VM.IsShowAllOption == true) {
+                        _UcList13VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
 
                     foreach (var item in Get_Record(SearchControl.UcList13).pUcList_ItemList) {
                         _UcList13VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
@@ -3142,9 +3189,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList14VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList14).Any()) {
                     _UcList14VM = new UserControls.UcListViewModel();
 
+                    _UcList14VM.IsShowAllOption = Get_Record(SearchControl.UcList14).pUcList_IsShowAllOption;
                     _UcList14VM.ShowType = Get_Record(SearchControl.UcList14).pUcList_ShowType;
                     _UcList14VM.ItemListName = Get_Record(SearchControl.UcList14).pUcList_ItemListName;
                     _UcList14VM.ItemList = new List<Share.Models.Option>();
+                    if (_UcList14VM.IsShowAllOption == true) {
+                        _UcList14VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
 
                     foreach (var item in Get_Record(SearchControl.UcList14).pUcList_ItemList) {
                         _UcList14VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
@@ -3190,9 +3241,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList15VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList15).Any()) {
                     _UcList15VM = new UserControls.UcListViewModel();
 
+                    _UcList15VM.IsShowAllOption = Get_Record(SearchControl.UcList15).pUcList_IsShowAllOption;
                     _UcList15VM.ShowType = Get_Record(SearchControl.UcList15).pUcList_ShowType;
                     _UcList15VM.ItemListName = Get_Record(SearchControl.UcList15).pUcList_ItemListName;
                     _UcList15VM.ItemList = new List<Share.Models.Option>();
+                    if (_UcList15VM.IsShowAllOption == true) {
+                        _UcList15VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
 
                     foreach (var item in Get_Record(SearchControl.UcList15).pUcList_ItemList) {
                         _UcList15VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
@@ -3238,9 +3293,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList16VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList16).Any()) {
                     _UcList16VM = new UserControls.UcListViewModel();
 
+                    _UcList16VM.IsShowAllOption = Get_Record(SearchControl.UcList16).pUcList_IsShowAllOption;
                     _UcList16VM.ShowType = Get_Record(SearchControl.UcList16).pUcList_ShowType;
                     _UcList16VM.ItemListName = Get_Record(SearchControl.UcList16).pUcList_ItemListName;
                     _UcList16VM.ItemList = new List<Share.Models.Option>();
+                    if (_UcList16VM.IsShowAllOption == true) {
+                        _UcList16VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
 
                     foreach (var item in Get_Record(SearchControl.UcList16).pUcList_ItemList) {
                         _UcList16VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
@@ -3286,9 +3345,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList17VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList17).Any()) {
                     _UcList17VM = new UserControls.UcListViewModel();
 
+                    _UcList17VM.IsShowAllOption = Get_Record(SearchControl.UcList17).pUcList_IsShowAllOption;
                     _UcList17VM.ShowType = Get_Record(SearchControl.UcList17).pUcList_ShowType;
                     _UcList17VM.ItemListName = Get_Record(SearchControl.UcList17).pUcList_ItemListName;
                     _UcList17VM.ItemList = new List<Share.Models.Option>();
+                    if (_UcList17VM.IsShowAllOption == true) {
+                        _UcList17VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
 
                     foreach (var item in Get_Record(SearchControl.UcList17).pUcList_ItemList) {
                         _UcList17VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
@@ -3334,9 +3397,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList18VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList18).Any()) {
                     _UcList18VM = new UserControls.UcListViewModel();
 
+                    _UcList18VM.IsShowAllOption = Get_Record(SearchControl.UcList18).pUcList_IsShowAllOption;
                     _UcList18VM.ShowType = Get_Record(SearchControl.UcList18).pUcList_ShowType;
                     _UcList18VM.ItemListName = Get_Record(SearchControl.UcList18).pUcList_ItemListName;
                     _UcList18VM.ItemList = new List<Share.Models.Option>();
+                    if (_UcList18VM.IsShowAllOption == true) {
+                        _UcList18VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
 
                     foreach (var item in Get_Record(SearchControl.UcList18).pUcList_ItemList) {
                         _UcList18VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
@@ -3382,9 +3449,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList19VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList19).Any()) {
                     _UcList19VM = new UserControls.UcListViewModel();
 
+                    _UcList19VM.IsShowAllOption = Get_Record(SearchControl.UcList19).pUcList_IsShowAllOption;
                     _UcList19VM.ShowType = Get_Record(SearchControl.UcList19).pUcList_ShowType;
                     _UcList19VM.ItemListName = Get_Record(SearchControl.UcList19).pUcList_ItemListName;
                     _UcList19VM.ItemList = new List<Share.Models.Option>();
+                    if (_UcList19VM.IsShowAllOption == true) {
+                        _UcList19VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
 
                     foreach (var item in Get_Record(SearchControl.UcList19).pUcList_ItemList) {
                         _UcList19VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
@@ -3430,9 +3501,13 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcList20VM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcList20).Any()) {
                     _UcList20VM = new UserControls.UcListViewModel();
 
+                    _UcList20VM.IsShowAllOption = Get_Record(SearchControl.UcList20).pUcList_IsShowAllOption;
                     _UcList20VM.ShowType = Get_Record(SearchControl.UcList20).pUcList_ShowType;
                     _UcList20VM.ItemListName = Get_Record(SearchControl.UcList20).pUcList_ItemListName;
                     _UcList20VM.ItemList = new List<Share.Models.Option>();
+                    if (_UcList20VM.IsShowAllOption == true) {
+                        _UcList20VM.ItemList.Add(new Option() { Key = "-1", Title = Lang.txtAll });
+                    }
 
                     foreach (var item in Get_Record(SearchControl.UcList20).pUcList_ItemList) {
                         _UcList20VM.ItemList.Add((Share.Models.Option)Share.Utils.CloneObject(item));
