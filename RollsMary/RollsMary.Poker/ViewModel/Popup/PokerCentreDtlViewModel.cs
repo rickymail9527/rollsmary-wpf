@@ -155,7 +155,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
             }
         }
 
-        private string _FactChipAmtTitle = Lang.txtPokerAmt;
+        private string _FactChipAmtTitle = Lang.txtPokerCapitalAmt;
         public string FactChipAmtTitle {
             get { return _FactChipAmtTitle; }
             set {
@@ -168,6 +168,24 @@ namespace RollsMary.Poker.ViewModel.Popup {
             get { return _CapitalCashAmt; }
             set {
                 Set(() => CapitalCashAmt, ref _CapitalCashAmt, value);
+                RaisePropertyChanged("FundAmt");
+                RaisePropertyChanged("IsFundAmtLTReqAmt");
+            }
+        }
+
+        private decimal _FundAmt;
+        public decimal FundAmt {
+            get { return (PokerTranCentreRequestResult?.FundAmt ?? 0) + _CapitalCashAmt; }
+            set {
+                Set(() => FundAmt, ref _FundAmt, value);
+            }
+        }
+
+        private bool _IsFundAmtLTReqAmt = false;
+        public bool IsFundAmtLTReqAmt {
+            get { return FundAmt > PokerTranCentreRequestResult?.Amount; }
+            set {
+                Set(() => IsFundAmtLTReqAmt, ref _IsFundAmtLTReqAmt, value);
             }
         }
 
@@ -271,7 +289,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 bActionType = ActionType.INSERT,
                 bAgentCodeIn = ((GetPokerTranCentreRequestResult)ParamIn.bData).AgentCodeIn,
                 bMsg = ((GetPokerTranCentreRequestResult)ParamIn.bData).CurrCode + ";" + ((GetPokerTranCentreRequestResult)ParamIn.bData).ReqIOUAmt.ToString() + ";" + ((GetPokerTranCentreRequestResult)ParamIn.bData).AgentCName,
-                bRefNo = ((GetPokerTranCentreRequestResult)ParamIn.bData).RefNo,
+                //bRefNo = ((GetPokerTranCentreRequestResult)ParamIn.bData).RefNo,
                 bData = new ModelBase { bRowID = ((GetPokerTranCentreRequestResult)ParamIn.bData).RowID.Value, bType = "EIOU" },
                 wRollingBatchGuid = __batchGuid,
                 wRollingCentreRefNo = "",
@@ -301,7 +319,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                     wAmount = IsFoundIn ? ((GetPokerTranCentreRequestResult)ParamIn.bData).ReqChipBAmt.Value : 0,
                     wFinancialServiceType = IsFoundIn ? "WITHDRAWAL" : "DEPOSIT",
                     bMsg = ((GetPokerTranCentreRequestResult)ParamIn.bData).AgentCName,
-                    bRefNo = ((GetPokerTranCentreRequestResult)ParamIn.bData).RefNo,
+                    //bRefNo = ((GetPokerTranCentreRequestResult)ParamIn.bData).RefNo,
                     bData = new ModelBase { bRowID = ((GetPokerTranCentreRequestResult)ParamIn.bData).RowID.Value, bType = ((string)param == "HOLD" ? "HOLD_STORE" : "ECHIP_B") },
                     wRollingBatchGuid = __batchGuid,
                     wRollingCentreRefNo = "",
@@ -358,6 +376,9 @@ namespace RollsMary.Poker.ViewModel.Popup {
                     PokerTranCentreRequestResult = new GetPokerTranCentreRequestByRowIDResult();
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rpPoker.msg);
                 }
+
+                RaisePropertyChanged("FundAmt");
+                RaisePropertyChanged("IsFundAmtLTReqAmt");
 
                 GetPokerTranCentreResponse_ByRowIDRt _rt = new GetPokerTranCentreResponse_ByRowIDRt() { pPokerTranCentreRID = PokerTranCentreRequestResult.RowID == null ? 0 : PokerTranCentreRequestResult.RowID.Value };
                 GetPokerTranCentreResponse_ByRowIDRp _rp = await _repository.GetPokerTranCentreResponse_ByRowIDAsync(_rt);
