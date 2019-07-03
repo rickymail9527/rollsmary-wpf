@@ -4055,13 +4055,6 @@
       <Column Name="wIsSameLineGrp" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="telb.SCMv3_GetSMSMoreThanEightMillionDaily" Method="SCMv3_GetSMSMoreThanEightMillionDaily">
-    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
-    <ElementType Name="SCMv3_GetSMSMoreThanEightMillionDailyResult">
-      <Column Name="wDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="wDetailStr" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetDailyExpRollingSMSDtl" Method="GetDailyExpRollingSMSDtl">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
@@ -4124,6 +4117,13 @@
       <Column Name="wCompCName_Agent" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
       <Column Name="wIsExternalLineGrp" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wShift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="telb.SCMv3_GetSMSMoreThanEightMillionDaily" Method="SCMv3_GetSMSMoreThanEightMillionDaily">
+    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pTranType" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="SCMv3_GetSMSMoreThanEightMillionDailyResult">
+      <Column Name="wDetailStr" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>
