@@ -108,6 +108,7 @@
     <Compile Include="Info\DataAccessObject.cs" />
     <Compile Include="Models\ApiPokerMapping.cs" />
     <Compile Include="Models\ApiPokerModels.cs" />
+    <Compile Include="Models\RequestModels\GetPokerAgentAddCapitalDtlRt.cs" />
     <Compile Include="Models\RequestModels\GetPokerInsTranEditRt.cs" />
     <Compile Include="Models\RequestModels\GetPokerPlayerSummaryRt.cs" />
     <Compile Include="Models\RequestModels\EncryptRt.cs" />
@@ -128,6 +129,7 @@
     <Compile Include="Models\RequestModels\SetProcessPokerReserveRt.cs" />
     <Compile Include="Models\RequestModels\SetProcessPokerTranAgentRt.cs" />
     <Compile Include="Models\RequestModels\SetProcessPokerTranPokerRt.cs" />
+    <Compile Include="Models\ResponseModels\GetPokerAgentAddCapitalDtlRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerReserveLstRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerTableSeatLstRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerTranAgentCapitalLstByTableRidRp.cs" />

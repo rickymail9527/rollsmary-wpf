@@ -557,4 +557,18 @@
       <Column Name="SeatType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetPokerAgentRollDtl_ByRowID" Method="GetPokerAgentRollDtl_ByRowID">
+    <Parameter Name="pPokerAgentRollRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetPokerAgentRollDtl_ByRowIDResult">
+      <Column Name="PokerCentreRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(29,4)" CanBeNull="true" />
+      <Column Name="ChipAmt" Type="System.Decimal" DbType="Decimal(29,4)" CanBeNull="true" />
+      <Column Name="CommAmt" Type="System.Decimal" DbType="Decimal(19,4)" CanBeNull="true" />
+      <Column Name="RollDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="ChipBAmt" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="IOUAmt" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="CashAmt" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

@@ -306,5 +306,17 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
         }
 
 
+        //3.6 get_poker_agent_add_capital_dtl -- 加彩明細
+        [ActionName("get_poker_agent_add_capital_dtl")]
+        [HttpPost]
+        public JsonResult<List<GetPokerAgentAddCapitalDtlRp>> GetPokerAgentAddCapitalDtl([FromBody] GetPokerAgentAddCapitalDtlRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetPokerAgentAddCapitalDtl(pRt);
+
+            return Json(_rp);
+        }
+
+
+
     }
 }

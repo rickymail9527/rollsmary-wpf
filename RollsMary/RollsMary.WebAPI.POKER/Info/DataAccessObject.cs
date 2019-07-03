@@ -1742,6 +1742,52 @@ namespace RollsMary.WebAPI.POKER.Info {
             return _rtn;
         }
 
+        //3.6 get_poker_agent_add_capital_dtl
+
+        public List<GetPokerAgentAddCapitalDtlRp> GetPokerAgentAddCapitalDtl(GetPokerAgentAddCapitalDtlRt pRt) {
+            List<GetPokerAgentAddCapitalDtlRp> _rtn = new List<GetPokerAgentAddCapitalDtlRp>();
+            DateTime _now = DateTime.UtcNow;
+            string _errMsg = string.Empty;
+            int _errCode = 0;
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    List<GetPokerAgentRollDtl_ByRowIDResult> _lst = new List<GetPokerAgentRollDtl_ByRowIDResult>();
+                    GetPokerAgentRollDtl_ByRowIDResult _data = new GetPokerAgentRollDtl_ByRowIDResult();
+                    _lst = _dc.GetPokerAgentRollDtl_ByRowID(pRt.PokerAgentRollRID).ToList();
+                    List<GetPokerAgentAddCapitalDtlRp> _rtnLst = new List<GetPokerAgentAddCapitalDtlRp>();
+
+                    foreach (GetPokerAgentRollDtl_ByRowIDResult item in _lst) {
+                        _rtnLst.Add(
+                            new GetPokerAgentAddCapitalDtlRp() {
+                                PokerAgentRollRID = pRt.PokerAgentRollRID ?? 0,
+                                PokerCentreRID = item.PokerCentreRID,
+                                Amount = item.Amount ?? 0,
+                                ChipAmt = item.ChipAmt ?? 0,
+                                CommAmt = item.CommAmt ?? 0,
+                                RollDT = item.RollDT,
+                                CurrCode = item.CurrCode,
+                                CashAmt = item.CashAmt + item.ChipBAmt,
+                                IOUAmt = item.IOUAmt
+                            });
+
+                    }
+
+                    //_rp = _lst.CastWithPropertyNames<List<AgentLoginRp>>();
+                    _rtn = _rtnLst.Select(s => s.CastWithPropertyNames<GetPokerAgentAddCapitalDtlRp>()).ToList();
+                }
+            } catch (Exception _ex) {
+                _errCode = 1;
+            }
+
+            Logging("get_poker_table_seat_list", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rtn), _errCode == 0 ? 200 : 400, 0);
+            //InspectError(_errCode, _errMsg);
+            return _rtn;
+        }
+
+
 
 
         private void Logging(string pApiName, DateTime pRequestTimeUTC, string pRequestBody, string pResponseBody, decimal pResponseStatus, long pUserRid) {
