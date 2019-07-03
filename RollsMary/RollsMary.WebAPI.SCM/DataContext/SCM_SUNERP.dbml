@@ -651,4 +651,14 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SCM_IntCheckTelebetCustomer" Method="SCM_IntCheckTelebetCustomer">
+    <Parameter Name="pLoginID" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SCM_IntCheckTelebetCustomerResult">
+      <Column Name="telbCustomerId" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="telbCustomerNumId" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="telbPw" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

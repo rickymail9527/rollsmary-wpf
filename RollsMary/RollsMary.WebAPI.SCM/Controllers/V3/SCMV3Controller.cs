@@ -26,6 +26,15 @@ namespace RollsMary.WebAPI.SCM.Controllers.V3 {
             return "V3";
         }
 
+        //internal check telebet customer's password
+        [ActionName("intCheckTelebetCustomer")]
+        [HttpPost]
+        public IHttpActionResult IntCheckTelebetCustomer([FromBody] IntCheckTelebetCustomerRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.IntCheckTelebetCustomer(pRt);
+            return Ok(_rp);
+        }
+        
         #region Gunner Apps Call
         //對槍手行動碼
         [ActionName("getUserInfoByActionCode")]

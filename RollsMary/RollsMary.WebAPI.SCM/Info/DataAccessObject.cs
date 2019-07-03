@@ -21,6 +21,60 @@ namespace RollsMary.WebAPI.SCM.Info {
         public string __csMary = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
 
         /// <summary>
+        /// IntCheckTelebetCustomer
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public IntCheckTelebetCustomerRp IntCheckTelebetCustomer(IntCheckTelebetCustomerRt pRt) {
+
+            DateTime _now = DateTime.UtcNow;
+
+            IntCheckTelebetCustomerRp _rp = new IntCheckTelebetCustomerRp();
+
+            int? _errCode = 0;
+
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.LoginID)) {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
+
+                        _dc.CommandTimeout = 45;
+
+                        List<SCM_IntCheckTelebetCustomerResult> _lst = new List<SCM_IntCheckTelebetCustomerResult>();
+
+                        SCM_IntCheckTelebetCustomerResult _SpReturnValue = new SCM_IntCheckTelebetCustomerResult();
+
+                        SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+
+                        _symCrpt.Salt = Lang.wSalt;
+
+                        _lst = _dc.SCM_IntCheckTelebetCustomer(pRt.LoginID
+                                                            , ref _errCode
+                                                            , ref _errMsg)
+                                                          .ToList();
+
+                        if (_lst.Any() && _errCode == (int)SCMv3ErrorCode.NoError) {
+                            _SpReturnValue = _lst.FirstOrDefault();
+
+                            _rp.LoginPw = _symCrpt.Decrypt(_SpReturnValue.telbPw);
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = 999;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("IntCheckTelebetCustomer", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        /// <summary>
         /// CheckAgentSiteLogin
         /// </summary>
         /// <param name="pRt"></param>
@@ -2082,5 +2136,6 @@ namespace RollsMary.WebAPI.SCM.Info {
         }
 
         #endregion
+
     }
 }

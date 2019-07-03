@@ -177,6 +177,7 @@
     <Compile Include="Models\RequestModels\V3\GetTelebetCreditTranRt.cs" />
     <Compile Include="Models\RequestModels\V3\GetTelebetWalletTranRt.cs" />
     <Compile Include="Models\RequestModels\V3\GetUserInfoByActionCodeRt.cs" />
+    <Compile Include="Models\RequestModels\V3\IntCheckTelebetCustomerRt.cs" />
     <Compile Include="Models\RequestModels\V3\OpTelebetMonitoringSMSRt.cs" />
     <Compile Include="Models\RequestModels\V3\ResetPasswordRt.cs" />
     <Compile Include="Models\RequestModels\V3\SendTelebetSMSRt.cs" />
@@ -237,6 +238,7 @@
     <Compile Include="Models\ResponseModels\V3\GetUserInfoByActionCodeRp.cs" />
     <Compile Include="Models\ResponseModels\V3\ChangeZoneRp.cs" />
     <Compile Include="Models\ResponseModels\V3\EasybetFundInRequestRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\IntCheckTelebetCustomerRp.cs" />
     <Compile Include="Models\ResponseModels\V3\OpTelebetMonitoringSMSRp.cs" />
     <Compile Include="Models\ResponseModels\V3\ResetPasswordRp.cs" />
     <Compile Include="Models\ResponseModels\V3\SendTelebetSMSRp.cs" />
