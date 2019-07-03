@@ -844,10 +844,10 @@ namespace RollsMary.Data.Infos.IVR {
                         _setIVRAction.Tel = pRt.pTelNo;
 
                         string sctokenstr = "{\"requestId\":\"" + _resultLst.FirstOrDefault().wRequestID + "\" , "
-                        + "\"sys_source\":\"SUN\" , "
-                        + "\"sys_function\":\"" + _processType + "\" , "
-                        + "\"agentcodein\":\"" + pRt.pAgentCodeIn + "\" , "
-                        + "\"verify_digits\":\"" + pRt.pVerifyDigits + "\""
+                        + "\"ss\":\"SUN\" , "
+                        + "\"sf\":\"" + _processType + "\" , "
+                        + "\"agent\":\"" + pRt.pAgentCodeIn + "\" , "
+                        + "\"vd\":\"" + pRt.pVerifyDigits + "\""
                         + "}";
                         _setIVRAction.sctoken = Share.Helper.API_Cryptography.Encrypt(__publickey_SCService, sctokenstr);
 

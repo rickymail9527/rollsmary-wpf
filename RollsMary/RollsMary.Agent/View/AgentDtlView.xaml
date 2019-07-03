@@ -23,6 +23,8 @@
             <converter:StatusConverter x:Key="StatusConverter" />
             <converter:HideMismatchedStrConverter x:Key="HideMismatchedStrConverter" />
             <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+            <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
+
             <!--  授權人 List  -->
             <Style x:Key="ListboxItemStyle" TargetType="ListBoxItem">
                 <Setter Property="Margin" Value="0,3,3,3" />
@@ -116,8 +118,19 @@
                 Command="{Binding AddEditAgentExtMembershipCommand}"
                 Content="{x:Static lang:Lang.btnAgentExtMembership}"
                 Visibility="{Binding VisAddEditAgentExtMembership}" />
+
             <!--  Name Card  -->
             <uc:UcNameCardView Margin="5,1,0,1" DataContext="{Binding UcNameCardVM}" />
+
+            <!--  SMSMessage Set  -->
+            <Button
+                x:Name="btnAgentSMSMessageSet"
+                Height="32"
+                MinWidth="80"
+                Margin="5,0,0,0"
+                Command="{Binding AddEditAgentSMSMessageSetCommand}"
+                Content="{x:Static lang:Lang.txtSMSTypeSet}"
+                Visibility="{Binding VisAddEditAgentSMSMessageSet}" />
         </StackPanel>
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
             <AdornerDecorator>
@@ -2810,64 +2823,7 @@
 
 
 
-                                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
-                                    <CheckBox
-                                        VerticalAlignment="Center"
-                                        VerticalContentAlignment="Center"
-                                        Content="{x:Static lang:Lang.txtIsActivatePoker}">
-                                        <CheckBox.IsChecked>
-                                            <Binding
-                                                Converter="{StaticResource CheckBoxValConverter}"
-                                                Mode="TwoWay"
-                                                NotifyOnValidationError="True"
-                                                Path="AgentExtResult.wIsActivatePoker"
-                                                ValidatesOnExceptions="True" />
-                                        </CheckBox.IsChecked>
-                                    </CheckBox>
 
-                                    <CheckBox
-                                        Margin="20,0,0,0"
-                                        VerticalAlignment="Center"
-                                        VerticalContentAlignment="Center"
-                                        Content="{x:Static lang:Lang.txtIsInsurePoker}">
-                                        <CheckBox.IsChecked>
-                                            <Binding
-                                                Converter="{StaticResource CheckBoxValConverter}"
-                                                Mode="TwoWay"
-                                                NotifyOnValidationError="True"
-                                                Path="AgentExtResult.wIsInsurePoker"
-                                                ValidatesOnExceptions="True" />
-                                        </CheckBox.IsChecked>
-                                    </CheckBox>
-                                    <CheckBox
-                                        Margin="20,0,0,0"
-                                        VerticalAlignment="Center"
-                                        VerticalContentAlignment="Center"
-                                        Content="{x:Static lang:Lang.txtIsPokerMNotic}">
-                                        <CheckBox.IsChecked>
-                                            <Binding
-                                                Converter="{StaticResource CheckBoxValConverter}"
-                                                Mode="TwoWay"
-                                                NotifyOnValidationError="True"
-                                                Path="AgentExtResult.wIsPokerMNotic"
-                                                ValidatesOnExceptions="True" />
-                                        </CheckBox.IsChecked>
-                                    </CheckBox>
-                                    <CheckBox
-                                        Margin="20,0,0,0"
-                                        VerticalAlignment="Center"
-                                        VerticalContentAlignment="Center"
-                                        Content="{x:Static lang:Lang.txtExcludePokerComm}">
-                                        <CheckBox.IsChecked>
-                                            <Binding
-                                                Converter="{StaticResource CheckBoxValConverter}"
-                                                Mode="TwoWay"
-                                                NotifyOnValidationError="True"
-                                                Path="AgentExtResult.wExcludePokerComm"
-                                                ValidatesOnExceptions="True" />
-                                        </CheckBox.IsChecked>
-                                    </CheckBox>
-                                </StackPanel>
                             </StackPanel>
 
 

@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Web;
 using System.Windows;
 
 namespace RollsMary.Core {
@@ -142,6 +143,7 @@ namespace RollsMary.Core {
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetTranListCount", OnUpdateTelebetTranListCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetV2Count", OnUpdateTelebetV2Count);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdatePitRequestCount", OnUpdatePitRequestCount);
+                __proxy.On<string, int, DateTime, char?, string>("pushUpdateRemittanceTranExchangeCount", OnUpdateRemittanceTranExchangeCount);
                 __proxy.On<string, char>("pushRollsMaryVersion", OnPushRollsMaryVersion);
                 __proxy.On<string, string>("pushIVRActionVerifyRequestData", OnPushIVRActionVerifyRequestData);
                 __proxy.On<string, string>("pushDeviceData", OnPushDeviceData);
@@ -369,6 +371,19 @@ namespace RollsMary.Core {
             });
         }
 
+        private static void OnUpdateRemittanceTranExchangeCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {
+            Messenger.Default.Send(new UpdateRemittanceTranExchangeCountMessage {
+                Type = pType,
+                Count = pCount
+            });
+
+            OnPushMessage(new UpdateRemittanceTranExchangeCountMessage {
+                Type = pType,
+                Count = pCount,
+                UpdByName = pUpdByName
+            });
+        }
+
         private static void OnPushRollsMaryVersion(string pVersion, char pForceUpdate) {
             Messenger.Default.Send(new UpdateVersionMessage {
                 Version = pVersion,
@@ -521,7 +536,23 @@ namespace RollsMary.Core {
 
         #region CRM SignalR
         private void OnCRMDataChanged(string pQueryName, string pChangedData) {
-            Messenger.Default.Send(new Tuple<string, string>(pQueryName, pChangedData), "CRM");
+            try {
+                switch (pQueryName) {
+                    case "ReqBookingFilterLog":
+                        var _params = HttpUtility.ParseQueryString(pChangedData);
+                        var _usr = default(long);
+                        var _qty = default(int);
+                        long.TryParse(_params["Usr"], out _usr);
+                        int.TryParse(_params["Qty"], out _qty);
+                        Messenger.Default.Send(new UpdateReqBookingQtyMessage { wUserRid = _usr, wProgressQty = _qty });
+                        break;
+                    default:
+                        Messenger.Default.Send(new Tuple<string, string>(pQueryName, pChangedData), "CRM");
+                        break;
+                }
+            } catch {
+
+            }
         }
         #endregion
 

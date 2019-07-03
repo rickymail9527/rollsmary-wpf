@@ -1,4 +1,5 @@
-﻿using RollsMary.Base.ViewModel;
+﻿using CRM.Booking.ViewModel;
+using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -23,5 +24,11 @@ namespace CRM.Booking.Helper {
         public void showFailMessage(string errmsg) {
             __callbackVM.ShowMessage(DialogType.Error, Lang.global_msgFail + "," + errmsg);
         }
+
+        #region 訂務需求管理打電話
+        public void DailToAgent(string pAgentCodeIn, string pTel, string pTelCountryCd) {
+            ((ReqBookingManagementViewModel)__callbackVM).DailToAgent(pAgentCodeIn, pTel, pTelCountryCd);
+        }
+        #endregion
     }
 }

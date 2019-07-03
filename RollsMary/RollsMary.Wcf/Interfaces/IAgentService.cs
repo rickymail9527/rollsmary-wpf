@@ -309,6 +309,7 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetEliteCustInfo")]
         GetEliteCustInfoRp GetEliteCustInfo(GetEliteCustInfoRt pRt);
 
+
         //[OperationInspectorBehavior][OperationContract]
         //[WebInvoke(Method = "POST", UriTemplate = "/CreateAgent")]
         //CreateAgentRp CreateAgent(CreateAgentRt rt);
@@ -586,6 +587,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../SetAgentJunket")]
         ResponseModels.SetBaseRp SetAgentJunket(SetAgentJunketRt pRt);
+
 
         [OperationInspectorBehavior]
         [OperationContract]

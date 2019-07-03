@@ -24,6 +24,8 @@ namespace RollsMary.Data.RequestModels.Poker {
         [DataMember]
         public string CapitalType { get; set; }
         [DataMember]
+        public long PokerAgentRollRID { get; set; }
+        [DataMember]
         public long PokerTranRID { get; set; }
         [DataMember]
         public string PokaiAppRID { get; set; }
@@ -37,6 +39,9 @@ namespace RollsMary.Data.RequestModels.Poker {
 
         [DataMember]
         public decimal CapitalMAmt { get; set; }
+
+        [DataMember]
+        public decimal CapitalCashAmt { get; set; }
 
         [DataMember]
         public decimal CompCommRate { get; set; }

@@ -281,7 +281,30 @@
                             </Border>
                         </StackPanel>
                     </Button>
-                    
+
+                    <Button
+                        x:Name="btnExchange"
+                        Width="Auto"
+                        MaxWidth="280"
+                        Margin="0,0,3,0"
+                        Background="{Binding ExchangeBtnBackgroundColor}"
+                        Command="{Binding RemittanceCommand}"
+                        Foreground="{Binding ExchangeBtnForegroundColor}"
+                        Style="{StaticResource ButtonStyle_CoreFooter}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.txtRemittanceTran}" />
+                            <Border
+                                x:Name="brdExchangeCnt"
+                                Margin="3,0,0,0"
+                                Padding="3,0"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                CornerRadius="2">
+                                <TextBlock Text="{Binding ExchangeCnt}" />
+                            </Border>
+                        </StackPanel>
+                    </Button>
+
                     <Button
                         x:Name="btnTeleB"
                         Width="Auto"
@@ -321,7 +344,7 @@
                             </Border>
                         </StackPanel>
                     </Button>
-                    
+
                     <Button
                         x:Name="btnSCMv3TelbApprovalDtl"
                         Width="Auto"
@@ -396,8 +419,13 @@
                                                 <DataTrigger.EnterActions>
                                                     <BeginStoryboard>
                                                         <Storyboard>
-                                                            <ColorAnimation Storyboard.TargetProperty="Background.Color" AutoReverse="True" RepeatBehavior="Forever"
-                                                                                From="Transparent" To="Red" Duration="0:0:0.5" />
+                                                            <ColorAnimation
+                                                                AutoReverse="True"
+                                                                RepeatBehavior="Forever"
+                                                                Storyboard.TargetProperty="Background.Color"
+                                                                From="Transparent"
+                                                                To="Red"
+                                                                Duration="0:0:0.5" />
                                                         </Storyboard>
                                                     </BeginStoryboard>
                                                 </DataTrigger.EnterActions>
@@ -432,6 +460,23 @@
                                 <TextBlock Text="{Binding PokerTranCentreCnt}" />
                             </Border>
                         </StackPanel>
+                    </Button>
+
+                    <!--  訂務需求  -->
+                    <Button
+                        x:Name="btnReqBookingManagement"
+                        Width="Auto"
+                        MaxWidth="300"
+                        Margin="0,0,3,0"
+                        Background="{Binding ReqBookingManagementBtnBackgroundColor}"
+                        Command="{Binding ReqBookingManagementCommand}"
+                        Foreground="{Binding ReqBookingManagementBtnForegroundColor}"
+                        Style="{StaticResource ButtonStyle_CoreFooter}"
+                        Visibility="{Binding ShowReqBookingManagementBtn, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock>
+                            <Run Text="{x:Static lang:Lang.txtReqBooking}" />
+                            <Run Text="{Binding ReqBookingQty}" />
+                        </TextBlock>
                     </Button>
 
                     <TextBlock

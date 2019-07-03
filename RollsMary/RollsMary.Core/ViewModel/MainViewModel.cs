@@ -69,6 +69,7 @@ namespace RollsMary.Core.ViewModel {
         private DispatcherTimer __timer;
         private DispatcherTimer __telbTimer;
         private DispatcherTimer __pitTimer;
+        private DispatcherTimer __exchangeTimer;
         private bool __cardReaderInited = false;
         private volatile bool __isQRDataNamedPipeServerStreamStarted = false;
         //FileSystemWatcher __watcher = null;
@@ -99,6 +100,11 @@ namespace RollsMary.Core.ViewModel {
             __pitTimer.Tick += PitTimer_Tick;
             __pitTimer.Interval = new TimeSpan(0, 0, 0, 0, 550);
             __pitTimer.Start();
+
+            __exchangeTimer = new DispatcherTimer();
+            __exchangeTimer.Tick += ExchangeTimer_Tick;
+            __exchangeTimer.Interval = new TimeSpan(0, 0, 0, 0, 550);
+            __exchangeTimer.Start();
 
             __telbTimer = new DispatcherTimer();
             __telbTimer.Tick += TelbTimer_Tick;
@@ -185,6 +191,7 @@ namespace RollsMary.Core.ViewModel {
                     StartCageCardRead();
                 }
                 GetPitRequestCount();
+                GetRemittanceTranExchangeCount();
                 GetCustomerCountTelebetTran();
                 GetTelebetTranFundInRequestCount();
                 GetTelebetTranListCount();
@@ -194,6 +201,7 @@ namespace RollsMary.Core.ViewModel {
                 GetDeptNotificationCount();
                 GetDeviceList();
                 GetPokerTranCentreCount();
+                GetCRMReqBookingQty();
 
                 //Attach Global Property
                 Variable.StaticPropertyChanged += Variable_GlobalPropertyChanged;
@@ -1158,16 +1166,31 @@ namespace RollsMary.Core.ViewModel {
 
         private int __pitCnt = 0;
 
-        public int PitCnt
-        {
+        public int PitCnt {
             get { return __pitCnt; }
             set { Set(() => PitCnt, ref __pitCnt, value); }
         }
+
+        private int __exchangeCnt = 0;
+
+        public int ExchangeCnt
+        {
+            get { return __exchangeCnt; }
+            set { Set(() => ExchangeCnt, ref __exchangeCnt, value); }
+        }
+
         private int __PokerTranCentreCnt = 0;
 
         public int PokerTranCentreCnt {
             get { return __PokerTranCentreCnt; }
             set { Set(() => PokerTranCentreCnt, ref __PokerTranCentreCnt, value); }
+        }
+
+        private int __PokerAgentRollLstCnt = 0;
+
+        public int PokerAgentRollLstCnt {
+            get { return __PokerAgentRollLstCnt; }
+            set { Set(() => PokerAgentRollLstCnt, ref __PokerAgentRollLstCnt, value); }
         }
 
         private int __teleBCnt = 0;
@@ -1214,18 +1237,32 @@ namespace RollsMary.Core.ViewModel {
 
         private SolidColorBrush __pitBtnForegroundColor = new SolidColorBrush(Colors.White);
 
-        public SolidColorBrush PitBtnForegroundColor
-        {
+        public SolidColorBrush PitBtnForegroundColor {
             get { return __pitBtnForegroundColor; }
             set { Set(() => PitBtnForegroundColor, ref __pitBtnForegroundColor, value); }
         }
 
         private SolidColorBrush __pitBtnBackgroundColor = new SolidColorBrush(Colors.Black);
 
-        public SolidColorBrush PitBtnBackgroundColor
-        {
+        public SolidColorBrush PitBtnBackgroundColor {
             get { return __pitBtnBackgroundColor; }
             set { Set(() => PitBtnBackgroundColor, ref __pitBtnBackgroundColor, value); }
+        }
+
+        private SolidColorBrush __exchangeBtnForegroundColor = new SolidColorBrush(Colors.White);
+
+        public SolidColorBrush ExchangeBtnForegroundColor
+        {
+            get { return __exchangeBtnForegroundColor; }
+            set { Set(() => ExchangeBtnForegroundColor, ref __exchangeBtnForegroundColor, value); }
+        }
+
+        private SolidColorBrush __exchangeBtnBackgroundColor = new SolidColorBrush(Colors.Black);
+
+        public SolidColorBrush ExchangeBtnBackgroundColor
+        {
+            get { return __exchangeBtnBackgroundColor; }
+            set { Set(() => ExchangeBtnBackgroundColor, ref __exchangeBtnBackgroundColor, value); }
         }
 
         private SolidColorBrush __PokerTranCentreBtnForegroundColor = new SolidColorBrush(Colors.White);
@@ -1240,6 +1277,20 @@ namespace RollsMary.Core.ViewModel {
         public SolidColorBrush PokerTranCentreBtnBackgroundColor {
             get { return __PokerTranCentreBtnBackgroundColor; }
             set { Set(() => PokerTranCentreBtnBackgroundColor, ref __PokerTranCentreBtnBackgroundColor, value); }
+        }
+
+        private SolidColorBrush __PokerAgentRollLstBtnForegroundColor = new SolidColorBrush(Colors.White);
+
+        public SolidColorBrush PokerAgentRollLstBtnForegroundColor {
+            get { return __PokerAgentRollLstBtnForegroundColor; }
+            set { Set(() => PokerAgentRollLstBtnForegroundColor, ref __PokerAgentRollLstBtnForegroundColor, value); }
+        }
+
+        private SolidColorBrush __PokerAgentRollLstBtnBackgroundColor = new SolidColorBrush(Colors.Black);
+
+        public SolidColorBrush PokerAgentRollLstBtnBackgroundColor {
+            get { return __PokerAgentRollLstBtnBackgroundColor; }
+            set { Set(() => PokerAgentRollLstBtnBackgroundColor, ref __PokerAgentRollLstBtnBackgroundColor, value); }
         }
 
 
@@ -1539,6 +1590,7 @@ namespace RollsMary.Core.ViewModel {
                 __signalRHubService.RegisterListener();
 
                 GetPitRequestCount();
+                GetRemittanceTranExchangeCount();
                 GetCustomerCountTelebetTran();
                 GetTelebetTranFundInRequestCount();
                 GetTelebetTranListCount();
@@ -1584,6 +1636,10 @@ namespace RollsMary.Core.ViewModel {
 
             Messenger.Default.Register<MessengerAction>(this, OnNavigateLastViewMessage);
             Messenger.Default.Register<UpdatePitRequestCountMessage>(this, OnUpdatePitRequestCountMessage);
+            Messenger.Default.Register<UpdateRemittanceTranExchangeCountMessage>(this, OnUpdateRemittanceTranExchangeCountMessage);
+
+            // 需求訂務
+            Messenger.Default.Register<UpdateReqBookingQtyMessage>(this, OnUpdateReqBookingQtyMessage);
         }
 
         /// <summary>
@@ -2344,6 +2400,10 @@ namespace RollsMary.Core.ViewModel {
             GetPitRequestCount();
         }
 
+        private void OnUpdateRemittanceTranExchangeCountMessage(UpdateRemittanceTranExchangeCountMessage pMessage) {
+            GetRemittanceTranExchangeCount();
+        }
+
 
         private async void WriteAPILog(WriteApiLog_CoreRt pRt) {
             await __repository.WriteApiLog_Core(pRt);
@@ -2726,7 +2786,7 @@ namespace RollsMary.Core.ViewModel {
 
             if ((new string[] { "MARKERDTLV2" }.Contains(pCurrentVM.FunctionCd) || pCurrentVM.ClassNamespace == "RollsMary.Store.View.ChipTranDtlView")
                 && pNimList.Count() == 0
-                
+
                 ) {
                 return pNimList;
             }
@@ -3436,6 +3496,23 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
+        private async void GetRemittanceTranExchangeCount() {
+            try {
+                GetRemittanceTranExchangeCountRt _rt = new GetRemittanceTranExchangeCountRt() { pCompNo = LoginInfo.wCompNo, pCageCodeIn = LoginInfo.wCageCodeIn };
+                GetRemittanceTranExchangeCountRp _u = await __repository.GetRemittanceTranExchangeCount(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.wLst == null) {
+                        ShowMessage(DialogType.Information, Lang.txtNoData);
+                    } else {
+                        GetRemittanceTranExchangeCountResult _data = _u.wLst.FirstOrDefault();
+                        ExchangeCnt = _data.ExchangeCount ?? 0;
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            }
+        }
+
         private async void GetCustomerCountTelebetTran(bool pIsChangeComp = false) {
             try {
                 GetCustomerCountTelebetTranRt _rt = new GetCustomerCountTelebetTranRt() { pCompNo = LoginInfo.wCompNo, pOperateType = "CAGE" };
@@ -3821,6 +3898,21 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
+        private void ExchangeTimer_Tick(object sender, EventArgs e) {
+            if (ExchangeCnt > 0) {
+                if (Colors.Red.Equals(ExchangeBtnBackgroundColor.Color)) {
+                    Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                    ExchangeBtnBackgroundColor = new SolidColorBrush(color);
+                } else {
+                    ExchangeBtnBackgroundColor = new SolidColorBrush(Colors.Red);
+                }
+            } else {
+                Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                ExchangeBtnBackgroundColor = new SolidColorBrush(color);
+                ExchangeBtnForegroundColor = new SolidColorBrush(Colors.White);
+            }
+        }
+
         private void TelbTimer_Tick(object sender, EventArgs e) {
             if (TeleBCnt > 0) {
                 if (Colors.Red.Equals(TelebetBtnBackgroundColor.Color)) {
@@ -3912,6 +4004,8 @@ namespace RollsMary.Core.ViewModel {
                 PokerTranCentreBtnBackgroundColor = new SolidColorBrush(color);
                 PokerTranCentreBtnForegroundColor = new SolidColorBrush(Colors.White);
             }
+
+            ReqBookingManagementBtnBackgroundColor = ReqBookingQty <= 0 ? "#545554" : (ReqBookingManagementBtnBackgroundColor == "#545554" ? "#FF0000" : "#545554");
         }
 
         private async void SetDICJ() {
@@ -4163,16 +4257,26 @@ namespace RollsMary.Core.ViewModel {
 
         private ICommand _PitCommand;
 
-        public ICommand PitCommand
-        {
-            get
-            {
+        public ICommand PitCommand {
+            get {
                 if (_PitCommand == null) {
                     _PitCommand = new RelayCommand(OnPitCommand);
                 }
                 return _PitCommand;
             }
         }
+
+        private ICommand _RemittanceCommand;
+
+        public ICommand RemittanceCommand {
+            get {
+                if (_RemittanceCommand == null) {
+                    _RemittanceCommand = new RelayCommand(OnRemittanceCommand);
+                }
+                return _RemittanceCommand;
+            }
+        }
+
         private ICommand _PokerTranCentreCommand;
 
         public ICommand PokerTranCentreCommand {
@@ -4181,6 +4285,17 @@ namespace RollsMary.Core.ViewModel {
                     _PokerTranCentreCommand = new RelayCommand(OnPokerTranCentreCommand);
                 }
                 return _PokerTranCentreCommand;
+            }
+        }
+
+        private ICommand _PokerAgentRollLstCommand;
+
+        public ICommand PokerAgentRollLstCommand {
+            get {
+                if (_PokerAgentRollLstCommand == null) {
+                    _PokerAgentRollLstCommand = new RelayCommand(OnPokerAgentRollLstCommand);
+                }
+                return _PokerAgentRollLstCommand;
             }
         }
         //private ICommand __telExtAgentCommand;
@@ -4479,6 +4594,16 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
+        private bool __showPokerAgentRollLst = true;
+        public bool ShowPokerAgentRollLst {
+            get {
+                return __showPokerAgentRollLst;
+            }
+            set {
+                Set(() => ShowPokerAgentRollLst, ref __showPokerAgentRollLst, value);
+            }
+        }
+
         private int __deptNotificationCnt = 0;
 
         public int DeptNotificationCnt {
@@ -4533,9 +4658,19 @@ namespace RollsMary.Core.ViewModel {
             CreatePage("RollsMary.Poker.dll", "RollsMary.Poker.View.PokerApproveLstView", ViewModelCode.POKERAPPROVELST, new ModelBase() { });
         }
 
-        private void OnPitCommand() {
-            CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.PitRequestLstView", ViewModelCode.PITREQUESTLST, new ModelBase() {  });
+        private void OnPokerAgentRollLstCommand() {
+            CreatePage("RollsMary.Poker.dll", "RollsMary.Poker.View.PokerAgentRollLstView", ViewModelCode.POKERAGENTROLLLST, new ModelBase() { });
         }
+
+        private void OnPitCommand() {
+            CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.PitRequestLstView", ViewModelCode.PITREQUESTLST, new ModelBase() { });
+        }
+
+        private void OnRemittanceCommand() {
+            CreatePage("RollsMary.Others.dll", "RollsMary.Others.View.RemittanceTranExchangeView", ViewModelCode.REMITTANCETRANLST, new ModelBase() { });
+            //CreatePage("RollsMary.Others.dll", "RollsMary.Others.View.RemittanceTranExchangeView", ViewModelCode.REMITTANCEEXCHANGE, new ModelBase() { });
+        }
+
         //private void OnTelExtAgentCommand() {
         //    if (TelExtAgentList.Count() > 0) {
         //        CreatePopup(typeof(TelExtView), "", new ModelBase() { bData = TelExtAgentList }, true);
@@ -4547,6 +4682,10 @@ namespace RollsMary.Core.ViewModel {
 
         private void OnCounterBalCommand() {
             CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.CounterBalView", ViewModelCode.COUNTERBAL, new ModelBase() { bAgentCodeIn = CompNameStr, bRefNo = CompCurrencyStr });//這裡的bAgentCodeIn暫時當公司名稱用，bRefNo當籌碼代號用
+        }
+
+        private void OnReqBookingManagementCommand() {
+            CreatePage("CRM.Booking.dll", "CRM.Booking.View.ReqBookingManagementView", ViewModelCode.REQBOOKINGMANAGEMENT, new ModelBase() { });
         }
 
         private void OnUserEditCommand() {
@@ -4652,5 +4791,63 @@ namespace RollsMary.Core.ViewModel {
         }
 
         #endregion Commands Binding
+
+        #region 訂務需求
+        private string __showReqBookingManagementBtn;
+        public string ShowReqBookingManagementBtn {
+            get {
+                if (string.IsNullOrWhiteSpace(__showReqBookingManagementBtn)) {
+                    __showReqBookingManagementBtn = LoginInfo.RoleFunctionList?.Count(item => item.wFunctionCd == "REQBOOKING" && item.wActionType == "CSROOM" && item.wStatus == 'A') > 0 ? "Y" : "N";
+                }
+                return __showReqBookingManagementBtn;
+            }
+        }
+
+        private string __reqBookingManagementBtnBackgroundColor = "#545554";
+        public string ReqBookingManagementBtnBackgroundColor {
+            get { return __reqBookingManagementBtnBackgroundColor; }
+            set { Set(() => ReqBookingManagementBtnBackgroundColor, ref __reqBookingManagementBtnBackgroundColor, value); }
+        }
+
+        private string __reqBookingManagementBtnForegroundColor = "#FFFFFF";
+        public string ReqBookingManagementBtnForegroundColor {
+            get { return __reqBookingManagementBtnForegroundColor; }
+            set { Set(() => ReqBookingManagementBtnForegroundColor, ref __reqBookingManagementBtnForegroundColor, value); }
+        }
+
+        private int __reqBookingQty;
+        public int ReqBookingQty {
+            get { return __reqBookingQty; }
+            set { Set(() => ReqBookingQty, ref __reqBookingQty, value); }
+        }
+
+        private ICommand __reqBookingManagementCommand;
+        public ICommand ReqBookingManagementCommand {
+            get { return __reqBookingManagementCommand ?? (__reqBookingManagementCommand = new RelayCommand(OnReqBookingManagementCommand)); }
+        }
+
+        private async void GetCRMReqBookingQty() {
+            try {
+                if (this.ShowReqBookingManagementBtn == "Y" && LoginInfo.wUserRid > 0) {
+                    var _rt = new GetCRMReqBookingQtyRt() {
+                        pUserRid = LoginInfo.wUserRid.Value,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    var _rp = await Task.Run(() => __repository.GetCRMReqBookingQty(_rt));
+                    if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
+                        this.ReqBookingQty = _rp.wLst[0].wProgressQty;
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            }
+        }
+
+        private void OnUpdateReqBookingQtyMessage(UpdateReqBookingQtyMessage pMessage) {
+            if (pMessage?.wUserRid == LoginInfo.wUserRid) {
+                this.ReqBookingQty = pMessage.wProgressQty;
+            }
+        }
+        #endregion
     }
 }

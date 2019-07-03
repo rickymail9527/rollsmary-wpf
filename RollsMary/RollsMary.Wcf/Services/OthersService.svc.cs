@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json;
 using RollsMary.Data;
+using RollsMary.Data.Helpers;
 using RollsMary.Data.Infos.Others;
 using RollsMary.Data.RequestModels.Others;
 using RollsMary.Share.Global.Constants;
@@ -938,5 +939,31 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+
+
+
+        //SUNERP_EX
+        public GetRemittanceTranExchangeRp GetRemittanceTranExchange(GetRemittanceTranExchangeRt pRt) {
+            GetRemittanceTranExchangeRp _rp = new GetRemittanceTranExchangeRp();
+            int? _msgCode = 0;
+            string _msg = String.Empty;
+
+            SUNERP_EXUtils _SUNERP_EXUtils = new SUNERP_EXUtils();
+
+            try {
+                _rp.wLst = _SUNERP_EXUtils.SUNERP_EX_GetRemittanceTranExchange(pRt, ref _msgCode, ref _msg);
+                _rp.ErrCode = _msgCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            
+
+            return _rp;
+        }
+
     }
 }

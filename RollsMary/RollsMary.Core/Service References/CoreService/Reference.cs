@@ -3013,6 +3013,67 @@ namespace RollsMary.Core.CoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRemittanceTranExchangeCountRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class GetRemittanceTranExchangeCountRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pCompNoField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCageCodeIn {
+            get {
+                return this.pCageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCageCodeInField, value) != true)) {
+                    this.pCageCodeInField = value;
+                    this.RaisePropertyChanged("pCageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="BaseListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetUserRt))]
@@ -3026,6 +3087,7 @@ namespace RollsMary.Core.CoreService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetIOURefNoRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetCRMBookingByBookingRefNoRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetCRMDBLookupRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetCRMReqBookingQtyRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetCustExternalRollDtlRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetDeptNoticficationListRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetDeviceListRt))]
@@ -3462,6 +3524,29 @@ namespace RollsMary.Core.CoreService {
                 if ((object.ReferenceEquals(this.pLangField, value) != true)) {
                     this.pLangField = value;
                     this.RaisePropertyChanged("pLang");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCRMReqBookingQtyRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class GetCRMReqBookingQtyRt : RollsMary.Core.CoreService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUserRidField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUserRid {
+            get {
+                return this.pUserRidField;
+            }
+            set {
+                if ((this.pUserRidField.Equals(value) != true)) {
+                    this.pUserRidField = value;
+                    this.RaisePropertyChanged("pUserRid");
                 }
             }
         }
@@ -9908,6 +9993,88 @@ namespace RollsMary.Core.CoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCRMReqBookingQtyRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class GetCRMReqBookingQtyRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Core.CoreService.GetReqBookingQtyResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Core.CoreService.GetReqBookingQtyResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetReqBookingQtyResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.CRMDataContext" +
+        "")]
+    [System.SerializableAttribute()]
+    public partial class GetReqBookingQtyResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wProgressQtyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUserRidField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wProgressQty {
+            get {
+                return this.wProgressQtyField;
+            }
+            set {
+                if ((this.wProgressQtyField.Equals(value) != true)) {
+                    this.wProgressQtyField = value;
+                    this.RaisePropertyChanged("wProgressQty");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUserRid {
+            get {
+                return this.wUserRidField;
+            }
+            set {
+                if ((this.wUserRidField.Equals(value) != true)) {
+                    this.wUserRidField = value;
+                    this.RaisePropertyChanged("wUserRid");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetDeptNotificationRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
     [System.SerializableAttribute()]
     public partial class SetDeptNotificationRp : RollsMary.Base.BaseService.BaseRp {
@@ -9948,7 +10115,7 @@ namespace RollsMary.Core.CoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPitRequestCountResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.Core_SUNERPCon" +
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPitRequestCountResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.CoreCon" +
         "text")]
     [System.SerializableAttribute()]
     public partial class GetPitRequestCountResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -9978,6 +10145,72 @@ namespace RollsMary.Core.CoreService {
                 if ((this.RequestCountField.Equals(value) != true)) {
                     this.RequestCountField = value;
                     this.RaisePropertyChanged("RequestCount");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRemittanceTranExchangeCountRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class GetRemittanceTranExchangeCountRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Core.CoreService.GetRemittanceTranExchangeCountResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Core.CoreService.GetRemittanceTranExchangeCountResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRemittanceTranExchangeCountResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.CoreCon" +
+        "text")]
+    [System.SerializableAttribute()]
+    public partial class GetRemittanceTranExchangeCountResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> ExchangeCountField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> ExchangeCount {
+            get {
+                return this.ExchangeCountField;
+            }
+            set {
+                if ((this.ExchangeCountField.Equals(value) != true)) {
+                    this.ExchangeCountField = value;
+                    this.RaisePropertyChanged("ExchangeCount");
                 }
             }
         }
@@ -17739,6 +17972,12 @@ namespace RollsMary.Core.CoreService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetServiceCounter", ReplyAction="http://tempuri.org/ICoreService/GetServiceCounterResponse")]
         System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetServiceCounterRp> GetServiceCounterAsync();
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetCRMReqBookingQty", ReplyAction="http://tempuri.org/ICoreService/GetCRMReqBookingQtyResponse")]
+        RollsMary.Core.CoreService.GetCRMReqBookingQtyRp GetCRMReqBookingQty(RollsMary.Core.CoreService.GetCRMReqBookingQtyRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetCRMReqBookingQty", ReplyAction="http://tempuri.org/ICoreService/GetCRMReqBookingQtyResponse")]
+        System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetCRMReqBookingQtyRp> GetCRMReqBookingQtyAsync(RollsMary.Core.CoreService.GetCRMReqBookingQtyRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetCustExternalRollDtl", ReplyAction="http://tempuri.org/ICoreService/GetCustExternalRollDtlResponse")]
         RollsMary.Core.CoreService.GetCustExternalRollDtlRp GetCustExternalRollDtl(RollsMary.Core.CoreService.GetCustExternalRollDtlRt pRt);
         
@@ -17828,6 +18067,12 @@ namespace RollsMary.Core.CoreService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetPokerCompanyLst", ReplyAction="http://tempuri.org/ICoreService/GetPokerCompanyLstResponse")]
         System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetPokerCompanyLstRp> GetPokerCompanyLstAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetRemittanceTranExchangeCount", ReplyAction="http://tempuri.org/ICoreService/GetRemittanceTranExchangeCountResponse")]
+        RollsMary.Core.CoreService.GetRemittanceTranExchangeCountRp GetRemittanceTranExchangeCount(RollsMary.Core.CoreService.GetRemittanceTranExchangeCountRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetRemittanceTranExchangeCount", ReplyAction="http://tempuri.org/ICoreService/GetRemittanceTranExchangeCountResponse")]
+        System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetRemittanceTranExchangeCountRp> GetRemittanceTranExchangeCountAsync(RollsMary.Core.CoreService.GetRemittanceTranExchangeCountRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -18217,6 +18462,14 @@ namespace RollsMary.Core.CoreService {
             return base.Channel.GetServiceCounterAsync();
         }
         
+        public RollsMary.Core.CoreService.GetCRMReqBookingQtyRp GetCRMReqBookingQty(RollsMary.Core.CoreService.GetCRMReqBookingQtyRt pRt) {
+            return base.Channel.GetCRMReqBookingQty(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetCRMReqBookingQtyRp> GetCRMReqBookingQtyAsync(RollsMary.Core.CoreService.GetCRMReqBookingQtyRt pRt) {
+            return base.Channel.GetCRMReqBookingQtyAsync(pRt);
+        }
+        
         public RollsMary.Core.CoreService.GetCustExternalRollDtlRp GetCustExternalRollDtl(RollsMary.Core.CoreService.GetCustExternalRollDtlRt pRt) {
             return base.Channel.GetCustExternalRollDtl(pRt);
         }
@@ -18335,6 +18588,14 @@ namespace RollsMary.Core.CoreService {
         
         public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetPokerCompanyLstRp> GetPokerCompanyLstAsync() {
             return base.Channel.GetPokerCompanyLstAsync();
+        }
+        
+        public RollsMary.Core.CoreService.GetRemittanceTranExchangeCountRp GetRemittanceTranExchangeCount(RollsMary.Core.CoreService.GetRemittanceTranExchangeCountRt pRt) {
+            return base.Channel.GetRemittanceTranExchangeCount(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetRemittanceTranExchangeCountRp> GetRemittanceTranExchangeCountAsync(RollsMary.Core.CoreService.GetRemittanceTranExchangeCountRt pRt) {
+            return base.Channel.GetRemittanceTranExchangeCountAsync(pRt);
         }
     }
 }

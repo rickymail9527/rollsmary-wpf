@@ -74,6 +74,13 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Behaviors\OperationInspectorBehavior.cs" />
+    <Compile Include="HealthCheck.aspx.cs">
+      <DependentUpon>HealthCheck.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="HealthCheck.aspx.designer.cs">
+      <DependentUpon>HealthCheck.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Inspectors\OperationInspector.cs" />
     <Compile Include="Intefaces\IAgentService.cs" />
     <Compile Include="Intefaces\IInventoryService.cs" />
@@ -649,6 +656,7 @@
     <Content Include="clientaccesspolicy.xml" />
     <Content Include="crossdomain.xml" />
     <Content Include="Default.aspx" />
+    <Content Include="HealthCheck.aspx" />
     <Content Include="Services\BookingService.svc" />
     <Content Include="Services\AgentService.svc" />
     <Content Include="Services\IMService.svc" />

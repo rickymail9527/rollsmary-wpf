@@ -272,7 +272,7 @@ namespace RollsMary.Marker.ViewModel {
                         break;
 
                     case "POKER":
-                        IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource_Poker);                        
+                        IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource_Poker);
                         break;
                 }
 
@@ -1481,12 +1481,14 @@ namespace RollsMary.Marker.ViewModel {
                     string[] _amt = ParamIn.bMsg.Split(';');
                     UcAmountVM.wCurrCode = _amt[0];
                     UcAmountVM.wAmount = Convert.ToDecimal(_amt[1]);
-                } else if (ParamIn.bFunctionCd == ViewModelCode.POKERCENTREDTL) {
+                } else if (ParamIn.bFunctionCd == ViewModelCode.POKERCENTREDTL || ParamIn.bFunctionCd == ViewModelCode.POKERAGENTROLLLST) {
+                    MarkerActionType = "POKER";
                     string[] _amt = ParamIn.bMsg.Split(';');
                     UcAmountVM.wCurrCode = _amt[0];
                     UcAmountVM.wAmount = Convert.ToDecimal(_amt[1]);
                     UcCustomerVM.wCustCName = _amt[2];
                     wRemark = ParamIn.bRefNo;
+                    //IOUTranResult.wRollSource = "POKER";
                 } else if (ParamIn is IVRActionVerifyRequestModel) {
                     __isFromIVRAction = true;
                     if (!string.IsNullOrEmpty(((IVRActionVerifyRequestModel)ParamIn).wSourceCurrCode)) {
@@ -2136,14 +2138,14 @@ namespace RollsMary.Marker.ViewModel {
                     pTCM.pTME = new TransferModelExtend();
                 }
                 pTCM.pTME.FlowCd = ((MarkerModel)ParamIn).bFlowCd;
-                if(ParamIn.bActionType == ActionType.INSERT) {
+                if (ParamIn.bActionType == ActionType.INSERT) {
                     if (((MarkerModel)ParamIn).bFlowCd == "SCMv3_APlay" || ((MarkerModel)ParamIn).bFlowCd == "SCMv3_BPlay") {
                         pTCM.pTME.TelebetTranDtlRowID = wTelebetTranDtlRowID;
                         pTCM.pTME.ActionType = "MARKER";//((MarkerModel)ParamIn).bType;
                     } else if (((MarkerModel)ParamIn).bFlowCd == "EasyBetWallet_V3" || ((MarkerModel)ParamIn).bFlowCd == "SCMv3_EasyBet") {
                         pTCM.pTME.wTelebetWalletRowID = wTelebetWalletRowID;
                         pTCM.pTME.ActionType = "MARKER";//這個是動作，可以知道好E投錢包這次的操作，表示要update 到TelebetWalletTran的UUIDMarker
-                    } 
+                    }
                 }
             }
 
@@ -2152,6 +2154,15 @@ namespace RollsMary.Marker.ViewModel {
                     pTCM.pTME = new TransferModelExtend();
                 }
                 pTCM.pTME.FlowCd = ViewModelCode.POKERCENTREDTL;
+                pTCM.pTME.PokerTranCentreRowID = ((ModelBase)ParamIn.bData).bRowID;
+                pTCM.pTME.RecType = ((ModelBase)ParamIn.bData).bType;
+            }
+
+            if (ParamIn.bFunctionCd == ViewModelCode.POKERAGENTROLLLST) {
+                if (pTCM.pTME == null) {
+                    pTCM.pTME = new TransferModelExtend();
+                }
+                pTCM.pTME.FlowCd = ViewModelCode.POKERAGENTROLLLST;
                 pTCM.pTME.PokerTranCentreRowID = ((ModelBase)ParamIn.bData).bRowID;
                 pTCM.pTME.RecType = ((ModelBase)ParamIn.bData).bType;
             }

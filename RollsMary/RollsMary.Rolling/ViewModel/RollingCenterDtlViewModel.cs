@@ -239,6 +239,13 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private decimal _wDrawPokerChipAmount = 0;
+        public decimal wDrawPokerChipAmount {
+            get { return _wDrawPokerChipAmount; }
+            set {
+                Set(() => wDrawPokerChipAmount, ref _wDrawPokerChipAmount, value);
+            }
+        }
 
         //------------------------------------------------------------------------//
 
@@ -552,6 +559,17 @@ namespace RollsMary.Rolling.ViewModel {
                     value = 0;
                 }
                 Set(() => InputNNChip, ref _InputNNChip, value);
+            }
+        }
+
+        private decimal _InputPokerChip = 0;
+        public decimal InputPokerChip {
+            get { return _InputPokerChip; }
+            set {
+                if (value < 0) {
+                    value = 0;
+                }
+                Set(() => InputPokerChip, ref _InputPokerChip, value);
             }
         }
 
@@ -1068,6 +1086,17 @@ namespace RollsMary.Rolling.ViewModel {
             }
             set {
                 Set(() => VisExchangeCurr, ref _VisExchangeCurr, value);
+            }
+
+        }
+
+        private bool _VisRtnPoker = false;
+        public bool VisRtnPoker {
+            get {
+                return _VisRtnPoker;
+            }
+            set {
+                Set(() => VisRtnPoker, ref _VisRtnPoker, value);
             }
 
         }
@@ -1790,6 +1819,16 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private ICommand _ReturnPokerChip;
+        public ICommand ReturnPokerChip {
+            get {
+                if (_ReturnPokerChip == null) {
+                    _ReturnPokerChip = new RelayCommand<object>((param) => OnReturnPokerChip(param));
+                }
+                return _ReturnPokerChip;
+            }
+        }
+
         #endregion
 
         #region Public Function
@@ -1896,6 +1935,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
             return base.Before_SaveCommand();
         }
+
         public override void Run_SaveCommand() {
             BeforeSave();
         }
@@ -2012,15 +2052,23 @@ namespace RollsMary.Rolling.ViewModel {
                 }
             }
 
+            //如果有資金來源..轉碼數必須相同...如沒有為普通轉碼而非加彩
+            if (wDrawPokerChipAmount > 0) {
+                if (CardListData.Sum(x => x.wRolling) != wDrawPokerChipAmount) {
+                    ShowMessage(DialogType.Error, Lang.msgRollingNotEqualSource);
+                    return false;
+                }
+            }
+
             //資金來源 為空
-            if (wRollSourceAmt == 0 && RollingCentreRatio.Count() == 0) {
+            if (wRollSourceAmt == 0 && RollingCentreRatio.Count() == 0 && wDrawPokerChipAmount == 0) {
                 ShowMessage(DialogType.Error, string.Concat(Lang.txtRollingRatio, Lang.global_txtInvalid));
                 return false;
             }
 
             //泥碼不能與其他來源同時操作
-            if (wRollSourceAmt > 0 && wDrawNNChipAmount > 0) {
-                ShowMessage(DialogType.Error, Lang.txtRollSourceWithNNChip);
+            if (wRollSourceAmt > 0 && wDrawNNChipAmount > 0 && wDrawPokerChipAmount > 0) {
+                ShowMessage(DialogType.Error, Lang.txtRollSourceWithDiffChip);
                 return false;
             }
 
@@ -2150,6 +2198,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wRealCashAmt = wDrawCashAmount,
                     wRealChipAmt = wDrawChipAmount,
                     wNNChipAmt = wDrawNNChipAmount,
+                    wPokerChipAmt = wDrawPokerChipAmount,
                     wCashAmt = wRollCashAmt,
                     wCapitalAmt = wRollCapitalAmt,
                     wIOUAmt = wRollIOUAmt,
@@ -2193,6 +2242,7 @@ namespace RollsMary.Rolling.ViewModel {
                             wRemark = 
                                 string.Concat(
                                 (wDrawNNChipAmount > 0 ? (string.Concat(Lang.txtNNChip, (rollData.wRolling/ 10000).ToString(), Lang.tenk) + " ") : "")
+                                , (wDrawPokerChipAmount > 0 ? (string.Concat(Lang.txtPokerChipAmt, (rollData.wRolling / 10000).ToString(), Lang.tenk) + " ") : "")
                                 , _iouRemark
                                 , rollData.wRemark ?? "" ) ,
                             wSetType = rollData.wSetType,
@@ -2280,6 +2330,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wDrawChipAmount = 0;
                     wDrawCashAmount = 0;
                     wDrawNNChipAmount = 0;
+                    wDrawPokerChipAmount = 0;
 
                     LoadInfo(curBatchGuid);
                     LoadData(curBatchGuid);
@@ -2387,7 +2438,7 @@ namespace RollsMary.Rolling.ViewModel {
                     //左手邊LIST
                     //------------------------------------------------------------------------------------------------------------------
                     List<GetRollingCenterSourceHistoryModel> chipmodelLst = new List<GetRollingCenterSourceHistoryModel>();
-                    var _Rst = GetRollingCenterSourceHistoryRst.Where(x => x.wStatus != 'V' && (x.wType == "CASH" || x.wType == "CASH_CHIP" || x.wType == "ECHIP_B"))
+                    var _Rst = GetRollingCenterSourceHistoryRst.Where(x => x.wStatus != 'V' && (x.wType == "CASH" || x.wType == "CASH_CHIP" || x.wType == "ECHIP_B" || x.wType == "POKER"))
                             .GroupBy(l => new { l.wGuid, l.wStatus })
                             .Select(cl => new {
 
@@ -2475,6 +2526,8 @@ namespace RollsMary.Rolling.ViewModel {
 
                     SetAmount();
 
+
+                    VisRtnPoker = GetRollingCenterSourceHistoryRst.Where(q => q.wType == "POKER" && q.wStatus == 'C').Count() > 0;
                 }
 
 
@@ -2722,7 +2775,7 @@ namespace RollsMary.Rolling.ViewModel {
             if (string.IsNullOrEmpty(pGuid))
                 rtn = Lang.txtCash;
             else {
-                var res = from rs in GetRollingCenterSourceHistoryRst.Where(x => (x.wType == "CASH" || x.wType == "CASH_CHIP" || x.wType == "ECHIP_B") && x.wGuid == pGuid)
+                var res = from rs in GetRollingCenterSourceHistoryRst.Where(x => (x.wType == "CASH" || x.wType == "CASH_CHIP" || x.wType == "ECHIP_B" || x.wType == "POKER") && x.wGuid == pGuid)
                           group rs by new { rs.wSourceType } into g
                           select new { wSourceType = g.Key.wSourceType };
 
@@ -3221,7 +3274,8 @@ namespace RollsMary.Rolling.ViewModel {
                 wUsedIOU = RefNoLst,
                 wBatchGuid = curBatchGuid,
                 wExchangeType = "CHECKOUT",
-                wChipCode = wChipCode
+                wChipCode = wChipCode,
+                wAPlayRefNo = wRefNo
 
             }, true);
         }
@@ -3325,6 +3379,29 @@ namespace RollsMary.Rolling.ViewModel {
 
         private void OnPopChipTranDetail(object pRecord) {
             CreatePopup_TransferAllTran(((GetRollingCenterSourceHistoryModel)pRecord).wGuid);
+        }
+
+        private void OnReturnPokerChip(object pObject) {
+            string pRtnToken = "RollingCentreReturnPokerChip";
+
+            GetRollingCenterSourceHistoryModel pRecord = (GetRollingCenterSourceHistoryModel)pObject;
+
+            CreatePopup(typeof(PopupRollingCenterPokerView), pRtnToken, new RollingTranModel() {
+                wBatchGuid = curBatchGuid,
+                wAgentCodeIn = pRecord.wAgentCodeIn,
+                wTranNo = pRecord.wTranNo,
+                wAgentCardCodeDisplay = pRecord.wCardCode,
+                wAgentCode_Display = pRecord.wAgentCode_Display,
+                wAgentCode = pRecord.wAgentCode,
+                wRollingKey = pRecord.wRollingKey,
+                wRolling = pRecord.wRolling,
+                wCurrCode = pRecord.wCurrCode,
+                wCName = pRecord.wAgentCName,
+                wRateType = Convert.ToChar(RateType),
+                wAPlayRefNo = wRefNo
+
+            }, true);
+            
         }
 
         private void OnPopCreditDetail(object pRecord) {
@@ -3604,7 +3681,11 @@ namespace RollsMary.Rolling.ViewModel {
                 wDrawNNChipAmount = InputNNChip;
             }
 
-            InputNNChip = InputCashChip = InputCash = InputChip = InputIOU = InputHoldStore = InputHoldComm = InputHoldMAXIOU = 0;
+            if (InputPokerChip > 0) {
+                wDrawPokerChipAmount = InputPokerChip;
+            }
+
+            InputPokerChip = InputNNChip = InputCashChip = InputCash = InputChip = InputIOU = InputHoldStore = InputHoldComm = InputHoldMAXIOU = 0;
         }
 
         private void OnReturnChipCommand(object pObject) {

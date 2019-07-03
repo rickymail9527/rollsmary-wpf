@@ -250,16 +250,16 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                 _rtn.wMsg = _r.wMsg;
 
                 string sctokenstr = "{\"requestId\":\"" + _r.RequestID + "\" , "
-                    + "\"sys_source\":\"" + _r.sys_source + "\" , "
-                    + "\"sys_source_theme\":\"" + _r.sys_source_theme + "\" , "
-                    + "\"sys_function\":\"" + _r.sys_function + "\" , "
-                    + "\"agentcodein\":\"" + _r.agentcodein + "\" , "
-                    + "\"verify_digits\":\"" + _r.verify_digits + "\" , "
-                    + "\"dial_code\":\"" + _r.dial_code + "\" , "
-                    + "\"phone_no\":\"" + _r.phone_no + "\" , "
-                    + "\"curr_code\":\"" + _r.curr_code + "\" , "
-                    + "\"amount\":\"" + _r.amount + "\""
-                    + "}";
+                                    + "\"ss\":\"" + _r.sys_source + "\" , "
+                                    + "\"sst\":\"" + _r.sys_source_theme + "\" , "
+                                    + "\"sf\":\"" + _r.sys_function + "\" , "
+                                    + "\"agent\":\"" + _r.agentcodein + "\" , "
+                                    + "\"vd\":\"" + _r.verify_digits + "\" , "
+                                    + "\"dc\":\"" + _r.dial_code + "\" , "
+                                    + "\"phn\":\"" + _r.phone_no + "\" , "
+                                    + "\"curr\":\"" + _r.curr_code + "\" , "
+                                    + "\"amt\":\"" + _r.amount + "\""
+                                    + "}";
                 _rtn.sctoken = _rtn.wSuccess ? Share.Helper.API_Cryptography.Encrypt(__publickey_SCService, sctokenstr) : "";
 
                 try {
