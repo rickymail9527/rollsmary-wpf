@@ -292,6 +292,13 @@ namespace RollsMary.WebAPI.POKER.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), agentCodeIn, tranAgentRecStatus, compNo, startDateTime, endDateTime, currCode, recStatus, tableCodeIn);
 			return ((ISingleResult<GetPokerTranLstResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerTableSeatLst")]
+		public ISingleResult<GetPokerTableSeatLstResult> GetPokerTableSeatLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(36)")] string pPokaiAppRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTableRID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerTranRID, pPokaiAppRID, pTableRID);
+			return ((ISingleResult<GetPokerTableSeatLstResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class POKER_GetAgentProfileResult
@@ -5579,6 +5586,104 @@ namespace RollsMary.WebAPI.POKER.DataContext
 				if ((this._TimeZone != value))
 				{
 					this._TimeZone = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetPokerTableSeatLstResult
+	{
+		
+		private System.Nullable<long> _PokerTranRID;
+		
+		private string _PokaiAppRID;
+		
+		private System.Nullable<long> _TableRID;
+		
+		private System.Nullable<int> _SeatID;
+		
+		private string _SeatType;
+		
+		public GetPokerTableSeatLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokerTranRID", DbType="BigInt")]
+		public System.Nullable<long> PokerTranRID
+		{
+			get
+			{
+				return this._PokerTranRID;
+			}
+			set
+			{
+				if ((this._PokerTranRID != value))
+				{
+					this._PokerTranRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokaiAppRID", DbType="VarChar(36)")]
+		public string PokaiAppRID
+		{
+			get
+			{
+				return this._PokaiAppRID;
+			}
+			set
+			{
+				if ((this._PokaiAppRID != value))
+				{
+					this._PokaiAppRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TableRID", DbType="BigInt")]
+		public System.Nullable<long> TableRID
+		{
+			get
+			{
+				return this._TableRID;
+			}
+			set
+			{
+				if ((this._TableRID != value))
+				{
+					this._TableRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeatID", DbType="Int")]
+		public System.Nullable<int> SeatID
+		{
+			get
+			{
+				return this._SeatID;
+			}
+			set
+			{
+				if ((this._SeatID != value))
+				{
+					this._SeatID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeatType", DbType="VarChar(5)")]
+		public string SeatType
+		{
+			get
+			{
+				return this._SeatType;
+			}
+			set
+			{
+				if ((this._SeatType != value))
+				{
+					this._SeatType = value;
 				}
 			}
 		}

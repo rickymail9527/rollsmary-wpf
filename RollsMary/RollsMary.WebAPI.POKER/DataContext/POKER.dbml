@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" Class="POKERDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-SVR01;Initial Catalog=SUNERP;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.WebAPI.POKER.Properties.Settings" SettingsPropertyName="SUNERPConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=SUNERP;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.WebAPI.POKER.Properties.Settings" SettingsPropertyName="SUNERPConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="apiGet.POKER_GetAgentProfile" Method="POKER_GetAgentProfile">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="POKER_GetAgentProfileResult">
@@ -543,6 +543,18 @@
       <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="Location" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="TimeZone" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetPokerTableSeatLst" Method="GetPokerTableSeatLst">
+    <Parameter Name="pPokerTranRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pPokaiAppRID" Type="System.String" DbType="VarChar(36)" />
+    <Parameter Name="pTableRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetPokerTableSeatLstResult">
+      <Column Name="PokerTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="PokaiAppRID" Type="System.String" DbType="VarChar(36)" CanBeNull="true" />
+      <Column Name="TableRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SeatID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SeatType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

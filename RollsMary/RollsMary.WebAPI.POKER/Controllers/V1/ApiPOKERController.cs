@@ -295,5 +295,16 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
             return _rp;
         }
 
+        //3.5 get_poker_table_seat_list -- Poker Game 坐位list
+        [ActionName("get_poker_table_seat_list")]
+        [HttpPost]
+        public JsonResult<List<GetPokerTableSeatLstRp>> GetPokerTableSeatLst([FromBody] GetPokerTableSeatLstRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetPokerTableSeatLst(pRt);
+
+            return Json(_rp);
+        }
+
+
     }
 }

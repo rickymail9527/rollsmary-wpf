@@ -1715,6 +1715,34 @@ namespace RollsMary.WebAPI.POKER.Info {
         }
 
 
+        //3.5 get_poker_table_seat_list
+        public List<GetPokerTableSeatLstRp> GetPokerTableSeatLst(GetPokerTableSeatLstRt pRt) {
+            List<GetPokerTableSeatLstRp> _rtn = new List<GetPokerTableSeatLstRp>();
+            DateTime _now = DateTime.UtcNow;
+            string _errMsg = string.Empty;
+            int _errCode = 0;
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    List<GetPokerTableSeatLstResult> _lst = new List<GetPokerTableSeatLstResult>();
+                    GetPokerTableSeatLstResult _data = new GetPokerTableSeatLstResult();
+                    _lst = _dc.GetPokerTableSeatLst(pRt.PokerTranRID, pRt.PokaiAppRID, pRt.TableRID).ToList();
+
+                    //_rp = _lst.CastWithPropertyNames<List<AgentLoginRp>>();
+                    _rtn = _lst.Select(s => s.CastWithPropertyNames<GetPokerTableSeatLstRp>()).ToList();
+                }
+            } catch (Exception _ex) {
+                _errCode = 1;
+            }
+
+            Logging("get_poker_table_seat_list", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rtn), _errCode == 0 ? 200 : 400, 0);
+            //InspectError(_errCode, _errMsg);
+            return _rtn;
+        }
+
+
 
         private void Logging(string pApiName, DateTime pRequestTimeUTC, string pRequestBody, string pResponseBody, decimal pResponseStatus, long pUserRid) {
             if (ConfigurationManager.AppSettings["ElasticSearchEndPoint"] != null) {
