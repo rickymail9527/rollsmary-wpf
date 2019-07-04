@@ -23,6 +23,7 @@ using RollsMary.Data.RequestModels.Store;
 using RollsMary.Data.DataContext.SUNERP.TelebetContext;
 using RollsMary.Data.RequestModels.Rolling;
 using RollsMary.Data.DataContext.RollingContext;
+using System.Transactions;
 
 namespace RollsMary.Data.FlowTests {
     [TestFixture()]
@@ -73,98 +74,98 @@ namespace RollsMary.Data.FlowTests {
             }
         }
 
-        [Test()]
-        public void SetAgentLoginPwTest() {
-            if (__testCaseList.Any(x => x.wProcessGrp == "SetAgentLoginPw")) {
-                List<TestFlowCaseModel> _tcl = __testCaseList.Where(w => w.wProcessGrp == "SetAndGetProcessPokerTran" && w.wStep > 0).OrderBy(s => s.wStep).ToList();
-                DateTime dtStart = DateTime.Now;
-                int iTestCaseSeqNo = 1;
-                string TestResult = "";
-                string rtnMsg = "";
-                //long _refTestRID = 0;
+        //[Test()]
+        //public void SetAgentLoginPwTest() {
+        //    if (__testCaseList.Any(x => x.wProcessGrp == "SetAgentLoginPw")) {
+        //        List<TestFlowCaseModel> _tcl = __testCaseList.Where(w => w.wProcessGrp == "SetAndGetProcessPokerTran" && w.wStep > 0).OrderBy(s => s.wStep).ToList();
+        //        DateTime dtStart = DateTime.Now;
+        //        int iTestCaseSeqNo = 1;
+        //        string TestResult = "";
+        //        string rtnMsg = "";
+        //        //long _refTestRID = 0;
 
-                foreach (TestFlowCaseModel _t in _tcl) {
-                    string _rtnMsg = "";
-                    int? _rtnErrCode = 0;
-                    int _rtnErrorCode = 0;
-                    string _rtnErrMsg = null;
-                    //string _sGUID = null;
-                    Stopwatch _sw = Stopwatch.StartNew();
-                    SetAgentLoginPwRp _rtnList = null;
+        //        foreach (TestFlowCaseModel _t in _tcl) {
+        //            string _rtnMsg = "";
+        //            int? _rtnErrCode = 0;
+        //            int _rtnErrorCode = 0;
+        //            string _rtnErrMsg = null;
+        //            //string _sGUID = null;
+        //            Stopwatch _sw = Stopwatch.StartNew();
+        //            SetAgentLoginPwRp _rtnList = null;
 
-                    try {
-                        if (_t.wAction == "Set" && _t.wMethod == "SetProcessPokerTran") {
-                            _rtnList = __scmWebApiInfo.SetAgentLoginPw(JsonConvert.DeserializeObject<SetAgentLoginPwRt>(_t.wParams));
+        //            try {
+        //                if (_t.wAction == "Set" && _t.wMethod == "SetProcessPokerTran") {
+        //                    _rtnList = __scmWebApiInfo.SetAgentLoginPw(JsonConvert.DeserializeObject<SetAgentLoginPwRt>(_t.wParams));
 
-                            if (_rtnList != null) {
-                                _rtnErrCode = 0;
-                                _t.wRtnErrCode = 0;
-                                _t.wRtnMsg = "OK";
-                                _rtnMsg = "OK";
-                            }
+        //                    if (_rtnList != null) {
+        //                        _rtnErrCode = 0;
+        //                        _t.wRtnErrCode = 0;
+        //                        _t.wRtnMsg = "OK";
+        //                        _rtnMsg = "OK";
+        //                    }
 
-                        }
-                        /*else if (_t.wAction == "Set" && _t.wMethod == "SetKeyAndCompareTran") {
-                            string _rtn = "";
-                            bool _status = false;
-                            long _rid = 0;
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wParams);
-                            _status = Func.SetKeyAndCompareTran(__sGUIDForTestBatchNo, _t, _rt.pRefKey, __testLogConnection, ref _rtn, ref _rtnErrorCode, ref _rtnErrMsg);
-                            _refTestRID = _t.RowID;
-                            if (_status) {
-                                //_refTestRID = _rt.pRowID;
-                                _t.wRtnErrCode = 0;
-                                _t.wRtnMsg = "OK";
-                                _rtnMsg = "OK";
-                            } else {
-                                _t.wRtnErrCode = _rtnErrorCode;
-                                _t.wRtnMsg = _rtnErrMsg;
-                                _rtnMsg = _rtnErrMsg;
-                            }
+        //                }
+        //                /*else if (_t.wAction == "Set" && _t.wMethod == "SetKeyAndCompareTran") {
+        //                    string _rtn = "";
+        //                    bool _status = false;
+        //                    long _rid = 0;
+        //                    TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wParams);
+        //                    _status = Func.SetKeyAndCompareTran(__sGUIDForTestBatchNo, _t, _rt.pRefKey, __testLogConnection, ref _rtn, ref _rtnErrorCode, ref _rtnErrMsg);
+        //                    _refTestRID = _t.RowID;
+        //                    if (_status) {
+        //                        //_refTestRID = _rt.pRowID;
+        //                        _t.wRtnErrCode = 0;
+        //                        _t.wRtnMsg = "OK";
+        //                        _rtnMsg = "OK";
+        //                    } else {
+        //                        _t.wRtnErrCode = _rtnErrorCode;
+        //                        _t.wRtnMsg = _rtnErrMsg;
+        //                        _rtnMsg = _rtnErrMsg;
+        //                    }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTestFlowTranDel" && _refTestRID > 0) {
-                            bool _status = false;
-                            _rtnErrCode = 0;
-                            _rtnErrMsg = "";
-                            _status = Func.SetTestFlowTranDel(__sGUIDForTestBatchNo, _refTestRID, _t, __testLogConnection, ref _rtnErrorCode, ref _rtnErrMsg);
+        //                } else if (_t.wAction == "Set" && _t.wMethod == "SetTestFlowTranDel" && _refTestRID > 0) {
+        //                    bool _status = false;
+        //                    _rtnErrCode = 0;
+        //                    _rtnErrMsg = "";
+        //                    _status = Func.SetTestFlowTranDel(__sGUIDForTestBatchNo, _refTestRID, _t, __testLogConnection, ref _rtnErrorCode, ref _rtnErrMsg);
 
-                            if (_status) {
-                                _rtnList = new SetAgentLoginPwRp();
-                                _t.wRtnErrCode = 0;
-                                _t.wRtnMsg = "OK";
-                                _rtnMsg = "OK";
-                            } else {
-                                _rtnList = null;
-                                _t.wRtnErrCode = _rtnErrorCode;
-                                _t.wRtnMsg = _rtnErrMsg;
-                                _rtnMsg = _rtnErrMsg;
-                            }
-                        }*/
+        //                    if (_status) {
+        //                        _rtnList = new SetAgentLoginPwRp();
+        //                        _t.wRtnErrCode = 0;
+        //                        _t.wRtnMsg = "OK";
+        //                        _rtnMsg = "OK";
+        //                    } else {
+        //                        _rtnList = null;
+        //                        _t.wRtnErrCode = _rtnErrorCode;
+        //                        _t.wRtnMsg = _rtnErrMsg;
+        //                        _rtnMsg = _rtnErrMsg;
+        //                    }
+        //                }*/
 
-                        TestFlowResultDtlModel _testResultDtlModel = Func.AddToTestFlowResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
-                        if (_testResultDtlModel.wTestResult == "Fail") {
-                            TestResult = "Fail";
-                            rtnMsg = _testResultDtlModel.wTestResultMessage;
-                        }
-                    } catch (Exception _ex) {
-                        TestFlowResultDtlModel _testResultDtlModel = Func.AddToTestFlowResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
-                        TestResult = "Fail";
-                        rtnMsg = _testResultDtlModel.wTestResultMessage;
-                    }
-                    iTestCaseSeqNo++;
-                }
-                if (TestResult == "Fail") {
-                    Assert.Fail(rtnMsg);
-                } else {
-                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-                }
-            } else {
-                Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into RollsMary_TestFlow table for testing.";
-                __testresultlist.Add(Func.AddToTestFlowResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
-                Assert.Fail(msg);
-            }
-        }
+        //                TestFlowResultDtlModel _testResultDtlModel = Func.AddToTestFlowResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+        //                if (_testResultDtlModel.wTestResult == "Fail") {
+        //                    TestResult = "Fail";
+        //                    rtnMsg = _testResultDtlModel.wTestResultMessage;
+        //                }
+        //            } catch (Exception _ex) {
+        //                TestFlowResultDtlModel _testResultDtlModel = Func.AddToTestFlowResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+        //                TestResult = "Fail";
+        //                rtnMsg = _testResultDtlModel.wTestResultMessage;
+        //            }
+        //            iTestCaseSeqNo++;
+        //        }
+        //        if (TestResult == "Fail") {
+        //            Assert.Fail(rtnMsg);
+        //        } else {
+        //            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        //        }
+        //    } else {
+        //        Stopwatch _sw = Stopwatch.StartNew();
+        //        string msg = "No insert record into RollsMary_TestFlow table for testing.";
+        //        __testresultlist.Add(Func.AddToTestFlowResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+        //        Assert.Fail(msg);
+        //    }
+        //}
 
         [Test()]
         public void SetCustomerFundInTest() {
@@ -185,12 +186,13 @@ namespace RollsMary.Data.FlowTests {
                 string _agentCodeIn = "";
                 long _scm_AssignRID = 0;
                 string _applyKey = "";
+                bool _isContinue = true;
 
-                SetTransferCentreRt _transferCentreRt = new SetTransferCentreRt();
+                            
 
-                List<SetTransferCentreResult> _transferCentreRp = new List<SetTransferCentreResult>();
-
-                foreach (TestFlowCaseModel _t in _tcl) {
+                 SetTransferCentreRt _transferCentreRt = new SetTransferCentreRt();
+                 List<SetTransferCentreResult> _transferCentreRp = new List<SetTransferCentreResult>();
+                 foreach (TestFlowCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     int? _rtnErrCode = 0;
                     int _rtnErrorCode = 0;
@@ -202,7 +204,7 @@ namespace RollsMary.Data.FlowTests {
                     object _rtnList = null;
 
                     try {
-                        if (_t.wAction == "Set" && _t.wMethod == "NewTelebetCustomer") {
+                        if (_t.wAction == "Set" && _t.wMethod == "NewTelebetCustomer" && _isContinue) {
                             NewTelebetCustomerRp _newTelebetCustomerRp = null;
                             _newTelebetCustomerRp = __scmWebApiInfo.NewTelebetCustomer(JsonConvert.DeserializeObject<NewTelebetCustomerRt>(_t.wParams));
 
@@ -228,7 +230,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = "Unexpected Error";
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "EditCustPoint" && refKey != "") {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "EditCustPoint" && refKey != "" && _isContinue) {
 
                             EditCustPointRp _rtn = null;
                             EditCustPointRt _rt = JsonConvert.DeserializeObject<EditCustPointRt>(_t.wParams);
@@ -248,7 +250,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetCustomerLoginPw" && refKey != "") {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetCustomerLoginPw" && refKey != "" && _isContinue) {
                             string _oldPw = "";
                             GetCustomer_ByRowID_TelebetResult _rtnLst = null;
                             SetCustomerLoginPwRp _chgPwRtn = null;
@@ -288,7 +290,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "TelebetFundInRequest" && refKey != "") {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "TelebetFundInRequest" && refKey != "" && _isContinue) {
 
                             TelebetFundInRequestRp _fundInRtn = new TelebetFundInRequestRp();
                             TelebetFundInRequestRt _rt = JsonConvert.DeserializeObject<TelebetFundInRequestRt>(_t.wParams);
@@ -302,11 +304,11 @@ namespace RollsMary.Data.FlowTests {
 
                             if (_fundInRtn != null) {
                                 if (_fundInRtn.TelebetTranDtlRowID > 0) {
-                                    _refFundInRID = _fundInRtn.TelebetTranDtlRowID;                                  
+                                    _refFundInRID = _fundInRtn.TelebetTranDtlRowID;
                                     _t.wRtnErrCode = 0;
                                     _t.wRtnMsg = "OK";
                                     _rtnList = _fundInRtn;
-                                    _rtnMsg = "OK";                                    
+                                    _rtnMsg = "OK";
 
                                 } else {
                                     _t.wRtnErrCode = 901;
@@ -319,7 +321,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTelebetTranDtl" && _refFundInRID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTelebetTranDtl" && _refFundInRID > 0 && _isContinue) {
 
 
                             SCMv3_SetTelebetTranDtlRt _rt = JsonConvert.DeserializeObject<SCMv3_SetTelebetTranDtlRt>(_t.wParams);
@@ -339,7 +341,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentre" && refKey != "" && _refFundInRID > 0 && _dtlRtn > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentre" && refKey != "" && _refFundInRID > 0 && _dtlRtn > 0 && _isContinue) {
 
 
                             // Replace Params
@@ -372,7 +374,7 @@ namespace RollsMary.Data.FlowTests {
                             }
 
                         } else if (_t.wAction == "Set" && _t.wMethod == "TeleBetApprovalFundInComplete" && _refFundInRID > 0 &&
-                                                                _dtlRtn > 0 && _transferCentreRp != null && _transferCentreRp.Count > 0) {
+                                                                _dtlRtn > 0 && _transferCentreRp != null && _transferCentreRp.Count > 0 && _isContinue) {
 
                             TelebetTranDtlFundInRefModel _fundInRef = new TelebetTranDtlFundInRefModel();
                             List<TelebetTranDtlFundInRefModel> _fundInRefLst = new List<TelebetTranDtlFundInRefModel>();
@@ -422,7 +424,7 @@ namespace RollsMary.Data.FlowTests {
                             }
 
                         } else if (_t.wAction == "Set" && _t.wMethod == "SyncGameHistory" && _refFundInRID > 0 &&
-                                                                _dtlRtn > 0 && _transferCentreRp != null && _transferCentreRp.Count > 0) {
+                                                                _dtlRtn > 0 && _transferCentreRp != null && _transferCentreRp.Count > 0 && _isContinue) {
                             SyncGameHistRp _rp = null;
 
 
@@ -447,7 +449,7 @@ namespace RollsMary.Data.FlowTests {
                             }
 
                         } else if (_t.wAction == "Set" && _t.wMethod == "TelebetExit" && _refFundInRID > 0 &&
-                                                                _dtlRtn > 0 && _transferCentreRp != null && _transferCentreRp.Count > 0) {
+                                                                _dtlRtn > 0 && _transferCentreRp != null && _transferCentreRp.Count > 0 && _isContinue) {
 
                             TelebetExitRt _rt = JsonConvert.DeserializeObject<TelebetExitRt>(_t.wParams);
                             _rt.pAdmissionID = _admissionID;
@@ -465,15 +467,15 @@ namespace RollsMary.Data.FlowTests {
                                 _t.wRtnMsg = _rtnErrMsg;
                                 _rtnMsg = _rtnErrMsg;
                             }
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetRelatedTableKey" && _refFundInRID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetRelatedTableKey") {
                             _applyKey = "";
 
                             //TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wParams);
 
                             _applyKey = "{\"wAgentCodeIn\":\"" + _agentCodeIn + "\"," +
-                                       "\"wCustomerRID\":" + refKey + "," +
+                                       "\"wCustomerRID\":" + (refKey == "" ? "-1" : refKey) + "," +
                                        "\"wAdmissionID\":" + _admissionID.ToString() + "," +
-                                       "\"wAdmissionIDAssign\":\"\"," +
+                                       "\"wAdmissionIDAssign\":\"-999\"," +
                                        "\"wSCM_AssignRID\":\"" + _scm_AssignRID.ToString() + "\"}";
 
                             _status = Func.SetKeyFlowTran(__sGUIDForTestBatchNo, _t.RowID, _t, _applyKey, __projectName, __testLogConnection, ref _rtnErrorCode, ref _rtnErrMsg);
@@ -490,7 +492,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Get" && _t.wMethod == "DataCompare" && _refFundInRID > 0 && _applyKey!="") {
+                        } else if (_t.wAction == "Get" && _t.wMethod == "DataCompare" && _refFundInRID > 0 && _applyKey != "" && _isContinue) {
                             string _rtn = "";
                             TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wParams);
                             _status = Func.SetKeyAndCompareTran(__sGUIDForTestBatchNo, _t, "", _rt.pDelayTime, __testLogConnection, ref _rtn, ref _rtnErrorCode, ref _rtnErrMsg);
@@ -505,7 +507,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTestFlowTranDel" && _refFundInRID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTestFlowTranDel") {
                             _rtnErrCode = 0;
                             _rtnErrMsg = "";
                             _status = Func.SetTestFlowTranDel(__sGUIDForTestBatchNo, _t.RowID, _t, __testLogConnection, ref _rtnErrorCode, ref _rtnErrMsg);
@@ -530,10 +532,13 @@ namespace RollsMary.Data.FlowTests {
                     } catch (Exception _ex) {
                         TestFlowResultDtlModel _testResultDtlModel = Func.AddToTestFlowResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         TestResult = "Fail";
+                        _isContinue = false;
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
                     iTestCaseSeqNo++;
                 }
+       
+
                 if (TestResult == "Fail") {
                     Assert.Fail(rtnMsg);
                 } else {
@@ -570,6 +575,8 @@ namespace RollsMary.Data.FlowTests {
                 string _agentCodeIn = "";
                 string _applyKey = "";
                 string _scm_AssignRID = "";
+                bool _isContinue = true;
+                long _customerRID_Chip = 0;
 
                 SetTransferCentreRt _transferCentreRt = new SetTransferCentreRt();
 
@@ -588,7 +595,7 @@ namespace RollsMary.Data.FlowTests {
                     object _rtnList = null;
 
                     try {
-                        if (_t.wAction == "Set" && _t.wMethod == "NewTelebetCustomer") {
+                        if (_t.wAction == "Set" && _t.wMethod == "NewTelebetCustomer" && _isContinue) {
                             NewTelebetCustomerRp _newTelebetCustomerRp = null;
                             _newTelebetCustomerRp = __scmWebApiInfo.NewTelebetCustomer(JsonConvert.DeserializeObject<NewTelebetCustomerRt>(_t.wParams));
 
@@ -621,7 +628,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = "Unexpected Error";
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetCustomerLoginPw" && refKey != "") {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetCustomerLoginPw" && refKey != "" && _isContinue) {
                             string _oldPw = "";
                             GetCustomer_ByRowID_TelebetResult _rtnLst = null;
                             SetCustomerLoginPwRp _chgPwRtn = null;
@@ -661,7 +668,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessTelebetWalletTran" && refKey != "") {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessTelebetWalletTran" && refKey != "" && _isContinue) {
 
                             SetProcessTelebetWalletTranRt _rt = JsonConvert.DeserializeObject<SetProcessTelebetWalletTranRt>(_t.wParams);
 
@@ -688,14 +695,15 @@ namespace RollsMary.Data.FlowTests {
                                 _t.wRtnMsg = _rtnErrMsg;
                                 _rtnMsg = _rtnErrMsg;
                             }
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentre" && refKey != "" && _walletTranRID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentre" && refKey != "" && _walletTranRID > 0 && _isContinue) {
 
                             // Replace Params
-                            _t.wParams = _t.wParams.Replace("<<CustRID>>", refKey);
+                           // _t.wParams = _t.wParams.Replace("<<CustRID>>", refKey);
                             _t.wParams = _t.wParams.Replace("<<TranRID>>", _walletTranRID.ToString());
 
                             _transferCentreRt = JsonConvert.DeserializeObject<SetTransferCentreRt>(_t.wParams);
                             _guid = _transferCentreRt.pGUID;
+                            _customerRID_Chip = (long)_transferCentreRt.pTransferModel.wCustomerRid;
 
                             _transferCentreRp = __baseInfo.SetTransferCentre(_transferCentreRt, ref _guid, ref _rtnErrCode, ref _rtnErrMsg);
 
@@ -719,7 +727,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessTelebetWalletTranUpdate" && _guid != "" && _walletTranRID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessTelebetWalletTranUpdate" && _guid != "" && _walletTranRID > 0 && _isContinue) {
                             List<GetTelebetWalletTranByRowIDResult> _walletLst = new List<GetTelebetWalletTranByRowIDResult>();
                             GetTelebetWalletTranByRowIDResult _rec = new GetTelebetWalletTranByRowIDResult();
 
@@ -748,7 +756,7 @@ namespace RollsMary.Data.FlowTests {
                                 _t.wRtnMsg = _rtnErrMsg;
                                 _rtnMsg = _rtnErrMsg;
                             }
-                        } else if (_t.wAction == "Set" && _t.wMethod == "telebetAssignPoint" && refKey != "") {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "telebetAssignPoint" && refKey != "" && _isContinue) {
 
                             TelebetAssignPointRp _rp = new TelebetAssignPointRp();
                             TelebetAssignPointRt _rt = JsonConvert.DeserializeObject<TelebetAssignPointRt>(_t.wParams);
@@ -778,7 +786,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistory" && refKey != "" && _refFundInRID > 0 && _admissionID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistory" && refKey != "" && _refFundInRID > 0 && _admissionID > 0 && _isContinue) {
 
                             SyncGameHistRp _rp = new SyncGameHistRp();
                             SyncGameHistRt _rt = JsonConvert.DeserializeObject<SyncGameHistRt>(_t.wParams);
@@ -807,7 +815,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "telebetFundInFromEasyBet" && refKey != "" && _refFundInRID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "telebetFundInFromEasyBet" && refKey != "" && _refFundInRID > 0 && _isContinue) {
 
                             TelebetFundInFromEasyBetRp _rp = new TelebetFundInFromEasyBetRp();
                             TelebetFundInFromEasyBetRt _rt = JsonConvert.DeserializeObject<TelebetFundInFromEasyBetRt>(_t.wParams);
@@ -835,7 +843,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistoryOther" && refKey != "" && _refFundInRID > 0 && _admissionID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistoryOther" && refKey != "" && _refFundInRID > 0 && _admissionID > 0 && _isContinue) {
 
                             SyncGameHistRp _rp = new SyncGameHistRp();
                             SyncGameHistRt _rt = JsonConvert.DeserializeObject<SyncGameHistRt>(_t.wParams);
@@ -853,7 +861,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistoryOnBet" && refKey != "" && _easyBetFundInRID > 0 && _admissionIDTo > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistoryOnBet" && refKey != "" && _easyBetFundInRID > 0 && _admissionIDTo > 0 && _isContinue) {
 
                             SyncGameHistRp _rp = new SyncGameHistRp();
                             SyncGameHistRt _rt = JsonConvert.DeserializeObject<SyncGameHistRt>(_t.wParams);
@@ -871,7 +879,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "TelebetExit" && _refFundInRID > 0 && _admissionIDTo > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "TelebetExit" && _refFundInRID > 0 && _admissionIDTo > 0 && _isContinue) {
 
                             TelebetExitRt _rt = JsonConvert.DeserializeObject<TelebetExitRt>(_t.wParams);
                             _rt.pAdmissionID = _admissionIDTo;
@@ -890,7 +898,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetTelebetWalletCashout" && _walletTranRID > 0 &&
-                                                                  _transferCentreRp != null && _transferCentreRp.Count > 0) {
+                                                                  _transferCentreRp != null && _transferCentreRp.Count > 0 && _isContinue) {
 
                             List<DataContext.SUNERP.TelebetContext.SetTelebetWalletCashoutResult> _rp = new List<DataContext.SUNERP.TelebetContext.SetTelebetWalletCashoutResult>();
                             SetTelebetWalletCashoutRt _rt = JsonConvert.DeserializeObject<SetTelebetWalletCashoutRt>(_t.wParams);
@@ -917,12 +925,13 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetRelatedTableKey" && _walletTranRID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetRelatedTableKey" && _isContinue) {
                         
                             _applyKey = "{\"wAgentCodeIn\":\"" + _agentCodeIn + "\"," +
-                                   "\"wCustomerRID\":" + refKey + "," +
+                                   "\"wCustomerRID\":" + (refKey == "" ?  "-1" : refKey)+ "," +
                                    "\"wAdmissionID\":" + _admissionID.ToString() + "," +
                                    "\"wAdmissionIDAssign\":\"" + _admissionIDTo.ToString() + "\"," +
+                                   "\"wCustomerRID_Chip\":\"" + _customerRID_Chip.ToString() + "\"," + 
                                    "\"wSCM_AssignRID\":\"" + _scm_AssignRID.ToString() + "\"}";
 
                             _status = Func.SetKeyFlowTran(__sGUIDForTestBatchNo, _t.RowID, _t, _applyKey, __projectName, __testLogConnection, ref _rtnErrorCode, ref _rtnErrMsg);
@@ -939,7 +948,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Get" && _t.wMethod == "DataCompare" && _walletTranRID > 0) {
+                        } else if (_t.wAction == "Get" && _t.wMethod == "DataCompare" && _walletTranRID > 0 && _isContinue) {
                             string _rtn = "";
                             TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wParams);
 
@@ -955,7 +964,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTestFlowTranDel" && _walletTranRID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTestFlowTranDel") {
                             _rtnErrCode = 0;
                             _rtnErrMsg = "";
                             _status = Func.SetTestFlowTranDel(__sGUIDForTestBatchNo, _t.RowID, _t, __testLogConnection, ref _rtnErrorCode, ref _rtnErrMsg);
@@ -991,6 +1000,7 @@ namespace RollsMary.Data.FlowTests {
                     } catch (Exception _ex) {
                         TestFlowResultDtlModel _testResultDtlModel = Func.AddToTestFlowResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         TestResult = "Fail";
+                        _isContinue = false;
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
                     iTestCaseSeqNo++;
@@ -1033,9 +1043,10 @@ namespace RollsMary.Data.FlowTests {
                 long? _rtnRollTranDtlRID = 0;
                 long? _rtnRollTranRID = 0;
                 string _applyKey = "";
-                string _admissionIDTo = "-1";
+                string _admissionIDTo = "-999";
                 string _scm_AssignRID = "";
                 string _rollGuid = "";
+                bool _isContinue = true;
 
                 SetTransferCentreRt _transferCentreRt = new SetTransferCentreRt();
 
@@ -1054,7 +1065,7 @@ namespace RollsMary.Data.FlowTests {
                     object _rtnList = null;
 
                     try {
-                        if (_t.wAction == "Set" && _t.wMethod == "NewTelebetCustomer") {
+                        if (_t.wAction == "Set" && _t.wMethod == "NewTelebetCustomer" && _isContinue) {
                             NewTelebetCustomerRp _newTelebetCustomerRp = null;
                             _newTelebetCustomerRp = __scmWebApiInfo.NewTelebetCustomer(JsonConvert.DeserializeObject<NewTelebetCustomerRt>(_t.wParams));
 
@@ -1087,7 +1098,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = "Unexpected Error";
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetCustomerLoginPw" && refKey != "") {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetCustomerLoginPw" && refKey != "" && _isContinue) {
                             string _oldPw = "";
                             GetCustomer_ByRowID_TelebetResult _rtnLst = null;
                             SetCustomerLoginPwRp _chgPwRtn = null;
@@ -1127,7 +1138,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "EditCustPoint" && refKey != "") {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "EditCustPoint" && refKey != "" && _isContinue) {
                             EditCustPointRp _rp = new EditCustPointRp();
                             EditCustPointRt _rt = JsonConvert.DeserializeObject<EditCustPointRt>(_t.wParams);
                             _rt.pCustomerRID = Convert.ToInt64(refKey);
@@ -1153,7 +1164,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetPropsChipTran" && refKey != "") {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetPropsChipTran" && refKey != "" && _isContinue) {
 
                             RequestModels.Telebet.SetPropsChipTranRt _rt = JsonConvert.DeserializeObject<RequestModels.Telebet.SetPropsChipTranRt>(_t.wParams);
 
@@ -1178,7 +1189,7 @@ namespace RollsMary.Data.FlowTests {
                                 _t.wRtnMsg = _rtnErrMsg;
                                 _rtnMsg = _rtnErrMsg;
                             }
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentre" && refKey != "" && _propsChipTranRID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentre" && refKey != "" && _propsChipTranRID > 0 && _isContinue) {
 
                             // Replace Params
                             //_t.wParams = _t.wParams.Replace("<<CustRID>>", refKey);
@@ -1209,7 +1220,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetPropsChipTranUpdate" && _guid != "" && _propsChipTranRID > 0 && _chipTranRID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetPropsChipTranUpdate" && _guid != "" && _propsChipTranRID > 0 && _chipTranRID > 0 && _isContinue) {
                             /* update 
                              * RowID , eChipTranRID
                             */
@@ -1229,7 +1240,7 @@ namespace RollsMary.Data.FlowTests {
                                 _t.wRtnMsg = _rtnErrMsg;
                                 _rtnMsg = _rtnErrMsg;
                             }
-                        } else if (_t.wAction == "Set" && _t.wMethod == "ERollTranRecordInsertXML" && _guid != "" && _propsChipTranRID > 0 && _chipTranRID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "ERollTranRecordInsertXML" && _guid != "" && _propsChipTranRID > 0 && _chipTranRID > 0 && _isContinue) {
                             string _rtnAgentMsg = "";
                             ERollTranRecordInsertXMLRt _rt = JsonConvert.DeserializeObject<ERollTranRecordInsertXMLRt>(_t.wParams);
                             _rollGuid = _rt.pData.Select(s => s.wGuid).FirstOrDefault();
@@ -1255,14 +1266,14 @@ namespace RollsMary.Data.FlowTests {
                                 _t.wRtnMsg = _rtnErrMsg;
                                 _rtnMsg = _rtnErrMsg;
                             }
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetAgentFollowForMDClient" && _rtnRollTranRID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetAgentFollowForMDClient" && _rtnRollTranRID > 0 && _isContinue) {
 
                             List<SetAgentFollowForMDClientResult> _rp = new List<SetAgentFollowForMDClientResult>();
                             SetAgentFollowForMDClientRt _rt = JsonConvert.DeserializeObject<SetAgentFollowForMDClientRt>(_t.wParams);
 
                             _rp = __rollingInfo.SetAgentFollowForMDClient(_rt, ref _rtnErrCode, ref _rtnErrMsg);
 
-                            if (_rtnErrCode == 0 || _rtnErrCode == 300) {
+                            if (_rtnErrCode == 0 || _rtnErrCode == 300 || _rtnErrCode == 100 ) {
                                 _rtnList = _rp;
                                 _t.wRtnErrCode = 0;
                                 _t.wRtnMsg = "OK";
@@ -1274,7 +1285,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "PropsChipFundIn" && _rtnRollTranRID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "PropsChipFundIn" && _rtnRollTranRID > 0 && _isContinue) {
 
                             PropsChipFundInRt _rt = JsonConvert.DeserializeObject<PropsChipFundInRt>(_t.wParams);
                             _rt.pFundInTranRid = _propsChipTranRID;
@@ -1293,7 +1304,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "EasybetFundInRequest" && refKey != "") {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "EasybetFundInRequest" && refKey != "" && _isContinue) {
 
                             EasybetFundInRequestRp _rp = new EasybetFundInRequestRp();
                             EasybetFundInRequestRt _rt = JsonConvert.DeserializeObject<EasybetFundInRequestRt>(_t.wParams);
@@ -1326,7 +1337,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessTelebetWalletTran" && refKey != "") {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessTelebetWalletTran" && refKey != "" && _isContinue) {
 
                             long _rp = 0;
                             SetProcessTelebetWalletTranRt _rt = JsonConvert.DeserializeObject<SetProcessTelebetWalletTranRt>(_t.wParams);
@@ -1356,7 +1367,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentreMember" && refKey != "" && _easyBetFundInRID_Member > 0 && _walletRID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentreMember" && refKey != "" && _easyBetFundInRID_Member > 0 && _walletRID > 0 && _isContinue) {
 
                             // Replace Params
                             //_t.wParams = _t.wParams.Replace("<<CustRID>>", refKey);
@@ -1391,7 +1402,7 @@ namespace RollsMary.Data.FlowTests {
                             }
 
                         } else if (_t.wAction == "Set" && _t.wMethod == "TeleBetApprovalFundInComplete" && _easyBetFundInRID_Member > 0 &&
-                                                                 _transferCentreRp != null && _transferCentreRp.Count > 0) {
+                                                                 _transferCentreRp != null && _transferCentreRp.Count > 0 && _isContinue) {
 
                             TelebetTranDtlFundInRefModel _fundInRef = new TelebetTranDtlFundInRefModel();
                             List<TelebetTranDtlFundInRefModel> _fundInRefLst = new List<TelebetTranDtlFundInRefModel>();
@@ -1440,7 +1451,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg + _rtnErrCode_end;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistory" && refKey != "" && _easyBetFundInRID_Member > 0 && _admissionID_Member > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistory" && refKey != "" && _easyBetFundInRID_Member > 0 && _admissionID_Member > 0 && _isContinue) {
 
                             SyncGameHistRp _rp = new SyncGameHistRp();
 
@@ -1471,7 +1482,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "TelebetExit" && _easyBetFundInRID_Member > 0 && _admissionID_Member > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "TelebetExit" && _easyBetFundInRID_Member > 0 && _admissionID_Member > 0 && _isContinue) {
 
                             TelebetExitRt _rt = JsonConvert.DeserializeObject<TelebetExitRt>(_t.wParams);
                             _rt.pAdmissionID = _admissionID_Member;
@@ -1489,9 +1500,9 @@ namespace RollsMary.Data.FlowTests {
                                 _t.wRtnMsg = _rtnErrMsg;
                                 _rtnMsg = _rtnErrMsg;
                             }
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetRelatedTableKey" && refKey != "") {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetRelatedTableKey") {
                             _applyKey = "{\"wAgentCodeIn\":\"" + _agentCodeIn + "\"," +
-                                  "\"wCustomerRID\":" + refKey + "," +
+                                  "\"wCustomerRID\":" + (refKey =="" ? "-1": refKey) + "," +
                                   "\"wAdmissionID\":" + _admissionID_Member.ToString() + "," +
                                   "\"wAdmissionIDAssign\":\"" + _admissionIDTo.ToString() + "\"," +
                                   "\"wRollGuid\":\"" + _rollGuid + "\"," +
@@ -1512,7 +1523,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Get" && _t.wMethod == "DataCompare" && refKey != "") {
+                        } else if (_t.wAction == "Get" && _t.wMethod == "DataCompare" && refKey != "" && _isContinue) {
                             string _rtn = "";
                             TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wParams);
 
@@ -1528,7 +1539,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTestFlowTranDel" && refKey != "") {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTestFlowTranDel") {
                             _rtnErrCode = 0;
                             _rtnErrMsg = "";
                             _status = Func.SetTestFlowTranDel(__sGUIDForTestBatchNo, _t.RowID, _t, __testLogConnection, ref _rtnErrorCode, ref _rtnErrMsg);
@@ -1564,6 +1575,7 @@ namespace RollsMary.Data.FlowTests {
                     } catch (Exception _ex) {
                         TestFlowResultDtlModel _testResultDtlModel = Func.AddToTestFlowResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         TestResult = "Fail";
+                        _isContinue = false;
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
                     iTestCaseSeqNo++;
@@ -1592,20 +1604,21 @@ namespace RollsMary.Data.FlowTests {
                 string refKey = "";
                 //long _refTestRID = 0;
                 long _refFundInRID = 0;
-                long _easyBetFundInRID = 0;
+              //  long _easyBetFundInRID = 0;
                 long _dtlRtn = 0;
                 string _guid = "";
                 string _cashoutGuid = "";
                 long _admissionID = 0;
-                long _admissionIDTo = 0;
-                decimal _requestAmt = 0;
-                decimal _curPointBal = 0;
+              //  long _admissionIDTo = 0;
+               // decimal _requestAmt = 0;
+             //   decimal _curPointBal = 0;
                 long _walletTranRID = 0;
                 string _agentCodeIn = "";
                 string _applyKey = "";          
                 string _rollGuid = "";
                 long _scm_AssignRID = 0;
-                
+                bool _isContinue = true;
+
                 SetTransferCentreRt _transferCentreRt = new SetTransferCentreRt();
 
                 List<SetTransferCentreResult> _transferCentreRp = new List<SetTransferCentreResult>();
@@ -1623,7 +1636,7 @@ namespace RollsMary.Data.FlowTests {
                     object _rtnList = null;
 
                     try {
-                        if (_t.wAction == "Set" && _t.wMethod == "NewTelebetCustomer") {
+                        if (_t.wAction == "Set" && _t.wMethod == "NewTelebetCustomer" && _isContinue) {
                             NewTelebetCustomerRp _newTelebetCustomerRp = null;
                             _newTelebetCustomerRp = __scmWebApiInfo.NewTelebetCustomer(JsonConvert.DeserializeObject<NewTelebetCustomerRt>(_t.wParams));
 
@@ -1656,7 +1669,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = "Unexpected Error";
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetCustomerLoginPw" && refKey != "") {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetCustomerLoginPw" && refKey != "" && _isContinue) {
                             string _oldPw = "";
                             GetCustomer_ByRowID_TelebetResult _rtnLst = null;
                             SetCustomerLoginPwRp _chgPwRtn = null;
@@ -1696,7 +1709,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessTelebetWalletTran" && refKey != "") {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessTelebetWalletTran" && refKey != "" && _isContinue) {
 
                             SetProcessTelebetWalletTranRt _rt = JsonConvert.DeserializeObject<SetProcessTelebetWalletTranRt>(_t.wParams);
 
@@ -1723,7 +1736,7 @@ namespace RollsMary.Data.FlowTests {
                                 _t.wRtnMsg = _rtnErrMsg;
                                 _rtnMsg = _rtnErrMsg;
                             }
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentre" && refKey != "" && _walletTranRID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentre" && refKey != "" && _walletTranRID > 0 && _isContinue) {
 
                             // Replace Params
                             _t.wParams = _t.wParams.Replace("<<CustRID>>", refKey);
@@ -1754,7 +1767,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessTelebetWalletTranUpdate" && _guid != "" && _walletTranRID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessTelebetWalletTranUpdate" && _guid != "" && _walletTranRID > 0 && _isContinue) {
                             List<GetTelebetWalletTranByRowIDResult> _walletLst = new List<GetTelebetWalletTranByRowIDResult>();
                             GetTelebetWalletTranByRowIDResult _rec = new GetTelebetWalletTranByRowIDResult();
 
@@ -1783,7 +1796,7 @@ namespace RollsMary.Data.FlowTests {
                                 _t.wRtnMsg = _rtnErrMsg;
                                 _rtnMsg = _rtnErrMsg;
                             }
-                        } else if (_t.wAction == "Set" && _t.wMethod == "telebetAssignPoint" && refKey != "") {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "telebetAssignPoint" && refKey != "" && _isContinue) {
                             // 替Member存入點數$$萬
                             TelebetAssignPointRp _rp = new TelebetAssignPointRp();
                             TelebetAssignPointRt _rt = JsonConvert.DeserializeObject<TelebetAssignPointRt>(_t.wParams);
@@ -1814,7 +1827,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistory" && refKey != "" && _refFundInRID > 0 && _admissionID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistory" && refKey != "" && _refFundInRID > 0 && _admissionID > 0 && _isContinue) {
 
                             SyncGameHistRp _rp = new SyncGameHistRp();
                             SyncGameHistRt _rt = JsonConvert.DeserializeObject<SyncGameHistRt>(_t.wParams);
@@ -1843,7 +1856,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistoryOnBet" && refKey != "" && _refFundInRID > 0 && _admissionID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistoryOnBet" && refKey != "" && _refFundInRID > 0 && _admissionID > 0 && _isContinue) {
 
                             SyncGameHistRp _rp = new SyncGameHistRp();
                             SyncGameHistRt _rt = JsonConvert.DeserializeObject<SyncGameHistRt>(_t.wParams);
@@ -1863,7 +1876,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "TelebetExit" && _refFundInRID > 0 && _admissionID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "TelebetExit" && _refFundInRID > 0 && _admissionID > 0 && _isContinue) {
 
                             // 賭客按提取(離場)
                             TelebetExitRt _rt = JsonConvert.DeserializeObject<TelebetExitRt>(_t.wParams);
@@ -1884,7 +1897,7 @@ namespace RollsMary.Data.FlowTests {
                             }
 
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetTelebetWalletCashout" && _walletTranRID > 0 &&
-                                                                  _transferCentreRp != null && _transferCentreRp.Count > 0) {
+                                                                  _transferCentreRp != null && _transferCentreRp.Count > 0 && _isContinue) {
                             // 還柴 
                             List<DataContext.SUNERP.TelebetContext.SetTelebetWalletCashoutResult> _rp = new List<DataContext.SUNERP.TelebetContext.SetTelebetWalletCashoutResult>();
                             SetTelebetWalletCashoutRt _rt = JsonConvert.DeserializeObject<SetTelebetWalletCashoutRt>(_t.wParams);
@@ -1911,9 +1924,9 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetRelatedTableKey" && _walletTranRID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetRelatedTableKey") {
                             _applyKey = "{\"wAgentCodeIn\":\"" + _agentCodeIn + "\"," +
-                                 "\"wCustomerRID\":" + refKey + "," +
+                                 "\"wCustomerRID\":" + (refKey == "" ? "-1": refKey) + "," +
                                  "\"wAdmissionID\":" + _admissionID.ToString() + "," +
                                  "\"wAdmissionIDAssign\":\"\"," +
                                  "\"wRollGuid\":\"" + _rollGuid + "\"," +
@@ -1933,7 +1946,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Get" && _t.wMethod == "DataCompare" && _walletTranRID > 0) {
+                        } else if (_t.wAction == "Get" && _t.wMethod == "DataCompare" && _walletTranRID > 0 && _isContinue) {
                             string _rtn = "";
                             TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wParams);
 
@@ -1949,7 +1962,7 @@ namespace RollsMary.Data.FlowTests {
                                 _rtnMsg = _rtnErrMsg;
                             }
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTestFlowTranDel" && _walletTranRID > 0) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTestFlowTranDel") {
                             _rtnErrCode = 0;
                             _rtnErrMsg = "";
                             _status = Func.SetTestFlowTranDel(__sGUIDForTestBatchNo, _t.RowID, _t, __testLogConnection, ref _rtnErrorCode, ref _rtnErrMsg);
@@ -1985,6 +1998,7 @@ namespace RollsMary.Data.FlowTests {
                     } catch (Exception _ex) {
                         TestFlowResultDtlModel _testResultDtlModel = Func.AddToTestFlowResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         TestResult = "Fail";
+                        _isContinue = false;
                         rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
                     iTestCaseSeqNo++;

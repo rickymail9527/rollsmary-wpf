@@ -54,7 +54,7 @@ namespace CRM.Master.ViewModel {
             set { Set(() => RegionLst, ref __regionLst, value); }
         }
 
-        // 地區下截止區域（更具體的地方）
+        // 地區下區域（更具體的地方）
         private ObservableCollection<Option> __districtLst;
         public ObservableCollection<Option> DistrictLst {
             get { return __districtLst; }
@@ -87,12 +87,6 @@ namespace CRM.Master.ViewModel {
             set { Set(() => StatusLst, ref __statusLst, value); }
         }
 
-        private ObservableCollection<Option> __getKeyMethodLst;
-        public ObservableCollection<Option> GetKeyMethodLst {
-            get { return __getKeyMethodLst; }
-            set { Set(() => GetKeyMethodLst, ref __getKeyMethodLst, value); }
-        }
-
         private ObservableCollection<Option> __serviceCounterLst;
         public ObservableCollection<Option> ServiceCounterLst {
             get { return __serviceCounterLst; }
@@ -119,8 +113,7 @@ namespace CRM.Master.ViewModel {
             get { return __selectedRegion; }
             set {
                 Set(() => SelectedRegion, ref __selectedRegion, value);
-                if (HotelResult != null)
-                    HotelResult.wLocation = (value?.Key).IsNull(string.Empty);
+                HotelResult.wLocation = (value?.Key).IsNull(string.Empty);
             }
         }
 
@@ -172,15 +165,17 @@ namespace CRM.Master.ViewModel {
                 SequenceNo = _lst?.Count > 0 ? _lst.Max(item => item.wSeqNo) + 1 : 1;
                 HotelResult.wSeqNo = SequenceNo.GetValueOrDefault(1);
                 HotelResult.wCurrCode = "HKD";
-                HotelResult.wNeedDocument = 'N';
                 HotelResult.wIsSunTrip = 'N';
+                HotelResult.wGetKeyMethod = "1";
+                HotelResult.wHasWIFI = 'Y';
 
                 __oldHotelResult.wCurrCode = HotelResult.wCurrCode;
                 __oldHotelResult.wStatus = HotelResult.wStatus;
                 __oldHotelResult.wSeqNo = HotelResult.wSeqNo;
-                __oldHotelResult.wNeedDocument = 'N';
                 __oldHotelResult.wIsSunTrip = 'N';
                 __oldHotelResult.wIsBase = '1';
+                __oldHotelResult.wGetKeyMethod = "1";
+                __oldHotelResult.wHasWIFI = 'Y';
 
                 UcUpdatedbyVM.IsShow = false;
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
@@ -209,9 +204,18 @@ namespace CRM.Master.ViewModel {
                     HotelResult.wSMSRemark = _hotelResult.wSMSRemark;
                     HotelResult.wSeqNo = _hotelResult.wSeqNo;
                     HotelResult.wGetKeyMethod = _hotelResult.wGetKeyMethod;
-                    HotelResult.wNeedDocument = _hotelResult.wNeedDocument;
                     HotelResult.wIsSunTrip = _hotelResult.wIsSunTrip;
                     HotelResult.wDebitServiceCounter = _hotelResult.wDebitServiceCounter;
+                    HotelResult.wHasWIFI = _hotelResult.wHasWIFI;
+                    HotelResult.wNeedEntrancePaper = _hotelResult.wNeedEntrancePaper;
+                    HotelResult.wEntrancePaperTips = _hotelResult.wEntrancePaperTips;
+                    HotelResult.wRoomServiceDesc = _hotelResult.wRoomServiceDesc;
+                    HotelResult.wHotelDesktopDesc = _hotelResult.wHotelDesktopDesc;
+                    HotelResult.wNeedPassengerName = _hotelResult.wNeedPassengerName;
+                    HotelResult.wNeedPassengerID = _hotelResult.wNeedPassengerID;
+                    HotelResult.wNeedPassengerBirthday = _hotelResult.wNeedPassengerBirthday;
+                    HotelResult.wNeedUploadID = _hotelResult.wNeedUploadID;
+                    HotelResult.wUploadIDType = _hotelResult.wUploadIDType;
 
                     UcUpdatedbyVM.IsShow = true;
                     UcUpdatedbyVM.wUpdByCName = _hotelResult.wUpdByCName;
@@ -299,9 +303,18 @@ namespace CRM.Master.ViewModel {
                         wSmsRemark = HotelResult.wSMSRemark,
                         wSeqNo = SequenceNo.GetValueOrDefault(1),
                         wGetKeyMethod = HotelResult.wGetKeyMethod,
-                        wNeedDocument = HotelResult.wNeedDocument == 'Y' ? 'Y' : 'N',
                         wIsSunTrip = HotelResult.wIsSunTrip == 'Y' ? 'Y' : 'N',
                         wDebitServiceCounter = HotelResult.wDebitServiceCounter,
+                        wHasWIFI = HotelResult.wHasWIFI == 'Y' ? 'Y' : 'N',
+                        wNeedEntrancePaper = HotelResult.wNeedEntrancePaper == 'Y' ? 'Y' : 'N',
+                        wEntrancePaperTips = HotelResult.wEntrancePaperTips.IsNull(string.Empty),
+                        wRoomServiceDesc = HotelResult.wRoomServiceDesc.IsNull(string.Empty),
+                        wHotelDesktopDesc = HotelResult.wHotelDesktopDesc.IsNull(string.Empty),
+                        wNeedPassengerName = HotelResult.wNeedPassengerName == 'Y' ? 'Y' : 'N',
+                        wNeedPassengerID = HotelResult.wNeedPassengerID == 'Y' ? 'Y' : 'N',
+                        wNeedPassengerBirthday = HotelResult.wNeedPassengerBirthday == 'Y' ? 'Y' : 'N',
+                        wNeedUploadID = HotelResult.wNeedUploadID == 'Y' ? 'Y' : 'N',
+                        wUploadIDType = HotelResult.wUploadIDType.IsNull(string.Empty),
                         wStatus = HotelResult.wStatus == 'T' ? 'T' : 'A',
                         wCrtBy = pUpdBy,
                         wCrtDt = DateTime.Now,
@@ -394,7 +407,6 @@ namespace CRM.Master.ViewModel {
             RegionLst = Helper.Utils.GetLookupList("REGION");
             CurrencyLst = Helper.Utils.GetLookupList("CURRENCY");
             StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
-            GetKeyMethodLst = Helper.Utils.GetLookupList("GET_KEY_METHOD");
             ServiceCounterLst = this.LoadServiceCounter();
         }
 
@@ -447,9 +459,27 @@ namespace CRM.Master.ViewModel {
                 return true;
             else if ((IsAllotment == true ? '1' : '0') != __oldHotelResult.wIsBase)
                 return true;
-            else if (HotelResult.wNeedDocument != __oldHotelResult.wNeedDocument)
-                return true;
             else if (HotelResult.wIsSunTrip != __oldHotelResult.wIsSunTrip)
+                return true;
+            else if (HotelResult.wHasWIFI != __oldHotelResult.wHasWIFI)
+                return true;
+            else if (HotelResult.wNeedEntrancePaper != __oldHotelResult.wNeedEntrancePaper)
+                return true;
+            else if (HotelResult.wEntrancePaperTips != __oldHotelResult.wEntrancePaperTips)
+                return true;
+            else if (HotelResult.wRoomServiceDesc != __oldHotelResult.wRoomServiceDesc)
+                return true;
+            else if (HotelResult.wHotelDesktopDesc != __oldHotelResult.wHotelDesktopDesc)
+                return true;
+            else if (HotelResult.wNeedPassengerName != __oldHotelResult.wNeedPassengerName)
+                return true;
+            else if (HotelResult.wNeedPassengerID != __oldHotelResult.wNeedPassengerID)
+                return true;
+            else if (HotelResult.wNeedPassengerBirthday != __oldHotelResult.wNeedPassengerBirthday)
+                return true;
+            else if (HotelResult.wNeedUploadID != __oldHotelResult.wNeedUploadID)
+                return true;
+            else if (HotelResult.wUploadIDType != __oldHotelResult.wUploadIDType)
                 return true;
 
             return false;
