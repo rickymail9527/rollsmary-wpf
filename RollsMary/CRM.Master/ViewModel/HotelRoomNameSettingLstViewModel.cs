@@ -409,7 +409,11 @@ namespace CRM.Master.ViewModel {
                             wUpdBy = _wUpdBy,
                             wStatus = 'T',
                             wCanExtBedType = result.wCanExtBedType,
-                            wIsSunTrip = result.wIsSunTrip
+                            wIsSunTrip = result.wIsSunTrip,
+                            wIsMinibarFree = result.wIsMinibarFree,
+                            wIsMinibarLock = result.wIsMinibarLock,
+                            wIsSmoking = result.wIsSmoking,
+                            wIsNoSmoking  = result.wIsNoSmoking
                         }
                     };
 
