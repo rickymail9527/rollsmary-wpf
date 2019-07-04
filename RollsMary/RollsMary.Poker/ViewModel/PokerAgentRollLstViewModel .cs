@@ -141,6 +141,7 @@ namespace RollsMary.Poker.ViewModel {
         public decimal CapitalCashAmt {
             get { return _CapitalCashAmt; }
             set {
+
                 Set(() => CapitalCashAmt, ref _CapitalCashAmt, value);
                 //GetPokerTranCentreByAgentCodeIn(wAgentCodeIn, FundActionType);
                 //ChipAmt += CapitalCashAmt;
@@ -320,6 +321,10 @@ namespace RollsMary.Poker.ViewModel {
 
         private string __batchGuid = "";
 
+        private decimal __IOUCommRate = 0;
+
+        private decimal __CashCommRate = 0;
+
         public List<Option> FundActionTypeLst {
             get {
 
@@ -342,6 +347,7 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
         private void UcAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+
             if (e.PropertyName == "wAgentCodeIn") {
                 UcAgentViewModel avm = sender as UcAgentViewModel;
                 wAgentCodeIn = avm.wAgentCodeIn;
@@ -421,6 +427,8 @@ namespace RollsMary.Poker.ViewModel {
                     UcAgentVM.IsLoadingAgentInfo = false;
                 }
             }
+
+
         }
 
         private bool __IsSelectFromList = false;
@@ -617,6 +625,10 @@ namespace RollsMary.Poker.ViewModel {
             SetCloseCommandEnable(false);
             IsShowReturnBtn = false;
             HideColumns = "5";
+
+            __IOUCommRate = decimal.Parse(SysInfo.mSysTable.Where(m => m.wItemCode == "POKER_IOU_COMMRATE").Select(s => s.wValue).FirstOrDefault()) / 100;
+            __CashCommRate = decimal.Parse(SysInfo.mSysTable.Where(m => m.wItemCode == "POKER_CASH_COMMRATE").Select(s => s.wValue).FirstOrDefault()) / 100;
+
             //LoadData();
             base.Preload();
         }
@@ -630,8 +642,13 @@ namespace RollsMary.Poker.ViewModel {
         #region private function
 
         private void OnLostTextBoxFocus(object tb) {
+            if (FactChipAmt <= 0 && !__IsSelectFromList && !__IsSelectFromUC && CapitalCashAmt != 0) {
+                CapitalCashAmt = 0;
+                ShowMessage(DialogType.Error, Lang.msgFundInErrCannotBeNegativeOrZero);
+                return;
+            }
+
             GetPokerTranCentreByAgentCodeIn(wAgentCodeIn, FundActionType);
-            ChipAmt = ((decimal)FundAmt - CommAmt) + CapitalCashAmt;
         }
 
         private void TextBox_TextChanged() {
@@ -690,9 +707,16 @@ namespace RollsMary.Poker.ViewModel {
                 wCurrCode = "HKD";
             }
 
+            decimal? ECHIPBAmount = 0;
+            decimal? EIOUAmount = 0;
+            decimal? ChipOutAmount = 0;
+            decimal? FundOutAmount = 0;
+            int ptcResponseCount = 0;
 
             GetPokerTranCentreResponse_ByRowIDRt _rt = new GetPokerTranCentreResponse_ByRowIDRt() { pPokerTranCentreRID = 0, pAgentCodeIn = pAgentCodeIn, pRecType = pFundAction };
             GetPokerTranCentreResponse_ByRowIDRp _rp = await _repository.GetPokerTranCentreResponse_ByRowIDAsync(_rt);
+            CommAmt = (decimal)(CapitalCashAmt * __CashCommRate);
+
             if (_rp.msg == "OK" || _rp.msg == null) {
                 if (_rp.wRecordCount > 0) {
                     PokerTranCentreResponseAllResult = new ObservableCollection<GetPokerTranCentreResponse_ByRowIDResult>(_rp.wLst);
@@ -713,11 +737,7 @@ namespace RollsMary.Poker.ViewModel {
                     var notVoidPokerTranCentreResponseECHIPResult = PokerTranCentreResponseECHIPResult.Where(w => w.IsVoid.Equals('N')).ToList();
                     var notVoidPokerTranCentreResponseEIOUResult = PokerTranCentreResponseEIOUResult.Where(w => w.IsVoid.Equals('N')).ToList();
 
-                    decimal? ECHIPBAmount = 0;
-                    decimal? EIOUAmount = 0;
-                    decimal? ChipOutAmount = 0;
-                    decimal? FundOutAmount = 0;
-                    int ptcResponseCount = 0;
+
 
                     //foreach (GetPokerTranCentreResponse_ByRowIDResult ex in _PokerTranCentreResponseEIOUResult) {
                     foreach (GetPokerTranCentreResponse_ByRowIDResult ex in notVoidPokerTranCentreResponseEIOUResult) {
@@ -732,7 +752,7 @@ namespace RollsMary.Poker.ViewModel {
                         FundOutAmount += ex.Amount;
                     };
 
-                    CommAmt = (FundActionType == "FUND_IN") ? (decimal)((double)EIOUAmount * 0.03) : 0;
+                    CommAmt += (FundActionType == "FUND_IN") ? (decimal)(EIOUAmount * __IOUCommRate) + (decimal)((ECHIPBAmount) * __CashCommRate) : 0;
                     FundAmt = (decimal)((double)ECHIPBAmount) + (decimal)((double)EIOUAmount);
                     //ChipAmt = (decimal)FundAmt - CommAmt;
                     ChipAmt = (FundActionType == "FUND_IN") ? ((decimal)FundAmt - (decimal)CommAmt + (decimal)CapitalCashAmt) : (decimal)ChipOutAmount + (decimal)FundOutAmount;
@@ -752,11 +772,15 @@ namespace RollsMary.Poker.ViewModel {
                     //CurrIsEnabled = true;
                     ChipOutAmt = 0;
                     FundOutAmt = 0;
-                    CommAmt = 0;
+                    //CommAmt = 0;
                     //ChipAmt = 0;
-                    FundAmt = 0;
+                    //FundAmt = 0;
 
                 }
+
+                FundAmt = (decimal)((double)ECHIPBAmount) + (decimal)((double)EIOUAmount) + CapitalCashAmt;
+                ChipAmt = ((decimal)FundAmt - CommAmt);
+
             } else {
                 PokerTranCentreResponseAllResult?.Clear();
                 PokerTranCentreResponseECHIPResult?.Clear();
@@ -942,6 +966,11 @@ namespace RollsMary.Poker.ViewModel {
                 return;
             }
 
+            if (FactChipAmt <= 0) {
+                ShowMessage(DialogType.Error, Lang.msgFundInErrCannotBeNegativeOrZero);
+                return;
+            }
+
             FinancialCentreModel _param = new FinancialCentreModel() {
                 bFunctionCd = ViewModelCode.POKERAGENTROLLLST,
                 bActionType = ActionType.INSERT,
@@ -979,6 +1008,11 @@ namespace RollsMary.Poker.ViewModel {
 
             if (string.IsNullOrEmpty(wCurrCode)) {
                 ShowMessage(DialogType.Error, Lang.txtMsgInfoCurrCodeRequired);
+                return;
+            }
+
+            if (FactChipAmt <= 0) {
+                ShowMessage(DialogType.Error, Lang.msgFundInErrCannotBeNegativeOrZero);
                 return;
             }
 
