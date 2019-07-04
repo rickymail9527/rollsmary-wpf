@@ -560,7 +560,7 @@ namespace RollsMary.Poker.ViewModel {
             }
 
             if (IsFoundIn) {
-                if (FactChipAmt != FundAmt + CapitalCashAmt) {
+                if (FactChipAmt != FundAmt) {
                     ShowMessage(DialogType.Warning, Lang.msgPokerFoundInAmtErr);
                     return false;
                 }
@@ -916,7 +916,7 @@ namespace RollsMary.Poker.ViewModel {
                         RecType = FundActionType,
                         CurrCode = wCurrCode,
                         CashAmt = CapitalCashAmt,
-                        CapitalAmt = FundAmt + CapitalCashAmt,
+                        CapitalAmt = FundAmt,
                         ChipAmt = ChipAmt,
                         UpdBy = base.UpdateUserRid ?? 0
                     });
