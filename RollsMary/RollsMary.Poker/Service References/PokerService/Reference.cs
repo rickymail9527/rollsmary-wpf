@@ -9660,6 +9660,9 @@ namespace RollsMary.Poker.PokerService {
         private string RecordStateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int SeqNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -9817,6 +9820,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
                     this.RecordStateField = value;
                     this.RaisePropertyChanged("RecordState");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
                 }
             }
         }

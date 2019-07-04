@@ -370,12 +370,37 @@ namespace RollsMary.Poker.Service {
             return _rtn;
         }
 
+        public GetPokerTranAgentCapitalLstRp GetPokerTranAgentCapitalLst(GetPokerTranAgentCapitalLstRt pRt) {
+            GetPokerTranAgentCapitalLstRp _rtn = new GetPokerTranAgentCapitalLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPokerTranAgentCapitalLst(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<SetProcessPokerTranAgentRp> SetProcessPokerTranAgentAsync(SetProcessPokerTranAgentRt pRt) {
             SetProcessPokerTranAgentRp _rtn = new SetProcessPokerTranAgentRp();
             using (var _client = CreateClient()) {
                 try {
                     pRt.bMainCompNo = LoginInfo.wCompMainNo;
                     _rtn = await _client.SetProcessPokerTranAgentAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetProcessPokerTranAgentRp SetProcessPokerTranAgent(SetProcessPokerTranAgentRt pRt) {
+            SetProcessPokerTranAgentRp _rtn = new SetProcessPokerTranAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.SetProcessPokerTranAgent(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
