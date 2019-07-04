@@ -631,6 +631,18 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetPokerCommRateByAgentCodeInRp GetPokerCommRateByAgentCodeIn(GetPokerCommRateByAgentCodeInRt pRt) {
+            GetPokerCommRateByAgentCodeInRp _rp = new GetPokerCommRateByAgentCodeInRp();
+            try {
+                PokerInfo _info = new PokerInfo();
+                _rp.wLst = _info.GetPokerCommRateByAgentCodeIn(pRt);
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
 
     }
 }

@@ -53,6 +53,16 @@
                         SelectedItem="{Binding PokerTranData}">
                         <sc:ListViewEx.View>
                             <GridView>
+                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.global_btnDelete}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button
+                                                Command="{Binding DataContext.RemoveAgentCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
                                 <GridViewColumn
                                     Width="150"
                                     DisplayMemberBinding="{Binding AgentCode_Display}"
@@ -83,6 +93,62 @@
                     </sc:ListViewEx>
                 </AdornerDecorator>
             </DockPanel>
+
+            <DockPanel DockPanel.Dock="Right">
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock
+                        Margin="10,10,10,0"
+                        FontWeight="Bold"
+                        Text="{x:Static lang:Lang.txtTeamName}" />
+                    <uc:UcAgentView
+                        Margin="0,5,0,0"
+                        DataContext="{Binding UcAgentCodeVM}"
+                        DockPanel.Dock="Top" />
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtWithDownLv}" />
+                        <CheckBox
+                            VerticalAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Command="{Binding LoadAgentCommand}"
+                            IsChecked="{Binding wSubsidiary, Mode=TwoWay}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <sc:ListViewEx
+                    MinHeight="700"
+                    MaxHeight="700"
+                    Margin="5"
+                    VerticalAlignment="Stretch"
+                    ItemsSource="{Binding AgentLst}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                    ScrollViewer.VerticalScrollBarVisibility="Visible">
+                    <sc:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button
+                                            Command="{Binding Path=DataContext.AddAgentCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                            CommandParameter="{Binding}"
+                                            Style="{StaticResource ButtonStyle_ListView_Add}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.mAgentCode}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding AgentCode_Display}" Header="{x:Static lang:Lang.mAgentCode}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding CName}" Header="{x:Static lang:Lang.wName}" />
+                        </GridView>
+                    </sc:ListViewEx.View>
+                </sc:ListViewEx>
+                <!--<StackPanel DockPanel.Dock="Bottom">
+                                    <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+                                </StackPanel>-->
+            </DockPanel>
+
+
+
+
         </DockPanel>
     </DockPanel>
 </local:BaseCore>

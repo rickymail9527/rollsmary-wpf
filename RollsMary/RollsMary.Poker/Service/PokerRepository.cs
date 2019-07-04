@@ -306,6 +306,18 @@ namespace RollsMary.Poker.Service {
             return _rtn;
         }
 
+        public GenPokerCommRateRp GenPokerCommRate(GenPokerCommRateRt pRt) {
+            GenPokerCommRateRp _rtn = new GenPokerCommRateRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GenPokerCommRate(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<SetPokerCommSetRp> SetPokerCommSetAsync(SetPokerCommSetRt pRt) {
             SetPokerCommSetRp _rtn = new SetPokerCommSetRp();
             using (var _client = CreateClient()) {
@@ -507,6 +519,18 @@ namespace RollsMary.Poker.Service {
                 }
             }
 
+            return _rtn;
+        }
+
+        public async Task<GetPokerCommRateByAgentCodeInRp> GetPokerCommRateByAgentCodeInAsync(GetPokerCommRateByAgentCodeInRt pRt) {
+            GetPokerCommRateByAgentCodeInRp _rtn = new GetPokerCommRateByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerCommRateByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
             return _rtn;
         }
 

@@ -26,6 +26,7 @@ namespace RollsMary.Poker.Service {
         Task<GetPokerTranCentreResponse_ByRowIDRp> GetPokerTranCentreResponse_ByRowIDAsync(GetPokerTranCentreResponse_ByRowIDRt pRt);
         Task<SetPokerTranCentreApprovalRp> SetPokerTranCentreApprovalAsync(SetPokerTranCentreApprovalRt pRt);
         Task<GenPokerCommRateRp> GenPokerCommRateAsync(GenPokerCommRateRt pRt);
+        GenPokerCommRateRp GenPokerCommRate(GenPokerCommRateRt pRt);
         Task<SetPokerCommSetRp> SetPokerCommSetAsync(SetPokerCommSetRt pRt);
         Task<SetPokerInsuranceTranDtlRp> SetPokerInsuranceTranDtlAsync(SetPokerInsuranceTranDtlRt pRt);
         Task<GetPokerChipAmtAndLeaveAmtTypeRp> GetPokerChipAmtAndLeaveAmtTypeAsync();
@@ -43,5 +44,6 @@ namespace RollsMary.Poker.Service {
         Task<GetPokerAgentRollDtl_ByRowIDRp> GetPokerAgentRollDtl_ByRowIDAsync(GetPokerAgentRollDtl_ByRowIDRt pRt);
         Task<SetProcessPokerAgentRollRp> SetProcessPokerAgentRollAsync(SetProcessPokerAgentRollRt pRt);
         GetPokerCompanyLstRp GetPokerCompanyLst();
+        Task<GetPokerCommRateByAgentCodeInRp> GetPokerCommRateByAgentCodeInAsync(GetPokerCommRateByAgentCodeInRt pRt);
     }
 }

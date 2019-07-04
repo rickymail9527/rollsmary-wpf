@@ -538,7 +538,7 @@ namespace RollsMary.Data.Infos.Poker {
             try {
                 using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GenPokerCommRate(pRt.pAgentCodeIn, pRt.pYearMth).ToList();
+                    _rtnList = _dc.GenPokerCommRate(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pIncludeDownLv).ToList();
                 }
                 return _rtnList;
             } catch (Exception _ex) {
@@ -755,6 +755,20 @@ namespace RollsMary.Data.Infos.Poker {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetPokerCompanyLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetPokerCommRateByAgentCodeInResult> GetPokerCommRateByAgentCodeIn(GetPokerCommRateByAgentCodeInRt pRt) {
+            List<GetPokerCommRateByAgentCodeInResult> _rtnList = null;
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetPokerCommRateByAgentCodeIn(pRt.pAgentCodeIn, pRt.pYearMth).ToList();
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetPokerCommRateByAgentCodeIn", _ex);
                 throw new Exception(_ex.Message);
             }
         }
