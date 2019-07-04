@@ -14116,6 +14116,9 @@
   <data name="typeLASTESTWINLOSS_Core" xml:space="preserve">
     <value>最近輸贏數</value>
   </data>
+  <data name="typePOKERLASTESTWINLOSS_Core" xml:space="preserve">
+    <value>POKER最近輸贏數</value>
+  </data>
   <data name="typeLEADINGSERVICEDTL_Core" xml:space="preserve">
     <value>警察開路預訂資料</value>
   </data>
@@ -31771,5 +31774,8 @@
   </data>
   <data name="txtPokerPlayEndGame" xml:space="preserve">
     <value>玩家已離場</value>
+  </data>
+  <data name="poker_msgCommRateCanNotMoreThanLv3" xml:space="preserve">
+    <value>佣金率不可以超過上線玩家</value>
   </data>
 </root>

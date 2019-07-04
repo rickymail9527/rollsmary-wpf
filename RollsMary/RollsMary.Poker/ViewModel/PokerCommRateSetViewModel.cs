@@ -202,6 +202,15 @@ namespace RollsMary.Poker.ViewModel {
                     return false;
                 }
             }
+
+            if (EReturnPokerCommRateLst.Count() > 0) {
+                var __MaxCommRate = EReturnPokerCommRateLst.Where(x => x.AgentCodeIn == _spvm.UcAgentCodeVM.wAgentCodeIn).ToList().FirstOrDefault() != null ? EReturnPokerCommRateLst.Where(x => x.AgentCodeIn == _spvm.UcAgentCodeVM.wAgentCodeIn).ToList().FirstOrDefault().CommRate : 0;
+                var __Count = EReturnPokerCommRateLst.Where(x => x.CommRate > __MaxCommRate).ToList().Count();
+                if (__Count > 0) {
+                    ShowMessage(DialogType.Caution, Lang.poker_msgCommRateCanNotMoreThanLv3);
+                    return false;
+                }
+            }
             return base.Before_SaveCommand();
         }
 
@@ -308,7 +317,7 @@ namespace RollsMary.Poker.ViewModel {
                 __SetPokerCommSetRt.pLst = __TempData.ToArray();
 
                 __SetPokerCommSetRp = await _repository.SetPokerCommSetAsync(__SetPokerCommSetRt);
-
+                Run_SearchCommand();
 
                 if (__SetPokerCommSetRp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);

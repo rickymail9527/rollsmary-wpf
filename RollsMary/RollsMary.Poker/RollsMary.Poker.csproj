@@ -136,6 +136,7 @@
     <Compile Include="Model\Extend\GetPokerTranCentreRequestResult.cs" />
     <Compile Include="Model\Extend\GetPokerTranCentreResponse_ByRowIDResult.cs" />
     <Compile Include="Model\PokerCentreConfirmModel.cs" />
+    <Compile Include="Model\RemarkDataModel.cs" />
     <Compile Include="Service References\PokerService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -148,6 +149,7 @@
     <Compile Include="ViewModel\PokerDtlViewModel.cs" />
     <Compile Include="ViewModel\PokerCommRateSetViewModel.cs" />
     <Compile Include="ViewModel\PokerLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PlaceRemarkViewModel.cs" />
     <Compile Include="ViewModel\Popup\PokerAmtTypeViewModel.cs" />
     <Compile Include="ViewModel\Popup\PokerQueueDtlViewModel.cs" />
     <Compile Include="ViewModel\Popup\PokerRatioViewModel.cs" />
@@ -178,6 +180,9 @@
     </Compile>
     <Compile Include="View\PokerLstView.xaml.cs">
       <DependentUpon>PokerLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PlaceRemarkView.xaml.cs">
+      <DependentUpon>PlaceRemarkView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PokerAmtTypeView.xaml.cs">
       <DependentUpon>PokerAmtTypeView.xaml</DependentUpon>
@@ -266,6 +271,9 @@
     <None Include="Service References\PokerService\PokerService8.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\PokerService\PokerService81.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GenPokerCommRateRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -279,6 +287,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerChipAmtAndLeaveAmtTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerCompanyLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerInsuranceRatioRp.datasource">
@@ -422,6 +433,10 @@
     <Page Include="View\PokerLstView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PlaceRemarkView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PokerAmtTypeView.xaml">
       <Generator>MSBuild:Compile</Generator>

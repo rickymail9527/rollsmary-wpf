@@ -1244,7 +1244,7 @@
         public const string POPPOPUPPOKERINSURANCEDTL = "POPPOPUPPOKERINSURANCEDTL";
         public const string POKERQUEUELSTMANAGEMENT = "POKERQUEUELSTMANAGEMENT";
         public const string POKERQUEUEDTL = "POKERQUEUEDTL";
-
+        public const string POKERREMARK = "POKERQUEUEDTL";
         // KPI
         public const string KPICOMMSETLST = "KPICOMMSETLST";
         public const string KPICOMMSETDTL = "KPICOMMSETDTL";
@@ -1293,7 +1293,7 @@
         //電投記錄管理,上下數Popup
         public const string POPUPSCMV3TELEBETTRANCHECKOUT = "POPUPSCMV3TELEBETTRANCHECKOUT";
 
-                              
+
 
         //--V4---------------------------------------------------------------------------------------------
         public const string SUNERP_REMITTANCE = "SUNERP_REMITTANCE";

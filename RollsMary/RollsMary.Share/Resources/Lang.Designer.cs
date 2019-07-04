@@ -14659,6 +14659,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 佣金率不可以超過上線玩家.
+        /// </summary>
+        public static string poker_msgCommRateCanNotMoreThanLv3 {
+            get {
+                return ResourceManager.GetString("poker_msgCommRateCanNotMoreThanLv3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不可以超過100%.
         /// </summary>
         public static string poker_msgTotalInsRatioRateCanNotMoreThan100_ {
@@ -72353,6 +72362,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOKERINSURANCETRAN_Core {
             get {
                 return ResourceManager.GetString("typePOKERINSURANCETRAN_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to POKER最近輸贏數.
+        /// </summary>
+        public static string typePOKERLASTESTWINLOSS_Core {
+            get {
+                return ResourceManager.GetString("typePOKERLASTESTWINLOSS_Core", resourceCulture);
             }
         }
         

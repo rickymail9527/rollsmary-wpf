@@ -39,6 +39,7 @@ namespace RollsMary.Poker.ViewModel {
                 SimpleIoc.Default.Register<PokerQueueLstManagementViewModel>();
                 SimpleIoc.Default.Register<PokerQueueDtlViewModel>();
                 SimpleIoc.Default.Register<PokerAgentRollLstViewModel>();
+                SimpleIoc.Default.Register<PlaceRemarkViewModel>();
 
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
@@ -62,6 +63,7 @@ namespace RollsMary.Poker.ViewModel {
                 SimpleIoc.Default.Register<PokerQueueLstManagementViewModel>();
                 SimpleIoc.Default.Register<PokerQueueDtlViewModel>();
                 SimpleIoc.Default.Register<PokerAgentRollLstViewModel>();
+                SimpleIoc.Default.Register<PlaceRemarkViewModel>();
             }
 
         }
@@ -203,6 +205,12 @@ namespace RollsMary.Poker.ViewModel {
             return _vm;
         }
 
+        public static PlaceRemarkViewModel PlaceRemarkViewModel(string pKey) {
+            string _key = Func.Get_RealKey<PlaceRemarkViewModel>(pKey);
+            PlaceRemarkViewModel _vm = ServiceLocator.Current.GetInstance<PlaceRemarkViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -226,6 +234,7 @@ namespace RollsMary.Poker.ViewModel {
             SimpleIoc.Default.Unregister<PokerQueueLstManagementViewModel>();
             SimpleIoc.Default.Unregister<PokerQueueDtlViewModel>();
             SimpleIoc.Default.Unregister<PokerAgentRollLstViewModel>();
+            SimpleIoc.Default.Unregister<PlaceRemarkViewModel>();
         }
 
 
