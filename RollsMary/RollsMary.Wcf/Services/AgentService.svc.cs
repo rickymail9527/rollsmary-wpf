@@ -171,6 +171,24 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetPokerCustWinLossTranListRp GetPokerCustWinLossTranList(GetPokerCustWinLossTranListRt pRt) {
+            GetPokerCustWinLossTranListRp _rp = new GetPokerCustWinLossTranListRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetPokerCustWinLossTranList(pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pStartDate, pRt.pEndDate, pRt.bSort, pRt.bPageSize, pRt.bPageNum, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = new List<Data.DataContext.AgentContext.GetPokerCustWinLossTranListResult>();
+            }
+
+            return _rp;
+        }
+
+
         public GetCustWinLossTranList_MDDRp GetCustWinLossTranList_MDD(GetCustWinLossTranList_MDDRt pRt) {
             GetCustWinLossTranList_MDDRp _rp = new GetCustWinLossTranList_MDDRp();
 

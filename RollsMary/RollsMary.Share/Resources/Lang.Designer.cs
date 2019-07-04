@@ -72357,6 +72357,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to POKER最近輸贏數.
+        /// </summary>
+        public static string typePOKERLASTESTWINLOSS_Core {
+            get {
+                return ResourceManager.GetString("typePOKERLASTESTWINLOSS_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 德州撲克管理.
         /// </summary>
         public static string typePOKERLST_Core {

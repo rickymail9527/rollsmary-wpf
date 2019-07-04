@@ -67,6 +67,14 @@ namespace RollsMary.Wcf.Interfaces {
 
         GetCustWinLossTranListRp GetCustWinLossTranList(GetCustWinLossTranListRt pRt);
 
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerCustWinLossTranList")]
+
+        GetPokerCustWinLossTranListRp GetPokerCustWinLossTranList(GetPokerCustWinLossTranListRt pRt);
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossTranList_MDD")]
