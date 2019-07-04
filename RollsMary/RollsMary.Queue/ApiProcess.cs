@@ -1512,12 +1512,15 @@ namespace RollsMary.Queue {
                         try {
                             pData.wSpParam = pData.wSpParam.Replace(" ", "");
                             spParamLst = pData.wSpParam.Split(',');
+                            string _pTranType = string.Empty;
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pDate")) {
                                     pDate = DateTime.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                                } else if (spParam.StartsWith("@pTranType")) {
+                                    _pTranType = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
-                            ProcessSCMv3MoreThanEightMillionDailySMS(pDate);
+                            ProcessSCMv3MoreThanEightMillionDailySMS(pDate,_pTranType);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
