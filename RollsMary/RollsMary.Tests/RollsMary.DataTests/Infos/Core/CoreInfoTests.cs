@@ -2,7 +2,7 @@
 using NUnit.Framework;
 using RollsMary.Data.DataContext.CoreContext;
 using RollsMary.Data.DataContext.CRMDataContext;
-using RollsMary.Data.DataContext.Core_SUNERPContext;
+using RollsMary.Data.DataContext.SUNERP.CoreContext;
 using RollsMary.Data.RequestModels.Core;
 using RollsMary.UnitTest;
 using RollsMary.UnitTest.Models;

@@ -59,8 +59,15 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentCheckInByCage(JsonConvert.DeserializeObject<CRMDB_GetAgentCheckInByCageRt>(_t.wInputJson));
                         _rtnList = new List<CRMDB_GetAgentCheckInByCageLst>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentCheckInByCageLst();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new CRMDB_GetAgentCheckInByCageLst();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -108,8 +115,15 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentFollow(JsonConvert.DeserializeObject<CRMDB_GetAgentFollowRt>(_t.wInputJson));
                         _rtnList = new List<CRMDB_GetAgentFollowLst>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentFollowLst();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new CRMDB_GetAgentFollowLst();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -157,8 +171,15 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentHSCheckIn(JsonConvert.DeserializeObject<CRMDB_GetAgentHSCheckInRt>(_t.wInputJson));
                         _rtnList = new List<CRMDB_GetAgentHSCheckInLst>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentHSCheckInLst();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new CRMDB_GetAgentHSCheckInLst();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -206,8 +227,15 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentHSCredit(JsonConvert.DeserializeObject<CRMDB_GetAgentHSCreditRt>(_t.wInputJson));
                         _rtnList = new List<CRMDB_GetAgentHSCreditLst>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentHSCreditLst();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new CRMDB_GetAgentHSCreditLst();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -255,8 +283,15 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentHSExpense(JsonConvert.DeserializeObject<CRMDB_GetAgentHSExpenseRt>(_t.wInputJson));
                         _rtnList = new List<CRMDB_GetAgentHSExpenseLst>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentHSExpenseLst();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new CRMDB_GetAgentHSExpenseLst();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -304,8 +339,15 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentHSRolling(JsonConvert.DeserializeObject<CRMDB_GetAgentHSRollingRt>(_t.wInputJson));
                         _rtnList = new List<CRMDB_GetAgentHSRollingLst>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentHSRollingLst();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new CRMDB_GetAgentHSRollingLst();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -353,8 +395,15 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentHSWinLoss(JsonConvert.DeserializeObject<CRMDB_GetAgentHSWinLossRt>(_t.wInputJson));
                         _rtnList = new List<CRMDB_GetAgentHSWinLoss>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentHSWinLoss();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new CRMDB_GetAgentHSWinLoss();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -402,8 +451,15 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentInfo(JsonConvert.DeserializeObject<CRMDB_GetAgentInfoRt>(_t.wInputJson));
                         _rtnList = new List<CRMDB_GetAgentInfo>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentInfo();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new CRMDB_GetAgentInfo();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -451,8 +507,15 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentInHouseSummary(JsonConvert.DeserializeObject<CRMDB_GetAgentInHouseSummaryRt>(_t.wInputJson));
                         _rtnList = new List<AgentSummaryPlaceLst>();
-                        if (_result == null) {
-                            _result = new AgentSummaryPlaceLst();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new AgentSummaryPlaceLst();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -500,8 +563,15 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentLastTran(JsonConvert.DeserializeObject<CRMDB_GetAgentLastTranRt>(_t.wInputJson));
                         _rtnList = new List<CRMDB_GetAgentLastTran>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentLastTran();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new CRMDB_GetAgentLastTran();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -549,8 +619,15 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentRelatedAccount(JsonConvert.DeserializeObject<CRMDB_GetAgentRelatedAccountRt>(_t.wInputJson));
                         _rtnList = new List<CRMDB_GetAgentRelatedAccountLst>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentRelatedAccountLst();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new CRMDB_GetAgentRelatedAccountLst();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -598,8 +675,15 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentTreeView(JsonConvert.DeserializeObject<CRMDB_GetAgentTreeViewRt>(_t.wInputJson));
                         _rtnList = new List<CRMDB_GetAgentTreeViewLst>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentTreeViewLst();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new CRMDB_GetAgentTreeViewLst();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
