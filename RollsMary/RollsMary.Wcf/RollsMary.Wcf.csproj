@@ -508,6 +508,7 @@
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeLabelRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentProfileAppsSettingRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentUpLvlAccountTypeByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetPokerCustWinLossTranListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetRemittanceLabelRp.cs" />
     <Compile Include="ResponseModels\Agent\GetCustWinLossTranEditLogRp.cs" />
     <Compile Include="ResponseModels\Agent\GetIOURejectLogRp.cs" />

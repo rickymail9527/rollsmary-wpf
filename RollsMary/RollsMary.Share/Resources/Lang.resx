@@ -14116,6 +14116,9 @@
   <data name="typeLASTESTWINLOSS_Core" xml:space="preserve">
     <value>最近輸贏數</value>
   </data>
+   <data name="typePOKERLASTESTWINLOSS_Core" xml:space="preserve">
+    <value>POKER最近輸贏數</value>
+  </data>
   <data name="typeLEADINGSERVICEDTL_Core" xml:space="preserve">
     <value>警察開路預訂資料</value>
   </data>

@@ -288,6 +288,23 @@ namespace RollsMary.Data.Infos.Agent {
             return _rtnList;
         }
 
+        public List<GetPokerCustWinLossTranListResult> GetPokerCustWinLossTranList(string pAgentCodeIn, string pLineGrp, DateTime? pStartDate, DateTime? pEndDate, string pSort, int pPageSize, int pPageNum, ref string pMsg) {
+            List<GetPokerCustWinLossTranListResult> _rtnList = new List<GetPokerCustWinLossTranListResult>();
+
+            try {
+
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
+                    _rtnList = _dc.GetPokerCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pSort, pPageSize, pPageNum, ref pMsg).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
+
         public List<GetCustWinLossTranList_MDDResult> GetCustWinLossTranList_MDD(GetCustWinLossTranList_MDDRt pRt, ref string pMsg) {
             List<GetCustWinLossTranList_MDDResult> _rtnList = new List<GetCustWinLossTranList_MDDResult>();
 
