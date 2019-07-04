@@ -745,7 +745,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetPokerSettlement(JsonConvert.DeserializeObject<SetPokerSettlementRt>(_t.wInputJson));
+                                _rtnList = __info.SetPokerSettlement(JsonConvert.DeserializeObject<SetPokerSettlementRt>(_t.wInputJson), "set_poker_tran_settlement");
                                 if (_rtnList != null) {
                                     _t.wRtnErrCode = 0;
                                     _t.wRtnMsg = "OK";
