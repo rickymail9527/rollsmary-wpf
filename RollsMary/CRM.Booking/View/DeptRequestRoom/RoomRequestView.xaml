@@ -2371,7 +2371,7 @@
                             </GridViewColumn>
                             <!--  重視程度  -->
                             <GridViewColumn Width="26">
-                                <GridViewColumnHeader IsHitTestVisible="False" />
+                                <GridViewColumnHeader Width="10" skin:GridViewHeader.CanResizeColumn="False" SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}" SortBehavior.SortMethod="Manual" SortBehavior.SortProperty="ImportantLevel" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock

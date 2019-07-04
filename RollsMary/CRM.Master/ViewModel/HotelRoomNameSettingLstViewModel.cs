@@ -409,7 +409,6 @@ namespace CRM.Master.ViewModel {
                             wUpdBy = _wUpdBy,
                             wStatus = 'T',
                             wCanExtBedType = result.wCanExtBedType,
-                            wCanRefund = result.wCanRefund,
                             wIsSunTrip = result.wIsSunTrip
                         }
                     };
