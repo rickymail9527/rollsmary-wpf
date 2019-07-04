@@ -1351,6 +1351,21 @@ namespace RollsMary.Data.Infos.Store {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<DataContext.SUNERP.StoreContext.GetTelebetPropsChipTranListByRowIDResult> GetTelebetPropsChipTranListByRowID(GetTelebetPropsChipTranListByRowIDRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.StoreContext.GetTelebetPropsChipTranListByRowIDResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetTelebetPropsChipTranListByRowID(pRt.pRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
         #endregion  "SUNERP db"
 
     }

@@ -99,6 +99,9 @@ namespace RollsMary.Store.Service {
         Task<SendOpTeleBetMonitoringSMSRp> SendOpTeleBetMonitoringSMSAsync(SendOpTeleBetMonitoringSMSRt pRt);
 
         Task<SetTelebetPropsChipTranByRowIdRp> SetTelebetPropsChipTranByRowIdAsync(long telebetPropsChipRowId, string inputGuid, long pUpdBy);
+
+        Task<GetTelebetPropsChipTranListByRowIDRp> GetTelebetPropsChipTranListByRowID(GetTelebetPropsChipTranListByRowIDRt pRt);
+
         #endregion "SUNERP"
     }
 }

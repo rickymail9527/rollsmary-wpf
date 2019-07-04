@@ -1026,6 +1026,24 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetTelebetPropsChipTranListByRowIDRp GetTelebetPropsChipTranListByRowID(GetTelebetPropsChipTranListByRowIDRt pRt) {
+            GetTelebetPropsChipTranListByRowIDRp _rp = new GetTelebetPropsChipTranListByRowIDRp();
+
+            string _msg = String.Empty;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetTelebetPropsChipTranListByRowID(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
         #endregion "SUNERP"
     }
 }

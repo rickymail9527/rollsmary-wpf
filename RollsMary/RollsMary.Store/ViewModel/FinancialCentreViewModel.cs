@@ -4887,6 +4887,12 @@ namespace RollsMary.Store.ViewModel {
                             pTelebetTranDtlRowID = wTelebetTranDtlRowID
                         }, !(PageActionType == ActionType.INSERT));
                     }
+                    
+                    //check [mFlowSet]-FunctionCD - SCMv3_PropsChip
+                    if (ParamIn.bFlowCd == "SCMv3_PropsChip") {
+                        GetTelebetPropsChipTranListByRowID_SysStatus(((FinancialCentreModel)ParamIn).wPropsChipRowID);
+                    }
+
                 } else if (_RtnResult) {
                     switch (ParamIn.bFlowCd) {
                         case "IVR_Chip_WithDrawal":
@@ -6744,6 +6750,31 @@ namespace RollsMary.Store.ViewModel {
 
         private async void UpdateTelebetPropsChipTran(long telebetPropsChipRowId,string inputGuid,long pUpdBy) {
             await __repository.SetTelebetPropsChipTranByRowIdAsync(telebetPropsChipRowId, inputGuid, pUpdBy);
+        }
+
+        public async void GetTelebetPropsChipTranListByRowID_SysStatus(long rowId) {
+            GetTelebetPropsChipTranListByRowIDRp _u = await __repository.GetTelebetPropsChipTranListByRowID(new GetTelebetPropsChipTranListByRowIDRt() { pRowID = rowId });
+
+            if (_u.wRecordCount > 0) {
+                GetTelebetPropsChipTranListByRowIDResult _data = _u.wLst.FirstOrDefault();
+                if (_data.SysStatus == 'S') {
+                    Set_FlowPage(new FlowModel() {
+                        bFunctionCd = FunctionCd,
+                        bFlowCd = FlowCd,
+                        bActionType = ActionType.EDIT,
+                        pTelebetTranDtlRowID = rowId
+                    }, !(PageActionType == ActionType.INSERT), 999);
+                } else if (_data.SysStatus == 'I') {
+                    return;
+                }
+            } else {
+                Set_FlowPage(new FlowModel() {
+                    bFunctionCd = FunctionCd,
+                    bFlowCd = FlowCd,
+                    bActionType = ActionType.EDIT,
+                    pTelebetTranDtlRowID = rowId
+                }, !(PageActionType == ActionType.INSERT), 999);
+            }
         }
 
         private async void SetChipTranMapping(SetChipTranMappingRt pRt) {
