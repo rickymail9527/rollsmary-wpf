@@ -144,7 +144,7 @@
                                 <Setter.Value>
                                     <ControlTemplate TargetType="{x:Type ComboBoxItem}">
                                         <TextBlock HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
-                                            <Run Text="   " FontSize="16" FontFamily="{IconFontFamily}"/>
+                                            <Run Text="   " FontSize="16" FontFamily="{IconFontFamily}" />
                                             <Run Text="{Binding Title}" />
                                         </TextBlock>
                                     </ControlTemplate>
@@ -230,8 +230,8 @@
                             DisplayMemberPath="Title"
                             Background="{StaticResource Faded_Purple_FF6B62B3}"
                             Style="{StaticResource CalendarCombBoxStyle}"
-                            ItemsSource="{Binding CalendarViewLst, Mode=OneWay}" 
-                            Visibility="{Binding IsWeekCalendarVisible, Converter={ValueToVisibility VisibleMode=VisibleOrHidden}, ConverterParameter='True'}"/>
+                            ItemsSource="{Binding CalendarViewLst, Mode=OneWay}"
+                            Visibility="{Binding IsWeekCalendarVisible, Converter={ValueToVisibility VisibleMode=VisibleOrHidden}, ConverterParameter='True'}" />
                         <!--  預留一個Button寬度的間隔  -->
                         <Rectangle DockPanel.Dock="Right" Width="90" />
                         <ListBox DockPanel.Dock="Right" Style="{StaticResource DeptListBoxStyle}" SelectedItem="{Binding SelectedDept}" ItemsSource="{Binding DeptLst, Mode=OneWay, IsAsync=True}" />
@@ -244,7 +244,12 @@
                     </DockPanel>
                     <Rectangle Height="2" Margin="0,15,27,15" Fill="{StaticResource Faded_Blue_FF347BCC}" />
                 </StackPanel>
-                <ScrollViewer Name="BodyViewer" Padding="0,64,10,16" ScrollViewerProxy.CanScroll="True" HorizontalScrollBarVisibility="Disabled">
+                <ScrollViewer
+                    Name="BodyViewer"
+                    Padding="0,64,10,16"
+                    ScrollViewerProxy.CanScroll="True"
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="{Binding ElementName=CalendarSwitchButton, Path=SelectedValue, Converter={ValueSelector TrueValue='Disabled', FalseValue='Auto'}, ConverterParameter='Hotel'}">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="6*" />
@@ -283,23 +288,24 @@
                         </StackPanel>
                         <!--  WeekCalendar（酒店房數列表）  -->
                         <!--  可見性：酒店房數列表可見 && (CalendarSwitchButton.SelectedValue="Hotel" || CalendarSwitchButton.SelectedValue="HotelRoom")  -->
-                        <StackPanel Grid.Row="1" Grid.ColumnSpan="3">
-                            <StackPanel.Visibility>
+                        <!--  OP#30766，房額總表整版顯示  -->
+                        <DockPanel Grid.Row="1" Grid.ColumnSpan="3" Grid.RowSpan="{Binding ElementName=CalendarSwitchButton, Path=SelectedValue, Converter={ValueSelector TrueValue='3', FalseValue='1'}, ConverterParameter='Hotel'}">
+                            <DockPanel.Visibility>
                                 <MultiBinding Converter="{MultiBooleanToVisibility Operation=And, VisibleMode=VisibleOrCollapsed}">
                                     <Binding Path="IsWeekCalendarVisible" />
                                     <Binding ElementName="CalendarSwitchButton" Path="SelectedValue" Converter="{InList}" ConverterParameter="Hotel,HotelRoom" />
                                 </MultiBinding>
-                            </StackPanel.Visibility>
+                            </DockPanel.Visibility>
                             <local:WeekCalendarView
                                 DataContext="{Binding WeekCalendarVM, Mode=OneWay}"
-                                MaxHeight="515"
+                                MaxHeight="{Binding ElementName=CalendarSwitchButton, Path=SelectedValue, Converter={ValueSelector TrueValue='515', FalseValue='Auto', Operator=NotEqual}, ConverterParameter='Hotel'}"
                                 MinHeight="{Binding RelativeSource={RelativeSource Self}, Path=IsWeekCalendarVisible, Converter={ValueSelector TrueValue='400', FalseValue='Auto'}, ConverterParameter='True'}"
                                 PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}"
                                 WeekCalendarType="{Binding ElementName=CalendarSwitchButton, Path=SelectedValue}" />
-                        </StackPanel>
+                        </DockPanel>
 
                         <!--  RoomRequest  -->
-                        <DockPanel Grid.Row="3" Grid.ColumnSpan="3" Height="{Binding ElementName=BodyViewer, Path=ActualHeight, Converter={StaticResource MinusCalculationConverter}, ConverterParameter=64}">
+                        <DockPanel Grid.Row="3" Grid.ColumnSpan="3" Height="{Binding ElementName=BodyViewer, Path=ActualHeight, Converter={StaticResource MinusCalculationConverter}, ConverterParameter=64}" Visibility="{Binding ElementName=CalendarSwitchButton, Path=SelectedValue, Converter={ValueToVisibility Operator=NotEqual, VisibleMode=VisibleOrCollapsed}, ConverterParameter='Hotel'}">
                             <local:RoomRequestView x:Name="RoomRequest" DataContext="{Binding RoomRequestVM, Mode=OneWay}" PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}" />
                         </DockPanel>
                     </Grid>

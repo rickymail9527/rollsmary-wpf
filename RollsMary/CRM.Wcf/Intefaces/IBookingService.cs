@@ -853,6 +853,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRoomActionLogByDeptRespRoomRid")]
         GetDeptRoomActionLogByDeptRespRoomRidRp GetDeptRoomActionLogByDeptRespRoomRid(GetDeptRoomActionLogByDeptRespRoomRidRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRoomOptions")]
+        GetDeptRoomOptionsRp GetDeptRoomOptions(GetDeptRoomOptionsRt pRt);
         #endregion
 
         #region Cash Transfer

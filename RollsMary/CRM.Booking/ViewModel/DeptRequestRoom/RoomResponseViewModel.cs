@@ -184,6 +184,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             } else if (LoginDept == "CS_ROOM" && _roomResponse.RowId > 0 && new[] { "P", "C" }.Contains(_roomResponse.OldResponseStatus) && this.FollowedStaffRid.GetValueOrDefault(0) <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtFollowStaffTitle));
                 return false;
+            } else if (_roomResponse.RowId <= 0 && _roomResponse.CheckInDate < DateTime.Today) {
+                ShowMessage(DialogType.Caution, Lang.txtCheckInDateLessThanTodayError);
+                return false;
+            } else if (_roomResponse.RowId > 0 && (_roomResponse.OldResponseStatus == "NEW" || _roomResponse.OldResponseStatus == "P")  && _roomResponse.CheckInDate < DateTime.Today) {
+                if (MessageBox.Show(Lang.txtCheckInDateLessThanTodayTips, string.Empty, MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
+                    return false;
+                }
             } else {
                 if (_roomResponse.RowId > 0 && (_roomResponse.OldDeptStatus == "CB" && _roomResponse.DeptStatus == "RA") || (_roomResponse.OldDeptStatus == "RA" && _roomResponse.DeptStatus == "CB")) {
                     if (MessageBox.Show(string.Format(Lang.txtChangeDeptStatus.Replace("/r/n", "\r\n"), _roomResponse.DeptStatusLst.First(x => x.Key == _roomResponse.DeptStatus).Title)) == MessageBoxResult.No) {
