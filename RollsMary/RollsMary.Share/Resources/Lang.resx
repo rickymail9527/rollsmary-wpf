@@ -1006,7 +1006,7 @@
     <value>更新</value>
   </data>
   <data name="global_btnRegister" xml:space="preserve">
-    <value>注冊</value>
+    <value>註冊</value>
   </data>
   <data name="global_btnReject" xml:space="preserve">
     <value>不批准</value>
@@ -1024,7 +1024,7 @@
     <value>重設戶口認証密碼</value>
   </data>
   <data name="global_btnResetRegister" xml:space="preserve">
-    <value>重置注冊</value>
+    <value>重置註冊</value>
   </data>
   <data name="global_btnReturn" xml:space="preserve">
     <value>歸還</value>
@@ -31568,10 +31568,10 @@
   <data name="global_SCSMS" xml:space="preserve">
     <value>SMS(SC)</value>
   </data>
- <data name="txtStoreName" xml:space="preserve">
+  <data name="txtStoreName" xml:space="preserve">
     <value>商店名稱</value>
   </data>
- <data name="typeAGENTSMSMESSAGE_Core" xml:space="preserve">
+  <data name="typeAGENTSMSMESSAGE_Core" xml:space="preserve">
     <value>新增訊息設定</value>
   </data>
   <data name="typeAGENTSMSMESSAGESET_Core" xml:space="preserve">
@@ -31605,4 +31605,3 @@
     <value>批准資料(道具碼)</value>
   </data>
 </root>
-

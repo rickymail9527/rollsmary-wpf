@@ -3436,7 +3436,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 注冊.
+        ///   Looks up a localized string similar to 註冊.
         /// </summary>
         public static string global_btnRegister {
             get {
@@ -3499,7 +3499,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 重置注冊.
+        ///   Looks up a localized string similar to 重置註冊.
         /// </summary>
         public static string global_btnResetRegister {
             get {
