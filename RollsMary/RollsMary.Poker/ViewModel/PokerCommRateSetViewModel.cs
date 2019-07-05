@@ -428,9 +428,10 @@ namespace RollsMary.Poker.ViewModel {
                         });
                     } else {
                         if (PokerCommRateLst_Old.Where(m => m.AgentCodeIn == _spvm.UcAgentCodeVM.wAgentCodeIn && m.YearMth == _spvm.UcDateVM.wYearMth).FirstOrDefault() != null) {
-                            if ((wDefalultDownLvlCommRate != PokerCommRateLst_Old.Where(m => m.AgentCodeIn == _spvm.UcAgentCodeVM.wAgentCodeIn && m.YearMth == _spvm.UcDateVM.wYearMth).FirstOrDefault().DefalultDownLvlCommRate) && (__TempData.Count() == 0)) {
-                                GetPokerCommRateByAgentCodeInResult _upLvlAgent = PokerCommRateLst_Old.Where(m => m.AgentCodeIn == _spvm.UcAgentCodeVM.wAgentCodeIn && m.YearMth == _spvm.UcDateVM.wYearMth).FirstOrDefault();
-
+                            GetPokerCommRateByAgentCodeInResult _upLvlAgent = PokerCommRateLst_Old.Where(m => m.AgentCodeIn == _spvm.UcAgentCodeVM.wAgentCodeIn && m.YearMth == _spvm.UcDateVM.wYearMth).FirstOrDefault();
+                            if ((wDefalultDownLvlCommRate != PokerCommRateLst_Old.Where(m => m.AgentCodeIn == _spvm.UcAgentCodeVM.wAgentCodeIn && m.YearMth == _spvm.UcDateVM.wYearMth).FirstOrDefault().DefalultDownLvlCommRate)
+                                && (item.CommRate == _upLvlAgent.CommRate)
+                                ) {
                                 __TempData.Add(new PokerCommSetItem() {
                                     RowID = _upLvlAgent.RowID,
                                     AgentCodeIn = _upLvlAgent.AgentCodeIn,
