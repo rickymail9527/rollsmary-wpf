@@ -469,23 +469,27 @@ namespace RollsMary.Poker.ViewModel {
         private void AddAgent(object pItem) {
             var _r = pItem as GenPokerCommRateResult;
             try {
-                //  StaffFollowDtlList.Add();
-                EReturnPokerCommRateLst.Add(new GetPokerCommRateByAgentCodeInResult() {
-                    RowID = 0,
-                    AgentCodeIn = _r.AgentCodeIn,
-                    AgentCode_Display = _r.AgentCode_Display,
-                    CName = _r.CName,
-                    CommRate = _r.CommRate,
-                    YearMth = _spvm.UcDateVM.wYearMth,
-                    RecStatus = Convert.ToChar(_r.RecStatus),
-                    UpdBy = base.UpdateUserRid ?? 0,
-                    UpdByCName = _r.UpdByCName,
-                    UpdDT = DateTime.UtcNow.AddHours(8),
-                    CrtBy = base.UpdateUserRid ?? 0,
-                    CrtTimestamp = DateTime.UtcNow.AddHours(8),
-                    RecordState = "I"
-                });
-                AgentLst.Remove(AgentLst.FirstOrDefault(m => m.AgentCodeIn == _r.AgentCodeIn));
+                if (EReturnPokerCommRateLst.Where(q => q.AgentCodeIn == _r.AgentCodeIn).Any()) {
+                    ShowMessage(DialogType.Caution, Lang.msgRecordIsOverlayed);
+                } else {
+                    //  StaffFollowDtlList.Add();
+                    EReturnPokerCommRateLst.Add(new GetPokerCommRateByAgentCodeInResult() {
+                        RowID = 0,
+                        AgentCodeIn = _r.AgentCodeIn,
+                        AgentCode_Display = _r.AgentCode_Display,
+                        CName = _r.CName,
+                        CommRate = _r.CommRate,
+                        YearMth = _spvm.UcDateVM.wYearMth,
+                        RecStatus = Convert.ToChar(_r.RecStatus),
+                        UpdBy = base.UpdateUserRid ?? 0,
+                        UpdByCName = _r.UpdByCName,
+                        UpdDT = DateTime.UtcNow.AddHours(8),
+                        CrtBy = base.UpdateUserRid ?? 0,
+                        CrtTimestamp = DateTime.UtcNow.AddHours(8),
+                        RecordState = "I"
+                    });
+                    AgentLst.Remove(AgentLst.FirstOrDefault(m => m.AgentCodeIn == _r.AgentCodeIn));
+                }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, ex.Message);
             }
