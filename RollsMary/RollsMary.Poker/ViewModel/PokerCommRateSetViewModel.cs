@@ -560,7 +560,7 @@ namespace RollsMary.Poker.ViewModel {
         private void AddAgent(object pItem) {
             var _r = pItem as GenPokerCommRateResult;
             try {
-                if (EReturnPokerCommRateLst.Where(q => q.AgentCodeIn == _r.AgentCodeIn).Any()) {
+                if (EReturnPokerCommRateLst.Where(q => q.AgentCodeIn == _r.AgentCodeIn).Any() || _r.AgentCodeIn == _spvm.UcAgentCodeVM.wAgentCodeIn) {
                     ShowMessage(DialogType.Caution, Lang.msgRecordIsOverlayed);
                 } else {
                     //  StaffFollowDtlList.Add();
