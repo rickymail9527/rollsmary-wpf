@@ -53,7 +53,6 @@
             Style="{StaticResource TextStyle_ModuleHeader}"
             Text="{x:Static lang:Lang.typePOKERAGENTROLLLST_Core}" />
 
-        <!--  輸入轉碼  -->
         <DockPanel Width="1150" Visibility="{Binding VisCounterDtl, Converter={StaticResource BoolToVisibilityConverter}}">
             <Grid>
                 <Grid.RowDefinitions>
@@ -212,16 +211,16 @@
             </Grid>
         </DockPanel>
 
-        <ScrollViewer>
-            <Grid Width="700" Background="White">
+        <ScrollViewer Width="700">
+            <Grid Background="White">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="600" />
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="60" />
-                    <RowDefinition Height="60" />
-                    <RowDefinition Height="60" />
-                    <RowDefinition Height="60" />
+                    <RowDefinition Height="70" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="68" />
                     <RowDefinition Height="70" />
                     <RowDefinition Height="30" />
                     <RowDefinition Height="50" />
