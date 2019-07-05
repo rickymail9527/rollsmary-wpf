@@ -1769,8 +1769,8 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 CommAmt = item.CommAmt ?? 0,
                                 RollDT = item.RollDT,
                                 CurrCode = item.CurrCode,
-                                CashAmt = item.CashAmt + item.ChipBAmt,
-                                IOUAmt = item.IOUAmt
+                                CashAmt = item.CashAmtCommRate + item.ChipBAmtCommRate,
+                                IOUAmt = item.IOUAmtCommRate
                             });
 
                     }
