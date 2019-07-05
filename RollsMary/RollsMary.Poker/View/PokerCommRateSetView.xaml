@@ -39,19 +39,82 @@
                 <StackPanel DockPanel.Dock="Top">
 
                     <StackPanel Orientation="Vertical">
-                        <TextBlock
-                            HorizontalAlignment="Left"
-                            FontSize="15"
-                            FontWeight="Bold"
-                            Text="{x:Static lang:Lang.pokerDefalultDownLvlCommRate}" />
-                        <TextBox
-                            Width="150"
-                            Height="25"
-                            Margin="0,2,0,0"
-                            HorizontalAlignment="Left"
-                            IsEnabled="true"
-                            Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding wDefalultDownLvlCommRate, Mode=TwoWay}" />
+                        <Border
+                            x:Name="spForeingGameDtl"
+                            Margin="5"
+                            Padding="10"
+                            BorderBrush="LightGray"
+                            BorderThickness="1"
+                            CornerRadius="5">
+                            <StackPanel Orientation="Vertical">
+                                <StackPanel
+                                    Margin="0,0,0,5"
+                                    Orientation="Horizontal"
+                                    Visibility="Visible">
+                                    <TextBlock
+                                        Width="200"
+                                        HorizontalAlignment="Left"
+                                        FontSize="15"
+                                        FontWeight="Bold"
+                                        Text="{x:Static lang:Lang.wAgentName}" />
+                                    <TextBox
+                                        Width="150"
+                                        Height="25"
+                                        Margin="0,2,0,0"
+                                        HorizontalAlignment="Left"
+                                        IsEnabled="False"
+                                        Style="{StaticResource TextBoxStyle}"
+                                        Text="{Binding wUpLvlAgentCName, Mode=TwoWay}" />
+                                </StackPanel>
+
+                                <StackPanel
+                                    Margin="0,0,0,5"
+                                    Orientation="Horizontal"
+                                    Visibility="Visible">
+                                    <TextBlock
+                                        Width="200"
+                                        HorizontalAlignment="Left"
+                                        FontSize="15"
+                                        FontWeight="Bold"
+                                        Text="{x:Static lang:Lang.wPokerCommRate}" />
+                                    <TextBox
+                                        Width="150"
+                                        Height="25"
+                                        Margin="0,2,0,0"
+                                        HorizontalAlignment="Left"
+                                        IsEnabled="true"
+                                        Style="{StaticResource TextBoxStyle}"
+                                        Text="{Binding wUpLvlAgentCommRate, Mode=TwoWay}" />
+                                </StackPanel>
+
+                                <StackPanel
+                                    Margin="0,0,0,5"
+                                    Orientation="Horizontal"
+                                    Visibility="Visible">
+                                    <TextBlock
+                                        Width="200"
+                                        HorizontalAlignment="Left"
+                                        FontSize="15"
+                                        FontWeight="Bold"
+                                        Text="{x:Static lang:Lang.pokerDefalultDownLvlCommRate}" />
+                                    <TextBox
+                                        Width="150"
+                                        Height="25"
+                                        Margin="0,2,0,0"
+                                        HorizontalAlignment="Left"
+                                        IsEnabled="true"
+                                        Style="{StaticResource TextBoxStyle}"
+                                        Text="{Binding wDefalultDownLvlCommRate, Mode=TwoWay}" />
+                                </StackPanel>
+
+
+
+
+
+
+
+                            </StackPanel>
+                        </Border>
                     </StackPanel>
 
                 </StackPanel>
