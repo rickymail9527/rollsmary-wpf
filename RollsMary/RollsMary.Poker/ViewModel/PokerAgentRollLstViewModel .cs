@@ -303,7 +303,7 @@ namespace RollsMary.Poker.ViewModel {
                 IsShowReturnBtn = (__FundActionType == "FUND_IN") ? false : true;
 
                 if (__FundActionType == "FUND_IN") {
-                    HideColumns = "5";
+                    HideColumns = "0,5";
                 } else {
                     HideColumns = "";
                 }
@@ -608,6 +608,11 @@ namespace RollsMary.Poker.ViewModel {
             SaveData();
             base.Run_SaveCommand();
         }
+
+        public override void Run_ResetCommand() {
+            Reset();
+            base.Run_ResetCommand();
+        }
         #endregion
 
         #region public function
@@ -620,11 +625,12 @@ namespace RollsMary.Poker.ViewModel {
         }
 
         public override void Preload() {
+            Reset();
             Run_SearchCommand();
             //2019-04-24 確認出碼頁不需要返回按鈕
             SetCloseCommandEnable(false);
             IsShowReturnBtn = false;
-            HideColumns = "5";
+            HideColumns = "0,5";
 
             __IOUCommRate = decimal.Parse(SysInfo.mSysTable.Where(m => m.wItemCode == "POKER_IOU_COMMRATE").Select(s => s.wValue).FirstOrDefault()) / 100;
             __CashCommRate = decimal.Parse(SysInfo.mSysTable.Where(m => m.wItemCode == "POKER_CASH_COMMRATE").Select(s => s.wValue).FirstOrDefault()) / 100;
@@ -1250,6 +1256,13 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
+        public void Reset() {
+            selectedAgentRollTran = null;
+            PokerAgentRollDtlPResult?.Clear();
+            if (UcAgentVM != null) {
+                UcAgentVM.wAgentCodeIn = null;
+            }
+        }
         #endregion
     }
 }
