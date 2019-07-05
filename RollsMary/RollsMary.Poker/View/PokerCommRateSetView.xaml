@@ -29,7 +29,7 @@
 
         <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
         <DockPanel DockPanel.Dock="Bottom">
-            <StackPanel HorizontalAlignment="Right" DockPanel.Dock="Right">
+            <StackPanel HorizontalAlignment="left" DockPanel.Dock="Left">
                 <uc:UcPagerView DataContext="{Binding UcPagerVM}" />
             </StackPanel>
         </DockPanel>
