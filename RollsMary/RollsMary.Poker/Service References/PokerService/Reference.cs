@@ -2882,6 +2882,9 @@ namespace RollsMary.Poker.PokerService {
         private System.Nullable<System.DateTime> CrtTimestampField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> DefalultDownLvlCommRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RecStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2936,6 +2939,16 @@ namespace RollsMary.Poker.PokerService {
             }
             set {
                 this.CrtTimestampField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> DefalultDownLvlCommRate {
+            get {
+                return this.DefalultDownLvlCommRateField;
+            }
+            set {
+                this.DefalultDownLvlCommRateField = value;
             }
         }
         
@@ -12066,6 +12079,9 @@ namespace RollsMary.Poker.PokerService {
         private System.DateTime CrtTimestampField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> DefalultDownLvlCommRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char RecStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12170,6 +12186,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((this.CrtTimestampField.Equals(value) != true)) {
                     this.CrtTimestampField = value;
                     this.RaisePropertyChanged("CrtTimestamp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> DefalultDownLvlCommRate {
+            get {
+                return this.DefalultDownLvlCommRateField;
+            }
+            set {
+                if ((this.DefalultDownLvlCommRateField.Equals(value) != true)) {
+                    this.DefalultDownLvlCommRateField = value;
+                    this.RaisePropertyChanged("DefalultDownLvlCommRate");
                 }
             }
         }

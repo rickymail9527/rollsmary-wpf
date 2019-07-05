@@ -7978,6 +7978,8 @@ namespace RollsMary.Data.DataContext
 		
 		private System.DateTime _CrtTimestamp;
 		
+		private System.Nullable<decimal> _DefalultDownLvlCommRate;
+		
 		private string _RecordState;
 		
 		public GetPokerCommRateByAgentCodeInResult()
@@ -8172,6 +8174,22 @@ namespace RollsMary.Data.DataContext
 				if ((this._CrtTimestamp != value))
 				{
 					this._CrtTimestamp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DefalultDownLvlCommRate", DbType="Decimal(12,6)")]
+		public System.Nullable<decimal> DefalultDownLvlCommRate
+		{
+			get
+			{
+				return this._DefalultDownLvlCommRate;
+			}
+			set
+			{
+				if ((this._DefalultDownLvlCommRate != value))
+				{
+					this._DefalultDownLvlCommRate = value;
 				}
 			}
 		}

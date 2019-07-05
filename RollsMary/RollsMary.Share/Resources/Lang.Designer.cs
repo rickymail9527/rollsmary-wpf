@@ -14677,6 +14677,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 設定下線佣金比率.
+        /// </summary>
+        public static string pokerDefalultDownLvlCommRate {
+            get {
+                return ResourceManager.GetString("pokerDefalultDownLvlCommRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 預覽列印.
         /// </summary>
         public static string PrintPreview {

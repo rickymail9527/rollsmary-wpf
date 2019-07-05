@@ -35,12 +35,41 @@
         </DockPanel>
         <DockPanel DockPanel.Dock="Top">
             <DockPanel DockPanel.Dock="Left">
+
                 <StackPanel DockPanel.Dock="Top">
+
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock
+                            HorizontalAlignment="Left"
+                            FontSize="15"
+                            FontWeight="Bold"
+                            Text="{x:Static lang:Lang.pokerDefalultDownLvlCommRate}" />
+                        <TextBox
+                            Width="150"
+                            Height="25"
+                            Margin="0,2,0,0"
+                            HorizontalAlignment="Left"
+                            IsEnabled="true"
+                            Style="{StaticResource TextBoxStyle}"
+                            Text="{Binding wDefalultDownLvlCommRate, Mode=TwoWay}" />
+                    </StackPanel>
+
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top">
+
+                    <TextBlock
+                        HorizontalAlignment="Left"
+                        FontWeight="Bold"
+                        Text="" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top">
+
                     <TextBlock
                         HorizontalAlignment="Left"
                         FontWeight="Bold"
                         Text="{x:Static lang:Lang.txtPokerAgentLst}" />
                 </StackPanel>
+
                 <AdornerDecorator>
                     <sc:ListViewEx
                         VerticalAlignment="Stretch"

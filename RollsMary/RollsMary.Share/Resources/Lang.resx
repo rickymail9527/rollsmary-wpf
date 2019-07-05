@@ -31778,4 +31778,7 @@
   <data name="poker_msgCommRateCanNotMoreThanLv3" xml:space="preserve">
     <value>佣金率不可以超過上線玩家</value>
   </data>
+  <data name="pokerDefalultDownLvlCommRate" xml:space="preserve">
+    <value>設定下線佣金比率</value>
+  </data>
 </root>
