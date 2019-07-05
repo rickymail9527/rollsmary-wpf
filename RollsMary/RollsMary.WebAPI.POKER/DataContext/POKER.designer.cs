@@ -5717,6 +5717,12 @@ namespace RollsMary.WebAPI.POKER.DataContext
 		
 		private decimal _CashAmt;
 		
+		private decimal _ChipBAmtCommRate;
+		
+		private decimal _IOUAmtCommRate;
+		
+		private decimal _CashAmtCommRate;
+		
 		public GetPokerAgentRollDtl_ByRowIDResult()
 		{
 		}
@@ -5861,6 +5867,54 @@ namespace RollsMary.WebAPI.POKER.DataContext
 				if ((this._CashAmt != value))
 				{
 					this._CashAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChipBAmtCommRate", DbType="Decimal(38,6) NOT NULL")]
+		public decimal ChipBAmtCommRate
+		{
+			get
+			{
+				return this._ChipBAmtCommRate;
+			}
+			set
+			{
+				if ((this._ChipBAmtCommRate != value))
+				{
+					this._ChipBAmtCommRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IOUAmtCommRate", DbType="Decimal(38,6) NOT NULL")]
+		public decimal IOUAmtCommRate
+		{
+			get
+			{
+				return this._IOUAmtCommRate;
+			}
+			set
+			{
+				if ((this._IOUAmtCommRate != value))
+				{
+					this._IOUAmtCommRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CashAmtCommRate", DbType="Decimal(38,6) NOT NULL")]
+		public decimal CashAmtCommRate
+		{
+			get
+			{
+				return this._CashAmtCommRate;
+			}
+			set
+			{
+				if ((this._CashAmtCommRate != value))
+				{
+					this._CashAmtCommRate = value;
 				}
 			}
 		}
