@@ -53,13 +53,21 @@
                         SelectedItem="{Binding PokerTranData}">
                         <sc:ListViewEx.View>
                             <GridView>
-                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.global_btnDelete}">
+                                <GridViewColumn Width="50" Header="{x:Static lang:Lang.global_btnDelete}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Button
-                                                Command="{Binding DataContext.RemoveAgentCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                            <Button Command="{Binding DataContext.RemoveAgentCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}">
+                                                <Button.Style>
+                                                    <Style BasedOn="{StaticResource ButtonStyle_ListView_Del}" TargetType="Button">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding RecordState}" Value="N">
+                                                                <Setter Property="IsEnabled" Value="False" />
+                                                            </DataTrigger>
+
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -99,7 +107,7 @@
                     <TextBlock
                         Margin="10,10,10,0"
                         FontWeight="Bold"
-                        Text="{x:Static lang:Lang.txtTeamName}" />
+                        Text="{x:Static lang:Lang.txtPokerAgentLst}" />
                     <uc:UcAgentView
                         Margin="0,5,0,0"
                         DataContext="{Binding UcAgentCodeVM}"
@@ -135,7 +143,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.mAgentCode}" />
+                            <!--  <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.mAgentCode}" /> -->
                             <GridViewColumn DisplayMemberBinding="{Binding AgentCode_Display}" Header="{x:Static lang:Lang.mAgentCode}" />
                             <GridViewColumn DisplayMemberBinding="{Binding CName}" Header="{x:Static lang:Lang.wName}" />
                         </GridView>

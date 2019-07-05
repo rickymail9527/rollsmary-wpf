@@ -296,7 +296,7 @@ namespace RollsMary.Poker.ViewModel {
                 AgentLst.Add(new GenPokerCommRateResult() {
                     RowID = 0,
                     AgentCodeIn = pItem.AgentCodeIn,
-                    AgentCode_Display = pItem.AgentCodeIn,
+                    AgentCode_Display = pItem.AgentCode_Display,
                     CName = pItem.CName,
                     CommRate = 0,
                     YearMth = _spvm.UcDateVM.wYearMth,
@@ -478,10 +478,10 @@ namespace RollsMary.Poker.ViewModel {
                     CommRate = _r.CommRate,
                     YearMth = _spvm.UcDateVM.wYearMth,
                     RecStatus = Convert.ToChar(_r.RecStatus),
-                    UpdBy = _r.UpdBy,
+                    UpdBy = base.UpdateUserRid ?? 0,
                     UpdByCName = _r.UpdByCName,
                     UpdDT = DateTime.UtcNow.AddHours(8),
-                    CrtBy = _r.CrtBy,
+                    CrtBy = base.UpdateUserRid ?? 0,
                     CrtTimestamp = DateTime.UtcNow.AddHours(8),
                     RecordState = "I"
                 });
