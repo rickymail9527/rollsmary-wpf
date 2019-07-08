@@ -146,6 +146,23 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
+        private decimal? __wPokerSelfCommRate = 0;
+        public decimal? wPokerSelfCommRate {
+            get { return __wPokerSelfCommRate; }
+            set {
+                Set(() => wPokerSelfCommRate, ref __wPokerSelfCommRate, value);
+            }
+        }
+
+
+        private decimal? __CashCommRate = decimal.Parse(SysInfo.mSysTable.Where(m => m.wItemCode == "POKER_CASH_COMMRATE").Select(s => s.wValue).FirstOrDefault());
+        public decimal? CashCommRate {
+            get { return __CashCommRate; }
+            set {
+                Set(() => CashCommRate, ref __CashCommRate, value);
+            }
+        }
+
         private string __wUpLvlAgentCName;
         public string wUpLvlAgentCName {
             get { return __wUpLvlAgentCName; }
@@ -153,6 +170,15 @@ namespace RollsMary.Poker.ViewModel {
                 Set(() => wUpLvlAgentCName, ref __wUpLvlAgentCName, value);
             }
         }
+
+        private bool __IsSetToReadOnly = false;
+        public bool IsSetToReadOnly {
+            get { return __IsSetToReadOnly; }
+            set {
+                Set(() => IsSetToReadOnly, ref __IsSetToReadOnly, value);
+            }
+        }
+
 
         private RollsMary.Base.ViewModel.UserControls.UcAgentViewModel _UcAgentCodeVM;
         public RollsMary.Base.ViewModel.UserControls.UcAgentViewModel UcAgentCodeVM {
@@ -287,7 +313,7 @@ namespace RollsMary.Poker.ViewModel {
 
 
             if (wDefalultDownLvlCommRate > wUpLvlAgentCommRate) {
-                ShowMessage(DialogType.Caution, Lang.poker_msgCommRateCanNotMoreThanLv3);
+                ShowMessage(DialogType.Caution, Lang.CannotExceedPokerUpLvlCommRate);
                 return false;
             }
 
@@ -327,6 +353,20 @@ namespace RollsMary.Poker.ViewModel {
                 }
                 return _RemoveAgentCommand;
             }
+        }
+
+        private ICommand _PokerSelfCommRateChgCommand;
+        public ICommand PokerSelfCommRateChgCommand {
+            get {
+                if (_PokerSelfCommRateChgCommand == null) {
+                    _PokerSelfCommRateChgCommand = new RelayCommand(() => OnCalOutCommRateCommand());
+                }
+                return _PokerSelfCommRateChgCommand;
+            }
+        }
+
+        private void OnCalOutCommRateCommand() {
+            wPokerSelfCommRate = wUpLvlAgentCommRate - wDefalultDownLvlCommRate;
         }
 
         private void RemoveAgent(GetPokerCommRateByAgentCodeInResult pItem) {
@@ -385,9 +425,11 @@ namespace RollsMary.Poker.ViewModel {
                             wDefalultDownLvlCommRate = _upLvlAgent.DefalultDownLvlCommRate;
                             wUpLvlAgentCommRate = _upLvlAgent.CommRate;
                             wUpLvlAgentCName = _upLvlAgent.CName;
+                            wPokerSelfCommRate = _upLvlAgent.CommRate - _upLvlAgent.DefalultDownLvlCommRate;
                         } else {
                             wDefalultDownLvlCommRate = 0;
                             wUpLvlAgentCommRate = 0;
+                            wPokerSelfCommRate = 0;
                             wUpLvlAgentCName = !string.IsNullOrEmpty(_spvm.UcAgentCodeVM.wAgentCName) ? _spvm.UcAgentCodeVM.wAgentCName : "";
                         }
 

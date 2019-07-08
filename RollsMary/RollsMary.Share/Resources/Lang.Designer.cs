@@ -2194,6 +2194,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 下線佣金不能超過戶口佣金.
+        /// </summary>
+        public static string CannotExceedPokerUpLvlCommRate {
+            get {
+                return ResourceManager.GetString("CannotExceedPokerUpLvlCommRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本金.
         /// </summary>
         public static string Capital {
@@ -14650,7 +14659,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 佣金率不可以超過2%.
+        ///   Looks up a localized string similar to 戶口佣金不可以超過2%.
         /// </summary>
         public static string poker_msgCommRateCanNotMoreThan2_ {
             get {
@@ -14659,7 +14668,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 佣金率不可以超過上線玩家.
+        ///   Looks up a localized string similar to 佣金率不可以超過戶口佣金.
         /// </summary>
         public static string poker_msgCommRateCanNotMoreThanLv3 {
             get {
@@ -14677,11 +14686,38 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 設定下線佣金比率.
+        ///   Looks up a localized string similar to 公司.
+        /// </summary>
+        public static string PokerCashCommRate {
+            get {
+                return ResourceManager.GetString("PokerCashCommRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 下線佣金.
         /// </summary>
         public static string pokerDefalultDownLvlCommRate {
             get {
                 return ResourceManager.GetString("pokerDefalultDownLvlCommRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 個人佣金.
+        /// </summary>
+        public static string PokerSelfCommRate {
+            get {
+                return ResourceManager.GetString("PokerSelfCommRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口佣金.
+        /// </summary>
+        public static string PokerUpLvlCommRate {
+            get {
+                return ResourceManager.GetString("PokerUpLvlCommRate", resourceCulture);
             }
         }
         
