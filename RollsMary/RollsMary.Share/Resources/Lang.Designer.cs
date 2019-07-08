@@ -47322,6 +47322,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 儲存變更.
+        /// </summary>
+        public static string txtPokerSaveChange {
+            get {
+                return ResourceManager.GetString("txtPokerSaveChange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 賭局結算.
         /// </summary>
         public static string txtPokerSettlement {

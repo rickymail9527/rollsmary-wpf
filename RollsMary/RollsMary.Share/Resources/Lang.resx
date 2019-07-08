@@ -31886,4 +31886,7 @@
   <data name="CannotExceedPokerUpLvlCommRate" xml:space="preserve">
     <value>下線佣金不能超過戶口佣金</value>
   </data>
+  <data name="txtPokerSaveChange" xml:space="preserve">
+    <value>儲存變更</value>
+  </data>
 </root>
