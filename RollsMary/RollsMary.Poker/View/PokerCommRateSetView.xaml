@@ -84,7 +84,7 @@
                                         HorizontalAlignment="Left"
                                         IsEnabled="true"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Text="{Binding wUpLvlAgentCommRate, Mode=TwoWay}" />
+                                        Text="{Binding wUpLvlAgentCommRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                 </StackPanel>
 
                                 <StackPanel
@@ -104,7 +104,7 @@
                                         HorizontalAlignment="Left"
                                         IsEnabled="true"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Text="{Binding wDefalultDownLvlCommRate, Mode=TwoWay}" />
+                                        Text="{Binding wDefalultDownLvlCommRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                 </StackPanel>
 
 
