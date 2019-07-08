@@ -488,7 +488,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                 try {
                     using (POKERDataContext _dc = new POKERDataContext(__cs)) {
                         GetPokerTran_ByRowIDResult _result = _dc.GetPokerTran_ByRowID(pRt.PokaiAppRID, 0).ToList().FirstOrDefault();
-                        List<GetPokerTranAgentLstResult> _resultLst = _dc.GetPokerTranAgentLst(pRt.PokaiAppRID, 0, 0, 0, "", true, false).ToList();
+                        List<GetPokerTranAgentLstResult> _resultLst = _dc.GetPokerTranAgentLst(pRt.PokaiAppRID, 0, 0, 0, "", true, true).ToList();
                         //  List<GetPokerInsuranceTranResult> _resultLst1 = _dc.GetPokerInsuranceTran(pRt.PokaiAppRID, 0).ToList();
                         //  List<GetPokerInsuranceRatioResult> _resultLst2 = _dc.GetPokerInsuranceRatio(pRt.PokaiAppRID, 0, 0, "").ToList();
                         if (_result != null) {
@@ -525,7 +525,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 _pokerTranAgentList.Add(new PokerTranAgentItem {
                                     PokerTranAgentRollRID = item.PokerTranAgentRollRID,
                                     PokerAgentRollRID = item.PokerAgentRollRID,
-                                    PokaiAppRID = item.PokaiAppRID,
+                                    PokaiAppRID = item.PokaiAppRID ?? "",
                                     AgentCodeIn = item.AgentCodeIn,
                                     AgentCodeDisplay = item.AgentCode_Display,
                                     AgentCName = item.Agent_CName,
@@ -544,41 +544,15 @@ namespace RollsMary.WebAPI.POKER.Info {
                                     AgentCommRate = item.AgentCommRate,
                                     IsOwner = Convert.ToChar(__mapping.ReturnToPokerOption("IsOwner", item.IsOwner.ToString(), "PokerTranAgent")),
                                     CrtTimestamp = item.CrtTimestamp,
-                                    CrtByCName = item.CrtByCName
+                                    CrtByCName = item.CrtByCName,
+                                    isReservePlayer = item.isReservePlayer,
+                                    PokerReserveRID = item.PokerReserveRID,
+                                    PokerTranAgentRollStatus = item.PokerTranAgentRollStatus
+
                                 });
                             }
                         }
-                        //if (_resultLst2.Count() > 0) {
-                        //    foreach (GetPokerInsuranceRatioResult item in _resultLst2) {
-                        //        _pokerInsuranceRatioList.Add(new PokerInsuranceRatioItem {
-                        //            PokerInsTranRID = item.PokerInsTranRID,
-                        //            AgentCodeIn = item.AgentCodeIn,
-                        //            AgentCode_Display = item.AgentCode_Display,
-                        //            Agent_CName = item.Agent_CName,
-                        //            Agent_NickName = item.Agent_NickName,
-                        //            PokerNickName = item.PokerNickName,
-                        //            Ratio = item.Ratio
-                        //        });
-                        //    }
-                        //}
-                        //if (_resultLst1.Count() > 0) {
-                        //    foreach (GetPokerInsuranceTranResult item in _resultLst1) {
-                        //        _pokerInsuranceTranList.Add(new PokerInsuranceTranItem {
-                        //            RowID = item.RowID,
-                        //            SeqNo = item.SeqNo,
-                        //            CapitalChipAmt = item.CapitalChipAmt,
-                        //            PendingChipAmt = item.PendingAmt ?? 0,
-                        //            BalChipAmt = item.BalChipAmt,
-                        //            WinLossAmt = item.WinLossAmt,
-                        //            StartDateTime = item.StartDT,
-                        //            EndDateTime = item.EndDT == null ? DateTime.MaxValue : item.EndDT,
-                        //            RecStatus = item.RecStatus,
-                        //            UpdByCName = item.UpdByCName,
-                        //            UpdDT = item.UpdDT,
-                        //            InsuranceTranRatioList = _pokerInsuranceRatioList.Where(x => x.PokerInsTranRID == item.RowID).ToList()
-                        //        });
-                        //    }
-                        //}
+
                         _rtn.PlayList = _pokerTranAgentList.Count() > 0 ? _pokerTranAgentList : null;
                         //_rtn.InsuranceTranList = _pokerInsuranceTranList.Count() > 0 ? _pokerInsuranceTranList : null;
                         _rtn.wCode = _errCode ?? 0;
@@ -1086,7 +1060,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 foreach (GetPokerTranAgentLstResult item in _resultLst) {
                                     _pokerTranAgentList.Add(new PokerTranAgentItem {
                                         PokerTranAgentRollRID = item.PokerTranAgentRollRID,
-                                        PokaiAppRID = item.PokaiAppRID,
+                                        PokaiAppRID = item.PokaiAppRID ?? "",
                                         AgentCodeIn = item.AgentCodeIn,
                                         AgentCodeDisplay = item.AgentCode_Display,
                                         AgentCName = item.Agent_CName,
