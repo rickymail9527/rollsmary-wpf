@@ -38,7 +38,7 @@ namespace RollsMary.Poker.ViewModel {
         #region getters and setters
         private decimal _ChipAmt = 0;
         public decimal ChipAmt {
-            get { return _ChipAmt; }
+            get { return __ExcludePokerComm ? FundAmt : _ChipAmt; }
             set {
                 Set(() => ChipAmt, ref _ChipAmt, value);
             }
@@ -62,7 +62,7 @@ namespace RollsMary.Poker.ViewModel {
 
         private decimal _CommAmt = 0; //佣金
         public decimal CommAmt {
-            get { return _CommAmt; }
+            get { return __ExcludePokerComm ? 0 : _CommAmt; }
             set {
                 Set(() => CommAmt, ref _CommAmt, value);
             }
@@ -325,6 +325,8 @@ namespace RollsMary.Poker.ViewModel {
 
         private decimal __CashCommRate = 0;
 
+        private bool __ExcludePokerComm = false;
+
         public List<Option> FundActionTypeLst {
             get {
 
@@ -428,7 +430,11 @@ namespace RollsMary.Poker.ViewModel {
                 }
             }
 
-
+            if (e.PropertyName == "AgentLabelList" && UcAgentVM.AgentLabelList != null) {
+                __ExcludePokerComm = UcAgentVM.AgentLabelList.Any(m => m.wLabel == "EXCLUDEPOKERCOMM");
+                RaisePropertyChanged("CommAmt");
+                RaisePropertyChanged("ChipAmt");
+            }
         }
 
         private bool __IsSelectFromList = false;
@@ -721,7 +727,7 @@ namespace RollsMary.Poker.ViewModel {
 
             GetPokerTranCentreResponse_ByRowIDRt _rt = new GetPokerTranCentreResponse_ByRowIDRt() { pPokerTranCentreRID = 0, pAgentCodeIn = pAgentCodeIn, pRecType = pFundAction };
             GetPokerTranCentreResponse_ByRowIDRp _rp = await _repository.GetPokerTranCentreResponse_ByRowIDAsync(_rt);
-            CommAmt = (decimal)(CapitalCashAmt * __CashCommRate);
+            CommAmt = (decimal)(CapitalCashAmt * (__ExcludePokerComm ? 0 : __CashCommRate));
 
             if (_rp.msg == "OK" || _rp.msg == null) {
                 if (_rp.wRecordCount > 0) {
@@ -758,7 +764,7 @@ namespace RollsMary.Poker.ViewModel {
                         FundOutAmount += ex.Amount;
                     };
 
-                    CommAmt += (FundActionType == "FUND_IN") ? (decimal)(EIOUAmount * __IOUCommRate) + (decimal)((ECHIPBAmount) * __CashCommRate) : 0;
+                    CommAmt += (FundActionType == "FUND_IN") ? (decimal)(EIOUAmount * (__ExcludePokerComm ? 0 : __IOUCommRate)) + (decimal)((ECHIPBAmount) * (__ExcludePokerComm ? 0 : __CashCommRate)) : 0;
                     FundAmt = (decimal)((double)ECHIPBAmount) + (decimal)((double)EIOUAmount);
                     //ChipAmt = (decimal)FundAmt - CommAmt;
                     ChipAmt = (FundActionType == "FUND_IN") ? ((decimal)FundAmt - (decimal)CommAmt + (decimal)CapitalCashAmt) : (decimal)ChipOutAmount + (decimal)FundOutAmount;
@@ -786,6 +792,7 @@ namespace RollsMary.Poker.ViewModel {
 
                 FundAmt = (decimal)((double)ECHIPBAmount) + (decimal)((double)EIOUAmount) + CapitalCashAmt;
                 ChipAmt = ((decimal)FundAmt - CommAmt);
+                RaisePropertyChanged("ChipAmt");
 
             } else {
                 PokerTranCentreResponseAllResult?.Clear();
