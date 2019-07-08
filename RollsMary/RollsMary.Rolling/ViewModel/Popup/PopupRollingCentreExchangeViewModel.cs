@@ -57,9 +57,12 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             wExchangeType = (((RollingTranModel)ParamIn).wExchangeType);
             VisRtnNNChip = (((RollingTranModel)ParamIn).wCardStatus) == "O";
             wRateType = (((RollingTranModel)ParamIn).wRateType) ?? 'D';
-            VisRtnPokerChip = (((RollingTranModel)ParamIn).wAPlayRefNo.First()) == 'P';
 
-
+            if (string.IsNullOrEmpty(((RollingTranModel)ParamIn).wAPlayRefNo)) {
+                VisRtnPokerChip = false;
+            } else {
+                VisRtnPokerChip = (((RollingTranModel)ParamIn).wAPlayRefNo.First()) == 'P';
+            }         
 
             switch (wExchangeType) {
                 case "R_CHECKOUT":
