@@ -31374,7 +31374,7 @@
     <value>戶口列表</value>
   </data>
   <data name="poker_msgCommRateCanNotMoreThan2%" xml:space="preserve">
-    <value>佣金率不可以超過2%</value>
+    <value>戶口佣金不可以超過2%</value>
   </data>
   <data name="poker_msgTotalInsRatioRateCanNotMoreThan100%" xml:space="preserve">
     <value>不可以超過100%</value>
@@ -31761,10 +31761,10 @@
     <value>玩家已離場</value>
   </data>
   <data name="poker_msgCommRateCanNotMoreThanLv3" xml:space="preserve">
-    <value>佣金率不可以超過上線玩家</value>
+    <value>佣金率不可以超過戶口佣金</value>
   </data>
   <data name="pokerDefalultDownLvlCommRate" xml:space="preserve">
-    <value>設定下線佣金比率</value>
+    <value>下線佣金</value>
   </data>
   <data name="txtHasWIFI" xml:space="preserve">
     <value>有WIFI</value>
@@ -31870,5 +31870,20 @@
   </data>
   <data name="typeCefTableFollowManagement_Core" xml:space="preserve">
     <value>PitPad跟單員工管理</value>
+  </data>
+  <data name="PokerCashCommRate" xml:space="preserve">
+    <value>公司</value>
+  </data>
+  <data name="PokerUpLvlCommRate" xml:space="preserve">
+    <value>戶口佣金</value>
+  </data>
+  <data name="PokerSelfCommRate" xml:space="preserve">
+    <value>個人佣金</value>
+  </data>
+  <data name="PokerSelfCommRate" xml:space="preserve">
+    <value>個人佣金</value>
+  </data>
+  <data name="CannotExceedPokerUpLvlCommRate" xml:space="preserve">
+    <value>下線佣金不能超過戶口佣金</value>
   </data>
 </root>
