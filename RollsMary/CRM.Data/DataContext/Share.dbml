@@ -1485,8 +1485,7 @@
       <Column Name="wRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
       <Column Name="wSmsRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
       <Column Name="wSeqNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wGetKeyMethod" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wNeedDocument" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wGetKeyMethod" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
       <Column Name="wIsSunTrip" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wDebitServiceCounter" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />

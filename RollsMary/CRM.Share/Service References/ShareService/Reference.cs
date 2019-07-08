@@ -10334,9 +10334,6 @@ namespace CRM.Share.ShareService {
         private string wNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wNeedDocumentField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wPriorityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -10600,19 +10597,6 @@ namespace CRM.Share.ShareService {
                 if ((object.ReferenceEquals(this.wNameField, value) != true)) {
                     this.wNameField = value;
                     this.RaisePropertyChanged("wName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wNeedDocument {
-            get {
-                return this.wNeedDocumentField;
-            }
-            set {
-                if ((this.wNeedDocumentField.Equals(value) != true)) {
-                    this.wNeedDocumentField = value;
-                    this.RaisePropertyChanged("wNeedDocument");
                 }
             }
         }

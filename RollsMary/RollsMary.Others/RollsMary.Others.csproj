@@ -115,6 +115,7 @@
     <Compile Include="ViewModel\GiftTranRedemViewModel.cs" />
     <Compile Include="ViewModel\GiftTranLstViewModel.cs" />
     <Compile Include="ViewModel\RemittanceCefViewModel.cs" />
+    <Compile Include="ViewModel\RemittanceTranExchangeViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
     <Compile Include="ViewModel\TargetRollingDtlViewModel.cs" />
     <Compile Include="ViewModel\TargetRollingLstViewModel.cs" />
@@ -165,6 +166,9 @@
     </Compile>
     <Compile Include="View\EventLstView.xaml.cs">
       <DependentUpon>EventLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RemittanceTranExchangeView.xaml.cs">
+      <DependentUpon>RemittanceTranExchangeView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\RemittanceTranLstView.xaml.cs">
       <DependentUpon>RemittanceTranLstView.xaml</DependentUpon>
@@ -234,6 +238,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\EventLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RemittanceTranExchangeView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -309,6 +317,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\OthersService\OthersService13.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OthersService\OthersService14.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\OthersService\OthersService2.xsd">
@@ -417,6 +428,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetMDTeamTargetInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetRemittanceTranExchangeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetRemittanceTranListRp.datasource">

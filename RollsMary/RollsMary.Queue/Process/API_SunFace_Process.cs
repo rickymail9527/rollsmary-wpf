@@ -9,12 +9,12 @@ namespace RollsMary.Queue {
         public void ProcessSunFace(object data) {
             GetApiLogQueueResult _apiLog = data as GetApiLogQueueResult;
             string __res = string.Empty;
-            __res = PostDataToRESTSimple(_apiLog.wQueryStr, _apiLog.wPostData);
+            __res = PostDataToRESTSimple(_apiLog.wQueryStr, _apiLog.wPostData, false, "", null, QueueType.SUNFACE);
             _apiLog.wResponse = __res;
 
             XmlDocument _xml = new XmlDocument();
             try {
-                _xml.LoadXml(__res);
+                _xml = JsonToXML(__res);
             }
             catch {
                 _apiLog.wFailCnt = _apiLog.wFailCnt + 1;
@@ -22,8 +22,8 @@ namespace RollsMary.Queue {
             }
 
             if (_xml != new XmlDocument()) {
-                if (_xml.GetElementsByTagName("ResponseCode").Count == 1) {
-                    if (_xml.GetElementsByTagName("ResponseCode").Item(0).InnerText.Equals("1")) {
+                if (_xml.GetElementsByTagName("root").Count == 1) {
+                    if (_xml.GetElementsByTagName("root").Item(0).FirstChild.InnerText.Equals("true")) {
                         _apiLog.wStatus = "C";
                         QueueInfo.AddApiLogDone(_apiLog.RowID, __res);
                     }

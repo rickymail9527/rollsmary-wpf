@@ -3405,11 +3405,11 @@ namespace RollsMary.Base.ViewModel.Popup {
             smsModelList.Add(_smsModel);
 
             string _disableOTP = SysInfo.mSysTable.Where(x => x.wItemCode == "IS_DISABLE_RM_OTP" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "N";
-            //if (_disableOTP != "Y") {
+            if (_disableOTP != "Y") {
                 BaseSetSMS(smsModelList);
                 if (IVRAuthPerson.wTel.Contains("+86-"))
                     SetOneTimePassword("86", IVRAuthPerson.wTel.Replace("+86-", ""), __PageAgentCodeIn, pOneTimePassword, pRequestID);
-            //}
+            }
         }
 
         private async void SetApiAuthDone(SetApiAuthDoneRt pRt) {

@@ -83,9 +83,7 @@ namespace RollsMary.Data.Infos.Report {
                 if (_allLst.Count > 0) {
                     //string _tmpOperateRefNo = "";
                     //long _tmpOperateRowID = 0;
-                    string _tmpRollTranRowID = "";
-                    DateTime _tmpRealStartDateTime = DateTime.MinValue;
-                    int _seqNo = 0;
+
 
                     foreach (var item in _allLst) {
                         // Settle
@@ -122,6 +120,7 @@ namespace RollsMary.Data.Infos.Report {
 
 
                     }
+
 
                 } else {
                     _ws.Cells["A" + _startRowNum.ToString()].Value = Lang.txtMsgNoRecord;

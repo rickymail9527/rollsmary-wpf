@@ -18,6 +18,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             var _filter = new Dictionary<string, string>();
             _filter.Add("wAgentCodeIn", @params["pAgentCodeIn"]);
             _filter.Add("wStartDate", @params["pFDate"]);
+            _filter.Add("wEndDate", @params["pTDate"]);
             _filter.Add("wHotelRid", @params["pHotelRid"]);
             _filter.Add("wCompNo", @params["pCompNo"]);
 
@@ -25,23 +26,23 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             var _lang = @params["pLangCode"];
 
             var _msg = "OK";
-            var _buffer = this.Export(_filterXML, @params["pFDate"], _lang, ref _msg);
+            var _buffer = this.Export(_filterXML, @params["pFDate"], @params["pTDate"], _lang, ref _msg);
 
             return new Tuple<string, byte[]>(_msg, _buffer);
         }
 
-        private byte[] Export(string pFilterXML, string pFromDate, string pLangCd, ref string pMsg) {
+        private byte[] Export(string pFilterXML, string pFromDate, string pToDate, string pLangCd, ref string pMsg) {
             var _info = new ExcelReportInfo();
             var _lst = _info.GetRptDeptRequestRoomRolling(pFilterXML, pLangCd, ref pMsg);
 
             if (pMsg == "OK" && _lst?.Length > 0) {
-                return this.Export(_lst, pFromDate, ref pMsg);
+                return this.Export(_lst, pFromDate, pToDate, ref pMsg);
             }
 
             return null;
         }
 
-        private byte[] Export(GetRptDeptRequestRoomRollingResult[] lst, string pFromDate, ref string msg) {
+        private byte[] Export(GetRptDeptRequestRoomRollingResult[] lst, string pFromDate, string pToDate, ref string msg) {
             string templateXlsx = "DeptRequestRoomRollingRpt.xlsx";
             string tempPath = Path.Combine(currDirectory, "ExcelTemplate", templateXlsx);
             var excel = ExcelFile.Load(tempPath);
@@ -49,7 +50,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 msg = $"The template file {{{templateXlsx}}} doesn't find.";
             else {
                 var _startDate = DateTime.Parse(pFromDate).Date;
-                var _endDate = _startDate.Date.AddDays(6);
+                var _endDate = DateTime.Parse(pToDate).Date;
 
                 var ws = excel.Worksheets[1];
 

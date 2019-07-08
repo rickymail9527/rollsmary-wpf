@@ -1,5 +1,7 @@
 ﻿using Newtonsoft.Json;
 using NUnit.Framework;
+using RollsMary.Share.Models;
+using RollsMary.Share.Global.Constants;
 using RollsMary.UnitTest;
 using RollsMary.UnitTest.Models;
 using RollsMary.WebAPI.SUN.Controllers.V1;
@@ -10,6 +12,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Transactions;
 using System.Web.Http.Results;
 using WebAPITestModel = RollsMary.Data.RequestModels.WebApi.WebAPITestModel;
 
@@ -63,6 +66,17 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.Get_credit_dataset(rt.pAgentCodeIn);
 
+                        if (_rtnList != null) {
+                            if (_rtnList.Count != 0) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else {
+                                _t.wRtnMsg = "Return null";
+                                _rtnMsg = "Return null";
+                                _rtnList = null;
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(credit_dataset), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -106,6 +120,17 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.Get_credit_preset_dataset(rt.pAgentCodeIn);
+
+                        if (_rtnList != null) {
+                            if (_rtnList.Count != 0) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else {
+                                _t.wRtnMsg = "Return null";
+                                _rtnMsg = "Return null";
+                                _rtnList = null;
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(credit_preset_dataset), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -153,10 +178,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentActivityDate(token, rt.pUsrId, rt.pAgentCodeIn, rt.pDate.GetValueOrDefault());
                         _rtnList = new List<AgentActivityDateModel>();
-                        if (_result == null) {
-                            _result = new AgentActivityDateModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentActivityDateModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentActivityDateModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -204,10 +241,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentCheckin(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentCheckinModel>();
-                        if (_result == null) {
-                            _result = new AgentCheckinModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentCheckinModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentCheckinModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -255,11 +304,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentCheckinActivities(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentCheckinActivitiesModel>();
-                        if (_result == null) {
-                            _result = new AgentCheckinActivitiesModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentCheckinActivitiesModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
-
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentCheckinActivitiesModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -306,10 +366,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentcodein(token, rt.pUsrId, rt.pIsAllowWildcardSearch);
                         _rtnList = new List<AgentcodeInLstModel>();
-                        if (_result == null) {
-                            _result = new AgentcodeInLstModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentcodeInLstModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentcodeInLstModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -357,10 +429,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentComment(token, rt.pUsrId, rt.pAgentCodeIn, rt.pType);
                         _rtnList = new List<AgentCommentModel>();
-                        if (_result == null) {
-                            _result = new AgentCommentModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentCommentModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentCommentModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -401,18 +485,29 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
                     string _rtnMsg = "";
                     string token = "";
-                    string pDateOption = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentComplexSMSModel _result = null;
                     List<AgentComplexSMSModel> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetAgentComplexSMS(token, rt.pUsrId, rt.pAgentCodeIn, pDateOption);
+                            _result = __info.GetAgentComplexSMS(token, rt.pUsrId, rt.pAgentCodeIn, rt.pDateOption);
                         _rtnList = new List<AgentComplexSMSModel>();
-                        if (_result == null) {
-                            _result = new AgentComplexSMSModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentComplexSMSModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentComplexSMSModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -460,10 +555,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentCredit(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentCreditModel>();
-                        if (_result == null) {
-                            _result = new AgentCreditModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentCreditModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentCreditModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -511,10 +618,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentCreditHistory(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<GetAgentCreditHistoryModel>();
-                        if (_result == null) {
-                            _result = new GetAgentCreditHistoryModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new GetAgentCreditHistoryModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentCreditHistoryModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -562,10 +681,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentCreditV2(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentCreditV2Model>();
-                        if (_result == null) {
-                            _result = new AgentCreditV2Model();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentCreditV2Model();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentCreditV2Model), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -613,10 +744,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentExpenses(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentExpensesModel>();
-                        if (_result == null) {
-                            _result = new AgentExpensesModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentExpensesModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentExpensesModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -664,10 +807,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentFavoriteVIPHotel(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentFavoriteVIPHotelModel>();
-                        if (_result == null) {
-                            _result = new AgentFavoriteVIPHotelModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentFavoriteVIPHotelModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentFavoriteVIPHotelModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -715,10 +870,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentFundFlowSummary(token, rt.pUsrId, rt.pAgentCodeIn, rt.pMonth);
                         _rtnList = new List<AgentFundFlowSummaryModel>();
-                        if (_result == null) {
-                            _result = new AgentFundFlowSummaryModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentFundFlowSummaryModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentFundFlowSummaryModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -766,10 +933,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentGamingProducts(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<GetAgentGamingProductsModel>();
-                        if (_result == null) {
-                            _result = new GetAgentGamingProductsModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new GetAgentGamingProductsModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentGamingProductsModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -817,10 +996,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentGamingProductsV2(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<GetAgentGamingProductsV2Model>();
-                        if (_result == null) {
-                            _result = new GetAgentGamingProductsV2Model();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new GetAgentGamingProductsV2Model();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentGamingProductsV2Model), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -868,10 +1059,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentImage(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentImageModel>();
-                        if (_result == null) {
-                            _result = new AgentImageModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentImageModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentImageModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -919,10 +1122,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentLastActivity(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentLastActivityModel>();
-                        if (_result == null) {
-                            _result = new AgentLastActivityModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentLastActivityModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentLastActivityModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -970,10 +1185,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentListForSMS(token, rt.pUsrId, rt.pSearchKeyword);
                         _rtnList = new List<AgentListForSMSModel>();
-                        if (_result == null) {
-                            _result = new AgentListForSMSModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentListForSMSModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentListForSMSModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1021,10 +1248,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentMeetUp(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentMeetUpModel>();
-                        if (_result == null) {
-                            _result = new AgentMeetUpModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentMeetUpModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentMeetUpModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1072,10 +1311,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentPerformance(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentPerformanceModel>();
-                        if (_result == null) {
-                            _result = new AgentPerformanceModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentPerformanceModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentPerformanceModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1123,10 +1374,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentPerformanceV2(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentPerformanceV2Model>();
-                        if (_result == null) {
-                            _result = new AgentPerformanceV2Model();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentPerformanceV2Model();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentPerformanceV2Model), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1174,10 +1437,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentPreferenceAndInterest(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentPreferenceAndInterestModel>();
-                        if (_result == null) {
-                            _result = new AgentPreferenceAndInterestModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentPreferenceAndInterestModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentPreferenceAndInterestModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1225,10 +1500,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentPreferenceAndInterestV2(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentPreferenceAndInterestV2Model>();
-                        if (_result == null) {
-                            _result = new AgentPreferenceAndInterestV2Model();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentPreferenceAndInterestV2Model();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentPreferenceAndInterestV2Model), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1276,10 +1563,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentProfile(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<GetAgentProfileModel>();
-                        if (_result == null) {
-                            _result = new GetAgentProfileModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new GetAgentProfileModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1327,10 +1626,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentSavingHistory(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentSavingHistoryModel>();
-                        if (_result == null) {
-                            _result = new AgentSavingHistoryModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentSavingHistoryModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentSavingHistoryModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1379,10 +1690,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentSavingHistoryV2(token, rt.pUsrId, rt.pAgentCodeIn, rt.pCutOffDate, pTotalPageNum);
                         _rtnList = new List<AgentSavingHistoryV2Model>();
-                        if (_result == null) {
-                            _result = new AgentSavingHistoryV2Model();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentSavingHistoryV2Model();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentSavingHistoryV2Model), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1430,10 +1753,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentSchedule(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentScheduleModel>();
-                        if (_result == null) {
-                            _result = new AgentScheduleModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentScheduleModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentScheduleModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1481,10 +1816,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentScheduleByDate(token, rt.pUsrId, rt.pAgentCodeIn, rt.pFromDate, rt.pToDate);
                         _rtnList = new List<AgentScheduleByDateModel>();
-                        if (_result == null) {
-                            _result = new AgentScheduleByDateModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentScheduleByDateModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentScheduleByDateModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1532,10 +1879,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentShoppingRecord(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentShoppingRecordModel>();
-                        if (_result == null) {
-                            _result = new AgentShoppingRecordModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentShoppingRecordModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentShoppingRecordModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1583,10 +1942,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentTreeView(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentTreeViewModel>();
-                        if (_result == null) {
-                            _result = new AgentTreeViewModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new AgentTreeViewModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentTreeViewModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1632,6 +2003,17 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.Getcheckin_status_tags(rt.pAgentCodeIn);
 
+                        if (_rtnList != null) {
+                            if (_rtnList.Count != 0) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else {
+                                _t.wRtnMsg = "Return null";
+                                _rtnMsg = "Return null";
+                                _rtnList = null;
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(checkin_status_tags), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -1674,6 +2056,21 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetEvent(JsonConvert.DeserializeObject<GetEventRt>(_t.wInputJson));
+
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wSuccess == true) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMessage != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _rtnMsg = _rtnList.Content.wMessage;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetEventRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1718,6 +2115,21 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetGift(JsonConvert.DeserializeObject<GetGiftRt>(_t.wInputJson));
 
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wSuccess == true) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMessage != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _rtnMsg = _rtnList.Content.wMessage;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetGiftRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -1760,6 +2172,21 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetGiftOptionList();
+
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wSuccess == true) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMessage != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _rtnMsg = _rtnList.Content.wMessage;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetGiftOptionListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1807,10 +2234,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetIsAgentFollow(token, rt.pUsrId, rt.pADAccount, rt.pAgentCodeIn);
                         _rtnList = new List<IsAgentFollowModel>();
-                        if (_result == null) {
-                            _result = new IsAgentFollowModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new IsAgentFollowModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(IsAgentFollowModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1856,6 +2295,17 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.Getmonthly_rolling_list(rt.pAgentCodeIn, rt.pAgentTypeAP);
 
+                        if (_rtnList != null) {
+                            if (_rtnList.Count != 0) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else {
+                                _t.wRtnMsg = "Return null";
+                                _rtnMsg = "Return null";
+                                _rtnList = null;
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(monthly_rolling_list), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -1899,6 +2349,17 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.Getproduct_detail_dataset(rt.pAgentCodeIn);
+
+                        if (_rtnList != null) {
+                            if (_rtnList.Count != 0) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else {
+                                _t.wRtnMsg = "Return null";
+                                _rtnMsg = "Return null";
+                                _rtnList = null;
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(product_detail_dataset), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1945,10 +2406,22 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetUsr(rt.pActionCode, rt.pADAccount, rt.pAgentCodeIn);
                         _rtnList = new List<GetUsrModel>();
-                        if (_result == null) {
-                            _result = new GetUsrModel();
+                        if (_result != null) {
+                            if (_result.Code == "01") {
+                                _result = new GetUsrModel();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.Message != null) {
+                                _t.wRtnMsg = _result.Message;
+                                _rtnMsg = _result.Message;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetUsrModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1994,6 +2467,17 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.SUNCRM_GetAgentCheckinActivities(rt.pAgentCodeIn);
 
+                        if (_rtnList != null) {
+                            if (_rtnList.Count != 0) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else {
+                                _t.wRtnMsg = "Return null";
+                                _rtnMsg = "Return null";
+                                _rtnList = null;
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNCRM_GetAgentCheckinActivitiesResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -2037,6 +2521,17 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.SUNCRM_GetAgentCheckinActivitiesDtl(rt.pAgentCodeIn);
+
+                        if (_rtnList != null) {
+                            if (_rtnList.Count != 0) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else {
+                                _t.wRtnMsg = "Return null";
+                                _rtnMsg = "Return null";
+                                _rtnList = null;
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNCRM_GetAgentCheckinActivitiesDtlResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -2082,6 +2577,17 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.SUNCRM_GetAgentCredit(rt.pAgentCodeIn);
 
+                        if (_rtnList != null) {
+                            if (_rtnList.Count != 0) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else {
+                                _t.wRtnMsg = "Return null";
+                                _rtnMsg = "Return null";
+                                _rtnList = null;
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNCRM_GetAgentCreditResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -2125,6 +2631,17 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.SUNCRM_GetAgentCredit_tags(rt.pAgentCodeIn);
+
+                        if (_rtnList != null) {
+                            if (_rtnList.Count != 0) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else {
+                                _t.wRtnMsg = "Return null";
+                                _rtnMsg = "Return null";
+                                _rtnList = null;
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNCRM_GetAgentCredit_tagsResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -2170,6 +2687,17 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.SUNCRM_GetAgentMeetUpV2(rt.pAgentCodeIn);
 
+                        if (_rtnList != null) {
+                            if (_rtnList.Count != 0) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else {
+                                _t.wRtnMsg = "Return null";
+                                _rtnMsg = "Return null";
+                                _rtnList = null;
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNCRM_GetAgentMeetUpV2Result), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -2214,6 +2742,17 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.SUNCRM_GetAgentPreferenceAndInterestV2_Details(rt.pAgentCodeIn);
 
+                        if (_rtnList != null) {
+                            if (_rtnList.Count != 0) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else {
+                                _t.wRtnMsg = "Return null";
+                                _rtnMsg = "Return null";
+                                _rtnList = null;
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -2256,6 +2795,17 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.SUNCRM_GetAgentPreferenceAndInterestV2_Master();
+
+                        if (_rtnList != null) {
+                            if (_rtnList.Count != 0) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else {
+                                _t.wRtnMsg = "Return null";
+                                _rtnMsg = "Return null";
+                                _rtnList = null;
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -2300,6 +2850,17 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.SUNCRM_GetCRMContact(rt.pAgentCodeIn);
+
+                        if (_rtnList != null) {
+                            if (_rtnList.Count != 0) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else {
+                                _t.wRtnMsg = "Return null";
+                                _rtnMsg = "Return null";
+                                _rtnList = null;
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNCRM_GetCRMContactResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -2406,6 +2967,59 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
         [Test()]
         public void Getcommission_condition_tags_V2Test() {
             //without sp
+        }
+
+        [Test()]
+        public void SetUserEnquiryLogTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "SetUserEnquiryLog")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetUserEnquiryLog").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    object _rtnList = null;
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
+                                __info.SetUserEnquiryLog(JsonConvert.DeserializeObject<UserEnquiryType>(_t.wInputJson), rt.pPageName, rt.pActionType, rt.pActionDesc);
+                                if (_rtnList != null) {
+                                    _t.wRtnErrCode = 0;
+                                    _t.wRtnMsg = "OK";
+                                    _rtnMsg = "OK";
+                                }
+                            }
+                        }
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
         }
 
         [OneTimeTearDown]

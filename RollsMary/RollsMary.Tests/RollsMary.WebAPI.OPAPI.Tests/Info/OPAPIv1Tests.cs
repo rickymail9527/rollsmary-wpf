@@ -61,11 +61,19 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetInvoiceInfo(JsonConvert.DeserializeObject<OPAPI_GetInvoiceInfoRt>(_t.wInputJson));
                         _rtnList = new List<OPAPI_GetInvoiceInfo>();
-                        if (_result == null) {
-                            _result = new OPAPI_GetInvoiceInfo();
+                        if (_result != null) {
+                            if (_result.wMsg == "Not Record" || _result.wMsg == "OK") {
+                                _result = new OPAPI_GetInvoiceInfo();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
-
+                        
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(OPAPI_GetInvoiceInfo), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -110,8 +118,15 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetOpsCustBlackListInfo(JsonConvert.DeserializeObject<OPAPI_GetOpsCustBlackListInfoRt>(_t.wInputJson));
                         _rtnList = new List<OPAPI_GetOpsCustBlackListInfo>();
-                        if (_result == null) {
-                            _result = new OPAPI_GetOpsCustBlackListInfo();
+                        if (_result != null) {
+                            if (_result.wMsg == "") {
+                                _result = new OPAPI_GetOpsCustBlackListInfo();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -159,8 +174,15 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.OPAPI_GetOperateTableHisList(JsonConvert.DeserializeObject<OPAPI_GetOperateTableHisListRt>(_t.wInputJson));
                         _rtnList = new List<OperateTableHisList>();
-                        if (_result == null) {
-                            _result = new OperateTableHisList();
+                        if (_result != null) {
+                            if (_result.wMsg == "") {
+                                _result = new OperateTableHisList();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -218,9 +240,14 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                                 _rtnList = __info.OPAPI_SetOperateTableHis(JsonConvert.DeserializeObject<OPAPI_SetOperateTableHisRt>(_t.wInputJson));
 
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
+                                    if (_rtnList.wMsg != "") {
+                                        _t.wRtnMsg = _rtnList.wMsg;
+                                        _rtnMsg = _rtnList.wMsg;
+                                    } else {
+                                        _rtnList = new Share.Helper.WsMsg();
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    }
                                 }
                             }
                         }
@@ -270,9 +297,14 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                                 _rtnList = __info.SetCustImage(JsonConvert.DeserializeObject<OPAPI_SetCustImageRt>(_t.wInputJson));
 
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
+                                    if (_rtnList.wMsg != "") {
+                                        _t.wRtnMsg = _rtnList.wMsg;
+                                        _rtnMsg = _rtnList.wMsg;
+                                    } else {
+                                        _rtnList = new Share.Helper.WsMsg();
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    }
                                 }
                             }
                         }

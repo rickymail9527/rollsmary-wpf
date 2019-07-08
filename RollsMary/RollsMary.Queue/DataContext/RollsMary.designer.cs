@@ -1025,13 +1025,6 @@ namespace RollsMary.Queue.DataContext
 			return ((ISingleResult<GetSMSLineIOUOutstandingResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="telb.SCMv3_GetSMSMoreThanEightMillionDaily")]
-		public ISingleResult<SCMv3_GetSMSMoreThanEightMillionDailyResult> SCMv3_GetSMSMoreThanEightMillionDaily([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDate)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDate);
-			return ((ISingleResult<SCMv3_GetSMSMoreThanEightMillionDailyResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDailyExpRollingSMSDtl")]
 		public ISingleResult<GetDailyExpRollingSMSDtlResult> GetDailyExpRollingSMSDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pDate)
 		{
@@ -1044,6 +1037,13 @@ namespace RollsMary.Queue.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pLineGrp);
 			return ((ISingleResult<GetLineGrpCompanyNameResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="telb.SCMv3_GetSMSMoreThanEightMillionDaily")]
+		public ISingleResult<SCMv3_GetSMSMoreThanEightMillionDailyResult> SCMv3_GetSMSMoreThanEightMillionDaily([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pTranType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDate, pTranType);
+			return ((ISingleResult<SCMv3_GetSMSMoreThanEightMillionDailyResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -60361,50 +60361,6 @@ namespace RollsMary.Queue.DataContext
 		}
 	}
 	
-	public partial class SCMv3_GetSMSMoreThanEightMillionDailyResult
-	{
-		
-		private System.DateTime _wDate;
-		
-		private string _wDetailStr;
-		
-		public SCMv3_GetSMSMoreThanEightMillionDailyResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date NOT NULL")]
-		public System.DateTime wDate
-		{
-			get
-			{
-				return this._wDate;
-			}
-			set
-			{
-				if ((this._wDate != value))
-				{
-					this._wDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDetailStr", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
-		public string wDetailStr
-		{
-			get
-			{
-				return this._wDetailStr;
-			}
-			set
-			{
-				if ((this._wDetailStr != value))
-				{
-					this._wDetailStr = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetDailyExpRollingSMSDtlResult
 	{
 		
@@ -61334,6 +61290,32 @@ namespace RollsMary.Queue.DataContext
 				if ((this._wShift != value))
 				{
 					this._wShift = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SCMv3_GetSMSMoreThanEightMillionDailyResult
+	{
+		
+		private string _wDetailStr;
+		
+		public SCMv3_GetSMSMoreThanEightMillionDailyResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDetailStr", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string wDetailStr
+		{
+			get
+			{
+				return this._wDetailStr;
+			}
+			set
+			{
+				if ((this._wDetailStr != value))
+				{
+					this._wDetailStr = value;
 				}
 			}
 		}
