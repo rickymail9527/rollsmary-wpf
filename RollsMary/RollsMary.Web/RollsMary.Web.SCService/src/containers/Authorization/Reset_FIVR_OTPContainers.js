@@ -220,7 +220,7 @@ class Reset_FIVR_OTPContainers extends Component {
     let resetButtonContent;
     if (this.props.counter < 0) {
       resetButtonContent = strings.send_OTP;
-    } else if (this.props.counter == 0) {
+    } else if (this.props.counter === 0) {
       resetButtonContent = strings.resend_OTP;
     } else {
       let minutes = Math.floor(this.props.counter / 60);
