@@ -150,7 +150,7 @@
     <Compile Include="ViewModel\PokerCommRateSetViewModel.cs" />
     <Compile Include="ViewModel\PokerLstViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupPokerSendSMSViewModel.cs" />
-    <Compile Include="ViewModel\Popup\PlaceRemarkViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PokerRemarkViewModel.cs" />
     <Compile Include="ViewModel\Popup\PokerAmtTypeViewModel.cs" />
     <Compile Include="ViewModel\Popup\PokerQueueDtlViewModel.cs" />
     <Compile Include="ViewModel\Popup\PokerRatioViewModel.cs" />
@@ -185,8 +185,8 @@
     <Compile Include="View\Popup\PopupPokerSendSMSView.xaml.cs">
       <DependentUpon>PopupPokerSendSMSView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\Popup\PlaceRemarkView.xaml.cs">
-      <DependentUpon>PlaceRemarkView.xaml</DependentUpon>
+    <Compile Include="View\Popup\PokerRemarkView.xaml.cs">
+      <DependentUpon>PokerRemarkView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PokerAmtTypeView.xaml.cs">
       <DependentUpon>PokerAmtTypeView.xaml</DependentUpon>
@@ -356,6 +356,9 @@
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetBaseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerAgentRollRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerCommSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -451,7 +454,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="View\Popup\PlaceRemarkView.xaml">
+    <Page Include="View\Popup\PokerRemarkView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

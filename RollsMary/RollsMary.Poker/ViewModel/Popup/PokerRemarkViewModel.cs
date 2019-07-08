@@ -12,24 +12,23 @@ using System.Windows;
 
 namespace RollsMary.Poker.ViewModel {
 
-    public class PlaceRemarkViewModel : Base.ViewModel.ViewModelBase {
+    public class PokerRemarkViewModel : Base.ViewModel.ViewModelBase {
 
         public override void Cleanup() {
             base.Cleanup();
 
-            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PlaceRemarkViewModel>(TypeKey);
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PokerRemarkViewModel>(TypeKey);
         }
 
         #region private properties
 
         private IPokerRepository __repository;
         private string __remarkType = "";
-        private long __custWinLossRID = -1;
         private string __prevShiftRemarkStr = string.Empty;
 
         #endregion private properties
 
-        public PlaceRemarkViewModel(IPokerRepository pRepository) {
+        public PokerRemarkViewModel(IPokerRepository pRepository) {
             __repository = pRepository;
         }
 
@@ -167,7 +166,6 @@ namespace RollsMary.Poker.ViewModel {
         public override void Preload() {
             if (this.ParamIn is Model.RemarkDataModel) {
                 RemarkType = (this.ParamIn as Model.RemarkDataModel).pType;
-                __custWinLossRID = (this.ParamIn as Model.RemarkDataModel).pCustWinLossRID;
                 SetTitleName();
                 LoadData();
             }
@@ -237,6 +235,9 @@ namespace RollsMary.Poker.ViewModel {
 
             if ((this.ParamIn as Model.RemarkDataModel).bData is List<GetPokerTranAgentCapitalLstResult>)
                 RemarkDataList = new DataList<GetPokerTranAgentCapitalLstResult>((this.ParamIn as Model.RemarkDataModel).bData as List<GetPokerTranAgentCapitalLstResult>);
+            foreach (GetPokerTranAgentCapitalLstResult item in RemarkDataList) {
+                item.Amt = item.Amt / 10000;
+            }
 
             DataList<GetPokerTranAgentCapitalLstResult> tmpDataList = new DataList<GetPokerTranAgentCapitalLstResult>();
             foreach (GetPokerTranAgentCapitalLstResult pData in RemarkDataList) {
@@ -248,7 +249,7 @@ namespace RollsMary.Poker.ViewModel {
                     RemarkDataList.Remove(pData as GetPokerTranAgentCapitalLstResult);
             }
             //ReloadRemarkString();
-            LoadPreviousShiftRemarkString();
+            //LoadPreviousShiftRemarkString();
             ReloadRemarkString();
             SetControl();
         }
@@ -279,9 +280,9 @@ namespace RollsMary.Poker.ViewModel {
                     //    _prevShiftDate = (DateTime)_rec.CrtDate;
                     //}
                     //_amtType = (_rec.wAmtType == Lang.emptyString) ? string.Empty : _rec.wAmtType;
-                    __prevShiftRemarkStr += ((string.IsNullOrEmpty(__prevShiftRemarkStr)) ? string.Empty : _seperator) + _action + _rec.Amt.ToString("#,##0.####") + _amtType;
+                    // __prevShiftRemarkStr += ((string.IsNullOrEmpty(__prevShiftRemarkStr)) ? string.Empty : _seperator) + _action + _rec.Amt.ToString("#,##0.####") + _amtType;
                 }
-                if (RemarkType == "CAPITAL") __prevShiftRemarkStr = "<" + __prevShiftRemarkStr + ">";
+                //if (RemarkType == "CAPITAL") __prevShiftRemarkStr = "<" + __prevShiftRemarkStr + ">";
             }
         }
 
@@ -323,37 +324,37 @@ namespace RollsMary.Poker.ViewModel {
 
             _cnt = (short)RemarkDataList.Count();
 
-            if (RemarkType == "CAPITAL" && pSeqNo == 0) {
+            if (pSeqNo == 0) {
                 _rtn = (short)(_cnt + 1);
-            } else if (RemarkType == "LEAVE" && pSeqNo == 0) {
-                switch (LeaveAction) {
-                    case "R": //贖
-                        _rtn = (short)(10 + _cnt + 1);
-                        break;
+            }/* else if (RemarkType == "LEAVE" && pSeqNo == 0) {*/
+            //    switch (LeaveAction) {
+            //        case "R": //贖
+            //            _rtn = (short)(10 + _cnt + 1);
+            //            break;
 
-                    case "D": //存
-                        _rtn = (short)(20 + _cnt + 1);
-                        break;
+            //        case "D": //存
+            //            _rtn = (short)(20 + _cnt + 1);
+            //            break;
 
-                    case "T": //袋
-                        _rtn = (short)(30 + _cnt + 1);
-                        break;
+            //        case "T": //袋
+            //            _rtn = (short)(30 + _cnt + 1);
+            //            break;
 
-                    case "K": //取現
-                        _rtn = (short)(40 + _cnt + 1);
-                        break;
+            //        case "K": //取現
+            //            _rtn = (short)(40 + _cnt + 1);
+            //            break;
 
-                    case "TIP": //小費
-                        _rtn = (short)(50 + _cnt + 1);
-                        break;
+            //        case "TIP": //小費
+            //            _rtn = (short)(50 + _cnt + 1);
+            //            break;
 
-                    default:
-                        _rtn = (short)(pSeqNo == 0 ? _cnt + 1 : (double)pSeqNo);
-                        break;
-                }
-            } else {
-                _rtn = (short)pSeqNo;
-            }
+            //        default:
+            //            _rtn = (short)(pSeqNo == 0 ? _cnt + 1 : (double)pSeqNo);
+            //            break;
+            //    }
+            //} else {
+            //    _rtn = (short)pSeqNo;
+            //}
             return _rtn;
         }
 
@@ -364,28 +365,28 @@ namespace RollsMary.Poker.ViewModel {
             } else {
                 //auto assign wSeqno if not typed.
                 _seqNo = GetSeqNo(SeqNo);
-                if (RemarkType == "LEAVE") {
-                    switch (LeaveAction) {
-                        case "R":
-                            _seqNo = 1;
-                            break;
-                        case "D":
-                            _seqNo = 2;
-                            break;
-                        case "T":
-                            _seqNo = 3;
-                            break;
-                        case "K":
-                            _seqNo = 4;
-                            break;
-                        case "TIP":
-                            _seqNo = 5;
-                            break;
-                        default:
-                            _seqNo = 6;
-                            break;
-                    }
-                }
+                //if (RemarkType == "LEAVE") {
+                //    switch (LeaveAction) {
+                //        case "R":
+                //            _seqNo = 1;
+                //            break;
+                //        case "D":
+                //            _seqNo = 2;
+                //            break;
+                //        case "T":
+                //            _seqNo = 3;
+                //            break;
+                //        case "K":
+                //            _seqNo = 4;
+                //            break;
+                //        case "TIP":
+                //            _seqNo = 5;
+                //            break;
+                //        default:
+                //            _seqNo = 6;
+                //            break;
+                //    }
+                //}
 
                 GetPokerTranAgentCapitalLstResult _data = new GetPokerTranAgentCapitalLstResult {
                     RowID = 0,

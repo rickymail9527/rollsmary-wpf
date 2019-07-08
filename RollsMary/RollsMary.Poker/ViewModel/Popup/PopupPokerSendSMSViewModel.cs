@@ -65,9 +65,6 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
-        // private ObservableCollection<GetIOU_PLACEResult> __IOUDataList;
-        // public ObservableCollection<GetIOU_PLACEResult> IOUDataList { get { return __IOUDataList; } set { Set(() => IOUDataList, ref __IOUDataList, value); } }
-
         private ObservableCollection<Share.Models.SMS.PokerSMSResultModel> __LoadSMSResultList;
         public ObservableCollection<Share.Models.SMS.PokerSMSResultModel> LoadSMSResultList { get { return __LoadSMSResultList; } set { Set(() => LoadSMSResultList, ref __LoadSMSResultList, value); } }
 
@@ -91,6 +88,14 @@ namespace RollsMary.Poker.ViewModel {
             get { return __wIsSendUpAgent; }
             set { Set(() => wIsSendUpAgent, ref __wIsSendUpAgent, value); }
         }
+
+        private GetPokerTranAgentLstResult _selectedAgentRollTran;
+        public GetPokerTranAgentLstResult selectedAgentRollTran {
+            get { return _selectedAgentRollTran; }
+            set {
+                Set(() => selectedAgentRollTran, ref _selectedAgentRollTran, value);
+            }
+        }
         #endregion
 
         #region public functions
@@ -108,47 +113,20 @@ namespace RollsMary.Poker.ViewModel {
             if (ParamIn.bData != null) {
                 __rt = ParamIn.bData as GetPokerAgentRollSMSPreviewRt;
                 LoadData(__rt);
-                //LoadData(__rt.pSMSType, __rt.pAgentCodeIn, __rt.pRowID, __rt.pUUID, __rt.pPokerCentreRID, __rt.pCageCName, __rt.pCageEName, __rt.pCompNo, __rt.pCageCodeIn, __rt.pUpdBy);
             }
 
             base.Preload();
         }
 
 
-        //public override void Run_SMSCommand() {
-        //  ProcessSMS();
-        //  base.Run_SMSCommand();
-        //}
-
         public override void Run_CloseCommand() {
             base.Run_CloseCommand();
         }
 
-        //public override void Run_ListViewExportCommand(object pListView) {
-        //  base.Base_ListViewExport<GetIOU_PLACEResult>(pListView);
-        //}
 
         #endregion public functions
 
         #region private functions
-
-        //private async void GetAgentSunAppsAuth(string pAgentCodeIn) {
-        //    try {
-        //        GetAgentAppsAuthAccessRp _rp = await _repository.GetAgentAppsAuthAccessAsync(new GetAgentAppsAuthAccessRt() { pAgentCodeIn = pAgentCodeIn });
-        //        if (_rp.msg == "OK" && _rp.wResult.IndexOf("\"status_code\":", StringComparison.CurrentCultureIgnoreCase) < 0) {
-        //            SunAppAuthRight = new ObservableCollection<SunAppAuthRightItem>(JsonConvert.DeserializeObject<List<SunAppAuthRightItem>>(_rp.wResult));
-        //            if (pAgentCodeIn == "0") {
-        //                SunAppAuthRight.ToList().ForEach(p => p.IsSelected = false);
-        //            }
-        //        }
-        //    } catch (System.Exception _ex) {
-        //        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
-        //        throw new Exception(_ex.Message);
-        //    }
-        //}
-
-
-
 
         private async void ProcessSMS(string pType) {
             IsBusy = true;
@@ -200,6 +178,17 @@ namespace RollsMary.Poker.ViewModel {
                             var obj = JObject.Parse(_u.wResult);
                             object _rtn = obj["Msg"];
                             if (string.IsNullOrEmpty(_rtn.ToString())) {
+                                SetPokerAgentRollRt _rt = new SetPokerAgentRollRt();
+                                List<SetPokerAgentRollItem> _setPokerAgentRollLst = new List<SetPokerAgentRollItem>();
+                                _setPokerAgentRollLst.Add(new SetPokerAgentRollItem {
+                                    RowID = selectedAgentRollTran.PokerAgentRollRID,
+                                    HasSendSMS = 'N'
+                                });
+
+                                SetPokerAgentRollRp _rp = new SetPokerAgentRollRp();
+
+                                _rp = await __repository.SetPokerAgentRollAsync(_rt);
+
                                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                                 base.Run_CloseCommand(true);
 
