@@ -203,5 +203,17 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetPokerCommRateByAgentCodeIn")]
         GetPokerCommRateByAgentCodeInRp GetPokerCommRateByAgentCodeIn(GetPokerCommRateByAgentCodeInRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerAgentRollSMSPreview")]
+        GetPokerAgentRollSMSPreviewRp GetPokerAgentRollSMSPreview(GetPokerAgentRollSMSPreviewRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerAgentRollSendSMSResult")]
+        GetPokerAgentRollSendSMSResultRp GetPokerAgentRollSendSMSResult(GetPokerAgentRollSendSMSResultRt pRt);
+
+
+
     }
 }

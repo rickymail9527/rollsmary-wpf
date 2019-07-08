@@ -620,6 +620,7 @@
                                     <RowDefinition Height="35" />
                                     <RowDefinition Height="35" />
                                     <RowDefinition Height="35" />
+                                    <RowDefinition Height="35" />
                                 </Grid.RowDefinitions>
 
                                 <Grid.ColumnDefinitions>
@@ -973,11 +974,36 @@
                                         </Button.Style>
                                     </Button>
                                 </StackPanel>
+                                <StackPanel
+                                    Grid.Row="13"
+                                    Grid.Column="0"
+                                    Orientation="Vertical">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.btnSendSMS}" />
+                                </StackPanel>
+                                <StackPanel
+                                    Grid.Row="13"
+                                    Grid.Column="1"
+                                    Orientation="Vertical">
+                                    <Button
+                                        Width="50"
+                                        Margin="-180,0,0,0"
+                                        Command="{Binding Call_PokerSendSMSMessageCommand}"
+                                        CommandParameter="{Binding}"
+                                        IsEnabled="{Binding IsEnableSendSMSButton}"
+                                        Style="{StaticResource GridSMSButton}"
+                                        ToolTip="{x:Static lang:Lang.global_btnSMS}">
 
-
-
-
-
+                                        <!--<Button.Style>
+                                            <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding wRecstatus}" Value="T">
+                                                        <Setter Property="IsEnabled" Value="False" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>-->
+                                    </Button>
+                                </StackPanel>
                             </Grid>
                         </Border>
                     </StackPanel>

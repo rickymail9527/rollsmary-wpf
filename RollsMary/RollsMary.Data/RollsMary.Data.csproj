@@ -2010,8 +2010,11 @@
     <Compile Include="RequestModels\Place\GetTelebetCompSetRt.cs" />
     <Compile Include="RequestModels\Place\SetOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerCommRateByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerAgentRollSMSPreviewRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerAgentRollSendSMSResultRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerReserveLstRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollDtl_ByRowIDRt.cs" />
+    <Compile Include="RequestModels\Poker\SetPokerAgentRollRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerAgentRollRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerInsuranceTranDtlRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerInsuranceRatioRt.cs" />

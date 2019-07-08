@@ -149,6 +149,7 @@
     <Compile Include="ViewModel\PokerDtlViewModel.cs" />
     <Compile Include="ViewModel\PokerCommRateSetViewModel.cs" />
     <Compile Include="ViewModel\PokerLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupPokerSendSMSViewModel.cs" />
     <Compile Include="ViewModel\Popup\PlaceRemarkViewModel.cs" />
     <Compile Include="ViewModel\Popup\PokerAmtTypeViewModel.cs" />
     <Compile Include="ViewModel\Popup\PokerQueueDtlViewModel.cs" />
@@ -180,6 +181,9 @@
     </Compile>
     <Compile Include="View\PokerLstView.xaml.cs">
       <DependentUpon>PokerLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupPokerSendSMSView.xaml.cs">
+      <DependentUpon>PopupPokerSendSMSView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PlaceRemarkView.xaml.cs">
       <DependentUpon>PlaceRemarkView.xaml</DependentUpon>
@@ -284,6 +288,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerAgentRollLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerAgentRollSendSMSResultRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerAgentRollSMSPreviewRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerChipAmtAndLeaveAmtTypeRp.datasource">
@@ -436,6 +446,10 @@
     <Page Include="View\PokerLstView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupPokerSendSMSView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PlaceRemarkView.xaml">
       <Generator>MSBuild:Compile</Generator>

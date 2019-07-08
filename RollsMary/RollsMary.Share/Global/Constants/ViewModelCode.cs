@@ -1245,6 +1245,9 @@
         public const string POKERQUEUELSTMANAGEMENT = "POKERQUEUELSTMANAGEMENT";
         public const string POKERQUEUEDTL = "POKERQUEUEDTL";
         public const string POKERREMARK = "POKERQUEUEDTL";
+        public const string POPUPPOKERSENDSMS = "POPUPPOKERSENDSMS";
+
+
         // KPI
         public const string KPICOMMSETLST = "KPICOMMSETLST";
         public const string KPICOMMSETDTL = "KPICOMMSETDTL";

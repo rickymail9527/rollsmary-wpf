@@ -364,9 +364,14 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
+        private bool _IsEnableSendSMSButton;
+        public bool IsEnableSendSMSButton {
 
-
-
+            get { return _IsEnableSendSMSButton; }
+            set {
+                Set(() => IsEnableSendSMSButton, ref _IsEnableSendSMSButton, value);
+            }
+        }
 
         private GetPokerTranAgentLstResult _selectedAgentRollTran;
         public GetPokerTranAgentLstResult selectedAgentRollTran {
@@ -375,7 +380,6 @@ namespace RollsMary.Poker.ViewModel {
                 Set(() => selectedAgentRollTran, ref _selectedAgentRollTran, value);
                 if (selectedAgentRollTran != null) {
                     UcAgentVM.wAgentCodeIn = selectedAgentRollTran.AgentCodeIn;
-                    txtTableChipAmt = selectedAgentRollTran.ChipAmt;
                     wRecstatus = selectedAgentRollTran.PokerTranAgentRollStatus.ToString();
                     wCapitalAmt = selectedAgentRollTran.CapitalAmt;
                     wPendingAmount = selectedAgentRollTran.PendingAmount;
@@ -392,6 +396,7 @@ namespace RollsMary.Poker.ViewModel {
                     EndUcDateVM.wIsEnabled = false;
                     wSeatType = selectedAgentRollTran.SeatType;
                     wSeatID = selectedAgentRollTran.SeatID;
+                    IsEnableSendSMSButton = (selectedAgentRollTran.PokerTranAgentRollStatus.ToString() == "T" && selectedAgentRollTran.RecStage == "TERM" && selectedAgentRollTran.HasSendSMS.ToString() == "N") ? true : false;
                 }
 
             }
@@ -676,6 +681,20 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
+        private ICommand __Call_PokerSendSMSMessageCommand
+;
+        public ICommand Call_PokerSendSMSMessageCommand {
+            get {
+                if (__Call_PokerSendSMSMessageCommand == null) {
+                    var __obj = (object)selectedAgentRollTran;
+                    __Call_PokerSendSMSMessageCommand = new RelayCommand<object>((param) => Call_PokerSendSMSMessage());
+                }
+                return __Call_PokerSendSMSMessageCommand;
+            }
+        }
+
+
+
         private void Call_PokerEnd(object pRecord) {
 
             GetPokerTranAgentLstResult GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstResult;
@@ -707,6 +726,43 @@ namespace RollsMary.Poker.ViewModel {
             CreatePopup(typeof(PopupPokerEndView), _param.bFunctionCd, _param, false);
 
         }
+
+        private void Call_PokerSendSMSMessage() {
+
+            GetPokerTranAgentLstResult GetPokerTranAgentLstData = selectedAgentRollTran;
+            GetPokerAgentRollSMSPreviewRt _pRt = new GetPokerAgentRollSMSPreviewRt();
+            _pRt.pSMSType = "POKER";
+            _pRt.pAgentCodeIn = selectedAgentRollTran.AgentCodeIn;
+            _pRt.pRowID = selectedAgentRollTran.PokerAgentRollRID;
+            _pRt.pUUID = "";
+            _pRt.pPokerCentreRID = 0;
+            _pRt.pCageCName = null;
+            _pRt.pCageEName = null;
+            _pRt.pCompNo = selectedAgentRollTran.CompNo ?? 0;
+            _pRt.pCageCodeIn = selectedAgentRollTran.CageCodeIn;
+            _pRt.pUpdBy = base.UpdateUserRid;
+
+            ModelBase _param = new ModelBase() {
+                bData = _pRt,
+                bFunctionCd = ViewModelCode.POPUPPOKERSENDSMS
+            };
+
+            Check_ActionCodeProcess("UPDATE", _param, ViewModelCode.POPUPPOKERSENDSMS);
+
+
+
+
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+
+            if (pFunctionCd == ViewModelCode.POPUPPOKERSENDSMS) {
+                CreatePopup(typeof(PopupPokerSendSMSView), pFunctionCd, pParam, true);
+            }
+
+        }
+
+
         /*     private void Call_PokerGameEnd() {
 
                  //   GetPokerTranAgentLstResult GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstResult;

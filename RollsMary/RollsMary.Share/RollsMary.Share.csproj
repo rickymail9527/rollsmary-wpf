@@ -1049,6 +1049,7 @@
     <Compile Include="Models\SMS\SMSOperateCustStatusModel.cs" />
     <Compile Include="Models\SMS\SMSOperateShareTelModel.cs" />
     <Compile Include="Models\SMS\SMSRecoveryModel.cs" />
+    <Compile Include="Models\SMS\PokerSMSResultModel.cs" />
     <Compile Include="Models\SMS\SMSSCMv3EasyBetAgentDailyModel.cs" />
     <Compile Include="Models\SMS\SMSSCMv3EasyBetAgentDaily_CustModel.cs" />
     <Compile Include="Models\SMS\SMSSCMv3EasyBetSunPeopleDailyModel.cs" />

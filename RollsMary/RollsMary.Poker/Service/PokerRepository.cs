@@ -534,6 +534,30 @@ namespace RollsMary.Poker.Service {
             return _rtn;
         }
 
+        public async Task<GetPokerAgentRollSMSPreviewRp> GetPokerAgentRollSMSPreviewAsync(GetPokerAgentRollSMSPreviewRt pRt) {
+            GetPokerAgentRollSMSPreviewRp _rtn = new GetPokerAgentRollSMSPreviewRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerAgentRollSMSPreviewAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerAgentRollSendSMSResultRp> GetPokerAgentRollSendSMSResultAsync(GetPokerAgentRollSendSMSResultRt pRt) {
+            GetPokerAgentRollSendSMSResultRp _rtn = new GetPokerAgentRollSendSMSResultRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerAgentRollSendSMSResultAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
 
 
     }
