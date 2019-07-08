@@ -46881,7 +46881,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 中場賭局.
+        ///   Looks up a localized string similar to 大堂牌局.
         /// </summary>
         public static string txtPokerGameType_OpenArea {
             get {
@@ -46890,7 +46890,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 私人賭局.
+        ///   Looks up a localized string similar to 日常牌局.
         /// </summary>
         public static string txtPokerGameType_Public {
             get {

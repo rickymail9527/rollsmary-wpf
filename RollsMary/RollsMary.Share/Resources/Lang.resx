@@ -30876,10 +30876,10 @@
     <value>玩家列表</value>
   </data>
   <data name="txtPokerGameType_Public" xml:space="preserve">
-    <value>私人賭局</value>
+    <value>日常牌局</value>
   </data>
   <data name="txtPokerGameType_OpenArea" xml:space="preserve">
-    <value>中場賭局</value>
+    <value>大堂牌局</value>
   </data>
   <data name="txtPokerGameType" xml:space="preserve">
     <value>賭局類型</value>
