@@ -7456,10 +7456,10 @@
     <value>SMS重發</value>
   </data>
   <data name="typePOKERLST_Core" xml:space="preserve">
-    <value>德州撲克管理</value>
+    <value>Poker 場面管理</value>
   </data>
   <data name="typePOKERDTL_Core" xml:space="preserve">
-    <value>德州撲克管理</value>
+    <value>Poker 場面管理</value>
   </data>
   <data name="typePOKERAPPROVELST_Core" xml:space="preserve">
     <value>POKER出碼確認</value>
@@ -31179,7 +31179,7 @@
     <value>次序</value>
   </data>
   <data name="typeCOUNTERBAL_POKER_Core" xml:space="preserve">
-    <value>POKER櫃數表</value>
+    <value>Poker 櫃數表</value>
   </data>
   <data name="txtPokerApproveFoundOut" xml:space="preserve">
     <value>退碼確認</value>
@@ -31638,7 +31638,7 @@
     <value>取消</value>
   </data>
   <data name="typePOKERAGENTROLLLST_Core" xml:space="preserve">
-    <value>POKER出碼</value>
+    <value>Poker 帳房出碼</value>
   </data>
   <data name="txtRollCapitalDtl" xml:space="preserve">
     <value>出碼明細</value>

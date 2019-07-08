@@ -67416,7 +67416,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to POKER櫃數表.
+        ///   Looks up a localized string similar to Poker 櫃數表.
         /// </summary>
         public static string typeCOUNTERBAL_POKER_Core {
             get {
@@ -72357,7 +72357,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to POKER出碼.
+        ///   Looks up a localized string similar to Poker 帳房出碼.
         /// </summary>
         public static string typePOKERAGENTROLLLST_Core {
             get {
@@ -72402,7 +72402,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 德州撲克管理.
+        ///   Looks up a localized string similar to Poker 場面管理.
         /// </summary>
         public static string typePOKERDTL_Core {
             get {
@@ -72447,7 +72447,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 德州撲克管理.
+        ///   Looks up a localized string similar to Poker 場面管理.
         /// </summary>
         public static string typePOKERLST_Core {
             get {
