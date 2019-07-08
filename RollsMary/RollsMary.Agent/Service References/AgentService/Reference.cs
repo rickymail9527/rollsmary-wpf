@@ -55667,6 +55667,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<System.DateTime> wCreditExpiryDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCreditFollowField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wENameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -56248,6 +56251,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wCreditExpiryDateField.Equals(value) != true)) {
                     this.wCreditExpiryDateField = value;
                     this.RaisePropertyChanged("wCreditExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCreditFollow {
+            get {
+                return this.wCreditFollowField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCreditFollowField, value) != true)) {
+                    this.wCreditFollowField = value;
+                    this.RaisePropertyChanged("wCreditFollow");
                 }
             }
         }

@@ -924,6 +924,8 @@ namespace RollsMary.Data {
                     }
                 case "IOUSTORE":
                     return Lang.global_txtIOUStore;
+                case "POKER":
+                    return Lang.RollSourceType_POKER;
                 default:
                     return "";
             }

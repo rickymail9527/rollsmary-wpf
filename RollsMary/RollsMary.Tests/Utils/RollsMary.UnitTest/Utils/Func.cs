@@ -425,6 +425,7 @@ namespace RollsMary.UnitTest {
 
                 SqlConnection _sqlConn = new SqlConnection(sConnectionString);
                 SqlCommand _sqlCmd = new SqlCommand("qaSpa.FlowTest_SetKeyCompare", _sqlConn);
+                _sqlCmd.CommandTimeout = _sqlCmd.CommandTimeout + pDelayTime;
                 _sqlCmd.CommandType = CommandType.StoredProcedure;
                 _sqlCmd.Parameters.Clear();
                 _sqlCmd.Parameters.Add("@pBatchID", SqlDbType.VarChar).Value = pBatchID;
@@ -898,7 +899,7 @@ namespace RollsMary.UnitTest {
                                     _testResult = "Fail";
 
                                 } else {
-                                    _sMessage = "Unexpected Case : Set Test case is passed.";
+                                    _sMessage = "Unexpected Case : " + (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "");
                                     _testResult = "Fail";
                                 }
                                 _sMessage += " (SP Return Error Code: " + pTestCase.wRtnErrCode.ToString() + " Error Message: " + pTestCase.wRtnMsg + ")";

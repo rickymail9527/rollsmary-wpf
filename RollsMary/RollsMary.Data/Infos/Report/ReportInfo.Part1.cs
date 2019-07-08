@@ -1358,5 +1358,16 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+        public List<GetPitContactReportResult> GetPitContactReport(int pCompNo, string pCageCodeIn, DateTime? pFromDate, DateTime? pToDate, string pAgentCodeIn) {
+            try {
+                List<GetPitContactReportResult> _return = null;
+                using (Report_SUNERPDataContext _spDbSUNERPCtx = new Report_SUNERPDataContext(SUNERPconnectionString_rpt)) {
+                    _return = _spDbSUNERPCtx.GetPitContactReport(pCompNo, pCageCodeIn, pFromDate, pToDate, pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

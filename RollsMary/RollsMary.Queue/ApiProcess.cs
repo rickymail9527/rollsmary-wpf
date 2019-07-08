@@ -91,6 +91,8 @@ namespace RollsMary.Queue {
                 CallApi_SUNERP_API(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.SMS_SC) {
                 CallApi_SMS_SC(pData, ref _isFind);
+            } else if (pData.wQueueType == QueueType.SUNFACE) {
+                CallApi_SunFace(pData, ref _isFind);
             }
 
             //如果沒找到，再從所有的function 找.
@@ -1508,21 +1510,55 @@ namespace RollsMary.Queue {
                         break;
                     case "SCMV3_MORE_THAN_EIGHT_MILLION_DAILY_SMS"://R#57609,OP#27408,聯盟E城客上大於800萬日結SMS
                         try {
-
                             pData.wSpParam = pData.wSpParam.Replace(" ", "");
                             spParamLst = pData.wSpParam.Split(',');
+                            string _pTranType = string.Empty;
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pDate")) {
                                     pDate = DateTime.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                                } else if (spParam.StartsWith("@pTranType")) {
+                                    _pTranType = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
-                            ProcessSCMv3MoreThanEightMillionDailySMS(pDate);
+                            ProcessSCMv3MoreThanEightMillionDailySMS(pDate,_pTranType);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                         }
                         break;
+                    case "POKER_ACTIONSHIFTCUT_PROCESS"://Poker Shiftcut
+                        try {
+
+                            string pCageCodeIn = "";
+                            int pMainCompNo = 10;
+                            int? pErrorCode = 0;
+
+                            pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                            spParamLst = pData.wSpParam.Split(',');
+                            foreach (string spParam in spParamLst) {
+                                if (spParam.StartsWith("@pPokerShiftDate")) {
+                                    pDate = DateTime.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                                }
+                                if (spParam.StartsWith("@pMainCompNo")) {
+                                    pMainCompNo = Convert.ToInt32(spParam.Substring(spParam.IndexOf("=") + 1));
+                                }
+                                if (spParam.StartsWith("@pCageCodeIn")) {
+                                    pCageCodeIn = spParam.Substring(spParam.IndexOf("=") + 1);
+                                }
+                            }
+                            ProcessProcessPokerShiftCut(pDate, pMainCompNo, pCageCodeIn, ref pErrorCode, ref pMsg);
+                            if (pMsg == "OK")
+                                __info.UpdateQueProcs(pData.RowID, "Success", "C"); ;
+                            //    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                        } catch (Exception _ex) {
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                        }
+                        break;
+
+
+
                 }
             } else {
                 bool _isSuccess = false;
@@ -1935,6 +1971,13 @@ namespace RollsMary.Queue {
             if (pData.wApiName == ENUM_API_NAME.sms_TelbRequest.ToString()) {
                 pIsFind = true;
                 ProcessRestApi(pData);
+            }
+        }
+
+        private void CallApi_SunFace(GetApiLogQueueResult pData, ref bool pIsFind) {
+            if (pData.wApiName.StartsWith("SunFace")) {
+                pIsFind = true;
+                ProcessSunFace(pData);
             }
         }
     }

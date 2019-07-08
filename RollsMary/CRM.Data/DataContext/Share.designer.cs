@@ -17478,8 +17478,6 @@ namespace CRM.Data.DataContext.ShareContext
 		
 		private string _wGetKeyMethod;
 		
-		private char _wNeedDocument;
-		
 		private char _wIsSunTrip;
 		
 		private long _wDebitServiceCounter;
@@ -17786,7 +17784,7 @@ namespace CRM.Data.DataContext.ShareContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGetKeyMethod", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGetKeyMethod", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
 		public string wGetKeyMethod
 		{
 			get
@@ -17798,22 +17796,6 @@ namespace CRM.Data.DataContext.ShareContext
 				if ((this._wGetKeyMethod != value))
 				{
 					this._wGetKeyMethod = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNeedDocument", DbType="Char(1) NOT NULL")]
-		public char wNeedDocument
-		{
-			get
-			{
-				return this._wNeedDocument;
-			}
-			set
-			{
-				if ((this._wNeedDocument != value))
-				{
-					this._wNeedDocument = value;
 				}
 			}
 		}

@@ -163,16 +163,21 @@
       <DependentUpon>ListViewSkin.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Utils\ChineseCalendar.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerErrorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerReserveStageOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerLeaveActionTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCompOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCurrCodeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerInsuranceStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerOutsRateOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerPlayerEndGameTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerPrivacyJoinOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAmtTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerPrivacyViewOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerRecTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerTranCentreStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerTranTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentRollOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerType.cs" />
     <Compile Include="Global\Constants\SMSTemplateType.cs" />
     <Compile Include="Global\Constants\Enum.cs" />
@@ -208,6 +213,7 @@
     <Compile Include="Global\OptionLst\Poker\PokerInsBettingResultOptLst.cs" />
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
     <Compile Include="Global\OptionLst\RemittanceMoneyChangerLst.cs" />
+    <Compile Include="Global\OptionLst\Remittance\AgentStageOptLst.cs" />
     <Compile Include="Global\OptionLst\RollingCentreSpecialSetTypeLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
     <Compile Include="Global\OptionLst\SCMV3ChipCodeTypeOptLst.cs" />
@@ -969,6 +975,7 @@
     <Compile Include="Models\NationModel.cs" />
     <Compile Include="Models\RollingCardCodeModel.cs" />
     <Compile Include="Models\RollingCentreCheckOutModel.cs" />
+    <Compile Include="Models\RollingCentrePokerModel.cs" />
     <Compile Include="Models\RollingCentreRtnCurr_TransferModel.cs" />
     <Compile Include="Models\RollingCentreCheckOut_TransferModel.cs" />
     <Compile Include="Models\RollingCentreChipIDtlModel.cs" />
@@ -1070,6 +1077,8 @@
     <Compile Include="Models\SUNAPP\SUNAppResultModel.cs" />
     <Compile Include="Models\SUNAPP\SUNAppTransferModel.cs" />
     <Compile Include="Models\SUNERP\GetTelebetGameHistByAdmissionIDModel.cs" />
+    <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeHeaderModel.cs" />
+    <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeModel.cs" />
     <Compile Include="Models\SysPeriodModel.cs" />
     <Compile Include="Models\SysTableTypeModel.cs" />
     <Compile Include="Models\TransferModelExtend.cs" />

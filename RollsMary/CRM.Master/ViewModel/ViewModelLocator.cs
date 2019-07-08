@@ -85,6 +85,7 @@ namespace CRM.Master.ViewModel {
                 SimpleIoc.Default.Register<TravelPackageTypeDtlViewModel>();
                 SimpleIoc.Default.Register<EventDtlViewModel>();
                 SimpleIoc.Default.Register<EventLstViewModel>();
+                SimpleIoc.Default.Register<ComplaintNotificationSettingViewModel>();
             } else {
                 SimpleIoc.Default.Register<IMasterRepository, MasterRepository>();
                 SimpleIoc.Default.Register<VoucherLstViewModel>();
@@ -154,6 +155,7 @@ namespace CRM.Master.ViewModel {
                 SimpleIoc.Default.Register<TravelPackageTypeDtlViewModel>();
                 SimpleIoc.Default.Register<EventDtlViewModel>();
                 SimpleIoc.Default.Register<EventLstViewModel>();
+                SimpleIoc.Default.Register<ComplaintNotificationSettingViewModel>();
             }
 
         }
@@ -685,6 +687,13 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
 
+        internal static ComplaintNotificationSettingViewModel ComplaintNotificationSettingViewMain(string pKey) {
+            string _key = Func.Get_RealKey<ComplaintNotificationSettingViewModel>(pKey);
+            ComplaintNotificationSettingViewModel _vm = ServiceLocator.Current.GetInstance<ComplaintNotificationSettingViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -756,6 +765,7 @@ namespace CRM.Master.ViewModel {
             SimpleIoc.Default.Unregister<TravelPackageTypeDtlViewModel>();
             SimpleIoc.Default.Unregister<EventDtlViewModel>();
             SimpleIoc.Default.Unregister<EventLstViewModel>();
+            SimpleIoc.Default.Unregister<ComplaintNotificationSettingViewModel>();
         }
     }
 }

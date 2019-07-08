@@ -984,7 +984,7 @@ namespace RollsMary.WebAPI.SC.Service {
                     _postData = _apiLog.wPostData;
                 }
 
-                __res = Utils.PostDataToRESTSimple(_apiLog.wQueryStr, _postData + (string.IsNullOrEmpty(_postData) ? "" : "&fromRollexSVC=1&" + "actionDatetime=" + _apiLog.wCurDateTime.Value.ToString("yyyy-MM-dd HH:mm:ss")), "AgentSunAppsAuthAccess");
+                __res = Utils.PostDataToRESTSimple(_apiLog.wQueryStr, _postData + (string.IsNullOrEmpty(_postData) ? "" : "&fromRollexSVC=1&" + "actionDatetime=" + _apiLog.wCurDateTime.Value.ToString("yyyy-MM-dd HH:mm:ss")), "SUNApp");
                 _apiLog.wResponse = __res;
 
                 XmlDocument _xml = new XmlDocument();
@@ -1029,7 +1029,7 @@ namespace RollsMary.WebAPI.SC.Service {
                     }
                 }
 
-                _apiLog.wResponse = __res;
+                _apiLog.wResponse = "sent time: " + DateTime.UtcNow.AddHours(8).ToString("yyyy-MM-dd HH:mm:ss:ffffff") + " " + __res;
                 _apiLog.wUpdDt = DateTime.UtcNow.AddHours(8);
             } catch (Exception ex) {
                 _apiLog.wFailCnt = _apiLog.wFailCnt + 1;

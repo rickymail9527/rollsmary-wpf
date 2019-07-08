@@ -4051,6 +4051,10 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+
+
+
+
         public List<GetAgentAccountTypeTranListResult> GetAgentAccountTypeTranList(GetAgentAccountTypeTranListRt pRt, ref string pMsg) {
             List<GetAgentAccountTypeTranListResult> _rtnList = new List<GetAgentAccountTypeTranListResult>();
             try {
@@ -4327,6 +4331,7 @@ namespace RollsMary.Data.Infos.Agent {
             return _rtnList;
         }
 
+
         public List<GetAgentCreditLabelResult> GetAgentCreditLabel(RollsMary.Data.RequestModels.GetByAgentCodeIn pRt) {
             List<GetAgentCreditLabelResult> _rtnList = null;
             try {
@@ -4490,6 +4495,8 @@ namespace RollsMary.Data.Infos.Agent {
             }
             return _result;
         }
+
+
 
         public void SetAgentAccountTypeTranV2Lst(SetAgentRt pRt) {
             int? _errCode = 0;
@@ -4802,6 +4809,9 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+
+
+
         public void SetProcessAgentStatusChangeSMS(SetProcessAgentStatusChangeSMSRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
@@ -5040,6 +5050,9 @@ namespace RollsMary.Data.Infos.Agent {
             }
 
         }
+
+
+
         #endregion
 
         public List<GetAgentUpLvlAccountTypeByAgentCodeInResult> GetAgentUpLvlAccountTypeByAgentCodeIn(RequestModels.GetByAgentCodeIn pRt, ref string pMsg) {

@@ -1033,6 +1033,7 @@
                                 <RowDefinition Height="*" />
                                 <!--  Address  -->
                                 <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
                             </Grid.RowDefinitions>
                             <!--  Image  -->
                             <!--<Image Grid.Column="7" Grid.RowSpan="7" Source="{Binding UcPhotoVM.wPhoto}" Height="200"></Image>-->
@@ -1161,6 +1162,8 @@
                                 </Border>
                             </Border>
 
+
+
                             <!--  Column 2  -->
 
                             <Border
@@ -1221,6 +1224,9 @@
                                     </TextBlock>
                                 </Border>
                             </Border>
+
+
+
 
                             <Border
                                 Grid.Row="5"
@@ -1501,6 +1507,7 @@
                                     </StackPanel>
                                 </Border>
                             </Border>
+
 
                             <!--  Column 3  -->
 
@@ -1784,6 +1791,9 @@
                                     </StackPanel>
                                 </Border>
                             </Border>
+
+
+
                             <!--  Column 5  -->
 
                             <Border

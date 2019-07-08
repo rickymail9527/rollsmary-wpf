@@ -1473,8 +1473,7 @@ namespace RollsMary.Rolling.ViewModel {
             base.Run_ResetCommand();
         }
 
-        public override void Run_SearchCommand()
-        {
+        public override void Run_SearchCommand() {
             LoadData();
             LoadRollingCenter();
             base.Run_SearchCommand();
@@ -3833,7 +3832,7 @@ namespace RollsMary.Rolling.ViewModel {
             CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0 }, ActionType.INSERT);
             base.Run_AddCommand();
         }
-        
+
 
         private void OnEditRollingCentre(Object pRecord) {
             if (pRecord == null || !(pRecord is GetCounterRollingRollTranResult || pRecord is GetRollingCenterLstResult))
@@ -3849,8 +3848,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private async void OnBPlayEdit_Data(Object pRecord)
-        {
+        private async void OnBPlayEdit_Data(Object pRecord) {
             try {
                 IsBusy = true;
                 GetCounterRollingRollTranResult rst = (GetCounterRollingRollTranResult)pRecord;
@@ -3890,8 +3888,7 @@ namespace RollsMary.Rolling.ViewModel {
 
         }
 
-	    public void LogFatal(string pMsg)
-        {
+        public void LogFatal(string pMsg) {
             string IsRollingNLog = SysInfo.GetLoginInfoSysParam("IS_ROLLING_NLOG", "");
             // Config not auto load when start
             NLog.LogManager.Configuration = new NLog.Config.XmlLoggingConfiguration(SysInfo.ApplicationPath + "NLog.config", true);
@@ -4010,9 +4007,8 @@ namespace RollsMary.Rolling.ViewModel {
             }
 
         }
-	
-	    private async void LoadAgentProfileAppsSetting(string agentCodeIn)
-        {
+
+        private async void LoadAgentProfileAppsSetting(string agentCodeIn) {
             IsApproveRolling = false;
             if (string.IsNullOrWhiteSpace(agentCodeIn)) {
                 return;

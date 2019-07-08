@@ -126,5 +126,11 @@ namespace RollsMary.Report.Service {
                 return client.GetEventLst(pRt);
             }
         }
+
+        public GetCompanyLstRp GetCompanyLst(GetCompanyLstRt pRt) {
+            using (var client = CreateClient()) {
+                return client.GetCompanyLst(pRt);
+            }
+        }
     }
 }
