@@ -47,6 +47,7 @@ BEGIN
     tUsr AS (
         SELECT
             RowId = RowID,
+            wUsrId AS wUsrNo,
             wName = CASE WHEN @pLangCd = 'en-GB' THEN wName ELSE wCName END
         FROM RollsMary.dbo.mUsr
     ),
@@ -64,6 +65,7 @@ BEGIN
         wServiceCounter = sc.wName,
         wDepartment = dept.wName,
         wUsrName = u.wName,
+        u.wUsrNo,
         a.wAgentCode_Old,
         a.wAgentCode_Display,
         wCompanyName = CASE WHEN @pLangCd = 'en-GB' THEN c.wEName ELSE c.wCName END,
@@ -71,7 +73,9 @@ BEGIN
         wTaskType = tsType.wTitle,
         wSubTaskType = tsSubType.wTitle,
         wTaskSheetContent = ts.wContent,
-        wTaskSheetStatus = tss.wTitle
+        wTaskSheetStatus = tss.wTitle,
+        ts.wRemark,
+        ts.wUpdDt
     INTO #tmpTaskSheet
     FROM dbo.eTaskSheet AS ts
     LEFT JOIN dbo.mServiceCounter AS sc ON sc.RowID = ts.wCounterRid
@@ -123,7 +127,10 @@ BEGIN
         wTaskSheetContent,
         wTaskSheetStatus,
         wRelatedUsrName,
-        wRelatedUsrNo
+        wRelatedUsrNo,
+        wUsrNo,
+        wRemark,
+        wUpdDt
     FROM #tmpTaskSheet AS ts
     LEFT JOIN #tmpUsr As u ON u.wTaskSheetRid = ts.RowId
     ORDER BY ts.wDate DESC, ts.RowId DESC;

@@ -1,27 +1,28 @@
 ﻿
 
+
 CREATE VIEW [mdRpt].[vwCheckInServiceData]
 AS
     WITH tDepartment AS (
         SELECT DISTINCT 
             wDeptCode = wCode,
             wDeptName = wCName
-        FROM RollsMary.dbo.mDepartment
+        FROM RollsMary.[mdRpt].[vwDepartment]
         WHERE wIsRealDept = 'Y' AND NULLIF(wUserLineGrp, '') IS NULL AND wActive = 'A'
     ),
     tServiceCunter AS (
         SELECT RowID, wName FROM dbo.mServiceCounter
     ),
     tUsr AS (
-        SELECT RowID, wCName FROM RollsMary.dbo.mUsr
+        SELECT RowID, wCName FROM RollsMary.[mdRpt].[vwUsr]
     ),
     tAgent AS (
-        SELECT wAgentCodeIn, wAgentCode_Display, wCName FROM Rollsmary.dbo.mAgent
+        SELECT wAgentCodeIn, wAgentCode_Display, wCName FROM Rollsmary.[mdRpt].[vwAgent]
     )
 
     SELECT
         ReservationNo = eb.wRefNo, 
-        ReservationDt = CONVERT(varchar(100), eb.wDebitDt, 120),
+        ReservationDt = CONVERT(VARCHAR(100), eb.wDebitDt, 120),
         DebitServiceCounterName = SC.wName ,
         OrderNo = ecis.wOrderNo ,
         ReqAgentCode_Display = reqA.wAgentCode_Display,
@@ -32,9 +33,9 @@ AS
         ReqUsr = reqUsr.wCName,
         AsstBooker = eb.wAsstBooker ,
         Payment = payment.wTitle,
-        DepartDt = CONVERT(varchar(100), ecis.wDepartDt, 120),
+        DepartDt = CONVERT(VARCHAR(100), ecis.wDepartDt, 120),
         FlightNo = ecis.wFlightNo,
-        ArrivalTimeToG15nG16 = CONVERT(varchar(100), ecis.wArrivalTimeToG15nG16, 120) ,
+        ArrivalTimeToG15nG16 = CONVERT(VARCHAR(100), ecis.wArrivalTimeToG15nG16, 120) ,
         Quantity = CAST(ecis.wQuantity AS INT),
         RequestedServiceCounterName = msc.wName,
         FollowedDepartment = followDept.wDeptName,
@@ -47,7 +48,7 @@ AS
         TravelAgencyRidByName = ta.wName ,
         BookingStatus = bs.wTitle,
         UpdByCName = usr.wCName,
-        UpdDt=CONVERT(varchar(100), ecis.wUpdDt, 120),
+        UpdDt=CONVERT(VARCHAR(100), ecis.wUpdDt, 120),
         EventCodeByName = mec.wCName
     FROM dbo.eBookingCheckInService AS ecis
     INNER JOIN dbo.eBooking AS eb ON eb.RowID = ecis.wBookingRid

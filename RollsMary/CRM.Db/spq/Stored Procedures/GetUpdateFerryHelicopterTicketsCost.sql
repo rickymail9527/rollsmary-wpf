@@ -94,7 +94,8 @@ AS
                                 r.wRouteTo ,
                                 r.wIsTwoWay ,
                                 '' wRoute , -- Used to return a route name in WPF
-                                r.wSeqNo AS wRouteSeqNo
+                                r.wSeqNo AS wRouteSeqNo,
+                                tc.wCalculateCostWay
                        FROM     [CRM].[dbo].eUpdateFerryAndHeliCost tc
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = tc.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = tc.wCrtBy

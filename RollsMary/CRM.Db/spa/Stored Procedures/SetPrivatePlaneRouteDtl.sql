@@ -15,7 +15,7 @@ BEGIN
         SET XACT_ABORT ON;
         SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
-		-- SELECT *,'Y' AS RecordState FROM dbo.ePrivatePlaneRouteDtl; 
+        -- SELECT *,'Y' AS RecordState FROM dbo.ePrivatePlaneRouteDtl; 
 
         DECLARE @sThisTableName VARCHAR(50) = 'ePrivatePlaneRouteDtl' ,
             @sBeginTranCount	INT = 0 ,
@@ -38,7 +38,7 @@ BEGIN
          RowID BIGINT, wBookingPrivatePlaneRid BIGINT, wLine INT, wCityCd VARCHAR(10), wIsReturn CHAR(1), 
 			wDepartureAirportRid BIGINT, wArrivalAirportRid BIGINT,
 		  wTakeOffDt DATETIME2, wArrivalDt DATETIME2, wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, 
-		  wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
+		  wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1), wIsDestination CHAR(1));        
 
 		IF EXISTS (SELECT 1 FROM #sDataSet_SetPrivatePlaneRouteDtl)
 		BEGIN
@@ -96,8 +96,8 @@ BEGIN
 					END	
 
                     INSERT  INTO [dbo].[ePrivatePlaneRouteDtl]
-                    (RowID, wBookingPrivatePlaneRid, wLine, wCityCd, wIsReturn, wDepartureAirportRid, wArrivalAirportRid, wTakeOffDt, wArrivalDt, wStatus, wCrtDt, wCrtBy, wUpdDt, wUpdBy)
-                    SELECT RowID, @pBookingPrivatePlaneRid, wLine, wCityCd, wIsReturn, wDepartureAirportRid, wArrivalAirportRid, wTakeOffDt, wArrivalDt, wStatus, @sNow, wCrtBy, @sNow, wUpdBy 
+                    (RowID, wBookingPrivatePlaneRid, wLine, wCityCd, wIsReturn, wDepartureAirportRid, wArrivalAirportRid, wTakeOffDt, wArrivalDt, wStatus, wCrtDt, wCrtBy, wUpdDt, wUpdBy, wIsDestination)
+                    SELECT RowID, @pBookingPrivatePlaneRid, wLine, ISNULL(wCityCd, ''), wIsReturn, wDepartureAirportRid, wArrivalAirportRid, wTakeOffDt, wArrivalDt, wStatus, @sNow, wCrtBy, @sNow, wUpdBy, wIsDestination 
 					FROM #sDataSet_SetPrivatePlaneRouteDtl WHERE RecordState = 'I';
                 END;
 			
@@ -106,7 +106,7 @@ BEGIN
                     UPDATE pprd_t 
 						SET 
 							wLine = tmp.wLine, 
-							wCityCd = tmp.wCityCd, 
+							wCityCd = ISNULL(tmp.wCityCd, ''), 
 							wIsReturn = tmp.wIsReturn, 
 							wDepartureAirportRid = tmp.wDepartureAirportRid, 
 							wArrivalAirportRid = tmp.wArrivalAirportRid,
@@ -114,7 +114,8 @@ BEGIN
 							wArrivalDt = tmp.wArrivalDt,
 							wStatus = tmp.wStatus, 
 							wUpdDt = @sNow, 
-							wUpdBy = tmp.wUpdBy 
+							wUpdBy = tmp.wUpdBy,
+                            wIsDestination = tmp.wIsDestination
 							FROM [dbo].[ePrivatePlaneRouteDtl] pprd_t 
 							INNER JOIN #sDataSet_SetPrivatePlaneRouteDtl tmp ON pprd_t.RowID = tmp.RowID					
                     WHERE tmp.RecordState = 'U';

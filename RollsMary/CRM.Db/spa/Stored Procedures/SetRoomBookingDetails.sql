@@ -79,7 +79,9 @@ AS
                 wIsCleaning CHAR(1),		
                 wWarmReminderSMS CHAR(1),		
                 wNoteRemark CHAR(1),		
-                wIsConnectedRoom CHAR(1),		
+                wIsConnectedRoom CHAR(1),	
+                wIsSmoke CHAR(1),
+                wIsExtraBed CHAR(1),	
                 wRemark NVARCHAR(500),
                 wCheckoutRemarks NVARCHAR(500),		
                 wCrtDt DATETIME2(7),		
@@ -91,7 +93,8 @@ AS
                 wUseAgencyAllotment CHAR(1),		
                 wAllotmentGroupRid BIGINT,		
                 wBookingStatus VARCHAR(5),
-                wUnqualifiedRid BIGINT
+                wUnqualifiedRid BIGINT,
+                wOldBookingStatus VARCHAR(5)
         );
 
         DECLARE @startDate DATE ,
@@ -119,6 +122,41 @@ AS
                  INNER JOIN dbo.mServiceCounter AS sc ON sc.RowID = b.wDebitCounterRid;
 
         BEGIN TRY
+            --------------------------------------------------------------------------Checking-----------------------------------------------------------------------------
+            DECLARE @sErrorMsg NVARCHAR(MAX);
+            IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType NOT IN ('I', 'U', 'D')
+                SET @sErrorMsg = N'非法操作！';
+        
+            IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType IN ('U', 'D')
+            BEGIN
+                DECLARE @sBookingType VARCHAR(30) = 'ROOM';
+                DECLARE @sCurrentBookingStatus VARCHAR(5); -- DB当前状态
+                DECLARE @sOldBookingStatus VARCHAR(5); -- 上一次Get數據時的狀態
+                DECLARE @sNewBookingStatus VARCHAR(5); -- Save订单新状态
+                DECLARE @sLangCd VARCHAR(10) = 'zh-TW';
+                SELECT
+                    @sCurrentBookingStatus = ebr.wBookingStatus, 
+                    @sOldBookingStatus = sbr.wOldBookingStatus,
+                    @sNewBookingStatus = sbr.wBookingStatus
+                FROM dbo.eBookingRoom AS ebr 
+                INNER JOIN #DataSet_SetRoomBookingDetails AS sbr ON sbr.RowID = ebr.RowID AND sbr.wBookingRid = ebr.wBookingRid
+                WHERE ebr.wBookingRid = @pBookingRId;
+
+                -- 獲取不到DB預訂當前狀態，訂單不存在（wBookingStatus IS NOT NULL）
+                -- 如果已經有錯誤，不再Check
+                IF NULLIF(@sErrorMsg, '') IS NULL AND @sCurrentBookingStatus IS NULL
+                    SET @sErrorMsg = N'訂單不存在。';
+
+                -- 如果已經有錯誤，不再Check
+                IF NULLIF(@sErrorMsg, '') IS NULL
+                    SET @sErrorMsg = dbo.fnGetBookingStatusErrorMsg(@pActionType, @sBookingType, @sCurrentBookingStatus, @sOldBookingStatus, @sNewBookingStatus, @sLangCd);
+            END;
+
+            IF NULLIF(@sErrorMsg, '') IS NOT NULL
+                THROW 50001, @sErrorMsg, 1;
+            ------------------------------------------------------------------------End Checking----------------------------------------------------------------------------
+
+
             -- Try to make the transaction scope as small as possible to reduce locking	
             IF EXISTS(SELECT 1 FROM #DataSet_SetRoomBookingDetails WHERE ISNULL(wBookingStatus, 'P') != 'P'AND ISNULL(wBookingStatus, 'P') != 'CL'
                 AND ISNULL(wBookingStatus, 'P') != 'UQ' AND wHotelRoomRid <= 0 AND ISNULL(wUseAgencyAllotment, 'N') = 'N')
@@ -153,12 +191,12 @@ AS
 
             IF @pActionType = 'U'
             BEGIN
-                DECLARE @sOldBookingStatus VARCHAR(30);
-                SELECT @sOldBookingStatus= wBookingStatus FROM dbo.eBookingRoom WHERE RowID = @roomBookingRowId
-                IF  ((@sOldBookingStatus='RF' OR @sOldBookingStatus='CL' OR @sOldBookingStatus='UQ') AND @sOldBookingStatus!=@roomBookingStatus)  --状态变为RF,CL,UQ 后 不能再更改状态了
-                     OR(@sOldBookingStatus='CI' AND @roomBookingStatus IN('CL','UQ','P'))--状态变成已入住后,不能再把状态更改为'CL','UQ','P'
-                     OR(@sOldBookingStatus='C' AND @roomBookingStatus IN('P','CL','UQ'))--状态变成已入住后,不能再把状态更改为'P','CL','UQ'
-                     OR(@sOldBookingStatus='CO' AND @roomBookingStatus NOT IN('CI','CO'))-- 状态变成已退房后,状态只能更改为已入住                 
+                DECLARE @vOldBookingStatus VARCHAR(30);
+                SELECT @vOldBookingStatus= wBookingStatus FROM dbo.eBookingRoom WHERE RowID = @roomBookingRowId
+                IF  ((@vOldBookingStatus='RF' OR @vOldBookingStatus='CL' OR @vOldBookingStatus='UQ') AND @vOldBookingStatus!=@roomBookingStatus)  --状态变为RF,CL,UQ 后 不能再更改状态了
+                     OR(@vOldBookingStatus='CI' AND @roomBookingStatus IN('CL','UQ','P'))--状态变成已入住后,不能再把状态更改为'CL','UQ','P'
+                     OR(@vOldBookingStatus='C' AND @roomBookingStatus IN('P','CL','UQ'))--状态变成已入住后,不能再把状态更改为'P','CL','UQ'
+                     OR(@vOldBookingStatus='CO' AND @roomBookingStatus NOT IN('CI','CO'))-- 状态变成已退房后,状态只能更改为已入住                 
                 BEGIN
                    SET @pErrMsg = dbo.fnGetErrorMsg('1001','zh-TW');
                    THROW 50001, @pErrMsg, 1;
@@ -242,6 +280,8 @@ AS
                               wWarmReminderSMS ,
                               wNoteRemark ,
                               wIsConnectedRoom ,
+                              wIsSmoke,
+                              wIsExtraBed,
                               wRemark ,
                               wCheckoutRemarks ,
                               wCrtDt ,
@@ -301,6 +341,8 @@ AS
                                     s.wWarmReminderSMS ,
                                     s.wNoteRemark ,
                                     s.wIsConnectedRoom ,
+                                    s.wIsSmoke,
+                                    s.wIsExtraBed,
                                     s.wRemark ,
                                     s.wCheckoutRemarks ,
                                     dbo.fnUTC8Now() ,
@@ -418,6 +460,8 @@ AS
                             ehr.wWarmReminderSMS = tmp.wWarmReminderSMS ,
                             ehr.wNoteRemark = tmp.wNoteRemark ,
                             ehr.wIsConnectedRoom = tmp.wIsConnectedRoom ,
+                            ehr.wIsSmoke = tmp.wIsSmoke ,
+                            ehr.wIsExtraBed = tmp.wIsExtraBed ,
                             ehr.wRemark = tmp.wRemark ,
                             ehr.wCheckoutRemarks = tmp.wCheckoutRemarks ,
                             ehr.wRoomSMSSent = tmp.wRoomSMSSent ,
@@ -505,6 +549,11 @@ AS
                         BEGIN
                             SET @pErrMsg = @vErrMsg;
                             THROW 50001, @pErrMsg, 1;
+                        END;
+                    IF NOT EXISTS( SELECT 1 FROM RollsMary.dbo.eExpTran e INNER JOIN @vDummy et ON e.RowID=et.RowId)
+                        BEGIN
+                             SET @pErrMsg = N'沒有對應的射數記錄，保存失敗';
+                             THROW 50001, @pErrMsg, 1;
                         END;
                 END;
             END

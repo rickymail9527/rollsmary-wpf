@@ -32,7 +32,7 @@ CREATE PROCEDURE [spq].[GetBookingFerryLst]
       @pClassCd AS VARCHAR(30) ,
       @pTicketCollectionCdXML AS XML ,
       @pIsTicketCollected AS VARCHAR(10) ,
-	 @pWaived AS CHAR(1) ,
+	  @pWaived AS CHAR(1) ,
       @pRefNo AS VARCHAR(30) ,
       @pReqAgentCodeIn AS VARCHAR(14) ,
       @pTravelAgencyRid AS BIGINT ,
@@ -40,6 +40,7 @@ CREATE PROCEDURE [spq].[GetBookingFerryLst]
       @pBookingRefRid AS BIGINT ,
       @pSort AS VARCHAR(200) ,
       @pBookingStatusXML AS XML ,
+      @pURLType AS VARCHAR(20),
       @pLangCd AS VARCHAR(10) ,
       @pPageNum AS INT ,
       @pPageSize AS INT             
@@ -135,7 +136,7 @@ AS
         SET @pFollowUpDeptCode = ISNULL(@pFollowUpDeptCode, '');
         SET @pClassCd = ISNULL(@pClassCd, '');
         SET @pIsTicketCollected = ISNULL(@pIsTicketCollected, '');
-	   SET @pWaived = ISNULL(@pWaived, ' ');
+	    SET @pWaived = ISNULL(@pWaived, ' ');
         SET @pRefNo = ISNULL(@pRefNo, '');
         SET @pReqAgentCodeIn = ISNULL(@pReqAgentCodeIn, '');
         SET @pTravelAgencyRid = ISNULL(@pTravelAgencyRid, 0);
@@ -146,6 +147,7 @@ AS
         SET @pLangCd = LOWER(ISNULL(@pLangCd, 'zh-tw'));
         SET @pPageSize = ISNULL(@pPageSize, 20);
         SET @pPageNum = ISNULL(@pPageNum, 1);
+        SET @pURLType = ISNULL(@pURLType, '');
 	    
         WITH    tResult
                   AS ( SELECT   ebf.RowID ,
@@ -220,7 +222,8 @@ AS
                                 END AS wReqAgentCodeByName ,
                                 CASE WHEN @pLangCd = 'en-gb' THEN mec.wEName
                                      ELSE mec.wCName
-                                END AS wEventCodeByName
+                                END AS wEventCodeByName,
+                                ebf.wURLType
                        FROM     [CRM].[dbo].eBookingFerry ebf
                                 INNER JOIN dbo.eBooking eb ON eb.RowID = ebf.wBookingRid
                                 INNER JOIN dbo.mServiceCounter sc ON sc.RowID = eb.wDebitCounterRid
@@ -249,64 +252,30 @@ AS
                                 LEFT JOIN @vData_TicketCollectionCd vtc ON mtc.RowID = vtc.SelectionItem
                                 LEFT JOIN @vData_TicketType vt ON ebf.wTicketType = vt.SelectionItem
                                 LEFT JOIN @vData_BookingStatus vs ON vs.SelectionItem = ebf.wBookingStatus
-						  LEFT JOIN dbo.mEventCode mec ON mec.RowID = eb.wEventCodeRid
-                       WHERE    ( @pOrderNo = ''
-                                  OR @pOrderNo = ebf.wOrderNo
-                                )
-                                AND ( @pFromDebitDt <= eb.wDebitDt
-                                      AND @pToDebitDt >= eb.wDebitDt
-                                    )
-                                AND ( @pFromDepartureDt <= ebf.wDepartDt
-                                      AND @pToDepartureDt >= ebf.wDepartDt
-                                    )
-                                AND ( @pRouteRid = ''
-                                      OR @pRouteRid = ebf.wRouteRid
-                                    )
-                                AND ( @pDebitAgentCodeIn = ''
-                                      OR @pDebitAgentCodeIn = eb.wDebitAgentCodeIn
-                                    )
-                                AND ( @vDebitCounterRidCount <= 0
-                                      OR v.SelectionItem IS NOT NULL
-                                    )
-                                AND ( @pReqDeptCode = ''
-                                      OR @pReqDeptCode = eb.wReqDepartment
-                                    )
-                                AND ( @pFollowUpDeptCode = ''
-                                      OR @pFollowUpDeptCode = eb.wDeptFollwedCd
-                                    )
-                                AND ( @pClassCd = ''
-                                      OR @pClassCd = ebf.wClassCd
-                                    )
-                                AND ( @vTicketCollectionCdCount <= 0
-                                      OR vtc.SelectionItem IS NOT NULL
-                                    )
-                                AND ( @pIsTicketCollected = ''
-                                      OR @pIsTicketCollected = tc.wIsCollected
+						        LEFT JOIN dbo.mEventCode mec ON mec.RowID = eb.wEventCodeRid
+                       WHERE    ( @pOrderNo = ''OR @pOrderNo = ebf.wOrderNo )
+                                AND ( @pFromDebitDt <= eb.wDebitDt AND @pToDebitDt >= eb.wDebitDt )
+                                AND ( @pFromDepartureDt <= ebf.wDepartDt AND @pToDepartureDt >= ebf.wDepartDt )
+                                AND ( @pRouteRid = '' OR @pRouteRid = ebf.wRouteRid )
+                                AND ( @pDebitAgentCodeIn = '' OR @pDebitAgentCodeIn = eb.wDebitAgentCodeIn )
+                                AND ( @vDebitCounterRidCount <= 0 OR v.SelectionItem IS NOT NULL )
+                                AND ( @pReqDeptCode = '' OR @pReqDeptCode = eb.wReqDepartment )
+                                AND ( @pFollowUpDeptCode = '' OR @pFollowUpDeptCode = eb.wDeptFollwedCd )
+                                AND ( @pClassCd = ''  OR @pClassCd = ebf.wClassCd )
+                                AND ( @vTicketCollectionCdCount <= 0 OR vtc.SelectionItem IS NOT NULL )
+                                AND ( @pIsTicketCollected = '' OR @pIsTicketCollected = tc.wIsCollected
                                       OR ( @pIsTicketCollected = 'false'
                                            AND tc.wIsCollected IS NULL
                                          )
                                     )
-						  AND ( @pWaived = ' '
-							   OR @pWaived = ebf.wWaived
-							 )
-                                AND ( @pRefNo = ''
-                                      OR @pRefNo = eb.wRefNo
-                                    )
-                                AND ( @pReqAgentCodeIn = ''
-                                      OR @pReqAgentCodeIn = eb.wReqAgentCodeIn
-                                    )
-                                AND ( @pTravelAgencyRid = 0
-                                      OR @pTravelAgencyRid = ebf.wTravelAgencyRid
-                                    )
-                                AND ( @vTicketTypeCount <= 0
-                                      OR vt.SelectionItem IS NOT NULL
-                                    )
-                                AND ( @vBookingStatusCount <= 0
-                                      OR vs.SelectionItem IS NOT NULL
-                                    )
-                                AND ( @pBookingRefRid <= 0
-                                      OR @pBookingRefRid = ebf.wBookingRid
-                                    )
+						        AND ( @pWaived = ' ' OR @pWaived = ebf.wWaived )
+                                AND ( @pRefNo = '' OR @pRefNo = eb.wRefNo )
+                                AND ( @pReqAgentCodeIn = '' OR @pReqAgentCodeIn = eb.wReqAgentCodeIn )
+                                AND ( @pTravelAgencyRid = 0 OR @pTravelAgencyRid = ebf.wTravelAgencyRid )
+                                AND ( @vTicketTypeCount <= 0 OR vt.SelectionItem IS NOT NULL )
+                                AND ( @vBookingStatusCount <= 0 OR vs.SelectionItem IS NOT NULL )
+                                AND ( @pBookingRefRid <= 0 OR @pBookingRefRid = ebf.wBookingRid )
+                                AND ( @pURLType = ''  OR @pURLType = ebf.wURLType )
                      ),
                 tCount
                   AS ( SELECT   wRecordCount = COUNT(*)

@@ -56,7 +56,8 @@ AS
                 [wMinCharge] [NUMERIC](18,2),
                 wAdditionalExp [NUMERIC](18,4),
                 wAcceptBTM CHAR(1),
-                wOldBookingStatus VARCHAR(5)
+                wOldBookingStatus VARCHAR(5),
+                wCurrCode VARCHAR(6)
         );                      
 /*            
 		DECLARE @errorMsg varchar(max);
@@ -172,7 +173,8 @@ AS
                               [wIsMinCharge] ,
                               [wMinCharge] ,
                               wAdditionalExp ,
-                              wAcceptBTM
+                              wAcceptBTM,
+                              wCurrCode
                             )
                             SELECT  s.[RowID] ,
                                     s.[wBookingRid] ,
@@ -193,7 +195,8 @@ AS
                                     [wIsMinCharge] ,
                                     [wMinCharge] ,
                                     wAdditionalExp ,
-                                    wAcceptBTM
+                                    wAcceptBTM,
+                                    wCurrCode
                             FROM    #sDataSet_SetBookingRestaurant s;   
                     SELECT  *
                     FROM    dbo.[eBookingRestaurant];
@@ -215,14 +218,14 @@ AS
                                 [wReservePhoneNo] = tmp.[wReservePhoneNo] ,
                                 [wRemark] = tmp.[wRemark] ,
                                 [wBookingStatus] = tmp.[wBookingStatus] ,
-                                [wUnqualifiedRid] = ISNULL(tmp.[wUnqualifiedRid],
-                                                           0) ,
+                                [wUnqualifiedRid] = ISNULL(tmp.[wUnqualifiedRid],0) ,
                                 [wUpdDt] = tmp.[wUpdDt] ,
                                 [wUpdBy] = tmp.[wUpdBy] ,
                                 [wIsMinCharge] = tmp.[wIsMinCharge] ,
                                 [wMinCharge] = tmp.[wMinCharge] ,
                                 wAdditionalExp = tmp.wAdditionalExp ,
-                                wAcceptBTM = tmp.wAcceptBTM
+                                wAcceptBTM = tmp.wAcceptBTM,
+                                wCurrCode=tmp.wCurrCode
                         FROM    dbo.[eBookingRestaurant] AS bpp
                                 INNER JOIN #sDataSet_SetBookingRestaurant tmp ON bpp.RowID = tmp.RowID
                         WHERE   bpp.RowID = tmp.RowID;                  

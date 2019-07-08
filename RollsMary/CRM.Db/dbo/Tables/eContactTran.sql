@@ -12,7 +12,7 @@
     [wDateTo]            DATETIME2 (7)   NOT NULL,
     [wIsFullDay]         CHAR (1)        CONSTRAINT [DF_eContactTran_wIsFullDay] DEFAULT ('N') NOT NULL,
     [wContactStatus]     VARCHAR (20)    NOT NULL,
-    [wRemark]            NVARCHAR (500)  CONSTRAINT [DF_eContactTran_wCancelRemark] DEFAULT ('') NOT NULL,
+    [wRemark]            NVARCHAR (4000) CONSTRAINT [DF_eContactTran_wCancelRemark] DEFAULT ('') NOT NULL,
     [wStatus]            CHAR (1)        CONSTRAINT [DF_eContactTran_wStatus] DEFAULT ('A') NOT NULL,
     [wCrtDt]             DATETIME2 (7)   NOT NULL,
     [wCrtBy]             BIGINT          NOT NULL,
@@ -29,6 +29,8 @@
     [wApproverDt]        DATETIME2 (7)   NULL,
     CONSTRAINT [PK_eContactTran] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 
@@ -115,4 +117,9 @@ EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'批准經�
 
 GO
 EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'意見需求編號', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eContactTran', @level2type = N'COLUMN', @level2name = N'wAdviceRid';
+
+
+GO
+CREATE NONCLUSTERED INDEX [IdxNC_eContactTran_wUpdDt]
+    ON [dbo].[eContactTran]([wUpdDt] ASC);
 

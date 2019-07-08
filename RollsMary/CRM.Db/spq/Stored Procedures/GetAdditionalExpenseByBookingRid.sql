@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE spq.[GetAdditionalExpenseByBookingRid]
+﻿CREATE PROCEDURE [spq].[GetAdditionalExpenseByBookingRid]
 (
     @pBookingRid BIGINT , -- 相關預訂中的其他消費（wBookingRefRid才是自己本身）
     @pPageSize INT = 999 ,
@@ -59,7 +59,8 @@ AS
                 ae.wTravelAgencyRid ,
                 wUpdByCName = CASE WHEN @pLangCd = 'en-gb' THEN usr.wName ELSE usr.wCName END,
                 wCreatedByCName = CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName ELSE crusr.wCName END,
-                eb.wGiftReasonCd -- 送禮原因
+                eb.wGiftReasonCd ,-- 送禮原因
+                wAgentCodeIn = eb.wDebitAgentCodeIn
             FROM dbo.eAdditionalExpense AS ae
             INNER JOIN dbo.eBooking AS eb ON eb.RowID = ae.wBookingRefRid
             INNER JOIN dbo.mServiceCounter AS sc ON sc.RowID = eb.wDebitCounterRid
