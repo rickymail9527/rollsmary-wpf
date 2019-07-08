@@ -84,14 +84,6 @@
                         </GridViewColumn>
                         <!--  取匙方式  -->
                         <GridViewColumn b:GridViewSort.PropertyName="wGetKeyMethod" Header="{x:Static lang:Lang.wKeyCollectionMethod}" DisplayMemberBinding="{Binding wGetKeyMethod, Converter={StaticResource CRMLookupConverter}, ConverterParameter='GET_KEY_METHOD'}" />
-                        <!--  出示證件  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wNeedDocument" Header="{x:Static lang:Lang.txtQueryNeedDocument}">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <CheckBox IsEnabled="False" IsChecked="{Binding wNeedDocument, Converter={Comparison}, ConverterParameter='Y'}" />
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
                         <!--  Suntrip使用  -->
                         <GridViewColumn b:GridViewSort.PropertyName="wIsSunTrip" Header="{x:Static lang:Lang.txtQueryIsSunTrip}">
                             <GridViewColumn.CellTemplate>

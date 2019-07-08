@@ -503,7 +503,7 @@ namespace RollsMary.Share {
             OPTIONS = 5,
             PATCH = 6,
             MERGE = 7,
-            COPY = 8
+            COPY = 8,
         }
 
         public static T CallApi<T>(string pBaseUrl, string pAction, Object reqParam, int pTimeout = 5000, CallApiMethod pMethod = CallApiMethod.POST) where T : new() {
@@ -524,6 +524,74 @@ namespace RollsMary.Share {
                 }
             } else {
                 _request.AddJsonBody(reqParam);
+            }
+            _response = _client.Execute<T>(_request);
+
+            // Logging
+
+            string _elasticIndexName = "rollsmary-callout-" + DateTime.Now.ToString("yyyyMMdd");
+
+            APICallLoggingModel _log = new APICallLoggingModel() {
+                RequestTimeUTC = _utcNow,
+                ClientIP = HttpContext.Current != null ? HttpContext.Current.Request.UserHostAddress : "",
+                App = "rollsmary",
+                Direction = LoggingDirection.OUT,
+                ApiName = pAction,
+                ClientRequestTime = new DateTime(1990, 1, 1),
+                ResponseTimeUTC = DateTime.UtcNow,
+                RequestBody = JsonConvert.SerializeObject(reqParam),
+                ResponseStatus = _response.StatusCode.ToString(),
+                ResponseBody = _response.Data == null ? _response.ErrorMessage : JsonConvert.SerializeObject(_response.Data),
+                UserRID = 0
+            };
+
+            LoggingApiCall(_elasticIndexName, _log);
+
+            if (_response.StatusCode != HttpStatusCode.OK) {
+                if (_response.Data != null) {
+                    PropertyInfo _propCode = _response.Data.GetType().GetProperty("code");
+                    PropertyInfo _propMsg = _response.Data.GetType().GetProperty("message");
+                    object _objCode = _propCode.GetValue(_response.Data);
+                    object _objMsg = _propMsg.GetValue(_response.Data);
+                    if (_objCode == null || _objMsg == null) {
+                        if (string.IsNullOrEmpty(_response.ErrorMessage)) {
+                            throw new Exception();
+                        } else {
+                            throw new Exception(_response.ErrorMessage);
+                        }
+                    } else {
+                        //這裡不做處理，因為_response已經有code和message了,所以可以直接判斷
+                    }
+                } else {
+                    if (string.IsNullOrEmpty(_response.ErrorMessage)) {
+                        throw new Exception();
+                    } else {
+                        throw new Exception(_response.ErrorMessage);
+                    }
+                }
+            }
+
+            return _response.Data;
+        }
+
+        public static T CallApi_JsonStr<T>(string pBaseUrl, string pAction, Object reqParam, int pTimeout = 5000, CallApiMethod pMethod = CallApiMethod.POST) where T : new() {
+            DateTime _utcNow = DateTime.UtcNow;
+            IRestResponse<T> _response = null;
+
+            var _client = new RestClient(pBaseUrl) {
+                Timeout = pTimeout
+            };
+
+            var _request = new RestRequest(pAction, (Method)pMethod);
+            if (pMethod == CallApiMethod.GET) {//因為Get的話，暫時只有Key-value的形式，所以改用下面的方式
+                if (reqParam != null) {
+                    Dictionary<string, string> _dictParam = JsonConvert.DeserializeObject<Dictionary<string, string>>(JsonConvert.SerializeObject(reqParam));
+                    foreach (var param in _dictParam) {
+                        _request.AddQueryParameter(param.Key, param.Value);
+                    }
+                }
+            } else {
+                _request.AddParameter("application/json", reqParam, ParameterType.RequestBody);
             }
             _response = _client.Execute<T>(_request);
 
@@ -963,6 +1031,8 @@ namespace RollsMary.Share {
 
             return "{" + paramterBuilder.ToString() + "}";
         }
+
+ 
 
         public static string PostDataToRESTSimpleUrl(string url, int pTimeout = 5000, bool pIsNLog = false, string operationName = "PostDataToRESTSimpleUrl") {
             string _responseStr = string.Empty;

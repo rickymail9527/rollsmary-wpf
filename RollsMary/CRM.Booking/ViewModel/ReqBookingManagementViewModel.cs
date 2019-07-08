@@ -128,7 +128,7 @@ namespace CRM.Booking.ViewModel {
             string _errorMsg = string.Empty;
 
             this.__dailWorker?.CancelAsync();
-            this.__dailWorker = BgWorker.DoWork(
+            this.__dailWorker = RollsMary.Share.Helper.BgWorker.DoWork(
                 () => {
                     if (string.IsNullOrWhiteSpace(pAgentCodeIn)) {
                         _errorMsg = Lang.txtMissingDialAgentCodeIn;
@@ -215,5 +215,6 @@ namespace CRM.Booking.ViewModel {
                 });
         }
         #endregion
+
     }
 }

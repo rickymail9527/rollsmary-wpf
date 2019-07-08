@@ -19,7 +19,7 @@ class AuthRoutesContainers extends Component {
     var uncrypted_s = decrypt.decrypt(params.sctoken);   
     console.log(uncrypted_s);
     if (uncrypted_s) {
-      // console.log(convertSCToken(uncrypted_s))
+      console.log(convertSCToken(uncrypted_s))
       var uncrypted = convertSCToken(uncrypted_s)
       this.setState({ sctoken: JSON.parse(uncrypted) });
 

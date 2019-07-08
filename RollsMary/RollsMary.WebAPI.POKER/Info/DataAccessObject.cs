@@ -398,6 +398,12 @@ namespace RollsMary.WebAPI.POKER.Info {
                                         }
                                     }
                                 }
+                                decimal ChipAmt = _tmpChipAmtLst.Select(a => a.Amount).Sum().GetValueOrDefault(0);
+                                decimal TableChipAmt = _tmpTableChipAmtLst.Select(a => a.Amount).Sum().GetValueOrDefault(0);
+
+                                // decimal TableChipAmt = ChipAmt - LeaveAmt;
+                                //  decimal WinLoss = LeaveAmt - ChipAmt;
+
                                 _pokerTranAgentList.Add(new PokerTranAgentByTableRidItem {
                                     PokerTranAgentRollRID = item.PokerTranAgentRollRID,
                                     PokerAgentRollRID = item.PokerAgentRollRID,
@@ -424,10 +430,10 @@ namespace RollsMary.WebAPI.POKER.Info {
                                     AuthAgent_NickName = item.AuthAgent_NickName,
                                     CapitalAmt = item.CapitalAmt,
                                     ChipAmtLst = _tmpChipAmtLst,
-                                    ChipAmt = item.ChipAmt,
+                                    ChipAmt = ChipAmt,//item.ChipAmt,
                                     PendingAmount = item.PendingAmount,
                                     TableChipAmtLst = _tmpTableChipAmtLst,
-                                    TableChipAmt = item.TableChipAmt,
+                                    TableChipAmt = TableChipAmt,// item.TableChipAmt,
                                     WinLossAmt = item.WinLossAmt,
                                     SysRemark = item.SysRemark,
                                     SMSRemark = item.SMSRemark,

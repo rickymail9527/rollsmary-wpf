@@ -339,7 +339,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             if (rp?.wLst?.Length > 0) {
                 this.RoomWeekDateLst.Foreach(item => {
                     // 房數列表
-                    var _lst = rp.wLst.Where(x => x.wType == "HotelRoom" && x.wDate == item.Date).OrderBy(x => x.RowID).Select(x => new HotelRoomModel {
+                    var _lst = rp.wLst.Where(x => x.wType == "HotelRoom" && x.wDate == item.Date).OrderBy(x => x.wSeqNo).ThenBy(x => x.RowID).Select(x => new HotelRoomModel {
                         RowID = x.RowID,
                         Code = x.wCode,
                         Name = x.wName,
@@ -359,7 +359,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 });
 
                 this.HotelWeekDateLst.Foreach(item => {
-                    var _lst = rp.wLst.Where(x => x.wType == "Hotel" && x.wDate == item.Date).OrderBy(x => x.RowID).Select(x => new HotelRoomModel {
+                    var _lst = rp.wLst.Where(x => x.wType == "Hotel" && x.wDate == item.Date).OrderBy(x => x.wSeqNo).ThenBy(x => x.RowID).Select(x => new HotelRoomModel {
                         RowID = x.RowID,
                         Code = x.wCode,
                         Name = x.wName,

@@ -127,6 +127,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>SUNERPApiSC.dbml</DependentUpon>
     </Compile>
+    <Compile Include="Extend\GetAgent_ByKeyResult.cs" />
     <Compile Include="Models\RequestModel\OP_GetSysTable_ByItemCodeRt.cs" />
     <Compile Include="Models\RequestModel\SC_GetAdviceAndReqRt.cs" />
     <Compile Include="Models\RequestModel\SC_GetAdviceTypeRt.cs" />
@@ -169,7 +170,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="favicon.ico" />
-    <Content Include="DBConfigForAPISC.config" />
+    <Content Include="DBConfigForAPISC.config">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>

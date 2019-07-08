@@ -609,7 +609,24 @@
 
     <DockPanel>
         <DockPanel DockPanel.Dock="Top" LastChildFill="False" Background="{StaticResource Faded_LightBlue_FFB6C7DA}">
-            <ToggleButton Width="50" Height="50" IsChecked="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=TwoWay}" Style="{StaticResource DropDownToggleButtonStyle}">
+            <ToggleButton
+                Width="50"
+                Height="50"
+                Style="{StaticResource DropDownToggleButtonStyle}"
+                IsChecked="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=TwoWay}"
+                Visibility="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value, Mode=OneWay, Converter={ValueToVisibility Operator=NotEqual,VisibleMode=VisibleOrHidden}, ConverterParameter='Hotel'}">
+                <i:Interaction.Triggers>
+                    <ei:PropertyChangedTrigger Binding="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value}">
+                        <i:Interaction.Behaviors>
+                            <ei:ConditionBehavior>
+                                <ei:ConditionalExpression>
+                                    <ei:ComparisonCondition LeftOperand="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value}" RightOperand="Hotel" />
+                                </ei:ConditionalExpression>
+                            </ei:ConditionBehavior>
+                        </i:Interaction.Behaviors>
+                        <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource ExpandProxy}}" PropertyName="Value" Value="True" />
+                    </ei:PropertyChangedTrigger>
+                </i:Interaction.Triggers>
                 <Path Style="{StaticResource DropdownPathStyle}" />
             </ToggleButton>
             <Button
@@ -631,7 +648,12 @@
                     <Run Text="{x:Static lang:Lang.txtFilterTitle}" />
                 </TextBlock>
             </Button>
-            <TextBlock VerticalAlignment="Center" FontSize="16" FontWeight="Bold" Foreground="{StaticResource Faded_Black_FF3A3F4B}" Text="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value, Converter={ValueSelector TrueValue={x:Static lang:Lang.txtHotelTotalAllotmentQtyTitle}, FalseValue={x:Static lang:Lang.txtHotelRoomQtyTitle}}, ConverterParameter='Hotel'}" />
+            <TextBlock
+                VerticalAlignment="Center"
+                FontSize="16"
+                FontWeight="Bold"
+                Foreground="{StaticResource Faded_Black_FF3A3F4B}"
+                Text="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value, Converter={ValueSelector TrueValue={x:Static lang:Lang.txtHotelTotalAllotmentQtyTitle}, FalseValue={x:Static lang:Lang.txtHotelRoomQtyTitle}}, ConverterParameter='Hotel'}" />
         </DockPanel>
         <AdornerDecorator>
             <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">

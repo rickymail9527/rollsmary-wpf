@@ -1704,9 +1704,9 @@ namespace RollsMary.Queue {
         }
 
 
-        public void ProcessSCMv3MoreThanEightMillionDailySMS(DateTime pDate) {
+        public void ProcessSCMv3MoreThanEightMillionDailySMS(DateTime pDate,string pTranType) {
             try {
-                __info.SetSCMv3MoreThanEightMillionDailySMS(pDate);
+                __info.SetSCMv3MoreThanEightMillionDailySMS(pDate,pTranType);
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
                 throw new Exception(_ex.Message);

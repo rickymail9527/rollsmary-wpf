@@ -2610,7 +2610,7 @@ namespace RollsMary.Queue.Infos {
                             #endregion
                             case SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY:
                                 #region SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY
-                                SCMv3_GetSMSMoreThanEightMillionDailyResult _SCMv3MoreThanEightMillionDaily = _dc.SCMv3_GetSMSMoreThanEightMillionDaily(pRt.pDate).FirstOrDefault();
+                                SCMv3_GetSMSMoreThanEightMillionDailyResult _SCMv3MoreThanEightMillionDaily = _dc.SCMv3_GetSMSMoreThanEightMillionDaily(pRt.pDate,pRt.pTranType).FirstOrDefault();
 
                                 _smsEbolaTemplateType = TemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY;
                                 _smsTemplateType = SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY;
@@ -4661,13 +4661,14 @@ namespace RollsMary.Queue.Infos {
         }
 
 
-        public void SetSCMv3MoreThanEightMillionDailySMS(DateTime pDate) {
+        public void SetSCMv3MoreThanEightMillionDailySMS(DateTime pDate,string pTranType) {
             try {
                 string pMsg = string.Empty;
 
                 // Send SMS	
                 SetTransferSMSRt pRt = new SetTransferSMSRt();
                 pRt.pDate = pDate;
+                pRt.pTranType = pTranType;
                 pRt.pSMSType = SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY;
                 pRt.bMainCompNo = 95;
                 try {

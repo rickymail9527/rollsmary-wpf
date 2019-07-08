@@ -322,6 +322,9 @@
     <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetAccessTokenRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetCompanyLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetCRMReportLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

@@ -75,6 +75,7 @@
         public const string PLACEV2TRAVEL = "PLACEV2TRAVEL";
         public const string CEFSHARP = "CefSharpTest";
         public const string CEFPITREGISTER = "CefPitRegister";
+        public const string CEFTABLEFOLLOWMANAGEMENT = "CefTableFollowManagement";
         public const string CEFPITSUPPORT = "CEFPITSUPPORT";
         public const string EDITROUTEMACHINEBETTING = "EDITROUTEMACHINEBETTING";
         public const string EDITROUTEMACHINEBETTINGDTL = "EDITROUTEMACHINEBETTINGDTL";
@@ -277,6 +278,7 @@
         public const string COMPANYGPS = "COMPANYGPS";
         public const string ROLLINGCENTRESPECIALSETLST = "ROLLINGCENTRESPECIALSETLST";
         public const string SYSSUPPORTTOOLS = "SYSSUPPORTTOOLS";
+        public const string COMPLAINTNOTIFICATIONSETTING = "COMPLAINTNOTIFICATIONSETTING";
 
         //User Control
         public const string USRDTL = "USRDTL";
@@ -1300,6 +1302,7 @@
 
         //--V4---------------------------------------------------------------------------------------------
         public const string SUNERP_REMITTANCE = "SUNERP_REMITTANCE";
+        public const string SUNERP_REMITTANCE_EXCHNAGE = "SUNERP_REMITTANCE_EXCHNAGE";
 
 
     }

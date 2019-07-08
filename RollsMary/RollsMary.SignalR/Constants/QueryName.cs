@@ -34,5 +34,6 @@
         public const string SUNERP_TelebetTranFundInRequest = "TelebetTranFundInRequest";
         public const string SUNERP_TelebetTranList = "TelebetTranList";
         public const string SUNERP_PokerTranCentreRequest = "PokerTranCentre";
+        public const string RemittanceTranExchange = "RemittanceTranExchange";
     }
 }
