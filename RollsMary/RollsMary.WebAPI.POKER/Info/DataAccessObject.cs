@@ -522,6 +522,9 @@ namespace RollsMary.WebAPI.POKER.Info {
                         }
                         if (_resultLst.Count() > 0) {
                             foreach (GetPokerTranAgentLstResult item in _resultLst) {
+                                item.RecStage = item.PokerTranAgentRollStatus != null ? (item.PokerTranAgentRollStatus == 'A' ? "ACTIVE" : "TERM") : item.RecStage;
+
+
                                 _pokerTranAgentList.Add(new PokerTranAgentItem {
                                     PokerTranAgentRollRID = item.PokerTranAgentRollRID,
                                     PokerAgentRollRID = item.PokerAgentRollRID,
@@ -548,7 +551,6 @@ namespace RollsMary.WebAPI.POKER.Info {
                                     isReservePlayer = item.isReservePlayer,
                                     PokerReserveRID = item.PokerReserveRID,
                                     PokerTranAgentRollStatus = item.PokerTranAgentRollStatus
-
                                 });
                             }
                         }
