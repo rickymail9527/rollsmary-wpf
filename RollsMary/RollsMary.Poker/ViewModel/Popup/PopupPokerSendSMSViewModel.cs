@@ -102,9 +102,9 @@ namespace RollsMary.Poker.ViewModel {
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.POPUPPOKERSENDSMS;
-            ModuleTitle = Lang.global_txtIOU;
+            ModuleTitle = "";
 
-            TitleName = Lang.global_txtIOU;
+            TitleName = "";
             base.Set_ViewModel();
         }
 
@@ -182,7 +182,7 @@ namespace RollsMary.Poker.ViewModel {
                                 List<SetPokerAgentRollItem> _setPokerAgentRollLst = new List<SetPokerAgentRollItem>();
                                 _setPokerAgentRollLst.Add(new SetPokerAgentRollItem {
                                     RowID = selectedAgentRollTran.PokerAgentRollRID,
-                                    HasSendSMS = 'N'
+                                    HasSendSMS = 'Y'
                                 });
 
                                 SetPokerAgentRollRp _rp = new SetPokerAgentRollRp();

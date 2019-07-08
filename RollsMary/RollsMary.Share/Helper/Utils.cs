@@ -714,10 +714,8 @@ namespace RollsMary.Share {
                     request.Accept = "application/vnd.suncitygroup.v1.0+json";
                 } else if (pHeaderType == "PokerAgentRollSMSPreview") {
                     request = CreateWebRequest_JSON(endPoint, bytes.Length);
-                    request.Accept = "application/vnd.suncitygroup.v1.0+json";
                 } else if (pHeaderType == "PokerAgentRollSendSMSResult") {
                     request = CreateWebRequest_JSON(endPoint, bytes.Length);
-                    request.Accept = "application/vnd.suncitygroup.v1.0+json";
                 }
 
 
@@ -1032,7 +1030,7 @@ namespace RollsMary.Share {
             return "{" + paramterBuilder.ToString() + "}";
         }
 
- 
+
 
         public static string PostDataToRESTSimpleUrl(string url, int pTimeout = 5000, bool pIsNLog = false, string operationName = "PostDataToRESTSimpleUrl") {
             string _responseStr = string.Empty;

@@ -786,8 +786,8 @@ namespace RollsMary.Data.Infos.Poker {
 
             try {
                 using (PokerDataContext _dc = new PokerDataContext(connectionString)) {
-                    _syncURL = _dc.GetSysTable_ByItemCode("SMS_API_URL").ToList().FirstOrDefault().Value;
-                    _syncURL += "http://192.168.1.0/SunERP.SMS.WebAPI.SMS/ApiSMS/v1/Preview";
+                    _syncURL = _dc.GetSysTable_ByItemCode("SMS_API_URL").ToList().FirstOrDefault().wValue;
+                    _syncURL += "/ApiSMS/v1/Preview";
                     _res = Utils.PostDataToRESTSimple(_syncURL, JsonConvert.SerializeObject(pRt), "PokerAgentRollSMSPreview", 10000, true, "PostDataToRESTSimple");
 
                     if (!_res.StartsWith("[Err]")) {
@@ -818,8 +818,8 @@ namespace RollsMary.Data.Infos.Poker {
 
             try {
                 using (PokerDataContext _dc = new PokerDataContext(connectionString)) {
-                    _syncURL = _dc.GetSysTable_ByItemCode("SMS_API_URL").ToList().FirstOrDefault().Value;
-                    _syncURL += "http://192.168.1.0/SunERP.SMS.WebAPI.SMS/ApiSMS/v1/Send";
+                    _syncURL = _dc.GetSysTable_ByItemCode("SMS_API_URL").ToList().FirstOrDefault().wValue;
+                    _syncURL += "/ApiSMS/v1/Send";
                     _res = Utils.PostDataToRESTSimple(_syncURL, JsonConvert.SerializeObject(pRt), "PokerAgentRollSendSMSResult", 5000, true, "PostDataToRESTSimple");
 
                     if (!_res.StartsWith("[Err]")) {
