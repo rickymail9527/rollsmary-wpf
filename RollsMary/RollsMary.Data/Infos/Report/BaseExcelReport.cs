@@ -79,6 +79,8 @@ namespace RollsMary.Data.Infos.Report {
         protected string pTranType = string.Empty;
         protected string pSelectedCompany = "";
         protected string pYearMth = "";
+        protected string pFromYearMth = "";
+        protected string pToYearMth = "";
         protected string pExpCode = "";
         protected string pExpGroup = "";
         protected string pPrtGrp = "";

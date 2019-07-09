@@ -1989,11 +1989,11 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
-        public List<GetRptCalAgentTypeResult> GetRptCalAgentType(string pAgentCodeIn, string pYear, string pMonth, int pNumOfMonth, string pIncludeInactiveAccount = "Y") {
+        public List<GetRptCalAgentTypeResult> GetRptCalAgentType(string pAgentCodeIn, string pFromYear, string pFromMonth, string pToYear, string pToMonth, string pIncludeInactiveAccount = "Y") {
             List<GetRptCalAgentTypeResult> _rtnList = null;
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetRptCalAgentType(pAgentCodeIn, pYear, pMonth, pNumOfMonth, pIncludeInactiveAccount).ToList();
+                    _rtnList = _dc.GetRptCalAgentType(pAgentCodeIn, pFromYear, pFromMonth, pToYear, pToMonth, pIncludeInactiveAccount).ToList();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptCalAgentType", _ex);
