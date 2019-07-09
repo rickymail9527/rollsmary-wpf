@@ -711,6 +711,21 @@ namespace RollsMary.Data.Infos.Rolling {
                 throw new Exception(_ex.Message);
             }
         }
+        public List<GetRollTranDtlByTranNo_PrintResult> GetRollTranDtlByTranNo_Print(GetRollingTranDtlByTranNoRt pRt, ref string pMsg) {
+            List<GetRollTranDtlByTranNo_PrintResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollTranDtlByTranNo_Print(pRt.pTranNo, pRt.pRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
         public List<GetRollTranDtlByTranNo_CheckOutResult> GetRollTranDtlByTranNo_CheckOut(GetRollingTranDtlByTranNoRt pRt, ref string pMsg) {
             List<GetRollTranDtlByTranNo_CheckOutResult> _rtnList = null;
