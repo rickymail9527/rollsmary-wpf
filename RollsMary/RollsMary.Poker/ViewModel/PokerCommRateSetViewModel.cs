@@ -155,11 +155,19 @@ namespace RollsMary.Poker.ViewModel {
         }
 
 
-        private decimal? __CashCommRate = decimal.Parse(SysInfo.mSysTable.Where(m => m.wItemCode == "POKER_CASH_COMMRATE").Select(s => s.wValue).FirstOrDefault());
+        private decimal? __CashCommRate = 0;
         public decimal? CashCommRate {
             get { return __CashCommRate; }
             set {
                 Set(() => CashCommRate, ref __CashCommRate, value);
+            }
+        }
+
+        private decimal? __CashCommRateSys = decimal.Parse(SysInfo.mSysTable.Where(m => m.wItemCode == "POKER_CASH_COMMRATE").Select(s => s.wValue).FirstOrDefault());
+        public decimal? CashCommRateSys {
+            get { return __CashCommRateSys; }
+            set {
+                Set(() => CashCommRateSys, ref __CashCommRateSys, value);
             }
         }
 
@@ -367,6 +375,7 @@ namespace RollsMary.Poker.ViewModel {
 
         private void OnCalOutCommRateCommand() {
             wPokerSelfCommRate = wUpLvlAgentCommRate - wDefalultDownLvlCommRate;
+            CashCommRate = CashCommRateSys - wUpLvlAgentCommRate;
         }
 
         private void RemoveAgent(GetPokerCommRateByAgentCodeInResult pItem) {
@@ -426,10 +435,12 @@ namespace RollsMary.Poker.ViewModel {
                             wUpLvlAgentCommRate = _upLvlAgent.CommRate;
                             wUpLvlAgentCName = _upLvlAgent.CName;
                             wPokerSelfCommRate = _upLvlAgent.CommRate - _upLvlAgent.DefalultDownLvlCommRate;
+                            CashCommRate = CashCommRateSys - _upLvlAgent.CommRate;
                         } else {
                             wDefalultDownLvlCommRate = 0;
                             wUpLvlAgentCommRate = 0;
                             wPokerSelfCommRate = 0;
+                            CashCommRate = CashCommRateSys;
                             wUpLvlAgentCName = !string.IsNullOrEmpty(_spvm.UcAgentCodeVM.wAgentCName) ? _spvm.UcAgentCodeVM.wAgentCName : "";
                         }
 
