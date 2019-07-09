@@ -39,7 +39,7 @@ namespace RollsMary.Poker.ViewModel {
                 SimpleIoc.Default.Register<PokerQueueLstManagementViewModel>();
                 SimpleIoc.Default.Register<PokerQueueDtlViewModel>();
                 SimpleIoc.Default.Register<PokerAgentRollLstViewModel>();
-                SimpleIoc.Default.Register<PlaceRemarkViewModel>();
+                SimpleIoc.Default.Register<PokerRemarkViewModel>();
                 SimpleIoc.Default.Register<PopupPokerSendSMSViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
@@ -63,7 +63,7 @@ namespace RollsMary.Poker.ViewModel {
                 SimpleIoc.Default.Register<PokerQueueLstManagementViewModel>();
                 SimpleIoc.Default.Register<PokerQueueDtlViewModel>();
                 SimpleIoc.Default.Register<PokerAgentRollLstViewModel>();
-                SimpleIoc.Default.Register<PlaceRemarkViewModel>();
+                SimpleIoc.Default.Register<PokerRemarkViewModel>();
                 SimpleIoc.Default.Register<PopupPokerSendSMSViewModel>();
             }
 
@@ -206,9 +206,9 @@ namespace RollsMary.Poker.ViewModel {
             return _vm;
         }
 
-        public static PlaceRemarkViewModel PlaceRemarkViewModel(string pKey) {
-            string _key = Func.Get_RealKey<PlaceRemarkViewModel>(pKey);
-            PlaceRemarkViewModel _vm = ServiceLocator.Current.GetInstance<PlaceRemarkViewModel>(_key);
+        public static PokerRemarkViewModel PlaceRemarkViewModel(string pKey) {
+            string _key = Func.Get_RealKey<PokerRemarkViewModel>(pKey);
+            PokerRemarkViewModel _vm = ServiceLocator.Current.GetInstance<PokerRemarkViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -242,8 +242,8 @@ namespace RollsMary.Poker.ViewModel {
             SimpleIoc.Default.Unregister<PokerQueueLstManagementViewModel>();
             SimpleIoc.Default.Unregister<PokerQueueDtlViewModel>();
             SimpleIoc.Default.Unregister<PokerAgentRollLstViewModel>();
-            SimpleIoc.Default.Unregister<PlaceRemarkViewModel>();
-            SimpleIoc.Default.Unregister<PlaceRemarkViewModel>();
+            SimpleIoc.Default.Unregister<PokerRemarkViewModel>();
+            SimpleIoc.Default.Register<PopupPokerSendSMSViewModel>();
         }
 
 

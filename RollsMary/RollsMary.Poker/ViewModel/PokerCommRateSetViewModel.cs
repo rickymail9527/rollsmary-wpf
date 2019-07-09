@@ -12,7 +12,6 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
-using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace RollsMary.Poker.ViewModel {
@@ -147,6 +146,31 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
+        private decimal? __wPokerSelfCommRate = 0;
+        public decimal? wPokerSelfCommRate {
+            get { return __wPokerSelfCommRate; }
+            set {
+                Set(() => wPokerSelfCommRate, ref __wPokerSelfCommRate, value);
+            }
+        }
+
+
+        private decimal? __CashCommRate = 0;
+        public decimal? CashCommRate {
+            get { return __CashCommRate; }
+            set {
+                Set(() => CashCommRate, ref __CashCommRate, value);
+            }
+        }
+
+        private decimal? __CashCommRateSys = decimal.Parse(SysInfo.mSysTable.Where(m => m.wItemCode == "POKER_CASH_COMMRATE").Select(s => s.wValue).FirstOrDefault());
+        public decimal? CashCommRateSys {
+            get { return __CashCommRateSys; }
+            set {
+                Set(() => CashCommRateSys, ref __CashCommRateSys, value);
+            }
+        }
+
         private string __wUpLvlAgentCName;
         public string wUpLvlAgentCName {
             get { return __wUpLvlAgentCName; }
@@ -154,6 +178,15 @@ namespace RollsMary.Poker.ViewModel {
                 Set(() => wUpLvlAgentCName, ref __wUpLvlAgentCName, value);
             }
         }
+
+        private bool __IsSetToReadOnly = false;
+        public bool IsSetToReadOnly {
+            get { return __IsSetToReadOnly; }
+            set {
+                Set(() => IsSetToReadOnly, ref __IsSetToReadOnly, value);
+            }
+        }
+
 
         private RollsMary.Base.ViewModel.UserControls.UcAgentViewModel _UcAgentCodeVM;
         public RollsMary.Base.ViewModel.UserControls.UcAgentViewModel UcAgentCodeVM {
@@ -288,7 +321,7 @@ namespace RollsMary.Poker.ViewModel {
 
 
             if (wDefalultDownLvlCommRate > wUpLvlAgentCommRate) {
-                ShowMessage(DialogType.Caution, Lang.poker_msgCommRateCanNotMoreThanLv3);
+                ShowMessage(DialogType.Caution, Lang.CannotExceedPokerUpLvlCommRate);
                 return false;
             }
 
@@ -328,6 +361,21 @@ namespace RollsMary.Poker.ViewModel {
                 }
                 return _RemoveAgentCommand;
             }
+        }
+
+        private ICommand _PokerSelfCommRateChgCommand;
+        public ICommand PokerSelfCommRateChgCommand {
+            get {
+                if (_PokerSelfCommRateChgCommand == null) {
+                    _PokerSelfCommRateChgCommand = new RelayCommand(() => OnCalOutCommRateCommand());
+                }
+                return _PokerSelfCommRateChgCommand;
+            }
+        }
+
+        private void OnCalOutCommRateCommand() {
+            wPokerSelfCommRate = wUpLvlAgentCommRate - wDefalultDownLvlCommRate;
+            CashCommRate = CashCommRateSys - wUpLvlAgentCommRate;
         }
 
         private void RemoveAgent(GetPokerCommRateByAgentCodeInResult pItem) {
@@ -371,42 +419,53 @@ namespace RollsMary.Poker.ViewModel {
                 if (SearchPanelVM != null)
                     SearchPanelVM.ShowShortSearchPanel();
 
+                GetPokerCommRateByAgentCodeInRp _rtn = new GetPokerCommRateByAgentCodeInRp();
+                _rtn = await _repository.GetPokerCommRateByAgentCodeInAsync(rt);
 
-                var _Task_GetPokerCommRateByAgentCodeIn = Task.Run(() => _repository.GetPokerCommRateByAgentCodeInAsync(rt));
-                await Task.WhenAll(_Task_GetPokerCommRateByAgentCodeIn);
+                if (_rtn.wLst != null && _rtn.wLst.Count() > 0) {
+                    PokerCommRateLst_Org = new DataList<GetPokerCommRateByAgentCodeInResult>(_rtn.wLst);
+                    PokerCommRateLst = new DataList<GetPokerCommRateByAgentCodeInResult>(_rtn.wLst);
+                    EReturnPokerCommRateLst = new DataList<GetPokerCommRateByAgentCodeInResult>(_rtn.wLst.Skip(pageNum * pageSize).Take(pageSize));
 
-                PokerCommRateLst_Org = new DataList<GetPokerCommRateByAgentCodeInResult>(_Task_GetPokerCommRateByAgentCodeIn.Result.wLst);
-                PokerCommRateLst = new DataList<GetPokerCommRateByAgentCodeInResult>(_Task_GetPokerCommRateByAgentCodeIn.Result.wLst);
-                EReturnPokerCommRateLst = new DataList<GetPokerCommRateByAgentCodeInResult>(_Task_GetPokerCommRateByAgentCodeIn.Result.wLst.Skip(pageNum * pageSize).Take(pageSize));
+                    if (_rtn.wRecordCount > 0) {
+                        if (_rtn.wLst.Where(q => q.AgentCodeIn == _spvm.UcAgentCodeVM.wAgentCodeIn).FirstOrDefault() != null && _spvm.UcDateVM.wYearMth != null) {
+                            GetPokerCommRateByAgentCodeInResult _upLvlAgent = _rtn.wLst.Where(q => q.AgentCodeIn == _spvm.UcAgentCodeVM.wAgentCodeIn && q.YearMth == _spvm.UcDateVM.wYearMth).FirstOrDefault();
+                            EReturnPokerCommRateLst.Remove(_upLvlAgent);
+                            wDefalultDownLvlCommRate = _upLvlAgent.DefalultDownLvlCommRate;
+                            wUpLvlAgentCommRate = _upLvlAgent.CommRate;
+                            wUpLvlAgentCName = _upLvlAgent.CName;
+                            wPokerSelfCommRate = _upLvlAgent.CommRate - _upLvlAgent.DefalultDownLvlCommRate;
+                            CashCommRate = CashCommRateSys - _upLvlAgent.CommRate;
+                        } else {
+                            wDefalultDownLvlCommRate = 0;
+                            wUpLvlAgentCommRate = 0;
+                            wPokerSelfCommRate = 0;
+                            CashCommRate = CashCommRateSys;
+                            wUpLvlAgentCName = !string.IsNullOrEmpty(_spvm.UcAgentCodeVM.wAgentCName) ? _spvm.UcAgentCodeVM.wAgentCName : "";
+                        }
 
-                if (_Task_GetPokerCommRateByAgentCodeIn.Result.wRecordCount > 0) {
-                    if (_Task_GetPokerCommRateByAgentCodeIn.Result.wLst.Where(q => q.AgentCodeIn == _spvm.UcAgentCodeVM.wAgentCodeIn).FirstOrDefault() != null && _spvm.UcDateVM.wYearMth != null) {
-                        GetPokerCommRateByAgentCodeInResult _upLvlAgent = _Task_GetPokerCommRateByAgentCodeIn.Result.wLst.Where(q => q.AgentCodeIn == _spvm.UcAgentCodeVM.wAgentCodeIn && q.YearMth == _spvm.UcDateVM.wYearMth).FirstOrDefault();
-                        EReturnPokerCommRateLst.Remove(_upLvlAgent);
-                        wDefalultDownLvlCommRate = _upLvlAgent.DefalultDownLvlCommRate;
-                        wUpLvlAgentCommRate = _upLvlAgent.CommRate;
-                        wUpLvlAgentCName = _upLvlAgent.CName;
+
+                        _UcPagerVM.RecordCount = _rtn.wLst.Count();
                     } else {
+
+                        PokerCommRateLst_Org = new DataList<GetPokerCommRateByAgentCodeInResult>();
+                        PokerCommRateLst = new DataList<GetPokerCommRateByAgentCodeInResult>();
+                        EReturnPokerCommRateLst = new DataList<GetPokerCommRateByAgentCodeInResult>();
                         wDefalultDownLvlCommRate = 0;
                         wUpLvlAgentCommRate = 0;
                         wUpLvlAgentCName = !string.IsNullOrEmpty(_spvm.UcAgentCodeVM.wAgentCName) ? _spvm.UcAgentCodeVM.wAgentCName : "";
+
+                        _UcPagerVM.RecordCount = 0;
                     }
 
-
-                    _UcPagerVM.RecordCount = _Task_GetPokerCommRateByAgentCodeIn.Result.wLst.Count();
+                    Set_CommandEnable(CommandLst.SaveCommand, true, false);
+                } else if (_rtn.wLst != null && _rtn.wLst.Count() == 0) {
+                    ShowMessage(DialogType.Information, Lang.txtNoData);
                 } else {
-
-                    PokerCommRateLst_Org = new DataList<GetPokerCommRateByAgentCodeInResult>();
-                    PokerCommRateLst = new DataList<GetPokerCommRateByAgentCodeInResult>();
-                    EReturnPokerCommRateLst = new DataList<GetPokerCommRateByAgentCodeInResult>();
-                    wDefalultDownLvlCommRate = 0;
-                    wUpLvlAgentCommRate = 0;
-                    wUpLvlAgentCName = !string.IsNullOrEmpty(_spvm.UcAgentCodeVM.wAgentCName) ? _spvm.UcAgentCodeVM.wAgentCName : "";
-
-                    _UcPagerVM.RecordCount = 0;
+                    ShowMessage(DialogType.Error, Lang.global_msgError);
                 }
 
-                Set_CommandEnable(CommandLst.SaveCommand, true, false);
+
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + ex.Message);
 
@@ -422,95 +481,94 @@ namespace RollsMary.Poker.ViewModel {
 
                 SetPokerCommSetRp __SetPokerCommSetRp = new SetPokerCommSetRp();
                 SetPokerCommSetRt __SetPokerCommSetRt = new SetPokerCommSetRt();
-
-                GetPokerCommRateByAgentCodeInRt __GenPokerCommRateRt = new GetPokerCommRateByAgentCodeInRt();
-                __GenPokerCommRateRt.pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn;
-                __GenPokerCommRateRt.pYearMth = _spvm.UcDateVM.wYearMth;
-
-                var _Task_GenPokerCommRateLst = Task.Run(() => _repository.GetPokerCommRateByAgentCodeInAsync(__GenPokerCommRateRt));
-
                 List<PokerCommSetItem> __TempData = new List<PokerCommSetItem>();
 
+                GetPokerCommRateByAgentCodeInRt __rt = new GetPokerCommRateByAgentCodeInRt();
+                __rt.pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn;
+                __rt.pYearMth = _spvm.UcDateVM.wYearMth;
+                GetPokerCommRateByAgentCodeInRp _rtn = new GetPokerCommRateByAgentCodeInRp();
+                _rtn = await _repository.GetPokerCommRateByAgentCodeInAsync(__rt);
 
-                PokerCommRateLst_Old = new DataList<GetPokerCommRateByAgentCodeInResult>(_Task_GenPokerCommRateLst.Result.wLst);
-
-
-                if (PokerCommRateLst_Old.Where(m => m.AgentCodeIn == _spvm.UcAgentCodeVM.wAgentCodeIn && m.YearMth == _spvm.UcDateVM.wYearMth).FirstOrDefault() != null) {
-                    GetPokerCommRateByAgentCodeInResult _upLvlAgent = PokerCommRateLst_Old.Where(m => m.AgentCodeIn == _spvm.UcAgentCodeVM.wAgentCodeIn && m.YearMth == _spvm.UcDateVM.wYearMth).FirstOrDefault();
-                    __TempData.Add(new PokerCommSetItem() {
-                        RowID = _upLvlAgent.RowID,
-                        AgentCodeIn = _upLvlAgent.AgentCodeIn,
-                        CommRate = wUpLvlAgentCommRate,
-                        YearMth = _upLvlAgent.YearMth,
-                        RecStatus = _upLvlAgent.RecStatus.ToString(),
-                        UpdBy = base.UpdateUserRid,
-                        UpdDT = DateTime.Now,
-                        CrtBy = _upLvlAgent.CrtBy,
-                        CrtTimestamp = _upLvlAgent.CrtTimestamp,
-                        DefalultDownLvlCommRate = wDefalultDownLvlCommRate,
-                        RecordState = "U"
-                    });
-                } else {
-                    __TempData.Add(new PokerCommSetItem() {
-                        RowID = 0,
-                        AgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn,
-                        CommRate = wUpLvlAgentCommRate,
-                        YearMth = _spvm.UcDateVM.wYearMth,
-                        RecStatus = "A",
-                        UpdBy = base.UpdateUserRid,
-                        UpdDT = DateTime.Now,
-                        CrtBy = base.UpdateUserRid,
-                        CrtTimestamp = DateTime.Now,
-                        DefalultDownLvlCommRate = wDefalultDownLvlCommRate,
-                        RecordState = "I"
-                    });
-                }
-
-                foreach (GetPokerCommRateByAgentCodeInResult item in EReturnPokerCommRateLst) {
-                    if (item.RowID == 0 && item.CommRate > 0) {
+                if (_rtn.wLst != null) {
+                    PokerCommRateLst_Old = new DataList<GetPokerCommRateByAgentCodeInResult>(_rtn.wLst);
+                    if (PokerCommRateLst_Old.Where(m => m.AgentCodeIn == _spvm.UcAgentCodeVM.wAgentCodeIn && m.YearMth == _spvm.UcDateVM.wYearMth).FirstOrDefault() != null) {
+                        GetPokerCommRateByAgentCodeInResult _upLvlAgent = PokerCommRateLst_Old.Where(m => m.AgentCodeIn == _spvm.UcAgentCodeVM.wAgentCodeIn && m.YearMth == _spvm.UcDateVM.wYearMth).FirstOrDefault();
+                        __TempData.Add(new PokerCommSetItem() {
+                            RowID = _upLvlAgent.RowID,
+                            AgentCodeIn = _upLvlAgent.AgentCodeIn,
+                            CommRate = wUpLvlAgentCommRate,
+                            YearMth = _upLvlAgent.YearMth,
+                            RecStatus = _upLvlAgent.RecStatus.ToString(),
+                            UpdBy = base.UpdateUserRid,
+                            UpdDT = DateTime.Now,
+                            CrtBy = _upLvlAgent.CrtBy,
+                            CrtTimestamp = _upLvlAgent.CrtTimestamp,
+                            DefalultDownLvlCommRate = wDefalultDownLvlCommRate,
+                            RecordState = "U"
+                        });
+                    } else {
                         __TempData.Add(new PokerCommSetItem() {
                             RowID = 0,
-                            AgentCodeIn = item.AgentCodeIn,
-                            CommRate = item.CommRate,
-                            YearMth = item.YearMth,
-                            RecStatus = item.RecStatus.ToString(),
+                            AgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn,
+                            CommRate = wUpLvlAgentCommRate,
+                            YearMth = _spvm.UcDateVM.wYearMth,
+                            RecStatus = "A",
                             UpdBy = base.UpdateUserRid,
                             UpdDT = DateTime.Now,
                             CrtBy = base.UpdateUserRid,
                             CrtTimestamp = DateTime.Now,
-                            DefalultDownLvlCommRate = 0,
+                            DefalultDownLvlCommRate = wDefalultDownLvlCommRate,
                             RecordState = "I"
                         });
-                    } else if (item.CommRate != PokerCommRateLst_Old.Where(m => m.RowID == item.RowID).FirstOrDefault().CommRate) {
-                        __TempData.Add(new PokerCommSetItem() {
-                            RowID = item.RowID,
-                            AgentCodeIn = item.AgentCodeIn,
-                            CommRate = item.CommRate,
-                            YearMth = item.YearMth,
-                            RecStatus = item.RecStatus.ToString(),
-                            UpdBy = base.UpdateUserRid,
-                            UpdDT = DateTime.Now,
-                            CrtBy = item.CrtBy,
-                            CrtTimestamp = item.CrtTimestamp,
-                            DefalultDownLvlCommRate = 0,
-                            RecordState = "U"
-                        });
                     }
-                }
-                __SetPokerCommSetRt.bMainCompNo = LoginInfo.wCompNo;
-                __SetPokerCommSetRt.bNonceToken = null;
-                __SetPokerCommSetRt.pLst = __TempData.ToArray();
 
-                __SetPokerCommSetRp = await _repository.SetPokerCommSetAsync(__SetPokerCommSetRt);
-                Run_SearchCommand();
+                    foreach (GetPokerCommRateByAgentCodeInResult item in EReturnPokerCommRateLst) {
+                        if (item.RowID == 0 && item.CommRate > 0) {
+                            __TempData.Add(new PokerCommSetItem() {
+                                RowID = 0,
+                                AgentCodeIn = item.AgentCodeIn,
+                                CommRate = item.CommRate,
+                                YearMth = item.YearMth,
+                                RecStatus = item.RecStatus.ToString(),
+                                UpdBy = base.UpdateUserRid,
+                                UpdDT = DateTime.Now,
+                                CrtBy = base.UpdateUserRid,
+                                CrtTimestamp = DateTime.Now,
+                                DefalultDownLvlCommRate = 0,
+                                RecordState = "I"
+                            });
+                        } else if (item.CommRate != PokerCommRateLst_Old.Where(m => m.RowID == item.RowID).FirstOrDefault().CommRate) {
+                            __TempData.Add(new PokerCommSetItem() {
+                                RowID = item.RowID,
+                                AgentCodeIn = item.AgentCodeIn,
+                                CommRate = item.CommRate,
+                                YearMth = item.YearMth,
+                                RecStatus = item.RecStatus.ToString(),
+                                UpdBy = base.UpdateUserRid,
+                                UpdDT = DateTime.Now,
+                                CrtBy = item.CrtBy,
+                                CrtTimestamp = item.CrtTimestamp,
+                                DefalultDownLvlCommRate = 0,
+                                RecordState = "U"
+                            });
+                        }
+                    }
+                    __SetPokerCommSetRt.bMainCompNo = LoginInfo.wCompNo;
+                    __SetPokerCommSetRt.bNonceToken = null;
+                    __SetPokerCommSetRt.pLst = __TempData.ToArray();
 
-                if (__SetPokerCommSetRp.msg == "OK") {
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    base.Run_CloseCommand(true);
+                    __SetPokerCommSetRp = await _repository.SetPokerCommSetAsync(__SetPokerCommSetRt);
+                    Run_SearchCommand();
+
+                    if (__SetPokerCommSetRp.msg == "OK") {
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                        base.Run_CloseCommand(true);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + __SetPokerCommSetRp.msg);
+                    }
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + __SetPokerCommSetRp.msg);
+                    ShowMessage(DialogType.Error, Lang.global_msgError);
                 }
-
 
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);

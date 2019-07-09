@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" Class="PokerDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="PokerDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Function Name="spa.SetPokerInsuranceRatio" Method="SetPokerInsuranceRatio">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
@@ -660,15 +660,6 @@
       <Column Name="RecordState" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetSysTable_ByItemCode" Method="GetSysTable_ByItemCode">
-    <Parameter Name="pItemCode" Type="System.String" DbType="VarChar(50)" />
-    <ElementType Name="GetSysTable_ByItemCodeResult">
-      <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="ItemCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="Description" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="Value" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetPokerTranAgentLst" Method="GetPokerTranAgentLst">
     <Parameter Name="pPokaiAppRID" Type="System.String" DbType="VarChar(36)" />
     <Parameter Name="pPokerTranRID" Type="System.Int64" DbType="BigInt" />
@@ -735,6 +726,15 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <ElementType Name="SetPokerAgentRollResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSysTable_ByItemCode" Method="GetSysTable_ByItemCode">
+    <Parameter Name="pItemCode" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="GetSysTable_ByItemCodeResult">
+      <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wItemCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wDesc" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wValue" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetPokerTranCentreResponse_ByRowID" Method="GetPokerTranCentreResponse_ByRowID">

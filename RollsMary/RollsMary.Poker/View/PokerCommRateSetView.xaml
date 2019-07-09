@@ -7,6 +7,7 @@
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -76,15 +77,25 @@
                                         HorizontalAlignment="Left"
                                         FontSize="15"
                                         FontWeight="Bold"
-                                        Text="{x:Static lang:Lang.wPokerCommRate}" />
+                                        Text="{x:Static lang:Lang.PokerCashCommRate}" />
                                     <TextBox
                                         Width="150"
                                         Height="25"
                                         Margin="0,2,0,0"
                                         HorizontalAlignment="Left"
-                                        IsEnabled="true"
-                                        Style="{StaticResource TextBoxStyle}"
-                                        Text="{Binding wUpLvlAgentCommRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        IsEnabled="False"
+                                        Text="{Binding CashCommRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                        <TextBox.Style>
+                                            <Style BasedOn="{StaticResource TextBoxStyle}" TargetType="TextBox">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsSetToReadOnly}" Value="false">
+                                                        <Setter Property="IsEnabled" Value="False" />
+                                                        <Setter Property="Foreground" Value="#FFADADAD" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBox.Style>
+                                    </TextBox>
                                 </StackPanel>
 
                                 <StackPanel
@@ -96,7 +107,7 @@
                                         HorizontalAlignment="Left"
                                         FontSize="15"
                                         FontWeight="Bold"
-                                        Text="{x:Static lang:Lang.pokerDefalultDownLvlCommRate}" />
+                                        Text="{x:Static lang:Lang.PokerUpLvlCommRate}" />
                                     <TextBox
                                         Width="150"
                                         Height="25"
@@ -104,11 +115,69 @@
                                         HorizontalAlignment="Left"
                                         IsEnabled="true"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Text="{Binding wDefalultDownLvlCommRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        Text="{Binding wUpLvlAgentCommRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="LostFocus">
+                                                <i:InvokeCommandAction Command="{Binding PokerSelfCommRateChgCommand}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                    </TextBox>
                                 </StackPanel>
 
 
+                                <StackPanel
+                                    Margin="30,0,0,5"
+                                    Orientation="Horizontal"
+                                    Visibility="Visible">
+                                    <TextBlock
+                                        Width="200"
+                                        HorizontalAlignment="Left"
+                                        FontSize="15"
+                                        Text="{x:Static lang:Lang.PokerSelfCommRate}" />
+                                    <TextBox
+                                        Width="150"
+                                        Height="25"
+                                        Margin="-30,2,0,0"
+                                        HorizontalAlignment="Left"
+                                        IsEnabled="true"
+                                        Text="{Binding wPokerSelfCommRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                        <TextBox.Style>
+                                            <Style BasedOn="{StaticResource TextBoxStyle}" TargetType="TextBox">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsSetToReadOnly}" Value="false">
+                                                        <Setter Property="IsEnabled" Value="False" />
+                                                        <Setter Property="Foreground" Value="#FFADADAD" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBox.Style>
+                                    </TextBox>
+                                </StackPanel>
 
+                                <StackPanel
+                                    Margin="30,0,0,5"
+                                    Orientation="Horizontal"
+                                    Visibility="Visible">
+                                    <TextBlock
+                                        Width="200"
+                                        HorizontalAlignment="Left"
+                                        FontSize="15"
+                                        Text="{x:Static lang:Lang.pokerDefalultDownLvlCommRate}" />
+                                    <TextBox
+                                        Width="150"
+                                        Height="25"
+                                        Margin="-30,2,0,0"
+                                        HorizontalAlignment="Left"
+                                        IsEnabled="true"
+                                        Style="{StaticResource TextBoxStyle}"
+                                        Text="{Binding wDefalultDownLvlCommRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="LostFocus">
+                                                <i:InvokeCommandAction Command="{Binding PokerSelfCommRateChgCommand}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                    </TextBox>
+                                </StackPanel>
 
 
 

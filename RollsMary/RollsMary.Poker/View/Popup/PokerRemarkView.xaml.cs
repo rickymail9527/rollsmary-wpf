@@ -4,14 +4,14 @@ namespace RollsMary.Poker.View {
     /// <summary>
     /// Description for PlaceRemarkView.
     /// </summary>
-    public partial class PlaceRemarkView : BaseCore {
+    public partial class PokerRemarkView : BaseCore {
 
-        public PlaceRemarkView() {
+        public PokerRemarkView() {
             this.DataContext = ViewModel.ViewModelLocator.PlaceRemarkViewModel(null);
             InitializeComponent();
         }
 
-        public PlaceRemarkView(string pKey = null) {
+        public PokerRemarkView(string pKey = null) {
             this.DataContext = ViewModel.ViewModelLocator.PlaceRemarkViewModel(pKey);
             InitializeComponent();
         }
