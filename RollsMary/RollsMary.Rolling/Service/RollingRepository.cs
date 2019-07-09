@@ -1436,6 +1436,20 @@ namespace RollsMary.Rolling.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetPokerAgentRollInfoRp> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt) {
+            GetPokerAgentRollInfoRp _rtn = new GetPokerAgentRollInfoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    pRt.bDelayTime = Params.DelayTimeLong;
+                    _rtn = await _client.GetPokerAgentRollInfoAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         #endregion
     }
 }
