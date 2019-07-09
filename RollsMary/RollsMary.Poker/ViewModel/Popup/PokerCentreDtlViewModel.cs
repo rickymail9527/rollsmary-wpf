@@ -41,7 +41,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
             //PokerTranCentreRequestResult = ((GetPokerTranCentreRequestResult)ParamIn.bData).CastWithPropertyNames<GetPokerTranCentreRequestResult>();  //2019-04-24 改為縱GetPokerTranCentreRequestByRowID獲取
             ModuleTitle = Lang.typeSCMV3TELBAPPROVALINFO_Core;
             TitleName = Lang.typeSCMV3TELBAPPROVALINFO_Core;
-            HideColumns = "5";
+            HideColumns = "0,5";
             if (((GetPokerTranCentreRequestResult)ParamIn.bData).RecType == "FUND_OUT" || ((GetPokerTranCentreRequestResult)ParamIn.bData).RecType == "CREDIT") {
                 ModuleTitle = Lang.txtPokerApproveFoundOut;
                 TitleName = Lang.txtPokerApproveFoundOut;

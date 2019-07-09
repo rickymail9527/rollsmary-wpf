@@ -118,6 +118,7 @@
     <Compile Include="Models\RequestModels\GenInsuranceRationRt.cs" />
     <Compile Include="Models\RequestModels\GetPokerEndRt.cs" />
     <Compile Include="Models\RequestModels\SetPokerAddCapitalRequestRt.cs" />
+    <Compile Include="Models\RequestModels\SetPokerRollingCardRt.cs" />
     <Compile Include="Models\RequestModels\SetPokerInsTranDtlRt.cs" />
     <Compile Include="Models\RequestModels\GetPokerReserveLstRt.cs" />
     <Compile Include="Models\RequestModels\GetPokerInsTranDtlRt.cs" />
@@ -146,6 +147,7 @@
     <Compile Include="Models\ResponseModels\GetPokerInsTranDtlRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerEndRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerInsTranEditRp.cs" />
+    <Compile Include="Models\ResponseModels\SetPokerRollingCardRp.cs" />
     <Compile Include="NamespaceHttpControllerSelector.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">

@@ -877,6 +877,7 @@
     <Compile Include="ResponseModels\Poker\GetPokerCommRateByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Others\GetRemittanceTranExchangeRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerCompanyLstRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetPokerAgentRollInfoRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerReserveLstRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollDtl_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerChipAmtAndLeaveAmtTypeRp.cs" />

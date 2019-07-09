@@ -5932,14 +5932,14 @@ namespace RollsMary.WebAPI.POKER.DataContext
 	public partial class SetPokerRollingCardResult
 	{
 		
-		private int _RollTranNo;
+		private string _RollTranNo;
 		
 		public SetPokerRollingCardResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollTranNo", DbType="Int NOT NULL")]
-		public int RollTranNo
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollTranNo", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string RollTranNo
 		{
 			get
 			{

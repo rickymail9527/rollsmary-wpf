@@ -16,7 +16,7 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "comp_no")]
         public int? CompNo { get; set; }
 
-        [JsonProperty(PropertyName = "updby")]
+        [JsonProperty(PropertyName = "upd_by")]
         public long? UpdBy { get; set; }
 
     }

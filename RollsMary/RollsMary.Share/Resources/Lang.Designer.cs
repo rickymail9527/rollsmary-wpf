@@ -14686,7 +14686,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 公司.
+        ///   Looks up a localized string similar to 公司(%).
         /// </summary>
         public static string PokerCashCommRate {
             get {
@@ -14695,7 +14695,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 下線佣金.
+        ///   Looks up a localized string similar to 下線佣金(%).
         /// </summary>
         public static string pokerDefalultDownLvlCommRate {
             get {
@@ -14704,7 +14704,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 個人佣金.
+        ///   Looks up a localized string similar to 個人佣金(%).
         /// </summary>
         public static string PokerSelfCommRate {
             get {
@@ -14713,7 +14713,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 戶口佣金.
+        ///   Looks up a localized string similar to 戶口佣金(%).
         /// </summary>
         public static string PokerUpLvlCommRate {
             get {

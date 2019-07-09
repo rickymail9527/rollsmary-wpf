@@ -1574,7 +1574,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                         __pokerReserve.AgentCodeIn = pRt.AgentCodeIn;
                         __pokerReserve.CompNo = pRt.CompNo;
                         __pokerReserve.CageCodeIn = pRt.CageCodeIn;
-                        __pokerReserve.PokerTranRID = pRt.PokerTranRID;
+                        __pokerReserve.PokaiAppRID = pRt.PokaiAppRID;
                         __pokerReserve.PokerDate = pRt.PokerDate;
                         __pokerReserve.ReservedDT = pRt.ReservedDT;
                         __pokerReserve.ReservedCount = pRt.ReservedCount;
@@ -1770,8 +1770,8 @@ namespace RollsMary.WebAPI.POKER.Info {
         }
 
         //3.7 set_poker_rolling_card
-        public ResponseBaseModel SetPokerRollingCard(SetPokerRollingCardRt pRt) {
-            ResponseBaseModel _rp = new ResponseBaseModel();
+        public SetPokerRollingCardRp SetPokerRollingCard(SetPokerRollingCardRt pRt) {
+            SetPokerRollingCardRp _rp = new SetPokerRollingCardRp();
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
@@ -1781,6 +1781,8 @@ namespace RollsMary.WebAPI.POKER.Info {
                     _dc.CommandTimeout = 45;
                     List<SetPokerRollingCardResult> _lst = new List<SetPokerRollingCardResult>();
                     _lst = _dc.SetPokerRollingCard(pRt.AgentCodeIn, pRt.MainCompNo, pRt.CageCodeIn, pRt.CompNo, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
+
+                    _rp.RollTranNo = _lst.Select(s => s.RollTranNo).FirstOrDefault();
                     _rp.code = _errCode.ToString();
                     _rp.msg = _errMsg;
                 }

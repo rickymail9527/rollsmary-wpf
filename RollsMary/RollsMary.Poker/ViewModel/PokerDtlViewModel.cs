@@ -1468,11 +1468,11 @@ namespace RollsMary.Poker.ViewModel {
 
             foreach (GetPokerTranAgentCapitalLstResult _rec in _list) {
                 _amtType = (RemarkType == "CAPITAL")
-                    ? (Share.Global.OptionLst.CapitalRemarkTypeLst.Options.Where(w => w.Key == _rec.AmtType).Select(s => s.Title).FirstOrDefault() ?? "")
-                    : (Share.Global.OptionLst.LeaveRemarkTypeLst.Options.Where(w => w.Key == _rec.AmtType).Select(s => s.Title).FirstOrDefault() ?? "");
+                    ? (Share.Global.OptionLst.Poker.PokerCapitalRemarkTypeLst.Options.Where(w => w.Key == _rec.AmtType).Select(s => s.Title).FirstOrDefault() ?? "")
+                    : (Share.Global.OptionLst.Poker.PokerLeaveRemarkTypeLst.Options.Where(w => w.Key == _rec.AmtType).Select(s => s.Title).FirstOrDefault() ?? "");
                 _amtType = _amtType == "NIL" ? "" : _amtType;
                 if (RemarkType == "LEAVE") {
-                    _action = Share.Global.OptionLst.LeaveRemarkActionLst.Options.Where(w => w.Key == _rec.LeaveAction).Select(s => s.Title).FirstOrDefault() ?? "";
+                    _action = Share.Global.OptionLst.Poker.PokerLeaveActionTypeOptLst.Options.Where(w => w.Key == _rec.LeaveAction).Select(s => s.Title).FirstOrDefault() ?? "";
                 }
 
                 _rtn += ((string.IsNullOrEmpty(_rtn)) ? string.Empty : _seperator) + _action + (_rec.Amt / 10000).ToString(ConstantString.STR_AMT_FORMAT) + _amtType;
