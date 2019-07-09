@@ -1,0 +1,11 @@
+﻿1. [RollsMary_Operate].[spa].[SetProcessOperateSMSToOpsMan]
+2. [RollsMary_Operate].[spa].[SetProcessOperateTableHisSMS]
+3. [RollsMary_Operate].[spa].[SetQueProcs]
+4. [RollsMary_Operate].[spa].[GenOperateTableHisSMS]
+5. [RollsMary_Operate].[spa].[SetProcessOpsTotalWinLossRollingByDateSMS] 
+6. [RollsMary_Operate].[spq].[GetOpsTotalWinLossRollingByDate]
+
+
+
+
+--注意：最好drop sp  [RollsMary_Operate].[spa].[SetProcessOperateSettleSMSToOpsMan],已經不用了
