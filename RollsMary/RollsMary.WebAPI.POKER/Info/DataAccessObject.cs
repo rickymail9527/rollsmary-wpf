@@ -1574,7 +1574,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                         __pokerReserve.AgentCodeIn = pRt.AgentCodeIn;
                         __pokerReserve.CompNo = pRt.CompNo;
                         __pokerReserve.CageCodeIn = pRt.CageCodeIn;
-                        __pokerReserve.PokerTranRID = pRt.PokerTranRID;
+                        __pokerReserve.PokaiAppRID = pRt.PokaiAppRID;
                         __pokerReserve.PokerDate = pRt.PokerDate;
                         __pokerReserve.ReservedDT = pRt.ReservedDT;
                         __pokerReserve.ReservedCount = pRt.ReservedCount;
