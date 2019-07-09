@@ -306,6 +306,15 @@ namespace RollsMary.WebAPI.POKER.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerAgentRollRID);
 			return ((ISingleResult<GetPokerAgentRollDtl_ByRowIDResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetPokerRollingCard")]
+		public ISingleResult<SetPokerRollingCardResult> SetPokerRollingCard([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pMainCompNo, pCageCodeIn, pCompNo, pUpdBy, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pErrMsg = ((string)(result.GetParameterValue(6)));
+			return ((ISingleResult<SetPokerRollingCardResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class POKER_GetAgentProfileResult
@@ -5915,6 +5924,32 @@ namespace RollsMary.WebAPI.POKER.DataContext
 				if ((this._CashAmtCommRate != value))
 				{
 					this._CashAmtCommRate = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetPokerRollingCardResult
+	{
+		
+		private int _RollTranNo;
+		
+		public SetPokerRollingCardResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollTranNo", DbType="Int NOT NULL")]
+		public int RollTranNo
+		{
+			get
+			{
+				return this._RollTranNo;
+			}
+			set
+			{
+				if ((this._RollTranNo != value))
+				{
+					this._RollTranNo = value;
 				}
 			}
 		}

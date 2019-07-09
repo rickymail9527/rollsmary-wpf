@@ -316,6 +316,15 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
             return Json(_rp);
         }
 
+        //3.7 set_poker_rolling_card
+        [ActionName("set_poker_rolling_card")]
+        [HttpPost]
+        public ResponseBaseModel SetPokerRollingCard([FromBody] SetPokerRollingCardRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.SetPokerRollingCard(pRt);
+            return _rp;
+        }
+
 
 
     }

@@ -1769,7 +1769,30 @@ namespace RollsMary.WebAPI.POKER.Info {
             return _rtn;
         }
 
+        //3.7 set_poker_rolling_card
+        public ResponseBaseModel SetPokerRollingCard(SetPokerRollingCardRt pRt) {
+            ResponseBaseModel _rp = new ResponseBaseModel();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
 
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    List<SetPokerRollingCardResult> _lst = new List<SetPokerRollingCardResult>();
+                    _lst = _dc.SetPokerRollingCard(pRt.AgentCodeIn, pRt.MainCompNo, pRt.CageCodeIn, pRt.CompNo, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
+                    _rp.code = _errCode.ToString();
+                    _rp.msg = _errMsg;
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+
+
+            Logging("set_poker_rolling_card", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
 
 
         private void Logging(string pApiName, DateTime pRequestTimeUTC, string pRequestBody, string pResponseBody, decimal pResponseStatus, long pUserRid) {
