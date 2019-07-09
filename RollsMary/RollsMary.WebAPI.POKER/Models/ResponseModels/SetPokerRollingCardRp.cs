@@ -2,7 +2,7 @@
 
 namespace RollsMary.WebAPI.POKER.Models.ResponseModels {
     public class SetPokerRollingCardRp : ResponseBaseModel {
-        [JsonProperty(PropertyName = "rollTranNo")]
+        [JsonProperty(PropertyName = "roll_tran_no")]
         public string RollTranNo { get; set; }
     }
 }
