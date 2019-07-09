@@ -1101,6 +1101,18 @@ namespace RollsMary.Rolling.ViewModel {
 
         }
 
+        public bool VisPoker {
+            get {
+                if (string.IsNullOrEmpty(wRefNo)) {
+                    return false;
+                } else {
+                    return wRefNo.First() == 'P';
+                }
+                
+            }
+
+        }
+
         private string _TypeCR = "CASH";
         public string TypeCR {
             get {
@@ -1865,6 +1877,7 @@ namespace RollsMary.Rolling.ViewModel {
             IsAllSelectRollModeComp = SysInfo.IsAllSelectRollModeComp();
             VisPlayType = IsAllSelectRollModeComp ? Visibility.Visible : Visibility.Collapsed;
             wPlayType = IsAllSelectRollModeComp ? "LIVE" : string.Empty;
+            
 
             if (ParamIn != null) {
                 switch (ParamIn.bActionType) {
