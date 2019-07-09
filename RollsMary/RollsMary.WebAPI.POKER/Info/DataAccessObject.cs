@@ -1770,8 +1770,8 @@ namespace RollsMary.WebAPI.POKER.Info {
         }
 
         //3.7 set_poker_rolling_card
-        public ResponseBaseModel SetPokerRollingCard(SetPokerRollingCardRt pRt) {
-            ResponseBaseModel _rp = new ResponseBaseModel();
+        public List<SetPokerRollingCardRp> SetPokerRollingCard(SetPokerRollingCardRt pRt) {
+            List<SetPokerRollingCardRp> _rp = new List<SetPokerRollingCardRp>();
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
@@ -1781,12 +1781,13 @@ namespace RollsMary.WebAPI.POKER.Info {
                     _dc.CommandTimeout = 45;
                     List<SetPokerRollingCardResult> _lst = new List<SetPokerRollingCardResult>();
                     _lst = _dc.SetPokerRollingCard(pRt.AgentCodeIn, pRt.MainCompNo, pRt.CageCodeIn, pRt.CompNo, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
-                    _rp.code = _errCode.ToString();
-                    _rp.msg = _errMsg;
+
+                    foreach (SetPokerRollingCardResult item in _lst) {
+                        _rp.Add(new SetPokerRollingCardRp() { RollTranNo = item.RollTranNo });
+                    }
                 }
             } catch (Exception _ex) {
-                _rp.code = "999";
-                _rp.msg = _ex.Message;
+                _errCode = 1;
             }
 
 
