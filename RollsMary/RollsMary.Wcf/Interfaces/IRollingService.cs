@@ -151,6 +151,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranDtlByTranNo")]
+        GetRollTranDtlByTranNo_PrintRp GetRollTranDtlByTranNo_Print(GetRollingTranDtlByTranNoRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCounterRollingPrincipalDtl")]
         GetCounterRollingPrincipalDtlRp GetCounterRollingPrincipalDtl(GetCounterRollingPrincipalDtlRt rt);
 

@@ -1596,11 +1596,15 @@
                                                         MinWidth="50"
                                                         Style="{StaticResource TextBoxStyle}"
                                                         Text="{Binding InputNNChip, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerChipAmt}" />
+                                                    <TextBlock
+                                                        Style="{StaticResource LabelStyle}"
+                                                        Text="{x:Static lang:Lang.txtPokerChipAmt}"
+                                                        Visibility="{Binding VisPoker, Converter={StaticResource BoolToVisibilityConverter}}" />
                                                     <b:TextBoxEx
                                                         MinWidth="50"
                                                         Style="{StaticResource TextBoxStyle}"
-                                                        Text="{Binding InputPokerChip, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        Text="{Binding InputPokerChip, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                        Visibility="{Binding VisPoker, Converter={StaticResource BoolToVisibilityConverter}}" />
                                                 </StackPanel>
 
                                                 <DockPanel LastChildFill="False">
@@ -1675,8 +1679,12 @@
                                                     <TextBlock
                                                         Margin="0,0,0,10"
                                                         Style="{StaticResource LabelStyle}"
-                                                        Text="{x:Static lang:Lang.txtPokerChipAmt}" />
-                                                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wDrawPokerChipAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        Text="{x:Static lang:Lang.txtPokerChipAmt}"
+                                                        Visibility="{Binding VisPoker, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                    <TextBox
+                                                        Style="{StaticResource TextBoxStyle}"
+                                                        Text="{Binding wDrawPokerChipAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                        Visibility="{Binding VisPoker, Converter={StaticResource BoolToVisibilityConverter}}" />
                                                 </StackPanel>
 
                                                 <!--<Button

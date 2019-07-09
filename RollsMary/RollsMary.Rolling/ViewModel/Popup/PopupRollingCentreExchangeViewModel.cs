@@ -124,7 +124,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
 
             if (wExchangeType == "RTNIOU") {
-                if (GetTableCheckOutAmt() != wCheckOutCashAmt + wCheckOutChipAmt + wCheckOutPokerChipAmt) {
+                if (GetTableCheckOutAmt() != wCheckOutCashAmt + wCheckOutChipAmt + (wCheckOutPokerChipAmt ?? 0)) {
                     ShowMessage(DialogType.Warning, Lang.global_msgInfoNotEqualRollSource);
                     return false;
                 }
