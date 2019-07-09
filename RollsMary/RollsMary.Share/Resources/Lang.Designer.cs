@@ -72402,6 +72402,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 玩家出碼及上下數報表.
+        /// </summary>
+        public static string typePOKERAGENTROLLANDWINLOSSRPT_Core {
+            get {
+                return ResourceManager.GetString("typePOKERAGENTROLLANDWINLOSSRPT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家出碼及上下數報表.
+        /// </summary>
+        public static string typePOKERAGENTROLLANDWINLOSSRPT_Report {
+            get {
+                return ResourceManager.GetString("typePOKERAGENTROLLANDWINLOSSRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Poker 帳房出碼.
         /// </summary>
         public static string typePOKERAGENTROLLLST_Core {
