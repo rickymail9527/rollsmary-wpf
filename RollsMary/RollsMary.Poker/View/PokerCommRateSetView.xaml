@@ -84,7 +84,7 @@
                                         Margin="0,2,0,0"
                                         HorizontalAlignment="Left"
                                         IsEnabled="False"
-                                        Text="{Binding CashCommRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT}}">
+                                        Text="{Binding CashCommRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                         <TextBox.Style>
                                             <Style BasedOn="{StaticResource TextBoxStyle}" TargetType="TextBox">
                                                 <Style.Triggers>
@@ -115,7 +115,7 @@
                                         HorizontalAlignment="Left"
                                         IsEnabled="true"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Text="{Binding wUpLvlAgentCommRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT}}">
+                                        Text="{Binding wUpLvlAgentCommRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="LostFocus">
                                                 <i:InvokeCommandAction Command="{Binding PokerSelfCommRateChgCommand}" />
@@ -140,7 +140,7 @@
                                         Margin="-30,2,0,0"
                                         HorizontalAlignment="Left"
                                         IsEnabled="true"
-                                        Text="{Binding wPokerSelfCommRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT}}">
+                                        Text="{Binding wPokerSelfCommRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                         <TextBox.Style>
                                             <Style BasedOn="{StaticResource TextBoxStyle}" TargetType="TextBox">
                                                 <Style.Triggers>
@@ -170,7 +170,7 @@
                                         HorizontalAlignment="Left"
                                         IsEnabled="true"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Text="{Binding wDefalultDownLvlCommRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT}}">
+                                        Text="{Binding wDefalultDownLvlCommRate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="LostFocus">
                                                 <i:InvokeCommandAction Command="{Binding PokerSelfCommRateChgCommand}" />
