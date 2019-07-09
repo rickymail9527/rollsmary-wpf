@@ -362,17 +362,17 @@ namespace RollsMary.Poker.ViewModel {
                     }
                 }
 
-                if (!string.IsNullOrEmpty(wAgentCodeIn) && ShowPokerTranCentre) {
-                    LoadAllPokerAgentRollLst();
-                    if (AllPokerAgentRollLstPResult != null) {
-                        if (AllPokerAgentRollLstPResult.Count() > 0) {
-                            if ((AllPokerAgentRollLstPResult.Where(q => q.AgentCodeIn == UcAgentVM.wAgentCodeIn && q.CageCodeIn != LoginInfo.wCageCodeIn).Any())) {
-                                __UcAgentVM.OnGetAgentCommand("");
-                                ShowMessage(DialogType.Warning, Lang.txtPokerPlayerExists);
-                            }
-                        }
-                    }
-                }
+                //if (!string.IsNullOrEmpty(wAgentCodeIn) && ShowPokerTranCentre) {
+                //    LoadAllPokerAgentRollLst();
+                //    if (AllPokerAgentRollLstPResult != null) {
+                //        if (AllPokerAgentRollLstPResult.Count() > 0) {
+                //            if ((AllPokerAgentRollLstPResult.Where(q => q.AgentCodeIn == UcAgentVM.wAgentCodeIn && q.CageCodeIn != LoginInfo.wCageCodeIn).Any())) {
+                //                __UcAgentVM.OnGetAgentCommand("");
+                //                ShowMessage(DialogType.Warning, Lang.txtPokerPlayerExists);
+                //            }
+                //        }
+                //    }
+                //}
 
                 if (!string.IsNullOrEmpty(wAgentCodeIn) && ShowPokerTranCentre) {
                     LoadAllPokerAgentRollLst();
@@ -725,7 +725,13 @@ namespace RollsMary.Poker.ViewModel {
             decimal? FundOutAmount = 0;
             int ptcResponseCount = 0;
 
-            GetPokerTranCentreResponse_ByRowIDRt _rt = new GetPokerTranCentreResponse_ByRowIDRt() { pPokerTranCentreRID = 0, pAgentCodeIn = pAgentCodeIn, pRecType = pFundAction };
+            GetPokerTranCentreResponse_ByRowIDRt _rt = new GetPokerTranCentreResponse_ByRowIDRt() {
+                pPokerTranCentreRID = 0,
+                pAgentCodeIn = pAgentCodeIn,
+                pRecType = pFundAction,
+                pCompNo = LoginInfo.wCompNo,
+                pCageCodeIn = LoginInfo.wCageCodeIn
+            };
             GetPokerTranCentreResponse_ByRowIDRp _rp = await _repository.GetPokerTranCentreResponse_ByRowIDAsync(_rt);
             CommAmt = (decimal)(CapitalCashAmt * (__ExcludePokerComm ? 0 : __CashCommRate));
 
