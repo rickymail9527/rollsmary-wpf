@@ -1,6 +1,4 @@
 ﻿using Microsoft.AspNet.SignalR;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 using RollsMary.SignalR_PitPad.Constants;
 using RollsMary.SignalR_PitPad.Helper;
 using RollsMary.SignalR_PitPad.Hubs;
@@ -259,7 +257,7 @@ namespace RollsMary.SignalR_PitPad.Model {
                                             }
                                         } else if (__queryName == QueryName.PitShift.ToString()) {
                                             List<PitNotificationCountModel> _modelList = _tbl.DataTableToList<PitNotificationCountModel>().ToList();
-                                            foreach (var item in _modelList) {                                                
+                                            foreach (var item in _modelList) {
                                                 _context.Clients.Group(item.CageCodeIn).pushPitNotification(item);
                                             }
                                         } else if (__queryName == QueryName.PitTran.ToString()) {
@@ -284,6 +282,21 @@ namespace RollsMary.SignalR_PitPad.Model {
                                             List<AppInfoModel> _modelList = _tbl.DataTableToList<AppInfoModel>().ToList();
                                             foreach (var item in _modelList) {
                                                 _context.Clients.Group(item.UserRID.ToString()).pushAppInfo(item);
+                                            }
+                                        } else if (__queryName == QueryName.PokerTranCentre) {
+                                            List<PokerNotificationModel> _modelList = _tbl.DataTableToList<PokerNotificationModel>().ToList();
+                                            foreach (var item in _modelList) {
+                                                _context.Clients.Group(item.CompNo.ToString()).pushPokerNotification(item);
+                                            }
+                                        } else if (__queryName == QueryName.PokerAgentRollCapital) {
+                                            List<PokerNotificationModel> _modelList = _tbl.DataTableToList<PokerNotificationModel>().ToList();
+                                            foreach (var item in _modelList) {
+                                                _context.Clients.Group(item.CompNo.ToString()).pushPokerNotification(item);
+                                            }
+                                        } else if (__queryName == QueryName.PokerTranAgentRoll) {
+                                            List<PokerNotificationModel> _modelList = _tbl.DataTableToList<PokerNotificationModel>().ToList();
+                                            foreach (var item in _modelList) {
+                                                _context.Clients.Group(item.CompNo.ToString()).pushPokerNotification(item);
                                             }
                                         } else {
                                             //_context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
@@ -386,7 +399,7 @@ namespace RollsMary.SignalR_PitPad.Model {
         private void CallPitCustDataListApi(List<NotificationPushModel> _modelList) {
             string _urlValue = __info.GetSysTableValue_ByItemCode("Pit_Server_URL");
 
-            foreach (var item in _modelList) {                
+            foreach (var item in _modelList) {
                 string _url = _urlValue + "/api/v3/pit/GetPitTranCustDataList";
 
 
@@ -408,7 +421,7 @@ namespace RollsMary.SignalR_PitPad.Model {
                 string _url = _urlValue + "/api/v3/pit/ClearCustDataRedis";
 
 
-                Dictionary<string, string> _dict = new Dictionary<string, string>();                
+                Dictionary<string, string> _dict = new Dictionary<string, string>();
                 _dict.Add("cageCodeIn", item.CageCodeIn);
 
                 string _res = string.Empty;
