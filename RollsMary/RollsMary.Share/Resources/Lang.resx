@@ -31886,4 +31886,13 @@
   <data name="txtPokerSaveChange" xml:space="preserve">
     <value>儲存變更</value>
   </data>
+  <data name="typeROOMALLOTMENTDAILYRECORDLST_Core" xml:space="preserve">
+    <value>每日房間配置</value>
+  </data>
+  <data name="typePOKERAGENTROLLANDWINLOSSRPT_Core" xml:space="preserve">
+    <value>玩家出碼及上下數報表</value>
+  </data>
+  <data name="typePOKERAGENTROLLANDWINLOSSRPT_Report" xml:space="preserve">
+    <value>玩家出碼及上下數報表</value>
+  </data>
 </root>

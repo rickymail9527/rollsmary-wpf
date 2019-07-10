@@ -1114,7 +1114,7 @@ namespace RollsMary.Wcf.Services {
             int? _ErrCode = 0;
             string _msg = String.Empty;
             string _GUID = pRt.pGUID;
-            XElement _TansferCentreXML  = null;
+            XElement _TansferCentreXML = null;
 
             SetRollingCentreExchangeRp _rp = new SetRollingCentreExchangeRp();
 
@@ -1765,6 +1765,20 @@ namespace RollsMary.Wcf.Services {
 
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetPokerAgentRollInfoRp GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt) {
+            GetPokerAgentRollInfoRp _rp = new GetPokerAgentRollInfoRp();
+            string _msg = string.Empty;
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetPokerAgentRollInfo(pRt);
+                _rp.wRecordCount = _rp.wLst?.Count();
+            } catch (Exception _ex) {
                 _rp.wLst = null;
             }
 
